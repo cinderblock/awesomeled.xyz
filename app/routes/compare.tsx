@@ -1,4 +1,14 @@
-import { ArrowLeft, ArrowRight, ClipboardCopy, Link2, Plus, Trash2, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  ChevronRight,
+  ClipboardCopy,
+  Link2,
+  Plus,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { FieldValue } from '~/components/data/FieldValue';
@@ -10,6 +20,7 @@ import { loadCategory, type CategoryData } from '~/lib/category-client';
 import {
   COMPARE_MAX,
   compareHref,
+  differingCells,
   entryRef,
   parseCompareParam,
   setCompareItems,
@@ -18,7 +29,7 @@ import {
 } from '~/lib/compare';
 import { copyText } from '~/lib/download';
 import { matrixToMarkdown } from '~/lib/export';
-import { entityName, getPath, SECTION_ORDER } from '~/lib/fields';
+import { entityName, getPath, isPlainObject, keyDetails, SECTION_ORDER } from '~/lib/fields';
 import { firstImageFile, imageUrl } from '~/lib/images';
 import { pageMeta } from '~/lib/meta';
 import { openSearch } from '~/lib/search-client';
@@ -54,25 +65,41 @@ interface Row {
   sectionLabel: string;
   /** Plain text per slot ('' = no value) */
   texts: string[];
+  /** Per slot: this cell is one of those that differ */
+  marks: boolean[];
   differs: boolean;
 }
 
 // Shown in the header or not worth a row
 const SKIPPED_KEYS = new Set(['links', 'name', 'creator']);
 
-const sameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+/** What a field says about an entry, as a list whose order means nothing */
+function statements(column: TableColumn | undefined, entry: BaseEntry | undefined): string[] {
+  if (!column || !entry) return [];
+  const raw = getPath(entry, column.key);
+  if (column.field?.kind === 'keys' && isPlainObject(raw)) {
+    return keyDetails(raw).map(({ key, detail }) => `${key}: ${detail ?? ''}`);
+  }
+  if (Array.isArray(raw)) {
+    const values = column.values(entry);
+    if (values.length > 0) return values;
+  }
+  const text = column.text(entry);
+  return text === '' ? [] : [text];
+}
 
 /**
  * /compare?e=<category>/<id>,… — two to four entries side by side, every
- * field in rows. Rows that differ are marked; "differences only" hides the
- * rest. The URL is the whole state, so a comparison can be shared.
+ * field in rows. The rows that differ come first, marked; those that match
+ * are folded into one line below them (`same=1` unfolds it). The URL is the
+ * whole state, so a comparison can be shared.
  */
 export default function ComparePage() {
   // URL state that applies in the same frame (the router catches up behind)
   const [searchParams, updateParams] = useTableParams();
   const param = searchParams.get('e');
   const refs = useMemo(() => parseCompareParam(param), [param]);
-  const differencesOnly = searchParams.get('diff') === '1';
+  const showSame = searchParams.get('same') === '1';
   const picks = useCompareItems();
 
   // ---- Load the categories involved ---------------------------------------
@@ -132,14 +159,20 @@ export default function ComparePage() {
           slot.entry ? (slot.columns?.get(col.key)?.text(slot.entry) ?? '') : ''
         );
         if (texts.every((text) => text === '')) continue;
-        const known = texts.filter((_, i) => slots[i].state === 'ready');
+        // Entries still loading, or gone, say nothing either way
+        const known = slots.filter((slot) => slot.state === 'ready');
+        const differing = differingCells(
+          known.map((slot) => statements(slot.columns?.get(col.key), slot.entry))
+        );
+        const marks = slots.map((slot) => differing[known.indexOf(slot)] ?? false);
         out.push({
           key: col.key,
           label: col.label,
           section: col.section,
           sectionLabel: col.sectionLabel,
           texts,
-          differs: known.some((text) => !sameText(text, known[0])),
+          marks,
+          differs: marks.includes(true),
         });
       }
     }
@@ -151,8 +184,10 @@ export default function ComparePage() {
     return out.sort((a, b) => rank(a.section) - rank(b.section));
   }, [categoryIds, columnsByCategory, slots]);
 
-  const visibleRows = differencesOnly ? rows.filter((row) => row.differs) : rows;
-  const differing = rows.filter((row) => row.differs).length;
+  // With fewer than two entries there is nothing to match: no folding
+  const comparing = ready.length > 1;
+  const mainRows = comparing ? rows.filter((row) => row.differs) : rows;
+  const sameRows = comparing ? rows.filter((row) => !row.differs) : [];
 
   // ---- Editing the comparison ----------------------------------------------
   const nameOf = (ref: string) => {
@@ -160,13 +195,13 @@ export default function ComparePage() {
     return slot?.entry?.name ?? picks.find((p) => p.ref === ref)?.name ?? ref;
   };
 
-  const update = (nextRefs: string[], nextDiff = differencesOnly) => {
+  const update = (nextRefs: string[]) => {
     // Keep the picks in step, so the tray on other pages shows the same set
     setCompareItems(nextRefs.map((ref) => ({ ref, name: nameOf(ref) })));
     updateParams(
       {
         e: nextRefs.length > 0 ? nextRefs.join(',') : null,
-        diff: nextDiff && nextRefs.length > 0 ? '1' : null,
+        same: showSame && nextRefs.length > 0 ? '1' : null,
       },
       true
     );
@@ -204,7 +239,7 @@ export default function ComparePage() {
 
   const copyMarkdown = () => {
     const header = ['', ...slots.map((slot) => slot.entry?.name ?? slot.ref)];
-    const body = visibleRows.map((row) => [row.label, ...row.texts]);
+    const body = [...mainRows, ...sameRows].map((row) => [row.label, ...row.texts]);
     copy(matrixToMarkdown({ header, rows: body }), 'the comparison as Markdown');
   };
 
@@ -223,7 +258,7 @@ export default function ComparePage() {
             ? 'Put up to four entries side by side, field by field.'
             : loading
               ? 'Loading…'
-              : `${ready.length} ${ready.length === 1 ? 'entry' : 'entries'}, ${rows.length} fields, ${differing} of them different.`}
+              : `${ready.length} ${ready.length === 1 ? 'entry' : 'entries'}, ${comparing ? `${mainRows.length} of ${rows.length} fields differ` : `${rows.length} fields`}.`}
         </p>
       </header>
 
@@ -251,20 +286,12 @@ export default function ComparePage() {
                 Add an entry
               </button>
             )}
-            <label className="compare-toggle">
-              <input
-                type="checkbox"
-                checked={differencesOnly}
-                onChange={(e) => update(refs, e.target.checked)}
-              />
-              Differences only
-            </label>
             <span className="compare-actions-spacer" />
             <button
               type="button"
               className="btn btn--ghost btn--sm"
               onClick={() =>
-                copy(absoluteUrl(compareHref(refs, differencesOnly)), 'a link to this comparison')
+                copy(absoluteUrl(compareHref(refs, showSame)), 'a link to this comparison')
               }
             >
               <Link2 size={16} />
@@ -309,39 +336,39 @@ export default function ComparePage() {
                 </tr>
               </thead>
               <tbody>
-                {visibleRows.map((row, i) => (
-                  <Fragment key={row.key}>
-                    {(i === 0 || visibleRows[i - 1].section !== row.section) && (
-                      <tr className="compare-section">
-                        <th scope="colgroup" colSpan={slots.length + 1}>
-                          {row.sectionLabel}
-                        </th>
-                      </tr>
-                    )}
-                    <tr
-                      className={row.differs ? 'compare-row compare-row--differs' : 'compare-row'}
-                    >
-                      <th scope="row" className="compare-label">
-                        {row.label}
-                        {row.differs && <span className="sr-only"> (differs)</span>}
-                      </th>
-                      {slots.map((slot) => (
-                        <td key={slot.ref} className="compare-cell">
-                          <CompareCell slot={slot} columnKey={row.key} />
-                        </td>
-                      ))}
-                    </tr>
-                  </Fragment>
-                ))}
-                {!loading && visibleRows.length === 0 && (
+                <CompareRows rows={mainRows} slots={slots} />
+                {!loading && rows.length === 0 && (
                   <tr>
                     <td colSpan={slots.length + 1} className="compare-nothing">
-                      {differencesOnly && rows.length > 0
-                        ? 'These entries agree on every recorded field.'
-                        : 'Nothing is recorded for these entries.'}
+                      Nothing is recorded for these entries.
                     </td>
                   </tr>
                 )}
+                {sameRows.length > 0 && mainRows.length === 0 && (
+                  <tr>
+                    <td colSpan={slots.length + 1} className="compare-nothing">
+                      These entries match on every recorded field.
+                    </td>
+                  </tr>
+                )}
+                {sameRows.length > 0 && (
+                  <tr className="compare-fold">
+                    <td colSpan={slots.length + 1}>
+                      <button
+                        type="button"
+                        className="compare-fold-button"
+                        aria-expanded={showSame}
+                        onClick={() => updateParams({ same: showSame ? null : '1' }, true)}
+                      >
+                        {showSame ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                        {sameRows.length === 1
+                          ? '1 field is the same'
+                          : `${sameRows.length} fields are the same`}
+                      </button>
+                    </td>
+                  </tr>
+                )}
+                {showSame && <CompareRows rows={sameRows} slots={slots} />}
               </tbody>
             </table>
           </div>
@@ -353,6 +380,35 @@ export default function ComparePage() {
       )}
     </div>
   );
+}
+
+/** Rows under their section headings. */
+function CompareRows({ rows, slots }: { rows: Row[]; slots: Slot[] }) {
+  return rows.map((row, i) => (
+    <Fragment key={row.key}>
+      {(i === 0 || rows[i - 1].section !== row.section) && (
+        <tr className="compare-section">
+          <th scope="colgroup" colSpan={slots.length + 1}>
+            {row.sectionLabel}
+          </th>
+        </tr>
+      )}
+      <tr className={row.differs ? 'compare-row compare-row--differs' : 'compare-row'}>
+        <th scope="row" className="compare-label">
+          {row.label}
+          {row.differs && <span className="sr-only"> (differs)</span>}
+        </th>
+        {slots.map((slot, index) => (
+          <td
+            key={slot.ref}
+            className={row.marks[index] ? 'compare-cell compare-cell--differs' : 'compare-cell'}
+          >
+            <CompareCell slot={slot} columnKey={row.key} />
+          </td>
+        ))}
+      </tr>
+    </Fragment>
+  ));
 }
 
 function CompareHeader({

@@ -186,22 +186,6 @@ body:has(.compare-tray) .toaster {
   flex: 1;
 }
 
-.compare-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0 var(--space-2);
-  font-size: 0.875rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.compare-toggle input {
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--primary);
-}
-
 .compare-empty {
   padding: var(--space-8) var(--space-4);
   text-align: center;
@@ -306,18 +290,43 @@ body:has(.compare-tray) .toaster {
   background-color: var(--background);
 }
 
-/* A row whose values differ: a mark on the label, a tint on the cells */
+/* The matching rows, folded into one line */
+.compare-table .compare-fold > td {
+  padding: 0;
+  background-color: var(--muted);
+}
+
+.compare-fold-button {
+  position: sticky;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.compare-fold-button:hover {
+  text-decoration: underline;
+}
+
+/* A row whose values differ: a mark on the label, a tint on the cells that
+   stray from what most of the entries say */
 .compare-row--differs .compare-label {
   color: var(--foreground);
   font-weight: 500;
   box-shadow: inset 3px 0 0 oklch(0.75 0.15 75);
 }
 
-.compare-row--differs .compare-cell {
+.compare-cell--differs {
   background-color: oklch(0.97 0.04 90);
 }
 
-.dark .compare-row--differs .compare-cell {
+.dark .compare-cell--differs {
   background-color: oklch(0.26 0.03 90);
 }
 

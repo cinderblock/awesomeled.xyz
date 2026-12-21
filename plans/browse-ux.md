@@ -33,6 +33,7 @@ unfurl nicely, a contribution path that cannot vandalize the data).
 - Density, card/table view and compare selection are per-device preferences (localStorage), not URL state; filters, sort, search and columns are shareable URL state.
 - The card layout is the same `<table>` restyled by CSS (`html[data-table-layout='cards']`), not a second component: search, filters, columns, compare, keyboard and URL state cannot drift apart between the two. Cards are automatic below 640 px and a remembered choice anywhere.
 - Compare lives at `/compare?e=<category>/<id>,…` (2–4 entries, same `ref` format the database uses), so it works on static hosting.
+- Compare leads with the differences and folds the matching fields into one line below them (Cameron, 2026-12-20); `same=1` unfolds it. This replaced the "Differences only" checkbox and its `diff=1`, which old links may still carry: it is ignored, and they show the same rows as before.
 - `E2E_PORT` in `playwright.config.ts` and the `tests/unit` + `test:unit` convention belong to the designer / database-review threads (both have it uncommitted). This thread follows the convention and does not touch that file.
 - The Google Sheet is read-only for this thread: Sheets API reads and the static `/htmlview`, never the editable grid (the sheet is world-editable).
 

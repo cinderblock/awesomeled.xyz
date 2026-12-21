@@ -71,13 +71,15 @@ test.describe('Compare page', () => {
       /\/compare\?e=controllers\/falcon-f16v4,controllers\/falcon-f16v5$/
     );
     await expect(headers(page)).toHaveText(['Falcon F16V4', 'Falcon F16V5']);
-    await expect(page.locator('.page-description')).toContainText(/2 entries, \d+ fields/);
+    await expect(page.locator('.page-description')).toContainText(
+      /2 entries, \d+ of \d+ fields differ/
+    );
     // the tray steps aside on the compare page
     await expect(tray(page)).toHaveCount(0);
   });
 
   test('a shared link needs nothing from the device that opens it', async ({ page }) => {
-    await gotoReady(page, pair);
+    await gotoReady(page, `${pair}&same=1`);
     await expect(headers(page)).toHaveText(['Falcon F16V4', 'Falcon F16V5']);
     const outputs = page.locator('.compare-row', {
       // the row header reads "Outputs", plus a hidden "(differs)" when they do
@@ -86,22 +88,36 @@ test.describe('Compare page', () => {
     await expect(outputs.locator('.compare-cell')).toHaveText(['16', '16']);
   });
 
-  test('rows that differ are marked, and "differences only" hides the rest', async ({ page }) => {
+  test('differences come first; matching fields are folded until asked for', async ({ page }) => {
     await gotoReady(page, pair);
     const rows = page.locator('.compare-row');
-    await expect(rows.first()).toBeVisible();
-    const all = await rows.count();
-    const differing = await page.locator('.compare-row--differs').count();
-    expect(differing).toBeGreaterThan(0);
-    expect(differing).toBeLessThan(all);
+    const differing = page.locator('.compare-row--differs');
+    const fold = page.getByRole('button', { name: /fields? (is|are) the same$/ });
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    const different = await differing.count();
+    expect(different).toBeGreaterThan(0);
+    await expect(rows).toHaveCount(different);
+    // two entries: both sides of a difference are marked
+    await expect(page.locator('.compare-cell--differs')).toHaveCount(different * 2);
 
-    await page.getByLabel('Differences only').check();
-    await expect(rows).toHaveCount(differing);
-    expect(param(page, 'diff')).toBe('1');
+    const same = parseInt(await fold.innerText(), 10);
+    expect(same).toBeGreaterThan(0);
+    await fold.click();
+    await expect(fold).toHaveAttribute('aria-expanded', 'true');
+    await expect(rows).toHaveCount(different + same);
+    await expect(differing).toHaveCount(different);
+    expect(param(page, 'same')).toBe('1');
 
-    await page.getByLabel('Differences only').uncheck();
-    await expect(rows).toHaveCount(all);
-    expect(param(page, 'diff')).toBeNull();
+    await fold.click();
+    await expect(rows).toHaveCount(different);
+    expect(param(page, 'same')).toBeNull();
+  });
+
+  test('a single entry shows every field, with nothing folded', async ({ page }) => {
+    await gotoReady(page, '/compare?e=controllers/falcon-f16v4');
+    await expect(page.locator('.compare-row').first()).toBeVisible();
+    await expect(page.locator('.compare-row--differs')).toHaveCount(0);
+    await expect(page.locator('.compare-fold')).toHaveCount(0);
   });
 
   test('entries can be added, reordered and removed', async ({ page }) => {
@@ -131,7 +147,7 @@ test.describe('Compare page', () => {
   });
 
   test('entries from different categories line up on the fields they share', async ({ page }) => {
-    await gotoReady(page, '/compare?e=pixels/ws2812,pixel-ics/ws2811');
+    await gotoReady(page, '/compare?e=pixels/ws2812,pixel-ics/ws2811&same=1');
     await expect(headers(page)).toHaveText(['WS2812', 'WS2811']);
     await expect(page.locator('.compare-head').first()).toContainText('Pixels');
     await expect(page.locator('.compare-head').nth(1)).toContainText('Pixel ICs');

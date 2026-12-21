@@ -43,12 +43,34 @@ export function parseCompareParam(raw: string | null | undefined): string[] {
   return refs;
 }
 
-/** The compare page for a set of entries. */
-export function compareHref(refs: string[], differencesOnly = false): string {
+/** The compare page for a set of entries, matching fields folded or shown. */
+export function compareHref(refs: string[], showSame = false): string {
   if (refs.length === 0) return '/compare';
   // Slashes and commas are legal in a query string and far easier to read
   const e = refs.map((ref) => encodeURIComponent(ref).replace(/%2F/gi, '/')).join(',');
-  return `/compare?e=${e}${differencesOnly ? '&diff=1' : ''}`;
+  return `/compare?e=${e}${showSame ? '&same=1' : ''}`;
+}
+
+/**
+ * One field across the compared entries: which cells to mark as different.
+ * Each cell is the list of things the field says (one item for plain values,
+ * empty when nothing is recorded); order and case do not matter.
+ *
+ * When more entries share one value than any other, only the cells that stray
+ * from it are marked. Without such a value (two entries that disagree, or
+ * all different) every cell is.
+ */
+export function differingCells(cells: string[][]): boolean[] {
+  const keys = cells.map((items) =>
+    JSON.stringify(items.map((item) => item.trim().toLowerCase()).sort())
+  );
+  const counts = new Map<string, number>();
+  for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
+  if (counts.size <= 1) return keys.map(() => false);
+  const most = Math.max(...counts.values());
+  const leaders = [...counts].filter(([, count]) => count === most);
+  const usual = leaders.length === 1 ? leaders[0][0] : null;
+  return keys.map((key) => key !== usual);
 }
 
 function sanitize(value: unknown): CompareItem[] {

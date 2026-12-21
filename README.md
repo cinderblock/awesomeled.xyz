@@ -27,7 +27,7 @@ A comprehensive database of addressable LEDs, controllers, and related products 
 - **Search everything**: the box on the home page, or `Ctrl`/`⌘`+`K` on any page, searches part numbers, makers, aliases, and protocols in every category at once.
 - **Sort and filter**: click a column header to sort, again to reverse, `Shift`+click to add a tie-break level. **Filters** lists every structured field with a count beside each value, and clicking a value pill in the table filters by it.
 - **Columns**: the default view is curated; **Columns** adds any other field the entries record. Rows are dense, like a sheet's (**Roomy** spaces them out; a table on a phone starts roomy). On a phone the table becomes a list of cards (**Cards** / **Table** switches either way, on any screen).
-- **Compare**: tick up to four entries and open **Compare** to see them side by side, with a differences-only switch.
+- **Compare**: tick up to four entries and open **Compare** to see them side by side, with differences highlighted and matching fields folded away.
 - **Share and export**: search, sort, filters, and columns live in the URL, so the address bar always links to exactly what you see. **Share & export** copies the table as TSV or Markdown and downloads CSV, JSON, or YAML.
 - **Keyboard**: `/` jumps to the table's search, `j` / `k` move between rows, `Enter` opens one, and `x` picks it for comparison. The first `Tab` stop on every page skips to its content.
 - **Link to an entry**: every entry has its own page, with a **Copy link** button, and a link pasted into a chat or a forum unfurls as a card with the product's picture and key facts.

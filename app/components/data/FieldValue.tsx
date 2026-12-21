@@ -7,10 +7,13 @@ import {
   fieldValues,
   getPath,
   isEmptyValue,
+  isPlainObject,
+  keyDetails,
   priceText,
   type FieldMeta,
 } from '~/lib/fields';
 import { splitQuantity } from '~/lib/units';
+import { urlLabel } from '~/lib/url-label';
 
 /** How many pills a table cell shows before folding the rest into "+n". */
 const PILL_LIMIT = 4;
@@ -78,6 +81,22 @@ function Pills({ values, limit }: { values: string[]; limit?: number }) {
           </div>
         </MoreInfo>
       )}
+    </div>
+  );
+}
+
+// A map's keys with what each value says: "Ethernet 2", "Wi-Fi 2.4GHz"
+function DetailedPills({ value }: { value: Record<string, unknown> }) {
+  const items = keyDetails(value);
+  if (items.length === 0) return <Empty />;
+  return (
+    <div className="data-table-array">
+      {items.map(({ key, detail }) => (
+        <span key={key} className="field-key">
+          <Pill text={key} />
+          {detail != null && <span className="field-key-detail">{detail}</span>}
+        </span>
+      ))}
     </div>
   );
 }
@@ -159,8 +178,11 @@ function renderBody(field: FieldMeta, value: unknown, compact: boolean): React.R
       return badge ? <Badge badge={badge} /> : <span>{label}</span>;
     }
 
-    case 'tags':
     case 'keys':
+      if (!compact && isPlainObject(value)) return <DetailedPills value={value} />;
+      return <Pills values={fieldValues(field, value)} limit={compact ? PILL_LIMIT : undefined} />;
+
+    case 'tags':
       return <Pills values={fieldValues(field, value)} limit={compact ? PILL_LIMIT : undefined} />;
 
     case 'number':
@@ -193,7 +215,7 @@ function renderBody(field: FieldMeta, value: unknown, compact: boolean): React.R
           onClick={(e) => e.stopPropagation()}
         >
           <ExternalLink size={13} />
-          {hostOf(url)}
+          {compact ? hostOf(url) : urlLabel(url)}
         </a>
       );
     }

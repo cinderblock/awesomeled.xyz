@@ -838,6 +838,21 @@ html[data-table-layout='cards'] .data-table-sort-menu {
   color: var(--muted-foreground);
 }
 
+/* A pill and what its value adds: "Ethernet 2" */
+.field-key {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.field-key-detail {
+  margin-right: 0.375rem;
+  /* wrap between words, not inside "2.4GHz" */
+  overflow-wrap: break-word;
+  color: var(--muted-foreground);
+}
+
 .field-with-note {
   display: inline-flex;
   align-items: center;

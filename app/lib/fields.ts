@@ -351,7 +351,7 @@ function isSkipped(path: string): boolean {
   return SKIPPED_PATHS.some((re) => re.test(path));
 }
 
-function isPlainObject(v: unknown): v is Record<string, unknown> {
+export function isPlainObject(v: unknown): v is Record<string, unknown> {
   return v != null && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Date);
 }
 
@@ -801,11 +801,19 @@ export function priceText(value: unknown): string {
   return parsed ? formatPriceText(parsed) : typeof value === 'string' ? value : '';
 }
 
-// "Wi-Fi (2.4GHz)" for a map entry whose value says more than "yes"
-function keyWithDetail(key: string, v: unknown): string {
-  if (v === true) return key;
-  if (Array.isArray(v)) return `${key} (${v.join(', ')})`;
-  return `${key} (${String(v)})`;
+/** What a map entry's value says beyond "yes": "2.4GHz" for `Wi-Fi: 2.4GHz` */
+function keyDetail(v: unknown): string | null {
+  if (v === true) return null;
+  return Array.isArray(v) ? v.join(', ') : String(v);
+}
+
+/** The entries of an open map ('keys' field), each with its detail if any. */
+export function keyDetails(
+  value: Record<string, unknown>
+): { key: string; detail: string | null }[] {
+  return Object.entries(value)
+    .filter(([, v]) => !isNegated(v))
+    .map(([key, v]) => ({ key, detail: keyDetail(v) }));
 }
 
 /** Plain-text form of a value: exports, clipboard, search and compare. */
@@ -826,9 +834,9 @@ export function fieldText(
       return enumLabel(value);
     case 'keys':
       if (isPlainObject(value)) {
-        return Object.entries(value)
-          .filter(([, v]) => !isNegated(v))
-          .map(([k, v]) => keyWithDetail(k, v))
+        // "Wi-Fi (2.4GHz)" when the value says more than "yes"
+        return keyDetails(value)
+          .map(({ key, detail }) => (detail == null ? key : `${key} (${detail})`))
           .join(', ');
       }
       return String(value);

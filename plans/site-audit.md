@@ -283,6 +283,7 @@
 
 ### 36. Compare marks a row "differs" where both sides look the same
 
+- **Fixed:** 2026-12-20. The compare page shows what each value says next to its pill ("Ethernet 2"), and list order no longer counts as a difference.
 - **Severity / effort:** low / S
 - **Seen:** comparing Falcon F16V4 with F16V5, "Interfaces (differs)" shows identical pills; the difference is in port counts that the pills do not show.
 - **Fix:** show the counts in the pills on the compare page.
