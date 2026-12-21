@@ -298,6 +298,7 @@
 - **Severity / effort:** low / S (one is a question)
 - **Seen:** About gives the list's name as `awesomeledlist.com`; that host reset the connection from here (one network, not conclusive). Every page loads Cloudflare Web Analytics (`static.cloudflareinsights.com/beacon.min.js` and `/cdn-cgi/rum`), the site's only third-party request, and no page says so.
 - **Fix:** confirm whether `awesomeledlist.com` should redirect or be removed from the copy; add one sentence on analytics to About.
+- **Partly fixed:** 2026-12-20, About has an Analytics section. The `awesomeledlist.com` question is still open.
 
 ### 39. Images have no width or height
 
