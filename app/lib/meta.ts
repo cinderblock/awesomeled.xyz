@@ -5,7 +5,7 @@
  */
 
 import type { MetaDescriptor } from 'react-router';
-import { absoluteUrl, FORMER_SITE_NAME, SITE_NAME, SITE_ORIGIN } from './site';
+import { absoluteUrl, SITE_NAME, SITE_ORIGIN } from './site';
 
 /** The site-wide link-preview image (routes/og.site.ts) */
 export const DEFAULT_OG_IMAGE = '/og/site.jpg';
@@ -78,7 +78,6 @@ export function siteJsonLd(): object {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
-    alternateName: FORMER_SITE_NAME,
     url: `${SITE_ORIGIN}/`,
     potentialAction: {
       '@type': 'SearchAction',
