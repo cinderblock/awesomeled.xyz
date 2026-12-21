@@ -703,3 +703,18 @@ Noticed while reading maker documents for new entries
   page for it says "DycoLED PC5", and KIRRON made no PB5.
 - **ENTTEC controller entries** cite `enttec.com/pixel-protocols/...` pages
   that now answer 404 (Wayback has them).
+
+## Installing Playwright's browser hangs under Node 26
+
+2026-12-20, Windows, Playwright 1.58: `playwright install chromium` run with
+Node 26.14 downloaded the zip, then sat for 7 minutes without unpacking it.
+The same command under Node 24.23 finished in seconds. It matters because the
+e2e suite can't start on a machine without the browser. To reproduce: remove
+`ms-playwright/chromium_headless_shell-1208`, then install with Node 26.
+
+## The sorting e2e test can fail in a full run
+
+2026-12-20: "one click on a header sorts, the next reverses, the third clears"
+(`e2e/table.test.ts`) failed once in a full run with 4 workers: `aria-sort`
+never appeared after the first click. Alone it passed 5 times out of 5. It
+matters because a full run then reads like a regression.
