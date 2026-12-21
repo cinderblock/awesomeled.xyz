@@ -16,7 +16,8 @@ integration (it is _not_ in `.github/workflows`). On every push it builds:
 
 - **Production** (`master`) → the live public site.
 - **Branch preview** for any branch → `https://<sanitized-branch>.pages.dev`
-  (project: `list-awesomeled-xyz`, so `https://<branch>.list-awesomeled-xyz.pages.dev`).
+  (`https://<branch>.list-awesomeled-xyz.pages.dev`: the project is now named
+  `awesomeled-xyz`, but Cloudflare kept its original address).
 - **Commit preview** → `https://<commit-sha>.list-awesomeled-xyz.pages.dev`.
 
 Branch names are sanitized by Cloudflare: lowercased, non-alphanumerics → `-`,
@@ -53,7 +54,7 @@ You need:
 - **CLOUDFLARE_API_TOKEN** — token with `Account -> Cloudflare Pages -> Read`
   permission. Create at https://dash.cloudflare.com/profile/api-tokens
 - **CLOUDFLARE_ACCOUNT_ID** — from the dashboard URL or Workers & Pages → Overview
-- **CLOUDFLARE_PAGES_PROJECT** — optional, defaults to `list-awesomeled-xyz`
+- **CLOUDFLARE_PAGES_PROJECT** — optional, defaults to `awesomeled-xyz`
 
 `.env.local` / `.env` are gitignored; only `.env.example` is committed. If the
 token is missing the script prints exactly which var is missing and how to fix it.
