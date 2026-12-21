@@ -678,7 +678,7 @@ test.describe('System Designer: saving and sharing', () => {
   test('a downloaded SVG opens as the same design', async ({ page }) => {
     await withoutDraft(page);
     await open(page, `/designer?${DESIGN}&t=Round+trip`);
-    await expect(page).toHaveTitle('Round trip · System Designer - Awesome LED List');
+    await expect(page).toHaveTitle('Round trip · System Designer - Awesome LED');
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.getByRole('button', { name: 'Download SVG' }).click(),

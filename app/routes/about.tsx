@@ -3,13 +3,13 @@ import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { RainbowText } from '~/components/ui/RainbowText';
 import AboutContent, { lead } from '~/content/about.mdx';
 import { pageMeta } from '~/lib/meta';
+import { SITE_NAME } from '~/lib/site';
 import type { Route } from './+types/about';
 
 export function meta(_args: Route.MetaArgs) {
   return pageMeta({
     title: 'About',
-    description:
-      'What the Awesome LED List covers, how reliable its data is, where it came from, and how to download all of it.',
+    description: `What ${SITE_NAME} covers, how reliable its data is, where it came from, and how to download all of it.`,
     path: '/about',
   });
 }
@@ -21,7 +21,7 @@ export default function About() {
 
       <header className="page-header">
         <h1 className="page-title">
-          About <RainbowText>Awesome LED List</RainbowText>
+          About <RainbowText>{SITE_NAME}</RainbowText>
         </h1>
       </header>
 

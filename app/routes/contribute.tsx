@@ -5,14 +5,13 @@ import { PageWrapper } from '~/components/layout/PageWrapper';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { loadContributeData, type CategoryReference } from '~/lib/contribute.server';
 import { pageMeta } from '~/lib/meta';
-import { newIssueUrl, repoFileUrl, REPO_URL } from '~/lib/site';
+import { newIssueUrl, repoFileUrl, REPO_URL, SITE_NAME } from '~/lib/site';
 import type { Route } from './+types/contribute';
 
 export function meta(_args: Route.MetaArgs) {
   return pageMeta({
     title: 'Contribute',
-    description:
-      'Fix a value, add a product, or report a problem on the Awesome LED List: how changes are made and reviewed, and every field each category records.',
+    description: `Fix a value, add a product, or report a problem on ${SITE_NAME}: how changes are made and reviewed, and every field each category records.`,
     path: '/contribute',
   });
 }

@@ -1,4 +1,4 @@
-# Contributing to Awesome LED List
+# Contributing to Awesome LED
 
 Thank you for your interest in contributing! This guide covers how to add new entries to the database, modify the UI, and add images.
 

@@ -3,7 +3,7 @@ import { data, Link } from 'react-router';
 import { loadCategoryIntro } from '~/lib/category-intro.server';
 import { getCategoryById, loadCategoryTableData } from '~/lib/data';
 import { loadFieldCatalog } from '~/lib/fields.server';
-import { pageMeta } from '~/lib/meta';
+import { pageMeta, pageTitle } from '~/lib/meta';
 import { categorySeo } from '~/lib/seo.server';
 import { DataTable } from '~/components/data/DataTable';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
@@ -16,7 +16,7 @@ const categoryCache = new Map<string, LoaderData>();
 
 export function meta({ data: loaderData }: Route.MetaArgs) {
   if (!loaderData) {
-    return [{ title: 'Not Found - Awesome LED List' }];
+    return [{ title: pageTitle('Not Found') }];
   }
   const { category, seo } = loaderData;
   // Filters, sort and columns live in the query string: one canonical page

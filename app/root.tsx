@@ -13,6 +13,7 @@ import interLatin from './fonts/inter-latin.woff2?url';
 import { RainbowProvider } from '~/context/RainbowContext';
 import { Layout as AppLayout } from '~/components/layout/Layout';
 import { NotFound } from '~/components/search/NotFound';
+import { pageTitle } from '~/lib/meta';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
@@ -104,7 +105,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     return (
       <RainbowProvider>
         <AppLayout>
-          <title>Page not found - Awesome LED List</title>
+          <title>{pageTitle('Page not found')}</title>
           <meta name="robots" content="noindex" />
           <NotFound />
         </AppLayout>

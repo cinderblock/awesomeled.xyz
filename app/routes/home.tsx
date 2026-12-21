@@ -27,7 +27,7 @@ import type { Route } from './+types/home';
 
 export function meta(_args: Route.MetaArgs) {
   return pageMeta({
-    fullTitle: `${SITE_NAME}: addressable LEDs, pixel controllers, and parts`,
+    fullTitle: `${SITE_NAME}: database of addressable LEDs, pixel controllers, and parts`,
     description: SITE_DESCRIPTION,
     path: '/',
     jsonLd: [siteJsonLd()],
@@ -150,7 +150,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     <div className="container page-section home">
       <header className="home-hero">
         <h1 className="home-title">
-          <RainbowText>Awesome LED List</RainbowText>
+          <RainbowText>{SITE_NAME}</RainbowText>
         </h1>
         <p className="home-tagline">
           Addressable LEDs, the controllers that drive them, and the parts in between. A community
@@ -221,7 +221,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           More than a spreadsheet
         </h2>
         <p className="home-section-lede">
-          The list began in 2019 as a shared Google Sheet, and outgrew it.{' '}
+          {SITE_NAME} began in 2019 as a shared Google Sheet, and outgrew it.{' '}
           <Link to="/about">Here is the story</Link>; this is what the move bought.
         </p>
         <ul className="home-grid">

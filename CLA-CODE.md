@@ -7,7 +7,7 @@ By signing this CLA, you agree to the following terms:
 ## 1. Definitions
 
 - "Contribution" means any code, documentation, or other material submitted to this project.
-- "Project" means the Awesome LED List software and website.
+- "Project" means the Awesome LED (formerly Awesome LED List) software and website.
 
 ## 2. Grant of Rights
 

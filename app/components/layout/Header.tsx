@@ -5,7 +5,7 @@ import { RainbowText } from '~/components/ui/RainbowText';
 import { ThemeToggle } from '~/components/ui/ThemeToggle';
 import { Tooltip } from '~/components/ui/Tooltip';
 import { loadSearchIndex, openSearch } from '~/lib/search-client';
-import { REPO_URL } from '~/lib/site';
+import { REPO_URL, SITE_NAME } from '~/lib/site';
 
 const emptySubscribe = () => () => {};
 // Apple keyboards say ⌘K; everything else says Ctrl K
@@ -28,7 +28,7 @@ export function Header() {
       <div className="site-header-inner">
         <div className="container site-header-content">
           <Link to="/" className="site-logo">
-            <RainbowText>Awesome LED List</RainbowText>
+            <RainbowText>{SITE_NAME}</RainbowText>
           </Link>
           <button
             type="button"

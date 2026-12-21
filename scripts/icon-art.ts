@@ -1,5 +1,5 @@
 /**
- * Vector geometry for the Awesome LED List mark, reconstructed from the
+ * Vector geometry for the Awesome LED mark, reconstructed from the
  * original 48px favicon: three black nodes plus a red zig-zag connector
  * (a round-joined stroke through three points). Defined once here and used to
  * emit both a crisp scalable `icon.svg` and sharply anti-aliased PNG rasters,

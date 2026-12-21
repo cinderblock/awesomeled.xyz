@@ -32,7 +32,7 @@ test.describe('What a shared link and a search engine see', () => {
     const docs = await jsonLd(page);
     const crumbs = docs.find((doc) => doc['@type'] === 'BreadcrumbList');
     expect(crumbs.itemListElement.map((item: { name: string }) => item.name)).toEqual([
-      'Awesome LED List',
+      'Awesome LED',
       'Controllers',
       'Falcon F16V4',
     ]);

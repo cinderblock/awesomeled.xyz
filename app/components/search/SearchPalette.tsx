@@ -10,6 +10,7 @@ import {
   useSearchIndex,
   type PalettePick,
 } from '~/lib/search-client';
+import { SITE_NAME } from '~/lib/site';
 import { CATEGORIES } from '~/lib/types';
 import { resultPath, SearchResult } from './SearchResult';
 
@@ -90,7 +91,7 @@ export function SearchPalette() {
       <Dialog.Portal>
         <Dialog.Overlay className="drawer-overlay" />
         <Dialog.Content className="search-palette" aria-describedby={undefined}>
-          <Dialog.Title className="sr-only">Search the Awesome LED List</Dialog.Title>
+          <Dialog.Title className="sr-only">Search {SITE_NAME}</Dialog.Title>
           {/* Mounted fresh on every open, so it starts clean */}
           <PaletteBody initialQuery={query} pick={pick} />
         </Dialog.Content>

@@ -26,7 +26,7 @@ test.describe('Pixel protocols page', () => {
 
     await gotoReady(page, '/about');
     await page.keyboard.press('Control+k');
-    const palette = page.getByRole('dialog', { name: 'Search the Awesome LED List' });
+    const palette = page.getByRole('dialog', { name: 'Search Awesome LED' });
     await palette.getByRole('combobox').fill('protocols');
     await palette.getByRole('option', { name: /Pixel protocols/ }).click();
     await expect(page).toHaveURL(/\/protocols$/);

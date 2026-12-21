@@ -6,6 +6,7 @@ import { useHydrated } from '~/hooks/useHydrated';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { resultPath, SearchResult } from '~/components/search/SearchResult';
 import { pageMeta } from '~/lib/meta';
+import { SITE_NAME } from '~/lib/site';
 import { searchIndex, type SearchHit } from '~/lib/search';
 import { useSearchIndex } from '~/lib/search-client';
 import { CATEGORIES } from '~/lib/types';
@@ -17,7 +18,7 @@ const RESULT_LIMIT = 300;
 export function meta(_args: Route.MetaArgs) {
   return pageMeta({
     title: 'Search',
-    description: 'Search every category of the Awesome LED List at once.',
+    description: `Search every category on ${SITE_NAME} at once.`,
     path: '/search',
     // Result pages are not content: keep them out of search engines
     noindex: true,

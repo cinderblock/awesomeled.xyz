@@ -32,7 +32,7 @@ test.describe('what crawlers and link previews are served', () => {
     expect(description).toContain('Falcon F16V5');
     expect(metaContent(html, 'property', 'og:description')).toBe(description);
     expect(html).toContain('"@type":"BreadcrumbList"');
-    expect(html).toMatch(/<title>Falcon F16V5 - Controllers - Awesome LED List<\/title>/);
+    expect(html).toMatch(/<title>Falcon F16V5 - Controllers - Awesome LED<\/title>/);
   });
 
   test('the home and category pages have cards of their own', async ({ request }) => {

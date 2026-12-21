@@ -6,7 +6,9 @@
  * about page and contribution links all read from here.
  */
 
-export const SITE_NAME = 'Awesome LED List';
+export const SITE_NAME = 'Awesome LED';
+/** The name until December 2026, which people still search for */
+export const FORMER_SITE_NAME = 'Awesome LED List';
 /** Canonical production origin (no trailing slash). Previews keep pointing here. */
 export const SITE_ORIGIN = 'https://awesomeled.xyz';
 export const SITE_DESCRIPTION =

@@ -35,7 +35,8 @@ import {
 import { entryImages, imageUrl, licenseUrl, type EntryImage } from '~/lib/images';
 import { CopyLinkButton, EntryContribute } from '~/components/entry/EntryActions';
 import { ImageViewer } from '~/components/entry/ImageViewer';
-import { pageMeta } from '~/lib/meta';
+import { pageMeta, pageTitle } from '~/lib/meta';
+import { SITE_NAME } from '~/lib/site';
 import { entrySeo } from '~/lib/seo.server';
 import { LinkRecord, UrlText } from '~/components/entry/LinkRecord';
 import { DatasheetEditions } from '~/components/entry/DatasheetEditions';
@@ -78,7 +79,7 @@ function getFilterableFields(categoryId: string): FilterableFields {
 
 export function meta({ data: loaderData }: Route.MetaArgs) {
   if (!loaderData) {
-    return [{ title: 'Not Found - Awesome LED List' }];
+    return [{ title: pageTitle('Not Found') }];
   }
   const { category, entry, seo } = loaderData;
   return pageMeta({
@@ -86,7 +87,7 @@ export function meta({ data: loaderData }: Route.MetaArgs) {
     description: seo.description,
     path: `${category.path}/${entry.id}`,
     image: seo.image,
-    imageAlt: `${entry.name}: ${category.name} on the Awesome LED List`,
+    imageAlt: `${entry.name}: ${category.name} on ${SITE_NAME}`,
     jsonLd: seo.jsonLd,
   });
 }

@@ -42,6 +42,7 @@ import {
   type Issue,
   type Slot,
 } from '~/lib/designer';
+import { pageTitle } from '~/lib/meta';
 import { RainbowText } from '~/components/ui/RainbowText';
 import { BomTable } from './BomTable';
 import { copyText, designUrl, downloadBlob, fileSlug } from './browser';
@@ -269,7 +270,7 @@ export function Designer({ catalog }: { catalog: Catalog }) {
   // A named design names its browser tab (and its bookmark)
   useEffect(() => {
     if (!hydrated) return;
-    const base = 'System Designer - Awesome LED List';
+    const base = pageTitle('System Designer');
     document.title = design.title ? `${design.title} · ${base}` : base;
   }, [hydrated, design.title]);
 

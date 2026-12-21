@@ -1,4 +1,4 @@
-# Awesome LED List
+# Awesome LED
 
 A comprehensive database of addressable LEDs, controllers, and related products for makers and enthusiasts.
 

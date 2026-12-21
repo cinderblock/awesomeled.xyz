@@ -1,6 +1,6 @@
 {
-  "name": "Awesome LED List",
-  "short_name": "LED List",
+  "name": "Awesome LED",
+  "short_name": "Awesome LED",
   "description": "A curated, filterable database of addressable-LED hardware: controllers, pixels, pixel ICs, connectors, and more.",
   "icons": [
     { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },

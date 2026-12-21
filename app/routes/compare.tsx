@@ -33,7 +33,7 @@ import { entityName, getPath, isPlainObject, keyDetails, SECTION_ORDER } from '~
 import { firstImageFile, imageUrl } from '~/lib/images';
 import { pageMeta } from '~/lib/meta';
 import { openSearch } from '~/lib/search-client';
-import { absoluteUrl } from '~/lib/site';
+import { absoluteUrl, SITE_NAME } from '~/lib/site';
 import { toast } from '~/lib/toast';
 import { CATEGORIES, type BaseEntry } from '~/lib/types';
 import type { Route } from './+types/compare';
@@ -41,7 +41,7 @@ import type { Route } from './+types/compare';
 export function meta(_args: Route.MetaArgs) {
   return pageMeta({
     title: 'Compare',
-    description: 'Compare up to four entries of the Awesome LED List side by side.',
+    description: `Compare up to four entries side by side on ${SITE_NAME}.`,
     path: '/compare',
     // Every combination of entries is a different page: not for search engines
     noindex: true,

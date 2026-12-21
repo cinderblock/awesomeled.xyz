@@ -16,9 +16,9 @@ describe('pageMeta', () => {
   }) as Tag[];
 
   test('the title carries the site name; the share title does not repeat it', () => {
-    expect(tags[0]).toEqual({ title: 'Falcon F16V4 - Controllers - Awesome LED List' });
+    expect(tags[0]).toEqual({ title: 'Falcon F16V4 - Controllers - Awesome LED' });
     expect(find(tags, 'property', 'og:title')?.content).toBe('Falcon F16V4 - Controllers');
-    expect(find(tags, 'property', 'og:site_name')?.content).toBe('Awesome LED List');
+    expect(find(tags, 'property', 'og:site_name')?.content).toBe('Awesome LED');
   });
 
   test('canonical and og:url are absolute, on the production origin', () => {
@@ -67,21 +67,21 @@ describe('pageMeta', () => {
 
   test('a page may word its whole title', () => {
     const home = pageMeta({
-      fullTitle: 'Awesome LED List: all of it',
+      fullTitle: 'Awesome LED: all of it',
       description: 'x',
       path: '/',
     });
-    expect(home[0]).toEqual({ title: 'Awesome LED List: all of it' });
-    expect(find(home as Tag[], 'property', 'og:title')?.content).toBe('Awesome LED List');
-    expect(pageTitle()).toBe('Awesome LED List');
-    expect(pageTitle('About')).toBe('About - Awesome LED List');
+    expect(home[0]).toEqual({ title: 'Awesome LED: all of it' });
+    expect(find(home as Tag[], 'property', 'og:title')?.content).toBe('Awesome LED');
+    expect(pageTitle()).toBe('Awesome LED');
+    expect(pageTitle('About')).toBe('About - Awesome LED');
   });
 
   test('structured data rides along as ld+json', () => {
     const withData = pageMeta({
       description: 'x',
       path: '/',
-      jsonLd: [siteJsonLd(), breadcrumbJsonLd([['Awesome LED List', '/']])],
+      jsonLd: [siteJsonLd(), breadcrumbJsonLd([['Awesome LED', '/']])],
     }) as Tag[];
     const docs = withData.filter((tag) => 'script:ld+json' in tag).map((t) => t['script:ld+json']);
     expect(docs).toHaveLength(2);
@@ -92,14 +92,14 @@ describe('pageMeta', () => {
 describe('structured data', () => {
   test('breadcrumbs number from one and use absolute addresses', () => {
     const crumbs = breadcrumbJsonLd([
-      ['Awesome LED List', '/'],
+      ['Awesome LED', '/'],
       ['Controllers', '/controllers'],
     ]) as { itemListElement: { position: number; name: string; item: string }[] };
     expect(crumbs.itemListElement).toEqual([
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Awesome LED List',
+        name: 'Awesome LED',
         item: 'https://awesomeled.xyz/',
       },
       {

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { gotoReady } from './helpers';
 
 const palette = (page: import('@playwright/test').Page) =>
-  page.getByRole('dialog', { name: 'Search the Awesome LED List' });
+  page.getByRole('dialog', { name: 'Search Awesome LED' });
 
 test.describe('Search everything', () => {
   test('Ctrl+K finds an entry in another category and Enter opens it', async ({ page }) => {

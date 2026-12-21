@@ -1,6 +1,6 @@
 # Roadmap
 
-Current work queue for the Awesome LED List. The original data/UX overhaul
+Current work queue for Awesome LED. The original data/UX overhaul
 (per-category pages, rich datatypes, cross-links, images, pills, the System
 Designer) shipped to production 2026-07-02 — see OVERHAUL-PLAN.md for that
 history. This is what's next.

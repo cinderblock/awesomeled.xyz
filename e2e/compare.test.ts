@@ -125,7 +125,7 @@ test.describe('Compare page', () => {
     await expect(headers(page)).toHaveCount(2);
 
     await page.getByRole('button', { name: 'Add an entry' }).click();
-    const dialog = page.getByRole('dialog', { name: 'Search the Awesome LED List' });
+    const dialog = page.getByRole('dialog', { name: 'Search Awesome LED' });
     await dialog.getByRole('combobox').fill('falcon f48');
     await dialog.getByRole('option').first().click();
     await expect(headers(page)).toHaveText(['Falcon F16V4', 'Falcon F16V5', 'Falcon F48']);

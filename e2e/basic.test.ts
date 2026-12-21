@@ -4,8 +4,8 @@ import { gotoReady } from './helpers';
 test.describe('Basic functionality', () => {
   test('home page loads with category cards', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/Awesome LED List/);
-    await expect(page.locator('h1')).toContainText('Awesome LED List');
+    await expect(page).toHaveTitle(/^Awesome LED: /);
+    await expect(page.locator('h1')).toHaveText('Awesome LED');
 
     // Check that category cards are rendered
     const categoryCards = page.locator('.category-card');
