@@ -298,7 +298,7 @@
 - **Severity / effort:** low / S (one is a question)
 - **Seen:** About gives the list's name as `awesomeledlist.com`; that host reset the connection from here (one network, not conclusive). Every page loads Cloudflare Web Analytics (`static.cloudflareinsights.com/beacon.min.js` and `/cdn-cgi/rum`), the site's only third-party request, and no page says so.
 - **Fix:** confirm whether `awesomeledlist.com` should redirect or be removed from the copy; add one sentence on analytics to About.
-- **Partly fixed:** 2026-12-20, About has an Analytics section. `awesomeledlist.com` does answer, over plain HTTP only: OVH (registrar and DNS) forwards it to the old Google Sheet, and HTTPS resets. Registered 2020-10-22, expires 2027-10-22. Open: who holds the OVH account, so it can point to `https://awesomeled.xyz` instead.
+- **Partly fixed:** 2026-12-20, About has an Analytics section. `awesomeledlist.com` does answer, over plain HTTP only: OVH (registrar and DNS) forwards it to the old Google Sheet, and HTTPS resets. Registered 2020-10-22, expires 2027-10-22. Parked (Cameron, 2026-12-20): the contributor who holds it is keeping the forward for now; raise it again once the new site is finished.
 
 ### 39. Images have no width or height
 
