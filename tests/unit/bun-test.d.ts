@@ -7,7 +7,7 @@ declare module 'bun:test' {
   type TestBody = () => void | Promise<void>;
 
   export function describe(name: string, body: () => void): void;
-  export function test(name: string, body: TestBody): void;
+  export function test(name: string, body: TestBody, timeoutMs?: number): void;
   export const it: typeof test;
   export function beforeAll(body: TestBody): void;
   export function beforeEach(body: TestBody): void;

@@ -106,5 +106,6 @@ describe('ensureFullHistory on a real shallow clone', () => {
 
     expect(git(clone, 'rev-parse', '--is-shallow-repository')).toBe('false');
     expect(git(clone, 'rev-list', '--count', 'HEAD')).toBe('2');
-  });
+    // Real git processes: a busy CI runner can take longer than the default 5 s
+  }, 30_000);
 });
