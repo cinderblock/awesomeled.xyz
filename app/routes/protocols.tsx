@@ -14,6 +14,7 @@ import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { RainbowText } from '~/components/ui/RainbowText';
 import { pageMeta } from '~/lib/meta';
 import { DMX512, WS2811_V15, WS2812B_EARLY, WS2813B_V6 } from '~/lib/protocols/reference';
+import { REPO_BRANCH, REPO_URL } from '~/lib/site';
 import type { Route } from './+types/protocols';
 
 export function meta(_args: Route.MetaArgs) {
@@ -386,10 +387,7 @@ export default function Protocols() {
               Every pixel and pixel IC in this database, grouped by wire signal. Parts in one
               protocol are interchangeable once channel order and reset time are set; every
               datasheet quote lives in the{' '}
-              <a href="https://github.com/cinderblock/list.awesomeled.xyz/tree/master/plans/pixel-protocols">
-                research notes
-              </a>
-              .
+              <a href={`${REPO_URL}/tree/${REPO_BRANCH}/plans/pixel-protocols`}>research notes</a>.
             </p>
           </div>
           <SameChecker />

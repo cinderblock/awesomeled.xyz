@@ -36,7 +36,7 @@ import { entryImages, imageUrl, licenseUrl, type EntryImage } from '~/lib/images
 import { CopyLinkButton, EntryContribute } from '~/components/entry/EntryActions';
 import { ImageViewer } from '~/components/entry/ImageViewer';
 import { pageMeta, pageTitle } from '~/lib/meta';
-import { SITE_NAME } from '~/lib/site';
+import { entryHistoryUrl, SITE_NAME } from '~/lib/site';
 import { entrySeo } from '~/lib/seo.server';
 import { LinkRecord, UrlText } from '~/components/entry/LinkRecord';
 import { DatasheetEditions } from '~/components/entry/DatasheetEditions';
@@ -605,7 +605,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
             excludes bulk reshaping); links to the file's history */}
         <a
           className="entry-updated"
-          href={`https://github.com/cinderblock/list.awesomeled.xyz/commits/master/database/${category.id}/${entry.id}.yaml`}
+          href={entryHistoryUrl(category.id, entry.id)}
           target="_blank"
           rel="noopener noreferrer"
         >

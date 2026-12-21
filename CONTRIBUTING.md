@@ -19,8 +19,8 @@ Thank you for your interest in contributing! This guide covers how to add new en
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/list.awesomeled.xyz.git
-cd list.awesomeled.xyz
+git clone https://github.com/your-username/awesomeled.xyz.git
+cd awesomeled.xyz
 
 # Install dependencies
 bun install
@@ -655,7 +655,7 @@ Before submitting:
 
 ## Questions?
 
-- [Open an issue](https://github.com/cinderblock/list.awesomeled.xyz/issues/new/choose): there are forms for a correction, a missing product and a problem with the site
+- [Open an issue](https://github.com/cinderblock/awesomeled.xyz/issues/new/choose): there are forms for a correction, a missing product and a problem with the site
 - Check existing entries in the same category for examples
 - Review the JSON schemas in `database/_schema/` for field details
 

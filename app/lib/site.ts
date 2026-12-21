@@ -12,7 +12,7 @@ export const SITE_ORIGIN = 'https://awesomeled.xyz';
 export const SITE_DESCRIPTION =
   'A reviewed, searchable database of addressable LEDs, pixel controllers, and the parts that connect them.';
 
-export const REPO_SLUG = 'cinderblock/list.awesomeled.xyz';
+export const REPO_SLUG = 'cinderblock/awesomeled.xyz';
 export const REPO_BRANCH = 'master';
 export const REPO_URL = `https://github.com/${REPO_SLUG}`;
 

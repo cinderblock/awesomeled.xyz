@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { gotoReady } from './helpers';
 
-const REPO = 'https://github.com/cinderblock/list.awesomeled.xyz';
+const REPO = 'https://github.com/cinderblock/awesomeled.xyz';
 
 test.describe('Contributing', () => {
   test('an entry page ends with ways to fix it', async ({ page }) => {

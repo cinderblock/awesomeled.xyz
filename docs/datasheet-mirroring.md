@@ -136,7 +136,7 @@ dwarfs a few hundred PDFs, and Actions minutes are free on this public repo.
    → _Create Account API token_): permission _Object Read & Write_, scoped to
    the one bucket. It yields an Access Key ID and Secret Access Key. The token
    in use is named `awesomeled-list-datasheet-mirror`.
-3. **Repository secrets** ([Settings → Secrets and variables → Actions](https://github.com/cinderblock/list.awesomeled.xyz/settings/secrets/actions)):
+3. **Repository secrets** ([Settings → Secrets and variables → Actions](https://github.com/cinderblock/awesomeled.xyz/settings/secrets/actions)):
 
    | Secret                 | Value                   |
    | ---------------------- | ----------------------- |
@@ -147,7 +147,7 @@ dwarfs a few hundred PDFs, and Actions minutes are free on this public repo.
 
    and the **variable** `R2_PUBLIC_BASE_URL` = `https://assets.awesomeled.xyz`.
 
-4. **Bot PRs.** [Settings → Actions → General](https://github.com/cinderblock/list.awesomeled.xyz/settings/actions)
+4. **Bot PRs.** [Settings → Actions → General](https://github.com/cinderblock/awesomeled.xyz/settings/actions)
    → _Workflow permissions_ → enable _Allow GitHub Actions to create and approve
    pull requests_.
 5. **First run.** Actions → _Mirror datasheets to R2_ → _Run workflow_
