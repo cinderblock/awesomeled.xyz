@@ -1,79 +1,93 @@
+import { Ext } from '~/components/ui/Ext';
 import { RainbowText } from '~/components/ui/RainbowText';
-import { SITE_NAME } from '~/lib/site';
+import { REPO_BRANCH, REPO_URL, SHEET_URL, SITE_NAME, repoFileUrl } from '~/lib/site';
 
 export const lead = (
   <>
     <RainbowText>{SITE_NAME}</RainbowText> is a community-maintained reference for the addressable
-    LED ecosystem. Our goal is to help makers, installers, and enthusiasts find the right products
-    for their projects.
+    LED ecosystem. It helps makers, installers, and enthusiasts compare parts, check specs, and plan
+    builds.
   </>
 );
 
 ## What goes where
 
-The categories keep the definitions the original spreadsheet used for its tabs:
+The database is organized into 15 categories covering the signal path from pattern software to light, plus power, accessories, and commercial ecosystems. See the [system overview](/system-overview) for a diagram of how they connect:
 
-- **[Pattern Drivers](/pattern-drivers)**: high-level software that sends pattern data to controllers.
-- **[Controllers](/controllers)**: devices that generate the specific timings and packet formats needed to drive many addressable LEDs. A controller can usually hold and repeat at least one frame.
+- **[Pattern Drivers](/pattern-drivers)**: software and standalone players that create or play back patterns. Most send them to controllers; some run on the controller itself.
+- **[Controllers](/controllers)**: devices that generate the timings and packet formats needed to drive addressable LEDs. A controller can usually hold and repeat at least one frame.
 - **[Pixels](/pixels)**: addressable LEDs, the innovation that enabled this world of wonder.
-- **[Pixel ICs](/pixel-ics)**: the driver chip usually built into pixels, as a standalone part (no LEDs).
-- **[Pixel Decoders](/pixel-decoders)**: devices that aren't meant to drive pixels directly but speak the same data protocols pixels use.
-- **[Level Converters](/level-converters)**: memory-less devices that translate pixel data from another signal format.
-- **[Adapters](/adapters)**: hardware that connects (usually commodity) controller hardware to light strings and panels. An adapter usually can't hold a frame on its own; if it can, it's probably a controller.
+- **[Pixel ICs](/pixel-ics)**: the driver chip usually built into pixels, sold as a standalone component (no LEDs).
+- **[Pixel Decoders](/pixel-decoders)**: devices on a pixel data line that drive other loads (such as analog LEDs, relays, servos, or DMX) or isolate, switch, or test pixel signals.
+- **[Level Converters](/level-converters)**: memoryless devices that shift logic voltage levels (such as 3.3 V to 5 V) or translate pixel data between signal formats (such as differential RS-485).
+- **[Adapters](/adapters)**: hardware that connects a controller (often a commodity board) to light strings and panels. An adapter usually can't hold a frame on its own; if it can, it's probably a controller.
 - **[DIY MicroBoards](/microboards)**: microcontroller boards and single-board computers that can drive some pixel types directly, often paired with an adapter.
 - **[Connectors](/connectors)**: connectors commonly used in LED products.
-- **[Power Supplies](/power-supplies)**: supplies that turn mains into the low-voltage DC that pixels run on.
-- **[Fuses](/fuses)**: fuses, the holders they sit in, and fuse blocks that protect each power feed.
-- **[Wire](/wire)**: wire and cable for power feeds, one entry per gauge, with its resistance and current rating.
-- **[Drive Libraries](/drive-libraries)**: software that turns off-the-shelf or commodity hardware into a controller.
+- **[Power Supplies](/power-supplies)**: supplies that turn mains power into the low-voltage DC that pixels run on.
+- **[Fuses](/fuses)**: fuses, fuse holders, and fuse blocks that protect each power feed.
+- **[Wire](/wire)**: wire and cable for power feeds, one entry per product and gauge, with resistance and, where published, current rating.
+- **[Drive Libraries](/drive-libraries)**: software libraries that turn off-the-shelf microcontrollers or computers into controllers.
 - **[Diffusive Materials](/diffusive-materials)**: materials the community has tested as light diffusers.
-- **[Commercial Systems](/commercial-systems)**: complete systems that usually work only within their own ecosystem. Often built on the same common technologies, but "cleaned up", made easy to use, or sold as a service.
+- **[Commercial Systems](/commercial-systems)**: complete systems that usually work only within their own ecosystem. Often built on the same underlying technologies, but packaged as turnkey products or sold as a service.
 
-Not everything fits neatly. If something seems to need a new category, [open an issue](https://github.com/cinderblock/awesomeled.xyz/issues) so we can discuss it first.
+Not everything fits neatly. If something seems to need a new category, <Ext href={`${REPO_URL}/issues`}>open an issue</Ext> so we can discuss it first.
+
+Beyond the category tables, the site also includes a [System Designer](/designer) for checking compatibility and sizing power for a build, and a [Pixel Protocols](/protocols) guide explaining the wire signals those parts share.
 
 ## How reliable is the data?
 
-Most of this information was contributed by the community, and specs are often only as good as a datasheet's claims.
-Where a value has been checked against a source, the entry page shows that source and the date it was read, and every entry shows when it was last reviewed.
-Values without a source may be unverified: if you can confirm or correct one, please do.
+Most of this information comes from community contributions and manufacturer documentation, and published specs are often only as good as a datasheet's claims.
+
+Where a value has been verified against a source, the entry page shows that source and the date it was read.
+Where someone has measured a real part on a bench, the measured value appears alongside the datasheet spec.
+Most prices show where and when they were checked, and those of current products are flagged after a year.
+Every entry also shows when it was last reviewed.
+
+Values without a source may be unverified: if you can confirm or correct one, please [let us know](/contribute).
 
 ## History
 
-Cameron Tacklind started this project in November 2019 as a [Google Sheets document](https://docs.google.com/spreadsheets/d/10pHG7_VIVltyqJK1Y0T5g3Iq6YJV2MnhMp3UcAVB-GA) to organize information about LED controllers, pixels, and related products.
+Cameron Tacklind started this project in November 2019 as a <Ext href={SHEET_URL}>Google Sheets document</Ext> to organize information about LED controllers, pixels, and related products.
 With the help of communities like [LEDs ARE AWESOME](https://www.facebook.com/groups/LEDSAREAWESOME) on Facebook and [r/led](https://www.reddit.com/r/led/) and [r/WLED](https://www.reddit.com/r/WLED/) on Reddit, contributors filled it in and grew it to a dozen tabs, from controllers and pixels to connectors, diffusers, and commercial systems.
 The awesomeledlist.com name came from one of those contributors in 2020, in recognition of the group where the list started.
 
-As usage grew, Google Sheets's limitations and drawbacks became apparent: shared filters changed what everyone saw, accidental edits wiped columns, and there was no good way to review changes.
+As usage grew, Google Sheets hit its limits: shared filters changed what everyone saw, accidental edits wiped columns, and there was no good way to review changes.
 Cameron had long envisioned a dedicated website, but never found the time.
-In 2026, Claude built the initial version, and Cameron refined it into the first public version.
-
-## Downloads
-
-- [Database (CSV)](/database.csv.zip) - All categories as CSV files
-- [Database (YAML)](/database.yaml.zip) - Raw YAML source files
-- [Source Code](https://github.com/cinderblock/awesomeled.xyz/archive/refs/heads/master.zip) - Full repository
-- [GitHub Repository](https://github.com/cinderblock/awesomeled.xyz)
+In 2026, Claude built the initial site, and Cameron refined it for public release.
 
 ## Contributing
 
-All data is stored in human-readable YAML files on GitHub.
-If you'd like to add or update information, you can submit a pull request to the repository; see [CONTRIBUTING.md](https://github.com/cinderblock/awesomeled.xyz/blob/master/CONTRIBUTING.md) for the format.
-If you're unsure about a change, or think something is wrong but can't fix it yourself, [open an issue](https://github.com/cinderblock/awesomeled.xyz/issues).
+Every entry is a human-readable YAML file in the <Ext href={REPO_URL}>GitHub repository</Ext>, and changes go through reviewed pull requests before going live.
+
+See the [Contribute](/contribute) page for the quickest ways to report a mistake, suggest an edit, or add a new product. All three work in the browser with a GitHub account, no Git required.
+For local setup, image rules, and full schema details, see <Ext href={repoFileUrl('CONTRIBUTING.md')}>CONTRIBUTING.md</Ext>.
 
 House style, carried over from the spreadsheet: commas separate list items, periods are decimal separators, and we use the Oxford comma.
 
-## Disclaimer
+## Downloads
 
-Information is provided "as-is" with no guarantee of accuracy.
-Product specifications may change, and we recommend verifying details with manufacturers before making purchasing decisions.
+From any table's **Share & export** menu, copy the view for a spreadsheet or as Markdown, or download it as CSV, JSON, or YAML. You can also download the whole database:
+
+- [Database (CSV)](/database.csv.zip): all categories as CSV files.
+- [Database (YAML)](/database.yaml.zip): raw YAML source files.
+- <Ext href={`${REPO_URL}/archive/refs/heads/${REPO_BRANCH}.zip`}>Source code</Ext>: full repository
+  archive.
+- <Ext href={REPO_URL}>GitHub repository</Ext>: browse the code, data, and commit history.
 
 ## Analytics
 
 This site uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to measure traffic and page load times.
 Cloudflare says it doesn't use cookies or fingerprint visitors.
 
+## Disclaimer
+
+Information is provided "as-is" with no guarantee of accuracy.
+Product specifications and prices change; verify details with manufacturers or vendors before making purchasing or engineering decisions.
+
 ## License
 
-The database of this site is licensed under the ODbL 1.0 (Open Database License).
+- **Database** (`database/`): licensed under <Ext href={repoFileUrl('database/LICENSE')}>ODbL 1.0</Ext> (Open Database License).
+- **Website code**: licensed under <Ext href={repoFileUrl('LICENSE')}>AGPL 3.0</Ext> (GNU Affero General Public License).
+- **Product images**: not covered by either license. Each image belongs to the owner credited on its entry or is used under the license noted there.
 
-The website code is licensed under the AGPL 3.0 (Affero General Public License).
+If you are a rights holder and want content removed, please <Ext href={`${REPO_URL}/issues`}>open an issue</Ext>.
