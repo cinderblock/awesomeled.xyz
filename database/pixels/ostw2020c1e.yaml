@@ -18,6 +18,11 @@ datasheet:
   url: https://www.optosupply.com/uppic/202381987843.pdf # OptoSupply 'OSTW2020C1E, 2.2x2.0x0.85mm Intelligent Control RGB LED', English, maker host
   version: A.1.0
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/ostw2020c1e-ded7cd16.pdf
+    sha256: ded7cd160e310e8fa8ebb3ca053a724e5d2f75562d45e4942cbd27cc1257d0f4
+    retrieved: '2026-12-23'
+    source: https://www.optosupply.com/uppic/202381987843.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

@@ -20,6 +20,11 @@ datasheet:
   version: A/20
   language: en
   date: '2020-09-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/lc8805b-ff860a08.pdf
+    sha256: ff860a085e20b8e1a9d7b43cc07ea4e74f9ec714c4917dc8203ae570b15e3e61
+    retrieved: '2026-12-23'
+    source: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
   discrepancies:
     - "The English A/20 sheets carry text left over from the 5050 LC8812 sheet: the cover says '0.2W' and the pin table lists 1 GND, 2 DIN, 3 DOUT, 4 VDD, against the pin drawing on the same page (1 DIN, 2 VDD, 3 DOUT, 4 GND). The Chinese A/20 sheets say 0.1W and give the pin table that matches the drawing"
     - The English A/20 sheets give a quiescent current of 0.5mA, the Chinese A/20 sheets 0.3mA, and the 2018 rev 01 sheets 1mA

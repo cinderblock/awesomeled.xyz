@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
   language: en
   date: '2026-07-28'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-rsp-750-5-73161cbf.pdf
+    sha256: 73161cbf6b8d6425004d3eba155c43abfa10a3237fb0af2320b66dc249d70004
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
 efficiency: 82
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

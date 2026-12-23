@@ -4,6 +4,11 @@ notes: 4.0mm2 conductor acceptance. Screw Terminal! No soldering or crimping Als
 datasheet:
   url: https://www.hylec-apl.com/datasheet/4965/THB_387_A4A-Datasheet.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/teeplug-9a3c0dca.pdf
+    sha256: 9a3c0dcaef27cb35bac4a2308b00b566028700af007af86aca5a8d80381c7b3f
+    retrieved: '2026-12-23'
+    source: https://www.hylec-apl.com/datasheet/4965/THB_387_A4A-Datasheet.pdf
 images:
   - file: teeplug.webp
     source: https://www.hylec-apl.com/Weatherproof-Waterproof-Connectors-Range/TeePlug-and-Sockets/THB_387_A4A.html

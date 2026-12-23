@@ -15,6 +15,11 @@ data:
 datasheet:
   url: https://web.archive.org/web/20140630195315id_/http://www.neon-world.com:80/pdf/apa-rgb%20color%20led%20contorer(se).pdf # APA Electronic "APA101 RGB Full Color LED control IC", 5 scanned pages, no version or date printed; Wayback copy of the maker's file (neon-world.com now returns 404 for it)
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/apa101-c839fad4.pdf
+    sha256: c839fad41cf610f09789f2f86288709d21377fbf18d926d0b4e7f6ca48452c56
+    retrieved: '2026-12-23'
+    source: https://web.archive.org/web/20140630195315id_/http://www.neon-world.com:80/pdf/apa-rgb%20color%20led%20contorer(se).pdf
 electrical:
   supply_voltage: 5V
   supply_voltage_notes: 5.5 V maximum (absolute maximum 6 V); a built-in regulator puts 4.5 V on the VREG pad

@@ -24,6 +24,11 @@ datasheet:
   url: https://datasheet.lcsc.com/datasheet/pdf/94f025f5c4364a6d4bc3bf55239b6ade.pdf # Titan Micro TM1815B V1.2 (Chinese); LCSC's file for C5338670. Titan's own download (same V1.2 text) is served only with a titanmec.com Referer and isn't archived
   version: V1.2
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1815b-d632c02a.pdf
+    sha256: d632c02a9eea1a3544bbf5eef615776d198f754a63659517ed21f8633d455ec0
+    retrieved: '2026-12-23'
+    source: https://datasheet.lcsc.com/datasheet/pdf/94f025f5c4364a6d4bc3bf55239b6ade.pdf
   sources:
     - url: https://www.lcsc.com/datasheet/C5338670.pdf
       host: distributor

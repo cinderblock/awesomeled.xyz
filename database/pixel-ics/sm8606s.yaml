@@ -21,6 +21,11 @@ datasheet:
   url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf # Sunmoon SM8606S product brief, English ZIZZWZAV1.0 (1 page; full datasheet not public)
   version: ZIZZWZAV1.0
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm8606s-4abf5de8.pdf
+    sha256: 4abf5de8224e0ce27596ace891f3fa94e06d0f08d5f8c09d8d72fd01dbdfb33c
+    retrieved: '2026-12-23'
+    source: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
   editions:
     - url: https://www.chinaasic.com/websiteManage/product/202504251340512564.pdf
       version: ZIZZWZAV1.0

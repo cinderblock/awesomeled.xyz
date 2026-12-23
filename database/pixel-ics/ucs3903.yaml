@@ -17,6 +17,11 @@ datasheet:
   version: V2.0
   language: zh-CN
   date: '2012-09-15'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs3903-a0585e50.pdf
+    sha256: a0585e50bd578331dcc9e5b30088ce5b74b97d0dc0e3486b7a753704fd4f9059
+    retrieved: '2026-12-23'
+    source: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: Rated port withstand voltage; 30V absolute maximum

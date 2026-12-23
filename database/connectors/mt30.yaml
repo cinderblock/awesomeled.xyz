@@ -7,6 +7,11 @@ datasheet:
   language:
     - zh-CN
     - en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/mt30-0713ea95.pdf
+    sha256: 0713ea95380961234d56004f232a79d3b4ce7ad63845e7fa205b620713adc063
+    retrieved: '2026-12-23'
+    source: https://www.china-amass.net/uploads/105.MT30-M-SPEC-2025V0.pdf
 images:
   - file: mt30.webp
     source: https://www.china-amass.net/mt30-m-product/

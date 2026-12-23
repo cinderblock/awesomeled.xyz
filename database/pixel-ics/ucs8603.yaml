@@ -19,6 +19,11 @@ data:
 datasheet:
   url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf # 'Intelligent defective pixel resumable data transfer series - 3-channel 65536-level grayscale LED Driver IC UCS8603' (English, 12 pages, maker logo and imprint, no version or date); copy on the LED-strip vendor suntechlite.com, maker (szucs.cn) hosts no PDFs
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs8603-59d629e0.pdf
+    sha256: 59d629e0ff02e52885524aad61b566a52893b5465569d51c52021d4963c2cd31
+    retrieved: '2026-12-23'
+    source: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
 electrical:
   output_voltage: 28V
   output_voltage_notes: Output port withstand voltage; 30V in the limit table

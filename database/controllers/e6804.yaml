@@ -45,6 +45,11 @@ datasheet:
   url: https://sandevices.com/wp-content/uploads/2017/11/E6804_Operating_Manual.pdf # user manual; has a Specifications section
   language: en
   date: '2013-05-19'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/e6804-a223cfc3.pdf
+    sha256: a223cfc393014bc14002e789e97ea6cba57c6709ff6ae73d4686184fc441790b
+    retrieved: '2026-12-23'
+    source: https://sandevices.com/wp-content/uploads/2017/11/E6804_Operating_Manual.pdf
 images:
   - file: e6804.webp
     source: https://sandevices.com/product/e6804-pixel-controller-assembled-tested/

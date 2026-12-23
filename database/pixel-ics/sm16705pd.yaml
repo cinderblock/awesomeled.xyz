@@ -16,6 +16,11 @@ datasheet:
   url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf # Sunmoon SM16705PD product brief, English IBSSZZV1.0 (1 page; full datasheet not public)
   version: IBSSZZV1.0
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16705pd-e19675c2.pdf
+    sha256: e19675c2c2d825cd56a4f5016f642287d4e11a57b2631a4dc7a83b9b9cd9cacf
+    retrieved: '2026-12-23'
+    source: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
   editions:
     - url: https://www.chinaasic.com/websiteManage/product/202504020942262564.pdf
       version: IBSSZZV1.0

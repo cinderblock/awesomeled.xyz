@@ -20,6 +20,11 @@ conductors: 2
 datasheet:
   url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/wire/ancor-marine-grade-duplex-cable-12-2-f308d4af.pdf
+    sha256: f308d4af39ae6bfc70285cbcc3b1adcdc43438a8416676db5640a4a784de5e12
+    retrieved: '2026-12-23'
+    source: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
 electrical:
   resistance: 5.741mΩ
   resistance_notes: 'Listed as 1.75 Ω per 1000 ft; the chart gives no temperature'

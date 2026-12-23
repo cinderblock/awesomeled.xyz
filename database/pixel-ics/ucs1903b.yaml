@@ -17,6 +17,11 @@ datasheet:
   version: V2.2
   language: zh-CN
   date: '2012-03-25'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs1903b-b5c9ffb3.pdf
+    sha256: b5c9ffb3d64749d8a945e0e7cde5231c6843734050d0b55ef03a947674d683a7
+    retrieved: '2026-12-23'
+    source: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: Rated port withstand voltage in the VER2.2 datasheet, 30V absolute maximum; the maker's product table now lists 18V

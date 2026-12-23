@@ -30,6 +30,11 @@ datasheet:
   url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf # Genesis Systech GS8303D, Version 0.4 (English, 23 pages); SuntechLite copy, the maker's site hosts no PDFs
   version: V0.4
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/gs8303d-9b0cee3f.pdf
+    sha256: 9b0cee3f57ec1809e7c8e6a69b5854e894fe6c42165aa345f3bd0d15cfebf4d7
+    retrieved: '2026-12-23'
+    source: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
   discrepancies:
     - "The maker's site product table lists 7.5-30 V operating voltage and 3.8-22.7 mA channel current; this datasheet gives 3.8-30 V and 1.5-24.6 mA"
     - 'The data-format page (page 13) is still footed Version 0.3; the rest of the document is Version 0.4'

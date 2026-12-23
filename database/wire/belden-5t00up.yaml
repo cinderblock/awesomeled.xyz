@@ -21,6 +21,11 @@ datasheet:
   version: Rev 0.629
   language: en
   date: '2026-01-15'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/wire/belden-5t00up-ae501d99.pdf
+    sha256: ae501d993035247f88f122aa9656fb0c9e2928fd4bbd799a6266697896eea9dd
+    retrieved: '2026-12-23'
+    source: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
 electrical:
   resistance: 3.38mΩ
   resistance_notes: 'Listed as 1.03 Ω/1000ft (3.38 Ω/km), nominal; the datasheet gives no temperature'

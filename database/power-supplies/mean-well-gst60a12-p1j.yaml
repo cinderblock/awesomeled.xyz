@@ -20,6 +20,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
   language: en
   date: '2026-04-03'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-gst60a12-p1j-7feee0cf.pdf
+    sha256: 7feee0cf68d1bebf76d391f94abea327496ba0fa186541e239139dcfd4ffcbb0
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
 efficiency: 89.5
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

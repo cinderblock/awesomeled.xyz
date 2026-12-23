@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
   language: en
   date: '2025-09-12'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-lrs-350-24-ac3e7b8d.pdf
+    sha256: ac3e7b8d27dcd72277b6bdbb208586a2343a635edf1ff578fffd131a31713f6f
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
 efficiency: 88
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

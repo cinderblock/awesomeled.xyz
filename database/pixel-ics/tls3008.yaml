@@ -14,6 +14,11 @@ datasheet:
   url: https://datasheet4u.com/pdf/905219/TLS3008.pdf # Teralane "TLS3008 三通道LED恒流驱动芯片" V1.0, 10 pages, Chinese, no date printed; copy on the aggregator Datasheet4U, no maker-hosted file found
   version: V1.0
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tls3008-d6a12663.pdf
+    sha256: d6a12663d611500b4e5d3809b429a1bb04e033b3d8d95ada46bbc1ef770714e0
+    retrieved: '2026-12-23'
+    source: https://datasheet4u.com/pdf/905219/TLS3008.pdf
 electrical:
   output_voltage: 6V
   supply_voltage: 3-6V

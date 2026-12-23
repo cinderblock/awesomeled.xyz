@@ -23,6 +23,11 @@ datasheet:
   url: https://www.chinaasic.com/websiteManage/product/202504011628422564.pdf # Sunmoon SM16825E product brief, English IBSSZIV1.1 (page 1 of the datasheet; chinaasic.com)
   version: IBSSZIV1.1
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16825e-e87254a9.pdf
+    sha256: e87254a927c70c61ae9a41c9cb6ceb65a7bf790d6bd826334ad6731fc9a08cd9
+    retrieved: '2026-12-23'
+    source: https://www.chinaasic.com/websiteManage/product/202504011628422564.pdf
   editions:
     - url: https://www.lcsc.com/datasheet/C54300420.pdf
       host: distributor

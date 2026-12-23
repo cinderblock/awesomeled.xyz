@@ -16,6 +16,11 @@ data:
 datasheet:
   url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf # 'UCS7009 说明书' (5 pages, no version or date, maker not named); copy on the distributor icdemi.com (深圳市通络科技), which adds its own header; maker (szucs.cn) hosts no PDFs
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs7009-d0b0f9c2.pdf
+    sha256: d0b0f9c2dbc21d1d8063ec68174ec7721408d21746c563481a041ffbdd29f1d4
+    retrieved: '2026-12-23'
+    source: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
 electrical:
   output_voltage: 40V
   output_voltage_notes: Highest withstand voltage of the outputs; the LED supply is specified at 5-35V

@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
   language: en
   date: '2026-02-04'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-hlg-320h-24a-76d41e6d.pdf
+    sha256: 76d41e6d3f9ba586fe62ef4b9fce3abbc91db7596afb017f48410e2d0be12275
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
 efficiency: 94
 efficiency_notes: Typical, at 230 V AC input and rated current; 94.5% at 277 V AC
 environment:

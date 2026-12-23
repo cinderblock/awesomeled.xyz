@@ -44,6 +44,11 @@ datasheet:
   version: Rev 5
   language: pt
   date: '2019-07-30'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/pixelbox-f08ad698.pdf
+    sha256: f08ad698d5ade8d4e9160258a6903eeabd3b600a3a3e96b165b31c0821757dfd
+    retrieved: '2026-12-23'
+    source: https://www.lumikit.com.br/help.br/LumikitPixelBOXDMX(br).pdf
 images:
   - file: pixelbox.webp
     source: https://lumikit.com.br/pixelbox

@@ -33,6 +33,11 @@ datasheet:
     - zh-CN
     - en
   date: '2025-11-20'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk6112-e9b7619c.pdf
+    sha256: e9b7619c3d1b812d0466dcdd0af1ffd190592f144d0ffcec274e7c3ae46e1f9b
+    retrieved: '2026-12-23'
+    source: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 3.7-5.5V

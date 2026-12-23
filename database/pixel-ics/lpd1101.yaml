@@ -14,6 +14,12 @@ data:
 datasheet:
   url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf # 千彩科技 (QIANCAI ELECTRONICS) 'LPD1101 3路恒流LED全彩驱动器 数据手册', product specification 200908, Chinese, 9 pages; a member upload on the dzsc.com parts marketplace, no maker-hosted copy was found
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/lpd1101-ce27dc14.pdf
+    sha256: ce27dc145def10fd1b0a8c956d3df2cd744f2f57b4e9350d1ef2253d212ad5ff
+    retrieved: '2026-12-23'
+    source: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    fetched_from: https://web.archive.org/web/20190713042104id_/http://www.dzsc.com:80/uploadfile/company/123460/2010118175536963.pdf
   sources:
     - url: https://web.archive.org/web/20190713042104id_/http://www.dzsc.com:80/uploadfile/company/123460/2010118175536963.pdf
       host: distributor

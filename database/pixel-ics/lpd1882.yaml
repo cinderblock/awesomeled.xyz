@@ -16,6 +16,11 @@ data:
   backup_line: false
 datasheet:
   url: https://datasheet4u.com/pdf/905216/LPD1882.pdf # ColorWay 'LPD1882 数据应用手册' (Chinese, 11 pages, footer 'Application Note for LPD Series Products, WWW.LED2000.COM'); datasheet4u copy, the maker's site offered it as a .rar download
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/lpd1882-7c98ce68.pdf
+    sha256: 7c98ce683be4920030b46f5c103a1467de7f64d7e55127db752ef5b2b518edc3
+    retrieved: '2026-12-23'
+    source: https://datasheet4u.com/pdf/905216/LPD1882.pdf
   sources:
     - url: https://web.archive.org/web/20131001115927id_/http://led2000.com/UploadFiles/201222514112972.rar
       host: manufacturer
