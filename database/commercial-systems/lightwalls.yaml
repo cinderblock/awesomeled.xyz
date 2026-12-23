@@ -26,8 +26,8 @@ pricing:
         amount: 550
         currency: GBP
       source:
-        notes: Last list price, ex VAT (from an Oct 2020 Wayback capture; the product page now 404s and the store no longer lists it, re-checked 2026-12-04). Kit included a ProtoPixel Wi-Fi controller, PSU and flight case; no longer sold.
-        retrieved: '2026-12-04'
+        notes: Last list price, ex VAT (from an Oct 2020 Wayback capture; on 2026-12-04 the product page returned 404 and the store no longer listed it). Kit included a ProtoPixel Wi-Fi controller, PSU and flight case; no longer sold.
+        retrieved: '2020-10-30'
         url: https://web.archive.org/web/20201030185350/https://www.lightwalls.co.uk/product/starter-kit-protopixel-and-lightwalls/
         vendor: Light Walls
     - item: Matrix 5x5 RGBW 16-bit tile

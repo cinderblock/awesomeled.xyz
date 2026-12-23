@@ -38,10 +38,10 @@ platforms:
 pricing:
   price: €149
   source:
-    retrieved: '2026-12-04'
+    retrieved: '2020-08-08'
     url: https://web.archive.org/web/20200808024716/https://www.protopixel.io/pricing
     vendor: ProtoPixel
-    notes: 'last published price: ProtoPixel Create "€ 149 Per Month" (Aug 2020 capture); re-checked 2026-12-04: protopixel.io/pricing now redirects to a product overview and the renamed Mapping Tool has no public price'
+    notes: 'last published price: ProtoPixel Create "€ 149 Per Month" (Aug 2020 capture); on 2026-12-04 protopixel.io/pricing redirected to a product overview and the renamed Mapping Tool has no public price'
   demo:
     available: Trial + watermark
   license_type: subscription (price is per month)
