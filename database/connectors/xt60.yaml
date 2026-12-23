@@ -1,10 +1,6 @@
-name: XT60/90
+name: XT60
 creator: Amass
-notes: 'Also XT30 and XT90 sizes (Amass rates XT30 20A, XT60 35A, XT90 45A). Standard connector for LiPo batteries in RC; widely cloned, some poor quality versions around. Dimensions: http://cdn.sparkfun.com/datasheets/Prototyping/xt60.pdf'
-aliases:
-  - XT30
-  - XT60
-  - XT90
+notes: 'The 35 A size of the XT series. Standard connector for LiPo batteries in RC; widely cloned, some poor quality versions around. Dimensions: http://cdn.sparkfun.com/datasheets/Prototyping/xt60.pdf'
 datasheet:
   url: https://www.china-amass.net/uploads/57.XT60-F-SPEC-2025V0.pdf
   version: 2025V0
@@ -17,7 +13,7 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.china-amass.net/uploads/57.XT60-F-SPEC-2025V0.pdf
 images:
-  - file: xt60-90.webp
+  - file: xt60.webp
     source: https://www.china-amass.net/xt60-f-product/
     credit: Amass
 links:
@@ -25,13 +21,13 @@ links:
 mechanical:
   outline: Rectangular
   contact_type: Pins
-  pitch: 10mm
+  pitch: 7.2mm
   min_pins: 2
   max_pins: 2
   rows: 1
   gendered: true
   locking: Friction
-  panel_mount: false
+  panel_mount: true
   wire_to_wire: true
   pcb_mount: PTH
   board_fingers: false
@@ -52,47 +48,41 @@ price_source:
   url: https://www.lcsc.com/product-detail/C5334533.html
   vendor: LCSC
 ratings:
-  max_current: 45A # XT90
-  max_current_notes: XT90 45A (10 AWG), XT60 35A (12 AWG), XT30 20A (16 AWG), at ≤85 K temperature rise
-  max_voltage: 150V
-  max_voltage_notes: XT90 150V DC; XT30 and XT60 80V DC
+  max_current: 35A
+  max_current_notes: 12 AWG, at ≤85 K temperature rise
+  max_voltage: 80V
   ip_rating: false
 sources:
-  aliases:
-    url: https://connectorsupplier.com/meet-the-connector-xt-connectors/
-    retrieved: '2026-11-18'
-    notes: XT30 is already mentioned in the entry's notes; XT150 left out (not mentioned by the entry).
   creator:
     url: https://www.china-amass.net/about-us/
     retrieved: '2026-11-18'
     notes: The first self-developed high current connector XT60 came out, with a sales volume of more than 1million pairs that year.
+  mechanical.panel_mount:
+    url: https://www.china-amass.net/xt60e-m-product/
+    retrieved: '2026-12-22'
+    notes: XT60E-M, the version with a mounting flange
+  mechanical.pitch:
+    url: https://www.china-amass.net/uploads/34.XT60PW-M30-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: 7.2 mm between the contacts in the XT60PW-M30 drawing
   ratings.max_current:
-    url: https://www.china-amass.net/uploads/XT90PW-M-SPEC.pdf
-    retrieved: '2026-11-18'
-    notes: Rated Current 45A (85K)
-  ratings.max_current_notes:
     url: https://www.china-amass.net/xt60h-m-product/
     retrieved: '2026-11-18'
     notes: 35A (12AWG△≤85K)
-  notes:
-    url: https://www.china-amass.net/xt30u-m-product/
-    retrieved: '2026-11-18'
-    notes: 20A (16AWG△≤85K)
+  ratings.max_voltage:
+    url: https://www.china-amass.net/uploads/107.XT60H-M-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: Rated voltage 80V DC
   year_introduced:
     url: https://www.china-amass.net/about-us/
     retrieved: '2026-11-18'
     notes: The first self-developed high current connector XT60 came out, with a sales volume of more than 1million pairs that year.
-  ratings.max_voltage:
-    url: https://www.china-amass.net/mt60-m-product/
-    retrieved: '2026-11-18'
-    notes: 'Amass spec sheets: XT30U-M, XT60H-M and XT60-F "80V DC"; XT90 "150V DC" (spec sheet Ver. 2026V0E)'
 termination:
   solder: true
   screw_terminal: false
   crimp: false
   idc: false
-  smallest_gauge: 22
-  largest_gauge: 10
+  largest_gauge: 12
 wiring:
   convention: Female source, shrouded male load
   colors: Yellow, black

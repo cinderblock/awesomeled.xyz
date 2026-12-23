@@ -101,6 +101,11 @@ export const ALIASES: Record<string, Record<string, string>> = {
     // Named for Ebyte's module now (database review)
     'Ebyte NRF 52840': 'microboards/ebyte-nrf-52840',
   },
+  Connectors: {
+    // Split into one entry per size; the rows' links are the XT60 and MT60
+    'XT60/90': 'connectors/xt60',
+    'MT30/60': 'connectors/mt60',
+  },
   'Drive Libraries': {
     // Renamed to what its maker calls it now (database review)
     'ArtNet to TMP2 Convertor': 'drive-libraries/artnet-to-tmp2-convertor',

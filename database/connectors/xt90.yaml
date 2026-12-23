@@ -1,0 +1,81 @@
+name: XT90
+creator: Amass
+notes: The 45 A size of the XT series
+datasheet:
+  url: https://www.china-amass.net/uploads/24.XT90H-M-SPEC-2025V0.pdf
+  version: 2025V0
+  language:
+    - zh-CN
+    - en
+images:
+  - file: xt90.webp
+    source: https://www.china-amass.net/xt90h-m-product/
+    credit: Amass
+links:
+  product: https://www.china-amass.net/xt90h-m-product/
+mechanical:
+  outline: Rectangular
+  contact_type: Pins
+  pitch: 10.9mm
+  min_pins: 2
+  max_pins: 2
+  rows: 1
+  gendered: true
+  locking: Friction
+  panel_mount: true
+  wire_to_wire: true
+  pcb_mount: PTH
+  board_fingers: false
+price:
+  - qty: 1
+    price: 0.6649
+    sku: XT90H-M
+  - qty: 10
+    price: 0.6272
+    sku: XT90H-M
+  - qty: 200
+    price: 0.5319
+    sku: XT90H-M
+  - qty: 1000
+    price: 0.5122
+    sku: XT90H-M
+price_source:
+  notes: One Amass XT90H male plug with housing (solder); the mating female XT90H-F is sold separately.
+  part: C3040683
+  retrieved: '2026-12-22'
+  url: https://www.lcsc.com/product-detail/C3040683.html
+  vendor: LCSC
+ratings:
+  max_current: 45A
+  max_current_notes: 10 AWG, at ≤85 K temperature rise
+  max_voltage: 150V
+  ip_rating: false
+related:
+  - type: variant
+    ref: connectors/xt60
+    notes: The 35 A size
+sources:
+  mechanical.panel_mount:
+    url: https://www.china-amass.net/uploads/80.XT90E-M-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: XT90E-M, with a two-screw flange and a panel cut-out drawing
+  mechanical.pitch:
+    url: https://www.china-amass.net/uploads/XT90PW-M-SPEC.pdf
+    retrieved: '2026-12-22'
+    notes: 10.9 mm between the contacts in the XT90PW-M drawing
+  ratings.max_current:
+    url: https://www.china-amass.net/uploads/24.XT90H-M-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: 45A (10AWG△≤85K)
+  ratings.max_voltage:
+    url: https://www.china-amass.net/uploads/24.XT90H-M-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: Rated voltage 150V DC
+termination:
+  solder: true
+  screw_terminal: false
+  crimp: false
+  idc: false
+  largest_gauge: 10
+wiring:
+  colors: Yellow, black

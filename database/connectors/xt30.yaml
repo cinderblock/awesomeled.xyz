@@ -1,0 +1,76 @@
+name: XT30
+creator: Amass
+notes: The 20 A size of the XT series, common on small LiPo batteries
+datasheet:
+  url: https://www.china-amass.net/uploads/94.XT30U-M-SPEC-2025V0.pdf
+  version: 2025V0
+  language:
+    - zh-CN
+    - en
+images:
+  - file: xt30.webp
+    source: https://www.china-amass.net/xt30u-f-product/
+    credit: Amass
+links:
+  product: https://www.china-amass.net/xt30u-m-product/
+mechanical:
+  outline: Rectangular
+  contact_type: Pins
+  pitch: 5mm
+  min_pins: 2
+  max_pins: 2
+  rows: 1
+  gendered: true
+  locking: Friction
+  wire_to_wire: true
+  pcb_mount: PTH
+  board_fingers: false
+price:
+  - qty: 5
+    price: 0.231
+    sku: XT30U-M
+  - qty: 50
+    price: 0.2156
+    sku: XT30U-M
+  - qty: 1000
+    price: 0.1772
+    sku: XT30U-M
+  - qty: 5000
+    price: 0.1695
+    sku: XT30U-M
+price_source:
+  notes: One Amass XT30U male plug (solder); the mating female XT30U-F is sold separately. Minimum order 5.
+  part: C99101
+  retrieved: '2026-12-22'
+  url: https://www.lcsc.com/product-detail/C99101.html
+  vendor: LCSC
+ratings:
+  max_current: 20A
+  max_current_notes: 16 AWG, at ≤85 K temperature rise
+  max_voltage: 80V
+  ip_rating: false
+related:
+  - type: variant
+    ref: connectors/xt60
+    notes: The 35 A size
+sources:
+  mechanical.pitch:
+    url: https://www.china-amass.net/uploads/32.XT30PW-M30-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: 5.0 mm between the contacts in the XT30PW-M30 board layout
+  ratings.max_current:
+    url: https://www.china-amass.net/uploads/94.XT30U-M-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: 20A (16AWG△≤85K)
+  ratings.max_voltage:
+    url: https://www.china-amass.net/uploads/94.XT30U-M-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: Rated voltage 80V DC
+termination:
+  solder: true
+  screw_terminal: false
+  crimp: false
+  idc: false
+  largest_gauge: 16
+wiring:
+  colors: Yellow, black

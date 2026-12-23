@@ -1542,6 +1542,18 @@
 'Connectors | PowerPole 15/45 | Link':
   - value: 'https://www.andersonpower.com/us/en/resources/PowerPoleResourcesPage.html'
     reason: 'Old URL; it redirects to the page YAML links'
+'Connectors | MT30/60 | Smallest Guage':
+  - value: '20'
+    reason: 'Row covered two sizes, now separate entries; Amass publishes only the gauge each is rated at'
+'Connectors | XT60/90 | Smallest Guage':
+  - value: '22'
+    reason: 'Row covered three sizes, now separate entries; Amass publishes only the gauge each is rated at'
+'Connectors | XT60/90 | Largest Guage':
+  - value: '10'
+    reason: 'That is the XT90, now its own entry; the XT60 is rated at 12 AWG'
+'Connectors | XT60/90 | Notes':
+  - value: 'Also XT30, 30A  & XT90 ,90A , Standard connector for LiPo batteries in RC, generic connector, some poor quality versions around dimensions http://cdn.sparkfun.com/datasheets/Prototyping/xt60.pdf'
+    reason: 'XT30 and XT90 are now their own entries, with the ratings Amass publishes'
 'Connectors | XT60/90 | Link':
   - value: 'https://www.sparkfun.com/products/10474'
     reason: 'Old URL; it redirects to the page YAML links'

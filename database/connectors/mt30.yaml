@@ -1,0 +1,50 @@
+name: MT30
+creator: Amass
+notes: The 3-pin counterpart of the XT30, common on small brushless motors
+datasheet:
+  url: https://www.china-amass.net/uploads/105.MT30-M-SPEC-2025V0.pdf
+  version: 2025V0
+  language:
+    - zh-CN
+    - en
+images:
+  - file: mt30.webp
+    source: https://www.china-amass.net/mt30-m-product/
+    credit: Amass
+links:
+  product: https://www.china-amass.net/mt30-m-product/
+mechanical:
+  outline: Triangular
+  contact_type: Pins
+  min_pins: 3
+  max_pins: 3
+  gendered: true
+  locking: Friction
+  wire_to_wire: true
+  board_fingers: false
+ratings:
+  max_current: 20A
+  max_current_notes: 16 AWG, at ≤85 K temperature rise
+  max_voltage: 80V
+  ip_rating: false
+related:
+  - type: variant
+    ref: connectors/mt60
+    notes: The 35 A size
+sources:
+  ratings.max_current:
+    url: https://www.china-amass.net/uploads/105.MT30-M-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: 20A (16AWG△≤85K)
+  ratings.max_voltage:
+    url: https://www.china-amass.net/uploads/105.MT30-M-SPEC-2025V0.pdf
+    retrieved: '2026-12-22'
+    notes: Rated voltage 80V DC
+termination:
+  solder: true
+  screw_terminal: false
+  crimp: false
+  idc: false
+  largest_gauge: 16
+wiring:
+  colors: Yellow, black

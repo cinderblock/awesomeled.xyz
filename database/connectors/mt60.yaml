@@ -1,9 +1,6 @@
-name: MT30/60
+name: MT60
 creator: Amass
-notes: 3 Pin XT 60
-aliases:
-  - MT30
-  - MT60
+notes: The 3-pin counterpart of the XT60, common on brushless motors
 datasheet:
   url: https://www.china-amass.net/uploads/130.MT60-F-SPEC-2025V0.pdf
   version: 2025V0
@@ -16,7 +13,7 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.china-amass.net/uploads/130.MT60-F-SPEC-2025V0.pdf
 images:
-  - file: mt30-60.webp
+  - file: mt60.webp
     source: https://www.china-amass.net/mt60-f-product/
     credit: Amass
 links:
@@ -45,26 +42,22 @@ price:
 price_source:
   notes: One Amass MT60 3-pin male plug (solder cup); the mating female MT60-F is sold separately.
   part: C99176
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-22'
   url: https://www.lcsc.com/product-detail/C99176.html
   vendor: LCSC
 ratings:
-  max_current: 35A # MT60
+  max_current: 35A
   max_voltage: 80V
   ip_rating: IP20-IP65
-  max_current_notes: MT60 35A (12 AWG), MT30 20A (16 AWG), at ≤85 K temperature rise
+  max_current_notes: 12 AWG, at ≤85 K temperature rise
 related:
   - type: related
-    ref: connectors/xt60-90
+    ref: connectors/xt60
     notes: 'Same maker: Amass files its 3-pole MT60 motor connector under its XT Series'
     source:
       url: https://www.china-amass.net/mt60-m-product/
       retrieved: '2026-11-18'
 sources:
-  aliases:
-    url: https://www.china-amass.net/3pin/
-    retrieved: '2026-11-18'
-    notes: Amass 3PIN category lists MT30-M, MT30-F, MT60-M, MT60-F.
   creator:
     url: https://www.china-amass.net/mt60-m-product/
     retrieved: '2026-11-18'
@@ -73,10 +66,6 @@ sources:
     url: https://www.china-amass.net/mt60-m-product/
     retrieved: '2026-11-18'
     notes: 35A (12AWG△≤85K)
-  ratings.max_current_notes:
-    url: https://www.china-amass.net/mt30-m-product/
-    retrieved: '2026-11-18'
-    notes: 20A (16AWG△≤85K)
   ratings.max_voltage:
     url: https://www.china-amass.net/mt60-m-product/
     retrieved: '2026-11-18'
@@ -90,7 +79,6 @@ termination:
   screw_terminal: false
   crimp: false
   idc: false
-  smallest_gauge: 20
   largest_gauge: 12
 wiring:
   colors: Yellow or Black

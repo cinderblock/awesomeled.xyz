@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects: addresses of entries that were split or renamed
+/connectors/xt60-90 /connectors/xt60/ 301
+/connectors/xt60-90/ /connectors/xt60/ 301
+/connectors/mt30-60 /connectors/mt60/ 301
+/connectors/mt30-60/ /connectors/mt60/ 301
