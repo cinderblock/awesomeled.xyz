@@ -53,7 +53,7 @@ ratings:
 related:
   - type: variant
     ref: connectors/xt60
-    notes: The 35 A size
+    notes: 45 A (XT90) and 35 A (XT60) sizes of the same series
 sources:
   mechanical.panel_mount:
     url: https://www.china-amass.net/uploads/80.XT90E-M-SPEC-2025V0.pdf

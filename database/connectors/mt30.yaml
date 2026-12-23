@@ -30,7 +30,7 @@ ratings:
 related:
   - type: variant
     ref: connectors/mt60
-    notes: The 35 A size
+    notes: 20 A (MT30) and 35 A (MT60) sizes of the same series
 sources:
   ratings.max_current:
     url: https://www.china-amass.net/uploads/105.MT30-M-SPEC-2025V0.pdf

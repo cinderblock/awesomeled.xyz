@@ -52,7 +52,7 @@ ratings:
 related:
   - type: variant
     ref: connectors/xt60
-    notes: The 35 A size
+    notes: 20 A (XT30) and 35 A (XT60) sizes of the same series
 sources:
   mechanical.pitch:
     url: https://www.china-amass.net/uploads/32.XT30PW-M30-SPEC-2025V0.pdf
