@@ -50,4 +50,4 @@ The entry describes one of the versions, and the other has a different name, chi
 - [x] Falcon and Kulp re-priced per option at the source (reviewing commit)
 - [x] XT30, XT60, XT90, MT30, MT60 split
 - [x] Docs, checks, Gemini review
-- [ ] Push, deploy verified
+- [x] Push, deploy verified
