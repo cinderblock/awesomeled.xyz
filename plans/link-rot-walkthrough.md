@@ -6,7 +6,8 @@ CI run: https://github.com/cinderblock/list.awesomeled.xyz/actions/runs/47283449
 ## Done
 
 - Dead (2): fastled-esp8266-web-server source URL moved under `esp8266-fastled-webserver/` (fixed, configs re-read); hls got a `dead_links` entry for the `www` host.
-- Stale prices (2): lightwalls (starter kit page 404, gone from store) and protopixel-create (pricing page redirects, no public price); last published prices kept, dates bumped. `check-links --prices` now 0 stale.
+- Stale prices (2): lightwalls (starter kit page 404, gone from store) and protopixel-create (pricing page redirects, no public price); last published prices kept. The date bump in f262db4b was wrong (CONTRIBUTING: bump `retrieved` only when the price is re-confirmed) and showed 2020 prices as current; 90042580 restored the 2020 dates, so both show as stale again until question 6 is settled.
+- Review (2026-12-22): dead and back fixes hold. The CHECK buckets came from curl only: counts are approximate, bucket A was not checked in a browser, and newstar-ledstrip's 500 is a server error, not bot-walling. The connectors thread is splitting mt30-60 and xt60-90, which moves the flyingtech link in bucket B.
 - Back (2): both false alarms, `dead_links` entries stay. solderlab.de still serves a placeholder ("test"); Amazon returns 404 to a browser UA (the checker's UA gets a soft 200).
 
 ## Check (131 reports, 117 unique URLs): proposed buckets
@@ -23,3 +24,4 @@ CI run: https://github.com/cinderblock/list.awesomeled.xyz/actions/runs/47283449
 3. C: leave? (recommend: yes)
 4. D: let me verify in Chrome and report? (recommend: yes)
 5. ~~Push to origin?~~ Cameron (2026-12-10): push master without asking, now in CLAUDE.md. Pushed as `ac3840f0`.
+6. Archived prices on active entries (protopixel-create, lightwalls starter kit): set ProtoPixel's price to `contact` with the 2020 figure in the notes, and drop the Light Walls kit example? (recommend: yes)
