@@ -52,9 +52,18 @@ images:
   - file: quinled-dig-quad.webp
     source: https://shop.allnetchina.cn/products/quinled-dig-quad-v4-digital-led-controller
     credit: ALLNET China
-price: 42.49
+price:
+  - name: Board antenna
+    price: 42.49
+    form: bare-board
+  - name: External antenna
+    price: 44.49
+    form: bare-board
+  - name: Ethernet
+    price: 49.99
+    form: bare-board
 price_source:
-  notes: Dig-Quad v4, pre-assembled, board antenna. External-antenna $44.49, Ethernet (LAN) $49.99, acrylic case +$4.50. DrZzs (US) $47.00
+  notes: Dig-Quad v4, pre-assembled; acrylic case +$4.50. DrZzs (US) $47.00
   part: QLD-DQV4
   retrieved: '2026-11-18'
   url: https://shop.allnetchina.cn/products/quinled-dig-quad-v4-digital-led-controller

@@ -50,10 +50,16 @@ images:
   - file: k32a-b.webp
     source: https://kulplights.com/product/k32a-b/
     credit: KulpLights, LLC
-price: 150
+price:
+  - name: Board only
+    price: 150
+    form: bare-board
+    sku: K32A-B-None-None
+  - name: With BeagleBone Black
+    price: 250
+    form: bare-board
 price_source:
-  notes: last list price, board only (no BeagleBone, no SD card; $250 with a premounted BeagleBone Black); the product page is reachable again but delisted from the shop and every variant is out of stock
-  part: K32A-B-None-None
+  notes: last list prices, no SD card; the product page is reachable again but delisted from the shop and every variant is out of stock
   retrieved: '2026-11-18'
   url: https://kulplights.com/product/k32a-b/
   vendor: Kulp Lights LLC

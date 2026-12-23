@@ -57,9 +57,18 @@ images:
   - file: quinled-dig-uno.webp
     source: https://shop.allnetchina.cn/products/quinled-dig-uno-v4-digital-led-controller
     credit: ALLNET China
-price: 32.49
+price:
+  - name: Board antenna
+    price: 32.49
+    form: bare-board
+  - name: External antenna
+    price: 34.99
+    form: bare-board
+  - name: Ethernet
+    price: 39.99
+    form: bare-board
 price_source:
-  notes: Dig-Uno v4, pre-assembled, board antenna. External-antenna $34.99, Ethernet (LAN) $39.99. DrZzs (US) $39.00
+  notes: Dig-Uno v4, pre-assembled. DrZzs (US) $39.00
   part: QLD-DUV4
   retrieved: '2026-11-18'
   url: https://shop.allnetchina.cn/products/quinled-dig-uno-v4-digital-led-controller

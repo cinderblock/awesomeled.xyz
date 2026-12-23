@@ -36,10 +36,15 @@ images:
     credit: LilyGO
 io:
   max_outputs: 8 # WLED: 8 parallel RMT channels on classic ESP32
-price: 16.01
+price:
+  - name: Board only
+    price: 16.01
+    sku: H438-01
+  - name: With downloader board
+    price: 17.62
+    sku: H439
 price_source:
-  notes: T-Internet-POE V2 board only [H438-01]; with the downloader board [H439] $17.62
-  part: H438-01
+  notes: T-Internet-POE V2
   retrieved: '2026-11-18'
   url: https://lilygo.cc/products/t-internet-poe
   vendor: LILYGO

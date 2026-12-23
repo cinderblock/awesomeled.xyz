@@ -15,10 +15,16 @@ links:
   product: http://bitwizard.nl/shop/DMX-interface-for-Raspberry-pi
 parent: Raspberry Pi
 price:
-  amount: 29.95
-  currency: EUR
+  - name: 3-pin XLR
+    price:
+      amount: 29.95
+      currency: EUR
+  - name: 5-pin XLR
+    price:
+      amount: 39.9
+      currency: EUR
 price_source:
-  notes: With the 3-pin connector; 5-pin +EUR 9.95. The page doesn't say whether VAT is included
+  notes: The page doesn't say whether VAT is included
   retrieved: '2026-11-18'
   url: https://bitwizard.nl/shop/DMX-interface-for-Raspberry-pi
   vendor: BitWizard shop

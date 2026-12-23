@@ -38,9 +38,14 @@ io:
   bms: 1S
   imu: add-on # FeatherWing
   max_outputs: 1 # SAMD21 NeoPixel bit-bang
-price: 34.95
+price:
+  - name: uFL antenna, loose headers
+    price: 34.95
+  - name: PCB antenna
+    price: 39.95
+  - name: PCB antenna, headers pre-soldered
+    price: 36.95
 price_source:
-  notes: '"uFL Antenna - Loose Headers" option (PCB antenna $39.95, PCB antenna with headers pre-soldered $36.95)'
   part: '3010'
   retrieved: '2026-11-18'
   url: https://www.adafruit.com/product/3010

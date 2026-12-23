@@ -35,10 +35,15 @@ images:
 io:
   storage: microSD
   max_outputs: 4 # ESP32-S3: 4 RMT TX channels
-price: 16.99
+price:
+  - name: Board only
+    price: 16.99
+    sku: '28972'
+  - name: With PoE module
+    price: 20.99
+    sku: '28771'
 price_source:
-  notes: board only, without pin headers (SKU 28972); with PoE module $20.99 (SKU 28771)
-  part: '28972'
+  notes: Without pin headers
   retrieved: '2026-11-18'
   url: https://www.waveshare.com/esp32-s3-eth.htm?sku=28972
   vendor: Waveshare

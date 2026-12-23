@@ -93,10 +93,29 @@ images:
 other_links:
   - https://ledstripstudio.com/gaming/
 price:
-  amount: 150
-  currency: EUR
+  - name: OEM
+    price:
+      amount: 150
+      currency: EUR
+    includes: controller only, Art-Net-only license
+  - name: Full kit
+    price:
+      amount: 230
+      currency: EUR
+    form: kit
+  - name: OEM with software
+    price:
+      amount: 400
+      currency: EUR
+    includes: LED Strip Studio license
+  - name: Full kit with software
+    price:
+      amount: 480
+      currency: EUR
+    form: kit
+    includes: LED Strip Studio license
 price_source:
-  notes: OEM edition (controller only, Art-Net-only licence), excl. VAT; full kit EUR 230; with LED Strip Studio software licence EUR 400 (OEM) / EUR 480 (kit). reactivo.lighting lists the kit at EUR 225
+  notes: Excl. VAT. reactivo.lighting lists the kit at EUR 225
   part: VP036
   retrieved: '2026-11-18'
   url: https://www.ledstripstudio.com/shop/product/reactivo-2-art-net-standalone-pixel-controller/

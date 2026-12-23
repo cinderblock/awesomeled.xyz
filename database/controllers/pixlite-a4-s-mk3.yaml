@@ -156,9 +156,13 @@ images:
   - file: pixlite-a4-s-mk3.webp
     source: https://www.advateklighting.com/products/a4-s-mk3
     credit: Advatek
-price: 649
+price:
+  - name: Uncoated
+    price: 649
+  - name: Conformal coated
+    price: 715
 price_source:
-  notes: RRP, USD ex tax, uncoated; conformal-coated variant $715
+  notes: RRP, USD ex tax
   retrieved: '2026-11-18'
   url: https://www.advateklighting.com/products/a4-s-mk3
   vendor: Advatek

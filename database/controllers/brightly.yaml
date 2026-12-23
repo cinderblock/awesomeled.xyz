@@ -49,10 +49,13 @@ images:
 price:
   - name: Base creator kit (driver, D·8 breakout, 16x16 matrix, PSU)
     price: 275
+    form: kit
   - name: Plus project kit (driver, D·8, 2x R·4 breakouts, 2 PSUs)
     price: 500
+    form: kit
   - name: Pro studio kit (driver, D·8, L·8 breakout, 8 receiver nodes, 8 PSUs)
     price: 750
+    form: kit
 price_source:
   notes: Last published prices, from the archived "Prelaunch kits" section; regular prices, the presale offer was $200 / $350 / $500. Kits only, no board-only price.
   retrieved: '2021-03-21'

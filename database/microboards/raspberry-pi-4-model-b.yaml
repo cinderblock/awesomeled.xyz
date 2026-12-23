@@ -51,10 +51,19 @@ io:
   storage: microSD
   bms: false
   imu: false
-price: 35
+price:
+  - name: 1GB
+    price: 35
+  - name: 2GB
+    price: 67.5
+  - name: 3GB
+    price: 83.75
+  - name: 4GB
+    price: 100
+  - name: 8GB
+    price: 165
 price_source:
-  notes: >-
-    1GB list price from the product brief (published October 2026); 2GB $67.50, 3GB $83.75, 4GB $100, 8GB $165 after the 2025-2026 memory-cost rises; product page "From $35"
+  notes: List prices from the product brief (published October 2026), after the 2025-2026 memory-cost rises; product page "From $35"
   retrieved: '2026-11-18'
   url: https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008344-DS-7-raspberry-pi-4-product-brief.pdf
   vendor: Raspberry Pi

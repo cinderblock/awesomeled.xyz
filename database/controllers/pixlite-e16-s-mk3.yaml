@@ -150,9 +150,13 @@ images:
 other_links:
   - https://www.advateklighting.com/pixlite-mk3-e-series-2022
   - https://www.advateklighting.com/software/showtime
-price: 1099
+price:
+  - name: Uncoated
+    price: 1099
+  - name: Conformal coated
+    price: 1209
 price_source:
-  notes: RRP, USD ex tax, uncoated; conformal-coated variant $1,209
+  notes: RRP, USD ex tax
   retrieved: '2026-11-18'
   url: https://www.advateklighting.com/products/e16-s-mk3
   vendor: Advatek

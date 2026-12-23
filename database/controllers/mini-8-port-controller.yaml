@@ -37,9 +37,21 @@ images:
   - file: mini-8-port-controller.webp
     source: https://web.archive.org/web/20221117024544/https://www.tindie.com/products/k7bbr/wasatch-pixels-mini-eight-port-led-controller/
     credit: Wasatch Pixels
-price: 43
+price:
+  - name: 12 V, with WT32-ETH01
+    price: 43
+    form: bare-board
+  - name: 5 V, with WT32-ETH01
+    price: 42
+    form: bare-board
+  - name: 12 V, PCB only
+    price: 33
+    form: bare-board
+  - name: 5 V, PCB only
+    price: 32
+    form: bare-board
 price_source:
-  notes: 12V board with WT32-ETH01 module (the default option); 5V $42, PCB only $33 (12V) / $32 (5V). Tindie now calls it the "Basic Eight Port LED Controller" (old URL redirects).
+  notes: Tindie now calls it the "Basic Eight Port LED Controller" (old URL redirects).
   retrieved: '2026-11-18'
   url: https://www.tindie.com/products/k7bbr/wasatch-pixels-basic-eight-port-led-controller/
   vendor: Wasatch Pixels (Tindie)

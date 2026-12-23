@@ -34,10 +34,13 @@ images:
   - file: blink-tape-controller.webp
     source: https://shop.blinkinlabs.com/products/blinkytape-control-board
     credit: Blinkinlabs
-price: 17.99
+price:
+  - name: PCB, for soldering to a strip
+    price: 17.99
+    sku: '1011'
+  - name: With JST connector
+    price: 18.99
 price_source:
-  notes: PCB variant (for soldering to a strip); JST-connector variant $18.99
-  part: '1011'
   retrieved: '2026-11-18'
   url: https://shop.blinkinlabs.com/products/blinkytape-control-board
   vendor: Blinkinlabs
