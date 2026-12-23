@@ -1,15 +1,5 @@
 # Project Notes for Claude
 
-## Package Manager / Runtime
-
-This project uses **Bun** (not npm/node). Use `bun` commands:
-
-- `bun install` - Install dependencies
-- `bun run build` - Build the project
-- `bun run dev` - Start dev server
-- `bun run lint` - Run linting
-- `bunx ...` - Instead of `npmx ...` for one-off commands
-
 ## Database Schema
 
 YAML data files use these key fields for attribution (shared definitions in
@@ -51,10 +41,6 @@ Pages, a default `actions/checkout`) deepens it itself with
 reviewing commit also fails the build, so never ignore the only commit that
 ever touched an entry (the one that added it). A file that is not committed yet
 is dated "now", with a warning.
-
-## Simple mistakes
-
-The "Simple Browser" in VS Code doesn't support URL editing features.
 
 ## Pushing
 
