@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
   language: en
   date: '2026-07-24'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-hlg-600h-24a-a68d32a9.pdf
+    sha256: a68d32a9cb8e8aad4b2de9bbfd9d75a2246a4f716a198ab906c2e22bdcc94105
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
 efficiency: 95
 efficiency_notes: Typical, at 230 V AC input and rated current; 95% at 277 V AC
 environment:

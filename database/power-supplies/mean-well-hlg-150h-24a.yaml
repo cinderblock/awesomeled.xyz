@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
   language: en
   date: '2026-07-24'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-hlg-150h-24a-6d674661.pdf
+    sha256: 6d674661958def0c304e6cbb38a69df0991b0f0fa7df7fa0805a47b810b9744d
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
 efficiency: 93
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

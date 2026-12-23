@@ -16,6 +16,11 @@ data:
 datasheet:
   url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf # 'UCS6912 护栏管级联驱动电路说明书' (Chinese, 5 pages, maker not named); copy on the distributor icdemi.com (深圳市通络科技), which adds its own header and footer
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs6912-c6ee0bb5.pdf
+    sha256: c6ee0bb5dcc070fe61ee179d25def2fafd92bfc4a8db4042b68a05011a95d5a1
+    retrieved: '2026-12-23'
+    source: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
 electrical:
   output_voltage: 40V
   supply_voltage: 4.5-5.5V

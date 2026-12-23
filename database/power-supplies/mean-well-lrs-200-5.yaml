@@ -17,6 +17,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/LRS-200/LRS-200-SPEC.PDF
   language: en
   date: '2025-09-12'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-lrs-200-5-d0d9097c.pdf
+    sha256: d0d9097c390eae2eaec807f22990c13c36521676b52d4279392071e614312baf
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/LRS-200/LRS-200-SPEC.PDF
 efficiency: 87
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

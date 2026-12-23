@@ -7,6 +7,11 @@ datasheet:
   language:
     - zh-CN
     - en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/xt90-4a3494e3.pdf
+    sha256: 4a3494e391285d91e2ae85abff002b3c784ff1ead8abe77bbeefa2c4ff860665
+    retrieved: '2026-12-23'
+    source: https://www.china-amass.net/uploads/24.XT90H-M-SPEC-2025V0.pdf
 images:
   - file: xt90.webp
     source: https://www.china-amass.net/xt90h-m-product/

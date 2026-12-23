@@ -29,6 +29,11 @@ datasheet:
     - zh-CN
     - en
   date: '2022-12-17'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk6808-92abc96a.pdf
+    sha256: 92abc96a93f31e83484ff016ec69a95b3a748c471607ace5c64f682795da5ffe
+    retrieved: '2026-12-23'
+    source: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
   editions:
     - url: https://www.normandled.com/upload/202112/SK6808D-EC3227%20LED%20Datasheet.pdf
       version: Rev 01

@@ -25,6 +25,11 @@ datasheet:
   url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf # ENTTEC SMART PXL40 DOT (73040) datasheet, document updated March 2026, English, ENTTEC's CDN
   language: en
   date: '2026-03'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/smart-pxl-470ef727.pdf
+    sha256: 470ef7271d10b1ce1eaefd82397811d6fe3a4fdcf4d598eab03e89bbf3f102c1
+    retrieved: '2026-12-23'
+    source: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
   editions:
     - url: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_24V_DATASHEET.pdf
       language: en

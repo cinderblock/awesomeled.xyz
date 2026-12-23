@@ -24,6 +24,11 @@ datasheet:
   version: A/20
   language: en
   date: '2020-09-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/lc8822-0cf716a1.pdf
+    sha256: 0cf716a129874765b71546a9996b93babcf3c081d0366d7393d7f35451a22d16
+    retrieved: '2026-12-23'
+    source: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
   discrepancies:
     - "The A/20 sheets give 'Static current IDD 0.5 uA'; the older LC8822 LED Series sheet gives 'Static power consumption IDD 1 mA'"
     - "The older LC8822-2020 sheet lists 'Rate of data signal FCLK 20 MHZ' and 'The max led output Current IOMAX 18 mA'; the A/20 LC8822-2020-6 sheet gives 30MHz and 19mA"

@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
   language: en
   date: '2026-09-04'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-rsp-320-5-1576cdce.pdf
+    sha256: 1576cdce738f09f076a869bdc7b20e6ea66b16f4c16bdf3cea1105a34f481a0c
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
 efficiency: 83
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

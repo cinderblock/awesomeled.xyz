@@ -83,6 +83,11 @@ data:
 datasheet:
   url: https://dmxking.com/downloads/LeDMX2%20MAX%20User%20Manual%20(EN).pdf # user manual; has a Technical Specifications section
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/ledmx2-max-4200e43c.pdf
+    sha256: 4200e43c3dde9926446ab1fb1961ee9bdf3b090f0936f9fcf3b6331b0faa881b
+    retrieved: '2026-12-23'
+    source: https://dmxking.com/downloads/LeDMX2%20MAX%20User%20Manual%20(EN).pdf
   sources:
     - url: https://dmxking.tv/downloads/LeDMX2%20MAX%20User%20Manual%20(EN).pdf
       host: manufacturer

@@ -24,6 +24,11 @@ datasheet:
   url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf # Sunmoon SM16823E product brief, English IBZOZIV1.5 (1 page; full datasheet not public)
   version: IBZOZIV1.5
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16823e-2ddb0b1f.pdf
+    sha256: 2ddb0b1f9d37434f442c2b46291b82e16a2bf70be0798e4a287b2866044c9547
+    retrieved: '2026-12-23'
+    source: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
   editions:
     - url: https://www.chinaasic.com/websiteManage/product/20201228163129065.pdf
       version: IBZOZOV1.4

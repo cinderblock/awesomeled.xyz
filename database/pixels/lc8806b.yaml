@@ -20,6 +20,11 @@ datasheet:
   version: A/20
   language: en
   date: '2020-09-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/lc8806b-7727d3c4.pdf
+    sha256: 7727d3c4b6faeccc608b65b223f5678e260df88b480673a220846631da6d0cdb
+    retrieved: '2026-12-23'
+    source: https://www.color-led.com/upload/202109/LC8806B-EN.pdf
   discrepancies:
     - "The electrical table gives 'High level input voltage VIH' 0.7 V minimum and 'Low level input voltage VIL' 0.3 V maximum, where LED Color's other A/20 sheets give 0.7×VDD and 0.3×VDD"
 electrical:

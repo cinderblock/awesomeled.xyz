@@ -21,6 +21,11 @@ datasheet:
   url: https://web.archive.org/web/20200224201019id_/http://www.titanmec.com:80/index.php/project/download/id/677.html # Titan Micro TM1904 V1.0 (Chinese, PDF created 2018-04-12); Wayback copy of titanmec.com's old download. TM1904 is gone from Titan's current site
   version: V1.0
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1904-8799024b.pdf
+    sha256: 8799024ba720fa71d638cf7203462cf368c07e94b1f00d8784c0987ede03ce9f
+    retrieved: '2026-12-23'
+    source: https://web.archive.org/web/20200224201019id_/http://www.titanmec.com:80/index.php/project/download/id/677.html
 electrical:
   output_voltage: 5V
   output_voltage_notes: OUT port rating with the output off; absolute maximum 5.5 V

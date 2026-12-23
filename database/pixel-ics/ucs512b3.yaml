@@ -17,6 +17,11 @@ data:
 datasheet:
   url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf # 'The DMX 512 3 channel constant current drives the IC UCS512B3': machine-translated English copy of the maker's datasheet (UCS 联芯科 letterhead and watermark, footer 'www.szucs.cn'); SuntechLite copy, maker (szucs.cn) hosts no PDFs
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512b3-0ced70e5.pdf
+    sha256: 0ced70e576801047bef18166833df4c6f5f49a6f19af06113404d25c48886244
+    retrieved: '2026-12-23'
+    source: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
   editions:
     - url: https://media.ledyi.com/ucs512b3-datasheet_8c7b137827d5ad9fe6e7dcca8d318bd9acb6f06bc4fb98c674334cbd3ce2bc92.pdf
       language: en

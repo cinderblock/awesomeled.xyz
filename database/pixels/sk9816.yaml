@@ -32,6 +32,11 @@ datasheet:
   version: Rev 04
   language: en
   date: '2019-01-21'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk9816-117efdac.pdf
+    sha256: 117efdacd54449fd7fa1bdd92f26d6ec123452de50de6adba20add31e883ed48
+    retrieved: '2026-12-23'
+    source: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
   editions:
     - url: https://www.normandled.com/upload/202004/SK9816-EC20%20LED%20Datasheet.pdf
       version: Rev 04

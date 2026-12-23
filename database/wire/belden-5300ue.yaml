@@ -21,6 +21,11 @@ datasheet:
   version: Rev 0.512
   language: en
   date: '2026-02-20'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/wire/belden-5300ue-992aafa2.pdf
+    sha256: 992aafa262f0ee548bebb926cf9819d6d48c36cd0d22912b148ebf63240dfd6e
+    retrieved: '2026-12-23'
+    source: https://catalog.belden.com/techdata/EN/5300UE_techdata.pdf
 electrical:
   resistance: 21.33mΩ
   resistance_notes: 'Listed as 6.5 Ω per 1000 ft, nominal; the datasheet gives no temperature'

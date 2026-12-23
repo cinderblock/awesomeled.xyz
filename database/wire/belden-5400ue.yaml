@@ -21,6 +21,11 @@ datasheet:
   version: Rev 0.487
   language: en
   date: '2026-02-20'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/wire/belden-5400ue-97898f08.pdf
+    sha256: 97898f08db755a2696d04fd57228d602c4fbb3a09c2ae8d05707c108b304cf2e
+    retrieved: '2026-12-23'
+    source: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
 electrical:
   resistance: 33.46mΩ
   resistance_notes: 'Listed as 10.2 Ω per 1000 ft, nominal; the datasheet gives no temperature'

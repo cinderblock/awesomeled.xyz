@@ -17,6 +17,11 @@ datasheet:
   url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html # Titan Micro TM1909 V1.0 (Chinese); Wayback copy of titanmec.com's old download. TM1909 is gone from Titan's current site
   version: V1.0
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1909-3189e68e.pdf
+    sha256: 3189e68efad0576dedd74716033ddb4195dab2e9b3ee1bca0a8ee2163f623de6
+    retrieved: '2026-12-23'
+    source: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
   sources:
     - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1909_V1.0.pdf
       host: community

@@ -19,6 +19,11 @@ datasheet:
   version: V1.5
   language: en
   date: '2022-06-13'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512h5l-997c679c.pdf
+    sha256: 997c679c6e7ebdbc6955e21eafa2f6aa5e332ca992457aeae9b928260d27e528
+    retrieved: '2026-12-23'
+    source: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
   editions:
     - url: https://media.ledyi.com/ucs512h-datasheet_a512905841b00a8bcd820354724fecaf6ec33297ceade9a501d3ef15e591b5fe.pdf
       version: V1.5

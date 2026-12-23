@@ -24,6 +24,11 @@ datasheet:
     - zh-CN
     - en
   date: '2025-08-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk5812-92e986de.pdf
+    sha256: 92e986de0578baf0bf4832bd9337093ed2340c1e12aae232e4d766dbc2fbec6b
+    retrieved: '2026-12-23'
+    source: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
   editions:
     - url: https://atta.szlcsc.com/upload/public/pdf/source/20230330/BF1731CFC02D2E95344B0A4A1200DAF3.pdf
       version: Rev A/0

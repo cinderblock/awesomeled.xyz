@@ -20,6 +20,11 @@ datasheet:
   version: A.003
   language: en
   date: '2012-09-28'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/dm413-0c4c0663.pdf
+    sha256: 0c4c06634b83239416177f839e2d16c0d05053cc314da362861b4a8470c4a3bf
+    retrieved: '2026-12-23'
+    source: https://web.archive.org/web/20250504081117id_/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
   editions:
     - url: https://web.archive.org/web/20081031090710id_/http://www.siti.com.tw:80/product/spec/LED/SP-DM413-A.002.pdf
       version: A.002

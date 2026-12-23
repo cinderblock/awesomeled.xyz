@@ -19,6 +19,11 @@ datasheet:
   version: V1.2
   language: zh-CN
   date: '2010-05-05'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/cyt3005-2fa9a795.pdf
+    sha256: 2fa9a795bdd87a0e28ea1580ed868724a5efc4fd2c1c8d57f49c2fa6deea9fca
+    retrieved: '2026-12-23'
+    source: https://web.archive.org/web/20120524054123id_/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
 electrical:
   output_voltage: 17V
   output_voltage_notes: Absolute maximum on the R, G and B pins; the operating-range table gives an output withstand voltage (VDS) of 10 V

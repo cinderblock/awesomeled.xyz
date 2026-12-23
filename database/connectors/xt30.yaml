@@ -7,6 +7,11 @@ datasheet:
   language:
     - zh-CN
     - en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/xt30-9cd3617d.pdf
+    sha256: 9cd3617d673a1ad595090a10c47fed2a5a0044d715d75534a33af5c63c3263e9
+    retrieved: '2026-12-23'
+    source: https://www.china-amass.net/uploads/94.XT30U-M-SPEC-2025V0.pdf
 images:
   - file: xt30.webp
     source: https://www.china-amass.net/xt30u-f-product/

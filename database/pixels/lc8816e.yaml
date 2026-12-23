@@ -23,6 +23,11 @@ datasheet:
   version: A01
   language: en
   date: '2024-10-07'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/lc8816e-f544061b.pdf
+    sha256: f544061b8202fc027b2b2264b84d601ebef4222d717c5b8dd6eace939bd45a93
+    retrieved: '2026-12-23'
+    source: https://www.addressable-led.com/UploadFile/upi/file/20250703/LC8816E-RGBW.pdf
   discrepancies:
     - "The maximum ratings give 'Logic supply voltage VDD 3~5.5 V' and the electrical table 'Chip input voltage VDD 5 V', but the application notes feed VDD from 12V through a 33 Ω resistor and say 'the RV resistance value ensures VDD>7V'"
 electrical:

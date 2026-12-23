@@ -21,6 +21,11 @@ datasheet:
   version: Rev 0.659
   language: en
   date: '2026-02-20'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/wire/belden-5500ue-3c07e20e.pdf
+    sha256: 3c07e20ec9f039d2538c68d48f47c74fb8f836e950f883d5b5fd7103feee75ed
+    retrieved: '2026-12-23'
+    source: https://catalog.belden.com/techdata/EN/5500UE_techdata.pdf
 electrical:
   resistance: 55.4mΩ
   resistance_notes: 'Listed as 16.9 Ω/1000ft (55.4 Ω/km), nominal; the datasheet gives no temperature'

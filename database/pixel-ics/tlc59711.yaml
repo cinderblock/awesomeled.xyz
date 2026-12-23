@@ -25,6 +25,11 @@ datasheet:
   version: Rev A
   language: en
   date: '2012-07'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tlc59711-a8a99ce0.pdf
+    sha256: a8a99ce069a6f95e86a9c98e87b8568df01b73c11df1e867588fa7799f21d4ef
+    retrieved: '2026-12-23'
+    source: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
 electrical:
   output_voltage: 17V
   supply_voltage: 3-17V

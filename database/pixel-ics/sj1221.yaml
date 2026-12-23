@@ -25,6 +25,11 @@ data:
 datasheet:
   url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf # Shenzhen Shiji Lighting '3 CH 4096 gray Dual signal LED driver IC SJ1221' (English, 13 pages, 2017); attached to FastLED issue 589, not on shiji-led.com today
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sj1221-405ffe90.pdf
+    sha256: 405ffe901c43963b24ed588a4a40bfe0f59178d29b7ffe3fe6c2687c82f47cd0
+    retrieved: '2026-12-23'
+    source: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
 electrical:
   output_voltage: 30V
   supply_voltage: 3-6V

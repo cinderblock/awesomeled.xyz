@@ -16,6 +16,11 @@ datasheet:
   url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf # Titan Micro TM1913 V1.3 (Chinese); Lumikit copy, no English edition found
   version: V1.3
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1913-a678d03d.pdf
+    sha256: a678d03dad685bbe8e3e029b4913faacbc1eb691964172c9e0ab62e9a062b4ee
+    retrieved: '2026-12-23'
+    source: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: OUT port rating with the output off; absolute maximum 32V

@@ -71,6 +71,11 @@ data:
 datasheet:
   url: https://dmxking.com/downloads/LeDMX4%20PRO%20User%20Manual%20(EN).pdf # user manual; has a Technical Specifications section
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/ledmx4-pro-d6bf5a07.pdf
+    sha256: d6bf5a070268294f478ef575d4d6bb6b8c91878bdabaddd64eb3ae34d6c850f5
+    retrieved: '2026-12-23'
+    source: https://dmxking.com/downloads/LeDMX4%20PRO%20User%20Manual%20(EN).pdf
   sources:
     - url: https://dmxking.tv/downloads/LeDMX4%20PRO%20User%20Manual%20(EN).pdf
       host: manufacturer

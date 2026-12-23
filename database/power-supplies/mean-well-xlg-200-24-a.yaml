@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/XLG-200/XLG-200-spec.pdf
   language: en
   date: '2026-02-04'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-xlg-200-24-a-6c6cf5e3.pdf
+    sha256: 6c6cf5e3fed6eb8f420d5ee52c1f87a2fbceba8c54545a9d99a7a4ab4b483ff1
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/XLG-200/XLG-200-spec.pdf
 efficiency: 94
 efficiency_notes: Typical, at 230 V AC input and rated current
 environment:

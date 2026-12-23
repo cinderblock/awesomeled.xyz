@@ -18,6 +18,11 @@ datasheet:
   url: https://www.artleds.com/images/Specs/ucs512c4.pdf # 'DMX512 解码及驱动IC UCS512C4', ver 1.5 (Chinese), maker imprint 联芯科（深圳）微电子 www.szucs.cn; Art LED copy, maker (szucs.cn) hosts no PDFs
   version: V1.5
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512c4-a61ac870.pdf
+    sha256: a61ac870156db23ab3d4fdd7ae08abe53df024b919227b5a23cd1f674ffd80be
+    retrieved: '2026-12-23'
+    source: https://www.artleds.com/images/Specs/ucs512c4.pdf
 electrical:
   output_voltage: 30V
   supply_voltage: 5V

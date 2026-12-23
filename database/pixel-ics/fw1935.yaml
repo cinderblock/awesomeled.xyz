@@ -20,6 +20,11 @@ datasheet:
   url: http://www.fuweidianzi.cn/upload/202305291529412.pdf # Fuwei (深圳市富微电子有限公司) 'FW1935 用户手册' V1.1, Chinese, 7 pages; maker-hosted
   version: V1.1
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1935-e5d459c1.pdf
+    sha256: e5d459c1898c7145fc8261b17b90a820198c24da980bede4f9ba6d1db205de4a
+    retrieved: '2026-12-23'
+    source: http://www.fuweidianzi.cn/upload/202305291529412.pdf
   editions:
     - url: https://www.superlightingled.com/PDF/SPEC/FW1935-Datasheet.pdf
       version: V1.0

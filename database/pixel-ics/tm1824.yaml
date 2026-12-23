@@ -17,6 +17,11 @@ datasheet:
   url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1824_V1.1.pdf # Titan Micro TM1824 V1.1 (Chinese); Lumikit copy, not on titanmec.com
   version: V1.1
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1824-177913d3.pdf
+    sha256: 177913d376d997dc414e4e943feb5bbcc7cb3edf5a9d3fc1b7c15768380f672b
+    retrieved: '2026-12-23'
+    source: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1824_V1.1.pdf
   editions:
     - url: https://www.lcsc.com/datasheet/C19192204.pdf
       host: distributor

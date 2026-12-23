@@ -21,6 +21,11 @@ datasheet:
   url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf # '全彩点光源LED 驱动电路' UCS5903 (9 pages, maker not named); copy on the distributor icdemi.com (深圳市通络科技), which adds its own header; maker (szucs.cn) hosts no PDFs
   version: V1.0
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs5903-3819eebc.pdf
+    sha256: 3819eebcab3347e429f2ada3eb5d99438c47459724c72ea20ae2b7cfe9c4bcb8
+    retrieved: '2026-12-23'
+    source: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
 electrical:
   output_voltage: 12V
   supply_voltage: 4.5-7.5V

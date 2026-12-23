@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
   language: en
   date: '2025-09-12'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-lrs-600-12-ff51a895.pdf
+    sha256: ff51a89568068df175dab66443f8f169de1c3ac9ac94fbfd0254961ba83ebc8c
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
 efficiency: 90
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

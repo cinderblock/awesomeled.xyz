@@ -17,6 +17,11 @@ datasheet:
   url: https://web.archive.org/web/20200224200959id_/http://www.titanmec.com:80/index.php/project/download/id/673.html # Titan Micro TM1912 V1.0 (Chinese); Wayback copy of titanmec.com's old download. Titan's current product page serves V1.1 from a link that only works from that page
   version: V1.0
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1912-2b5e4935.pdf
+    sha256: 2b5e49350e28a9247b97d1c35e544a9f094dfa29bc8686ebb673b7765d394e69
+    retrieved: '2026-12-23'
+    source: https://web.archive.org/web/20200224200959id_/http://www.titanmec.com:80/index.php/project/download/id/673.html
   sources:
     - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1912_V1.0.pdf
       host: community

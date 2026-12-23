@@ -39,6 +39,11 @@ data:
 datasheet:
   url: https://smartshow.lighting/wp-content/uploads/2023/10/REPLAY.pdf # user manual ("Installation & Use"); has a Specifications section
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/replay-98f61b0b.pdf
+    sha256: 98f61b0bb65fc774e278eb95d90462d6c16bc50d832bade1ac524887f7fd8bde
+    retrieved: '2026-12-23'
+    source: https://smartshow.lighting/wp-content/uploads/2023/10/REPLAY.pdf
 dead_links:
   - url: https://smartshow.lighting/replay/
     archive: https://web.archive.org/web/20230129030107/https://smartshow.lighting/replay/

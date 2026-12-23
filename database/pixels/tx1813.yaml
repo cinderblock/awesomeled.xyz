@@ -19,6 +19,11 @@ datasheet:
   version: A2
   language: zh-CN
   date: '2023-03-27'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/tx1813-6cfa6a00.pdf
+    sha256: 6cfa6a00fb53d12afc902d3137875eb5a8474f65c13c0dba6954e3ba2e32c631
+    retrieved: '2026-12-23'
+    source: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
   editions:
     - url: https://datasheet.lcsc.com/datasheet/pdf/49a841db3124dd83661bb80c9925b89c.pdf
       version: A2

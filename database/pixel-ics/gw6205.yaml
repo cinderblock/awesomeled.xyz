@@ -16,6 +16,11 @@ datasheet:
   url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf # GW Semi 'GW6205 规格书' version 2.0 (2013-03-11), Chinese, simplified edition: cover, contents and page 3 only; copy in a GitHub project, the maker's own download links return empty files
   version: V2.0
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/gw6205-e10a535f.pdf
+    sha256: e10a535f5f3e11b1c2e0acba92c44cfb2e309a108bcab79a8c85534535070349
+    retrieved: '2026-12-23'
+    source: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
 electrical:
   output_voltage: 24V
   supply_voltage: 4.5-5.5V

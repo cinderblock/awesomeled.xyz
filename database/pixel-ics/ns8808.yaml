@@ -20,6 +20,11 @@ datasheet:
   url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf # Newstar's NS8808 LED specification (SPC / NS8808 Rev. 02), the 5050 LED built on the chip; from the download page of Newstar's second site, ledstrip-newstar.com
   version: Rev 02
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ns8808-d4b999a3.pdf
+    sha256: d4b999a31243dc8a3249d956f6ee33b1009479e17f3d083f7c3108886f8111a7
+    retrieved: '2026-12-23'
+    source: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf
   discrepancies:
     - Newstar's NS8808 page names the GE8808B in one sentence of its description ("the GE8808B use the e-RZ ... as the signal transmission mode"), apparently text carried over from that chip's datasheet.
     - "Newstar's two documents disagree. The product page (the source of this entry's current and supply figures) says 17.5 mA default, 11 mA minimum and a 9-15 V input. The NS8808 LED specification says 'The default output constant current value is 9mA' (IOUT 8.82-9.18 mA), supply 10.8-13.2 V and 2 mA static current, under a table headed 'LC8808 RGB LED Series'."

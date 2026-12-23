@@ -16,6 +16,11 @@ datasheet:
   version: A/20
   language: en
   date: '2020-09-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/gs8208b-c9aa2893.pdf
+    sha256: c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e
+    retrieved: '2026-12-23'
+    source: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
   sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8208B-datasheet.pdf
       host: community

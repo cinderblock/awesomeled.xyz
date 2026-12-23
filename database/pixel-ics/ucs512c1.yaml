@@ -18,6 +18,11 @@ datasheet:
   version: V1.5
   language: en
   date: '2022-08-27'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512c1-3dc0e407.pdf
+    sha256: 3dc0e4076690f4bd0e113ffd9b5da5482244cdd3df593819b3507e334cae3174
+    retrieved: '2026-12-23'
+    source: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
   editions:
     - url: https://signliteled.com/wp-content/uploads/2024/08/UCS512C-Datasheet.pdf
       version: V1.5

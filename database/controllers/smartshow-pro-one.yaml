@@ -49,6 +49,11 @@ power:
 datasheet:
   url: https://smartshow.lighting/wp-content/uploads/2025/10/Pro-ONE-Brochure-DataSheet-V2.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/smartshow-pro-one-ac7acf63.pdf
+    sha256: ac7acf63bb2c7f5fa5f73a332cf725c18b3d2647f4d27ce859c8e3900d9cc0b5
+    retrieved: '2026-12-23'
+    source: https://smartshow.lighting/wp-content/uploads/2025/10/Pro-ONE-Brochure-DataSheet-V2.pdf
 images:
   - file: smartshow-pro-one.webp
     source: https://smartshow.lighting/product/smartshow-pro-one/

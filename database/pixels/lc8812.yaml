@@ -21,6 +21,11 @@ datasheet:
   version: A/20
   language: en
   date: '2020-09-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/lc8812-9f0f86ce.pdf
+    sha256: 9f0f86ce344532817b66f07337867d98465fbfb0825ddfe5b1df11fac8992d37
+    retrieved: '2026-12-23'
+    source: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
   editions:
     - url: https://www.szledcolor.com/download/LC8812%20LED.pdf
       version: Rev 01

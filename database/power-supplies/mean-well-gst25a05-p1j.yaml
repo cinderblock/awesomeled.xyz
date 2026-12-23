@@ -20,6 +20,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
   language: en
   date: '2026-04-03'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-gst25a05-p1j-95f99967.pdf
+    sha256: 95f9996788b2917d25ef736475b494b3e386076353346685568eb37478709345
+    retrieved: '2026-12-23'
+    source: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
 efficiency: 81.5
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

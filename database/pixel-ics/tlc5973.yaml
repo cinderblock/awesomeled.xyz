@@ -22,6 +22,11 @@ datasheet:
   version: Rev B
   language: en
   date: '2014-05'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tlc5973-ad221a7c.pdf
+    sha256: ad221a7c4828c08a6f9581dc2bfc282810a2b65bcb26a88808fd9d9b3e5c4769
+    retrieved: '2026-12-23'
+    source: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
 electrical:
   output_voltage: 21V
   supply_voltage: 3-6V

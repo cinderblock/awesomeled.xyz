@@ -26,6 +26,11 @@ datasheet:
   version: V1.00
   language: en
   date: '2014-05'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/mbi6033-88d3a156.pdf
+    sha256: 88d3a156426eda42be698d69e389397204d4ab3268ffac8fba923a08861186a4
+    retrieved: '2026-12-23'
+    source: https://datasheet4u.com/pdf/939300/MBI6033.pdf
   discrepancies:
     - "Gray Scale Control says 'the default PWM clock frequency is 12MHz' (giving 11.72kHz), but the switching characteristics and the configuration table give the internal oscillator as 10MHz typ (8-12MHz)"
 electrical:
