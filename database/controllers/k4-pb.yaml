@@ -52,11 +52,22 @@ images:
   - file: k4-pb.webp
     source: https://kulplights.com/product/k4-pb/
     credit: KulpLights, LLC
-price: 55
+price:
+  - name: Board only
+    price: 55
+    form: bare-board
+    sku: K4-PB-N-N
+  - name: With PocketBeagle 2
+    price: 95
+    form: bare-board
+    sku: K4-PB-P2-N
+  - name: With PocketBeagle 2 Industrial
+    price: 115
+    form: bare-board
+    sku: K4-PB-I-N
 price_source:
-  notes: board only (no PocketBeagle 2, no SD card); $55-$132 with a premounted PocketBeagle 2 (regular or industrial) and/or FPP SD card
-  part: K4-PB-N-N
-  retrieved: '2026-11-18'
+  notes: SD card not included; a 32 GB card with FPP is +$17.
+  retrieved: '2026-12-22'
   url: https://kulplights.com/product/k4-pb/
   vendor: Kulp Lights LLC
 related:

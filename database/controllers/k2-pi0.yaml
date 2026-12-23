@@ -47,11 +47,22 @@ images:
   - file: k2-pi0.webp
     source: https://kulplights.com/product/k2-pi0/
     credit: KulpLights, LLC
-price: 28
+price:
+  - name: Board only
+    price: 28
+    form: bare-board
+    sku: K2-Pi0-N-N
+  - name: With Pi Zero W
+    price: 55
+    form: bare-board
+    sku: K2-Pi0-ZW-N
+  - name: With Pi Zero 2 W
+    price: 60
+    form: bare-board
+    sku: K2-Pi0-Z2-N
 price_source:
-  notes: board only (no Raspberry Pi, no SD card); $28-$77 with a premounted Pi Zero W/2 W and/or FPP SD card
-  part: K2-Pi0-N-N
-  retrieved: '2026-11-18'
+  notes: SD card not included; a 32 GB card with FPP is +$17.
+  retrieved: '2026-12-22'
   url: https://kulplights.com/product/k2-pi0/
   vendor: Kulp Lights LLC
 related:

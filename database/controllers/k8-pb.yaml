@@ -48,11 +48,22 @@ images:
   - file: k8-pb.webp
     source: https://kulplights.com/product/k8-pb/
     credit: KulpLights, LLC
-price: 90
+price:
+  - name: Board only
+    price: 90
+    form: bare-board
+    sku: K8-PB-N-N
+  - name: With PocketBeagle 2
+    price: 130
+    form: bare-board
+    sku: K8-PB-P2-N
+  - name: With PocketBeagle 2 Industrial
+    price: 150
+    form: bare-board
+    sku: K8-PB-I-N
 price_source:
-  notes: board only (no PocketBeagle 2, no SD card); $90-$167 with a premounted PocketBeagle 2 (regular or industrial) and/or FPP SD card
-  part: K8-PB-N-N
-  retrieved: '2026-11-18'
+  notes: SD card not included; a 32 GB card with FPP is +$17.
+  retrieved: '2026-12-22'
   url: https://kulplights.com/product/k8-pb/
   vendor: Kulp Lights LLC
 related:

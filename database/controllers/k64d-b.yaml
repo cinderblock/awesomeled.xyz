@@ -75,11 +75,22 @@ images:
   - file: k64d-b.webp
     source: https://kulplights.com/product/k64d-b/
     credit: KulpLights, LLC
-price: 130
+price:
+  - name: Board only
+    price: 130
+    form: bare-board
+    sku: K64D-N-N
+  - name: With BeagleBone Green
+    price: 175
+    form: bare-board
+    sku: K64D-G-N
+  - name: With BeagleBone Black
+    price: 230
+    form: bare-board
+    sku: K64D-B-N
 price_source:
-  notes: board only (no BeagleBone, no SD card); $130-$247 with a premounted BeagleBone Black/Green and/or FPP SD card
-  part: K64D-N-N
-  retrieved: '2026-11-18'
+  notes: SD card not included; a 32 GB card with FPP is +$17. The BeagleBone Green version was out of stock.
+  retrieved: '2026-12-22'
   url: https://kulplights.com/product/k64d-b/
   vendor: Kulp Lights LLC
 related:

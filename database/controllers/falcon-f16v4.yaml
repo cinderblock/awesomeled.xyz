@@ -119,10 +119,17 @@ images:
   - file: falcon-f16v4.webp
     source: https://pixelcontroller.com/store/diy-controllers/70-f16v4.html
     credit: PixelController, LLC
-price: 255
+price:
+  - name: Bare board
+    price: 255
+    form: bare-board
+  - name: Ready to run
+    price: 510
+    form: ready-to-run
+    includes: power supply and enclosure
+    url: https://pixelcontroller.com/store/featured/77-70-f16v4rtr.html
 price_source:
-  notes: bare board (DIY Controllers); the Ready To Run version with PSU and enclosure is USD $510
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-22'
   url: https://pixelcontroller.com/store/diy-controllers/70-f16v4.html
   vendor: PixelController, LLC
 software:

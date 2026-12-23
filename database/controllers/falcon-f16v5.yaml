@@ -124,10 +124,17 @@ images:
   - file: falcon-f16v5.webp
     source: https://pixelcontroller.com/store/featured/88-f16v5.html
     credit: PixelController, LLC
-price: 280
+price:
+  - name: Bare board
+    price: 280
+    form: bare-board
+  - name: Ready to run
+    price: 540
+    form: ready-to-run
+    includes: power supply and enclosure
+    url: https://pixelcontroller.com/store/featured/95-78-f16v5rtr.html
 price_source:
-  notes: bare board; the Ready To Run version with PSU and enclosure is USD $540
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-22'
   url: https://pixelcontroller.com/store/featured/88-f16v5.html
   vendor: PixelController, LLC
 related:

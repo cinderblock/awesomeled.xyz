@@ -46,11 +46,22 @@ images:
   - file: k8-b.webp
     source: https://kulplights.com/product/k8-b/
     credit: KulpLights, LLC
-price: 80
+price:
+  - name: Board only
+    price: 80
+    form: bare-board
+    sku: K8-B-None-None
+  - name: With BeagleBone Green
+    price: 125
+    form: bare-board
+    sku: K8-B-Green-N
+  - name: With BeagleBone Black
+    price: 180
+    form: bare-board
+    sku: K8-B-Black-None
 price_source:
-  notes: board only (no BeagleBone, no SD card); $80-$197 with a premounted BeagleBone Black/Green and/or FPP SD card
-  part: K8-B-None-None
-  retrieved: '2026-11-18'
+  notes: SD card not included; a 32 GB card with FPP is +$17. The BeagleBone Green version was out of stock.
+  retrieved: '2026-12-22'
   url: https://kulplights.com/product/k8-b/
   vendor: Kulp Lights LLC
 related:

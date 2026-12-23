@@ -40,11 +40,22 @@ images:
   - file: k40d-pb.webp
     source: https://kulplights.com/product/k40d-pb/
     credit: KulpLights, LLC
-price: 110
+price:
+  - name: Board only
+    price: 110
+    form: bare-board
+    sku: K40D-PB-N-N
+  - name: With PocketBeagle 2
+    price: 150
+    form: bare-board
+    sku: K40D-PB-P2-N
+  - name: With PocketBeagle 2 Industrial
+    price: 170
+    form: bare-board
+    sku: K40D-PB-I-N
 price_source:
-  notes: board only (no PocketBeagle 2, no SD card); $110-$187 with a premounted PocketBeagle 2 (regular or industrial) and/or FPP SD card
-  part: K40D-PB-N-N
-  retrieved: '2026-11-18'
+  notes: SD card not included; a 32 GB card with FPP is +$17.
+  retrieved: '2026-12-22'
   url: https://kulplights.com/product/k40d-pb/
   vendor: Kulp Lights LLC
 related:
