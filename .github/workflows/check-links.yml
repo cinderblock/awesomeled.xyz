@@ -3,7 +3,8 @@ name: Monthly link check
 # Sweeps every URL in the database for link rot, lists prices that are older
 # than a year or undated, and keeps one rolling issue up to date with the
 # findings (DEAD urls come with ready-to-paste dead_links stubs; CHECK urls
-# are blocked/erroring and need a human look).
+# are erroring and need a human look; BLOCKED urls are on sites that refuse
+# scripts, folded away because they can't be verified from here).
 
 on:
   schedule:
@@ -43,8 +44,11 @@ jobs:
             // Everything from the first DEAD/CHECK header onward; fall back
             // to the tail so the issue always shows the summary line.
             const start = log.search(/^={10,}$/m);
-            const report = (start >= 0 ? log.slice(start) : log.split('\n').slice(-5).join('\n')).trim();
-            const summary = (log.match(/^ok \d+ \| dead \d+ \| check \d+( \| back \d+)?$/m) ?? ['(no summary — checker crashed?)'])[0];
+            const full = (start >= 0 ? log.slice(start) : log.split('\n').slice(-5).join('\n')).trim();
+            // The BLOCKED section runs from its header to the next ===== rule.
+            const blocked = full.match(/^={10,}\nBLOCKED \((\d+)\)[^\n]*\n([\s\S]*?)(?=^={10,}$)/m);
+            const report = blocked ? full.replace(blocked[0], () => '') : full;
+            const summary = (log.match(/^ok \d+ \| dead \d+ \| check \d+( \| blocked \d+)?( \| back \d+)?$/m) ?? ['(no summary — checker crashed?)'])[0];
             const prices = (log.match(/^prices: \d+ dated \| \d+ stale \| \d+ undated$/m) ?? [''])[0];
             const date = new Date().toISOString().slice(0, 10);
             const title = 'Link-rot report (rolling)';
@@ -66,6 +70,9 @@ jobs:
                 ? `⚠️ No commits for ${quietDays} days (last ${lastCommit.toISOString().slice(0, 10)}). GitHub stops scheduled workflows after 60 days without repository activity, so this monthly check stops after ${cutoff} unless something is pushed before then.`
                 : '';
 
+            // An issue body holds 65536 characters.
+            const clip = (s, max) =>
+              s.length > max ? s.slice(0, max) + '\n… (truncated — see workflow log)' : s;
             const body = [
               `Automated sweep from ${date} — \`bun run check-links\`.`,
               '',
@@ -73,11 +80,23 @@ jobs:
               `**${summary}**`,
               ...(prices ? ['', `**${prices}**`] : []),
               '',
-              'DEAD urls need a `dead_links` entry (stubs below); CHECK urls are bot-blocked or erroring and need a human look. Stale prices need re-checking at their source (bump `price_source.retrieved`). See the workflow run for the full log.',
+              'DEAD urls need a `dead_links` entry (stubs below); CHECK urls are erroring and need a human look. BLOCKED urls are on sites that refuse scripts, so they are unverified. Stale prices need re-checking at their source (bump `price_source.retrieved`). See the workflow run for the full log.',
               '',
               '```',
-              report.length > 60000 ? report.slice(0, 60000) + '\n… (truncated — see workflow log)' : report,
+              clip(report, 45000),
               '```',
+              ...(blocked
+                ? [
+                    '',
+                    `<details><summary>Blocked: ${blocked[1]} unverified links on sites that refuse scripts</summary>`,
+                    '',
+                    '```',
+                    clip(blocked[2].trim(), 15000),
+                    '```',
+                    '',
+                    '</details>',
+                  ]
+                : []),
             ].join('\n');
 
             const { data: issues } = await github.rest.issues.listForRepo({

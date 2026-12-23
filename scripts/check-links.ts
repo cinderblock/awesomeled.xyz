@@ -8,6 +8,9 @@
  *   - DEAD:    hard evidence (DNS failure, connection refused, HTTP 404/410)
  *   - CHECK:   suspicious but not provably dead (403, 429, 5xx, timeouts —
  *              often just bot-blocking); needs a human look
+ *   - BLOCKED: HTTP 403 from a site known to refuse scripts
+ *              (BLOCKING_DOMAINS); listed apart, since the link is unverified
+ *              but looking at it every month finds nothing
  *   - ok:      reachable (2xx/3xx and other 4xx)
  *
  * For DEAD urls it also queries the Wayback Machine availability API and
@@ -48,7 +51,39 @@ const STALE_MONTHS = 12;
 const USER_AGENT =
   'Mozilla/5.0 (compatible; awesomeledlist-linkcheck/1.0; +https://awesomeled.xyz)';
 
-type Verdict = 'ok' | 'dead' | 'check';
+// Sites that answer 403 to this checker whether or not the page exists
+// (subdomains included). Only their 403s are set apart: a 404, a 5xx or a
+// timeout from them is reported like anyone else's.
+const BLOCKING_DOMAINS = [
+  '3m.co.uk',
+  'alldatasheet.com',
+  'cnx-software.com',
+  'connectorsupplier.com',
+  'digikey.ca',
+  'digikey.co.uk',
+  'digikey.com',
+  'dwyeromega.com',
+  'ebay.co.uk',
+  'ebay.com',
+  'electronicspecifier.com',
+  'flyingtech.co.uk',
+  'fullcompass.com',
+  'jst.com',
+  'lexjet.com',
+  'manuals.plus',
+  'microchip.com',
+  'newstar-ledstrip.com',
+  'phoenixcontact.com',
+  'protopixel.zendesk.com',
+  'raspberrypi.com',
+  'reddit.com',
+  'rs-online.com',
+  'tindie.com',
+  'tme.com',
+  'waveshare.com',
+];
+
+type Verdict = 'ok' | 'dead' | 'check' | 'blocked';
 
 interface Result {
   entry: string; // "<category>/<file>" or a content path
@@ -113,6 +148,11 @@ function redirectedHome(from: string, to: string): boolean {
   }
 }
 
+function blocksScripts(url: string): boolean {
+  const host = hostOf(url);
+  return BLOCKING_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
+}
+
 async function probe(url: string): Promise<{ verdict: Verdict; detail: string; final?: string }> {
   const attempt = (method: 'HEAD' | 'GET') =>
     fetch(url, {
@@ -145,6 +185,9 @@ async function probe(url: string): Promise<{ verdict: Verdict; detail: string; f
     }
     if (res.ok || (res.status >= 300 && res.status < 400)) {
       return { verdict: 'ok', detail: `HTTP ${res.status}`, final: res.url };
+    }
+    if (res.status === 403 && blocksScripts(url)) {
+      return { verdict: 'blocked', detail: 'HTTP 403' };
     }
     return { verdict: 'check', detail: `HTTP ${res.status}` };
   } catch (e) {
@@ -331,6 +374,9 @@ function printLinkReport(all: Result[], deadOnly: boolean): string {
   const check = results
     .filter((r) => r.verdict === 'check')
     .sort((a, b) => a.entry.localeCompare(b.entry));
+  const blocked = results
+    .filter((r) => r.verdict === 'blocked')
+    .sort((a, b) => a.entry.localeCompare(b.entry));
 
   // Local calendar day (en-CA formats as YYYY-MM-DD); CI runs in UTC anyway.
   const today = new Date().toLocaleDateString('en-CA');
@@ -352,7 +398,7 @@ function printLinkReport(all: Result[], deadOnly: boolean): string {
   }
   if (!deadOnly && check.length > 0) {
     console.log(
-      `${'='.repeat(60)}\nCHECK MANUALLY (${check.length}) — blocked/erroring, not provably dead:\n`
+      `${'='.repeat(60)}\nCHECK MANUALLY (${check.length}) — erroring, not provably dead:\n`
     );
     for (const r of check) console.log(`  ${r.entry}: ${r.url} (${r.detail})`);
   }
@@ -364,8 +410,16 @@ function printLinkReport(all: Result[], deadOnly: boolean): string {
     for (const r of back) console.log(`  ${r.entry}: ${r.url} (${r.detail})`);
   }
 
-  const okCount = results.length - dead.length - check.length;
-  return `ok ${okCount} | dead ${dead.length} | check ${check.length} | back ${back.length}`;
+  // The workflow folds this section away; keep the header in step with it.
+  if (!deadOnly && blocked.length > 0) {
+    console.log(
+      `\n${'='.repeat(60)}\nBLOCKED (${blocked.length}) — sites that refuse scripts, so these links are unverified:\n`
+    );
+    for (const r of blocked) console.log(`  ${r.entry}: ${r.url} (${r.detail})`);
+  }
+
+  const okCount = results.length - dead.length - check.length - blocked.length;
+  return `ok ${okCount} | dead ${dead.length} | check ${check.length} | blocked ${blocked.length} | back ${back.length}`;
 }
 
 // --- Prices -----------------------------------------------------------------
