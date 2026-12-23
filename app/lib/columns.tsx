@@ -17,7 +17,9 @@ import {
   RATES_AS_OF,
 } from './currency';
 import { TIER_LABELS, TIER_TIP, tierRank, type Tier } from './tiers';
+import { priceOptions } from './price-options';
 import { getPriceSource } from './price-source';
+import { PriceOptionRange } from '~/components/data/PriceOptions';
 import { PriceStaleMark } from '~/components/data/PriceSource';
 import { quantitySortValue } from './quantity';
 import { flattenPlatforms } from './platforms';
@@ -242,7 +244,8 @@ function renderBool(v: unknown) {
 }
 
 // Helper for formatting price (right-aligned, original currency; non-USD gets
-// a "≈ $X" tooltip). Arrays of price tiers show "from <cheapest>". Prices
+// a "≈ $X" tooltip). Versions show their range, quantity tiers "from
+// <cheapest>". Prices
 // older than PRICE_STALE_MONTHS get a small clock mark (entry page has the date).
 function formatPrice(v: unknown, item?: Record<string, unknown>) {
   if (v == null) return <span className="data-table-null">-</span>;
@@ -251,6 +254,16 @@ function formatPrice(v: unknown, item?: Record<string, unknown>) {
     const label = v.trim().toLowerCase();
     if (label === 'free') return <span>Free</span>;
     return <span className="data-table-null">{label}</span>;
+  }
+
+  const options = priceOptions(v);
+  if (options) {
+    return (
+      <>
+        {item && <PriceStaleMark source={getPriceSource(item)} status={item.status} />}
+        <PriceOptionRange options={options} />
+      </>
+    );
   }
 
   let prefix = '';

@@ -33,7 +33,12 @@
     },
     "price_source": { "$ref": "common.json#/definitions/price_source" },
     "price": {
-      "oneOf": [{ "$ref": "common.json#/definitions/price" }, { "type": "null" }]
+      "description": "One price, or one per version. Sorts by the cheapest; a filter matches any version.",
+      "oneOf": [
+        { "$ref": "common.json#/definitions/price" },
+        { "$ref": "common.json#/definitions/price_options" },
+        { "type": "null" }
+      ]
     },
     "diy_or_ots": { "$ref": "common.json#/definitions/diy_or_ots" },
     "inputs": {

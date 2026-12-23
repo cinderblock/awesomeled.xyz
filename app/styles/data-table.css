@@ -528,6 +528,10 @@
   border-radius: 8px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
 }
+/* An open popover (a price's versions) needs the space more */
+body:has(.more-info-popover) .data-table-img-preview {
+  display: none;
+}
 .data-table-img-preview img {
   display: block;
   max-width: 220px;

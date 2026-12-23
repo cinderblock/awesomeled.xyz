@@ -143,6 +143,21 @@ export function formatPriceText(p: ParsedPrice, forceCents = false): string {
 }
 
 /**
+ * "$255–$510", "$42.49–$49.99": the lowest and highest of several prices, each
+ * with its symbol so it doesn't read as one street-price range ("$3–8"). A
+ * single figure when they are all equal, '' when there are none.
+ */
+export function formatPriceSpan(prices: ParsedPrice[]): string {
+  if (prices.length === 0) return '';
+  const usd = (p: ParsedPrice) => toUSD(p) ?? Infinity;
+  const sorted = [...prices].sort((a, b) => usd(a) - usd(b));
+  const ends = [sorted[0], sorted[sorted.length - 1]];
+  const cents = ends.some((p) => p.amount % 1 !== 0);
+  const [from, to] = ends.map((p) => formatPriceText(p, cents));
+  return from === to ? from : `${from}–${to}`;
+}
+
+/**
  * Cheapest published price point (a kit, string or lamp), in USD, across a
  * commercial system's `pricing.examples`: the least it costs to buy in. Null
  * when nothing has a parseable price (quote-only systems).

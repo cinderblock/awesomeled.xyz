@@ -8,6 +8,25 @@ const rowCheckbox = (page: Page, name: string) =>
 const headers = (page: Page) => page.locator('.compare-header-name');
 const param = (page: Page, key: string) => new URL(page.url()).searchParams.get(key);
 
+test.describe('Versions of one product', () => {
+  test('Compare lists each version with its price, not the source notes', async ({ page }) => {
+    await gotoReady(page, '/compare?e=controllers/falcon-f16v4,controllers/falcon-f16v5');
+    const lists = page.locator('.price-options');
+    await expect(lists).toHaveCount(2);
+    await expect(lists.first()).toContainText('Bare board');
+    await expect(lists.first()).toContainText('Ready to run');
+    await expect(lists.first()).toContainText('power supply and enclosure');
+    await expect(page.getByText(/price source/i)).toHaveCount(0);
+  });
+
+  test('a table shows the range, and opens to the versions', async ({ page }) => {
+    await gotoReady(page, '/controllers?q=falcon%20f16v4');
+    const range = page.getByRole('button', { name: /^\$\d+–\$\d+: show the 2 versions$/ }).first();
+    await range.click();
+    await expect(page.locator('.price-options')).toContainText('Ready to run');
+  });
+});
+
 test.describe('Picking entries', () => {
   test('ticking rows fills the tray, which follows you to other categories', async ({ page }) => {
     await gotoReady(page, '/controllers?q=falcon');

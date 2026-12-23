@@ -13,6 +13,8 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { FieldValue } from '~/components/data/FieldValue';
 import { WithMeasuredMark } from '~/components/data/Measured';
+import { PriceOptionList } from '~/components/data/PriceOptions';
+import { PriceStaleMark } from '~/components/data/PriceSource';
 import { buildTableColumns, type TableColumn } from '~/components/data/table-columns';
 import { useTableParams } from '~/components/data/useTableParams';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
@@ -33,6 +35,8 @@ import { entityName, getPath, isPlainObject, keyDetails, SECTION_ORDER } from '~
 import { firstImageFile, imageUrl } from '~/lib/images';
 import { pageMeta } from '~/lib/meta';
 import { openSearch } from '~/lib/search-client';
+import { optionsText, priceOptions } from '~/lib/price-options';
+import { getPriceSource } from '~/lib/price-source';
 import { absoluteUrl, SITE_NAME } from '~/lib/site';
 import { toast } from '~/lib/toast';
 import { CATEGORIES, type BaseEntry } from '~/lib/types';
@@ -73,6 +77,19 @@ interface Row {
 // Shown in the header or not worth a row
 const SKIPPED_KEYS = new Set(['links', 'name', 'creator']);
 
+/** The versions a price column lists for an entry, if it lists any */
+function versionsOf(column: TableColumn | undefined, entry: BaseEntry | undefined) {
+  if (!column || !entry || column.field?.kind !== 'price') return null;
+  return priceOptions(getPath(entry, column.key));
+}
+
+/** A cell as plain text: there is room here for every version of a price */
+function cellText(column: TableColumn | undefined, entry: BaseEntry | undefined): string {
+  if (!column || !entry) return '';
+  const versions = versionsOf(column, entry);
+  return versions ? optionsText(versions) : column.text(entry);
+}
+
 /** What a field says about an entry, as a list whose order means nothing */
 function statements(column: TableColumn | undefined, entry: BaseEntry | undefined): string[] {
   if (!column || !entry) return [];
@@ -80,11 +97,14 @@ function statements(column: TableColumn | undefined, entry: BaseEntry | undefine
   if (column.field?.kind === 'keys' && isPlainObject(raw)) {
     return keyDetails(raw).map(({ key, detail }) => `${key}: ${detail ?? ''}`);
   }
+  // The names of a price's versions say nothing about what they cost
+  const versions = versionsOf(column, entry);
+  if (versions) return versions.map((version) => optionsText([version]));
   if (Array.isArray(raw)) {
     const values = column.values(entry);
     if (values.length > 0) return values;
   }
-  const text = column.text(entry);
+  const text = cellText(column, entry);
   return text === '' ? [] : [text];
 }
 
@@ -155,9 +175,7 @@ export default function ComparePage() {
       for (const col of columnsByCategory.get(categoryId) ?? []) {
         if (seen.has(col.key) || SKIPPED_KEYS.has(col.key)) continue;
         seen.add(col.key);
-        const texts = slots.map((slot) =>
-          slot.entry ? (slot.columns?.get(col.key)?.text(slot.entry) ?? '') : ''
-        );
+        const texts = slots.map((slot) => cellText(slot.columns?.get(col.key), slot.entry));
         if (texts.every((text) => text === '')) continue;
         // Entries still loading, or gone, say nothing either way
         const known = slots.filter((slot) => slot.state === 'ready');
@@ -511,6 +529,15 @@ function CompareCell({ slot, columnKey }: { slot: Slot; columnKey: string }) {
     return <span className="data-table-null">-</span>;
   }
   const value = getPath(slot.entry, columnKey);
+  const versions = versionsOf(column, slot.entry);
+  if (versions) {
+    return (
+      <>
+        <PriceStaleMark source={getPriceSource(slot.entry)} status={slot.entry.status} />
+        <PriceOptionList options={versions} />
+      </>
+    );
+  }
   return (
     <WithMeasuredMark
       item={slot.entry}

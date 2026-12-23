@@ -201,13 +201,33 @@ Every price you add or re-check should say where and when it was read, so the
 site can show "as of" and flag prices older than a year:
 
 ```yaml
-price: 24.95 # or {amount: 150, currency: EUR}, or quantity tiers
+price: 24.95 # or {amount: 150, currency: EUR}, quantity tiers, or versions
 price_source:
   retrieved: '2026-11-18' # YYYY-MM-DD; update it when you re-confirm the price
   vendor: Adafruit # distributor, manufacturer store, or marketplace
   part: '1234' # vendor part number, when it pins the exact SKU (e.g. LCSC C155753)
   url: https://www.adafruit.com/product/1234
 ```
+
+A product sold in more than one version (a bare board or a ready-to-run unit,
+with or without Ethernet) lists each version and its price:
+
+```yaml
+price:
+  - name: Bare board
+    price: 255
+    form: bare-board # bare-board, enclosed, ready-to-run, or kit
+  - name: Ready to run
+    price: 510
+    form: ready-to-run
+    includes: power supply and enclosure
+    url: https://example.com/ready-to-run # when it has its own page
+```
+
+Tables show the range ($255–$510) and sort by the cheapest. List only choices
+that exclude each other. Add-ons (a case, a longer warranty, or an SD card) go in
+`price_source.notes`. Versions with different ratings or datasheets, such as
+XT60 and XT90, are separate entries linked with a `related` entry (`type: variant`).
 
 Generic parts sold by many sellers at varying prices take a street-price
 range: `price: {amount: 3, max: 8}` with the marketplace as `vendor`.

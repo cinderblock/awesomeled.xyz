@@ -196,26 +196,10 @@
           "$ref": "common.json#/definitions/price"
         },
         {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "name": {
-                "type": "string"
-              },
-              "price": {
-                "$ref": "common.json#/definitions/price"
-              },
-              "pixels": {
-                "type": "integer"
-              }
-            },
-            "required": ["name", "price"]
-          }
+          "$ref": "common.json#/definitions/price_options"
         }
       ],
-      "description": "Price (bare number = USD, {amount, currency} for non-USD) or an array of price tiers"
+      "description": "One price, or one per version. Sorts by the cheapest; a filter matches any version."
     },
     "software": {
       "type": "object",

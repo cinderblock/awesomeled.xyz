@@ -673,6 +673,33 @@ describe('prices', () => {
     expect(unitPriceAt(price, 40000)?.usd).toBe(0.05);
   });
 
+  test('a product sold in versions is priced at the cheapest, and says so', () => {
+    const price = buildPrice(
+      entry('p', {
+        price: [
+          { name: 'Ready to run', price: 510, includes: 'power supply and enclosure' },
+          { name: 'Bare board', price: 255 },
+        ],
+      })
+    );
+    expect(price.tiers).toEqual([{ qty: 1, usd: 255 }]);
+    expect(price.versionNote).toBe(
+      'Price is for Bare board; Ready to run (power supply and enclosure) is $510'
+    );
+    // Versions with no pixel counts are not licence sizes
+    const controller = buildControllerOption(
+      entry('c', {
+        outputs: { count: 16 },
+        price: [
+          { name: 'Bare board', price: 255 },
+          { name: 'Ready to run', price: 510 },
+        ],
+      })
+    );
+    expect(controller.licenseTiers).toEqual([]);
+    expect(controller.price.tiers[0].usd).toBe(255);
+  });
+
   test('unpriceable values have no tiers', () => {
     for (const value of [undefined, null, 'varies', 'contact', 'unknown']) {
       const price = buildPrice(entry('p', { price: value }));

@@ -1,4 +1,5 @@
 import { ExternalLink, StickyNote } from 'lucide-react';
+import { PriceOptionList, PriceOptionRange } from '~/components/data/PriceOptions';
 import { Badge, getBadgeForValue, TextPill } from '~/components/ui/FeatureBadges';
 import { MoreInfo } from '~/components/ui/MoreInfo';
 import {
@@ -12,6 +13,7 @@ import {
   priceText,
   type FieldMeta,
 } from '~/lib/fields';
+import { priceOptions } from '~/lib/price-options';
 import { splitQuantity } from '~/lib/units';
 import { urlLabel } from '~/lib/url-label';
 
@@ -199,6 +201,14 @@ function renderBody(field: FieldMeta, value: unknown, compact: boolean): React.R
       return <Quantity field={field} value={value} />;
 
     case 'price': {
+      const options = priceOptions(value);
+      if (options) {
+        return compact ? (
+          <PriceOptionRange options={options} />
+        ) : (
+          <PriceOptionList options={options} />
+        );
+      }
       const text = priceText(value);
       return text ? <span className="tabular-nums">{text}</span> : <Empty />;
     }

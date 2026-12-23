@@ -13,6 +13,7 @@
 import type { BaseEntry } from './types';
 import { parseQuantity, type QuantityKind } from './quantity';
 import { formatPriceText, parsePrice, priceUSD, toUSD, type ParsedPrice } from './currency';
+import { optionsRange, priceOptions } from './price-options';
 import { formatQuantity, QUANTITY_KINDS } from './units';
 
 export type FieldKind =
@@ -338,13 +339,13 @@ const SKIPPED_PATHS = [
   /^related$/,
   /^related_/,
   /^variants$/,
-  /^price_source$/,
+  /^price_source(\.|$)/, // where the price was read: the "as of" line on entry pages
   /^sources$/, // per-field provenance, shown under each field on entry pages
   /^measurements$/, // measured values, shown beside the field they measure
   /^datasheet\.mirror(\.|$)/,
   /^datasheet\.sources$/,
   /^datasheet\.editions$/, // listed on entry pages (app/lib/datasheet.ts)
-  /(^|\.)source$/,
+  /(^|\.)source(\.|$)/,
 ];
 
 function isSkipped(path: string): boolean {
@@ -781,17 +782,35 @@ export function fieldNumber(
   }
 }
 
+/**
+ * Every number a numeric filter should test: one per version of a product
+ * sold in several (any of them in range is a match), else the field's number.
+ */
+export function fieldNumbers(
+  field: Pick<FieldMeta, 'kind' | 'quantity'>,
+  value: unknown
+): number[] {
+  const options = field.kind === 'price' ? priceOptions(value) : null;
+  const numbers = options ? options.map((o) => priceUSD(o.price)) : [fieldNumber(field, value)];
+  return numbers.filter((n): n is number => n != null);
+}
+
 function cheapest(prices: ParsedPrice[]): ParsedPrice {
   return prices.reduce((min, p) => ((toUSD(p) ?? Infinity) < (toUSD(min) ?? Infinity) ? p : min));
 }
 
-/** "$275", "from $0.02", "Free", "varies" — the price as a person would write it. */
+/**
+ * "$275", "$255–$510" (versions), "from $0.02" (quantity tiers), "Free",
+ * "varies": the price as a person would write it.
+ */
 export function priceText(value: unknown): string {
   if (value == null) return '';
   if (typeof value === 'string' && /^(free|varies|contact|unknown)$/i.test(value.trim())) {
     const label = value.trim().toLowerCase();
     return label === 'free' ? 'Free' : label;
   }
+  const options = priceOptions(value);
+  if (options) return optionsRange(options);
   if (Array.isArray(value)) {
     const tiers = value.map(parsePrice).filter((p): p is ParsedPrice => p != null);
     if (tiers.length === 0) return '';

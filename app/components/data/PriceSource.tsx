@@ -1,6 +1,8 @@
 import { History } from 'lucide-react';
 import { useNow } from '~/hooks/useNow';
+import { PriceOptionList } from '~/components/data/PriceOptions';
 import { formatPriceText, parsePrice } from '~/lib/currency';
+import { priceOptions } from '~/lib/price-options';
 import {
   type PriceSource,
   PRICE_STALE_MONTHS,
@@ -83,7 +85,7 @@ function priceText(v: unknown): string | null {
 
 /**
  * Entry-page price: a single price, a street-price range, published quantity
- * tiers (`[{qty, price, sku}]`) or named options (`[{name, price, pixels}]`),
+ * tiers (`[{qty, price, sku}]`) or versions (`[{name, price, form, …}]`),
  * followed by the "as of" provenance line.
  */
 export function PriceDetail({
@@ -96,34 +98,25 @@ export function PriceDetail({
   status?: unknown;
 }) {
   let body: React.ReactNode;
-  if (Array.isArray(value)) {
-    const rows = value.map(
-      (row) => (row ?? {}) as { qty?: unknown; name?: unknown; sku?: unknown; pixels?: unknown }
-    );
+  const options = priceOptions(value);
+  if (options) {
+    body = <PriceOptionList options={options} sku />;
+  } else if (Array.isArray(value)) {
+    const rows = value.map((row) => (row ?? {}) as { qty?: unknown; sku?: unknown });
     // Quantity tiers usually all price one part: name it once above the list
     // instead of repeating it in a third column (which narrow cards squeeze
     // into one character per line).
     const skus = new Set(rows.map((r) => (typeof r.sku === 'string' ? r.sku : '')));
     const sharedSku = skus.size === 1 ? [...skus][0] : '';
     const perRowExtra = (r: (typeof rows)[number]) =>
-      [
-        !sharedSku && typeof r.sku === 'string' ? r.sku : null,
-        typeof r.pixels === 'number' ? `${r.pixels.toLocaleString('en-US')} pixels` : null,
-      ]
-        .filter(Boolean)
-        .join(', ');
+      !sharedSku && typeof r.sku === 'string' ? r.sku : '';
     const hasExtra = rows.some((r) => perRowExtra(r) !== '');
     body = (
       <>
         {sharedSku && <span className="price-list-sku">{sharedSku}</span>}
         <ul className={`price-list${hasExtra ? ' price-list--extra' : ''}`}>
           {rows.map((r, i) => {
-            const label =
-              typeof r.qty === 'number'
-                ? `${r.qty.toLocaleString('en-US')}+`
-                : typeof r.name === 'string'
-                  ? r.name
-                  : null;
+            const label = typeof r.qty === 'number' ? `${r.qty.toLocaleString('en-US')}+` : null;
             return (
               <li key={i}>
                 <span className="price-list-label">{label}</span>

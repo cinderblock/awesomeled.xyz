@@ -777,6 +777,21 @@ html[data-table-layout='cards'] .data-table-sort-menu {
   color: oklch(0.8 0.09 200);
 }
 
+/* A price range that opens into its versions: reads as the price it is */
+.more-info--price {
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--muted-foreground);
+  text-underline-offset: 0.2em;
+}
+
 .more-info--note {
   padding: 0.15rem;
   border-color: transparent;

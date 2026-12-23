@@ -5,7 +5,8 @@
  */
 
 import { dirname, resolve } from 'path';
-import { parsePrice } from './currency';
+import { parsePrice, type ParsedPrice } from './currency';
+import { priceOptions } from './price-options';
 import { getDatabasePath, loadCategoryData } from './data';
 import { entityName } from './fields';
 import { firstImageFile, imageUrl } from './images';
@@ -66,12 +67,29 @@ export function categoryOgPath(categoryId: string): string {
 // Entry pages
 // ---------------------------------------------------------------------------
 
+/** Several versions in one currency: their lowest and highest price. */
+function optionsOffer(value: unknown): object | null {
+  const prices = (priceOptions(value) ?? [])
+    .map((o) => parsePrice(o.price))
+    .filter((p): p is ParsedPrice => p != null);
+  if (prices.length === 0 || prices.some((p) => p.currency !== prices[0].currency)) return null;
+  return {
+    '@type': 'AggregateOffer',
+    lowPrice: Math.min(...prices.map((p) => p.amount)),
+    highPrice: Math.max(...prices.map((p) => p.max ?? p.amount)),
+    priceCurrency: prices[0].currency,
+    offerCount: prices.length,
+  };
+}
+
 function entryOffer(entry: BaseEntry, url: string): object | null {
-  // Tier lists and free-text prices have no single figure to state
-  const price = Array.isArray(entry.price) ? null : parsePrice(entry.price);
-  if (!price || price.from) return null;
   const availability =
     entry.status === 'discontinued' ? { availability: 'https://schema.org/Discontinued' } : {};
+  const versions = optionsOffer(entry.price);
+  if (versions) return { ...versions, url, ...availability };
+  // Quantity tiers and free-text prices have no single figure to state
+  const price = Array.isArray(entry.price) ? null : parsePrice(entry.price);
+  if (!price || price.from) return null;
   if (price.max != null) {
     return {
       '@type': 'AggregateOffer',

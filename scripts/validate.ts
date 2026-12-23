@@ -23,6 +23,7 @@ import sharp from 'sharp';
 import type { BaseEntry } from '../app/lib/types';
 import { buildRelationGraph, type DanglingRef } from '../app/lib/relations';
 import { USD_PER } from '../app/lib/currency';
+import { priceOptions } from '../app/lib/price-options';
 import { checkDatasheet } from '../app/lib/datasheet';
 
 const DB_DIR = 'database';
@@ -132,6 +133,13 @@ function checkCurrencies(data: unknown, path = ''): string[] {
     }
   }
   return problems;
+}
+
+/** The versions a price lists are told apart by name, so names can't repeat. */
+function checkPriceOptions(price: unknown): string[] {
+  const names = (priceOptions(price) ?? []).map((o) => o.name.toLowerCase());
+  const repeated = names.filter((name, i) => names.indexOf(name) !== i);
+  return repeated.map((name) => `price: two versions are named "${name}"`);
 }
 
 /**
@@ -290,6 +298,7 @@ async function main() {
           () => validate.errors ?? []
         ),
         ...checkCurrencies(data),
+        ...checkPriceOptions((data as Record<string, unknown>)?.price),
         ...checkDatasheet((data as Record<string, unknown>)?.datasheet, today),
         ...(await checkImages(folder, data as Record<string, unknown>, referencedImages)),
       ];

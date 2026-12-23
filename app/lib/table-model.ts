@@ -28,6 +28,8 @@ export interface ModelColumn {
   values: (item: BaseEntry) => string[];
   /** Comparable number (numeric filters) */
   number: (item: BaseEntry) => number | null;
+  /** All its numbers, when a row can have several (a price per version): any may match */
+  numbers?: (item: BaseEntry) => number[];
   /** Plain text of the cell */
   text: (item: BaseEntry) => string;
   /** Sort key; null sorts last */
@@ -59,6 +61,13 @@ export function facetKey(value: string): string {
   return folded.replace(/[\s\-_()!]+/g, '') || folded;
 }
 
+/** The numbers a numeric filter tests a row by. */
+function numbersOf(col: ModelColumn, item: BaseEntry): number[] {
+  if (col.numbers) return col.numbers(item);
+  const n = col.number(item);
+  return n == null ? [] : [n];
+}
+
 /** Does one row pass one column's filter? */
 export function matchesFilter(col: ModelColumn, item: BaseEntry, value: FilterValue): boolean {
   if (!isFilterActive(value)) return true;
@@ -72,13 +81,14 @@ export function matchesFilter(col: ModelColumn, item: BaseEntry, value: FilterVa
   }
 
   if (isNumericFilter(value)) {
-    const n = col.number(item);
+    const numbers = numbersOf(col, item);
     // Unknown values stay visible unless the filter is strict: a missing
     // price is not evidence the product is out of range
-    if (n == null) return !value.strict;
-    if (value.min !== undefined && n < value.min) return false;
-    if (value.max !== undefined && n > value.max) return false;
-    return true;
+    if (numbers.length === 0) return !value.strict;
+    return numbers.some(
+      (n) =>
+        (value.min === undefined || n >= value.min) && (value.max === undefined || n <= value.max)
+    );
   }
 
   if (isBooleanFilter(value)) {
@@ -168,11 +178,11 @@ export function numericRange(
   let max = -Infinity;
   let known = 0;
   for (const row of rows) {
-    const n = col.number(row);
-    if (n == null) continue;
+    const numbers = numbersOf(col, row);
+    if (numbers.length === 0) continue;
     known++;
-    if (n < min) min = n;
-    if (n > max) max = n;
+    min = Math.min(min, ...numbers);
+    max = Math.max(max, ...numbers);
   }
   return known > 0 ? { min, max, known } : null;
 }

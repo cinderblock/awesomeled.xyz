@@ -121,7 +121,7 @@ export function controllerPrice(
 ) {
   if (controller.licenseTiers.length === 0) {
     const p = priced(controller.price, units);
-    return { ...p, priceNote: undefined as string | undefined };
+    return { ...p, priceNote: controller.price.versionNote };
   }
   // Sold by licence size: the cheapest tier that covers the pixels per unit
   const tiers = controller.licenseTiers;
@@ -230,6 +230,7 @@ export function buildBom(input: BomInput): Bom {
             : `${c.name} plugs into it`,
         qty: use.units,
         ...(hp ? money(hp) : { unitUSD: null, totalUSD: null }),
+        priceNote: host?.price.versionNote,
       });
     }
   }

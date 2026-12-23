@@ -12,6 +12,7 @@ import { getColumnsForCategory, type Column, type FilterConfig } from '~/lib/col
 import {
   enumLabel,
   fieldNumber,
+  fieldNumbers,
   fieldSortValue,
   fieldText,
   fieldValues,
@@ -175,6 +176,8 @@ function fromCurated(categoryId: string, col: Column, field: FieldMeta | undefin
     filterConfig: col.filterConfig ?? filterConfigFor(filterKind),
     values,
     number,
+    numbers:
+      field?.kind === 'price' ? (item) => fieldNumbers(field, getPath(item, key)) : undefined,
     sortKey,
     text,
     hasValue: (item) => !pseudo && !isEmptyValue(getPath(item, key)),
@@ -226,6 +229,7 @@ function fromField(field: FieldMeta): TableColumn {
       field.kind === 'price' ? { type: 'numeric', unit: '$' } : filterConfigFor(filterKind),
     values: (item) => fieldValues(field, getPath(item, key)),
     number: (item) => fieldNumber(field, getPath(item, key)),
+    numbers: (item) => fieldNumbers(field, getPath(item, key)),
     sortKey: (item) => fieldSortValue(field, getPath(item, key)),
     text: (item) => fieldText(field, getPath(item, key)),
     hasValue: (item) => !isEmptyValue(getPath(item, key)),

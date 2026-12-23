@@ -829,6 +829,54 @@ a.entry-updated:hover {
   font-size: 0.8125rem;
   overflow-wrap: break-word;
 }
+/* One product in several versions (components/data/PriceOptions.tsx): names in
+   one column, prices in the next. Long names wrap within their column. */
+.price-options-form {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.price-options-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: fit-content;
+  max-width: 100%;
+  gap: 0.35rem 0.75rem;
+}
+.price-options-list li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+.price-options-name {
+  color: var(--foreground);
+  overflow-wrap: break-word;
+}
+.price-options-name a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+}
+.price-options-price {
+  text-align: right;
+  white-space: nowrap;
+}
+.price-options-detail {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.price-options + .price-as-of {
+  margin-top: 0.35rem;
+}
+.price-range-summary {
+  display: none;
+}
 .price-as-of {
   color: var(--muted-foreground);
   font-size: 0.75rem;

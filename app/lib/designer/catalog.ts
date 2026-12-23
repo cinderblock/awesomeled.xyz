@@ -14,7 +14,8 @@
 
 import type { BaseEntry } from '../types';
 import { parseQuantity } from '../quantity';
-import { formatPriceText, parsePrice, toUSD } from '../currency';
+import { formatPriceText, parsePrice, priceUSD, toUSD } from '../currency';
+import { optionPrice, priceOptions, type PriceOption } from '../price-options';
 import { flattenPlatforms } from '../platforms';
 import { firstImageFile, imageUrl } from '../images';
 import { normalizeName, type Database, type RelationGraph } from '../relations';
@@ -110,6 +111,8 @@ export interface PriceInfo {
   vendor?: string;
   /** YYYY-MM-DD (or YYYY-MM) the price was read */
   retrieved?: string;
+  /** Sold in versions: which one this prices, and what the others cost */
+  versionNote?: string;
 }
 
 const NO_PRICE: PriceInfo = { tiers: [], text: null, currency: null, maxUSD: null, from: false };
@@ -117,12 +120,32 @@ const NO_PRICE: PriceInfo = { tiers: [], text: null, currency: null, maxUSD: nul
 /**
  * Price as quantity tiers in USD. Accepts a plain price (number, "$25",
  * {amount, currency}), a range or starting price ("€299-799", "330+") or
- * published quantity tiers ([{qty, price, sku}]). `raw` is the price value
+ * published quantity tiers ([{qty, price, sku}]). A product sold in versions
+ * is priced at the cheapest, named in `versionNote`. `raw` is the price value
  * when it isn't the entry's `price` (pattern drivers keep it under `pricing`).
  */
 export function buildPrice(entry: BaseEntry, raw: unknown = entry.price): PriceInfo {
   const source = dict(entry.price_source);
   const provenance = { vendor: str(source.vendor), retrieved: str(source.retrieved) };
+
+  const options = priceOptions(raw);
+  if (options) {
+    const known = options
+      .map((option) => ({ option, usd: priceUSD(option.price) }))
+      .filter((o): o is { option: PriceOption; usd: number } => o.usd != null)
+      .sort((a, b) => a.usd - b.usd)
+      .map(({ option }) => option);
+    if (known.length === 0) return { ...NO_PRICE, ...provenance };
+    const [cheapest, ...others] = known;
+    const named = (o: PriceOption) => `${o.name}${o.includes ? ` (${o.includes})` : ''}`;
+    return {
+      ...buildPrice(entry, cheapest.price),
+      versionNote: [
+        `Price is for ${named(cheapest)}`,
+        ...others.map((o) => `${named(o)} is ${optionPrice(o)}`),
+      ].join('; '),
+    };
+  }
 
   if (Array.isArray(raw)) {
     const tiers: PriceTier[] = [];
@@ -575,7 +598,8 @@ export interface ControllerOption {
 }
 
 function buildLicenseTiers(raw: unknown): LicenseTier[] {
-  if (!Array.isArray(raw)) return [];
+  // Versions that say nothing about pixels (a bare board, a kit) aren't licences
+  if (!Array.isArray(raw) || raw.every((item) => num(dict(item).pixels) == null)) return [];
   const tiers: LicenseTier[] = [];
   for (const item of raw) {
     const t = dict(item);
@@ -682,6 +706,8 @@ export function buildControllerOption(
       : null
     : nominalVoltage(dict(power.voltage).max);
 
+  const licenseTiers = buildLicenseTiers(entry.price);
+
   return {
     id: String(entry.id),
     kind: 'controller',
@@ -720,8 +746,8 @@ export function buildControllerOption(
     waterproof:
       typeof waterproof === 'string' || typeof waterproof === 'boolean' ? waterproof : null,
     platformTokens: [],
-    price: Array.isArray(entry.price) ? NO_PRICE : buildPrice(entry),
-    licenseTiers: buildLicenseTiers(entry.price),
+    price: licenseTiers.length > 0 ? NO_PRICE : buildPrice(entry),
+    licenseTiers,
   };
 }
 

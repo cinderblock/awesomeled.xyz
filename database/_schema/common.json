@@ -100,6 +100,45 @@
         "notes": { "type": "string" }
       }
     },
+    "price_options": {
+      "description": "Versions of one product at different prices, when the hardware and ratings are the same: the buyer picks one (bare board or Ready to run, an antenna, a license size). Add-ons that stack (a case, a warranty, an SD card) go in price_source.notes. Parts with different ratings or datasheets are separate entries linked by a related `variant`.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "price"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "What the buyer picks, in a few words (Bare board, Ready to run, Ethernet)"
+          },
+          "price": { "$ref": "common.json#/definitions/price" },
+          "form": {
+            "enum": ["bare-board", "enclosed", "ready-to-run", "kit"],
+            "description": "What the price buys: a board with no enclosure or supply, a unit in its enclosure, a unit with enclosure and power supply, or a bundle with other parts"
+          },
+          "includes": {
+            "type": "string",
+            "description": "What this version comes with (power supply and enclosure)"
+          },
+          "pixels": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Pixels this license or size covers. The system designer picks the cheapest version that covers a design."
+          },
+          "sku": {
+            "type": "string",
+            "description": "Vendor part number of this version"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "This version's own page, when price_source.url shows another one"
+          }
+        }
+      }
+    },
     "price_tiers": {
       "description": "Published quantity-tier unit prices (distributor or manufacturer)",
       "type": "array",
