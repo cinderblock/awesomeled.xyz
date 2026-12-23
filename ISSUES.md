@@ -718,3 +718,13 @@ e2e suite can't start on a machine without the browser. To reproduce: remove
 (`e2e/table.test.ts`) failed once in a full run with 4 workers: `aria-sort`
 never appeared after the first click. Alone it passed 5 times out of 5. It
 matters because a full run then reads like a regression.
+
+## Pages on a cold e2e dev server sometimes never hydrate
+
+2026-12-22, Windows, sentinel and CI: in a run of many e2e tests, a few fail in
+`gotoReady` (`e2e/helpers.ts`), waiting for `html[data-hydrated]` until the test
+times out. It is mostly the first tests of the run, `/controllers` above all,
+and which ones varies. 5 of 53 failed with 3 workers here; the same tests alone
+right after passed. CI shows one on most runs and passes it on a retry, both
+before and after Vite 7.3.8. It matters because local runs have no retries, so
+they read like a regression, and each one costs CI up to 90 seconds.
