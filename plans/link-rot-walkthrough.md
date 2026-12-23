@@ -6,8 +6,8 @@ CI run: https://github.com/cinderblock/list.awesomeled.xyz/actions/runs/47283449
 ## Done
 
 - Dead (2): fastled-esp8266-web-server source URL moved under `esp8266-fastled-webserver/` (fixed, configs re-read); hls got a `dead_links` entry for the `www` host.
-- Stale prices (2): lightwalls (starter kit page 404, gone from store) and protopixel-create (pricing page redirects, no public price); last published prices kept. The date bump in f262db4b was wrong (CONTRIBUTING: bump `retrieved` only when the price is re-confirmed) and showed 2020 prices as current; 90042580 restored the 2020 dates, so both show as stale again until question 6 is settled.
-- Review (2026-12-22): dead and back fixes hold. The CHECK buckets came from curl only: counts are approximate, bucket A was not checked in a browser, and newstar-ledstrip's 500 is a server error, not bot-walling. The connectors thread is splitting mt30-60 and xt60-90, which moves the flyingtech link in bucket B.
+- Stale prices (2): lightwalls (starter kit page 404, gone from store) and protopixel-create (pricing page redirects, no public price); last published prices kept. The date bump in f262db4b was wrong (CONTRIBUTING: bump `retrieved` only when the price is re-confirmed) and showed 2020 prices as current; 90042580 restored the 2020 dates, so both show as stale again (kept on purpose, see Decisions).
+- Review (2026-12-22): dead and back fixes hold. The CHECK buckets came from curl only: counts are approximate, bucket A was not checked in a browser; newstar-ledstrip's 500s came from probing it in parallel (all 14 pages load one at a time). The connectors thread is splitting mt30-60 and xt60-90, which moves the flyingtech link in bucket B.
 - Back (2): both false alarms, `dead_links` entries stay. solderlab.de still serves a placeholder ("test"); Amazon returns 404 to a browser UA (the checker's UA gets a soft 200).
 
 ## Check (131 reports, 117 unique URLs): proposed buckets
@@ -17,11 +17,21 @@ CI run: https://github.com/cinderblock/list.awesomeled.xyz/actions/runs/47283449
 - C. Flaky from CI, answers now (about 25): orangepi-dmx.org, rocketlife.com, yarilo.pro, farnell/mouser PDFs, wallyslights, btf-lighting, edisonreport, mattmillman, reddit, cnx-software.
 - D. Unconfirmed, needs a real browser (about 12 hosts): lightfactory.net, pharoscontrols.com, tmb.com/ims, ultralightsound.co.uk, ledlightinghut.com, raytac.com, datasheetspdf.com, edn.com, molex.com, analog.com, lightkraken.net (502), linux-sunxi.org (521).
 
-## Open questions
+## Decisions (Cameron, 2026-12-23)
 
-1. A: leave, or teach `scripts/check-links.ts` to treat 403 from known bot-walled hosts as ok? (recommend: teach it)
-2. B: update the two moved URLs and add `dead_links` for idealsealants? (recommend: yes)
-3. C: leave? (recommend: yes)
-4. D: let me verify in Chrome and report? (recommend: yes)
-5. ~~Push to origin?~~ Cameron (2026-12-10): push master without asking, now in CLAUDE.md. Pushed as `ac3840f0`.
-6. Archived prices on active entries (protopixel-create, lightwalls starter kit): set ProtoPixel's price to `contact` with the 2020 figure in the notes, and drop the Light Walls kit example? (recommend: yes)
+- A: 403s from known script-refusing sites get their own BLOCKED section (`BLOCKING_DOMAINS` in `scripts/check-links.ts`), folded away in the issue. Not counted as ok.
+- ProtoPixel Create keeps its 2020 price of €149/month.
+- Light Walls keeps the starter kit example ("leaning towards keeping it").
+- Push master without asking (2026-12-10).
+
+## Results (2026-12-23)
+
+- B: mt60 and harting-han-lectriflex follow the moved URLs; neutral-cure-silicone got a `dead_links` entry with a 2021 capture.
+- C: left alone.
+- D, in Chrome. Fine: lightfactory.net, pharoscontrols.com, tmb.com, ultralightsound.co.uk, ledlightinghut.com, edn.com, molex.com, analog.com. Still down: lightkraken.net (502, also on 2026-11-18; no Wayback copy), linux-sunxi.org (521; the three entries already carry a Wayback copy). datasheetspdf.com does not resolve (its DNSSEC is broken); it is only a second source for SM16711, which has a mirror. raytac.com returned an empty page.
+- Still behind a bot check in Chrome too: digikey, tindie, ebay, flyingtech, rs-online.
+- Not a frequency problem: the sweep is monthly, one request per second per site, and sites with a single link refuse it too.
+
+## Next
+
+- The 2027-01-03 run is the first with the BLOCKED section.
