@@ -78,10 +78,15 @@ function distToSeg(px: number, py: number, a: [number, number], b: [number, numb
 /**
  * Anti-aliased RGBA raster of the mark at size×size.
  * `bg` = flatten onto this opaque colour (for app icons); omit for transparent.
+ * `node` = colour of the nodes (black unless given).
  */
 export function raster(
   size: number,
-  { pad = 0.12, bg }: { pad?: number; bg?: [number, number, number] } = {}
+  {
+    pad = 0.12,
+    bg,
+    node = [0, 0, 0],
+  }: { pad?: number; bg?: [number, number, number]; node?: [number, number, number] } = {}
 ): Uint8Array {
   const { s, tx, ty } = fit(size, pad);
   const SS = 4; // supersampling
@@ -105,7 +110,7 @@ export function raster(
           ) {
             col = [0xc0, 0x00, 0x00];
           } else if (NODES.some(([nx, ny]) => Math.hypot(ax - nx, ay - ny) <= R)) {
-            col = [0, 0, 0];
+            col = node;
           }
           if (col) {
             rr += col[0];
