@@ -19,9 +19,9 @@ fast-forward.
 - [x] Data doubts: [data-doubts.md](data-doubts.md) (44 sourced fixes, `b1fa6307..49b46e2f`); nine owner questions there, relayed 2026-12-11
 - [x] Missing parts: [missing-parts.md](missing-parts.md) (64 new entries, aliases on 22; unresolved names 191 → 81); five owner questions there, relayed 2026-12-11
 - [x] Designer upgrades: [designer.md](designer.md) (host-board picker `fa66d544`; power supplies 35, fuses 17, wire 20 entries; the designer picks and prices them, `a95b6912..a9ca4393`)
-- [ ] Gemini 4 Neon copy review of the new public copy (host picker, three category pages, power pickers, datasheet editions labels): Antigravity quota exhausted until about 2026-12-12 2:00 PM PST; apply as a copy-only commit
+- [ ] Gemini 4 Neon copy review of the new public copy (host picker, three category pages, power pickers, datasheet editions labels): was blocked on the Antigravity quota, started 2026-12-25; apply as a copy-only commit
 - [x] Datasheet editions: [assets.md](assets.md) (`9b185708..f27be515`; 323 of 352 datasheets with a language, 64 entries with 99 editions); four owner questions there (4–7), relayed 2026-12-11
-- [x] Site audit: [site-audit.md](site-audit.md) (`47bbf278`; 45 defects, plus ideas). Cameron picks what to fix; #1 (wrong "Reviewed" dates in production) and #6 (`/undefined` links) fixed and verified on production (`cbf5d9b7`, `0e891577`)
+- [x] Site audit: [site-audit.md](site-audit.md) (`47bbf278`; 45 defects, plus ideas). Cameron picks what to fix; #1 (wrong "Reviewed" dates in production) and #6 (`/undefined` links) fixed and verified on production (`cbf5d9b7`, `0e891577`); #36 fixed, #12 (Vite) and #38 partly fixed by later threads, 2026-12-20 to 12-22
 - [ ] Pixel protocols: walkthrough sent 2026-12-10; migration waits on his answers
 
 ## Open questions for the user
@@ -30,7 +30,7 @@ fast-forward.
 2. Site audit picks; data-doubts questions 1–9; missing-parts questions 1–5 (each in its plan, relayed 2026-12-11).
 3. Datasheet editions questions 4–7 in [assets.md](assets.md).
 4. Designer: show supplies, fuses and wire on the System overview diagram? (Recommended: yes, as its own change.)
-5. Still open from earlier threads: link-rot buckets A–D ([link-rot-walkthrough.md](link-rot-walkthrough.md)); freezing the Google Sheet and contributor names for About ([spreadsheet-parity.md](spreadsheet-parity.md)); borderline image calls ([assets.md](assets.md), question 2).
+5. Still open from earlier threads: ~~link-rot buckets A–D~~ (decided and done 2026-12-23, [link-rot-walkthrough.md](link-rot-walkthrough.md)); freezing the Google Sheet and contributor names for About ([spreadsheet-parity.md](spreadsheet-parity.md)); borderline image calls ([assets.md](assets.md), question 2).
 
 ## Findings / gotchas
 
