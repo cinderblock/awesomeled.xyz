@@ -19,7 +19,7 @@ fast-forward.
 - [x] Data doubts: [data-doubts.md](data-doubts.md) (44 sourced fixes, `b1fa6307..49b46e2f`); nine owner questions there, relayed 2026-12-11
 - [x] Missing parts: [missing-parts.md](missing-parts.md) (64 new entries, aliases on 22; unresolved names 191 → 81); five owner questions there, relayed 2026-12-11
 - [x] Designer upgrades: [designer.md](designer.md) (host-board picker `fa66d544`; power supplies 35, fuses 17, wire 20 entries; the designer picks and prices them, `a95b6912..a9ca4393`)
-- [ ] Gemini 4 Neon copy review of the new public copy (host picker, three category pages, power pickers, datasheet editions labels): was blocked on the Antigravity quota, started 2026-12-25; apply as a copy-only commit
+- [x] Gemini 4 Neon copy review of the designer power parts, the three categories, and the datasheet links: done 2026-12-25, applied as one commit
 - [x] Datasheet editions: [assets.md](assets.md) (`9b185708..f27be515`; 323 of 352 datasheets with a language, 64 entries with 99 editions); four owner questions there (4–7), relayed 2026-12-11
 - [x] Site audit: [site-audit.md](site-audit.md) (`47bbf278`; 45 defects, plus ideas). Cameron picks what to fix; #1 (wrong "Reviewed" dates in production) and #6 (`/undefined` links) fixed and verified on production (`cbf5d9b7`, `0e891577`); #36 fixed, #12 (Vite) and #38 partly fixed by later threads, 2026-12-20 to 12-22
 - [ ] Pixel protocols: walkthrough sent 2026-12-10; migration waits on his answers
@@ -36,6 +36,7 @@ fast-forward.
 
 - 2026-12-10 evening: all five streams stopped on the account's weekly usage limit (reset 2:00 AM PST); restarted 2:41 AM PST (10:41Z) in their own threads. Their subagents died without reports, so each was told to review half-done work first and push in small batches.
 
+- Browser tests on the Linux build host: Playwright 1.58 refuses its Ubuntu release ("does not support chromium-headless-shell on ubuntu26.04-x64"). Set `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`. Three dev servers with five workers each timed out 14 of 163 tests; the same 14 passed with one server and three workers.
 - `.claude/skills/deploy/check-deploy.ts` has no `.env.local` on noook, so Cloudflare Pages build status can't be read here; deploys are confirmed by the GitHub Actions run and by probing https://awesomeled.xyz.
 
 ## Things not to do

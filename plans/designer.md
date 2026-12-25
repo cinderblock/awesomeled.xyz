@@ -192,7 +192,7 @@ version parses to the same design and serializes back byte for byte (held by uni
 
 ## Open questions for the user
 
-1. **Gemini 4 Neon copy review is still owed** for the host-board picker, the three category pages (descriptions, field labels, column names) and the power pickers and their notes. Antigravity's quota was exhausted on 2026-12-11 (resets about 2026-12-12 2 PM PST). Recommendation: run it once the quota is back and apply what it finds as a copy-only commit.
+1. ~~Gemini 4 Neon copy review~~: done and applied 2026-12-25.
 2. **The System overview diagram doesn't show supplies, fuses or wire as categories.** Recommendation: add them in a separate change; it is a new surface, not part of this brief.
 
 ## Things not to do
