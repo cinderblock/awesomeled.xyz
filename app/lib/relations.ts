@@ -204,6 +204,11 @@ export function entryNames(entry: BaseEntry): string[] {
   return names.filter((n) => typeof n === 'string' && n.trim());
 }
 
+/** What else an entry is called, besides its name: for search */
+export function otherNames(entry: BaseEntry): string[] {
+  return [...new Set(entryNames(entry))].filter((name) => name !== entry.name);
+}
+
 export type NameIndex = Map<string, EntryRef[]>;
 
 function buildIndex(db: Database, categories: string[]): NameIndex {

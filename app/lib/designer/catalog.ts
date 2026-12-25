@@ -18,7 +18,7 @@ import { formatPriceText, parsePrice, priceUSD, toUSD } from '../currency';
 import { optionPrice, priceOptions, type PriceOption } from '../price-options';
 import { flattenPlatforms } from '../platforms';
 import { firstImageFile, imageUrl } from '../images';
-import { normalizeName, type Database, type RelationGraph } from '../relations';
+import { normalizeName, otherNames, type Database, type RelationGraph } from '../relations';
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -47,6 +47,12 @@ function strings(v: unknown): string[] {
 function imagePath(category: string, entry: BaseEntry): string | undefined {
   const file = firstImageFile(entry);
   return file ? imageUrl(category, file, 'sm') : undefined;
+}
+
+/** The entry's other names, for the pickers' search; undefined when it has none */
+function searchNames(entry: BaseEntry): string[] | undefined {
+  const names = otherNames(entry);
+  return names.length > 0 ? names : undefined;
 }
 
 /** Discontinued or end-of-life: still usable in a design, but flagged */
@@ -244,6 +250,8 @@ export interface PixelOption {
   /** `<category>/<slug>`, the relation-graph key */
   ref: string;
   name: string;
+  /** Other names it goes by, as recorded; search finds it by them */
+  aliases?: string[];
   image?: string;
   status?: string;
   /** Protocol family (data.type), e.g. "WS2811/12" */
@@ -336,6 +344,7 @@ function sharedPixelFields(entry: BaseEntry) {
   const packages = strings(physical.packages);
   return {
     name: entry.name,
+    aliases: searchNames(entry),
     status: str(entry.status),
     family: str(data.type),
     clocked: typeof data.clocked === 'boolean' ? data.clocked : null,
@@ -540,6 +549,8 @@ export interface ControllerOption {
   path: string;
   ref: string;
   name: string;
+  /** Other names it goes by, as recorded; search finds it by them */
+  aliases?: string[];
   image?: string;
   status?: string;
   /** Pixel data outputs per unit; 0 when the entry records only auxiliary outputs (DMX ports) */
@@ -714,6 +725,7 @@ export function buildControllerOption(
     path: `/${category}/${entry.id}`,
     ref,
     name: entry.name,
+    aliases: searchNames(entry),
     image: imagePath(category, entry),
     status: str(entry.status),
     outputs: num(outputs.count) ?? (auxiliaryOnly ? 0 : null),
@@ -838,6 +850,7 @@ export function buildBoardOption(entry: BaseEntry): ControllerOption | null {
     path: `/microboards/${entry.id}`,
     ref: `microboards/${entry.id}`,
     name: entry.name,
+    aliases: searchNames(entry),
     image: imagePath('microboards', entry),
     status: str(entry.status),
     outputs,
@@ -1011,6 +1024,8 @@ export interface ConnectorOption {
   id: string;
   path: string;
   name: string;
+  /** Other names it goes by, as recorded; search finds it by them */
+  aliases?: string[];
   image?: string;
   status?: string;
   pinsMin: number | null;
@@ -1042,6 +1057,7 @@ export function buildConnectorOption(entry: BaseEntry): ConnectorOption {
     id: String(entry.id),
     path: `/connectors/${entry.id}`,
     name: entry.name,
+    aliases: searchNames(entry),
     image: imagePath('connectors', entry),
     status: str(entry.status),
     pinsMin: num(mech.min_pins),
@@ -1064,6 +1080,8 @@ export interface SourceOption {
   id: string;
   path: string;
   name: string;
+  /** Other names it goes by, as recorded; search finds it by them */
+  aliases?: string[];
   /** Other names it goes by ("FPP"), normalized */
   nameKeys: string[];
   status?: string;
@@ -1108,6 +1126,7 @@ export function buildSourceOption(entry: BaseEntry): SourceOption {
     id: String(entry.id),
     path: `/pattern-drivers/${entry.id}`,
     name: entry.name,
+    aliases: searchNames(entry),
     nameKeys: [entry.name, ...strings(entry.aliases)].map(normalizeName),
     status: str(entry.status),
     platforms: flattenPlatforms(entry.platforms),

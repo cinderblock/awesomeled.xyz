@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { CircleCheck, CircuitBoard, MonitorPlay, Search } from 'lucide-react';
 import {
@@ -25,6 +25,7 @@ import {
   type ShifterOption,
   type SourceOption,
 } from '~/lib/designer';
+import { listFilter } from '~/lib/search';
 import { SeverityIcon, Thumb } from './parts';
 
 /** The one note worth showing in a list row: the first error, else the first warning */
@@ -259,6 +260,12 @@ export function ShifterPicker({ shifters, group, onSelect }: ShifterPickerProps)
 // ---------------------------------------------------------------------------
 // Connectors
 
+/** What the search boxes here look in */
+const searchFields = (part: { name: string; aliases?: string[] }) => ({
+  n: part.name,
+  a: part.aliases,
+});
+
 interface ConnectorPickerProps {
   connectors: ConnectorOption[];
   group: GroupAnalysis;
@@ -270,10 +277,11 @@ export function ConnectorPicker({ connectors, group, outdoor, onSelect }: Connec
   const selectedId = group.connector?.id ?? '';
   const [query, setQuery] = useState('');
   const [showUnfit, setShowUnfit] = useState(false);
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const search = useMemo(() => listFilter(connectors, searchFields), [connectors]);
+  const found = useMemo(() => search(query), [search, query]);
 
   const rows = connectors
-    .filter((c) => c.id === selectedId || words.every((w) => c.name.toLowerCase().includes(w)))
+    .filter((c) => c.id === selectedId || found.has(c))
     .map((connector) => ({
       connector,
       fit: evaluateConnector(connector, {
@@ -418,14 +426,15 @@ export function SourcePicker({ sources, controllers, selected, onSelect }: Sourc
   const [query, setQuery] = useState('');
   const [fossOnly, setFossOnly] = useState(false);
   const [showUnfit, setShowUnfit] = useState(false);
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const search = useMemo(() => listFilter(sources, searchFields), [sources]);
+  const found = useMemo(() => search(query), [search, query]);
 
   const rows = sources
     .filter((s) => {
       if (s.id === selected) return true;
       if (isRetired(s.status)) return false;
       if (fossOnly && s.foss !== true) return false;
-      return words.every((w) => s.name.toLowerCase().includes(w));
+      return found.has(s);
     })
     .map((source) => {
       const fit = evaluateSource(source, controllers);

@@ -9,24 +9,13 @@ import { entityName, fieldText, fieldValues, getPath, isEmptyValue } from './fie
 import { loadFieldCatalog } from './fields.server';
 import { factColumns, keyFacts } from './key-facts.server';
 import { firstImageFile } from './images';
+import { otherNames } from './relations';
 import type { SearchDoc } from './search';
-import { CATEGORIES, type BaseEntry } from './types';
+import { CATEGORIES } from './types';
 
 const KEY_FACT_COUNT = 3;
 // Prose is searchable, but only its opening: the index ships to every searcher
 const PROSE_LIMIT = 240;
-
-function otherNames(entry: BaseEntry): string[] {
-  const names: string[] = [];
-  if (Array.isArray(entry.aliases)) names.push(...entry.aliases.map(String));
-  if (Array.isArray(entry.variants)) {
-    for (const variant of entry.variants) {
-      const name = entityName(variant);
-      if (name) names.push(name);
-    }
-  }
-  return [...new Set(names)].filter((name) => name !== entry.name);
-}
 
 /** The whole database as search records. */
 export function buildSearchIndex(): SearchDoc[] {

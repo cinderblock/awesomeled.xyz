@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { Search, Zap } from 'lucide-react';
 import { fmtVolts, isRetired, type ControllerOption, type PixelOption } from '~/lib/designer';
+import { listFilter } from '~/lib/search';
 
 interface PixelPickerProps {
   pixels: PixelOption[];
@@ -30,22 +31,20 @@ function clockConflict(pixel: PixelOption, controller: ControllerOption | null):
   return null;
 }
 
-function matches(pixel: PixelOption, query: string): boolean {
-  if (!query) return true;
-  const haystack = `${pixel.name} ${pixel.family ?? ''} ${pixel.packages ?? ''}`.toLowerCase();
-  return query
-    .toLowerCase()
-    .split(/\s+/)
-    .every((word) => haystack.includes(word));
-}
+/** What the search box looks in: names, protocol family, and packages ("5050") */
+const searchFields = (pixel: PixelOption) => ({
+  n: pixel.name,
+  a: pixel.aliases,
+  t: [pixel.family, pixel.packages].filter(Boolean).join(' | '),
+});
 
 export function PixelPicker({ pixels, selectedId, controller, onSelect }: PixelPickerProps) {
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<KindFilter>('all');
 
-  const visible = pixels.filter(
-    (p) => (kind === 'all' || p.kind === kind) && matches(p, query.trim())
-  );
+  const search = useMemo(() => listFilter(pixels, searchFields), [pixels]);
+  const found = useMemo(() => search(query), [search, query]);
+  const visible = pixels.filter((p) => (kind === 'all' || p.kind === kind) && found.has(p));
   const sections: { title: string; hint: string; items: PixelOption[] }[] = [
     {
       title: 'Integrated pixels',

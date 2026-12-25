@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { CircleCheck, Cpu, Search } from 'lucide-react';
 import {
@@ -15,6 +15,7 @@ import {
   type ControllerOption,
   type GroupAnalysis,
 } from '~/lib/designer';
+import { listFilter } from '~/lib/search';
 import { SeverityIcon, Thumb } from './parts';
 
 interface ControllerPickerProps {
@@ -136,6 +137,19 @@ function OptionRow({
   );
 }
 
+/** Also findable by what it plugs into and what it runs ("teensy", "wled") */
+const searchFields = (c: ControllerOption) => ({
+  n: c.name,
+  a: c.aliases,
+  t: [
+    c.requiresHost,
+    ...c.hostIds.map((id) => id.replace(/^mb-/, '').replace(/-/g, ' ')),
+    ...c.firmware,
+  ]
+    .filter(Boolean)
+    .join(' | '),
+});
+
 export function ControllerPicker({
   controllers,
   group,
@@ -152,23 +166,14 @@ export function ControllerPicker({
   const [showBoards, setShowBoards] = useState(group.controller?.kind === 'board');
   const [showUnfit, setShowUnfit] = useState(false);
 
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const search = useMemo(() => listFilter(controllers, searchFields), [controllers]);
+  const found = useMemo(() => search(query), [search, query]);
   const candidates: Candidate[] = controllers
     .filter((c) => {
       if (c.id === selectedId) return true;
       if (!showRetired && isRetired(c.status)) return false;
       if (!showBoards && c.kind === 'board') return false;
-      // Also findable by what it plugs into and what it runs ("teensy", "wled")
-      const haystack = [
-        c.name,
-        c.requiresHost,
-        ...c.hostIds.map((id) => id.replace(/^mb-/, '').replace(/-/g, ' ')),
-        ...c.firmware,
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-      return words.every((w) => haystack.includes(w));
+      return found.has(c);
     })
     .map((controller) => {
       const other = others.get(controller.id);

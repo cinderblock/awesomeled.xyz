@@ -152,6 +152,22 @@ test.describe('System Designer: building a design', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the pickers know parts by their other names', async ({ page }) => {
+    await open(page, '/designer');
+    const pixels = await openPicker(page, 'g0-pixels');
+    const search = pixels.getByRole('searchbox', { name: 'Search pixel types' });
+    for (const query of ['ws2812b', 'WS2812-B', 'neopixel']) {
+      await search.fill(query);
+      await expect(pixels.locator('[data-id="ws2812"]'), query).toBeVisible();
+    }
+    await search.fill('zzzzqqqq');
+    await expect(pixels).toContainText('No pixel types match');
+
+    const controllers = await openPicker(page, 'g0-controller');
+    await controllers.getByRole('searchbox', { name: 'Search controllers' }).fill('falcon f16 v5');
+    await expect(controllers.locator('[data-id="falcon-f16v5"]')).toBeVisible();
+  });
+
   test('number fields can be cleared and retyped', async ({ page }) => {
     await open(page, '/designer?p=ws2812&x=4&n=250');
     const perString = page.getByLabel('Pixels per string');
