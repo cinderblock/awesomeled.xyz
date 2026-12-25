@@ -6,8 +6,11 @@ import type { BaseEntry } from './types';
  * (dev: on request) by the database-thumbs Vite plugin (scripts/thumbs.ts).
  */
 
-/** Thumbnail sizes: longest edge in px. `sm` for table/designer chips, `md` for hover previews. */
-export const THUMB_SIZES = { sm: 240, md: 480 } as const;
+/**
+ * Thumbnail sizes: longest edge in px. `xs` for table rows and search results,
+ * `sm` for cards and designer chips, `md` for hover previews.
+ */
+export const THUMB_SIZES = { xs: 80, sm: 240, md: 480 } as const;
 export type ThumbSize = keyof typeof THUMB_SIZES;
 export type ImageSize = ThumbSize | 'full';
 
@@ -15,6 +18,20 @@ export type ImageSize = ThumbSize | 'full';
 export function imageUrl(category: string, file: string, size: ImageSize = 'full'): string {
   if (size === 'full') return `/database-images/${category}/${file}`;
   return `/database-thumbs/${size}/${category}/${file.replace(/\.[^.]+$/, '')}.webp`;
+}
+
+/**
+ * `src`, `srcSet` and `sizes` for the picture beside a name in a table row or
+ * a search result: 36 px there, 56 px on a phone's cards. The browser takes
+ * the 80 px file unless a card on a dense screen needs more.
+ */
+export function thumbSources(category: string, file: string) {
+  const xs = imageUrl(category, file, 'xs');
+  return {
+    sizes: '(max-width: 640px) 56px, 36px',
+    srcSet: `${xs} ${THUMB_SIZES.xs}w, ${imageUrl(category, file, 'sm')} ${THUMB_SIZES.sm}w`,
+    src: xs,
+  };
 }
 
 export interface EntryImage {

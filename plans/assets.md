@@ -58,7 +58,7 @@ so the entry page shows them (see Plan step 4).
 1. [x] Coverage script + baseline numbers (`bun run coverage:assets`).
 2. [x] Tooling: `bun run add-image` (fetch → crop → WebP → YAML `images:` block → checkerboard preview; `--attribute-only`; honest UA for Wikimedia).
 3. [x] Shared `datasheet` schema block on connectors, level converters, microboards, pixel decoders (stream 2 later added controllers/adapters); datasheet icon in those tables.
-4. [x] Display: build-time thumbnails (`scripts/thumbs.ts`, 240/480 px, content-addressed cache, never committed); thumbnail before each table name; 480 px hover preview; entry hero 480 px + gallery strip + credit line with license link and "cropped" note; designer uses thumbnails (DIY boards' images now resolve).
+4. [x] Display: build-time thumbnails (`scripts/thumbs.ts`, 80/240/480 px, content-addressed cache, never committed); 80 px thumbnail before each table name; 480 px hover preview; entry hero 480 px + gallery strip + credit line with license link and "cropped" note; designer uses thumbnails (DIY boards' images now resolve).
 5. [x] Research: 10 parallel agents, one per category batch; every image reviewed on contact sheets; ported onto upstream with a three-way root-key port. Per-entry sources in `plans/assets-research/`.
 6. [x] Validator image checks (exists, WebP, ≤1200 px, ≤256 KB, source + credit, no orphans).
 7. [x] Mirror prep: `--check`/`--only`, `datasheet.sources` fallback (`mirror.fetched_from`), curl fallback (Git-for-Windows safe), `R2_ENDPOINT`, single-quoted dates, end-to-end test vs mock S3 (`tests/unit/mirror-datasheets.test.ts`).

@@ -17,7 +17,7 @@ import { Badge, getBadgeForValue, TextPill } from '~/components/ui/FeatureBadges
 import { getPath, type FieldMeta } from '~/lib/fields';
 import { WithMeasuredMark } from '~/components/data/Measured';
 import { COMPARE_MAX, entryRef, toggleCompare, useCompareItems } from '~/lib/compare';
-import { firstImageFile, imageUrl } from '~/lib/images';
+import { firstImageFile, imageUrl, thumbSources } from '~/lib/images';
 import { getPref, setPref, usePref } from '~/lib/prefs';
 import { newIssueUrl } from '~/lib/site';
 import {
@@ -1007,7 +1007,7 @@ function NameThumb({ category, entry }: { category: string; entry: BaseEntry }) 
     <span className="data-table-thumb" aria-hidden="true">
       {file && (
         <img
-          src={imageUrl(category, file, 'sm')}
+          {...thumbSources(category, file)}
           alt=""
           loading="lazy"
           decoding="async"

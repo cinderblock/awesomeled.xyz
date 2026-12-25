@@ -347,6 +347,48 @@ test.describe('Density', () => {
   });
 });
 
+test.describe('Thumbnails', () => {
+  const loadedThumbs = (page: Page) =>
+    page
+      .locator('.data-table-container tbody .data-table-thumb img')
+      .evaluateAll((images) =>
+        (images as HTMLImageElement[])
+          .filter((image) => image.complete && image.naturalWidth > 0)
+          .map((image) => new URL(image.currentSrc).pathname.split('/')[2])
+      );
+
+  for (const deviceScaleFactor of [1, 2]) {
+    test(`table rows load the 80 px pictures on a ${deviceScaleFactor}x screen`, async ({
+      browser,
+    }) => {
+      const page = await browser.newPage({ deviceScaleFactor });
+      await gotoReady(page, '/controllers');
+      await expect.poll(async () => (await loadedThumbs(page)).length).toBeGreaterThan(5);
+      expect(new Set(await loadedThumbs(page))).toEqual(new Set(['xs']));
+
+      const picture = await page.request.get(
+        (await page.locator('.data-table-thumb img').first().getAttribute('src'))!
+      );
+      expect(picture.headers()['content-type']).toBe('image/webp');
+      expect((await picture.body()).length).toBeLessThan(6000);
+      await page.close();
+    });
+  }
+
+  test("a phone's cards, with bigger pictures on a dense screen, load the next size", async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({
+      deviceScaleFactor: 3,
+      viewport: { width: 390, height: 800 },
+    });
+    await gotoReady(page, '/controllers');
+    await expect.poll(async () => (await loadedThumbs(page)).length).toBeGreaterThan(0);
+    expect(new Set(await loadedThumbs(page))).toEqual(new Set(['sm']));
+    await page.close();
+  });
+});
+
 test.describe('Share and export', () => {
   test('copies a Markdown table of what is on screen', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);

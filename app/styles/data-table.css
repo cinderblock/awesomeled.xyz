@@ -411,7 +411,7 @@
   text-decoration: underline;
 }
 
-/* Product thumbnail before the name (derived 240px WebP, see app/lib/images.ts) */
+/* Product thumbnail before the name (derived WebP, see thumbSources in app/lib/images.ts) */
 .data-table-thumb {
   display: inline-flex;
   align-items: center;

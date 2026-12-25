@@ -1,4 +1,4 @@
-import { imageUrl } from '~/lib/images';
+import { thumbSources } from '~/lib/images';
 import { highlightParts, type SearchDoc } from '~/lib/search';
 import { CATEGORIES } from '~/lib/types';
 
@@ -32,7 +32,7 @@ export function SearchResult({ doc, query }: { doc: SearchDoc; query: string }) 
     <>
       <span className="search-result-thumb" aria-hidden="true">
         {doc.img && (
-          <img src={imageUrl(doc.c, doc.img, 'sm')} alt="" loading="lazy" decoding="async" />
+          <img {...thumbSources(doc.c, doc.img)} alt="" loading="lazy" decoding="async" />
         )}
       </span>
       <span className="search-result-main">
