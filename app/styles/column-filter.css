@@ -234,7 +234,6 @@
 .filter-input {
   width: 100%;
   padding: var(--space-2);
-  font-size: 0.875rem;
   border: 1px solid var(--input);
   border-radius: var(--radius-md);
   background-color: var(--background);

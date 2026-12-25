@@ -159,6 +159,26 @@ button {
   background: none;
 }
 
+/* Fields. Their text size comes from one variable, because iOS Safari zooms
+   the page when a field under 16px takes focus: phones and other touch
+   screens get 16px, a mouse gets the denser size. */
+:root {
+  --field-font-size: 0.875rem;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  :root {
+    --field-font-size: max(1rem, 16px);
+  }
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: var(--field-font-size);
+}
+
 /* Images */
 img {
   max-width: 100%;

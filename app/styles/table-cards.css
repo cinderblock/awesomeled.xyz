@@ -270,13 +270,22 @@ html[data-table-layout='cards'] .data-table-density {
   .data-table-search-kbd {
     display: none;
   }
-}
 
-/* The smallest phones: search gets its own row, the buttons the next */
-@media (max-width: 360px) {
+  /* Search gets the first row to itself, the count and the buttons the next */
+  .data-table-controls-inner {
+    gap: var(--space-2);
+  }
+
   .data-table-search {
     flex-basis: 100%;
     max-width: none;
+  }
+
+  /* "12 of 134 entries" wraps in its own corner rather than pushing a button
+     to a third row */
+  .data-table-count {
+    flex: 1 1 4rem;
+    line-height: 1.25;
   }
 }
 

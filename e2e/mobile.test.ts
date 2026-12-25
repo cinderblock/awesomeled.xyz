@@ -74,6 +74,57 @@ test.describe('Phone widths', () => {
   });
 });
 
+test.describe('Fields', () => {
+  const FIELDS = [
+    { path: '/', field: '#home-search-input' },
+    { path: '/controllers', field: '.data-table-search-input' },
+    { path: '/protocols', field: '.proto-checker-field select' },
+    { path: '/designer', field: '.designer-title-input' },
+    { path: '/search', field: '.search-page-input input' },
+  ];
+
+  test('iOS has no reason to zoom: every field is 16px or more, in the site font', async ({
+    page,
+  }) => {
+    test.slow(); // several full page loads
+    await page.setViewportSize({ width: 375, height: 667 });
+    for (const { path, field } of FIELDS) {
+      await gotoReady(page, path);
+      await expect(page.locator(field).first(), path).toBeVisible();
+      const small = await page.locator('input, select, textarea').evaluateAll((fields) =>
+        fields
+          .map((el) => ({ el, style: getComputedStyle(el) }))
+          .filter(
+            ({ style }) => parseFloat(style.fontSize) < 16 || !style.fontFamily.includes('Inter')
+          )
+          .map(({ el, style }) => `${el.outerHTML.slice(0, 80)}: ${style.font}`)
+      );
+      expect(small, path).toEqual([]);
+    }
+  });
+
+  test('table search gets a full row, with the buttons on one row under it', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('awesomeledlist_table_view', '"table"'));
+    for (const width of [320, 375, 430]) {
+      await page.setViewportSize({ width, height: 667 });
+      // A search makes the count beside the buttons as long as it gets
+      await gotoReady(page, '/controllers?q=falcon');
+      const search = (await page.locator('.data-table-search').boundingBox())!;
+      const controls = (await page.locator('.data-table-controls-inner').boundingBox())!;
+      expect(search.width, `at ${width}px`).toBeGreaterThan(controls.width - 1);
+      const tools = page.locator('.data-table-tools');
+      const middles = await tools.evaluateAll((groups) =>
+        groups.map((group) => {
+          const box = group.getBoundingClientRect();
+          return Math.round(box.top + box.height / 2);
+        })
+      );
+      expect(new Set(middles).size, `rows of buttons at ${width}px`).toBe(1);
+      expect(middles[0]).toBeGreaterThan(search.y + search.height);
+    }
+  });
+});
+
 const html = (page: Page) => page.locator('html');
 const cards = (page: Page) => page.locator('.data-table-container tbody tr[data-row-id]');
 const tableHead = (page: Page) => page.locator('.data-table-container thead');
