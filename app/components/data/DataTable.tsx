@@ -237,9 +237,12 @@ export function DataTable({ data, fields, category }: DataTableProps) {
   const [search, setSearchLocal] = useState(urlSearch);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Sync local state when the URL changes from outside (back button, links)
+  // Sync local state when the URL changes from outside (back button, links),
+  // but not when it catches up with this box: more may have been typed since
+  const sentSearchRef = useRef<string | null>(null);
   useEffect(() => {
-    setSearchLocal(urlSearch);
+    if (sentSearchRef.current !== urlSearch) setSearchLocal(urlSearch);
+    sentSearchRef.current = null;
   }, [urlSearch]);
 
   useEffect(
@@ -253,7 +256,10 @@ export function DataTable({ data, fields, category }: DataTableProps) {
     (value: string) => {
       setSearchLocal(value);
       if (debounceRef.current) clearTimeout(debounceRef.current);
-      debounceRef.current = setTimeout(() => updateParams({ q: value || null }, true), 150);
+      debounceRef.current = setTimeout(() => {
+        sentSearchRef.current = value;
+        updateParams({ q: value || null }, true);
+      }, 150);
     },
     [updateParams]
   );

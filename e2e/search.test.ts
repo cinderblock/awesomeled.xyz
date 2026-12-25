@@ -109,6 +109,45 @@ test.describe('Search page', () => {
     await expect(page.getByRole('searchbox').first()).toHaveValue('sk6812');
   });
 
+  for (const { path, name } of [
+    { path: '/search', name: 'Search every category' },
+    { path: '/controllers', name: 'Search Controllers' },
+  ]) {
+    test(`typing on while the address catches up loses nothing: ${path}`, async ({ page }) => {
+      await gotoReady(page, path);
+      const box = page.getByRole('searchbox', { name });
+      // The address follows the box after a pause. Type one more word at the
+      // worst moment: the address is new, the page has not rendered it yet.
+      await box.evaluate((input: HTMLInputElement) => {
+        const replaceState = history.replaceState.bind(history);
+        history.replaceState = (state, title, url) => {
+          replaceState(state, title, url);
+          if (!String(url).endsWith('q=falcon')) return;
+          const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!;
+          setValue.set!.call(input, 'falcon f16');
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          const watch = () => {
+            if (input.value !== 'falcon f16') input.dataset.lost = input.value;
+            requestAnimationFrame(watch);
+          };
+          requestAnimationFrame(watch);
+        };
+      });
+      await box.fill('falcon');
+      await expect.poll(() => new URL(page.url()).searchParams.get('q')).toBe('falcon f16');
+      await expect(box).toHaveValue('falcon f16');
+      await expect(box).not.toHaveAttribute('data-lost');
+
+      // An address from elsewhere still fills the box
+      await page.evaluate(() => {
+        history.pushState(null, '', '?q=pixlite');
+        history.pushState(null, '', '?q=wled');
+        history.back();
+      });
+      await expect(box).toHaveValue('pixlite');
+    });
+  }
+
   test('spellings of one thing find the same entries, here and in the tables', async ({ page }) => {
     const counts = async (spellings: string[], status: string, box: string) => {
       const seen: string[] = [];

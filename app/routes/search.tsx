@@ -39,11 +39,14 @@ export default function SearchPage() {
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { index, failed } = useSearchIndex(true);
 
-  // Follow the URL when it changes from outside (back button, a link)
+  // Follow the URL when it changes from outside (back button, a link), but not
+  // when it catches up with this box: more may have been typed since
   const [seenQuery, setSeenQuery] = useState(urlQuery);
+  const [sentQuery, setSentQuery] = useState<string | null>(null);
   if (seenQuery !== urlQuery) {
     setSeenQuery(urlQuery);
-    if (text.trim() !== urlQuery) setText(urlQuery);
+    setSentQuery(null);
+    if (sentQuery !== urlQuery && text.trim() !== urlQuery) setText(urlQuery);
   }
 
   useEffect(
@@ -58,6 +61,7 @@ export default function SearchPage() {
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       const q = value.trim();
+      setSentQuery(q);
       setSearchParams(q ? { q } : {}, { replace: true });
     }, 200);
   };
