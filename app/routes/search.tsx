@@ -1,8 +1,9 @@
 import { Search as SearchIcon } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { PageWrapper } from '~/components/layout/PageWrapper';
 import { useHydrated } from '~/hooks/useHydrated';
+import { useUrlText } from '~/hooks/useUrlText';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { resultPath, SearchResult } from '~/components/search/SearchResult';
 import { pageMeta } from '~/lib/meta';
@@ -35,19 +36,9 @@ export default function SearchPage() {
   // The page is prerendered without a query: hydrate that way, then read ?q=
   const hydrated = useHydrated();
   const urlQuery = hydrated ? (searchParams.get('q') ?? '') : '';
-  const [text, setText] = useState(urlQuery);
+  const [text, setText, sent] = useUrlText(urlQuery);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { index, failed } = useSearchIndex(true);
-
-  // Follow the URL when it changes from outside (back button, a link), but not
-  // when it catches up with this box: more may have been typed since
-  const [seenQuery, setSeenQuery] = useState(urlQuery);
-  const [sentQuery, setSentQuery] = useState<string | null>(null);
-  if (seenQuery !== urlQuery) {
-    setSeenQuery(urlQuery);
-    setSentQuery(null);
-    if (sentQuery !== urlQuery && text.trim() !== urlQuery) setText(urlQuery);
-  }
 
   useEffect(
     () => () => {
@@ -61,7 +52,7 @@ export default function SearchPage() {
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       const q = value.trim();
-      setSentQuery(q);
+      sent(q);
       setSearchParams(q ? { q } : {}, { replace: true });
     }, 200);
   };

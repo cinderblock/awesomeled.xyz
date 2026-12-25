@@ -59,6 +59,7 @@ import { buildTableColumns, defaultColumnKeys, type TableColumn } from './table-
 import { FIXED_HEADER_HEIGHT, useStickyHeader } from './useStickyHeader';
 import { useTableParams } from './useTableParams';
 import { useDensity } from '~/hooks/useDensity';
+import { useUrlText } from '~/hooks/useUrlText';
 import { useTableLayout } from '~/hooks/useTableLayout';
 
 // Re-exported for existing imports; these live in lib/table-state now
@@ -234,16 +235,8 @@ export function DataTable({ data, fields, category }: DataTableProps) {
 
   // ---- Search --------------------------------------------------------------
   // Local state for immediate input response; the URL follows after a pause
-  const [search, setSearchLocal] = useState(urlSearch);
+  const [search, setSearchLocal, sentSearch] = useUrlText(urlSearch);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Sync local state when the URL changes from outside (back button, links),
-  // but not when it catches up with this box: more may have been typed since
-  const sentSearchRef = useRef<string | null>(null);
-  useEffect(() => {
-    if (sentSearchRef.current !== urlSearch) setSearchLocal(urlSearch);
-    sentSearchRef.current = null;
-  }, [urlSearch]);
 
   useEffect(
     () => () => {
@@ -257,11 +250,11 @@ export function DataTable({ data, fields, category }: DataTableProps) {
       setSearchLocal(value);
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
-        sentSearchRef.current = value;
+        sentSearch(value);
         updateParams({ q: value || null }, true);
       }, 150);
     },
-    [updateParams]
+    [setSearchLocal, sentSearch, updateParams]
   );
 
   // ---- Filters -------------------------------------------------------------
@@ -293,7 +286,7 @@ export function DataTable({ data, fields, category }: DataTableProps) {
     setSearchLocal('');
     // Sorting has its own reset
     updateParams({ f: null, q: null });
-  }, [updateParams]);
+  }, [setSearchLocal, updateParams]);
 
   // ---- Rows ----------------------------------------------------------------
   const searchTexts = useMemo(
