@@ -311,6 +311,8 @@ a maker's or controller maker's statement; "(no doc)": no document found.
 
 ## Open questions for the user
 
+**Cameron, 2026-12-25: "all recommended".** Every recommendation below is approved as written; don't re-ask.
+
 1. **Where protocols live**: (C, recommended) reference files
    `database/protocols/<id>.yaml` with their own pages, not a category; or (A)
    a 13th category; or (B) keep them in TypeScript.

@@ -193,7 +193,7 @@ version parses to the same design and serializes back byte for byte (held by uni
 ## Open questions for the user
 
 1. ~~Gemini 4 Neon copy review~~: done and applied 2026-12-25.
-2. **The System overview diagram doesn't show supplies, fuses or wire as categories.** Recommendation: add them in a separate change; it is a new surface, not part of this brief.
+2. **The System overview diagram doesn't show supplies, fuses or wire as categories.** Recommendation: add them in a separate change; it is a new surface, not part of this brief. **Approved (Cameron, 2026-12-25).**
 
 ## Things not to do
 

@@ -148,6 +148,8 @@ What was searched for each, and what came back: [missing-parts-searches.md](miss
 
 ## Open questions
 
+**Cameron, 2026-12-25: "all recommended".** Every recommendation below is approved as written; don't re-ask.
+
 1. **SMART PXL sits in two categories**: `pixels/smart-pxl` (the dots, so "SPXL" in eight controllers' pixel lists resolves) and the older `commercial-systems/smartpxl` (the range as a system), linked by `related`. Controller pixel lists resolve only against `pixels/` and `pixel-ics/`. Recommendation: keep both; revisit when `data.protocol` lands, since "SPXL" is really a protocol name.
 2. **Wildcard names** ("WS28xx", "TM180x", "UCS19xx", "LPD880x", "P981x", bare "WS" / "SK" / "APA") can never resolve to one entry. Recommendation: leave them as plain text; if they should link, that is a resolver feature (pattern → family), not data.
 

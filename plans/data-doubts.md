@@ -117,6 +117,8 @@ written back into ISSUES.md.
 
 ## Open questions
 
+**Cameron, 2026-12-25: "all recommended".** Every recommendation below is approved as written; don't re-ask.
+
 1. **`gpio.min: 3V` on ws2811 / ws2812.** Their sheets give VIH as 0.7 VDD
    (3.5 V at 5 V). Recommendation: change both to 3.5 V with the sheet
    quote; it makes the designer ask for a level shifter from 3.3 V boards,

@@ -24,13 +24,20 @@ fast-forward.
 - [x] Site audit: [site-audit.md](site-audit.md) (`47bbf278`; 45 defects, plus ideas). Cameron picks what to fix; #1 (wrong "Reviewed" dates in production) and #6 (`/undefined` links) fixed and verified on production (`cbf5d9b7`, `0e891577`); #36 fixed, #12 (Vite) and #38 partly fixed by later threads, 2026-12-20 to 12-22
 - [ ] Pixel protocols: walkthrough sent 2026-12-10; migration waits on his answers
 
+## Next round (Cameron, 2026-12-25: "all recommended")
+
+One stage at a time, in this order: five at once used up the weekly limit on 2026-12-10.
+
+1. [ ] **(current)** Audit quick wins: #2 search spellings, #3 trailing-slash redirects, #4 designer aliases, #5 designer overflow, #7 invisible keyboard stops, #8 compression and caching, #9 thumbnail size, #10 phone table search ([site-audit.md](site-audit.md))
+2. [ ] Pixel-protocols migration, all five recommendations ([pixel-protocols.md](pixel-protocols.md)), with the ~80 corrections
+3. [ ] Stream follow-ups: data doubts 1–9 ([data-doubts.md](data-doubts.md)), missing parts ([missing-parts.md](missing-parts.md)), datasheet editions 4–7 ([assets.md](assets.md)), and supplies, fuses, and wire on the System overview diagram ([designer.md](designer.md))
+
 ## Open questions for the user
 
-1. The five pixel-protocol decisions (recommendations in the plan).
-2. Site audit picks; data-doubts questions 1–9; missing-parts questions 1–5 (each in its plan, relayed 2026-12-11).
-3. Datasheet editions questions 4–7 in [assets.md](assets.md).
-4. Designer: show supplies, fuses and wire on the System overview diagram? (Recommended: yes, as its own change.)
-5. Still open from earlier threads: ~~link-rot buckets A–D~~ (decided and done 2026-12-23, [link-rot-walkthrough.md](link-rot-walkthrough.md)); freezing the Google Sheet and contributor names for About ([spreadsheet-parity.md](spreadsheet-parity.md)); borderline image calls ([assets.md](assets.md), question 2).
+1. Contributor names for the About page ([spreadsheet-parity.md](spreadsheet-parity.md)).
+2. Borderline image calls ([assets.md](assets.md), question 2).
+
+Freezing the Google Sheet is Cameron's to do (recommended; steps in [spreadsheet-parity.md](spreadsheet-parity.md)).
 
 ## Findings / gotchas
 

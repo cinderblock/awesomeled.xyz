@@ -231,6 +231,8 @@ pattern drivers.
 
 ## Open questions for the user
 
+Questions 4 to 7 are approved as recommended (Cameron, 2026-12-25). Question 2 is still open.
+
 1. ~~R2 mirror setup~~: answered 2026-11-22 ("go for it", as staged); see step 11.
 2. **Borderline image calls** worth a glance (details in `plans/assets-research/`): neopixelbooster recorded as CC BY-NC-SA 4.0 (README) though its LICENCE file says CC BY-SA 4.0; LED-strip sellers (LEDYi, Superlighting) as `community` datasheet hosts for Titan/UCS ICs whose makers publish none; a few retailer photos for generic diffusers (Screwfix, eplastics).
 3. ~~Keep both editions, with version metadata~~: answered 2026-12-10 (yes, as proposed); built in step 14. (Cameron, 2026-11-27: "can we keep both? having translations (and the modern version) are both valuable. we could even mark things like version number"). The proposal was: `version`, `language`, `date` on `datasheet`; a new `datasheet.editions[]` (`{url, version, language, date, host, notes}`) for other revisions and translations, listed under the datasheet link on entry pages; `sources` stays "the same file on another host" (the mirror's fallback), so the Titan English copies, ws2811's original Adafruit sheet and similar move from `sources` to `editions`. Editions not mirrored at first. Primary stays the maker's newest.
