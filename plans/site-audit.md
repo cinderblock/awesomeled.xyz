@@ -57,7 +57,7 @@
 
 ### 3. Every page but the home page redirects to a trailing slash
 
-- **Fixed:** `28be32b3`, 2026-12-25, with browser tests of the built site. `buildEnd` flattens `x/index.html` to `x.html`, so Cloudflare Pages answers `/x` itself and sends old `/x/` links to it. Proven on a Cloudflare branch preview before `master`: category pages that are also folders, entries, page data, the 404 page, and `_redirects`.
+- **Fixed:** `28be32b3`, 2026-12-25, with browser tests of the built site. `buildEnd` flattens `x/index.html` to `x.html`, so Cloudflare Pages answers `/x` itself and sends old `/x/` links to it. Proven on a Cloudflare branch preview before `master`: category pages that are also folders, entries, page data, the 404 page, and `_redirects`. On the GitHub Pages backup, `/x` now answers directly too, but old `/x/` links get its 404 page: GitHub Pages does not redirect them.
 - **Severity / effort:** high / M
 - **Seen:** `GET /pixels` returns `308 Location: /pixels/`. So do `/search`, `/compare`, `/designer`, and every entry: 596 of 597 sitemap URLs redirect. The canonical tag, `og:url`, sitemap, JSON-LD, and every internal link use the form without the slash, so the canonical never equals the URL that is served. Lighthouse's `redirects` audit puts the cost at roughly 800 to 960 ms on throttled mobile and 250 to 360 ms on desktop for each hard navigation.
 - **Why it matters:** every visit from a search result, a shared link, or a refresh pays for a redirect, and search engines are told the preferred URL is one that redirects.
@@ -99,7 +99,7 @@
 
 ### 8. Route data is served uncompressed and nothing is cached past 4 hours
 
-- **Fixed:** `4b23ad70`, 2026-12-25, with browser tests of the built site. `controllers.data` went from 280,834 B on production to 81,892 B with Brotli on a Cloudflare branch preview, where `/assets/*` is `max-age=31536000, immutable`. Files whose names have no hash (pages, page data, images, icons) keep being revalidated.
+- **Fixed:** `4b23ad70`, 2026-12-25, with browser tests of the built site. On production `controllers.data` went from 280,834 B to 81,842 B with Brotli, and `/assets/*` is `max-age=31536000, immutable`. Files whose names have no hash keep their old lifetimes: pages and page data are revalidated each time, and images, icons, and CSV files after the zone's 4 hours.
 - **Severity / effort:** medium / S
 - **Seen:** `.data` files (what a client-side navigation downloads) are served as `application/octet-stream` with no `content-encoding`: `controllers.data` 267,490 B, `pixel-ics.data` 130 kB, `pattern-drivers.data` 84 kB, `pixels.data` 82 kB. Brotli would make the first about 65 kB. Hashed `/assets/*`, fonts, and images get `cache-control: public, max-age=14400, must-revalidate`, not a long `immutable` lifetime. The repo has no `public/_headers`.
 - **Why it matters:** clicking a category on a phone downloads four times more than it needs to, and returning visitors revalidate every asset after four hours.
@@ -107,7 +107,7 @@
 
 ### 9. Table thumbnails are six times larger than shown
 
-- **Fixed:** `18b6c601`, 2026-12-25, with unit and e2e tests. Desktop `/controllers` loads 102 thumbnails as before: 967,816 B of a 1,418,662 B page became 234,259 B of 674,720 B.
+- **Fixed:** `18b6c601`, 2026-12-25, with unit and e2e tests. Desktop `/controllers` loads 102 thumbnails as before: 967,816 B of a 1,418,662 B page became 229,848 B of 678,751 B on production.
 - **Severity / effort:** medium / S
 - **Seen:** table rows show a 40×30 px thumbnail but load the 240 px wide "sm" file (4 to 19 kB each; `THUMB_SIZES` in `app/lib/images.ts`, made by `scripts/thumbs.ts`). With dense rows the browser's lazy-load margin pulls 107 of them on desktop `/controllers`: 974 kB of a 1,409 kB page.
 - **Why it matters:** two thirds of the biggest page's weight is pixels nobody sees.
