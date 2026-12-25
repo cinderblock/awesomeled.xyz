@@ -34,7 +34,7 @@ Recreate the Awesome LED List project with a new software stack based on React R
 ### 1.4 Configure SSG
 
 - Set up React Router for static pre-rendering
-- Configure routes to generate `index.html` files in directories
+- Generate each page as `x.html`, which hosts serve at `/x`
 - Ensure nice URLs work on simple web servers
 
 ### 1.5 Verify Dev Experience

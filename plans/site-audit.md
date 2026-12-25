@@ -3,15 +3,15 @@
 ## Top picks
 
 1. **Every "Reviewed" date is the last deploy's time** (#1, high, S; fixed in `cbf5d9b7`): 605 of 605 sitemap `lastmod`s, every entry page, table, and export.
-2. **Search treats spelling variants as different words** (#2, high, M): "artnet" 17 results, "art-net" 128; "12v" 26, "12 v" 287.
-3. **Every page but the home page redirects to a trailing slash** (#3, high, M): canonical, sitemap, and all internal links point at URLs that 308.
-4. **The designer's pixel picker does not know aliases** (#4, medium, S): "ws2812b" finds nothing there, though global search finds it.
-5. **`/designer` scrolls sideways on phones** (#5, medium, S): one `white-space: nowrap` link, up to 98 px too wide.
+2. **Search treats spelling variants as different words** (#2, high, M; fixed in `6ffe46dd`): "artnet" 17 results, "art-net" 128; "12v" 26, "12 v" 287.
+3. **Every page but the home page redirects to a trailing slash** (#3, high, M; fixed in `28be32b3`): canonical, sitemap, and all internal links point at URLs that 308.
+4. **The designer's pixel picker does not know aliases** (#4, medium, S; fixed in `75c6a141`): "ws2812b" finds nothing there, though global search finds it.
+5. **`/designer` scrolls sideways on phones** (#5, medium, S; fixed in `6bb02423`): one `white-space: nowrap` link, up to 98 px too wide.
 6. **The last entry of each category links to `/<category>/undefined`** (#6, medium, S; fixed in `0e891577`): 12 broken links, one line of code.
-7. **The home page has 14 invisible keyboard stops before the search box** (#7, medium, S).
-8. **Route data is served uncompressed and nothing is cached past 4 hours** (#8, medium, S): `controllers.data` is 267 kB on the wire.
-9. **Table thumbnails are six times larger than shown** (#9, medium, S): about 1 MB of images on the desktop controllers table.
-10. **On a phone the table search box is 70 px wide and zooms the page when tapped** (#10, medium, S).
+7. **The home page has 14 invisible keyboard stops before the search box** (#7, medium, S; fixed in `a7418712`).
+8. **Route data is served uncompressed and nothing is cached past 4 hours** (#8, medium, S; fixed in `4b23ad70`): `controllers.data` is 267 kB on the wire.
+9. **Table thumbnails are six times larger than shown** (#9, medium, S; fixed in `18b6c601`): about 1 MB of images on the desktop controllers table.
+10. **On a phone the table search box is 70 px wide and zooms the page when tapped** (#10, medium, S; fixed in `31ba1807` and `3ec071c7`).
 
 ## About this audit
 
@@ -40,6 +40,16 @@
 
 ### 2. Search treats spelling variants as different words
 
+- **Fixed:** `6ffe46dd`, 2026-12-25, with unit and e2e tests. The index and the query are read the same way (`app/lib/search-text.ts`), and the site search, the table search, and the designer's pickers share it. Exact spellings still rank first. Letters typed while the address was updating used to be lost on `/search` and in the tables; fixed in `8c01565d`.
+- **Result counts at `/search`, before → after** (718 entries):
+  - "artnet" 17 → 131, "art-net" 128 → 131, "art net" 132 → 131
+  - "wifi" 6 → 51, "wi-fi" 48 → 51, "wi fi" 178 → 51
+  - "e131" 2 → 104, "e1.31" 12 → 104, "sacn" 103 → 104
+  - "12v" 30 → 50, "12 v" 370 → 50, "12-volt" 0 → 50, "5v" 40 → 71, "5 v" 472 → 71
+  - "ws-2812" 14 → 161, "ws2812" 161 → 161, "ws 2812" 154 → 154, "ws2812b" 93 → 93
+  - "rpi" 6 → 44, "raspberry pi" 40 → 40, "raspberrypi" 14 → 40, "raspberry-pi" 15 → 40
+  - "wifi controller" 1 → 16, "wi-fi controller" 15 → 16, "esp-32" 8 → 51, "esp32" 51 → 51
+  - "18 awg" 16 → 3, "18awg" 3 → 3. "1.5a" 1 → 0 and "1.2v" 2 → 0: the old results only held those characters inside another number.
 - **Severity / effort:** high / M
 - **Seen** at `/search?q=…` (result counts): "artnet" 17, "art-net" 128, "art net" 132. "wifi" 6, "wi-fi" 50. "e131" 2, "e1.31" 12, "sacn" 101. "12v" 26, "12 v" 287. "ws-2812" 14, "ws2812" 160. "rpi" 6, "raspberry pi" 40. "wifi controller" returns one result.
 - **Why it matters:** people type these the way forums and vendors spell them, get a short list, and assume the database is thin.
@@ -47,6 +57,7 @@
 
 ### 3. Every page but the home page redirects to a trailing slash
 
+- **Fixed:** `28be32b3`, 2026-12-25, with browser tests of the built site. `buildEnd` flattens `x/index.html` to `x.html`, so Cloudflare Pages answers `/x` itself and sends old `/x/` links to it. Proven on a Cloudflare branch preview before `master`: category pages that are also folders, entries, page data, the 404 page, and `_redirects`.
 - **Severity / effort:** high / M
 - **Seen:** `GET /pixels` returns `308 Location: /pixels/`. So do `/search`, `/compare`, `/designer`, and every entry: 596 of 597 sitemap URLs redirect. The canonical tag, `og:url`, sitemap, JSON-LD, and every internal link use the form without the slash, so the canonical never equals the URL that is served. Lighthouse's `redirects` audit puts the cost at roughly 800 to 960 ms on throttled mobile and 250 to 360 ms on desktop for each hard navigation.
 - **Why it matters:** every visit from a search result, a shared link, or a refresh pays for a redirect, and search engines are told the preferred URL is one that redirects.
@@ -54,6 +65,7 @@
 
 ### 4. The designer's pixel picker does not know aliases
 
+- **Fixed:** `75c6a141`, 2026-12-25, with an e2e test. All the designer's pickers match aliases and variant names, with the same rules as the site search.
 - **Severity / effort:** medium / S
 - **Seen:** on `/designer`, typing "ws2812b" in "Pick pixels" gives "No pixel types match “ws2812b”." Global search and the home page's own "WS2812B" chip find WS2812 through its alias.
 - **Why it matters:** WS2812B is the most common name for the most common pixel, and this is the first step of the designer.
@@ -61,6 +73,7 @@
 
 ### 5. `/designer` scrolls sideways on phones
 
+- **Fixed:** `6bb02423`, 2026-12-25; the phone overflow test now covers `/designer`.
 - **Severity / effort:** medium / S
 - **Seen:** the empty designer is wider than the screen in WebKit by 98 px at 320, 43 px at 375, and 25 px at 393 (Chromium: 39 px at 375). The offender is the intro link "New to pixel systems? See how the parts fit together." (402 px wide), from `.designer-intro a { white-space: nowrap }` at `app/styles/designer.css:108-110`. No other page type overflows at 320, 375, 393, 430, or 667×375.
 - **Why it matters:** the whole page slides sideways on the owner's own kind of phone.
@@ -78,6 +91,7 @@
 
 ### 7. The home page has 14 invisible keyboard stops before the search box
 
+- **Fixed:** `a7418712`, 2026-12-25, with an e2e test.
 - **Severity / effort:** medium / S
 - **Seen:** on `/` the category strip is hidden with `max-height: 0; opacity: 0; pointer-events: none` (`app/styles/layout.css:174-181`) but its 12 tabs and 2 scroll arrows stay focusable and stay in the accessibility tree. It takes 23 Tab presses to reach the hero search, 13 of them with nothing visibly focused. On every other page the strip's scroll arrows are hidden the same way (`app/components/layout/CategoryNav.tsx:86-100`) and are also still focusable.
 - **Why it matters:** keyboard and screen-reader users start every visit in a run of invisible controls (WCAG 2.4.7 Focus Visible, 2.4.3 Focus Order).
@@ -85,6 +99,7 @@
 
 ### 8. Route data is served uncompressed and nothing is cached past 4 hours
 
+- **Fixed:** `4b23ad70`, 2026-12-25, with browser tests of the built site. `controllers.data` went from 280,834 B on production to 81,892 B with Brotli on a Cloudflare branch preview, where `/assets/*` is `max-age=31536000, immutable`. Files whose names have no hash (pages, page data, images, icons) keep being revalidated.
 - **Severity / effort:** medium / S
 - **Seen:** `.data` files (what a client-side navigation downloads) are served as `application/octet-stream` with no `content-encoding`: `controllers.data` 267,490 B, `pixel-ics.data` 130 kB, `pattern-drivers.data` 84 kB, `pixels.data` 82 kB. Brotli would make the first about 65 kB. Hashed `/assets/*`, fonts, and images get `cache-control: public, max-age=14400, must-revalidate`, not a long `immutable` lifetime. The repo has no `public/_headers`.
 - **Why it matters:** clicking a category on a phone downloads four times more than it needs to, and returning visitors revalidate every asset after four hours.
@@ -92,6 +107,7 @@
 
 ### 9. Table thumbnails are six times larger than shown
 
+- **Fixed:** `18b6c601`, 2026-12-25, with unit and e2e tests. Desktop `/controllers` loads 102 thumbnails as before: 967,816 B of a 1,418,662 B page became 234,259 B of 674,720 B.
 - **Severity / effort:** medium / S
 - **Seen:** table rows show a 40×30 px thumbnail but load the 240 px wide "sm" file (4 to 19 kB each; `THUMB_SIZES` in `app/lib/images.ts`, made by `scripts/thumbs.ts`). With dense rows the browser's lazy-load margin pulls 107 of them on desktop `/controllers`: 974 kB of a 1,409 kB page.
 - **Why it matters:** two thirds of the biggest page's weight is pixels nobody sees.
@@ -99,6 +115,7 @@
 
 ### 10. On a phone the table search box is 70 px wide and zooms the page
 
+- **Fixed:** `31ba1807` and `3ec071c7` (card view), 2026-12-25, with e2e tests. The search box has the first row to itself, and fields are 16 px and in Inter on phones and touch screens.
 - **Severity / effort:** medium / S
 - **Seen:** at 375 px in table view the search input shrinks to about 70 px, showing one letter of its placeholder, and the Share button wraps to its own row. The input's text is 14 px, so iOS Safari zooms the page on focus (every category page). `/protocols` has a 13 px range input and two 15 px selects; the designer has 13 px inputs. Text inputs also do not inherit Inter: `app/styles/base.css:154-155` sets `font-family: inherit` on `button` only, so WebKit draws the placeholders in a serif face.
 - **Why it matters:** search is the main tool on a table of 134 rows, and on a phone it is the hardest control to use.
