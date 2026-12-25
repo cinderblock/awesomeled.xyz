@@ -174,9 +174,9 @@ export function SupplyPicker({
       ) : (
         <ul className="designer-options">
           <AutoOption selected={!chosen} onSelect={() => onSelect('')}>
-            The cheapest that covers the load in the fewest units, at no more than {SUPPLY_MAX_AMPS}{' '}
-            A each; a plug-in adapter where one is enough.
-            {best && ` Now ${best.name}.`}
+            The fewest units of {SUPPLY_MAX_AMPS} A or less each, then the cheapest. Where one
+            plug-in adapter is enough, it comes first.
+            {best && ` Currently ${best.name}.`}
           </AutoOption>
           {rows.map(({ supply: s, count, cost, suitsSite, overCurrent }) => (
             <Option
@@ -219,7 +219,7 @@ export function SupplyPicker({
                   )}
                   {overCurrent && (
                     <Note severity="warning">
-                      Can deliver {fmtAmps(s.amps)}, all of it into a short ahead of the fuses.
+                      Can deliver {fmtAmps(s.amps)} into a short between the supply and the fuses.
                     </Note>
                   )}
                 </>
@@ -252,15 +252,16 @@ export function FusePicker({ analysis, fuses, holders, onSelect }: FusePickerPro
     <div className="designer-picker">
       <p className="designer-picker-count">
         {fmtInt(demand.feeds)} power feed{demand.feeds === 1 ? '' : 's'} of up to{' '}
-        {fmtAmps(demand.maxFeedAmps)} at up to {fmtVolts(demand.maxVoltage)}. Each gets a fuse at
-        the supply end, rated {fmtInt((FUSE_MARGIN - 1) * 100)}% above its current so it doesn’t
-        blow in normal use. The fuse’s voltage rating has to cover the rail.
+        {fmtAmps(demand.maxFeedAmps)} at up to {fmtVolts(demand.maxVoltage)}. Each gets a fuse on
+        its positive (+) wire at the supply end, rated at least {fmtInt((FUSE_MARGIN - 1) * 100)}%
+        above its current so it doesn’t blow in normal use. The fuse’s DC voltage rating must be at
+        least the rail’s voltage.
       </p>
       <ul className="designer-options">
         <AutoOption selected={!fuseChosen} onSelect={() => onSelect('')}>
-          The common blade size where it is rated for the rail, then the cheapest.
+          The common blade type where it is rated for the rail, then the cheapest.
           {auto
-            ? ` Now ${auto.name}.`
+            ? ` Currently ${auto.name}.`
             : ' Nothing in the database fits this design, so the parts list names the ratings.'}
         </AutoOption>
         {rows.map(({ fuse: f, voltageOk, covers, hasHolder }) => {
@@ -284,7 +285,7 @@ export function FusePicker({ analysis, fuses, holders, onSelect }: FusePickerPro
               meta={[
                 `${fmt(f.ratings[0], 1)}–${fmt(f.ratings[f.ratings.length - 1], 1)} A`,
                 f.maxVoltage != null ? `rated ${fmtVolts(f.maxVoltage)}` : 'voltage rating?',
-                hasHolder ? null : 'no holder for this size in the database',
+                hasHolder ? null : 'no holder for this type in the database',
               ]
                 .filter(Boolean)
                 .join(' · ')}
@@ -292,12 +293,14 @@ export function FusePicker({ analysis, fuses, holders, onSelect }: FusePickerPro
                 <>
                   {voltageOk === false && (
                     <Note severity="error">
-                      Rated below the {fmtVolts(demand.maxVoltage)} rail.
+                      DC voltage rating is below the {fmtVolts(demand.maxVoltage)} rail.
                     </Note>
                   )}
                   {!covers && (
                     <Note severity="warning">
-                      Too small for a {fmtAmps(demand.maxFeedAmps)} feed.
+                      Goes up to {fmt(f.ratings[f.ratings.length - 1], 1)} A; a{' '}
+                      {fmtAmps(demand.maxFeedAmps)} feed needs a{' '}
+                      {fmtAmps(demand.maxFeedAmps * FUSE_MARGIN)} fuse or larger.
                     </Note>
                   )}
                 </>
@@ -338,16 +341,18 @@ export function HolderPicker({ analysis, holders, onSelect }: HolderPickerProps)
   return (
     <div className="designer-picker">
       <p className="designer-picker-count">
-        One fuse position per power feed: {fmtInt(demand.feeds)}
+        One fuse per power feed: {fmtInt(demand.feeds)}
         {need.fuseType ? ` ${need.fuseType}` : ''} fuse{demand.feeds === 1 ? '' : 's'} of up to{' '}
-        {fmtAmps(need.largestFuse)}. An in-line holder goes in one feed wire. A fuse block feeds
-        every position from one positive stud, so each supply needs its own block.
+        {fmtAmps(need.largestFuse)}. An in-line holder goes in one feed’s positive (+) wire. A fuse
+        block feeds all its circuits from one shared positive input, so never share a block between
+        supplies.
       </p>
       <ul className="designer-options">
         <AutoOption selected={!holderChosen} onSelect={() => onSelect('')}>
-          The cheapest for every feed that takes these fuses and is rated for them.
+          The cheapest that fits these fuses and is rated for every feed; outdoors, a sealed one
+          first.
           {auto
-            ? ` Now ${auto.name}.`
+            ? ` Currently ${auto.name}.`
             : ' Nothing in the database fits this design, so the parts list names the type.'}
         </AutoOption>
         {rows.map(({ holder: h, units, cost, typeOk, ampsOk, voltageOk, suitsSite }) => (
@@ -372,9 +377,11 @@ export function HolderPicker({ analysis, holders, onSelect }: HolderPickerProps)
               </>
             }
             meta={[
-              h.kind === 'block' ? `fuse block, ${fmtInt(h.circuits)} positions` : 'in-line holder',
+              h.kind === 'block' ? `fuse block, ${fmtInt(h.circuits)} circuits` : 'in-line holder',
               `${h.fuseType} fuses`,
-              h.maxAmps != null ? `up to ${fmtAmps(h.maxAmps)} each` : null,
+              h.maxAmps != null
+                ? `up to ${fmtAmps(h.maxAmps)}${h.kind === 'block' ? ' per circuit' : ''}`
+                : null,
               h.maxTotalAmps != null ? `${fmtAmps(h.maxTotalAmps)} in total` : null,
               h.maxVoltage != null ? `rated ${fmtVolts(h.maxVoltage)}` : null,
             ]
@@ -388,7 +395,9 @@ export function HolderPicker({ analysis, holders, onSelect }: HolderPickerProps)
                   </Note>
                 )}
                 {voltageOk === false && (
-                  <Note severity="error">Rated below the {fmtVolts(need.maxVoltage)} rail.</Note>
+                  <Note severity="error">
+                    Voltage rating is below the {fmtVolts(need.maxVoltage)} rail.
+                  </Note>
                 )}
                 {ampsOk === false && (
                   <Note severity="warning">
@@ -431,15 +440,17 @@ export function WirePicker({ analysis, wires, onSelect }: WirePickerProps) {
     <div className="designer-picker">
       <p className="designer-picker-count">
         {fmtInt(demand.feeds)} power feed{demand.feeds === 1 ? '' : 's'} of {fmt(demand.wireMeters)}{' '}
-        m each way, up to {fmtAmps(demand.maxFeedAmps)}. A feed wire has to be rated for the fuse
-        ahead of it and lose no more than {fmtInt(WIRE_DROP_FRACTION * 100)}% of the rail. Choosing
-        one here runs every feed in it.
+        m one way, up to {fmtAmps(demand.maxFeedAmps)}. A feed wire must be rated for at least its
+        fuse’s current and lose no more than {fmtInt(WIRE_DROP_FRACTION * 100)}% of the rail’s
+        voltage. The wire you choose here is used for every feed.
       </p>
       <ul className="designer-options">
         <AutoOption selected={!wireChosen} onSelect={() => onSelect('')}>
           For each feed, the cheapest copper wire that meets both limits; outdoors, wire rated for
           it.
-          {!wireChosen && used.length > 0 && ` Now ${used.map((u) => u.wire.name).join(' and ')}.`}
+          {!wireChosen &&
+            used.length > 0 &&
+            ` Currently ${used.map((u) => u.wire.name).join(' and ')}.`}
         </AutoOption>
         {rows.map(({ wire: w, fits, overRated, dropFraction, suitsSite, purchase }) => {
           const row = wireRow(w);
@@ -465,7 +476,7 @@ export function WirePicker({ analysis, wires, onSelect }: WirePickerProps) {
               meta={[
                 conductorsLabel(w.conductors),
                 w.material ?? null,
-                wireRated(w) ? `sized for ${fmtAmps(row.amps)}` : 'current rating?',
+                wireRated(w) ? `max ${fmtAmps(row.amps)} here` : 'current rating?',
                 w.spoolMeters != null ? `${fmt(w.spoolMeters, 1)} m spool` : null,
               ]
                 .filter(Boolean)
@@ -473,16 +484,20 @@ export function WirePicker({ analysis, wires, onSelect }: WirePickerProps) {
               notes={
                 <>
                   {overRated && (
-                    <Note severity="warning">Rated below the fuse on a feed of this design.</Note>
+                    <Note severity="warning">
+                      Limited to less current than a feed’s fuse in this design.
+                    </Note>
                   )}
                   {!overRated && fits < total && (
                     <Note severity="warning">
-                      Loses {fmt(dropFraction * 100, 1)}% of the rail on the heaviest feed.
+                      Loses {fmt(dropFraction * 100, 1)}% of the voltage on the worst feed; the
+                      limit is {fmtInt(WIRE_DROP_FRACTION * 100)}%.
                     </Note>
                   )}
                   {!isCopper(w) && (
                     <Note severity="warning">
-                      Not copper: carries less than its gauge suggests.
+                      Not copper: carries less current and loses more voltage than copper of the
+                      same gauge.
                     </Note>
                   )}
                   {!suitsSite && (

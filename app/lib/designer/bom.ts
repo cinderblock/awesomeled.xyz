@@ -178,7 +178,7 @@ export function buildBom(input: BomInput): Bom {
       qty,
       ...money(p),
       priceNote: p.tier
-        ? `${pixel.price.vendor ?? 'Distributor'} price for the bare ${what}${p.tier.qty > 1 ? ` at ${n(p.tier.qty)}+` : ''}; strips, strings and modules cost more`
+        ? `${pixel.price.vendor ?? 'Distributor'} price for the bare ${what}${p.tier.qty > 1 ? ` at ${n(p.tier.qty)}+` : ''}; strips, strings, and modules cost more`
         : undefined,
     });
   }
@@ -218,15 +218,18 @@ export function buildBom(input: BomInput): Bom {
       const rest = use.hosts.filter((h) => h !== host);
       const others = rest.slice(0, 3).map((h) => h.name);
       const more = rest.length - others.length;
+      const otherList = `${others.join(', ')}${more > 0 ? `, and ${more} more` : ''}`;
+      const unlisted = host != null && use.hosts.length > 0 && !use.hosts.includes(host);
       lines.push({
         key: `host:${c.id}`,
         section: 'parts',
         category: 'Host board',
         name: host?.name ?? c.requiresHost ?? 'Host board',
         path: host?.path,
-        detail:
-          others.length > 0
-            ? `${c.name} plugs into it; also fits ${others.join(', ')}${more > 0 ? ` and ${more} more` : ''}`
+        detail: unlisted
+          ? `not listed for ${c.name}, which fits ${otherList}`
+          : others.length > 0
+            ? `${c.name} plugs into it; also fits ${otherList}`
             : `${c.name} plugs into it`,
         qty: use.units,
         ...(hp ? money(hp) : { unitUSD: null, totalUSD: null }),
@@ -347,7 +350,7 @@ export function buildBom(input: BomInput): Bom {
         key: `fuse:${rating}`,
         section: 'extras',
         category: 'Fuse',
-        name: `${n(rating, 1)} A blade fuse${holder ? '' : ' and holder'}`,
+        name: `${n(rating, 1)} A fuse${holder ? '' : ' and holder'}, rated for at least ${n(powerParts.demand.maxVoltage, 1)} V DC`,
         detail: 'one per power feed, at the supply end',
         qty,
         unitUSD: null,
@@ -378,7 +381,7 @@ export function buildBom(input: BomInput): Bom {
       path: holder.path,
       detail:
         holder.kind === 'block'
-          ? `${n(holder.circuits)} fuses each, for ${n(fuseCount)} power feeds; one supply per block`
+          ? `${n(holder.circuits)} circuits each, for ${n(fuseCount)} power feeds; never share a block between supplies`
           : 'one per power feed',
       qty: powerParts.holderUnits,
       ...money(p),
@@ -389,10 +392,10 @@ export function buildBom(input: BomInput): Bom {
       key: `holder:${fuse.fuseType}`,
       section: 'extras',
       category: 'Fuse holder',
-      name: `Holder or fuse block for ${fuse.fuseType} fuses, rated for ${n(powerParts.demand.maxVoltage, 1)} V`,
-      detail: 'one fuse position per power feed',
+      name: `Holder or fuse block for ${fuse.fuseType} fuses, rated for at least ${n(powerParts.demand.maxVoltage, 1)} V DC and ${n(powerParts.holderNeed.largestFuse, 1)} A per circuit`,
+      detail: 'one circuit per power feed',
       qty: fuseCount,
-      unit: 'positions',
+      unit: 'circuits',
       unitUSD: null,
       totalUSD: null,
     });
@@ -411,8 +414,9 @@ export function buildBom(input: BomInput): Bom {
         `${run}: ${n(purchase.meters, 1)} m` +
         (wire.conductors >= 2 ? '' : ' (single wire, out and back)') +
         (wire.spoolMeters != null ? `, sold by the ${n(wire.spoolMeters, 1)} m spool` : ''),
-      qty: purchase.spools ?? 1,
-      unit: purchase.spools === 1 ? 'spool' : 'spools',
+      // No spool length on record: list the metres to buy
+      qty: purchase.spools ?? Math.ceil(purchase.meters),
+      unit: purchase.spools == null ? 'm' : purchase.spools === 1 ? 'spool' : 'spools',
       ...(p ? money(p) : { unitUSD: null, totalUSD: null }),
       priceNote: p ? vendorNote(p, wire.price.vendor, ' per spool') : undefined,
     });
@@ -422,7 +426,7 @@ export function buildBom(input: BomInput): Bom {
       key: `wire:${awg}`,
       section: 'extras',
       category: 'Feed wire',
-      name: `${awg} AWG two-conductor wire`,
+      name: `${awg} AWG two-conductor copper wire`,
       detail: `${n(design.wireMeters, 1)} m per feed, about ${n(feeds * design.wireMeters)} m in all`,
       qty: feeds,
       unit: 'runs',

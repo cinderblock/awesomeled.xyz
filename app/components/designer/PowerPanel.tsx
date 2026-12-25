@@ -154,16 +154,16 @@ export function PowerPanel({
             <span>% of full white</span>
           </div>
           <p className="designer-setting-hint">
-            Supplies, feeds, fuses and wire are sized for this. Only lower it if the controller
+            Supplies, feeds, fuses, and wire are sized for this. Only lower it if the controller
             enforces the same limit (a brightness cap or current limiter).
           </p>
         </div>
         <div className="designer-setting">
-          <label htmlFor="designer-feed-amps">Most per power feed</label>
+          <label htmlFor="designer-feed-amps">Max current per feed</label>
           <div className="designer-setting-control">
             <NumberField
               id="designer-feed-amps"
-              label="Most amps per power feed"
+              label="Max current per feed, in amps"
               integer={false}
               value={design.feedAmps}
               min={LIMITS.feedAmps[0]}
@@ -216,7 +216,9 @@ export function PowerPanel({
             />
             Installed outdoors
           </label>
-          <p className="designer-setting-hint">Checks connector and enclosure sealing.</p>
+          <p className="designer-setting-hint">
+            Checks which parts are sealed or rated for outdoor use, and which need an enclosure.
+          </p>
         </div>
       </div>
 
@@ -406,7 +408,7 @@ export function PowerPanel({
             </ul>
           )}
 
-          <h3 className="designer-subtitle">Power feeds, fuses and wire</h3>
+          <h3 className="designer-subtitle">Power feeds, fuses, and wire</h3>
           <table className="designer-table designer-table--stack">
             <thead>
               <tr>
@@ -440,9 +442,13 @@ export function PowerPanel({
                       {s.fuseAmps != null ? `${fmt(s.fuseAmps, 1)} A` : 'split further'}
                     </Cell>
                     <Cell label="Feed wire">
-                      {s.wire.ok ? '' : 'beyond '}
+                      {s.wire.ok ? '' : 'thicker than '}
                       {s.wire.awg} AWG
-                      <small> ({fmt(s.wire.dropFraction * 100, 1)}% drop)</small>
+                      <small>
+                        {' '}
+                        ({s.wire.ok ? '' : 'which has a '}
+                        {fmt(s.wire.dropFraction * 100, 1)}% drop)
+                      </small>
                     </Cell>
                   </tr>
                 ))
@@ -478,7 +484,7 @@ export function PowerPanel({
                     <span className="designer-slot-facts">
                       {[
                         ...parts.fuseUse.map((f) => `${fmtInt(f.qty)} × ${fmt(f.rating, 1)} A`),
-                        `${fuse.fuseType} size`,
+                        `${fuse.fuseType} type`,
                       ].join(' · ')}
                     </span>
                   </>
@@ -524,7 +530,7 @@ export function PowerPanel({
                     {!parts.holderChosen && <AutoBadge />}
                     <span className="designer-slot-facts">
                       {holder.kind === 'block'
-                        ? `fuse block, ${fmtInt(holder.circuits)} positions each`
+                        ? `fuse block, ${fmtInt(holder.circuits)} circuits each`
                         : 'in-line holder, one per power feed'}
                     </span>
                   </>
@@ -532,7 +538,7 @@ export function PowerPanel({
                   <span className="designer-slot-empty">
                     {design.holder
                       ? `“${design.holder}” is no longer in the database.`
-                      : 'One fuse position per power feed, at the supply end.'}
+                      : 'One fuse per power feed, at the supply end.'}
                   </span>
                 )
               }
@@ -602,12 +608,13 @@ export function PowerPanel({
 
           <p className="designer-footnote">
             Full white is the datasheet maximum (every channel fully on); real shows draw less, but
-            wiring and fuses must survive it. Rules of thumb used here: supplies run at no more than{' '}
-            {fmtInt(SUPPLY_LOAD_FACTOR * 100)}% of their rating and no more than {SUPPLY_MAX_AMPS} A
-            each; a fuse is rated {fmtInt((FUSE_MARGIN - 1) * 100)}% above its feed; feed wire may
-            lose {fmtInt(WIRE_DROP_FRACTION * 100)}% of the rail over {fmtMeters(design.wireMeters)}{' '}
-            each way and must be rated for its fuse. These are starting points, not an electrical
-            design.
+            wiring must stay safe if every pixel ever lights fully. Rules of thumb used here:
+            supplies run at no more than {fmtInt(SUPPLY_LOAD_FACTOR * 100)}% of their rating and no
+            more than {SUPPLY_MAX_AMPS} A each; a fuse is rated at least{' '}
+            {fmtInt((FUSE_MARGIN - 1) * 100)}% above its feed’s current; feed wire may lose up to{' '}
+            {fmtInt(WIRE_DROP_FRACTION * 100)}% of the rail over {fmtMeters(design.wireMeters)} one
+            way and must be rated for at least its fuse’s current. These are starting points, not an
+            electrical design.
           </p>
         </>
       )}

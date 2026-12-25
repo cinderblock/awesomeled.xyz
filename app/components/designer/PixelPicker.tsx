@@ -49,7 +49,7 @@ export function PixelPicker({ pixels, selectedId, controller, onSelect }: PixelP
   const sections: { title: string; hint: string; items: PixelOption[] }[] = [
     {
       title: 'Integrated pixels',
-      hint: 'LED and driver chip in one package: most strips, matrices and rings',
+      hint: 'LED and driver chip in one package: most strips, matrices, and rings',
       items: visible.filter((p) => p.kind === 'pixel'),
     },
     {

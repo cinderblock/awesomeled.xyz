@@ -805,7 +805,7 @@ export const connectorColumns: Column[] = [
   linkCountColumn(
     'linked.usedBy',
     'Used by',
-    'Controllers, adapters and decoders here that use this connector'
+    'Controllers, adapters, and decoders here that use this connector'
   ),
   partPriceColumn,
 ];
@@ -881,7 +881,7 @@ export const microboardColumns: Column[] = [
   linkCountColumn(
     'linked.hosts',
     'Add-ons',
-    'Shields, hats, capes, controllers and software here that are built for this board'
+    'Shields, hats, capes, controllers, and software here that are built for this board'
   ),
   {
     key: 'price',
@@ -1299,11 +1299,11 @@ export const powerSupplyColumns: Column[] = [
     'form',
     'Form',
     SUPPLY_FORM_LABELS,
-    'Enclosed: a metal case with screw terminals, for use inside a box. Sealed: potted, for outdoor runs. Desktop and wall plug: finished adapters with a DC lead.'
+    'Enclosed: a metal case with mains screw terminals, so it must go inside a box. Sealed: potted, for outdoor runs. Desktop and wall plug: finished plug-in adapters with a DC lead.'
   ),
   {
     key: 'output.voltage',
-    label: 'Output',
+    label: 'Voltage',
     render: formatVoltage,
     sortValue: sortVoltage,
     className: 'data-table-cell--right',
@@ -1457,7 +1457,7 @@ export const wireColumns: Column[] = [
     render: formatResistance,
     sortValue: sortResistance,
     className: 'data-table-cell--right',
-    headerTip: 'One conductor, per metre',
+    headerTip: 'One conductor, per metre. Double it for a feed: out and back.',
   },
   {
     key: 'electrical.ampacity',

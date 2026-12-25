@@ -106,7 +106,9 @@ test.describe('Datasheet editions', () => {
     await gotoReady(page, '/pixel-ics/tm1814');
     const links = page.locator('.entry-links');
     await expect(links.getByRole('link', { name: 'Datasheet (Chinese)' })).toBeVisible();
-    const english = links.getByRole('link', { name: 'Datasheet (English)' });
+    // Our mirror of it says so, and which language it is in
+    await expect(links.getByRole('link', { name: 'Datasheet (Chinese, our copy)' })).toBeVisible();
+    const english = links.getByRole('link', { name: /^Datasheet \(English\b/ });
     await expect(english).toHaveCount(1);
 
     const rows = page.getByRole('list', { name: 'Datasheet editions' }).getByRole('listitem');

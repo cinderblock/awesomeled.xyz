@@ -710,7 +710,7 @@ export function powerPartIssues(
           slot: 'supply',
           rail: rail.voltage,
           message: `The ${volts(rail.voltage)} rail is split across ${rail.supply.count} supplies of ${n(rail.supply.watts)} W.`,
-          fix: 'Give each supply its own strings; never parallel supply outputs. Join the grounds.',
+          fix: 'Give each supply its own strings. Never connect the positive (+) outputs of two supplies together, but do connect all the grounds (−).',
         });
       }
       return;
@@ -722,7 +722,7 @@ export function powerPartIssues(
         slot: 'supply',
         rail: rail.voltage,
         message: `The ${volts(rail.voltage)} rail needs ${pick.count} × ${supply.name} (${n(supply.watts)} W each).`,
-        fix: 'Give each supply its own strings; never parallel supply outputs. Join the grounds.',
+        fix: 'Give each supply its own strings. Never connect the positive (+) outputs of two supplies together, but do connect all the grounds (−).',
       });
     }
     if (supply.amps > SUPPLY_MAX_AMPS + 1e-9) {
@@ -731,7 +731,7 @@ export function powerPartIssues(
         code: 'supply-current',
         slot: 'supply',
         rail: rail.voltage,
-        message: `${supply.name} can deliver ${n(supply.amps, 1)} A, all of it into a short ahead of the fuses.`,
+        message: `${supply.name} can deliver ${n(supply.amps, 1)} A into a short between the supply and the fuses.`,
         fix: `Keep the wiring from the supply to the fuses short and heavy, or split the rail across supplies of ${SUPPLY_MAX_AMPS} A or less.`,
       });
     }
@@ -772,8 +772,8 @@ export function powerPartIssues(
         severity: 'error',
         code: 'fuse-voltage',
         slot: 'fuse',
-        message: `${fuse.name} is rated ${volts(fuse.maxVoltage)}, below the ${volts(demand.maxVoltage)} rail.`,
-        fix: 'A fuse above its voltage rating may not break a fault. Choose a series rated for the rail.',
+        message: `${fuse.name} is rated ${volts(fuse.maxVoltage)} DC, below the ${volts(demand.maxVoltage)} rail.`,
+        fix: `Above its DC voltage rating, a fuse can keep arcing instead of breaking a short. Choose a series rated for at least ${volts(demand.maxVoltage)} DC.`,
       });
     } else if (fuse.maxVoltage == null) {
       issues.push({
@@ -792,7 +792,7 @@ export function powerPartIssues(
         code: 'fuse-range',
         slot: 'fuse',
         message: `${fuse.name} goes up to ${n(fuse.ratings[fuse.ratings.length - 1], 1)} A; a ${n(worst, 1)} A feed needs a ${n(worst * FUSE_MARGIN, 1)} A fuse or larger.`,
-        fix: 'Lower the most current per power feed, or choose a larger fuse series.',
+        fix: 'Lower the max current per feed, or choose a larger fuse series.',
       });
     }
     retired('fuse', fuse);
@@ -816,7 +816,7 @@ export function powerPartIssues(
         code: 'holder-type',
         slot: 'holder',
         message: `${holder.name} takes ${holder.fuseType} fuses; ${fuse.name} is ${fuse.fuseType}.`,
-        fix: 'Choose a holder for that fuse size, or a fuse series that fits it.',
+        fix: 'Choose a holder for that fuse type, or a fuse series that fits it.',
       });
     }
     if (holder.maxVoltage != null && holder.maxVoltage < need.maxVoltage - 1e-9) {
@@ -825,7 +825,7 @@ export function powerPartIssues(
         code: 'holder-voltage',
         slot: 'holder',
         message: `${holder.name} is rated ${volts(holder.maxVoltage)}, below the ${volts(need.maxVoltage)} rail.`,
-        fix: 'Choose a holder rated for the rail.',
+        fix: `Choose a holder rated for at least ${volts(need.maxVoltage)} DC.`,
       });
     }
     if (holder.maxAmps != null && holder.maxAmps < need.largestFuse - 1e-9) {
@@ -834,7 +834,7 @@ export function powerPartIssues(
         code: 'holder-current',
         slot: 'holder',
         message: `${holder.name} is rated for fuses up to ${n(holder.maxAmps, 1)} A; this design uses ${n(need.largestFuse, 1)} A fuses.`,
-        fix: 'Choose a heavier holder, or lower the most current per power feed.',
+        fix: 'Choose a holder with a higher current rating, or lower the max current per feed.',
       });
     }
     if (demand.outdoor && !sealed(holder.ip)) {
@@ -870,8 +870,8 @@ export function powerPartIssues(
         severity: 'warning',
         code: 'wire-ampacity',
         slot: 'wire',
-        message: `${chosenWire.name} is rated ${n(row.amps, 1)} A, below the ${n(Math.max(...over), 1)} A fuse on its feed.`,
-        fix: 'A wire has to outlast its fuse. Choose a heavier wire, or lower the most current per power feed.',
+        message: `${chosenWire.name} is limited to ${n(row.amps, 1)} A here, below the ${n(Math.max(...over), 1)} A it must be able to carry.`,
+        fix: 'Rate the wire for at least its fuse, so the fuse blows before the wire overheats. Choose a heavier wire, or lower the max current per feed.',
       });
     }
     if (!wireRated(chosenWire)) {
@@ -890,7 +890,7 @@ export function powerPartIssues(
         severity: 'warning',
         code: 'wire-material',
         slot: 'wire',
-        message: `${wire.name} is ${wire.material}, which carries less than copper at the same gauge.`,
+        message: `${wire.name} is ${wire.material}, which carries less current and loses more voltage than copper at the same gauge.`,
         fix: 'Size it by its own rating, never by a copper wire table.',
       });
     }
@@ -900,7 +900,7 @@ export function powerPartIssues(
         code: 'wire-outdoor',
         slot: 'wire',
         message: `${wire.name} isn't recorded as rated for outdoor use.`,
-        fix: 'Run it in conduit, or choose a wire rated for sunlight and wet locations.',
+        fix: 'Choose a wire rated for sunlight and wet locations. Outdoor conduit can hold water, so wire inside it needs the wet rating too.',
       });
     }
     retired('wire', wire);

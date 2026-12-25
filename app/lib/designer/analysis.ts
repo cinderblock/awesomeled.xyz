@@ -220,7 +220,7 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
         code: 'host-unlisted',
         slot: 'host',
         message: `${c.name} isn't recorded as fitting ${chosen.name}.`,
-        fix: `It is listed for ${use.hosts.map((h) => h.name).join(', ')}. Confirm the fit before buying.`,
+        fix: `It is listed for ${use.hosts.map((h) => h.name).join(', ')}. Confirm the pinout and the fit before buying.`,
       });
     }
     if (use.host && isRetired(use.host.status)) {
@@ -230,7 +230,7 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
         slot: 'host',
         message: `${use.host.name} is discontinued and may be hard to buy.`,
         fix: use.hosts.some((h) => h !== use.host && !isRetired(h.status))
-          ? 'Another board it fits is still on sale.'
+          ? 'Another board it fits is still available.'
           : undefined,
       });
     }
@@ -460,8 +460,8 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
       severity: 'warning',
       code: 'power-advisory',
       slot: 'power',
-      message: `Above about ${POWER_ADVISORY_WATTS} W, wire gauge, fusing and power injection start to matter (this design can draw ${n(power.maxWatts)} W).`,
-      fix: 'Follow the feed, fuse and wire guidance below, and read up or ask experienced builders before ordering.',
+      message: `Above about ${POWER_ADVISORY_WATTS} W, wire gauge, fusing, and power injection start to matter (this design can draw ${n(power.maxWatts)} W).`,
+      fix: 'Follow the feed, fuse, and wire guidance below, and read up or ask experienced builders before ordering.',
     });
   }
   if (power.rails.length > 1) {

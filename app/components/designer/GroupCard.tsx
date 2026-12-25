@@ -504,7 +504,9 @@ export function GroupCard({
                 )}
                 <span className="designer-slot-facts">
                   {[
-                    `${controller.name} plugs into it`,
+                    hostUse.hosts.length > 0 && !hostUse.hosts.includes(host)
+                      ? `not listed for ${controller.name}`
+                      : `${controller.name} plugs into it`,
                     host.dataVoltage != null ? `${fmtVolts(host.dataVoltage)} data pins` : null,
                     !hostUse.hostChosen && hostUse.hosts.length > 1
                       ? `one of ${fmtInt(hostUse.hosts.length)} boards it fits`

@@ -455,7 +455,7 @@ export function evaluateController(controller: ControllerOption, input: FitInput
     add(
       'info',
       'requires-host',
-      `${name} is not standalone hardware: it needs a ${controller.hostName ?? controller.requiresHost}.`
+      `${name} needs a host board to run (${controller.hostName ?? controller.requiresHost}).`
     );
   }
   if (isBoard) {
@@ -623,7 +623,7 @@ export function evaluateConnector(
   const add = (severity: Severity, code: string, message: string, fix?: string) =>
     issues.push({ severity, code, slot: 'connector', message, fix });
   const wires = wiresNeeded(pixel);
-  const wireList = pixel?.clocked ? 'power, ground, data and clock' : 'power, ground and data';
+  const wireList = pixel?.clocked ? 'power, ground, data, and clock' : 'power, ground, and data';
 
   if (connector.pinsMax != null && connector.pinsMax < wires) {
     add(

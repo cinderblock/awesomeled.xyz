@@ -11,7 +11,7 @@ test.describe('Power supplies', () => {
     await expect(page.locator('h1')).toHaveText('Power Supplies');
     expect(await rowCount(page)).toBeGreaterThan(20);
     const labels = await columnLabels(page);
-    for (const label of ['Form', 'Output', 'Current', 'Power', 'Efficiency', 'IP Rating', 'Price'])
+    for (const label of ['Form', 'Voltage', 'Current', 'Power', 'Efficiency', 'IP Rating', 'Price'])
       expect(
         labels.some((l) => l.startsWith(label)),
         label

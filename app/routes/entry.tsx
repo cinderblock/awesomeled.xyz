@@ -234,10 +234,11 @@ function getEntryLinks(
     // "Datasheet", or "Datasheet (Chinese)" when the maker's sheet isn't in
     // English, so nobody opens it expecting to read it
     const languages = languagesOf(datasheet.language);
-    const primaryLabel =
+    const foreign =
       languages.length > 0 && !languages.includes('en')
-        ? `Datasheet (${languageShortLabel(datasheet.language)})`
-        : 'Datasheet';
+        ? languageShortLabel(datasheet.language)
+        : null;
+    const primaryLabel = foreign ? `Datasheet (${foreign})` : 'Datasheet';
     // Our R2 copy (scripts/mirror-datasheets.ts). When the original is dead,
     // it replaces the Wayback guess, unless an explicit archive was curated.
     const mirror = typeof datasheet.mirror?.url === 'string' ? datasheet.mirror.url : undefined;
@@ -257,14 +258,19 @@ function getEntryLinks(
       });
     } else {
       add(datasheet.url, primaryLabel, FileText);
-      add(mirror, 'Datasheet (mirror)', FileText, mirrorNote);
+      add(
+        mirror,
+        foreign ? `Datasheet (${foreign}, our copy)` : 'Datasheet (our copy)',
+        FileText,
+        mirrorNote
+      );
     }
     // A translation sits beside the primary; the other editions are listed in
     // the Datasheet section
     for (const edition of translations(datasheet)) {
       add(
         edition.url,
-        `Datasheet (${languageShortLabel(edition.language)})`,
+        `Datasheet (${[languageShortLabel(edition.language), edition.version].filter(Boolean).join(', ')})`,
         FileText,
         [editionLabel({ version: edition.version, date: edition.date }), edition.notes]
           .filter(Boolean)
@@ -274,7 +280,12 @@ function getEntryLinks(
     if (Array.isArray(datasheet.sources)) {
       for (const s of datasheet.sources) {
         if (s && typeof s === 'object') {
-          add(s.url, `Datasheet (${s.host ?? 'alt'})`, FileText, s.notes);
+          add(
+            s.url,
+            `Datasheet (${stripSchemaAndWww(s.url ?? '').split('/')[0]})`,
+            FileText,
+            s.notes
+          );
         }
       }
     }
@@ -690,7 +701,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
               {deadLinks.size === 1
                 ? 'An original link for this entry no longer works'
                 : 'Some original links for this entry no longer work'}
-              {' — archived copies from the Wayback Machine are linked instead.'}
+              {'. Archived copies are linked instead.'}
             </p>
           )}
         </div>

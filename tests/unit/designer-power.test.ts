@@ -252,6 +252,14 @@ describe('wire', () => {
     expect(unpriced.cost).toBeNull();
   });
 
+  test('a wire with no spool length is listed by the metre', () => {
+    const list = analyze('p=rgb5&x=1&n=100&c=&wr=unpriced10');
+    const bought = line(list, 'wire:unpriced10');
+    expect(bought.unit).toBe('m');
+    expect(bought.qty).toBe(Math.ceil(list.powerParts.wires[0].purchase.meters));
+    expect(bought.qty).toBeGreaterThan(1);
+  });
+
   test('one wire per gauge, and no gauge that a heavier one undercuts', () => {
     // 20 m of feeds: 14 AWG ($60) costs more than 12 AWG ($55), and the 20 AWG
     // reel ($200) more than everything heavier. A pair beats single wire at 16.
@@ -442,7 +450,7 @@ describe('parts the builder chose', () => {
   test('a wire below its fuse, and one that loses too much, are both said', () => {
     const light = analyze('p=rgb5&x=1&n=1000&c=&a=10&wr=reel20');
     expect(issue(light, 'wire-ampacity').message).toBe(
-      'reel20 is rated 5 A, below the 15 A fuse on its feed.'
+      'reel20 is limited to 5 A here, below the 15 A it must be able to carry.'
     );
     const long = analyze('p=rgb5&x=1&n=60&c=&wr=pair18&w=5');
     const run = issue(long, 'wire-run');
@@ -482,7 +490,7 @@ describe('parts the builder chose', () => {
     );
     expect(issues.find((i) => i.code === 'fuse-voltage')).toMatchObject({
       severity: 'error',
-      message: 'ato-cheap is rated 32 V, below the 48 V rail.',
+      message: 'ato-cheap is rated 32 V DC, below the 48 V rail.',
     });
     expect(issues.find((i) => i.code === 'holder-voltage')?.severity).toBe('error');
   });
@@ -536,7 +544,9 @@ describe('a rail the database can’t supply or fuse', () => {
     expect(noHolders.issues.find((i) => i.code === 'holder-none')?.slot).toBe('holder');
     const holder = line(noHolders, 'holder:ATO');
     expect(holder.section).toBe('extras');
-    expect(holder.name).toBe('Holder or fuse block for ATO fuses, rated for 5 V');
+    expect(holder.name).toMatch(
+      /^Holder or fuse block for ATO fuses, rated for at least 5 V DC and [\d.]+ A per circuit$/
+    );
     // left to itself, the designer takes the series it can hold
     const auto = analyzeDesign(a.design, { ...index, holders: miniOnly });
     expect(auto.powerParts.fuse?.id).toBe('mini');

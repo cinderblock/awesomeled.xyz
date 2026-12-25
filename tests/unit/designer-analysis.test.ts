@@ -354,7 +354,7 @@ describe('choosing the host board', () => {
       severity: 'warning',
       group: 0,
       message: 'Old Board is discontinued and may be hard to buy.',
-      fix: 'Another board it fits is still on sale.',
+      fix: 'Another board it fits is still available.',
     });
   });
 
@@ -363,12 +363,13 @@ describe('choosing the host board', () => {
     const host = line(a, 'host:ad-shield4');
     expect(host.name).toBe('PiBoard');
     expect(host.totalUSD).toBe(35);
-    expect(host.detail).toBe('Shield 4 plugs into it; also fits ESP Board, Old Board');
+    // The list must not say it fits, next to the warning that it may not
+    expect(host.detail).toBe('not listed for Shield 4, which fits ESP Board, Old Board');
     expect(a.issues.find((i) => i.code === 'host-unlisted')).toMatchObject({
       severity: 'warning',
       slot: 'host',
       message: "Shield 4 isn't recorded as fitting PiBoard.",
-      fix: 'It is listed for ESP Board, Old Board. Confirm the fit before buying.',
+      fix: 'It is listed for ESP Board, Old Board. Confirm the pinout and the fit before buying.',
     });
   });
 
@@ -562,7 +563,7 @@ describe('BOM exports', () => {
     expect(md).toContain('| 8 pairs | [Pigtail](https://example.test/connectors/pigtail)');
     expect(md).toContain('**Estimated total: $520.00 for 3 of 4 parts');
     expect(md).toContain('Also needed');
-    expect(md).toContain('5 A blade fuse and holder');
+    expect(md).toContain('5 A fuse and holder, rated for at least');
     expect(md.trimEnd().endsWith('Design: https://example.test/designer?p=rgb5')).toBe(true);
   });
 
@@ -575,7 +576,7 @@ describe('BOM exports', () => {
     expect(rows).toHaveLength(a.bom.lines.length + 1);
     expect(rows[1]).toContain('Part,Pixels,RGB5,8 × 500,4000,,0.06,,240,,');
     expect(rows[1]).toContain(
-      '"LCSC price for the bare LED at 1,000+; strips, strings and modules cost more"'
+      '"LCSC price for the bare LED at 1,000+; strips, strings, and modules cost more"'
     );
     expect(rows[1].endsWith('https://example.test/pixels/rgb5')).toBe(true);
   });

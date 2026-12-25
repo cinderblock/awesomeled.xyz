@@ -246,6 +246,12 @@ const FIELD_LABELS: Record<string, string> = {
   'conductor.area_mm2': 'Area (mm²)',
   'insulation.max_temperature': 'Max temperature (°C)',
   'electrical.resistance': 'Resistance per metre',
+  'wiring.lead_gauge': 'Lead gauge (AWG)',
+  'wiring.smallest_gauge': 'Thinnest wire (AWG)',
+  'wiring.largest_gauge': 'Thickest wire (AWG)',
+  'input.selector_switch': '115/230 V switch',
+  'safety.class': 'Protection class',
+  'safety.output_class_2': 'UL Class 2 (LPS) output',
 };
 
 /** The label a field carries everywhere, when the generic humanizer wouldn't do (dotted path) */

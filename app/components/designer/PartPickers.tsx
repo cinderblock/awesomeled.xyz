@@ -87,7 +87,7 @@ export function HostPicker({ use, group, source, onSelect }: HostPickerProps) {
         {controller.name} plugs into one of these boards. The board runs the firmware and is part of
         the parts list.
         {!use.hostChosen && current && hosts.length > 1 && (
-          <> Until you choose, the design uses {current.name}: the first one still on sale.</>
+          <> Until you choose, the design uses {current.name}.</>
         )}
       </p>
       <ul className="designer-options">

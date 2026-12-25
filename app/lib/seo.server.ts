@@ -24,7 +24,7 @@ const SINGULAR: Record<string, string> = {
   'pattern-drivers': 'pattern software',
   connectors: 'connector',
   'power-supplies': 'power supply',
-  fuses: 'fuse part',
+  fuses: 'fuse or fuse holder',
   wire: 'wire',
   microboards: 'microcontroller board',
   'level-converters': 'level converter',

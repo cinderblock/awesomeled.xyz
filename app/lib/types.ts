@@ -59,7 +59,7 @@ export const CATEGORIES: Category[] = [
   {
     id: 'fuses',
     name: 'Fuses',
-    description: 'Fuses, fuse holders and fuse blocks for power feeds',
+    description: 'Fuses, fuse holders, and fuse blocks for power feeds',
     path: '/fuses',
     viewType: 'table',
     color: { hue: 115, name: 'leaf' },
