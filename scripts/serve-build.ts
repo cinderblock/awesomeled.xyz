@@ -1,8 +1,9 @@
 #!/usr/bin/env bun
 /**
- * Serve the production build (build/client) the way static hosting does:
- * `/controllers` answers with `controllers/index.html`, unknown paths get
- * `404.html` with a 404 status. Used by `bun run test:prod` to test what
+ * Serve the production build (build/client) the way Cloudflare Pages does:
+ * `/controllers` answers with `controllers.html`, `/controllers/` redirects to
+ * it (and `/x` to `/x/` where only `x/index.html` exists), unknown paths get
+ * `404.html` with a 404 status, and `_headers` applies. Used by `bun run test:prod` to test what
  * actually ships — the dev server is not prerendered, so hydration problems
  * never show up there.
  *
@@ -60,15 +61,26 @@ for (const line of readFileSync(join(root, '_headers'), 'utf-8').split(/\r?\n/))
 }
 
 createServer((req, res) => {
-  const { pathname } = new URL(req.url ?? '/', 'http://localhost');
+  const { pathname, search } = new URL(req.url ?? '/', 'http://localhost');
   const target = resolve(root, `.${normalize(decodeURIComponent(pathname))}`);
   // Never serve anything outside the build directory
   const inside = target === root || target.startsWith(root + sep);
 
   let file: string | null = null;
+  let redirect: string | null = null;
   if (inside) {
+    const slash = pathname.endsWith('/');
+    const bare = pathname.replace(/\/$/, '');
     if (isFile(target)) file = target;
-    else if (isFile(join(target, 'index.html'))) file = join(target, 'index.html');
+    else if (slash && isFile(join(target, 'index.html'))) file = join(target, 'index.html');
+    else if (isFile(`${target}.html`)) {
+      if (slash) redirect = bare;
+      else file = `${target}.html`;
+    } else if (isFile(join(target, 'index.html'))) redirect = `${pathname}/`;
+  }
+  if (redirect) {
+    res.writeHead(308, { location: redirect + search }).end();
+    return;
   }
   let status = 200;
   if (!file) {

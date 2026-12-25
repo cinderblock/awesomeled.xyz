@@ -1,7 +1,12 @@
 import type { Config } from '@react-router/dev/config';
-import { copyFile, readdir, rm } from 'node:fs/promises';
+import { copyFile, readdir, rename, rm, rmdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getAllRoutes } from './app/lib/data';
+
+/** rmdir refuses a folder with something in it, which is what we want. */
+function ignoreNotEmpty(error: NodeJS.ErrnoException) {
+  if (error.code !== 'ENOTEMPTY' && error.code !== 'EEXIST') throw error;
+}
 
 export default {
   ssr: false,
@@ -33,5 +38,19 @@ export default {
       if (file.endsWith('.jpg.data')) unused.push(join(client, 'og', file));
     }
     await Promise.all(unused.map((file) => rm(file, { force: true })));
+
+    // Prerendering writes /pixels as pixels/index.html, which static hosts
+    // serve at /pixels/ after redirecting /pixels there. Every link, the
+    // sitemap and the canonical tags say /pixels, so each visit from outside
+    // paid for that redirect. As pixels.html the page is served at /pixels
+    // itself, and Cloudflare Pages sends the old /pixels/ to it.
+    const pages = (await readdir(client, { recursive: true, withFileTypes: true })).filter(
+      (file) => file.isFile() && file.name === 'index.html' && file.parentPath !== client
+    );
+    await Promise.all(
+      pages.map((page) => rename(join(page.parentPath, page.name), `${page.parentPath}.html`))
+    );
+    // An entry's folder held only its page; a category's still has its entries
+    await Promise.all(pages.map((page) => rmdir(page.parentPath).catch(ignoreNotEmpty)));
   },
 } satisfies Config;

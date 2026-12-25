@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
 
@@ -7,6 +7,45 @@ import { test, expect } from '@playwright/test';
 // file so what they say can be tested here.
 
 const CLIENT = 'build/client';
+
+test.describe('addresses', () => {
+  test('every address in the sitemap is a page, not a redirect to one', async ({ request }) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+    const paths = [...xml.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]);
+    expect(paths.length).toBeGreaterThan(400);
+    // Pages serves /x from x.html as is, but sends /x to /x/ when it finds x/index.html
+    const missing = paths.filter((path) => path !== '/' && !existsSync(`${CLIENT}${path}.html`));
+    expect(missing).toEqual([]);
+    const folders = readdirSync(CLIENT, { recursive: true, encoding: 'utf-8' });
+    expect(folders.filter((file) => /[\\/]index\.html$/.test(file))).toEqual([]);
+
+    for (const path of ['/controllers', '/controllers/falcon-f16v5', '/designer', '/search']) {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status(), path).toBe(200);
+    }
+  });
+
+  test('old links with a trailing slash still land on the page', async ({ page }) => {
+    for (const path of ['/controllers/', '/controllers/falcon-f16v5/']) {
+      await page.goto(`${path}?q=x`);
+      await expect(page).toHaveURL(`${path.slice(0, -1)}?q=x`);
+      await expect(page.locator('html[data-hydrated]')).toBeAttached();
+      await expect(page.locator('h1')).toContainText(/Controllers|Falcon F16V5/);
+    }
+  });
+
+  test('renamed entries redirect to a page in one step', () => {
+    const rules = readFileSync(join(CLIENT, '_redirects'), 'utf-8')
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith('/'))
+      .map((line) => line.split(/\s+/));
+    expect(rules.length).toBeGreaterThan(0);
+    for (const [from, to] of rules) {
+      expect(existsSync(`${CLIENT}${to}.html`), `${from} leads to ${to}`).toBe(true);
+      expect(existsSync(`${CLIENT}${from.replace(/\/$/, '')}.html`), from).toBe(false);
+    }
+  });
+});
 
 test.describe('caching and compression', () => {
   test('only files named after their content are cached for good', async ({ request }) => {
