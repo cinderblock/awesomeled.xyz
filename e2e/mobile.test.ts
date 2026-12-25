@@ -103,26 +103,33 @@ test.describe('Fields', () => {
     }
   });
 
-  test('table search gets a full row, with the buttons on one row under it', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('awesomeledlist_table_view', '"table"'));
-    for (const width of [320, 375, 430]) {
-      await page.setViewportSize({ width, height: 667 });
-      // A search makes the count beside the buttons as long as it gets
-      await gotoReady(page, '/controllers?q=falcon');
-      const search = (await page.locator('.data-table-search').boundingBox())!;
-      const controls = (await page.locator('.data-table-controls-inner').boundingBox())!;
-      expect(search.width, `at ${width}px`).toBeGreaterThan(controls.width - 1);
-      const tools = page.locator('.data-table-tools');
-      const middles = await tools.evaluateAll((groups) =>
-        groups.map((group) => {
-          const box = group.getBoundingClientRect();
-          return Math.round(box.top + box.height / 2);
-        })
+  for (const view of ['cards', 'table']) {
+    test(`search gets a full row, with the buttons on one row under it: ${view}`, async ({
+      page,
+    }) => {
+      await page.addInitScript(
+        (view) => localStorage.setItem('awesomeledlist_table_view', JSON.stringify(view)),
+        view
       );
-      expect(new Set(middles).size, `rows of buttons at ${width}px`).toBe(1);
-      expect(middles[0]).toBeGreaterThan(search.y + search.height);
-    }
-  });
+      for (const width of [320, 375, 430]) {
+        await page.setViewportSize({ width, height: 667 });
+        // A search makes the count beside the buttons as long as it gets
+        await gotoReady(page, '/controllers?q=falcon');
+        const search = (await page.locator('.data-table-search').boundingBox())!;
+        const controls = (await page.locator('.data-table-controls-inner').boundingBox())!;
+        expect(search.width, `at ${width}px`).toBeGreaterThan(controls.width - 1);
+        const tools = page.locator('.data-table-tools');
+        const middles = await tools.evaluateAll((groups) =>
+          groups.map((group) => {
+            const box = group.getBoundingClientRect();
+            return Math.round(box.top + box.height / 2);
+          })
+        );
+        expect(new Set(middles).size, `rows of buttons at ${width}px`).toBe(1);
+        expect(middles[0]).toBeGreaterThan(search.y + search.height);
+      }
+    });
+  }
 });
 
 const html = (page: Page) => page.locator('html');

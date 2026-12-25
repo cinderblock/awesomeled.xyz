@@ -236,7 +236,7 @@ html[data-table-layout='cards'] .data-table tbody tr:nth-child(n) > td.data-tabl
   padding: var(--space-6) 0 !important;
 }
 
-/* ---- Toolbar: one compact, sticky row -------------------------------------- */
+/* ---- Toolbar: one compact, sticky row; two on a phone (below) --------------- */
 html[data-table-layout='cards'] .data-table-controls {
   padding: var(--space-2) 0 var(--space-3);
 }
@@ -245,15 +245,17 @@ html[data-table-layout='cards'] .data-table-controls-inner {
   gap: var(--space-2);
 }
 
-html[data-table-layout='cards'] .data-table-search {
-  flex: 1 1 8rem;
-  max-width: none;
-}
+@media (min-width: 641px) {
+  html[data-table-layout='cards'] .data-table-search {
+    flex: 1 1 8rem;
+    max-width: none;
+  }
 
-html[data-table-layout='cards'] .data-table-count {
-  order: 10;
-  flex-basis: 100%;
-  font-size: 0.75rem;
+  html[data-table-layout='cards'] .data-table-count {
+    order: 10;
+    flex-basis: 100%;
+    font-size: 0.75rem;
+  }
 }
 
 /* Row height is not a thing in cards */
@@ -271,7 +273,8 @@ html[data-table-layout='cards'] .data-table-density {
     display: none;
   }
 
-  /* Search gets the first row to itself, the count and the buttons the next */
+  /* Cards or table: search gets the first row to itself, the count and the
+     buttons the next */
   .data-table-controls-inner {
     gap: var(--space-2);
   }
