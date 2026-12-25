@@ -28,8 +28,8 @@ fast-forward.
 
 One stage at a time, in this order: five at once used up the weekly limit on 2026-12-10.
 
-1. [ ] **(current)** Audit quick wins: #2 search spellings, #3 trailing-slash redirects, #4 designer aliases, #5 designer overflow, #7 invisible keyboard stops, #8 compression and caching, #9 thumbnail size, #10 phone table search ([site-audit.md](site-audit.md))
-2. [ ] Pixel-protocols migration, all five recommendations ([pixel-protocols.md](pixel-protocols.md)), with the ~80 corrections
+1. [x] Audit quick wins, live 2026-12-25 (`6bb02423..5b336fac`): #2 search spellings, #3 trailing-slash redirects, #4 designer aliases, #5 designer overflow, #7 invisible keyboard stops, #8 compression and caching, #9 thumbnail size, #10 phone table search ([site-audit.md](site-audit.md))
+2. [ ] **(current)** Pixel-protocols migration, all five recommendations ([pixel-protocols.md](pixel-protocols.md)), with the ~80 corrections
 3. [ ] Stream follow-ups: data doubts 1–9 ([data-doubts.md](data-doubts.md)), missing parts ([missing-parts.md](missing-parts.md)), datasheet editions 4–7 ([assets.md](assets.md)), and supplies, fuses, and wire on the System overview diagram ([designer.md](designer.md))
 
 ## Open questions for the user
@@ -44,6 +44,7 @@ Freezing the Google Sheet is Cameron's to do (recommended; steps in [spreadsheet
 - 2026-12-10 evening: all five streams stopped on the account's weekly usage limit (reset 2:00 AM PST); restarted 2:41 AM PST (10:41Z) in their own threads. Their subagents died without reports, so each was told to review half-done work first and push in small batches.
 
 - Browser tests on the Linux build host: Playwright 1.58 refuses its Ubuntu release ("does not support chromium-headless-shell on ubuntu26.04-x64"). Set `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`. Three dev servers with five workers each timed out 14 of 163 tests; the same 14 passed with one server and three workers.
+- Since stage 1, pages answer without a trailing slash (`/pixels`), and `/pixels/` redirects to it. The GitHub Pages backup has no such redirect, so old slash links get a 404 there; settle that with audit #16.
 - `.claude/skills/deploy/check-deploy.ts` has no `.env.local` on noook, so Cloudflare Pages build status can't be read here; deploys are confirmed by the GitHub Actions run and by probing https://awesomeled.xyz.
 
 ## Things not to do
