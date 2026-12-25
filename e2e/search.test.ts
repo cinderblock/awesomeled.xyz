@@ -109,6 +109,29 @@ test.describe('Search page', () => {
     await expect(page.getByRole('searchbox').first()).toHaveValue('sk6812');
   });
 
+  test('spellings of one thing find the same entries, here and in the tables', async ({ page }) => {
+    const counts = async (spellings: string[], status: string, box: string) => {
+      const seen: string[] = [];
+      for (const query of spellings) {
+        await page.getByRole('searchbox', { name: box }).fill(query);
+        await expect(page).toHaveURL((url) => url.searchParams.get('q') === query);
+        seen.push(await page.locator(status).innerText());
+      }
+      return [...new Set(seen)];
+    };
+    const artNet = ['artnet', 'art-net', 'art net'];
+    await gotoReady(page, '/search?q=falcon');
+    expect(await counts(artNet, '.search-page-status', 'Search every category')).toEqual([
+      expect.stringMatching(/^\d{2,} results in /),
+    ]);
+    await expect(page.locator('.search-result-name mark').first()).toHaveText(/^art.?net$/i);
+
+    await gotoReady(page, '/controllers');
+    expect(await counts(artNet, '.data-table-count', 'Search Controllers')).toEqual([
+      expect.stringMatching(/^\d{2,} of /),
+    ]);
+  });
+
   test('the palette hands over to the search page for long result lists', async ({ page }) => {
     await gotoReady(page, '/');
     await page.keyboard.press('Control+k');

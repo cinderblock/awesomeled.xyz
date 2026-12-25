@@ -5,6 +5,15 @@
  * works for hand-written and catalog-generated columns alike.
  */
 
+import {
+  foldText,
+  holds,
+  matchesTerm,
+  normalize,
+  searchable,
+  type QueryTerm,
+  type SearchableText,
+} from './search-text';
 import type { BaseEntry } from './types';
 import {
   isBooleanFilter,
@@ -199,7 +208,7 @@ const UNSEARCHED_KEYS = new Set(['id', 'updated', 'image', 'images', 'dead_links
  * in it, plus map keys ("Ethernet", "Wi-Fi"). URLs contribute their host
  * only, so "tindie" finds what is sold there without matching path noise.
  */
-export function buildSearchText(item: BaseEntry): string {
+export function buildSearchText(item: BaseEntry): SearchableText {
   const parts: string[] = [];
   const visit = (value: unknown, depth: number) => {
     if (value == null || depth > 8) return;
@@ -227,16 +236,12 @@ export function buildSearchText(item: BaseEntry): string {
     }
   };
   visit(item, 0);
-  return parts.join('\n').toLowerCase();
+  return searchable(parts.join('\n'));
 }
 
-/** Split a query into lower-cased terms; every term must match. */
-export function searchTerms(query: string): string[] {
-  return query.toLowerCase().split(/\s+/).filter(Boolean);
-}
-
-export function matchesSearch(text: string, terms: string[]): boolean {
-  return terms.every((term) => text.includes(term));
+/** Every term must match, in any spelling site search knows (search-text.ts). */
+export function matchesSearch(text: SearchableText, terms: QueryTerm[]): boolean {
+  return terms.every((term) => matchesTerm(text, term));
 }
 
 /**
@@ -244,23 +249,24 @@ export function matchesSearch(text: string, terms: string[]): boolean {
  * which outrank hits buried in other fields. Used to order results when the
  * person has not chosen a sort.
  */
-export function searchScore(item: BaseEntry, terms: string[]): number {
-  const name = String(item.name ?? '').toLowerCase();
+export function searchScore(item: BaseEntry, terms: QueryTerm[]): number {
+  const name = normalize(String(item.name ?? ''));
+  const foldedName = foldText(name);
   const creatorRaw = item.creator;
-  const creator = (
+  const creator = searchable(
     typeof creatorRaw === 'string'
       ? creatorRaw
       : creatorRaw && typeof creatorRaw === 'object'
         ? String((creatorRaw as { name?: unknown }).name ?? '')
         : ''
-  ).toLowerCase();
+  );
   let score = 0;
   for (const term of terms) {
-    if (name === term) score += 100;
-    else if (name.startsWith(term)) score += 50;
-    else if (new RegExp(`(^|[^a-z0-9])${escapeRegExp(term)}`).test(name)) score += 30;
-    else if (name.includes(term)) score += 20;
-    else if (creator.includes(term)) score += 8;
+    if (name === term.plain) score += 100;
+    else if (name.startsWith(term.plain)) score += 50;
+    else if (new RegExp(`(^|[^a-z0-9])${escapeRegExp(term.plain)}`).test(name)) score += 30;
+    else if (holds(name, term.plain) || holds(foldedName, term.folded)) score += 20;
+    else if (matchesTerm(creator, term)) score += 8;
     else score += 1;
   }
   return score;

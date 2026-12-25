@@ -1,5 +1,6 @@
 import { thumbSources } from '~/lib/images';
-import { highlightParts, type SearchDoc } from '~/lib/search';
+import type { SearchDoc } from '~/lib/search';
+import { highlightParts } from '~/lib/search-text';
 import { CATEGORIES } from '~/lib/types';
 
 export function categoryOf(doc: SearchDoc) {

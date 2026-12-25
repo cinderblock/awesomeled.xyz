@@ -5,11 +5,14 @@
  * RGBW"), so matching is built around how people type those: any case, with
  * or without spaces and hyphens ("ws 2812-b"), partial ("2812"), and with the
  * odd slip ("falcn"). Every word of the query must match somewhere; where it
- * matches decides the rank (name > alias > maker > everything else).
+ * matches decides the rank (name > alias > maker > everything else). Which
+ * spellings count as the same is search-text.ts.
  *
  * Pure functions; the index itself is built at build time
  * (search-index.server.ts) and fetched on first use (search-client.ts).
  */
+
+import { foldText, holds, normalize, queryTerms, squash, type QueryTerm } from './search-text';
 
 /** One entry in the search index. Keys are short: this ships to the browser. */
 export interface SearchDoc {
@@ -33,14 +36,22 @@ export interface SearchDoc {
   img?: string;
 }
 
-interface PreparedDoc {
-  doc: SearchDoc;
+/** What a document is matched on, in one form (see search-text.ts). */
+interface DocText {
   name: string;
   nameWords: string[];
   nameSquashed: string;
   aliases: { text: string; squashed: string }[];
   maker: string;
   text: string;
+}
+
+interface PreparedDoc<Doc = SearchDoc> {
+  doc: Doc;
+  /** As written */
+  plain: DocText;
+  /** With spelling variants settled */
+  folded: DocText;
 }
 
 export interface PreparedIndex {
@@ -52,40 +63,28 @@ export interface SearchHit {
   score: number;
 }
 
-/** Lower-case, strip accents, unify the many dashes. */
-export function normalize(s: string): string {
-  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‐-―]/g, '-');
+/** The fields of a record that search reads. */
+export type Matchable = Pick<SearchDoc, 'n' | 'b' | 'a' | 't'>;
+
+function docText(doc: Matchable, form: (s: string) => string): DocText {
+  const name = form(doc.n);
+  return {
+    name,
+    nameWords: name.split(/[^a-z0-9.+]+/).filter(Boolean),
+    nameSquashed: squash(name),
+    aliases: (doc.a ?? []).map(form).map((text) => ({ text, squashed: squash(text) })),
+    maker: form(doc.b ?? ''),
+    text: form(doc.t ?? ''),
+  };
 }
 
-/** Letters and digits only: "WS2812-B" and "ws 2812 b" squash to the same thing. */
-export function squash(s: string): string {
-  return normalize(s).replace(/[^a-z0-9]+/g, '');
-}
-
-function words(s: string): string[] {
-  return normalize(s)
-    .split(/[^a-z0-9.+]+/)
-    .filter(Boolean);
+function prepareDoc<Doc>(doc: Doc, fields: Matchable): PreparedDoc<Doc> {
+  return { doc, plain: docText(fields, normalize), folded: docText(fields, foldText) };
 }
 
 /** Precompute the normalized forms once per index load. */
 export function prepareIndex(docs: SearchDoc[]): PreparedIndex {
-  return {
-    docs: docs.map((doc) => ({
-      doc,
-      name: normalize(doc.n),
-      nameWords: words(doc.n),
-      nameSquashed: squash(doc.n),
-      aliases: (doc.a ?? []).map((alias) => ({ text: normalize(alias), squashed: squash(alias) })),
-      maker: normalize(doc.b ?? ''),
-      text: normalize(doc.t ?? ''),
-    })),
-  };
-}
-
-/** Split a query into normalized terms. */
-export function queryTerms(query: string): string[] {
-  return normalize(query).split(/\s+/).filter(Boolean);
+  return { docs: docs.map((doc) => prepareDoc(doc, doc)) };
 }
 
 // Edit distance, cut off above 1: is `a` one insertion, deletion or
@@ -115,45 +114,74 @@ function withinOneEdit(a: string, b: string): boolean {
   return edits + (la - i) + (lb - j) <= 1;
 }
 
-// How well one term matches one document (0 = not at all)
-function scoreTerm(doc: PreparedDoc, term: string): number {
-  const squashedTerm = squash(term);
+// How well one term matches one form of a document (0 = not at all)
+function scoreText(doc: DocText, term: string): number {
+  // "1.5a" must not find "15a"
+  const squashed = /\d\.\d/.test(term) ? '' : squash(term);
   let best = 0;
   const consider = (score: number) => {
     if (score > best) best = score;
   };
 
   // Name
-  if (doc.name === term || (squashedTerm && doc.nameSquashed === squashedTerm)) consider(400);
+  if (doc.name === term || (squashed && doc.nameSquashed === squashed)) consider(400);
   if (doc.nameWords[0]?.startsWith(term)) consider(250);
   else if (doc.nameWords.some((w) => w.startsWith(term))) consider(200);
-  if (squashedTerm && doc.nameSquashed.startsWith(squashedTerm)) consider(230);
-  if (doc.name.includes(term)) consider(120);
-  if (squashedTerm.length >= 2 && doc.nameSquashed.includes(squashedTerm)) consider(110);
+  if (squashed && doc.nameSquashed.startsWith(squashed)) consider(230);
+  if (holds(doc.name, term)) consider(120);
+  if (squashed.length >= 2 && holds(doc.nameSquashed, squashed)) consider(110);
 
   // Other names for the same thing
   for (const alias of doc.aliases) {
-    if (alias.text === term || (squashedTerm && alias.squashed === squashedTerm)) consider(320);
-    else if (squashedTerm && alias.squashed.startsWith(squashedTerm)) consider(180);
-    else if (squashedTerm.length >= 2 && alias.squashed.includes(squashedTerm)) consider(90);
+    if (alias.text === term || (squashed && alias.squashed === squashed)) consider(320);
+    else if (squashed && alias.squashed.startsWith(squashed)) consider(180);
+    else if (squashed.length >= 2 && holds(alias.squashed, squashed)) consider(90);
   }
 
   // Maker
   if (doc.maker) {
     if (doc.maker.split(/[^a-z0-9]+/).some((w) => w.startsWith(term))) consider(60);
-    else if (doc.maker.includes(term)) consider(40);
+    else if (holds(doc.maker, term)) consider(40);
   }
 
   // Everything else
-  if (best === 0 && doc.text.includes(term)) consider(15);
-
-  // A near miss on a name word ("falcn", "ws2812b" for WS2812)
-  if (best === 0 && squashedTerm.length >= 4) {
-    const candidates = [doc.nameSquashed, ...doc.nameWords, ...doc.aliases.map((a) => a.squashed)];
-    if (candidates.some((c) => c.length >= 3 && withinOneEdit(squashedTerm, c))) consider(30);
-  }
+  if (best === 0 && holds(doc.text, term)) consider(15);
 
   return best;
+}
+
+// Another spelling in a name ("rpi" for "Raspberry Pi 5") ranks below the same
+// match spelled as typed
+const FOLDED_WEIGHT = 0.6;
+
+function scoreTerm(doc: PreparedDoc<unknown>, term: QueryTerm): number {
+  return Math.max(
+    scoreText(doc.plain, term.plain),
+    scoreText(doc.folded, term.folded) * FOLDED_WEIGHT
+  );
+}
+
+// A near miss on a name word ("falcn", "ws2812b" for WS2812)
+function nearMiss(doc: PreparedDoc<unknown>, term: QueryTerm): boolean {
+  const squashed = squash(term.plain);
+  if (squashed.length < 4) return false;
+  const { nameSquashed, nameWords, aliases } = doc.plain;
+  return [nameSquashed, ...nameWords, ...aliases.map((a) => a.squashed)].some(
+    (c) => c.length >= 3 && withinOneEdit(squashed, c)
+  );
+}
+
+const NEAR_MISS_SCORE = 30;
+
+/** How well a document answers the whole query; 0 when any term is missing. */
+function scoreDoc(doc: PreparedDoc<unknown>, terms: QueryTerm[], fuzzy: boolean): number {
+  let score = 0;
+  for (const term of terms) {
+    const s = scoreTerm(doc, term) || (fuzzy && nearMiss(doc, term) ? NEAR_MISS_SCORE : 0);
+    if (s === 0) return 0;
+    score += s;
+  }
+  return score;
 }
 
 /**
@@ -164,23 +192,16 @@ export function searchIndex(index: PreparedIndex, query: string, limit = 50): Se
   const terms = queryTerms(query);
   if (terms.length === 0) return [];
   const whole = normalize(query.trim());
+  const wholeSquashed = squash(whole);
   const hits: SearchHit[] = [];
   for (const doc of index.docs) {
-    let score = 0;
-    let matched = true;
-    for (const term of terms) {
-      const s = scoreTerm(doc, term);
-      if (s === 0) {
-        matched = false;
-        break;
-      }
-      score += s;
-    }
-    if (!matched) continue;
+    let score = scoreDoc(doc, terms, true);
+    if (score === 0) continue;
     // The whole query is exactly this entry's name: nothing should outrank it
-    if (doc.name === whole) score += 600;
+    if (doc.plain.name === whole) score += 600;
+    else if (wholeSquashed && doc.plain.nameSquashed === wholeSquashed) score += 500;
     // Prefer the more specific (shorter) name among equals, and current products
-    score += 20 / (1 + doc.name.length / 10);
+    score += 20 / (1 + doc.plain.name.length / 10);
     if (!doc.doc.s) score += 4;
     hits.push({ doc: doc.doc, score });
   }
@@ -188,41 +209,25 @@ export function searchIndex(index: PreparedIndex, query: string, limit = 50): Se
   return hits.slice(0, limit);
 }
 
-export interface TextPart {
-  text: string;
-  match: boolean;
-}
-
 /**
- * Split text into matched / unmatched runs for highlighting. Only literal
- * occurrences of a term are marked; squashed and fuzzy matches are not, which
- * is fine: the highlight is a reading aid, not the reason a row is listed.
+ * The same matching for a list that keeps its own order (the designer's
+ * pickers): prepare the items once, then ask which ones a query leaves. An
+ * empty query leaves all of them. Near misses count only when nothing matches
+ * outright: an unranked list has nowhere to put "WS2811" for "ws2812".
  */
-export function highlightParts(text: string, query: string): TextPart[] {
-  const terms = queryTerms(query).filter((t) => t.length > 0);
-  if (terms.length === 0 || text === '') return [{ text, match: false }];
-  const lower = normalize(text);
-  // normalize() can change length (accents); only highlight when positions line up
-  if (lower.length !== text.length) return [{ text, match: false }];
-  const marks = new Array<boolean>(text.length).fill(false);
-  for (const term of terms) {
-    let from = 0;
-    for (;;) {
-      const at = lower.indexOf(term, from);
-      if (at === -1) break;
-      for (let k = at; k < at + term.length; k++) marks[k] = true;
-      from = at + term.length;
-    }
-  }
-  const parts: TextPart[] = [];
-  let start = 0;
-  for (let k = 1; k <= text.length; k++) {
-    if (k === text.length || marks[k] !== marks[start]) {
-      parts.push({ text: text.slice(start, k), match: marks[start] });
-      start = k;
-    }
-  }
-  return parts;
+export function listFilter<T>(
+  items: readonly T[],
+  fields: (item: T) => Matchable
+): (query: string) => ReadonlySet<T> {
+  const docs = items.map((item) => prepareDoc(item, fields(item)));
+  return (query) => {
+    const terms = queryTerms(query);
+    if (terms.length === 0) return new Set(items);
+    const matching = (fuzzy: boolean) =>
+      docs.filter((doc) => scoreDoc(doc, terms, fuzzy) > 0).map((doc) => doc.doc);
+    const outright = matching(false);
+    return new Set(outright.length > 0 ? outright : matching(true));
+  };
 }
 
 /** Turn a missing page's path into a search query ("/pixels/ws2812b" → "ws2812b"). */

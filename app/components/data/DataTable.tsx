@@ -19,6 +19,7 @@ import { WithMeasuredMark } from '~/components/data/Measured';
 import { COMPARE_MAX, entryRef, toggleCompare, useCompareItems } from '~/lib/compare';
 import { firstImageFile, imageUrl, thumbSources } from '~/lib/images';
 import { getPref, setPref, usePref } from '~/lib/prefs';
+import { queryTerms } from '~/lib/search-text';
 import { newIssueUrl } from '~/lib/site';
 import {
   applyFilters,
@@ -26,7 +27,6 @@ import {
   facetKey,
   matchesSearch,
   searchScore,
-  searchTerms,
   sortRows,
 } from '~/lib/table-model';
 import {
@@ -294,11 +294,11 @@ export function DataTable({ data, fields, category }: DataTableProps) {
     () => new Map(data.map((item) => [item.id, buildSearchText(item)])),
     [data]
   );
-  const terms = useMemo(() => searchTerms(search), [search]);
+  const terms = useMemo(() => queryTerms(search), [search]);
 
   const searchRows = useMemo(() => {
     if (terms.length === 0) return data;
-    return data.filter((item) => matchesSearch(searchTexts.get(item.id) ?? '', terms));
+    return data.filter((item) => matchesSearch(searchTexts.get(item.id)!, terms));
   }, [data, searchTexts, terms]);
 
   const filteredRows = useMemo(
