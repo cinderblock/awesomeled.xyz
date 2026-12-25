@@ -136,6 +136,48 @@ test.describe('Keyboard', () => {
     expect(new URL(page.url()).hash).toBe('');
   });
 
+  // The category strip is closed on the home page, and its scroll arrows are
+  // faded out when there is nothing to scroll to. Both once stayed in the Tab
+  // order: 14 stops with nothing on screen before the home page's search box.
+  for (const { path, search, width } of [
+    { path: '/', search: 'Search every category', width: 1280 },
+    { path: '/controllers', search: 'Search Controllers', width: 1280 },
+    { path: '/controllers', search: 'Search Controllers', width: 800 },
+  ]) {
+    test(`every Tab stop on the way to the search box is visible: ${path} at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await gotoReady(page, path);
+      const box = page.getByRole('searchbox', { name: search });
+      const stops: string[] = [];
+      for (let i = 0; i < 40; i++) {
+        await page.keyboard.press('Tab');
+        if (await box.evaluate((el) => el === document.activeElement)) break;
+        // Arrows fade in and out as the strip scrolls: wait for it to settle
+        const stop = page.locator(':focus');
+        const label = await stop.evaluate(
+          (el) => el.getAttribute('aria-label') ?? el.textContent?.trim() ?? el.tagName
+        );
+        await expect
+          .poll(
+            () =>
+              stop.evaluate((el) =>
+                el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+              ),
+            { message: `"${label}" has focus and can be seen` }
+          )
+          .toBe(true);
+        stops.push(label);
+      }
+      await expect(box).toBeFocused();
+      if (path === '/') {
+        expect(stops.length, stops.join(', ')).toBeLessThan(12);
+        await expect(page.getByRole('navigation', { name: 'Categories' })).toHaveCount(0);
+      }
+    });
+  }
+
   test("an entry's picture opens as a dialog and gives focus back", async ({ page }) => {
     await gotoReady(page, '/microboards/beaglebone-black');
     const thumb = page.getByRole('button', { name: /^Enlarge image of/ });

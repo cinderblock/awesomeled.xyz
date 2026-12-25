@@ -170,15 +170,19 @@
   backface-visibility: hidden;
 }
 
-/* Hidden state (on home page) */
+/* Hidden state (on home page). `visibility` is what takes the tabs and arrows
+   out of the Tab order and away from screen readers; in a transition it stays
+   visible until the strip has finished closing. */
 .category-nav--hidden {
   max-height: 0;
   opacity: 0;
+  visibility: hidden;
   overflow: hidden;
   pointer-events: none;
   transition:
     max-height 0.3s ease-out,
-    opacity 0.2s ease-out;
+    opacity 0.2s ease-out,
+    visibility 0.3s;
 }
 
 /* Visible state */
@@ -225,7 +229,20 @@
   align-items: center;
   justify-content: center;
   z-index: 10;
-  transition: opacity var(--transition-normal);
+  /* Shown only while there is more to scroll to on that side. Hidden with
+     `visibility` too, so the keyboard doesn't stop on a button nobody sees. */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--transition-normal),
+    visibility var(--transition-normal);
+}
+
+.category-nav-arrow--shown {
+  opacity: 1;
+  visibility: inherit;
+  pointer-events: auto;
 }
 
 .category-nav-arrow--left {

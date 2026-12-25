@@ -92,11 +92,7 @@ export function CategoryNav() {
       {/* Left scroll arrow */}
       <button
         onClick={() => scroll('left')}
-        className="category-nav-arrow category-nav-arrow--left"
-        style={{
-          opacity: showLeftArrow ? 1 : 0,
-          pointerEvents: showLeftArrow ? 'auto' : 'none',
-        }}
+        className={`category-nav-arrow category-nav-arrow--left${showLeftArrow ? ' category-nav-arrow--shown' : ''}`}
         aria-label="Scroll left"
       >
         <ChevronLeft size={16} />
@@ -133,11 +129,7 @@ export function CategoryNav() {
       {/* Right scroll arrow */}
       <button
         onClick={() => scroll('right')}
-        className="category-nav-arrow category-nav-arrow--right"
-        style={{
-          opacity: showRightArrow ? 1 : 0,
-          pointerEvents: showRightArrow ? 'auto' : 'none',
-        }}
+        className={`category-nav-arrow category-nav-arrow--right${showRightArrow ? ' category-nav-arrow--shown' : ''}`}
         aria-label="Scroll right"
       >
         <ChevronRight size={16} />
