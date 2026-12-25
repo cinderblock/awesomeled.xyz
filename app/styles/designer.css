@@ -107,7 +107,6 @@
 }
 .designer-intro a {
   color: var(--dz-accent);
-  white-space: nowrap;
   /* Told from the sentence around it by more than its colour */
   text-decoration: underline;
   text-underline-offset: 0.15em;

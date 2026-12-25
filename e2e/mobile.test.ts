@@ -13,6 +13,7 @@ const PAGES = [
   '/search?q=falcon',
   '/about',
   '/protocols',
+  '/designer',
 ];
 
 test.describe('Phone widths', () => {
