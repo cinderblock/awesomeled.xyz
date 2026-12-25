@@ -9,7 +9,7 @@
  *   bun scripts/serve-build.ts [dir]      # PORT=4173 by default
  */
 
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 
@@ -21,7 +21,6 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
-  '.data': 'text/x-script; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -43,6 +42,21 @@ function isFile(path: string): boolean {
 if (!existsSync(join(root, 'index.html'))) {
   console.error(`No build found in ${root}. Run \`bun run build\` first.`);
   process.exit(1);
+}
+
+/** The rules in Cloudflare's _headers file: a path, then its indented headers. */
+const headerRules: { path: RegExp; headers: [string, string][] }[] = [];
+for (const line of readFileSync(join(root, '_headers'), 'utf-8').split(/\r?\n/)) {
+  if (line.startsWith('/')) {
+    const path = line
+      .trim()
+      .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+      .replace('*', '.*');
+    headerRules.push({ path: new RegExp(`^${path}$`), headers: [] });
+  } else if (/^\s+\S/.test(line)) {
+    const [name, ...value] = line.trim().split(':');
+    headerRules.at(-1)!.headers.push([name.toLowerCase(), value.join(':').trim()]);
+  }
 }
 
 createServer((req, res) => {
@@ -68,6 +82,9 @@ createServer((req, res) => {
   res.writeHead(status, {
     'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
     'cache-control': 'no-store',
+    ...Object.fromEntries(
+      headerRules.filter((rule) => rule.path.test(pathname)).flatMap((rule) => rule.headers)
+    ),
   });
   createReadStream(file).pipe(res);
 }).listen(port, () => {

@@ -1,0 +1,12 @@
+# Cloudflare Pages response headers.
+# Built files carry a hash of their content in their name, so a changed file is
+# a new address and a browser never has to ask about an old one again. Nothing
+# outside /assets/ is named that way: leave the rest at the default lifetime.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# What a click on a link downloads. Pages does not know the extension and calls
+# it application/octet-stream, which Cloudflare does not compress; this is the
+# type React Router itself serves these files with.
+/*.data
+  Content-Type: text/x-script; charset=utf-8
