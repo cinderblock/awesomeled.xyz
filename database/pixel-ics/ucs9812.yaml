@@ -4,12 +4,15 @@ aliases:
   - UCS9812S
 color:
   channel_bits: 16
-  pwm_frequency: 1.024kHz
+  pwm_frequency: 5kHz
 data:
   protocol: ucs9812
   protocol_basis: datasheet
+  protocol_notes: Four RGB pixels per chip, 240 bits in all
   clocked: false
   channels: 12
+  bitrate: 1.1MHz
+  pixel_size_bits: 60
 datasheet:
   url: https://media.ledyi.com/ucs9812-datasheet_3d133995e06893238670090b158d1da99ba5b2bbc1f6b4038b9a9c85ed2b753b.pdf # LEDYi copy, maker (szucs.cn) hosts no PDFs
   version: V1.0
@@ -41,10 +44,28 @@ sources:
     retrieved: '2026-11-18'
     notes: "'a high gray scale display 12-channel LED display driver'"
   creator:
-    url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
-    retrieved: '2026-11-18'
-    notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+    url: http://szucs.cn/page140
+    retrieved: '2026-12-25'
+    notes: 'The product table of Shenzhen Lianxinke Microelectronics (深圳联芯科微电子, www.szucs.cn) lists the UCS9812'
   data.protocol:
     url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS9812-datasheet.pdf
     retrieved: '2026-11-18'
     notes: UCS9812 datasheet VER1.0 (2012-02-15; LEDYi-hosted English copy), Features + '240-bit data format' section.
+  color.pwm_frequency:
+    - url: https://media.ledyi.com/ucs9812-datasheet_3d133995e06893238670090b158d1da99ba5b2bbc1f6b4038b9a9c85ed2b753b.pdf
+      retrieved: '2026-12-25'
+      notes: "VER1.0 p1: 'port scanning frequency of 5 KHz/s'"
+    - url: http://szucs.cn/page140
+      retrieved: '2026-12-25'
+      notes: "Maker's table: '端口刷新率（KHZ）' 5"
+  data.bitrate:
+    - url: https://media.ledyi.com/ucs9812-datasheet_3d133995e06893238670090b158d1da99ba5b2bbc1f6b4038b9a9c85ed2b753b.pdf
+      retrieved: '2026-12-25'
+      notes: "VER1.0 p1: 'Data transfer rate of 1100k/s'"
+    - url: http://szucs.cn/page140
+      retrieved: '2026-12-25'
+      notes: "Maker's table: '传输速率' 1100K"
+  data.pixel_size_bits:
+    url: https://media.ledyi.com/ucs9812-datasheet_3d133995e06893238670090b158d1da99ba5b2bbc1f6b4038b9a9c85ed2b753b.pdf
+    retrieved: '2026-12-25'
+    notes: "'240-bit data format（Below is the first 60 bits data R1, G1, B1）'; BIT19-BIT4 gray level, BIT3-BIT0 constant current value"
