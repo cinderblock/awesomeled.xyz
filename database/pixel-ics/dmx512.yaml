@@ -11,7 +11,7 @@ data:
   clocked: false
   channels: 3
   bitrate: 650kHz
-  pixel_size_bits: 24
+  pixel_size_bits: 33
   backup_line: false
 electrical:
   output_voltage: 24V
@@ -26,6 +26,10 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/dmx512
     retrieved: '2026-11-18'
     notes: Advatek Lighting pixel-protocol page (third-party controller maker; read via the advatek.netlify.app deployment of the same site); Overview + 'DMX512 Chips' table. Confirms the existing label.
+  data.pixel_size_bits:
+    url: https://www.hestore.hu/prod_getfile.php?id=10686
+    retrieved: '2026-12-25'
+    notes: "WS2822S datasheet, page 5, on the DMX512 frame: '11 data bits, the first bit (the start bit) is a low level, the middle 8 bits are with information data ... 10th and 11th bit data is the end bit'. Three such slots per RGB pixel: 3 x 11 bit-times"
   aliases:
     - url: https://dmxking.tv/downloads/LeDMX4%20MAX%20User%20Manual%20(EN).pdf
       retrieved: '2026-11-18'
