@@ -1,5 +1,5 @@
 name: TM1829
-status: active
+status: discontinued
 creator: Titan Micro Electronics
 color:
   channel_bits: 8
@@ -31,26 +31,14 @@ other_links:
 physical:
   packages:
     - SOP-8
-price:
-  - qty: 10
-    price: 0.0695
-    sku: TM1829B-SOP8-TA2105B
-  - qty: 1000
-    price: 0.0431
-    sku: TM1829B-SOP8-TA2105B
-  - qty: 8000
-    price: 0.0368
-    sku: TM1829B-SOP8-TA2105B
-price_source:
-  part: C52109855
-  retrieved: '2026-11-18'
-  url: https://www.lcsc.com/product-detail/C52109855.html
-  vendor: LCSC
 sources:
   status:
-    url: https://www.lcsc.com/product-detail/C52109855.html
-    retrieved: '2026-11-18'
-    notes: 'TM1829B-SOP8-TA2105B in stock at LCSC (50 pcs)'
+    - url: https://www.lcsc.com/product-detail/C5174518.html
+      retrieved: '2026-12-25'
+      notes: 'LCSC C5174518 (TM1829, SOP-8): productCycle stop_product, none in stock'
+    - url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
+      retrieved: '2026-12-25'
+      notes: "Not in Titan's own single-line series list (both pages)"
   data.protocol:
     url: https://www.lcsc.com/datasheet/C5174518.pdf
     retrieved: '2026-11-18'
