@@ -1,0 +1,97 @@
+name: WS2816A
+status: active
+release_year: 2023
+creator: WorldSemi
+notes: 16-bit WS2816 with a current-gain word at the start of every frame
+aliases:
+  - WS2816A-2121
+color:
+  order: GRB
+  channel_bits: 16
+  brightness_control:
+    bits: 5
+    method: current
+    scope: per_channel
+    notes: One gain word at the start of the frame sets the whole chain, not each LED
+  pwm_frequency: 10kHz
+data:
+  protocol: ws2816a
+  protocol_basis: datasheet
+  protocol_notes: GRB order; backup input. The V1-B takes a 15-bit gain word, the V2-B a 16-bit one
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 48
+  backup_line: true
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf # WorldSemi WS2816A-2121-V2-B V1.1, via LCSC C42417610
+  version: V1.1
+  language: zh-CN
+  date: '2025-10-12'
+  editions:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/6bd8afedb2468ec953fc8ec232561b98.pdf
+      version: V1.0
+      language: zh-CN
+      date: '2023-04-22'
+      host: distributor
+      notes: The earlier WS2816A-2121-V1-B, with a 15-bit gain word and other pin positions
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 3.3-5.5V
+  channel_current: 13mA
+  channel_current_notes: At full gain (32 steps from 0 to 13.02mA); 12mA on the WS2816A-2121-V1-B
+physical:
+  packages:
+    - '2121'
+  pin_count: 6
+price:
+  - qty: 5
+    price: 0.1048
+    sku: WS2816A-2121-V2-B
+  - qty: 500
+    price: 0.0636
+    sku: WS2816A-2121-V2-B
+  - qty: 4000
+    price: 0.0538
+    sku: WS2816A-2121-V2-B
+price_source:
+  notes: Out of stock when read
+  part: C42417610
+  retrieved: '2026-12-25'
+  url: https://www.lcsc.com/product-detail/C42417610.html
+  vendor: LCSC
+related:
+  - type: variant
+    ref: pixels/ws2816
+sources:
+  release_year:
+    url: https://datasheet.lcsc.com/datasheet/pdf/6bd8afedb2468ec953fc8ec232561b98.pdf
+    retrieved: '2026-12-25'
+    notes: WS2816A-2121-V1-B V1.0, dated 2023-04-22, the earliest WS2816A sheet found
+  color.brightness_control:
+    url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
+    retrieved: '2026-12-25'
+    notes: "V2-B p1: '每个通道都具有32级电流增益' (32 current-gain steps on every channel); p6 lists 0 to 13.02 mA; p5 shows one gain word ahead of the first LED's data"
+  color.pwm_frequency:
+    url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
+    retrieved: '2026-12-25'
+    notes: "V2-B p1: '端口扫描频率10KHz' (port scan frequency 10 kHz)"
+  data.protocol:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
+      retrieved: '2026-12-25'
+      notes: "V2-B p5: '16bit 电流增益数据结构，高位先发，按照 GRB 顺序发送' (16-bit gain word, high bit first, G R B), then 48 bits of G, R, B per LED"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/6bd8afedb2468ec953fc8ec232561b98.pdf
+      retrieved: '2026-12-25'
+      notes: 'V1-B p5: a 15-bit gain word, then 48 bits per LED'
+  data.bitrate:
+    url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
+    retrieved: '2026-12-25'
+    notes: 'Derived from the shortest bit allowed: V2-B p4 T0H+T0L and T1H+T1L at least 1.25µs. The sheet prints no bit rate'
+  data.backup_line:
+    url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
+    retrieved: '2026-12-25'
+    notes: "V2-B p2: pin 4 BI '辅助信号输入引脚' (auxiliary signal input), pin 2 BO (auxiliary signal output)"
+  electrical.channel_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
+    retrieved: '2026-12-25'
+    notes: 'V2-B p3: output current at most 13 mA. V1-B p3: 12 mA'
