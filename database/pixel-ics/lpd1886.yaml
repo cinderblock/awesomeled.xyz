@@ -53,9 +53,13 @@ sources:
     notes: "Every page is branded 'Insomnia Lighting LPD1886 IC Datasheet', www.insomnialighting.com; no other maker is named"
   data.protocol:
     url: https://www.dmx4all.de/download/manuals_english/datasheet_lpd1886_english.pdf
-    retrieved: '2026-11-18'
-    notes: Single-wire RZ, 36 bits per chip (3 x 12-bit, each sent 4 + 8 bits, high first), recommended T0H 200 / T1H 600 ns, reset over 24 us.
+    retrieved: '2026-12-25'
+    notes: 'Single-wire RZ, 36 bits per chip (3 x 12-bit). Page 4 draws each channel as bits 3 to 0, then bits 11 to 4. Recommended T0H 200 / T1H 600 ns, reset over 24 us'
+  technical_notes:
+    url: https://github.com/FastLED/FastLED/blob/master/src/chipsets.h
+    retrieved: '2026-12-25'
+    notes: 'LPD1886Controller1250Khz and LPD1886Controller1250Khz_8bit are the same clockless controller with the same timing; neither packs 12-bit values'
 technical_notes:
   - 'GM pin floating: 256 levels (8-bit); tied low: 4096 levels (12-bit)'
   - Each frame latches automatically 10 us after the last bit; a low of more than 24 us marks the start of a new frame
-  - 'FastLED drives it as LPD1886 (12-bit) or LPD1886_8BIT at 1250 kHz (src/chipsets.h)'
+  - FastLED's LPD1886 and LPD1886_8BIT both send 24 bits per chip at 1250 kHz, so either one needs the chip in 8-bit mode
