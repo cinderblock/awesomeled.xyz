@@ -11,6 +11,8 @@ interface DiagramNodeProps {
   isDimmed?: boolean;
   onMouseEnter?: (id: string) => void;
   onMouseLeave?: () => void;
+  onFocus?: (id: string) => void;
+  onBlur?: () => void;
 }
 
 const NODE_WIDTH = 140;
@@ -295,6 +297,41 @@ function getCategoryIcon(categoryId: string, x: number, y: number) {
         </g>
       );
 
+    case 'power-supplies':
+      // Metal-case supply: a bolt on the cover, screw terminals at the end
+      return (
+        <g className="diagram-node-icon" transform={`translate(${x}, ${iconY})`}>
+          <rect x="-22" y="-10" width="44" height="20" rx="2" />
+          <polygon points="-7,-7 -14,1 -9,1 -11,7 -4,-1 -9,-1" className="diagram-node-icon-fill" />
+          <line x1="8" y1="-10" x2="8" y2="10" />
+          <circle cx="15" cy="-6" r="1.5" />
+          <circle cx="15" cy="0" r="1.5" />
+          <circle cx="15" cy="6" r="1.5" />
+        </g>
+      );
+
+    case 'fuses':
+      // Blade fuse: the element showing through the body, two blades below
+      return (
+        <g className="diagram-node-icon" transform={`translate(${x}, ${iconY})`}>
+          <rect x="-11" y="1" width="6" height="10" className="diagram-node-icon-fill" />
+          <rect x="5" y="1" width="6" height="10" className="diagram-node-icon-fill" />
+          <rect x="-15" y="-11" width="30" height="12" rx="2" />
+          <path d="M-8,1 L-8,-3 Q0,-11 8,-3 L8,1" />
+        </g>
+      );
+
+    case 'wire':
+      // Two-conductor cable, its ends stripped
+      return (
+        <g className="diagram-node-icon" transform={`translate(${x}, ${iconY})`}>
+          <rect x="-26" y="-8" width="26" height="16" rx="3" className="diagram-node-icon-fill" />
+          <path d="M0,-6 L10,-9 L11,-5 L0,-2 M0,2 L11,5 L10,9 L0,6" />
+          <line x1="11" y1="-7" x2="24" y2="-10" strokeWidth="2" />
+          <line x1="11" y1="7" x2="24" y2="10" strokeWidth="2" />
+        </g>
+      );
+
     default:
       return (
         <g className="diagram-node-icon" transform={`translate(${x}, ${iconY})`}>
@@ -314,6 +351,8 @@ export function DiagramNode({
   isDimmed = false,
   onMouseEnter,
   onMouseLeave,
+  onFocus,
+  onBlur,
 }: DiagramNodeProps) {
   const navigate = useNavigate();
   const halfWidth = NODE_WIDTH / 2;
@@ -332,6 +371,8 @@ export function DiagramNode({
       style={{ '--node-hue': category.color.hue } as React.CSSProperties}
       onMouseEnter={() => onMouseEnter?.(category.id)}
       onMouseLeave={() => onMouseLeave?.()}
+      onFocus={() => onFocus?.(category.id)}
+      onBlur={() => onBlur?.()}
     >
       <rect
         className="diagram-node-bg"
@@ -341,7 +382,8 @@ export function DiagramNode({
         height={NODE_HEIGHT}
         rx="10"
       />
-      {getCategoryIcon(category.id, x, y)}
+      {/* Decoration: the binary stream would read as part of the link's name */}
+      <g aria-hidden="true">{getCategoryIcon(category.id, x, y)}</g>
       <text className="diagram-node-label" x={x} y={y + 22}>
         {category.name}
       </text>

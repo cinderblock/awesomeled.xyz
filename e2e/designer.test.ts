@@ -818,6 +818,39 @@ test.describe('System overview', () => {
     await expect(page).toHaveURL(/\/system-overview$/);
   });
 
+  test('shows power supplies, fuses, and wire, by mouse, keyboard, and screen reader', async ({
+    page,
+  }) => {
+    await page.goto('/system-overview');
+    await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
+    const diagram = page.locator('.led-system-diagram');
+    const node = (name: string) =>
+      diagram.getByRole('link', { name: new RegExp(`^${name} \\d+ entries$`) });
+    // In both views: every system needs power
+    for (const view of ['simple', 'advanced']) {
+      for (const name of ['Power Supplies', 'Fuses', 'Wire']) {
+        await expect(node(name), view).toBeVisible();
+        await expect(node(name), view).not.toHaveClass(/dimmed/);
+      }
+      if (view === 'simple') await page.getByRole('switch', { name: 'Advanced view' }).click();
+    }
+
+    await page.mouse.move(0, 0); // or scrolling puts another part under it
+    // The current's way through is lit from whichever part has the focus
+    const lit = diagram.locator('.connection-line--highlighted');
+    await node('Power Supplies').focus();
+    await expect(lit).toHaveCount(1);
+    await page.keyboard.press('Tab');
+    await expect(node('Fuses')).toBeFocused();
+    await expect(lit).toHaveCount(2);
+    await page.keyboard.press('Tab');
+    await expect(node('Wire')).toBeFocused();
+    await expect(lit).toHaveCount(3); // from the fuse, and on to the electronics and the pixels
+
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/wire$/);
+  });
+
   test('on a phone its diagram scrolls sideways, and the keyboard can reach it', async ({
     page,
   }) => {

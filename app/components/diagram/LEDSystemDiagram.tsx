@@ -16,6 +16,9 @@ const SIMPLE_MODE_NODES = new Set([
   'connectors',
   'pixels',
   'diffusive-materials',
+  'power-supplies',
+  'fuses',
+  'wire',
   'commercial-systems',
 ]);
 
@@ -46,8 +49,13 @@ const NODE_POSITIONS: NodePosition[] = [
   { id: 'pixel-ics', x: 880, y: 410, isMain: false },
   { id: 'diffusive-materials', x: 1060, y: 170, isMain: false },
 
+  // Power Zone (below), in the order the current flows
+  { id: 'power-supplies', x: 320, y: 635, isMain: true },
+  { id: 'fuses', x: 600, y: 635, isMain: true },
+  { id: 'wire', x: 880, y: 635, isMain: true }, // under the pixels it feeds
+
   // Bottom block - full width
-  { id: 'commercial-systems', x: 600, y: 630, isMain: false },
+  { id: 'commercial-systems', x: 600, y: 805, isMain: false },
 ];
 
 // Special nodes positions
@@ -73,13 +81,28 @@ const CONNECTIONS: Connection[] = [
   { from: 'connectors', to: 'pixels', bias: 'horizontal' },
   { from: 'connectors', to: 'pixel-decoders', bias: 'horizontal' },
   { from: 'connectors', to: 'pixel-ics', bias: 'horizontal' },
+
+  // Power
+  { from: 'power-supplies', to: 'fuses' },
+  { from: 'fuses', to: 'wire' },
 ];
 
-// Zone definitions - all same height
+// Bottom edge of the three zones that sit side by side
+const ZONES_BOTTOM = 520;
+
+// Zone definitions
 const ZONES = [
-  { x: 10, y: 50, width: 190, height: 470, label: 'Software', labelY: 75 },
-  { x: 210, y: 50, width: 540, height: 470, label: 'Infrastructure', labelY: 75 },
-  { x: 760, y: 50, width: 430, height: 470, label: 'Output', labelY: 75 },
+  { x: 10, y: 50, width: 190, height: ZONES_BOTTOM - 50, label: 'Software', labelY: 75 },
+  { x: 210, y: 50, width: 540, height: ZONES_BOTTOM - 50, label: 'Infrastructure', labelY: 75 },
+  { x: 760, y: 50, width: 430, height: ZONES_BOTTOM - 50, label: 'Output', labelY: 75 },
+  // Power feeds the electronics and the pixels alike: a row of its own under both
+  { x: 10, y: 545, width: 1180, height: 150, label: 'Power', labelY: 568 },
+];
+
+// Where the wire's arrows end: the bottom edge of the zones it feeds
+const POWERED_ZONES = [
+  { label: 'Infrastructure', x: 690 },
+  { label: 'Output', x: 880 },
 ];
 
 function getNodePosition(id: string): NodePosition | undefined {
@@ -148,6 +171,10 @@ const LEDS_CATEGORY: Category = {
 export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagramProps) {
   const scopeRef = useRainbowScope();
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+  // Apart from the hovered one: a mouse left over the diagram must not take
+  // the highlight away from the keyboard
+  const [focusedNode, setFocusedNode] = useState<string | null>(null);
+  const isActive = (nodeId: string) => nodeId === hoveredNode || nodeId === focusedNode;
 
   const isNodeDimmed = (nodeId: string) => {
     if (simpleMode) {
@@ -158,10 +185,9 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
   };
 
   const getHighlightedConnections = () => {
-    if (!hoveredNode) return new Set<string>();
     const highlighted = new Set<string>();
     CONNECTIONS.forEach((conn) => {
-      if (conn.from === hoveredNode || conn.to === hoveredNode) {
+      if (isActive(conn.from) || isActive(conn.to)) {
         highlighted.add(`${conn.from}-${conn.to}`);
       }
     });
@@ -174,7 +200,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
     <svg
       ref={scopeRef}
       className={`led-system-diagram ${simpleMode ? 'simple-mode' : ''}`}
-      viewBox="0 0 1200 750"
+      viewBox="0 0 1200 925"
       preserveAspectRatio="xMidYMid meet"
     >
       {/* Arrow marker and gradient definitions */}
@@ -258,8 +284,8 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
 
         {/* Commercial Systems zone (bottom) - full width */}
         <g className={isNodeDimmed('commercial-systems') ? 'diagram-zone--dimmed' : ''}>
-          <rect className="diagram-zone" x={10} y={545} width={1180} height={165} rx="8" />
-          <text className="diagram-zone-label" x={600} y={568}>
+          <rect className="diagram-zone" x={10} y={720} width={1180} height={165} rx="8" />
+          <text className="diagram-zone-label" x={600} y={743}>
             Complete Solutions
           </text>
         </g>
@@ -378,7 +404,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
           toX={NETWORK_NODE.x - NETWORK_NODE.width / 2}
           toY={NETWORK_NODE.y}
           bias="horizontal"
-          isHighlighted={hoveredNode === 'pattern-drivers'}
+          isHighlighted={isActive('pattern-drivers')}
         />
 
         {/* Network to Controllers */}
@@ -389,7 +415,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
           toY={230 - NODE_HEIGHT / 2}
           startBias="horizontal"
           endBias="vertical"
-          isHighlighted={hoveredNode === 'controllers'}
+          isHighlighted={isActive('controllers')}
         />
 
         {/* Drive Libraries to Combine */}
@@ -399,7 +425,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
           toX={COMBINE_NODE.x - COMBINE_NODE.width / 2}
           toY={COMBINE_NODE.y}
           bias="horizontal"
-          isHighlighted={hoveredNode === 'drive-libraries'}
+          isHighlighted={isActive('drive-libraries')}
           isDimmed={isNodeDimmed('drive-libraries')}
         />
 
@@ -410,7 +436,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
           toX={COMBINE_NODE.x - 20}
           toY={COMBINE_NODE.y + COMBINE_NODE.height / 2}
           bias="vertical"
-          isHighlighted={hoveredNode === 'microboards'}
+          isHighlighted={isActive('microboards')}
           isDimmed={isNodeDimmed('microboards')}
         />
 
@@ -421,7 +447,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
           toX={COMBINE_NODE.x + 20}
           toY={COMBINE_NODE.y + COMBINE_NODE.height / 2}
           bias="vertical"
-          isHighlighted={hoveredNode === 'adapters'}
+          isHighlighted={isActive('adapters')}
           isDimmed={isNodeDimmed('adapters')}
         />
 
@@ -432,7 +458,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
           toX={LEDS_NODE.x - LEDS_NODE.width / 2}
           toY={LEDS_NODE.y}
           bias="horizontal"
-          isHighlighted={hoveredNode === 'pixel-ics'}
+          isHighlighted={isActive('pixel-ics')}
           isDimmed={isNodeDimmed('pixel-ics')}
         />
 
@@ -443,9 +469,22 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
           toX={OTHER_OUTPUTS_NODE.x - OTHER_OUTPUTS_NODE.width / 2}
           toY={OTHER_OUTPUTS_NODE.y}
           bias="horizontal"
-          isHighlighted={hoveredNode === 'pixel-decoders'}
+          isHighlighted={isActive('pixel-decoders')}
           isDimmed={isNodeDimmed('pixel-decoders')}
         />
+
+        {/* Wire to everything that needs power */}
+        {POWERED_ZONES.map((zone) => (
+          <DiagramConnection
+            key={zone.label}
+            fromX={getConnectionPoint('wire', 'top').x}
+            fromY={getConnectionPoint('wire', 'top').y}
+            toX={zone.x}
+            toY={ZONES_BOTTOM}
+            bias="vertical"
+            isHighlighted={isActive('wire')}
+          />
+        ))}
 
         {/* Regular connections */}
         {CONNECTIONS.map((conn) => {
@@ -481,10 +520,12 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
               y={nodePos.y}
               count={counts[nodePos.id]}
               isMain={nodePos.isMain}
-              isHighlighted={hoveredNode === nodePos.id}
+              isHighlighted={isActive(nodePos.id)}
               isDimmed={isNodeDimmed(nodePos.id)}
               onMouseEnter={setHoveredNode}
               onMouseLeave={() => setHoveredNode(null)}
+              onFocus={setFocusedNode}
+              onBlur={() => setFocusedNode(null)}
             />
           );
         })}

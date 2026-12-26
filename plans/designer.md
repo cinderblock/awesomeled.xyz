@@ -193,7 +193,7 @@ version parses to the same design and serializes back byte for byte (held by uni
 ## Open questions for the user
 
 1. ~~Gemini 4 Neon copy review~~: done and applied 2026-12-25.
-2. **The System overview diagram doesn't show supplies, fuses or wire as categories.** Recommendation: add them in a separate change; it is a new surface, not part of this brief. **Approved (Cameron, 2026-12-25).**
+2. **The System overview diagram doesn't show supplies, fuses or wire as categories.** Recommendation: add them in a separate change; it is a new surface, not part of this brief. **Approved (Cameron, 2026-12-25), done the same day:** a Power row under the other zones, supplies → fuses → wire, and from the wire to the electronics and the pixels. It shows in the simple view too, which is the default: every system needs all three. Focus now lights a part's connections as hovering does, and the icons are hidden from screen readers (the controllers' binary stream used to be read out as part of the link).
 
 ## Things not to do
 
