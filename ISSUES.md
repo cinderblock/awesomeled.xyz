@@ -559,6 +559,14 @@ decision or is another thread's.
 Not fixed there: the thread only records each document's version, language
 and date.
 
+- **One slow host closes the datasheet bot PR.** The "Mirror datasheets to
+  R2" workflow rebuilds `ci/mirror-datasheets` from master on every run, so
+  the PR holds only what that run could download. On 2026-12-26 02:56Z
+  led-stuebchen.de timed out, nothing else was new, and PR #6 (three
+  finished mirrors) was closed with its branch. The files stay in R2. To
+  reproduce: leave the bot PR open, push a database change while one of its
+  hosts is down. It matters because an unmerged PR can disappear, and each
+  push downloads everything in it again.
 - **`pixel-ics/ws2811-v1-4` is named "WS2811 V1.4" but links the V1.5
   sheet.** `WS2811_V1.5_EN.pdf` prints "V1.4" in its page footers, and its
   Modify Records table ends at "V1.5 M Typical Application Circuit 20190920".
