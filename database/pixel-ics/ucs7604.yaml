@@ -14,21 +14,23 @@ data:
   bitrate_notes: 800 kHz or 1.6 MHz, selectable
   backup_line: true
 datasheet:
-  url: https://media.ledyi.com/ucs7604-datasheet_b23fb751045748a84575e3f972697b0280c0f06e4f1c223817c079dfe4eac3ae.pdf # UCS7604 VER1.0 2022-09-15 (English); LEDYi copy, maker (szucs.cn) hosts no PDFs
-  version: V1.0
+  url: https://www.led-stuebchen.de/download/UCS7604.pdf # UCS7604 VER1.1 (English), with the maker's footer; LED-Stübchen copy, maker (szucs.cn) hosts no PDFs
+  version: V1.1
   language: en
-  date: '2022-09-15'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs7604-b23fb751.pdf
-    sha256: b23fb751045748a84575e3f972697b0280c0f06e4f1c223817c079dfe4eac3ae
-    retrieved: '2026-11-28'
-    source: https://media.ledyi.com/ucs7604-datasheet_b23fb751045748a84575e3f972697b0280c0f06e4f1c223817c079dfe4eac3ae.pdf
-  sources:
+  date: '2023-06-02'
+  editions:
+    - url: https://media.ledyi.com/ucs7604-datasheet_b23fb751045748a84575e3f972697b0280c0f06e4f1c223817c079dfe4eac3ae.pdf
+      version: V1.0
+      language: en
+      date: '2022-09-15'
+      host: community
+      notes: Rougher translation, whose pin section is headed SOP8; LEDYi copy
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS7604-datasheet.pdf
+      version: V1.0
+      language: en
+      date: '2022-09-15'
       host: community
       notes: Same LEDYi copy, older upload path
-  discrepancies:
-    - The pin section is headed SOP 8, but the pin table lists 10 pins and the package drawing is SOP 10
 electrical:
   output_voltage: 30V
   supply_voltage: 3-5.7V
@@ -68,6 +70,10 @@ sources:
     url: https://media.ledyi.com/ucs7604-datasheet_b23fb751045748a84575e3f972697b0280c0f06e4f1c223817c079dfe4eac3ae.pdf
     retrieved: '2026-11-18'
     notes: 'Selectable 8 (gamma to 16)/12/14/16-bit data, 800K or 1.6M, 1-4 field modes, set by a configuration preamble ahead of the pixel data (FastLED sends 15 bytes: sync, mode, RGBW current).'
+  physical.packages:
+    url: https://www.led-stuebchen.de/download/UCS7604.pdf
+    retrieved: '2026-12-25'
+    notes: "VER1.1: the pin map is headed 'SOP10', and the package drawing is SOP10"
 technical_notes:
   - 'Data depth is selectable: 8-bit (gamma 2.2 expanded to 16-bit), 12, 14 or 16 bits per channel; bits per chip on the wire follow the depth and field mode'
   - 'Field mode sets how many values each chip takes: 1 (one value for all four outputs), 2 (RG and BW pairs), 3 (RGB, W off) or 4 (RGBW)'
