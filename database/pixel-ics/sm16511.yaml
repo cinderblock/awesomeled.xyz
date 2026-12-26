@@ -1,14 +1,22 @@
 name: SM16511
 creator: Shenzhen Sunmoon Microelectronics
+aliases:
+  - SM16511BK
 color:
   channel_bits: 8
   pwm_frequency: 3.3kHz
-  pwm_frequency_notes: Configurable to 800Hz
+  pwm_frequency_notes: Selectable, 800 Hz or 3.3 kHz, per ENTTEC; Sunmoon's page gives no rate
 data:
   protocol: dmx512
   protocol_basis: claim
   clocked: false
   channels: 3
+  bitrate: 750kHz
+  bitrate_notes: 250-750 kbit/s
+electrical:
+  output_voltage: 26V
+  max_current: 17mA
+  max_current_notes: Default current
 other_links:
   - https://www.advateklighting.com/pixel-protocols/dmx512
 physical:
@@ -24,6 +32,22 @@ sources:
     retrieved: '2026-11-18'
     notes: 封装形式：SOP8
   data.protocol:
-    url: https://www.advateklighting.com/pixel-protocols/sm16511
-    retrieved: '2026-11-18'
-    notes: Advatek Lighting pixel-protocol page
+    url: https://www.chinaasic.com/chipDetails/detail_141.html
+    retrieved: '2026-12-25'
+    notes: "Sunmoon: '并联应用单线三通道LED驱动控制芯片，兼容并拓展DMX512(1990)数据协议' (single-wire, wired in parallel, compatible with and extending the DMX512 (1990) protocol)"
+  aliases:
+    url: https://www.chinaasic.com/chipDetails/detail_141.html
+    retrieved: '2026-12-25'
+    notes: 'Sunmoon product page: SM16511BK'
+  data.bitrate:
+    url: https://www.chinaasic.com/chipDetails/detail_141.html
+    retrieved: '2026-12-25'
+    notes: "'信号传输速率：250kbps~750kbps'"
+  color.pwm_frequency:
+    url: https://www.enttec.com/pixel-protocols/SM16511
+    retrieved: '2026-12-25'
+    notes: "'selectable 800/3300Hz PWM'"
+  electrical.output_voltage:
+    url: https://www.chinaasic.com/chipDetails/detail_141.html
+    retrieved: '2026-12-25'
+    notes: "'OUTR/G/B 输出端口耐压 26V'; 'OUTR/G/B 默认电流 17mA'"
