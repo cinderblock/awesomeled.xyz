@@ -4,14 +4,15 @@ creator: Greeled Electronic
 notes: Fast refresh, fast PWM, 2 RGB pixels per IC, refresh any time
 color:
   channel_bits: 7
-  pwm_frequency: 9.375kHz
-  pwm_frequency_notes: 1.2MHz internal clock / 128
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: "Datasheet: built-in 1.2MHz oscillator, 'refresh rate greater than 4000Hz'"
 data:
   protocol: lpd8806
   protocol_basis: datasheet
   clocked: true
   channels: 6
   bitrate: 20MHz
+  bitrate_notes: Absolute maximum; the recommended operating table gives 0-2MHz
   pixel_size_bits: 24
   backup_line: false
   max_per_string: 2000
@@ -68,3 +69,7 @@ sources:
     url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
     retrieved: '2026-11-18'
     notes: LPD8803/8806 datasheet (Greeled Electronic Ltd, Adafruit-hosted English), Features list. The data-frame layout is not in the text (likely in a figure).
+  color.pwm_frequency:
+    url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
+    retrieved: '2026-12-25'
+    notes: 'Features item 5, for both the LPD8803 and the LPD8806'
