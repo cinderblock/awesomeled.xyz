@@ -13,12 +13,11 @@ color:
     scope: global
     notes: likely by LED current, like SK9822
   pwm_frequency: 9kHz
-  pwm_frequency_notes: Unverified. The datasheet gives only its oscillator, 800-1200 kHz, which at 8-bit PWM means about 3.1-4.7 kHz, as on the SK9822 (measured at 4.7 kHz); no source found for 9 kHz
+  pwm_frequency_notes: From Newstar's listing. Its datasheet gives only the oscillator, 800-1200 kHz, which at 8-bit PWM means about 3.1-4.7 kHz
 data:
   protocol: apa102
   protocol_basis: datasheet
   clocked: true
-  bitrate: 30MHz
   pixel_size_bits: 32
   backup_line: false
 datasheet:
@@ -76,3 +75,10 @@ sources:
     url: https://web.archive.org/web/20220216185116/http://www.newstar-ledstrip.com/product/20180820112602493.pdf
     retrieved: '2026-11-18'
     notes: "Newstar APA107 SPECIFICATION Rev. No. 01 (linked from the Newstar product page). Page 5 'cascading data structure' diagram: 0*32 start frame, LED frame 111 + Global + BLUE + GREEN + RED, 1*32 end frame."
+  color.pwm_frequency:
+    - url: https://web.archive.org/web/20260509131719/https://www.newstarleds.com/APA107-HD107-NS107-digital-LED-Chip-with-clock-wire-replace-APA102-SK9822-p6304060.html
+      retrieved: '2026-12-25'
+      notes: "Newstar's listing: 'the upgrade type of APA102 with 9khz fresh rate'"
+    - url: http://www.newstar-ledstrip.com/product/20180820112602493.pdf
+      retrieved: '2026-12-25'
+      notes: 'Rev 01, electrical characteristics: Oscillator Frequency 800 to 1200 KHz'
