@@ -56,12 +56,22 @@ datasheet:
       date: '2018-07-09'
       host: manufacturer
       notes: "Older 'LC8805B-2020 LED Series Specification'; has the application circuit with a capacitor at each LED"
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8805b-94d03c73.pdf
+        sha256: 94d03c73cae4759e1570c5c0c7b75c037e4ed296f0eed15614c174d0951ef68a
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-2020%20LED.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-1515%20LED.pdf
       version: Rev 01
       language: en
       date: '2018-07-09'
       host: manufacturer
       notes: "Older 'LC8805B-1515 LED Series Specification'"
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8805b-be288676.pdf
+        sha256: be288676580e620f8def783380fe210b6d6513120a12201aef650cad2737a71f
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-1515%20LED.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V
