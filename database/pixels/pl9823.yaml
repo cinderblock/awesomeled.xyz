@@ -10,13 +10,14 @@ aliases:
 color:
   order: RGB
   channel_bits: 8
-  pwm_frequency: 800Hz
+  pwm_frequency: 400Hz
+  pwm_frequency_notes: From the P9823-F8/F5 sheet; the PL9823 sheet gives no PWM rate
 data:
   protocol: apa106
   protocol_basis: datasheet
   protocol_notes: RGB order
   clocked: false
-  bitrate: 800kHz
+  bitrate: ~585kHz
   pixel_size_bits: 24
   backup_line: false
 datasheet:
@@ -78,5 +79,13 @@ sources:
     notes: PL9823 F5/F8 listed in 50-1000 pc lots, 11000+ in stock; several other sellers
   data.protocol:
     url: https://web.archive.org/web/20220130150056/https://content.instructables.com/ORIG/FW0/YN1X/IHDUL683/FW0YN1XIHDUL683.pdf
-    retrieved: '2026-11-18'
-    notes: PL9823 datasheet
+    retrieved: '2026-12-25'
+    notes: "BaiCheng PL9823 sheet (Diamex reprint): T0H 0.35µs, T1H 1.36µs, T0L 1.36µs, T1L 0.35µs, each ±150ns, reset 50µs; 24 bits, 'Follow the order of RGB to sent data'"
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20240619122037/http://shop.boxtec.ch/pub/diverse/P9823.pdf
+    retrieved: '2026-12-25'
+    notes: "P9823-F8/F5 sheet: 'not less than 400 hz/s scanning frequency'"
+  data.bitrate:
+    url: https://web.archive.org/web/20220130150056/https://content.instructables.com/ORIG/FW0/YN1X/IHDUL683/FW0YN1XIHDUL683.pdf
+    retrieved: '2026-12-25'
+    notes: "Derived from the timing table: 0.35 + 1.36µs per bit. The feature list says only 'Internal frequency up to 800KHz'"
