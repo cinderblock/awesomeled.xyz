@@ -1,5 +1,6 @@
 name: LPD6803
-creator: Greeled Electronic
+vendors:
+  - Greeled Electronic
 notes: obsolete; superseded by LPD8806
 color:
   channel_bits: 5
@@ -35,6 +36,10 @@ physical:
     - SOP-16
     - QFN-16
 sources:
+  vendors:
+    url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
+    retrieved: '2026-12-25'
+    notes: "Greeled's English LPD8803/LPD8806 sheet (2012) presents them as the LPD6803's successors. The LPD6803 sheet (created 2008-11-15) names no company, and Greeled says it was founded in 2010, so it is not the designer"
   data.protocol:
     url: https://cdn-shop.adafruit.com/datasheets/LPD6803.pdf
     retrieved: '2026-11-18'
