@@ -11,6 +11,7 @@ inputs:
     Microphone: true
     Audio: line-in
     triggers: 4
+  protocols: []
   standalone: true # built-in effects, no host needed
 outputs:
   count: 8
@@ -53,6 +54,10 @@ related:
     ref: controllers/sp801e
     notes: Same SPxxxE family; Wi-Fi Art-Net sibling
 sources:
+  inputs.protocols:
+    url: https://backend.sperll.com/uploads/20240911/847d55735c67785b4e72ff55424323cc.pdf
+    retrieved: '2026-12-25'
+    notes: "SP608E manual: 'Supports both mobile APP and RF remote control'. No network or DMX input is named"
   status:
     url: https://www.superlightingled.com/sp608e-spi-led-music-controller-8-output-compatible-bluetooth-app-rf-remote-p-3768.html
     retrieved: '2026-11-18'
