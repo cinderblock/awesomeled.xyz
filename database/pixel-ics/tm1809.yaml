@@ -3,7 +3,8 @@ status: active
 creator: Titan Micro Electronics
 color:
   channel_bits: 8
-  pwm_frequency: 400Hz
+  pwm_frequency: ~770Hz
+  pwm_frequency_notes: "Output PWM period 1.3ms typical (1.0-1.5ms); the feature list only promises 'no less than 400Hz'"
 data:
   protocol:
     - ws2811
@@ -12,6 +13,9 @@ data:
   protocol_notes: Three RGB pixels per chip; the SET pin selects 400 kbit/s
   clocked: false
   channels: 9
+  bitrate: 800kHz
+  bitrate_notes: Or 400kHz, with the SET pin tied to VDD
+  pixel_size_bits: 24
 datasheet:
   url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html # Titan Micro TM1809 V1.6 (Chinese); Wayback copy of titanmec.com's old download. Titan's current V1.8 is served only with a titanmec.com Referer and isn't archived
   version: V1.6
@@ -78,3 +82,11 @@ sources:
     url: https://www.lcsc.com/datasheet/C20622180.pdf
     retrieved: '2026-11-18'
     notes: Titan Micro TM1809 datasheet V1.6 (LCSC C20622180), 功能描叙 + 72bit data structure + 高速模式时间 table.
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html
+    retrieved: '2026-12-25'
+    notes: "V1.6 electrical characteristics: 'TPWM OUT端口占空比周期' 1 / 1.3 / 1.5 ms; the current V1.8 prints the same"
+  data.bitrate:
+    url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html
+    retrieved: '2026-12-25'
+    notes: "V1.6 switching characteristics: 'fosc1 低速模式' 400 KHz, 'fosc2 高速模式' 800 KHz; pin table: SET '接VDD：低速模式；悬空：高速模式' (to VDD: low speed; floating: high speed)"
