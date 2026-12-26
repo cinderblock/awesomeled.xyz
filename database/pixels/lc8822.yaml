@@ -51,6 +51,11 @@ datasheet:
       date: '2020-09-01'
       host: manufacturer
       notes: The LC8822-2020-6 specification (2.0 x 2.0mm package, 6 pins)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8822-0033369b.pdf
+        sha256: 0033369b4d44f062abcf5163ceb09a2e5240d87e2b6aec18767c7afc8842934b
+        retrieved: '2026-12-26'
+        source: https://www.led-color.com/upload/202210/LC8822-2020-6%20EN.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8822-2020-6.pdf
       version: A/20
       language: zh-CN

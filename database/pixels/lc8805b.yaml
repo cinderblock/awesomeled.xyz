@@ -38,18 +38,33 @@ datasheet:
       date: '2020-09-01'
       host: manufacturer
       notes: The LC8805B-1515 specification (1.5 x 1.5mm package)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8805b-6f0ccdfc.pdf
+        sha256: 6f0ccdfc3f66c126481c8757af748987df56d01d9daa5f0f1f99728e75272f8f
+        retrieved: '2026-12-26'
+        source: https://www.led-color.com/upload/202210/LC8805B-1515%20EN.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8805B-2020.pdf
       version: A/20
       language: zh-CN
       date: '2020-09-01'
       host: manufacturer
       notes: Chinese edition of the LC8805B-2020 specification; differs from the English one in wattage, quiescent current and the pin table
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8805b-7190c6cb.pdf
+        sha256: 7190c6cba4373a6bbd3b52b13d296d4d5a4e44b4b50d3a9bad26bb71430e04e2
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8805B-2020.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8805B-1515.pdf
       version: A/20
       language: zh-CN
       date: '2020-09-01'
       host: manufacturer
       notes: Chinese edition of the LC8805B-1515 specification
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8805b-8ebd41c4.pdf
+        sha256: 8ebd41c4e2657bbadf1d4c4277481673cf1eef87b919b300da4570a488362b39
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8805B-1515.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-2020%20LED.pdf
       version: Rev 01
       language: en

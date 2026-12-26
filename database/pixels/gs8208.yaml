@@ -32,6 +32,11 @@ datasheet:
       language: en
       host: distributor
       notes: Normand's copy of the 2017 edition
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/gs8208-5bbe85a5.pdf
+        sha256: 5bbe85a5a4c67c89e37be35fdd867074c6372f67d830a3c88103d98f79f5a53a
+        retrieved: '2026-12-26'
+        source: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
   discrepancies:
     - "V0.7's first page says '10mA/15mA by default'; its electrical table gives the GS8208 15mA and the GS8208B_10 10mA"
 electrical:
