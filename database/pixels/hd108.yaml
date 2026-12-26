@@ -41,14 +41,11 @@ datasheet:
       host: manufacturer
       notes: Wayback Machine copy of the Rose Lighting original (V1.1.0); rose-lighting.com returned HTTP 522 in Nov 2026
   editions:
-    - url: https://web.archive.org/web/20230131080044id_/http://newstar-ledstrip.com/product/20220705164520116.pdf
-      host: manufacturer
-      notes: Newstar's NS108 spec (SPC/NS108 Rev. 04), from the IC's developer, Wayback capture
     - url: https://voron.ua/files/pdf/led/NS108_5050.pdf
       version: Rev 04
       language: en
       host: distributor
-      notes: Newstar NS108-5050-16bit spec (Rev. 04), distributor copy (Voron, UA)
+      notes: Newstar's NS108-5050-16bit spec, from the IC's developer; copy of the distributor Voron
   discrepancies:
     - Rose Lighting's sheet sends red, green, blue; Newstar's NS108 sheet sends green, red, blue. The order here is Rose Lighting's, whose sheet is the only one titled HD108.
     - Newstar's NS108 spec (Rev. 04) gives VDD 5.1 V (max 5.5 V), input high from 3.0 V, and 18 mA per output with REXT floating (up to 60 mA with an external resistor). Rose Lighting's HD108 spec (V1.1.0) gives input high 3.4-5.3 V and 17 mA typical.
@@ -87,16 +84,16 @@ related:
     ref: pixels/hd107s
     notes: 'Newstar: NS108/HD108 is the 16-bit upgrade of NS107S/HD107S.'
     source:
-      url: https://web.archive.org/web/20230131080044/http://newstar-ledstrip.com/product/20220705164520116.pdf
+      url: http://newstar-ledstrip.com/productshow847.html
       retrieved: '2026-11-18'
 sources:
   creator:
-    url: https://web.archive.org/web/20230131080044/http://newstar-ledstrip.com/product/20220705164520116.pdf
-    retrieved: '2026-11-18'
+    url: https://voron.ua/files/pdf/led/NS108_5050.pdf
+    retrieved: '2026-12-25'
     notes: 'Newstar NS108 spec: "NEWSTAR LED as the original IC developer of NS107S NS108 series digital led". Rose Lighting sells the part as HD108 under its own spec.'
   release_year:
-    url: https://web.archive.org/web/20230131080044/http://newstar-ledstrip.com/product/20220705164520116.pdf
-    retrieved: '2026-11-18'
+    url: https://voron.ua/files/pdf/led/NS108_5050.pdf
+    retrieved: '2026-12-25'
     notes: The sheet's NS108 row says 2018 (its HD108 row has no year); the NS108 spec's sample reel label is dated 2018-09-12.
   physical.packages:
     url: http://newstar-ledstrip.com/products.asp?sid=195&tid=274
