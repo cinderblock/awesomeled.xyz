@@ -4,12 +4,14 @@ aliases:
   - '16716'
 color:
   channel_bits: 8
-  pwm_frequency: 2.5kHz
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: Derived from the 1.03 MHz oscillator over 256 levels; Advatek lists 2.5 kHz
 data:
   protocol: sm16716
   protocol_basis: datasheet
   clocked: true
   channels: 3
+  bitrate: 30MHz
 datasheet:
   url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf # Sunmoon SM16716 V1.1; LEDYi copy, not on the Sunmoon site (chinaasic.com)
   version: OTWB2011V1.1
@@ -23,6 +25,12 @@ datasheet:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/SM16716-datasheet.pdf
       host: community
       notes: Same LEDYi copy, older upload path
+electrical:
+  output_voltage: 26V
+  supply_voltage: 5V
+  supply_voltage_notes: 3.3 V minimum; 6 V absolute maximum
+  max_current: 60mA
+  quiescent_current: 0.8mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/sm16716
 physical:
@@ -40,3 +48,22 @@ sources:
     url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf
     retrieved: '2026-11-18'
     notes: Sunmoon SM16716 datasheet OTWB2011V1.1 (LEDYi-hosted copy), 'Function Description'.
+  color.pwm_frequency:
+    - url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf
+      retrieved: '2026-12-25'
+      notes: "V1.1 p3: 'Interior PWM clock frequency' fOSC 1.03 MHz typical; p1: '256 gray level, 8 bits gray data'"
+    - url: https://www.advateklighting.com/pixel-protocols/sm16716
+      retrieved: '2026-12-25'
+      notes: "'PWM Rate 2500Hz'"
+  data.bitrate:
+    url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.1 p1: 'maximum clock: 30Mhz'; p4: data clock frequency fCLK 30 MHz maximum"
+  electrical.output_voltage:
+    url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.1 p1: 'Maximal withstand voltage of OUT: 26V'; p3: VDS,MAX 26 V"
+  electrical.max_current:
+    url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.1 p1: '3-channel open-drain output, maximal current: 60mA'"
