@@ -13,6 +13,7 @@ inputs:
   physical:
     Serial: TTL UART (Pixelblaze expander bus)
   protocols: []
+  requires_host: Pixelblaze or any board with a serial port
   standalone: false
 outputs:
   count: 8
@@ -62,6 +63,10 @@ software:
   works_with:
     - Pixelblaze
 sources:
+  inputs.requires_host:
+    url: https://electromage.com/docs/output-expander
+    retrieved: '2026-12-26'
+    notes: "'It can be used with just about any microcontroller's serial (UART) port(s), Raspberry Pi, USB serial adapters'; its data comes 'from the output side of Pixelblaze'"
   inputs.protocols:
     url: https://electromage.com/docs/output-expander
     retrieved: '2026-12-25'
