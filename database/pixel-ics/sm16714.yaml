@@ -14,9 +14,10 @@ data:
   clocked: false
   channels: 4
   bitrate: 800kHz
+  pixel_size_bits: 32
   backup_line: false
 datasheet:
-  url: https://www.chinaasic.com/websiteManage/product/202504021552422564.pdf # Sunmoon SM16714PHT product brief, English V1.0 (1 page; full datasheet not public)
+  url: https://www.chinaasic.com/websiteManage/product/202504021552422564.pdf # Sunmoon SM16714PHT product brief, English V1.0 (1 page; the full datasheets are under editions)
   version: IBGSZZV1.0
   language: en
   mirror:
@@ -25,6 +26,16 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.chinaasic.com/websiteManage/product/202504021552422564.pdf
   editions:
+    - url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G211552.pdf
+      version: IBGSZZV1.0
+      language: zh-CN
+      host: distributor
+      notes: Full SM16714PHT datasheet, with ratings, timing, and the frame
+    - url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G139305.pdf
+      version: IBGSIBV1.1
+      language: zh-CN
+      host: distributor
+      notes: Full datasheet of the older SM16714P
     - url: https://www.chinaasic.com/websiteManage/product/202504021552382564.pdf
       version: IBGSZZV1.0
       language: zh-CN
@@ -37,7 +48,7 @@ datasheet:
       notes: SM16714TH (SOT23-8) brief, English V1.0
 electrical:
   output_voltage: 26V
-  output_voltage_notes: Port withstand voltage of the current SM16714PHT/TH; Advatek lists a 5-15V output pixel voltage for the SM16714
+  output_voltage_notes: Port withstand voltage of the current SM16714PHT and SM16714TH. The older SM16714P takes only 15V
   supply_voltage: 5V
   supply_voltage_notes: Built-in clamp; supports a 5-24V input supply
   max_current: 40mA
@@ -72,9 +83,9 @@ sources:
     retrieved: '2026-11-18'
     notes: "'No redundancy in data'"
   color.pwm_frequency:
-    url: https://www.advateklighting.com/pixel-protocols/sm16714
-    retrieved: '2026-11-18'
-    notes: "Advatek 'PWM Rate 1000Hz'; the Sunmoon briefs give no PWM frequency"
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G211552.pdf
+    retrieved: '2026-12-25'
+    notes: "p4, switching characteristics: '输出 PWM 频率 fPWM' 1 KHz typical; the SM16714P sheet says the same"
   electrical.max_current:
     url: https://www.chinaasic.com/websiteManage/product/202504021552422564.pdf
     retrieved: '2026-11-18'
@@ -84,12 +95,20 @@ sources:
     retrieved: '2026-11-18'
     notes: "SM16714PHT brief: 'Package: SOP8'; SM16714TH brief: 'Package: SOT23-8'"
   data.protocol:
-    - url: https://www.chinaasic.com/websiteManage/product/202504021552422564.pdf
-      retrieved: '2026-11-18'
-      notes: "SM16714PHT brief: 'Unipolar return-to-zero code protocol', 800kbps, 256-level output and 'OUT R/G/B/W each 5bits current gain adjustment bit'. The SOP8 pinout has no current-setting pin, so the gain travels in the data stream after the pixel data."
-    - url: https://www.advateklighting.com/pixel-protocols/sm16714
-      retrieved: '2026-11-18'
-      notes: "'Use the 5-bit current control per color ... This individual current control can be set when configuring your PixLite Mk3 controller'"
-    - url: https://wled.discourse.group/t/sm16714-pixel-ic/9794
-      retrieved: '2026-11-18'
-      notes: "WLED forum user reading the datasheet (Oct 2024): 'After all RGBW data has been sent, 20 Bits of current adjustment is sent' (secondary; frame layout not in the public brief)"
+    - url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G211552.pdf
+      retrieved: '2026-12-25'
+      notes: "SM16714PHT p5: 'Trst+第一颗芯片 32bits 数据+……+第 N 颗芯片 32bits 数据+20bits 电流增益+Trst'; the gain word is 5 bits each for W, B, G, R. T0H 200-400 ns, T1H 700-1000 ns, period 1.2 us or more, reset at least 200 us"
+    - url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G139305.pdf
+      retrieved: '2026-12-25'
+      notes: 'SM16714P: the same frame, with a 0.6 us T1H'
+  data.pixel_size_bits:
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G211552.pdf
+    retrieved: '2026-12-25'
+    notes: "p5: '第一颗芯片 32bits 数据', sent as R, G, B, W, high bit first"
+  electrical.output_voltage:
+    - url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G211552.pdf
+      retrieved: '2026-12-25'
+      notes: "SM16714PHT p1: 'OUT R/G/B/W 端口耐压 26V'"
+    - url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G139305.pdf
+      retrieved: '2026-12-25'
+      notes: "SM16714P p1: 'OUT R/G/B/W 端口耐压 15V'"
