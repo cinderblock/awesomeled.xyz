@@ -3,13 +3,16 @@ status: active
 creator: Titan Micro Electronics
 color:
   channel_bits: 8
-  pwm_frequency: 400Hz
+  pwm_frequency: ~285Hz
+  pwm_frequency_notes: "Output PWM period 3.5ms typical (3-4ms); the feature list says 'no less than 400Hz'"
 data:
   protocol: ws2811-400k
   protocol_basis: datasheet
   protocol_notes: RGB order; 400 kbit/s only (V1.5)
   clocked: false
   channels: 3
+  bitrate: 400kHz
+  pixel_size_bits: 24
 datasheet:
   url: https://web.archive.org/web/20190220135348id_/http://www.titanmec.com:80/index.php/product/download/id/223.html # Titan Micro TM1803 V1.5 (Chinese); Wayback copy of titanmec.com's old download, byte-identical (apart from a leading BOM) to the file Titan's current product page serves only with a titanmec.com Referer
   version: V1.5
@@ -69,3 +72,15 @@ sources:
     url: https://www.lcsc.com/datasheet/C5159541.pdf
     retrieved: '2026-11-18'
     notes: Titan Micro TM1803 datasheet V1.5 (LCSC C5159541), 功能特点 + 低速模式时间 table.
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20190220135348id_/http://www.titanmec.com:80/index.php/product/download/id/223.html
+    retrieved: '2026-12-25'
+    notes: "V1.5 p3, electrical characteristics: '驱动端口 PWM 周期 TPWM' 3 / 3.5 / 4 ms. p1 features: '扫描频率不低于400Hz'"
+  data.bitrate:
+    url: https://web.archive.org/web/20190220135348id_/http://www.titanmec.com:80/index.php/product/download/id/223.html
+    retrieved: '2026-12-25'
+    notes: "V1.5 p1: '数据发送速度为400Kbps'; p3 switching characteristics: '开关频率 Fc' 400 KHz"
+  data.pixel_size_bits:
+    url: https://web.archive.org/web/20190220135348id_/http://www.titanmec.com:80/index.php/product/download/id/223.html
+    retrieved: '2026-12-25'
+    notes: "V1.5 timing section 1: '24bit的数据结构', sent in R, G, B order"
