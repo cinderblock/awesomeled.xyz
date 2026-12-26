@@ -1,23 +1,71 @@
 name: MBI6020
 creator: Macroblock
 color:
-  channel_bits: 10
+  channel_bits:
+    - 10
+    - 16
   pwm_frequency: 9.766kHz
+  pwm_frequency_notes: 16-bit mode, at the default 10 MHz gray-scale clock
 data:
   protocol: mbi6023
   protocol_basis: datasheet
   protocol_notes: Three words per chip
   clocked: true
   channels: 3
+  bitrate: 10MHz
+  bitrate_notes: 200 kHz minimum
+datasheet:
+  url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Preliminary%20Datasheet%20V2.00-EN.pdf # Macroblock's full datasheet; copy at its distributor Neumüller
+  version: Preliminary V2.00
+  language: en
+  date: '2012-03'
+  editions:
+    - url: https://www.mblock.com.tw/upload/Datasheet/RGB/MBI6020/MBI6020%20Datasheet%20VA%2000_EN.pdf
+      version: VA.00
+      language: en
+      date: '2015-08'
+      host: manufacturer
+      notes: Two-page summary, newer, with the same ratings
+    - url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Datenblatt%20-%20Datasheet.pdf
+      version: V1.01
+      language: en
+      date: '2010-05'
+      host: distributor
+      notes: Neumüller copy, older revision
 electrical:
-  output_voltage: 12V
+  output_voltage: 17V
+  supply_voltage: 3-5.5V
+  max_current: 50mA
+  current_programmable: true
+  current_range: 5-50mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/mbi6020
 physical:
   packages:
     - SSOP-16
+    - QFN-16
 sources:
   data.protocol:
-    url: https://www.datasheetcafe.com/mbi6020-pdf-27424/
-    retrieved: '2026-11-18'
-    notes: DatasheetCafe summary of the Macroblock MBI6020 datasheet
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Preliminary%20Datasheet%20V2.00-EN.pdf
+    retrieved: '2026-12-25'
+    notes: 'V2.00 p14-15: a prefix of more than 172 clocks with both lines low, a header with a 6-bit command, then three 16-bit or 10-bit words per chip'
+  data.bitrate:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Preliminary%20Datasheet%20V2.00-EN.pdf
+    retrieved: '2026-12-25'
+    notes: 'V2.00 p10: CKI frequency FCKI 0.2 to 10 MHz'
+  color.channel_bits:
+    url: https://www.mblock.com.tw/upload/Datasheet/RGB/MBI6020/MBI6020%20Datasheet%20VA%2000_EN.pdf
+    retrieved: '2026-12-25'
+    notes: "VA.00 p1: '16-bit gray scale mode (with optional 8-bit dot correction)', '10-bit gray scale mode (with optional 6-bit dot correction)'"
+  color.pwm_frequency:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Preliminary%20Datasheet%20V2.00-EN.pdf
+    retrieved: '2026-12-25'
+    notes: "V2.00 p21: '10MHz/65536x64=9,766Hz'"
+  electrical.output_voltage:
+    url: https://www.mblock.com.tw/upload/Datasheet/RGB/MBI6020/MBI6020%20Datasheet%20VA%2000_EN.pdf
+    retrieved: '2026-12-25'
+    notes: "VA.00 p1: 'Sustaining voltage at output channels: 17V (max.)'; 'Constant current range 5~50mA'; 'Supply voltage 3V~5.5V'"
+  physical.packages:
+    url: https://www.mblock.com.tw/upload/Datasheet/RGB/MBI6020/MBI6020%20Datasheet%20VA%2000_EN.pdf
+    retrieved: '2026-12-25'
+    notes: "VA.00 p1: 'GP: SSOP16L-150-0.64', 'GFN: QFN16L-3*3-0.5'"
