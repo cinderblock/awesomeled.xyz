@@ -2,6 +2,7 @@ name: SK6813
 color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
+  pwm_frequency_notes: Rev 01 (2018); the SK6813E-A-003 (2022) runs at 4kHz
 data:
   protocol: ws2811
   protocol_basis: datasheet
@@ -39,4 +40,11 @@ sources:
   data.protocol:
     url: https://www.superlightingled.com/PDF/SPEC/SK6813-Datasheet.pdf
     retrieved: '2026-11-18'
-    notes: "SK6813 specification Rev. No. 01 (2018-04-28), reseller-hosted copy of the Normand/Opsco sheet: product overview, '15."
+    notes: 'SK6813 specification Rev 01 (2018-04-28), a reseller copy of the Normand/Opsco sheet: 24 bits per LED sent G, R, B; T0H 0.2 / 0.24 / 0.4µs, T1H 0.62 / 0.74 / 1.0µs'
+  color.pwm_frequency:
+    - url: https://www.normandled.com/upload/201807/SK6813%20LED%20Datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: "Rev 01 (2018-04-28): 'The frequency of PWM FPWM' 1.2 KHZ typical"
+    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/SK6813-datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: 'OSK-SPC-SK6813E-A-003 A/0 (2022-03-07): FPWM 4.0 KHZ typical'
