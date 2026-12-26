@@ -37,8 +37,8 @@ Some rules span fields, which JSON Schema can't say, so they live in code
 beside what renders the field. `datasheet` blocks are the example
 (`app/lib/datasheet.ts` `checkDatasheet`): a link in `editions` (another
 revision or translation) may not also be the primary `url`, the mirror or
-one of `sources` (the same file on another host); an edition must say how it
-differs; a `language` tag must have a name in that file's `LANGUAGE_NAMES`;
+one of `sources` (the same document on another host), nor be repeated in an
+edition's own `sources`; an edition must say how it differs; a `language` tag must have a name in that file's `LANGUAGE_NAMES`;
 a `date` must be a real day, not in the future.
 
 ## Changing a schema

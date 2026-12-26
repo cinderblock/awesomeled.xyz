@@ -8,13 +8,15 @@ Datasheet PDFs are **not** stored in git. Each entry records:
 - `datasheet.version`, `datasheet.language`, `datasheet.date` — optional:
   what the document at `url` prints about itself (CONTRIBUTING.md,
   "Datasheets").
-- `datasheet.sources` — optional alternate hosts of **the same file**
+- `datasheet.sources` — optional alternate hosts of **the same document**
   (`host: manufacturer | distributor | community`), tried by the mirror when
   `url` fails.
 - `datasheet.editions` — optional other editions (older revisions,
-  translations). These are different documents: the mirror neither stores
-  them nor falls back to them. Only the primary is mirrored.
-- `datasheet.mirror` — a CI-managed copy on Cloudflare R2:
+  translations). Each has its own `url`, `sources` and `mirror`, and is
+  mirrored like the primary. They are different documents: an edition is never
+  a fallback for the primary, nor the primary for an edition.
+- `datasheet.mirror` (and `mirror` on an edition) — a CI-managed copy on
+  Cloudflare R2:
 
 ```yaml
 datasheet:
@@ -36,20 +38,24 @@ pixels, pixel ICs, level converters, connectors, microboards and pixel decoders.
    special tooling — fork PRs work. `bun run mirror-datasheets --check --only
 <category>/<id>` confirms the URL really downloads as a PDF.
 2. After merge, `.github/workflows/mirror-datasheets.yml` runs
-   `bun run mirror-datasheets`, which finds every entry whose `datasheet.url`
-   differs from `datasheet.mirror.source` (or has no mirror), downloads the PDF
-   (`%PDF-` magic check, 50 MB cap; falls back to each `datasheet.sources` URL),
+   `bun run mirror-datasheets`, which finds every primary and edition whose
+   `url` differs from its `mirror.source` (or has no mirror), downloads the PDF
+   (`%PDF-` magic check, 50 MB cap; falls back to each of its own `sources`),
    uploads it to R2 under `datasheets/<category>/<id>-<sha8>.pdf`, and writes the
-   `datasheet.mirror` block into the YAML (prettier + validate run afterwards).
+   `mirror` block beside that `url` in the YAML (prettier + validate run
+   afterwards). Primaries go first, so a nearly full bucket runs out on an older
+   revision, not on a part's main datasheet.
 3. The workflow opens a bot PR (`ci/mirror-datasheets`) listing what was
    mirrored. The maintainer reviews and merges — that's the approval step.
    Merge with **Rebase and merge** (or keep the trailer in a squash message): the
    bot commit carries `Not-A-Review: datasheet mirror references (CI)`, which
    `app/lib/data.ts` honors so mirrored rows keep their "Reviewed" dates.
 
-Changing a `datasheet.url` later re-mirrors automatically (the `source` field no
-longer matches). Objects are content-addressed (`-<sha8>` suffix), so nothing is
-overwritten; stale objects can be cleaned up in R2 at leisure.
+Changing a `url` later re-mirrors automatically (the `source` field no longer
+matches). When the primary and an edition swap places, move each `mirror` block
+with its document: it still matches, so nothing is downloaded again. Objects are
+content-addressed (`-<sha8>` suffix), so nothing is overwritten; stale objects
+can be cleaned up in R2 at leisure.
 
 PRs opened by the workflow's default `GITHUB_TOKEN` don't trigger other
 workflows, so the bot PR shows no CI checks; the mirror job already ran
@@ -72,8 +78,9 @@ Env: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`,
 `tests/unit/mirror-datasheets.test.ts` (`bun run test:unit`) runs the whole CLI
 against a local PDF host and a mock S3 endpoint. It covers uploads, keys,
 content type, the YAML written, the `sources` fallback, failures leaving YAML
-untouched, `editions` being left alone (never a fallback, never uploaded),
-skipping objects already stored, the storage report and the budget stop.
+untouched, `editions` mirrored as themselves (never a fallback for the primary,
+and after it when space runs out), a host that stalls halfway, skipping objects
+already stored, the storage report and the budget stop.
 
 ## Storage and usage
 
@@ -96,7 +103,7 @@ eye on it.
   annotation.
 - **Per-file cap.** Downloads over 50 MB are refused.
 - **Measuring.** `bun run mirror-datasheets --check` prints the total size of
-  every datasheet, which is what a full mirror would store.
+  every datasheet and edition, which is what a full mirror would store.
 
 **Account-wide (ops):** the uptime worker in `cinderblock/ops` watches R2 for
 the whole Cloudflare account, so this bucket is covered with no extra setup.

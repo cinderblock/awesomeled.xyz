@@ -20,6 +20,7 @@ import {
   moveToEditions,
   moveToOtherLinks,
 } from '../../scripts/migrations/2026-12-10-datasheet-editions';
+import { foldEditions } from '../../scripts/migrations/2026-12-25-edition-sources';
 import { renderPreserving } from '../../scripts/migrations/lib';
 
 // Datasheet editions: the primary document's version, language and date, and
@@ -47,6 +48,15 @@ const TM1814 = {
       language: 'en',
       host: 'community',
       notes: 'English translation of an earlier revision',
+      mirror: {
+        url: 'https://assets.example/datasheets/pixel-ics/tm1814-4567cdef.pdf',
+        sha256: '4567cdef'.repeat(8),
+        retrieved: '2026-12-25',
+        source: 'https://strips.example/tm1814-en.pdf',
+      },
+      sources: [
+        { url: 'https://other.example/tm1814-en.pdf', host: 'community', notes: 'older path' },
+      ],
     },
     {
       url: 'https://maker.example/tm1814-v1.1.pdf',
@@ -109,8 +119,23 @@ describe('editionRows', () => {
     ]);
     expect(rows[0]!.mirror).toEqual({ url: TM1814.mirror.url, retrieved: '2026-11-28' });
     expect(rows[1]).toMatchObject({ host: 'community', notes: TM1814.editions[0]!.notes });
-    // Same-file copies on other hosts are not editions
+    // Copies on other hosts are not editions
     expect(rows.map((r) => r.url)).not.toContain(TM1814.sources[0]!.url);
+  });
+
+  test('an edition brings its own mirror and other hosts', () => {
+    const [primary, english, older] = editionRows(TM1814);
+    expect(english!.mirror).toEqual({
+      url: TM1814.editions[0]!.mirror!.url,
+      retrieved: '2026-12-25',
+    });
+    expect(english!.sources).toEqual([
+      { url: 'https://other.example/tm1814-en.pdf', notes: 'older path' },
+    ]);
+    expect(older!.mirror).toBeUndefined();
+    expect(older!.sources).toEqual([]);
+    // The primary's other hosts are links at the top of the page
+    expect(primary!.sources).toBeUndefined();
   });
 });
 
@@ -143,9 +168,30 @@ describe('checkDatasheet', () => {
     );
   });
 
+  test("an edition's sources are that edition, and no other document", () => {
+    const at = (url: string) =>
+      checkDatasheet(
+        {
+          ...TM1814,
+          editions: [
+            { ...TM1814.editions[0], sources: [{ url, host: 'community' }] },
+            TM1814.editions[1],
+          ],
+        },
+        TODAY
+      );
+    expect(at('https://x.example/tm1814-en.pdf')).toEqual([]);
+    expect(at(TM1814.url)[0]).toContain('editions[0].sources[0].url: is the primary');
+    expect(at(TM1814.sources[0]!.url)[0]).toContain('also in datasheet.sources');
+    expect(at(TM1814.editions[0]!.url)).toEqual([
+      'datasheet.editions[0].sources[0].url: listed twice',
+    ]);
+    expect(at(TM1814.editions[1]!.url)).toEqual(['datasheet.editions[1].url: listed twice']);
+  });
+
   test('an edition is listed once and says how it differs', () => {
     const twice = checkDatasheet(
-      { ...TM1814, editions: [TM1814.editions[0], TM1814.editions[0]] },
+      { ...TM1814, editions: [TM1814.editions[1], TM1814.editions[1]] },
       TODAY
     );
     expect(twice).toEqual(['datasheet.editions[1].url: listed twice']);
@@ -229,6 +275,10 @@ describe('schema', () => {
     ).toBe(false);
     expect(
       ok({ ...TM1814, editions: [{ url: 'https://x.example/a.pdf', host: 'community', x: 1 }] })
+    ).toBe(false);
+    const sources = [{ url: 'https://y.example/a.pdf' }]; // no host
+    expect(
+      ok({ ...TM1814, editions: [{ url: 'https://x.example/a.pdf', host: 'community', sources }] })
     ).toBe(false);
   });
 
@@ -356,5 +406,58 @@ describe('migration: sources that are other documents move to editions', () => {
     const { data } = manual(`${ENTRY}other_links:\n  - https://blog.example/teardown\n`, [EN, ZH]);
     expect(data.other_links).toEqual(['https://blog.example/teardown', EN, ZH]);
     expect(data.datasheet.sources).toBeUndefined();
+  });
+});
+
+describe('migration: one edition on several hosts becomes one row', () => {
+  const EN = 'https://strips.example/en.pdf';
+  const COPY = 'https://strips.example/old/en.pdf';
+  const V1 = 'https://maker.example/v1.pdf';
+  const ENTRY = [
+    'name: TM1814',
+    'datasheet:',
+    '  url: https://maker.example/zh.pdf',
+    '  editions:',
+    `    - url: ${COPY}`,
+    '      host: community',
+    '      notes: Same copy',
+    `    - url: ${V1}`,
+    '      host: manufacturer',
+    '      notes: Earlier revision',
+    `    - url: ${EN}`,
+    '      version: V1.0',
+    '      host: community',
+    'electrical:',
+    '  supply_voltage: 5V # as printed',
+    '',
+  ].join('\n');
+  const fold = (text: string, copies: { url: string; notes?: string }[]) => {
+    const doc = parseDocument(text);
+    const moved = foldEditions(doc, { into: EN, copies }, 'pixel-ics/tm1814');
+    return { moved, text: renderPreserving(text, doc), data: doc.toJS() };
+  };
+
+  test('the copy moves into the kept row, with its host; the rest stays', () => {
+    const once = fold(ENTRY, [{ url: COPY, notes: 'older path' }]);
+    expect(once.moved).toBe(true);
+    expect(once.data.datasheet.editions).toEqual([
+      { url: V1, host: 'manufacturer', notes: 'Earlier revision' },
+      {
+        url: EN,
+        version: 'V1.0',
+        host: 'community',
+        sources: [{ url: COPY, host: 'community', notes: 'older path' }],
+      },
+    ]);
+    expect(once.text).toContain('  supply_voltage: 5V # as printed\n');
+    expect(checkDatasheet(once.data.datasheet, TODAY)).toEqual([]);
+
+    const again = fold(once.text, [{ url: COPY, notes: 'older path' }]);
+    expect(again.moved).toBe(false);
+    expect(again.text).toBe(once.text);
+  });
+
+  test('a link in neither place stops the migration', () => {
+    expect(() => fold(ENTRY, [{ url: 'https://gone.example/x.pdf' }])).toThrow('neither');
   });
 });

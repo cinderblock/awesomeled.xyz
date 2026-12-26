@@ -600,7 +600,7 @@ datasheet:
   url: https://manufacturer.example/part-v1.4.pdf
   version: V1.4
   language: zh-CN
-  sources: # the same file on another host
+  sources: # the same document on another host
     - url: https://distributor.example/datasheets/part-v1.4.pdf
       host: distributor # manufacturer, distributor or community
   editions: # another document: an older revision, a translation
@@ -609,22 +609,29 @@ datasheet:
       language: en
       host: community
       notes: English translation of the earlier V1.2
+      sources: # that same translation on another host
+        - url: https://otherstrips.example/part-en.pdf
+          host: community
 ```
 
-- **`sources`** is the same file somewhere else. The mirror downloads from
-  these when `url` fails, so a different revision must not be listed here.
+- **`sources`** is the same document somewhere else, a host's own watermark or
+  page footer aside. The mirror downloads from these when `url` fails, so a
+  different revision must not be listed here.
 - **`editions`** is every other edition worth keeping: an older revision
   (designs in the field were built from it), a translation, the full sheet
   when the maker's own site carries only a brief. Each takes the same
   `version`, `language` and `date`, plus `host` and a `notes` line on what
-  sets it apart. Entry pages list them under the primary, and a translation
-  into a language the primary isn't in gets its own link beside it.
+  sets it apart. List each edition once: its copies on other hosts go in its
+  own `sources`. CI mirrors editions too. Entry pages list them under the
+  primary, and a translation into a language the primary isn't in gets its
+  own link beside it.
 - A manual, an application note or the sheet for the chip inside is not an
   edition of the datasheet: it goes in `other_links`.
 
 When the maker publishes a newer edition, it becomes `url` and the old one
-moves to `editions`. `bun run validate` checks that an edition is not also
-the primary or a source, and that dates and language tags are well formed.
+moves to `editions`, with its `mirror` block and `sources`. `bun run
+validate` checks that no document is listed twice, and that dates and
+language tags are well formed.
 
 ---
 

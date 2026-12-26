@@ -38,6 +38,7 @@ declare namespace Bun {
   interface Subprocess {
     stdout: ReadableStream<Uint8Array>;
     exited: Promise<number>;
+    kill(): void;
   }
   function spawn(
     cmd: string[],

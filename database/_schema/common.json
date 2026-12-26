@@ -655,7 +655,7 @@
     },
     "datasheet_sources": {
       "type": ["array", "null"],
-      "description": "The same file as datasheet.url on another host, categorized by who hosts it; the mirror falls back to these when datasheet.url fails. A different document (another revision, a translation) goes in datasheet.editions.",
+      "description": "The same document as the `url` beside it on another host, categorized by who hosts it; the mirror falls back to these when `url` fails. A different document (another revision, a translation) goes in datasheet.editions.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -699,7 +699,7 @@
     },
     "datasheet_editions": {
       "type": ["array", "null"],
-      "description": "Other editions of the datasheet than the one at datasheet.url: older revisions and translations. The same file on another host goes in datasheet.sources.",
+      "description": "Other editions of the datasheet than the one at datasheet.url: older revisions and translations, each listed once. The same document on another host goes in `sources`: datasheet.sources for the primary, the edition's own for an edition.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -717,13 +717,15 @@
           "notes": {
             "type": "string",
             "description": "What sets this edition apart from the primary"
-          }
+          },
+          "mirror": { "$ref": "common.json#/definitions/datasheet_mirror" },
+          "sources": { "$ref": "common.json#/definitions/datasheet_sources" }
         }
       }
     },
     "datasheet_mirror": {
       "type": ["object", "null"],
-      "description": "Repo-managed copy of the datasheet PDF on Cloudflare R2. Written by CI (scripts/mirror-datasheets.ts) - do not edit by hand. The original author/source URL stays in datasheet.url.",
+      "description": "Repo-managed copy of the datasheet PDF on Cloudflare R2. Written by CI (scripts/mirror-datasheets.ts) - do not edit by hand. The original author/source URL stays in the `url` beside it.",
       "additionalProperties": false,
       "required": ["url", "sha256", "retrieved", "source"],
       "properties": {
@@ -737,12 +739,12 @@
         "source": {
           "type": "string",
           "format": "uri",
-          "description": "datasheet.url at fetch time; a changed source triggers re-mirroring"
+          "description": "The document's `url` at fetch time; a changed `url` triggers re-mirroring"
         },
         "fetched_from": {
           "type": "string",
           "format": "uri",
-          "description": "Alternate host (datasheet.sources) the PDF was actually downloaded from, when datasheet.url itself failed"
+          "description": "Alternate host (one of the document's `sources`) the PDF was actually downloaded from, when `url` itself failed"
         }
       }
     },

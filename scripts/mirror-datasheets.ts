@@ -6,7 +6,8 @@
  * `datasheet.mirror` yet (or whose mirror was fetched from a different URL),
  * downloads the PDF, uploads it to R2, and writes a `datasheet.mirror` block
  * (url, sha256, retrieved, source[, fetched_from]) into the YAML under the
- * datasheet block.
+ * datasheet block. Each of `datasheet.editions` (older revisions,
+ * translations) gets the same treatment, with its own `mirror` block.
  *
  * Contributors only ever add `datasheet.url` in a normal PR; CI runs this after
  * merge and opens a bot PR with the mirror references for review.
@@ -22,8 +23,10 @@
  * recorded as `mirror.fetched_from`. `mirror.source` always records
  * `datasheet.url`, so changing the URL re-mirrors.
  *
- * `datasheet.editions` (other revisions and translations) are different
- * documents: they are neither mirrored nor used as fallbacks.
+ * An edition is a different document, so it is never a fallback for the
+ * primary, nor the primary for it: each is fetched from its own `url` and then
+ * its own `sources`. Primaries go first, so that a nearly full bucket runs out
+ * on an older revision and not on a part's main datasheet.
  *
  * Storage stays bounded and visible:
  * - Keys are content-addressed, so an object already in the bucket is never
@@ -60,6 +63,7 @@ import { join } from 'path';
 import { parse } from 'yaml';
 import { createHash } from 'crypto';
 import { S3Client } from 'bun';
+import { editionLabel, type EditionFacts } from '../app/lib/datasheet';
 
 const DB_DIR = 'database';
 const KEY_PREFIX = 'datasheets';
@@ -73,9 +77,13 @@ export interface Candidate {
   category: string;
   id: string;
   url: string;
-  /** Alternate hosts from datasheet.sources, tried in order when `url` fails */
+  /** Alternate hosts (this document's `sources`), tried in order when `url` fails */
   fallbacks: string[];
   mirrored: boolean;
+  /** Index in datasheet.editions; absent for the primary document */
+  edition?: number;
+  /** What the log and the PR body call it: "pixels/x", "pixels/x (V1.0 · English)" */
+  label: string;
 }
 
 export interface Mirror {
@@ -86,9 +94,19 @@ export interface Mirror {
   fetched_from?: string;
 }
 
-/** Every entry with a datasheet.url (`all`), or only those needing a (re)mirror. */
+interface MirroredDocument {
+  url?: unknown;
+  sources?: unknown;
+  mirror?: { source?: unknown } | null;
+}
+
+/**
+ * Every datasheet document (`all`), or only those needing a (re)mirror: each
+ * entry's primary, then each entry's other editions.
+ */
 export function findCandidates(dbDir = DB_DIR, all = false): Candidate[] {
-  const out: Candidate[] = [];
+  const primaries: Candidate[] = [];
+  const editions: Candidate[] = [];
   for (const folder of readdirSync(dbDir).sort()) {
     if (folder.startsWith('_')) continue;
     const folderPath = join(dbDir, folder);
@@ -98,28 +116,33 @@ export function findCandidates(dbDir = DB_DIR, all = false): Candidate[] {
       const path = join(folderPath, file);
       const data = parse(readFileSync(path, 'utf-8'));
       const ds = data?.datasheet;
-      if (!ds || typeof ds !== 'object' || typeof ds.url !== 'string' || !ds.url) continue;
-      const mirrored = ds.mirror?.source === ds.url;
-      if (mirrored && !all) continue;
-      const fallbacks = Array.isArray(ds.sources)
-        ? ds.sources
-            .map((s: { url?: unknown }) => s?.url)
-            .filter((u: unknown): u is string => typeof u === 'string' && u !== ds.url)
-        : [];
-      out.push({
-        file: path,
-        category: folder,
-        id: file.replace(/\.yaml$/, ''),
-        url: ds.url,
-        fallbacks,
-        mirrored,
+      const id = file.replace(/\.yaml$/, '');
+      const candidate = (doc: MirroredDocument | null): Omit<Candidate, 'label'> | null => {
+        if (!doc || typeof doc !== 'object' || typeof doc.url !== 'string' || !doc.url) return null;
+        const mirrored = doc.mirror?.source === doc.url;
+        if (mirrored && !all) return null;
+        const fallbacks = Array.isArray(doc.sources)
+          ? doc.sources
+              .map((s: { url?: unknown }) => s?.url)
+              .filter((u: unknown): u is string => typeof u === 'string' && u !== doc.url)
+          : [];
+        return { file: path, category: folder, id, url: doc.url, fallbacks, mirrored };
+      };
+      const primary = candidate(ds);
+      if (primary) primaries.push({ ...primary, label: `${folder}/${id}` });
+      if (!Array.isArray(ds?.editions)) continue;
+      ds.editions.forEach((edition: (MirroredDocument & EditionFacts) | null, i: number) => {
+        const found = candidate(edition);
+        if (!found) return;
+        const name = editionLabel(edition!) || `edition ${i + 1}`;
+        editions.push({ ...found, edition: i, label: `${folder}/${id} (${name})` });
       });
     }
   }
-  return out;
+  return [...primaries, ...editions];
 }
 
-/** Bucket keys that some entry's `datasheet.mirror.url` points at. */
+/** Bucket keys that the `mirror.url` of some entry's primary or edition points at. */
 export function referencedKeys(publicBase: string, dbDir = DB_DIR): Set<string> {
   const prefix = `${publicBase}/`;
   const keys = new Set<string>();
@@ -127,8 +150,11 @@ export function referencedKeys(publicBase: string, dbDir = DB_DIR): Set<string> 
     if (folder.startsWith('_') || !statSync(join(dbDir, folder)).isDirectory()) continue;
     for (const file of readdirSync(join(dbDir, folder))) {
       if (!file.endsWith('.yaml') || file.startsWith('_')) continue;
-      const url = parse(readFileSync(join(dbDir, folder, file), 'utf-8'))?.datasheet?.mirror?.url;
-      if (typeof url === 'string' && url.startsWith(prefix)) keys.add(url.slice(prefix.length));
+      const ds = parse(readFileSync(join(dbDir, folder, file), 'utf-8'))?.datasheet;
+      for (const doc of [ds, ...(Array.isArray(ds?.editions) ? ds.editions : [])]) {
+        const url = doc?.mirror?.url;
+        if (typeof url === 'string' && url.startsWith(prefix)) keys.add(url.slice(prefix.length));
+      }
     }
   }
   return keys;
@@ -233,7 +259,7 @@ function checkPdf(bytes: Uint8Array): Fetched {
  * TLS handshake with some servers (e.g. pololu.com, EPROTO) that curl and Node
  * handle fine; curl ships with Windows 10+ and every CI runner.
  */
-function downloadWithCurl(url: string): Fetched {
+function downloadWithCurl(url: string, timeoutMs: number): Fetched {
   const dir = mkdtempSync(join(tmpdir(), 'ds-'));
   const out = join(dir, 'file');
   const headers = join(dir, 'headers');
@@ -243,7 +269,7 @@ function downloadWithCurl(url: string): Fetched {
       [
         '-sSL',
         '--max-time',
-        '60',
+        String(timeoutMs / 1000),
         '--max-filesize',
         String(MAX_BYTES),
         '-A',
@@ -271,22 +297,22 @@ function downloadWithCurl(url: string): Fetched {
   }
 }
 
-export async function download(url: string): Promise<Fetched> {
-  let res: Response;
+export async function download(url: string, timeoutMs = 60_000): Promise<Fetched> {
   try {
-    res = await fetch(url, {
+    const res = await fetch(url, {
       redirect: 'follow',
       headers: { 'User-Agent': USER_AGENT, Accept: 'application/pdf,*/*;q=0.8' },
-      signal: AbortSignal.timeout(60_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
+    if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` };
+    // Inside the try: a host can send its headers and then stall on the body
+    return checkPdf(new Uint8Array(await res.arrayBuffer()));
   } catch {
-    return downloadWithCurl(url);
+    return downloadWithCurl(url, timeoutMs);
   }
-  if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` };
-  return checkPdf(new Uint8Array(await res.arrayBuffer()));
 }
 
-/** Try datasheet.url, then each alternate source. */
+/** Try the document's url, then each of its alternate sources. */
 async function fetchCandidate(
   c: Candidate
 ): Promise<{ bytes: Uint8Array; from: string } | { failures: string[] }> {
@@ -299,20 +325,78 @@ async function fetchCandidate(
   return { failures };
 }
 
+/** The `mirror:` block's lines, its key indented by `indent`. */
+function mirrorLines(mirror: Mirror, indent: string): string[] {
+  return [
+    `${indent}mirror:`,
+    `${indent}  url: ${mirror.url}`,
+    `${indent}  sha256: ${mirror.sha256}`,
+    `${indent}  retrieved: '${mirror.retrieved}'`,
+    `${indent}  source: ${mirror.source}`,
+    ...(mirror.fetched_from ? [`${indent}  fetched_from: ${mirror.fetched_from}`] : []),
+  ];
+}
+
+/**
+ * Put the `mirror:` block in the item of `datasheet.editions` at `index`:
+ * after the facts about that edition, before its `sources`. `lines` is the
+ * whole file and [start, end) its datasheet block.
+ */
+function insertEditionMirror(
+  lines: string[],
+  start: number,
+  end: number,
+  index: number,
+  mirror: Mirror
+): void {
+  let editions = -1;
+  for (let i = start; i < end; i++) {
+    if (/^ {2}editions:\s*(#.*)?\r?$/.test(lines[i]!)) editions = i;
+  }
+  if (editions < 0) throw new Error('no block-style `datasheet.editions` list');
+
+  // The item's lines: from its `- ` to the next item, or to the next key of
+  // the datasheet block
+  let at = editions + 1;
+  let seen = -1;
+  let itemStart = -1;
+  for (; at < end; at++) {
+    const line = lines[at]!;
+    if (/^ {4}- /.test(line)) {
+      if (seen === index) break;
+      seen++;
+      if (seen === index) itemStart = at;
+    } else if (/^ {0,3}\S/.test(line)) break;
+  }
+  if (itemStart < 0) throw new Error(`no \`datasheet.editions\` item ${index}`);
+  // Blank lines after the last item belong to whatever follows
+  while (at > itemStart + 1 && /^\s*\r?$/.test(lines[at - 1]!)) at--;
+
+  const block = mirrorLines(mirror, '      ');
+  const keyLine = (name: string) =>
+    lines.findIndex(
+      (line, i) =>
+        i >= itemStart &&
+        i < at &&
+        (line.startsWith(`      ${name}:`) || line.startsWith(`    - ${name}:`))
+    );
+  const old = keyLine('mirror');
+  if (old >= 0) {
+    let oldEnd = old + 1;
+    while (oldEnd < at && /^ {8}/.test(lines[oldEnd]!)) oldEnd++;
+    lines.splice(old, oldEnd - old, ...block);
+    return;
+  }
+  const sources = keyLine('sources');
+  lines.splice(sources >= 0 ? sources : at, 0, ...block);
+}
+
 /**
  * Insert (or replace) the `mirror:` block under the root `datasheet:` block of
- * an entry's YAML text, preserving everything else byte for byte.
+ * an entry's YAML text, or in one of its `editions` (by index), preserving
+ * everything else byte for byte.
  */
-export function insertMirrorBlock(text: string, mirror: Mirror): string {
-  const block = [
-    '  mirror:',
-    `    url: ${mirror.url}`,
-    `    sha256: ${mirror.sha256}`,
-    `    retrieved: '${mirror.retrieved}'`,
-    `    source: ${mirror.source}`,
-    ...(mirror.fetched_from ? [`    fetched_from: ${mirror.fetched_from}`] : []),
-  ];
-
+export function insertMirrorBlock(text: string, mirror: Mirror, edition?: number): string {
   const lines = text.split('\n');
   const dsIdx = lines.findIndex((l) => /^datasheet:\s*(#.*)?\r?$/.test(l));
   if (dsIdx < 0) throw new Error('no block-style root `datasheet:` key');
@@ -320,6 +404,19 @@ export function insertMirrorBlock(text: string, mirror: Mirror): string {
   // Bound the datasheet block (until the next root-level key) and find its children
   let end = dsIdx + 1;
   while (end < lines.length && (/^\s*\r?$/.test(lines[end]!) || /^\s/.test(lines[end]!))) end++;
+
+  if (edition !== undefined) {
+    insertEditionMirror(lines, dsIdx + 1, end, edition, mirror);
+    const out = lines.join('\n');
+    // The list is edited as text: make sure it landed on the right document
+    const item = parse(out)?.datasheet?.editions?.[edition];
+    if (item?.url !== mirror.source || item?.mirror?.sha256 !== mirror.sha256) {
+      throw new Error(`could not place the mirror in \`datasheet.editions\` item ${edition}`);
+    }
+    return out;
+  }
+
+  const block = mirrorLines(mirror, '  ');
   let urlIdx = -1;
   let mirrorIdx = -1;
   for (let i = dsIdx + 1; i < end; i++) {
@@ -377,10 +474,10 @@ async function main() {
         total += r.bytes.byteLength;
         const kb = (r.bytes.byteLength / 1024).toFixed(0);
         const via = r.from === c.url ? '' : ` (via fallback ${r.from})`;
-        console.log(`  ok   ${c.category}/${c.id} ${kb} KB${via}`);
+        console.log(`  ok   ${c.label} ${kb} KB${via}`);
       } else {
         bad++;
-        console.log(`  FAIL ${c.category}/${c.id}`);
+        console.log(`  FAIL ${c.label}`);
         for (const f of r.failures) console.log(`         ${f}`);
       }
     }
@@ -391,7 +488,7 @@ async function main() {
 
   console.log(`${candidates.length} datasheet(s) to mirror${opts.dryRun ? ' (dry run)' : ''}`);
   if (opts.dryRun) {
-    for (const c of candidates) console.log(`- ${c.category}/${c.id}: ${c.url}`);
+    for (const c of candidates) console.log(`- ${c.label}: ${c.url}`);
     return;
   }
 
@@ -404,12 +501,12 @@ async function main() {
   let overBudget = 0;
 
   for (const c of candidates) {
-    console.log(`- ${c.category}/${c.id}: ${c.url}`);
+    console.log(`- ${c.label}: ${c.url}`);
     const r = await fetchCandidate(c);
     if (!('bytes' in r)) {
       failures++;
       for (const f of r.failures) console.warn(`  ${f}`);
-      summary.push(`- :warning: \`${c.category}/${c.id}\` failed: ${r.failures.join('; ')}`);
+      summary.push(`- :warning: \`${c.label}\` failed: ${r.failures.join('; ')}`);
       continue;
     }
 
@@ -421,7 +518,7 @@ async function main() {
       overBudget++;
       console.warn(`  skipped: would take the bucket past its ${mb(budget)} MB budget`);
       summary.push(
-        `- :warning: \`${c.category}/${c.id}\` skipped: the bucket is at its ${mb(budget)} MB budget`
+        `- :warning: \`${c.label}\` skipped: the bucket is at its ${mb(budget)} MB budget`
       );
       continue;
     } else {
@@ -438,19 +535,15 @@ async function main() {
       ...(r.from !== c.url ? { fetched_from: r.from } : {}),
     };
     try {
-      writeFileSync(c.file, insertMirrorBlock(readFileSync(c.file, 'utf-8'), mirror));
+      writeFileSync(c.file, insertMirrorBlock(readFileSync(c.file, 'utf-8'), mirror, c.edition));
     } catch (err) {
       failures++;
       console.warn(`  uploaded, but could not write YAML: ${(err as Error).message}`);
-      summary.push(
-        `- :warning: \`${c.category}/${c.id}\` uploaded to \`${key}\` but YAML not updated`
-      );
+      summary.push(`- :warning: \`${c.label}\` uploaded to \`${key}\` but YAML not updated`);
       continue;
     }
     console.log(`  -> ${mirror.url}${mirror.fetched_from ? ` (from ${mirror.fetched_from})` : ''}`);
-    summary.push(
-      `- \`${c.category}/${c.id}\` (${(r.bytes.byteLength / 1024).toFixed(0)} KB) <- ${r.from}`
-    );
+    summary.push(`- \`${c.label}\` (${(r.bytes.byteLength / 1024).toFixed(0)} KB) <- ${r.from}`);
   }
 
   const report = storageReport(objects, referencedKeys(ctx.publicBase), budget);

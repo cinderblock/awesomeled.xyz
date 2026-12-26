@@ -13,9 +13,11 @@ import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { parse } from 'yaml';
 import {
+  download,
   findCandidates,
   insertMirrorBlock,
   isPdf,
+  referencedKeys,
   type Mirror,
 } from '../../scripts/mirror-datasheets';
 
@@ -137,6 +139,84 @@ describe('insertMirrorBlock', () => {
     expect(again.replace("'2026-12-10'", "'2026-11-18'")).toBe(out);
   });
 
+  // One edition with facts, folded notes and its own sources; one bare
+  const EDITIONS = [
+    'name: TM1814',
+    'datasheet:',
+    '  url: https://maker.example/tm1814-zh.pdf',
+    '  sources:',
+    '    - url: https://shop.example/tm1814-zh.pdf',
+    '      host: distributor',
+    '  editions: # older ones',
+    '    - url: https://strips.example/tm1814-en.pdf',
+    '      version: V1.0',
+    '      host: community',
+    '      notes: >-',
+    '        mirror: not the key, just a note',
+    '        on two lines',
+    '      sources:',
+    '        - url: https://other.example/tm1814-en.pdf',
+    '          host: community',
+    '    - url: https://maker.example/tm1814-v1.1.pdf',
+    '      host: manufacturer',
+    '      notes: Earlier revision',
+    '  discrepancies:',
+    '    - something',
+    'electrical:',
+    '  supply_voltage: 5V',
+    '',
+  ].join('\n');
+  const FIRST = { ...MIRROR, source: 'https://strips.example/tm1814-en.pdf' };
+  const SECOND = { ...MIRROR, source: 'https://maker.example/tm1814-v1.1.pdf' };
+
+  test('an edition gets its own block: after its facts, before its sources', () => {
+    const out = insertMirrorBlock(EDITIONS, FIRST, 0);
+    const { datasheet } = parse(out);
+    expect(datasheet.mirror).toBeUndefined();
+    expect(datasheet.editions[0].mirror).toEqual(FIRST);
+    expect(datasheet.editions[1].mirror).toBeUndefined();
+    expect(Object.keys(datasheet.editions[0])).toEqual([
+      'url',
+      'version',
+      'host',
+      'notes',
+      'mirror',
+      'sources',
+    ]);
+    // Without the block, the file is what it was
+    expect(out.replace(/ {6}mirror:\n( {8}.*\n){4}/, '')).toBe(EDITIONS);
+  });
+
+  test('the last edition, then the first, then the primary: each lands on its own', () => {
+    let out = insertMirrorBlock(EDITIONS, SECOND, 1);
+    out = insertMirrorBlock(out, FIRST, 0);
+    out = insertMirrorBlock(out, MIRROR);
+    const { datasheet, electrical } = parse(out);
+    expect(datasheet.mirror).toEqual(MIRROR);
+    expect(datasheet.editions.map((e: { mirror: Mirror }) => e.mirror)).toEqual([FIRST, SECOND]);
+    expect(datasheet.discrepancies).toEqual(['something']);
+    expect(electrical).toEqual({ supply_voltage: '5V' });
+    // Replacing one later changes nothing else
+    const again = insertMirrorBlock(out, { ...SECOND, retrieved: '2026-12-25' }, 1);
+    expect(again.replace("'2026-12-25'", "'2026-11-18'")).toBe(out);
+    expect(again.match(/^ +mirror:$/gm)).toHaveLength(3);
+  });
+
+  test('an edition in a CRLF file, and one that ends the file', () => {
+    const crlf = EDITIONS.replace(/\n/g, '\r\n');
+    expect(parse(insertMirrorBlock(crlf, SECOND, 1)).datasheet.editions[1].mirror).toEqual(SECOND);
+    const last = EDITIONS.slice(0, EDITIONS.indexOf('  discrepancies:'));
+    expect(parse(insertMirrorBlock(last, SECOND, 1)).datasheet.editions[1].mirror).toEqual(SECOND);
+  });
+
+  test('refuses an edition that is not there, or is another document', () => {
+    expect(() => insertMirrorBlock(EDITIONS, SECOND, 2)).toThrow('item 2');
+    expect(() => insertMirrorBlock(EDITIONS, SECOND, 0)).toThrow('could not place');
+    expect(() =>
+      insertMirrorBlock('datasheet:\n  url: https://a.example/x.pdf\n', MIRROR, 0)
+    ).toThrow('editions');
+  });
+
   test('refuses flow-style or missing datasheet blocks', () => {
     expect(() => insertMirrorBlock('name: X\n', MIRROR)).toThrow();
     expect(() =>
@@ -148,6 +228,9 @@ describe('insertMirrorBlock', () => {
 const PDF = Buffer.from('%PDF-1.4\n% test datasheet\n%%EOF\n');
 const SHA = createHash('sha256').update(PDF).digest('hex');
 const key = (id: string) => `datasheets/pixels/${id}-${SHA.slice(0, 8)}.pdf`;
+const EN_PDF = Buffer.from('%PDF-1.4\n% test datasheet, English V1.0\n%%EOF\n');
+const EN_SHA = createHash('sha256').update(EN_PDF).digest('hex');
+const enKey = (id: string) => `datasheets/pixels/${id}-${EN_SHA.slice(0, 8)}.pdf`;
 const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 type Run = (
@@ -156,8 +239,8 @@ type Run = (
 ) => Promise<{ code: number; out: string }>;
 
 /**
- * A datasheet host (/ok.pdf and /alt.pdf work, /dead.pdf 404s, /html.pdf is an
- * HTML interstitial), a mock S3 that stores PUTs and answers ListObjectsV2
+ * A datasheet host (/ok.pdf and /alt.pdf work, /en.pdf is another document,
+ * /dead.pdf 404s, /html.pdf is an HTML interstitial), a mock S3 that stores PUTs and answers ListObjectsV2
  * (pre-filled from `seed`, key → size), and a temp database with four pixels.
  */
 async function withFixture(
@@ -175,6 +258,7 @@ async function withFixture(
     fetch(req) {
       const path = new URL(req.url).pathname;
       if (path === '/ok.pdf' || path === '/alt.pdf') return new Response(PDF);
+      if (path === '/en.pdf') return new Response(EN_PDF);
       if (path === '/html.pdf') return new Response('<!DOCTYPE html><p>blocked</p>');
       return new Response('nope', { status: 404 });
     },
@@ -264,9 +348,41 @@ async function withFixture(
   }
 }
 
+// A host that sends its headers and a first chunk, then nothing. /once.pdf does
+// so for the first request only.
+const STALLING_HOST = `
+  let requests = 0;
+  const host = Bun.serve({
+    port: 0,
+    fetch(req) {
+      if (new URL(req.url).pathname === '/once.pdf' && ++requests > 1)
+        return new Response('%PDF-1.4 whole');
+      return new Response(new ReadableStream({ start: (s) => s.enqueue(Buffer.from('%PDF-1.4')) }));
+    },
+  });
+  console.log(host.port);
+`;
+
+describe('download', () => {
+  test('a stalled body is retried, and then a failure: it never throws', async () => {
+    // Its own process: the curl retry blocks this one
+    const host = Bun.spawn(['bun', '-e', STALLING_HOST], { stdout: 'pipe' });
+    try {
+      const { value } = await host.stdout.getReader().read();
+      const base = `http://localhost:${new TextDecoder().decode(value).trim()}`;
+      expect(await download(`${base}/once.pdf`, 1000)).toMatchObject({ ok: true });
+      expect(await download(`${base}/stall.pdf`, 1000)).toMatchObject({ ok: false });
+    } finally {
+      host.kill();
+      await host.exited;
+    }
+  });
+});
+
 // Other editions (datasheet.editions) are different documents from the one at
-// datasheet.url: the mirror neither stores them nor falls back to them.
-const editionYaml = (base: string, primary: string) =>
+// datasheet.url: each is mirrored from its own url and its own sources, and
+// never stands in for the primary.
+const editionYaml = (base: string, primary: string, edition = 'en.pdf', source?: string) =>
   [
     'name: Editions',
     'datasheet:',
@@ -274,65 +390,124 @@ const editionYaml = (base: string, primary: string) =>
     '  version: V1.2',
     '  language: zh-CN',
     '  editions:',
-    `    - url: ${base}/alt.pdf`,
+    `    - url: ${base}/${edition}`,
     '      version: V1.0',
     '      language: en',
     '      host: community',
     '      notes: English translation',
+    ...(source
+      ? ['      sources:', `        - url: ${base}/${source}`, '          host: community']
+      : []),
     'price: 1',
     '',
   ].join('\n');
 
 describe('mirror-datasheets and other editions', () => {
-  test('an edition is not a fallback for the primary', async () => {
-    await withFixture({}, async ({ dir, pixels, base, puts, run }) => {
-      writeFileSync(join(pixels, 'dead-primary.yaml'), editionYaml(base, 'dead.pdf'));
-      const candidate = findCandidates(join(dir, 'database')).find((c) => c.id === 'dead-primary');
-      expect(candidate).toMatchObject({ url: `${base}/dead.pdf`, fallbacks: [] });
-
-      // The edition downloads fine, but it is not the primary document
-      const res = await run({}, '--only', 'pixels/dead-primary');
-      expect(res.code).toBe(0);
-      expect(puts).toEqual([]);
-      expect(readFileSync(join(pixels, 'dead-primary.yaml'), 'utf-8')).toBe(
-        editionYaml(base, 'dead.pdf')
+  test('primaries come first, then editions, each with its own sources', async () => {
+    await withFixture({}, async ({ dir, pixels, base }) => {
+      writeFileSync(
+        join(pixels, 'a-both.yaml'),
+        editionYaml(base, 'dead.pdf', 'html.pdf', 'en.pdf')
       );
-      expect(readFileSync(join(dir, 'summary.md'), 'utf-8')).toContain(
-        ':warning: `pixels/dead-primary` failed'
-      );
+      const candidates = findCandidates(join(dir, 'database'));
+      expect(candidates.map((c) => c.label)).toEqual([
+        'pixels/a-both',
+        'pixels/broken',
+        'pixels/fallback',
+        'pixels/good',
+        'pixels/a-both (V1.0 · English)',
+      ]);
+      expect(candidates[0]).toMatchObject({ url: `${base}/dead.pdf`, fallbacks: [] });
+      expect(candidates[0]!.edition).toBeUndefined();
+      expect(candidates.at(-1)).toMatchObject({
+        id: 'a-both',
+        url: `${base}/html.pdf`,
+        fallbacks: [`${base}/en.pdf`],
+        edition: 0,
+      });
     });
   });
 
-  test('the primary is mirrored once and the editions block is untouched', async () => {
+  test('an edition is not a fallback for the primary', async () => {
+    await withFixture({}, async ({ dir, pixels, base, puts, run }) => {
+      writeFileSync(join(pixels, 'dead-primary.yaml'), editionYaml(base, 'dead.pdf'));
+      const res = await run({}, '--only', 'pixels/dead-primary');
+      expect(res.code).toBe(0);
+      // The edition is stored as itself; the primary still has no copy
+      expect(puts.map((p) => p.path)).toEqual([`/bucket/${enKey('dead-primary')}`]);
+      const { datasheet } = parse(readFileSync(join(pixels, 'dead-primary.yaml'), 'utf-8'));
+      expect(datasheet.mirror).toBeUndefined();
+      expect(datasheet.editions[0].mirror).toMatchObject({ source: `${base}/en.pdf` });
+      const summary = readFileSync(join(dir, 'summary.md'), 'utf-8');
+      expect(summary).toContain(':warning: `pixels/dead-primary` failed');
+      expect(summary).toContain('- `pixels/dead-primary (V1.0 · English)` (');
+    });
+  });
+
+  test('nor is the primary a fallback for an edition', async () => {
     await withFixture({}, async ({ pixels, base, puts, run }) => {
-      const before = editionYaml(base, 'ok.pdf');
+      writeFileSync(join(pixels, 'dead-edition.yaml'), editionYaml(base, 'ok.pdf', 'dead.pdf'));
+      const res = await run({}, '--only', 'pixels/dead-edition');
+      expect(res.code).toBe(0);
+      expect(puts.map((p) => p.path)).toEqual([`/bucket/${key('dead-edition')}`]);
+      const { datasheet } = parse(readFileSync(join(pixels, 'dead-edition.yaml'), 'utf-8'));
+      expect(datasheet.mirror).toMatchObject({ sha256: SHA });
+      expect(datasheet.editions[0].mirror).toBeUndefined();
+    });
+  });
+
+  test('both documents are mirrored once, and count as referenced', async () => {
+    await withFixture({}, async ({ dir, pixels, base, puts, run }) => {
+      // The edition's own link is dead; its other host has the file
+      const before = editionYaml(base, 'ok.pdf', 'dead.pdf', 'en.pdf');
       writeFileSync(join(pixels, 'both.yaml'), before);
       const res = await run({}, '--only', 'pixels/both');
       expect(res.code).toBe(0);
-      expect(puts.map((p) => p.path)).toEqual([`/bucket/${key('both')}`]);
-
-      const after = readFileSync(join(pixels, 'both.yaml'), 'utf-8');
-      const data = parse(after);
-      expect(data.datasheet.mirror).toMatchObject({ sha256: SHA, source: `${base}/ok.pdf` });
-      expect(data.datasheet.mirror.fetched_from).toBeUndefined();
-      expect(data.datasheet.editions).toEqual(parse(before).datasheet.editions);
-      // Only the mirror block was added, after the facts about the primary
-      expect(
-        after
-          .split('\n')
-          .filter((line) => !/^ {2}mirror:|^ {4}(url|sha256|retrieved|source):/.test(line))
-      ).toEqual(before.split('\n'));
-      expect(Object.keys(data.datasheet)).toEqual([
-        'url',
-        'version',
-        'language',
-        'mirror',
-        'editions',
+      expect(puts.map((p) => p.path)).toEqual([
+        `/bucket/${key('both')}`,
+        `/bucket/${enKey('both')}`,
       ]);
 
-      // Mirrored: the next run has nothing to do for it, editions or not
+      const after = readFileSync(join(pixels, 'both.yaml'), 'utf-8');
+      const { datasheet } = parse(after);
+      expect(datasheet.mirror).toMatchObject({ sha256: SHA, source: `${base}/ok.pdf` });
+      expect(datasheet.mirror.fetched_from).toBeUndefined();
+      expect(datasheet.editions[0].mirror).toMatchObject({
+        url: `https://assets.example/${enKey('both')}`,
+        sha256: EN_SHA,
+        source: `${base}/dead.pdf`,
+        fetched_from: `${base}/en.pdf`,
+      });
+      // Only the two mirror blocks were added
+      expect(
+        after
+          .replace(/^ {2}mirror:\n( {4}.*\n){4}/m, '')
+          .replace(/^ {6}mirror:\n( {8}.*\n){5}/m, '')
+      ).toBe(before);
+
+      const keys = referencedKeys('https://assets.example', join(dir, 'database'));
+      expect([...keys].sort()).toEqual([key('both'), enKey('both')].sort());
+      expect(res.out).not.toContain('no longer referenced');
+
+      // The next run has nothing to do for either
       const dry = await run({}, '--dry-run', '--only', 'pixels/both');
       expect(dry.out).toContain('0 datasheet(s) to mirror');
+    });
+  });
+
+  test('a nearly full bucket keeps its room for primaries', async () => {
+    await withFixture({}, async ({ dir, pixels, base, puts, run }) => {
+      writeFileSync(join(pixels, 'a-both.yaml'), editionYaml(base, 'ok.pdf'));
+      // Room for the three primaries that download, not for the edition too
+      const budgetMb = String((PDF.byteLength * 3 + 10) / (1024 * 1024));
+      const res = await run({ MIRROR_BUDGET_MB: budgetMb });
+      expect(res.code).toBe(0);
+      expect(puts.map((p) => p.path)).toEqual(
+        ['a-both', 'fallback', 'good'].map((id) => `/bucket/${key(id)}`)
+      );
+      expect(readFileSync(join(dir, 'summary.md'), 'utf-8')).toContain(
+        ':warning: `pixels/a-both (V1.0 · English)` skipped'
+      );
     });
   });
 });

@@ -26,7 +26,7 @@ datasheet:
   version: V1.4 # V1.4 or Rev C, number as printed; leave out what the document doesn't print
   language: zh-CN # BCP 47; a list ([zh-CN, en]) for a bilingual sheet
   date: '2023-05-08' # the date printed on it, or '2023-05' / '2023'
-  sources: # the same file on another host
+  sources: # the same document on another host
     - url: https://shop.example.com/datasheets/ex2811-v1.4.pdf
       host: distributor # manufacturer, distributor or community
   editions: # other documents: older revisions and translations
@@ -35,6 +35,9 @@ datasheet:
       language: en
       host: community
       notes: English translation of the earlier V1.2 # what sets it apart
+      sources: # that same translation on another host
+        - url: https://otherstrips.example.com/ex2811-en.pdf
+          host: community
 electrical:
   output_voltage: 12V # highest LED-side voltage (Vds max)
   supply_voltage: 5V

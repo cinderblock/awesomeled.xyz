@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Archive, FileText } from 'lucide-react';
 import { editionLabel, type EditionRow } from '~/lib/datasheet';
 import { UrlText } from '~/components/entry/LinkRecord';
@@ -14,7 +15,8 @@ function hostname(url: string): string {
  * The datasheet's editions on an entry page: the primary document first, then
  * the other revisions and translations (app/lib/datasheet.ts editionRows).
  * Each is a link named for what the document says about itself ("V2.5 ·
- * English · 2023-05-08"), with where it is hosted and what sets it apart.
+ * English · 2023-05-08"), with where it is hosted, our copy, the other hosts
+ * that have it, and what sets it apart.
  *
  * `archived` maps a link that no longer works to the copy to open instead.
  */
@@ -63,6 +65,25 @@ export function DatasheetEditions({
                     Our copy
                   </a>
                   {row.mirror.retrieved && ` (retrieved ${row.mirror.retrieved})`}
+                </span>
+              )}
+              {row.sources && row.sources.length > 0 && (
+                <span>
+                  Also at{' '}
+                  {row.sources.map((source, i) => (
+                    <Fragment key={source.url}>
+                      {i > 0 && ', '}
+                      <a
+                        href={archived(source.url) ?? source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="entry-value-link"
+                      >
+                        {hostname(source.url)}
+                      </a>
+                      {source.notes && ` (${source.notes})`}
+                    </Fragment>
+                  ))}
                 </span>
               )}
             </span>

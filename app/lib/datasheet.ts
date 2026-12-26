@@ -4,7 +4,8 @@
  * A part's `datasheet.url` is its primary document: the maker's newest
  * edition. `version`, `language` and `date` describe that document, and
  * `editions` lists the other ones worth keeping: older revisions and
- * translations. `sources` is something else: the same file on another host.
+ * translations. `sources` is something else: the same document on another
+ * host. An edition has its own `sources`, as the primary has.
  *
  * This module is what the entry page, the validator and the tests share: how
  * an edition is labelled, and what makes a datasheet block inconsistent.
@@ -22,16 +23,31 @@ export interface EditionFacts {
   date?: string;
 }
 
+/** The same document on another host. */
+export interface DatasheetSource {
+  url?: string;
+  host?: string;
+  notes?: string;
+}
+
+/** Our R2 copy of a document (scripts/mirror-datasheets.ts). */
+export interface DatasheetMirror {
+  url?: string;
+  retrieved?: string;
+}
+
 export interface DatasheetEdition extends EditionFacts {
   url: string;
   host?: DatasheetHost;
   notes?: string;
+  mirror?: DatasheetMirror | null;
+  sources?: DatasheetSource[] | null;
 }
 
 export interface Datasheet extends EditionFacts {
   url?: string | null;
-  mirror?: { url?: string; retrieved?: string } | null;
-  sources?: { url?: string; host?: string; notes?: string }[] | null;
+  mirror?: DatasheetMirror | null;
+  sources?: DatasheetSource[] | null;
   editions?: DatasheetEdition[] | null;
 }
 
@@ -108,11 +124,13 @@ export function editionLabel(facts: EditionFacts): string {
     .join(' · ');
 }
 
-export interface EditionRow extends DatasheetEdition {
+export interface EditionRow extends Omit<DatasheetEdition, 'mirror' | 'sources'> {
   /** The document `datasheet.url` links */
   primary: boolean;
-  /** Our R2 copy of the primary (scripts/mirror-datasheets.ts) */
+  /** Our R2 copy of this document */
   mirror?: { url: string; retrieved?: string };
+  /** An edition's other hosts; the primary's are links at the top of the page */
+  sources?: { url: string; notes?: string }[];
 }
 
 const text = (v: unknown): string | undefined => (typeof v === 'string' && v ? v : undefined);
@@ -124,6 +142,19 @@ function facts(record: EditionFacts): EditionFacts {
     language: language.length ? (language.length === 1 ? language[0] : language) : undefined,
     date: text(record.date),
   };
+}
+
+function mirrorOf(doc: Pick<Datasheet, 'mirror'>): EditionRow['mirror'] {
+  const url = text(doc.mirror?.url);
+  return url ? { url, retrieved: text(doc.mirror?.retrieved) } : undefined;
+}
+
+/** The links of a `sources` list. */
+function sourceList(sources: unknown): { url: string; notes?: string }[] {
+  return (Array.isArray(sources) ? (sources as DatasheetSource[]) : []).flatMap((s) => {
+    const url = text(s?.url);
+    return url ? [{ url, notes: text(s.notes) }] : [];
+  });
 }
 
 /**
@@ -141,8 +172,7 @@ export function editionRows(datasheet: unknown): EditionRow[] {
   );
   const primary: EditionRow = { primary: true, url, ...facts(ds) };
   if (editions.length === 0 && editionLabel(primary) === '') return [];
-  const mirror = text(ds.mirror?.url);
-  if (mirror) primary.mirror = { url: mirror, retrieved: text(ds.mirror?.retrieved) };
+  primary.mirror = mirrorOf(ds);
   return [
     primary,
     ...editions.map((e) => ({
@@ -151,6 +181,8 @@ export function editionRows(datasheet: unknown): EditionRow[] {
       ...facts(e),
       host: e.host,
       notes: text(e.notes),
+      mirror: mirrorOf(e),
+      sources: sourceList(e.sources),
     })),
   ];
 }
@@ -209,7 +241,8 @@ const sameFacts = (a: EditionFacts, b: EditionFacts) =>
 /**
  * What the schema can't say about a `datasheet` block:
  * - an edition is a different document, so its link is not the primary's, the
- *   mirror's, another edition's, or one of `sources` (the same file elsewhere);
+ *   mirror's, another edition's, or one of `sources` (the same document
+ *   elsewhere). Nor are the links in an edition's own `sources`;
  * - an edition says how it differs: a version, language, date or note, and not
  *   the very same version + language + date as the primary;
  * - language tags name a language the site can label; dates are real days and
@@ -230,26 +263,29 @@ export function checkDatasheet(datasheet: unknown, today: string): string[] {
   if (!text(ds.url)) {
     problems.push('datasheet.editions: other editions need a primary `url`');
   }
-  const sources = new Set(
-    (Array.isArray(ds.sources) ? ds.sources : []).map((s) => s?.url).filter(Boolean)
-  );
+  const sources = new Set(sourceList(ds.sources).map((s) => s.url));
+  // Every link of every edition: its url and its own sources
   const seen = new Set<string>();
+  const checkLink = (where: string, url: string) => {
+    if (url === ds.url) {
+      problems.push(`${where}: is the primary datasheet.url; an edition is another document`);
+    }
+    if (url === ds.mirror?.url) {
+      problems.push(`${where}: is our mirror of the primary`);
+    }
+    if (sources.has(url)) {
+      problems.push(
+        `${where}: also in datasheet.sources; those are the primary on another host, editions are other documents`
+      );
+    }
+    if (seen.has(url)) problems.push(`${where}: listed twice`);
+    seen.add(url);
+  };
   ds.editions.forEach((edition, i) => {
     if (!edition || typeof edition !== 'object' || !text(edition.url)) return; // the schema reports it
     const where = `datasheet.editions[${i}]`;
-    if (edition.url === ds.url) {
-      problems.push(`${where}.url: is the primary datasheet.url; an edition is another document`);
-    }
-    if (edition.url === ds.mirror?.url) {
-      problems.push(`${where}.url: is our mirror of the primary`);
-    }
-    if (sources.has(edition.url)) {
-      problems.push(
-        `${where}.url: also in datasheet.sources; sources are the same file on another host, editions are other documents`
-      );
-    }
-    if (seen.has(edition.url)) problems.push(`${where}.url: listed twice`);
-    seen.add(edition.url);
+    checkLink(`${where}.url`, edition.url);
+    sourceList(edition.sources).forEach((s, j) => checkLink(`${where}.sources[${j}].url`, s.url));
     if (editionLabel(facts(edition)) === '' && !text(edition.notes)) {
       problems.push(`${where}: say how it differs (version, language, date or notes)`);
     } else if (hasFacts && !text(edition.notes) && sameFacts(edition, ds)) {
