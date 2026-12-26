@@ -29,9 +29,16 @@ datasheet:
       host: community
       notes: Same translated UCS512B3 text and letterhead without the maker's address block and page footers; LEDYi copy
     - url: https://media.ledyi.com/ucs512b-datasheet_d3027bf8ccef6f06edc736bf690f6939f39e2a8707101b5e40ef2d278d3b9787.pdf
+      version: V1.2
       language: en
+      date: '2020-04-11'
       host: community
-      notes: Same translated UCS512B3 text with the maker's address block, filed by LEDYi under the name UCS512B
+      notes: Same translated UCS512B3 text with the maker's address block, and the only copy with a changelog ("Parameter correction"); filed by LEDYi under the name UCS512B
+dead_links:
+  - url: https://www.advateklights.com/knowledge-base/ucs512B
+    checked: '2026-11-18'
+    notes: Advatek's page for this chip, which it calls UCS512B; it now redirects to the home page
+    archive: https://web.archive.org/web/20230605223544/https://www.advateklights.com/knowledge-base/ucs512b
 electrical:
   output_voltage: 26V
   output_voltage_notes: Absolute maximum 30V
@@ -45,6 +52,7 @@ other_links:
   - https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
   - http://szucs.cn/page159
   - https://www.advateklighting.com/pixel-protocols/dmx512
+  - https://www.enttec.com/pixel-protocols/ucs512b
 physical:
   packages:
     - SOP-8
@@ -138,5 +146,6 @@ technical_notes:
   - 'Power-on self-test lights white; blue after an address has been written and verified. A new address takes effect without cycling power'
   - 'DMX512 framing per the datasheet - reset 88 us min, mark after reset 8 us min, 11-bit fields (1 start, 8 data, 2 stop); the first field is the 0 start code. All fields must use the same bit time as the start field'
   - "The maker's product table lists the UCS512B beside it as the 4-channel part of the family (SOP16, up to 60mA); its storefront also sells a 4-channel UCS512B4L in SOP10"
-  - 'The datasheet found is a machine translation into English that prints no version or date; the Chinese wording quoted in the sources is from the listing the maker itself publishes'
+  - 'The datasheet found is a machine translation into English; only the copy LEDYi files as UCS512B prints a version and date (V1.2, 2020-04-11); the Chinese wording quoted in the sources is from the listing the maker itself publishes'
+  - ENTTEC and Advatek describe this chip (RGB, SOP8) under the name UCS512B, which in the maker's table is the 4-channel part
   - Advatek lists the UCS512B3 among the chips of its single-wire DMX512 pixel protocol
