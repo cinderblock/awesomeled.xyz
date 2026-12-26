@@ -22,7 +22,7 @@ fast-forward.
 - [x] Gemini 4 Neon copy review of the designer power parts, the three categories, and the datasheet links: done 2026-12-25, applied as one commit
 - [x] Datasheet editions: [assets.md](assets.md) (`9b185708..f27be515`; 323 of 352 datasheets with a language, 64 entries with 99 editions); four owner questions there (4–7), relayed 2026-12-11
 - [x] Site audit: [site-audit.md](site-audit.md) (`47bbf278`; 45 defects, plus ideas). Cameron picks what to fix; #1 (wrong "Reviewed" dates in production) and #6 (`/undefined` links) fixed and verified on production (`cbf5d9b7`, `0e891577`); #36 fixed, #12 (Vite) and #38 partly fixed by later threads, 2026-12-20 to 12-22
-- [ ] Pixel protocols: walkthrough sent 2026-12-10; migration waits on his answers
+- [x] Pixel protocols: walkthrough sent 2026-12-10, approved and migrated 2026-12-25 (stage 2 below)
 
 ## Next round (Cameron, 2026-12-25: "all recommended")
 
@@ -30,7 +30,8 @@ One stage at a time, in this order: five at once used up the weekly limit on 202
 
 1. [x] Audit quick wins, live 2026-12-25 (`6bb02423..5b336fac`): #2 search spellings, #3 trailing-slash redirects, #4 designer aliases, #5 designer overflow, #7 invisible keyboard stops, #8 compression and caching, #9 thumbnail size, #10 phone table search ([site-audit.md](site-audit.md))
 2. [x] Pixel-protocols migration, live 2026-12-25 (`07a29f7a..a3b30448`; 56 protocols, 182 of 193 parts name one, 89 correction commits; Gemini copy review applied, with seven frame descriptions corrected against their sources), all five recommendations ([pixel-protocols.md](pixel-protocols.md)), with the ~80 corrections
-3. [ ] **(current)** Stream follow-ups: data doubts 1–9 ([data-doubts.md](data-doubts.md)), missing parts ([missing-parts.md](missing-parts.md)), datasheet editions 4–7 ([assets.md](assets.md)), and supplies, fuses, and wire on the System overview diagram ([designer.md](designer.md))
+3. [x] Stream follow-ups, live 2026-12-25; Gemini copy review applied, with power drawn in its own color on the diagram: data doubts 1–9 ([data-doubts.md](data-doubts.md)), missing parts ([missing-parts.md](missing-parts.md)), datasheet editions 4–7 ([assets.md](assets.md)), and supplies, fuses, and wire on the System overview diagram ([designer.md](designer.md))
+       Pushed 2026-12-25 (`076ab0b6..21c82c61`, CI green). The bot's 115 datasheet copies (PR #7) checked by hash, source, and part, and merged as `c90e4c32`; 21 editions were not fetched and are retried on each database push.
 
 ## Open questions for the user
 
