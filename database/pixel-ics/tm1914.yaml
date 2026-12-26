@@ -12,6 +12,9 @@ data:
   protocol_notes: Backup input
   clocked: false
   channels: 3
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: true
 datasheet:
   url: https://web.archive.org/web/20200224201024id_/http://www.titanmec.com:80/index.php/project/download/id/678.html # Titan Micro TM1914 V1.2 (Chinese); Wayback copy of titanmec.com's old download. TM1914 is gone from Titan's current site
   version: V1.2
@@ -75,5 +78,13 @@ sources:
     url: https://www.lcsc.com/datasheet/C5174535.pdf
     retrieved: '2026-11-18'
     notes: Titan Micro TM1914 datasheet V1.2 (LCSC C5174535), 功能说明 sections 1-4.
+  data.backup_line:
+    url: https://web.archive.org/web/20200224201024id_/http://www.titanmec.com:80/index.php/project/download/id/678.html
+    retrieved: '2026-12-25'
+    notes: 'V1.2 pin table: DIN and FDIN data inputs, DO1 and DO2 data outputs; in normal mode the chip switches between the two inputs'
+  data.bitrate:
+    url: https://web.archive.org/web/20200224201024id_/http://www.titanmec.com:80/index.php/project/download/id/678.html
+    retrieved: '2026-12-25'
+    notes: "V1.2 features: '数据传输速率800KHz'"
 technical_notes:
   - TM1914A is the SOP-8 version; the listed prices are for TM1914A.
