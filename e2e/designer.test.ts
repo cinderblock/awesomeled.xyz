@@ -785,7 +785,7 @@ test.describe('System Designer: saving and sharing', () => {
     ]);
     expect(download.suggestedFilename()).toBe('led-system-parts.csv');
     const csv = readFileSync(await download.path(), 'utf8');
-    expect(csv.split('\r\n')[0]).toContain('Section,Category,Part');
+    expect(csv.split('\r\n')[0]).toContain('\uFEFFSection,Category,Part');
     expect(csv).toContain('Falcon F16V5');
     expect(csv).toContain('/controllers/falcon-f16v5');
 

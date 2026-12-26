@@ -15,6 +15,7 @@
  */
 
 import { formatPriceText } from '../currency';
+import { BYTE_ORDER_MARK } from '../export';
 import {
   costOf,
   type CatalogIndex,
@@ -575,7 +576,9 @@ export function bomToCsv(bom: Bom, options: BomExportOptions): string {
     l.priceNote,
     l.path ? options.origin + l.path : null,
   ]);
-  return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  return (
+    BYTE_ORDER_MARK + [header, ...rows].map((row) => row.map(csvCell).join(',') + '\r\n').join('')
+  );
 }
 
 /** Plain text for forums and chat */

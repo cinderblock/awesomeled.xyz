@@ -571,7 +571,7 @@ describe('BOM exports', () => {
     const csv = bomToCsv(a.bom, options);
     const rows = csv.trimEnd().split('\r\n');
     expect(rows[0]).toBe(
-      'Section,Category,Part,Detail,Qty,Unit,Unit price (USD),Unit price high (USD),Total (USD),Total high (USD),Price as published,Price note,Link'
+      '\uFEFFSection,Category,Part,Detail,Qty,Unit,Unit price (USD),Unit price high (USD),Total (USD),Total high (USD),Price as published,Price note,Link'
     );
     expect(rows).toHaveLength(a.bom.lines.length + 1);
     expect(rows[1]).toContain('Part,Pixels,RGB5,8 × 500,4000,,0.06,,240,,');

@@ -256,6 +256,7 @@
 
 ### 28. Exports: no BOM in the CSV, no licence in the zips
 
+- **Fixed:** 2026-12-26, with unit and browser tests. Every CSV (static files, table and parts-list downloads, and the zip) starts with a byte-order mark; both zips carry `LICENSE` and a `README.txt`, and the templates stay out. The "Reviewed" dates came right with #1.
 - **Severity / effort:** low / S
 - **Seen:** `/controllers.csv` is UTF-8 with no byte-order mark, so Excel mis-decodes "µ", "°", and "–". `database.yaml.zip` (603 files) includes the `_example.yaml` templates and has no LICENSE or README inside, though the data is ODbL and the JSON export does carry `license` and `source`. The exports' "Reviewed" column carries #1's wrong dates.
 - **Fix:** write a BOM, add `LICENSE` and a short `README` to both zips, and leave `_example.yaml` out.

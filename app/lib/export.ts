@@ -43,9 +43,16 @@ function csvCell(cell: string): string {
   return /[",\n\r]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
 }
 
-/** RFC 4180 CSV (quotes only where needed). */
+/**
+ * What a CSV file starts with. Without this byte-order mark Excel reads UTF-8
+ * as the system's old encoding, and "µ", "°", and "–" come out garbled.
+ */
+export const BYTE_ORDER_MARK = '\uFEFF';
+
+/** A CSV file: RFC 4180 (quotes only where needed), marked as UTF-8. */
 export function matrixToCSV(matrix: Matrix): string {
-  return [matrix.header, ...matrix.rows].map((row) => row.map(csvCell).join(',')).join('\n');
+  const lines = [matrix.header, ...matrix.rows].map((row) => row.map(csvCell).join(','));
+  return BYTE_ORDER_MARK + lines.join('\n');
 }
 
 // A TSV cell cannot contain a tab or newline; flatten them to spaces

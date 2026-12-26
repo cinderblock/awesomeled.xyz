@@ -490,6 +490,8 @@ test.describe('Share and export', () => {
 
   test('the static exports carry every field', async ({ request }) => {
     const csv = await (await request.get('/controllers.csv')).text();
+    // The byte-order mark Excel needs has to survive prerendering
+    expect(csv.charCodeAt(0)).toBe(0xfeff);
     expect(csv.split('\n')[0]).toContain('Interfaces');
 
     const json = await (await request.get('/controllers.json')).json();
