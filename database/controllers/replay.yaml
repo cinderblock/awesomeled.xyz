@@ -6,6 +6,7 @@ vendors:
     page: https://www.ebay.co.uk/itm/SmartShow-REPLAY-SDCard-Pixel-Player-2720-WS2812-SK6812-TMP2-FSEQ-PSEQ/274135104445
 notes: Replays Jinx and xLights files on 4 separate 680 pixel outputs
 inputs:
+  protocols: []
   standalone: true # plays FSEQ/PSEQ sequence files from SD card
 outputs:
   count: 4
@@ -54,6 +55,10 @@ software:
     - xLights
     - Jinx
 sources:
+  inputs.protocols:
+    url: https://smartshow.lighting/wp-content/uploads/2023/10/REPLAY.pdf
+    retrieved: '2026-12-25'
+    notes: "'a four output SD-Card Pixel Player'. Its only connections are power and the pixel outputs"
   status:
     url: https://smartshow.lighting/archive/
     retrieved: '2026-11-18'
