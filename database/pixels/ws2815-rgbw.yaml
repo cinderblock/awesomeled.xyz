@@ -12,6 +12,9 @@ data:
   protocol_basis: datasheet
   protocol_notes: GRBW order; backup input
   clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 32
+  backup_line: true
 datasheet:
   url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-rgbw-v1-1.0.pdf
   version: V1.3
@@ -82,3 +85,11 @@ sources:
     url: https://www.lcsc.com/datasheet/lcsc_datasheet_2406271507_Worldsemi-WS2815B-RGBW_C19188610.pdf
     retrieved: '2026-11-18'
     notes: WorldSemi WS2815B-RGBW V0.1 (Chinese). Product overview; '数据发送速度可达800Kbps'; T0H 220-380ns, T1H 580-840ns, RES >=280us; dual DIN1/DIN2 ('双路信号传输').
+  data.pixel_size_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.3 p5: 'Composition of 32bit data', 'Data transmit in order of GRBW, high bit data is first'; p1 'Data transmitting at speeds of up to 800Kbps'"
+  data.backup_line:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.3 p1: 'One additional signal line is added to realize double signal transmission'; p2 pin 2 'BIN Backup Control data signal input'"
