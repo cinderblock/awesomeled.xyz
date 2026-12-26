@@ -15,7 +15,7 @@ data:
   pixel_size_bits: 24
   backup_line: false
 datasheet:
-  url: https://media.ledyi.com/tm1903-datasheet_102d51ddfa211a8055eed209fab8fb5a4145d05f6a27dbc5880a3b8e7a2a3417.pdf # Titan Micro TM1903 V1.2 (English); LEDYi copy, not on titanmec.com
+  url: https://media.ledyi.com/tm1903-datasheet_102d51ddfa211a8055eed209fab8fb5a4145d05f6a27dbc5880a3b8e7a2a3417.pdf # Titan Micro TM1903 V1.2 (English); LEDYi copy. Titan's current V1.3 (Chinese) is served only with a titanmec.com Referer
   version: V1.2
   language: en
   mirror:
@@ -29,8 +29,10 @@ datasheet:
       notes: Same LEDYi copy, older upload path
   editions:
     - url: https://www.lcsc.com/datasheet/C5352786.pdf
+      version: V1.3
+      language: zh-CN
       host: distributor
-      notes: LCSC C5352786, Chinese V1.3 (adds the SOT23-8 package)
+      notes: LCSC C5352786 (adds the SOT23-8 package); the version Titan hosts today
     - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1903_V1.0.pdf
       version: V1.0
       language: zh-CN
@@ -77,5 +79,5 @@ sources:
     notes: 开关特性 table, OUT PWM output frequency 666 Hz typical
   data.protocol:
     url: https://www.lcsc.com/datasheet/C5352786.pdf
-    retrieved: '2026-11-18'
-    notes: 'Titan Micro TM1903 datasheet V1.3 (LCSC C5352786), 时序特性 + 功能说明: T0H 360 ns (max 410), T1H 720 ns (min 650), 1.25 us bit, reset 200-20000 us, 24 bits R G B MSB first. Same framing and timing as WS2811.'
+    retrieved: '2026-12-25'
+    notes: 'V1.3 timing and function sections: T0H 360 ns (max 410), T1H 720 ns (min 650), 1.25 us bit, 24 bits R G B, high bit first. The WS2811 frame, with one difference: the reset is 200-20000 us, so it has an upper limit too'
