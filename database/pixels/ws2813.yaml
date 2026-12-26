@@ -4,7 +4,7 @@ release_year: 2016
 creator: WorldSemi/Newstar
 notes: WS2812b update with Back Up Data Line
 color:
-  order: RGB
+  order: GRB
   channel_bits: 8
   pwm_frequency: 2kHz
   pwm_frequency_notes: 2kHz according to datasheet
@@ -92,6 +92,10 @@ sources:
     url: https://web.archive.org/web/20220216172054/http://newstar-ledstrip.com/product/20171208112004735.pdf
     retrieved: '2026-11-18'
     notes: WorldSemi WS2813 sheet hosted by Newstar (Wayback).
+  color.order:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-v6-1.0.pdf
+    retrieved: '2026-12-25'
+    notes: "WS2813B-V6 V1.1 p5: 'Data transmit in order of GRB, high bit data is first'. The original 2016 sheet (p6) says the same"
 spec_update_year: 2018
 technical_notes:
   - Backup/failover data line allows signal to continue if a pixel fails
