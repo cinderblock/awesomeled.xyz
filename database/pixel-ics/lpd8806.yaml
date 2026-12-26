@@ -1,6 +1,7 @@
 name: LPD8806
 release_year: 2011
-creator: Greeled Electronic
+vendors:
+  - Greeled Electronic
 notes: Fast refresh, fast PWM, 2 RGB pixels per IC, refresh any time
 color:
   channel_bits: 7
@@ -53,6 +54,10 @@ related:
       retrieved: '2026-11-18'
       notes: Intro and Features item 2. Maker wording is 'new generation' plus the LPD8803 pin-compatibility note
 sources:
+  vendors:
+    url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
+    retrieved: '2026-12-25'
+    notes: 'The English LPD8803/LPD8806 sheet is a 2012 re-typeset with the watermark "Greeled Electronic Ltd". Greeled says it was founded in 2010, after the original sheets (2008 and 2009), so it sells the parts and did not design them; no maker document names who did'
   data.channels:
     - url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
       retrieved: '2026-11-18'
