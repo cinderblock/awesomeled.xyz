@@ -9,6 +9,14 @@ data:
   protocol_notes: RGB order; may latch after as little as 8µs of low
   clocked: false
   channels: 3
+  bitrate: 800kHz
+  pixel_size_bits: 24
+datasheet:
+  url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf # UCS1904 (Chinese, distributor-branded); datasheet4u mirror, maker (szucs.cn) hosts no PDFs
+  language: zh-CN
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: Recommended maximum; 30V absolute maximum
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ucs1904
 physical:
@@ -16,10 +24,22 @@ physical:
     - SOP-8
 sources:
   creator:
-    url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
-    retrieved: '2026-11-18'
-    notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+    url: http://szucs.cn/page136
+    retrieved: '2026-12-25'
+    notes: 'The product table of Shenzhen Lianxinke Microelectronics (深圳联芯科微电子, www.szucs.cn) lists the current version, UCS1904S'
   data.protocol:
     url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
     retrieved: '2026-11-20'
     notes: 'UCS1904 datasheet, page 7: suggested controller timing of 0.4 us high for a 0 and 0.85 us for a 1 in a 1.25 us bit; page 6: a high time under 0.55 us is read as a 0, over 0.69 us as a 1; reset at least 24 us'
+  data.bitrate:
+    url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
+    retrieved: '2026-12-25'
+    notes: "Features: '数据传输频率 800K/秒'"
+  data.pixel_size_bits:
+    url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
+    retrieved: '2026-12-25'
+    notes: "'24bit 数据结构', sent in R, G, B order"
+  electrical.output_voltage:
+    url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
+    retrieved: '2026-12-25'
+    notes: "Recommended operating range: '输出端口耐压 Vout' 24 V; absolute maximum 30 V"
