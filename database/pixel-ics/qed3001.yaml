@@ -17,9 +17,12 @@ physical:
     - SOP-14
 sources:
   creator:
-    url: https://www.advateklighting.com/pixel-protocols/qed3001
-    retrieved: '2026-11-18'
-    notes: "'This pixel protocol was designed by QED Microelectronics Inc. in China'"
+    - url: https://web.archive.org/web/20190818093910/http://www.qedmicro.com:80/product.html
+      retrieved: '2026-12-25'
+      notes: "QED Micro (深圳市质能达微电子科技有限公司) lists 'QED3001点控ic，USB圣诞灯串'"
+    - url: https://www.advateklighting.com/pixel-protocols/qed3001
+      retrieved: '2026-11-18'
+      notes: "'This pixel protocol was designed by QED Microelectronics Inc. in China'"
   color.channel_bits:
     url: https://www.advateklighting.com/pixel-protocols/qed3001
     retrieved: 2026-11-18
