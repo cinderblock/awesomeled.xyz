@@ -1,5 +1,12 @@
 name: TC2811
-creator: Unknown
-notes: WS2811 Clone
+notes: No document for a plain TC2811 was found. Fuman Microelectronics sells a TC2811H, a single-wire RGB driver that may be the same part
 data:
   channels: 3
+sources:
+  notes:
+    - url: https://www.superchip.cn/front/productLeftOther?id=45&pid=5
+      retrieved: '2026-12-25'
+      notes: "Fuman (富满) LED lighting table: 'TC2811H. | SOP-8 | 24V | 12mA | 单线归零码 | RGB | 5-24V' (single-wire return-to-zero code)"
+    - url: http://www.ccx-tech.com/Product/13524.html
+      retrieved: '2026-12-25'
+      notes: "A distributor lists a Fuman TC2811N, '单线传输三通道LED驱动控制专用芯片' (single-wire three-channel LED driver)"
