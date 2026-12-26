@@ -13,16 +13,22 @@ data:
   protocol_notes: RGB order
   clocked: false
   channels: 3
+  bitrate: 800kHz
+  pixel_size_bits: 24
 datasheet:
-  url: https://www.chinaasic.com/websiteManage/product/20230523095347341.pdf # Sunmoon SM16703P, English V1.3
-  version: IBOBISV1.3
+  url: https://suntechlite.com/wp-content/uploads/2024/08/SM16703P-Specification-Sheet.pdf # Sunmoon SM16703P, full English datasheet with the maker's header and footer; Suntech Lite copy, Sunmoon's site has only the brief
+  version: IBZGZIV1.3
   language: en
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16703-a5131258.pdf
-    sha256: a5131258bba9da1200e2c6c4c6822ecd69055562c862cf2e1f8f8e01a3e0ae69
-    retrieved: '2026-11-28'
-    source: https://www.chinaasic.com/websiteManage/product/20230523095347341.pdf
+  sources:
+    - url: https://ipixelled.oss-cn-shenzhen.aliyuncs.com/Specification/IC/SM16703P-datasheet.pdf
+      host: community
+      notes: Same document with an iPixel footer
   editions:
+    - url: https://www.chinaasic.com/websiteManage/product/20230523095347341.pdf
+      version: IBOBISV1.3
+      language: en
+      host: manufacturer
+      notes: Sunmoon's one-page brief
     - url: https://www.chinaasic.com/websiteManage/product/20201228150516065.pdf
       version: IBZGIQV1.2
       language: zh-CN
@@ -62,6 +68,10 @@ sources:
       retrieved: '2026-12-10'
       notes: "Bare '16703': AUTUNEER's K-16000S listing (https://www.amazon.com/dp/B09PKDLHQG) reads 'Support Single wire IC: UCS1912, TM1803, TM1804, TM1809, TM1812, UCS2903, UCS2909, UCS2912, 8205,8206,16703, WS2811 etc', and the K-16000S manual gives the same chips with their prefixes: 'Supported chip models: UCS19**, UCS29**, TM18**, WS281*, SM1670*, GS8205, GS8206, ...'"
   data.protocol:
-    url: https://www.lcsc.com/datasheet/C155753.pdf
-    retrieved: '2026-11-18'
-    notes: 'Sunmoon SM16703P datasheet IAV1.1 (LCSC C155753), 概述 + 编码描述 tables: single-wire unipolar RZ, 800 kbps, T0H 0.3 us / T1H 0.9 us (+/-0.05 us), reset 80 us low, 24 bits RGB MSB first.'
+    url: https://suntechlite.com/wp-content/uploads/2024/08/SM16703P-Specification-Sheet.pdf
+    retrieved: '2026-12-25'
+    notes: 'IBZGZIV1.3, data communication protocol: single-wire unipolar RZ, 24 bits per chip (R, G, B, high bit first), T0H 0.3 us / T1H 0.9 us, reset at least 200 us. The 2014 edition (IAV1.1) gave an 80 us reset'
+  data.bitrate:
+    url: https://suntechlite.com/wp-content/uploads/2024/08/SM16703P-Specification-Sheet.pdf
+    retrieved: '2026-12-25'
+    notes: "IBZGZIV1.3 p1: 'Signal transmission speed: 800Kbps'"
