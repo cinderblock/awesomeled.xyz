@@ -1,11 +1,10 @@
 name: APA105
 release_year: 2015
-creator: Newstar LED Co.
+creator: APA Electronics
 manufacturers:
   - Newstar LED Co.
 notes: ws2812b/sk6812 with built-in capacitors
 color:
-  order: GRB
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
@@ -41,3 +40,10 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/apa105
     retrieved: '2026-11-18'
     notes: 'Advatek Lighting (pixel-controller maker, not the LED maker) protocol page, Specifications table: Data-Only, 8 bits, RGB, 800 kbps.'
+  creator:
+    - url: https://www.advateklighting.com/pixel-protocols/apa105
+      retrieved: '2026-12-25'
+      notes: "'This pixel protocol was designed by APA Electronic Co. in Taiwan'"
+    - url: https://www.enttec.com/pixel-protocols/APA105
+      retrieved: '2026-12-25'
+      notes: "'Manufacturer: APA Electronic (Shiji Optoelectronics)'"
