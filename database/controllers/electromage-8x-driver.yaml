@@ -12,6 +12,7 @@ notes: Up to 8 boards share one serial line (address set by cuttable jumpers).
 inputs:
   physical:
     Serial: TTL UART (Pixelblaze expander bus)
+  protocols: []
   standalone: false
 outputs:
   count: 8
@@ -61,6 +62,10 @@ software:
   works_with:
     - Pixelblaze
 sources:
+  inputs.protocols:
+    url: https://electromage.com/docs/output-expander
+    retrieved: '2026-12-25'
+    notes: "'The input serial protocol runs at 2Mbps': the maker's own format, over a UART"
   status:
     url: https://shop.electromage.com/products/pixelblaze-output-expander-serial-to-8x-ws2812-apa102-driver
     retrieved: '2026-11-18'
