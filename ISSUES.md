@@ -668,3 +668,21 @@ and which ones varies. 5 of 53 failed with 3 workers here; the same tests alone
 right after passed. CI shows one on most runs and passes it on a retry, both
 before and after Vite 7.3.8. It matters because local runs have no retries, so
 they read like a regression, and each one costs CI up to 90 seconds.
+
+## Commercial systems' exports carry placeholder text for prices
+
+- **Seen (2026-12-26):** in `/commercial-systems.csv` the "Per Pixel" column reads "Examples: ; Tier: pro-kit" or "Tier: full-experience", and the "From" column is empty for every row. The table on the page shows prices in both.
+- **Reproduce:** open `/commercial-systems.csv`, or `commercial-systems.csv` in `/database.csv.zip`.
+- **Why it matters:** someone comparing prices in a spreadsheet gets none, and text that means nothing to them.
+
+## Some movement stays when less motion is asked for
+
+- **Seen (2026-12-26):** with `prefers-reduced-motion: reduce`, the category tabs still slide down, popovers (a column's filter, for one) still slide in, and the category bar and the table's scrollbar still scroll smoothly. Each is short and happens once; the endless animations and page transitions do stop.
+- **Reproduce:** in the browser's dev tools, emulate reduced motion, open `/controllers`, and open a column's filter.
+- **Why it matters:** the setting is for people whom movement makes unwell; the site honors it only in part.
+
+## ESPArtStick's row in the designer doesn't say it needs a host board
+
+- **Seen (2026-12-26):** the entry links to a microcontroller board as its host, but its row in the designer's controller picker has no "needs …" line, and it is listed among the controllers that work on their own.
+- **Reproduce:** open `/designer`, choose a controller, and search for "espartstick".
+- **Why it matters:** if it does need the board, a design with it is missing a part; if it doesn't, the entry's link is wrong.
