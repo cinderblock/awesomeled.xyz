@@ -686,3 +686,9 @@ they read like a regression, and each one costs CI up to 90 seconds.
 - **Seen (2026-12-26):** the entry links to a microcontroller board as its host, but its row in the designer's controller picker has no "needs …" line, and it is listed among the controllers that work on their own.
 - **Reproduce:** open `/designer`, choose a controller, and search for "espartstick".
 - **Why it matters:** if it does need the board, a design with it is missing a part; if it doesn't, the entry's link is wrong.
+
+## The Tab-stop e2e test for /controllers often fails on a busy machine
+
+- **Seen (2026-12-26):** "every Tab stop on the way to the search box is visible: /controllers" times out waiting for `:focus`: after some Tab press nothing on the page has focus. It failed in 4 of 6 runs on a busy machine, before and after the small-fixes round. Tabbing through the built site in a quick script lost no focus.
+- **Reproduce:** `bunx playwright test --project=chromium --workers=1 --repeat-each=4 e2e/a11y.test.ts -g "Tab stop"` while the machine is busy.
+- **Why it matters:** either the test cries wolf, or someone who tabs slowly loses their place on the way to the search box.
