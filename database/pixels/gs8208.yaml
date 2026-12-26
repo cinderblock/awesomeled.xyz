@@ -21,6 +21,11 @@ datasheet:
   url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf # Genesis Systech V0.7; LED-Stübchen copy, no maker-hosted PDF found
   version: V0.7
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/gs8208-a362c54e.pdf
+    sha256: a362c54eaed2c538c04bd53b0dcfb21698b612870230b8f714231a5fa9ceb0a8
+    retrieved: '2026-12-26'
+    source: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
   editions:
     - url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
       version: V0.1

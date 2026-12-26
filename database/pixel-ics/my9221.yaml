@@ -28,6 +28,11 @@ datasheet:
       date: '2011-11'
       host: distributor
       notes: Seeed Studio (Grove LED Bar), older v1.0
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/my9221-f865b35b.pdf
+        sha256: f865b35b945b6f0e8edc9446264af7d6958d998202e8db1d06827ca61223df0b
+        retrieved: '2026-12-26'
+        source: https://files.seeedstudio.com/wiki/Grove-LED_Bar/res/MY9221_DS_1.0.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: V3.0 (2013); V1.0 (2011) said 17 V

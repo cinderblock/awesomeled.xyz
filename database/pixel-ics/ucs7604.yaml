@@ -18,6 +18,11 @@ datasheet:
   version: V1.1
   language: en
   date: '2023-06-02'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs7604-12bb70df.pdf
+    sha256: 12bb70df36b158ff935d4b69fd7f2a39ecbec1e32b8f07abfe678a22778e8ee1
+    retrieved: '2026-12-26'
+    source: https://www.led-stuebchen.de/download/UCS7604.pdf
   editions:
     - url: https://media.ledyi.com/ucs7604-datasheet_b23fb751045748a84575e3f972697b0280c0f06e4f1c223817c079dfe4eac3ae.pdf
       version: V1.0
@@ -25,6 +30,11 @@ datasheet:
       date: '2022-09-15'
       host: community
       notes: Rougher translation, whose pin section is headed SOP8; LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs7604-b23fb751.pdf
+        sha256: b23fb751045748a84575e3f972697b0280c0f06e4f1c223817c079dfe4eac3ae
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/ucs7604-datasheet_b23fb751045748a84575e3f972697b0280c0f06e4f1c223817c079dfe4eac3ae.pdf
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS7604-datasheet.pdf
           host: community

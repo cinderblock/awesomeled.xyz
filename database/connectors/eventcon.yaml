@@ -16,6 +16,11 @@ datasheet:
       language: en
       host: distributor
       notes: Techni-Lux (US distributor) copy, older Rev 10
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/connectors/eventcon-17ec65cc.pdf
+        sha256: 17ec65cc90c135e84bd663debb0be9930aee5a505c23f524b91bcf99c0a4b45b
+        retrieved: '2026-12-26'
+        source: https://www.techni-lux.com/files/documents/Ehrgeiz_eventCON_DB_E_Rev10-1.pdf
 dead_links:
   - url: https://ehrgeiz.glp.de/en/products/accessories/eventcon
     archive: https://web.archive.org/web/20250908124909/https://ehrgeiz.glp.de/en/products/accessories/eventcon

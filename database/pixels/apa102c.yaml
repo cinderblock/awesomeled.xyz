@@ -42,6 +42,11 @@ datasheet:
       language: en
       host: distributor
       notes: iPixel LED (Shiji Lighting) APA102C sheet, Adafruit copy (file named APA102.pdf)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/apa102c-3ce93e9a.pdf
+        sha256: 3ce93e9ab1cd8c382f16ef2b1fdf97fb7ce84781dbe241d11ee2af55d36d5671
+        retrieved: '2026-12-26'
+        source: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

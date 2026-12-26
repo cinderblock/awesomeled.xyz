@@ -33,10 +33,20 @@ datasheet:
       date: '2022-06-13'
       host: community
       notes: Same Ver 1.5 text and revision table with the maker's name and address removed from the pages; LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512h5l-a5129058.pdf
+        sha256: a512905841b00a8bcd820354724fecaf6ec33297ceade9a501d3ef15e591b5fe
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/ucs512h-datasheet_a512905841b00a8bcd820354724fecaf6ec33297ceade9a501d3ef15e591b5fe.pdf
     - url: https://www.superlightingled.com/PDF/SPEC/DMX-512-IC-UCS512H-Series-Datasheet.pdf
       language: en
       host: community
       notes: Same text re-branded with Superlighting's page footer, without the version marks and the revision table
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512h5l-784aa3a3.pdf
+        sha256: 784aa3a39e1349cab75bdb29606b765cb2907bf0a1c4c8269711cfc462ea6ed2
+        retrieved: '2026-12-26'
+        source: https://www.superlightingled.com/PDF/SPEC/DMX-512-IC-UCS512H-Series-Datasheet.pdf
 electrical:
   output_voltage: 28V
   output_voltage_notes: Absolute maximum 30V

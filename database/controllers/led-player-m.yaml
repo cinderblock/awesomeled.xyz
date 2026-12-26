@@ -59,10 +59,20 @@ datasheet:
       language: de
       host: distributor
       notes: ELV copy of the 2015 V1.0 manual
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/controllers/led-player-m-0bece8e3.pdf
+        sha256: 0bece8e3beffd866291c3e6b38da445d1a149d1fe6aaf9a49a6bc69aa6fff7a9
+        retrieved: '2026-12-26'
+        source: https://media.elv.com/file/121060_led_player_um.pdf
     - url: https://www.led-genial.de/mediafiles//Sonstiges/ENG_LED_Player_M.pdf
       language: en
       host: manufacturer
       notes: English manual
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/controllers/led-player-m-a3bdd430.pdf
+        sha256: a3bdd430b0370ffa9ef2ee62086457b283be69e11ed894e4de48def8b4118b93
+        retrieved: '2026-12-26'
+        source: https://www.led-genial.de/mediafiles//Sonstiges/ENG_LED_Player_M.pdf
 images:
   - file: led-player-m.webp
     source: https://web.archive.org/web/20230603144022/https://www.led-genial.de/LED-Player-M-fuer-Stripes-und-Panels-bis-2048-LEDs

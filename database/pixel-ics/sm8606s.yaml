@@ -32,11 +32,21 @@ datasheet:
       language: zh-CN
       host: manufacturer
       notes: SM8606S brief, Chinese edition ZIZZWZAV1.0
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm8606s-86b9adcd.pdf
+        sha256: 86b9adcde224996b98d73ed07abbde104ac58295c3bd434bb95637a6e0a4267f
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/202504251340512564.pdf
     - url: https://www.chinaasic.com/websiteManage/product/20260527142127345.pdf
       version: ZIZZWZAV1.0
       language: en
       host: manufacturer
       notes: SM8606SC brief, English ZIZZWZAV1.0 (same feature list and pinout)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm8606s-76ca3f39.pdf
+        sha256: 76ca3f39d91a504c0b439d9710412a7a6efbc1139644249d30afd600fd0a3d4c
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20260527142127345.pdf
 electrical:
   output_voltage: 30V
   output_voltage_notes: OUT withstand voltage from Sunmoon's product table; the brief gives no output rating. Advatek lists a 5-24V output pixel voltage

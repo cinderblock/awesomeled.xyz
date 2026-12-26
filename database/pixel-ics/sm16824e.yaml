@@ -31,11 +31,21 @@ datasheet:
       language: zh-CN
       host: distributor
       notes: Full SM16824E datasheet, with ratings, timing, and the frame
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16824e-5ad48ddf.pdf
+        sha256: 5ad48ddf60b703b47022ef5c30065c95920ba4fb43edf00d43449de095a2b033
+        retrieved: '2026-12-26'
+        source: https://www.linkage.cn/uploads/allimg/20231204/2-2312041HP44W.pdf
     - url: https://www.chinaasic.com/websiteManage/product/20201228163204065.pdf
       version: IBZOZOV1.2
       language: zh-CN
       host: manufacturer
       notes: Chinese edition, IBZOZOV1.2
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16824e-55842cb5.pdf
+        sha256: 55842cb5fb3f19ab6a0cf5a4a41c8010c3fba72e68ddffbef7f31f44be7d5ad1
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20201228163204065.pdf
 electrical:
   output_voltage: 26V
   supply_voltage: 5-24V

@@ -31,15 +31,30 @@ datasheet:
       language: en
       host: community
       notes: LEDYi copy of the full SM16704PB datasheet IBIBZIV1.3 (ratings, timing, frame format)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16704-fb13e04b.pdf
+        sha256: fb13e04bd42e6f9d55dcb41d3e7477d1b22a1707f66531bd79de5accb6a275cd
+        retrieved: '2026-12-26'
+        source: https://www.ledyilighting.com/wp-content/uploads/2025/02/SM16704PB-datasheet.pdf
     - url: https://www.chinaasic.com/websiteManage/product/20201228161625065.pdf
       version: IBIBIBV1.2
       language: zh-CN
       host: manufacturer
       notes: SM16704PB brief, Chinese edition
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16704-f86f39e3.pdf
+        sha256: f86f39e3e836836b5e40aff0e9e5c29ad5d5d4ae4fae8350e4b76bf634963dd8
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20201228161625065.pdf
     - url: https://www.superlightingled.com/PDF/sm16704-datasheet-en.pdf
       language: en
       host: community
       notes: Older 'SM16704' datasheet without suffix (Greeled Electronic watermark), Superlighting LED copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16704-3aac077a.pdf
+        sha256: 3aac077a6b0dbb1a1b169237bd5fe192031ad9dbb02f824637bc26e0b250c3b2
+        retrieved: '2026-12-26'
+        source: https://www.superlightingled.com/PDF/sm16704-datasheet-en.pdf
 electrical:
   output_voltage: 26V
   output_voltage_notes: OUT R/G/B/W port withstand voltage; the older SM16704 datasheet lists 30V as the absolute maximum

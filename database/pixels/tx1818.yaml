@@ -37,6 +37,11 @@ datasheet:
       date: '2023-03-27'
       host: distributor
       notes: TX1818HLJ-F01 (3535) specification A2, same driver figures, no FDIN pin (LCSC C784557, viewer https://www.lcsc.com/datasheet/C784557.pdf)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/tx1818-9e4e4990.pdf
+        sha256: 9e4e499061dee16fe15bce6a8c826836a5d3c7cefd3b6f3a64151e9c6c97ed37
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/ccf6c4ce438971261bcd22da2dbd0270.pdf
 electrical:
   supply_voltage: 12V
   supply_voltage_notes: 'Supply 10.8-13.2 V (absolute maximum 14 V)'

@@ -38,6 +38,11 @@ datasheet:
       date: '2021-05-18'
       host: distributor
       notes: Earlier OPSCO sheet SK5812-007 (5.4x5.0x1.6mm outline, other pin numbering), in Chinese only, on LCSC's Chinese site
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk5812-991957c2.pdf
+        sha256: 991957c2270d523630390a01dae73bfba13c8026b3be6f7f338f4ecaf988d53b
+        retrieved: '2026-12-26'
+        source: https://atta.szlcsc.com/upload/public/pdf/source/20230330/BF1731CFC02D2E95344B0A4A1200DAF3.pdf
     - url: https://datasheet.lcsc.com/datasheet/pdf/6fa33ddb056b06cb26d474319a08d2ec.pdf
       version: Rev B/0
       language:
@@ -46,6 +51,11 @@ datasheet:
       date: '2024-03-07'
       host: distributor
       notes: SK5812D-001, the version with a diffused (fog) lens, on LCSC (C7423116)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk5812-ef8b1c43.pdf
+        sha256: ef8b1c43e1a9dc2ebea2ad1a1d76f771ff3ffbe7e25bc4db4d14e371c63a5711
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/6fa33ddb056b06cb26d474319a08d2ec.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 3.7-5.5V

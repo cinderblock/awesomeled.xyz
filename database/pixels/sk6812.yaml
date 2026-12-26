@@ -38,6 +38,11 @@ datasheet:
       date: '2015-07-08'
       host: distributor
       notes: rev 02 (older)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6812-612d5b77.pdf
+        sha256: 612d5b7704f0498bf10db1ddd07b7d68254de85e7bbeca01c6f47e629d07b1f0
+        retrieved: '2026-12-26'
+        source: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
 electrical:
   led_voltage: 5V
   led_voltage_notes: The 26V in rev 02 is what the R/G/B outputs withstand (VDS max); the built-in LEDs share the 5V supply

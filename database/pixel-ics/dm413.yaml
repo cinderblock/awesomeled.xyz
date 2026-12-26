@@ -34,6 +34,11 @@ datasheet:
       date: '2008-09-23'
       host: manufacturer
       notes: Previous version, Wayback copy; gives a 4.5-5.5 V supply range where A.003 gives 3.3-5.5 V
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/dm413-498f927e.pdf
+        sha256: 498f927e69156c2b8cdef1c3cbcc5d6405bf1d82229be5d0c2983a200227c5ed
+        retrieved: '2026-12-26'
+        source: https://web.archive.org/web/20081031090710id_/http://www.siti.com.tw:80/product/spec/LED/SP-DM413-A.002.pdf
 electrical:
   output_voltage: 17V
   output_voltage_notes: 'Driver-off maximum; 1-10 V across the output while driving'

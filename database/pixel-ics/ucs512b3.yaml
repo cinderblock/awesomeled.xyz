@@ -28,12 +28,22 @@ datasheet:
       language: en
       host: community
       notes: Same translated UCS512B3 text and letterhead without the maker's address block and page footers; LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512b3-8c7b1378.pdf
+        sha256: 8c7b137827d5ad9fe6e7dcca8d318bd9acb6f06bc4fb98c674334cbd3ce2bc92
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/ucs512b3-datasheet_8c7b137827d5ad9fe6e7dcca8d318bd9acb6f06bc4fb98c674334cbd3ce2bc92.pdf
     - url: https://media.ledyi.com/ucs512b-datasheet_d3027bf8ccef6f06edc736bf690f6939f39e2a8707101b5e40ef2d278d3b9787.pdf
       version: V1.2
       language: en
       date: '2020-04-11'
       host: community
       notes: Same translated UCS512B3 text with the maker's address block, and the only copy with a changelog ("Parameter correction"); filed by LEDYi under the name UCS512B
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512b3-d3027bf8.pdf
+        sha256: d3027bf8ccef6f06edc736bf690f6939f39e2a8707101b5e40ef2d278d3b9787
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/ucs512b-datasheet_d3027bf8ccef6f06edc736bf690f6939f39e2a8707101b5e40ef2d278d3b9787.pdf
 dead_links:
   - url: https://www.advateklights.com/knowledge-base/ucs512B
     checked: '2026-11-18'

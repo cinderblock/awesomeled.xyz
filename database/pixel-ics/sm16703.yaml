@@ -34,11 +34,21 @@ datasheet:
       language: en
       host: manufacturer
       notes: Sunmoon's one-page brief
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16703-a5131258.pdf
+        sha256: a5131258bba9da1200e2c6c4c6822ecd69055562c862cf2e1f8f8e01a3e0ae69
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20230523095347341.pdf
     - url: https://www.chinaasic.com/websiteManage/product/20201228150516065.pdf
       version: IBZGIQV1.2
       language: zh-CN
       host: manufacturer
       notes: Chinese edition, V1.2
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16703-c3662b04.pdf
+        sha256: c3662b04d9535ac2fc617d337fc3bf8d927606e8ed23af48a3694184d0379749
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20201228150516065.pdf
 other_links:
   - https://www.advateklighting.com/pixel-protocols/sm16703
 physical:

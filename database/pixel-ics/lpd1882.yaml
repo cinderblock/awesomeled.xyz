@@ -31,6 +31,11 @@ datasheet:
     - url: https://datasheet4u.com/pdf/905215/LPD1882.pdf
       host: community
       notes: Text-only edition (4 pages) headed 深圳市英盛美半导体技术有限公司, the company named beside ColorWay in the led2000.com footer; same wording and values, no figures
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/lpd1882-d68750c1.pdf
+        sha256: d68750c1d3e577552d1bf03694df3fe11982af114a30322704aa4883c5ae0bab
+        retrieved: '2026-12-26'
+        source: https://datasheet4u.com/pdf/905215/LPD1882.pdf
 electrical:
   output_voltage: 40V
   supply_voltage: 4.5-5.5V

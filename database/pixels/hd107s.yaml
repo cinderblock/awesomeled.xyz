@@ -47,6 +47,11 @@ datasheet:
       language: en
       host: manufacturer
       notes: Newstar's NS107S spec, from the IC's developer (Wayback; the newstar-ledstrip.com file now returns 404)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/hd107s-1ecc5666.pdf
+        sha256: 1ecc566613b957910e01c0910f89f710d990423353c25cfd43a4c5d54c55bac7
+        retrieved: '2026-12-26'
+        source: https://web.archive.org/web/20220216171258id_/http://www.newstar-ledstrip.com/product/20190710114547839.pdf
   discrepancies:
     - Newstar's NS107S spec gives a 30 MHz oscillator frequency; Rose Lighting's HD107S spec (V1.0.1) gives 40 MHz. Otherwise the two specs are the same text.
 electrical:

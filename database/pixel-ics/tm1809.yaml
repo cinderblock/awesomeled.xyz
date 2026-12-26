@@ -31,6 +31,11 @@ datasheet:
       language: en
       host: community
       notes: LEDYi copy of an older English edition (24 V outputs, where V1.6 gives 30 V)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1809-f3014d56.pdf
+        sha256: f3014d562e6c15bbfb9fbe63d2e00fab9ebc2d95b20ad5aab5e3d946628b1d2d
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/tm1809-datasheet_f3014d562e6c15bbfb9fbe63d2e00fab9ebc2d95b20ad5aab5e3d946628b1d2d.pdf
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1809-datasheet.pdf
           host: community

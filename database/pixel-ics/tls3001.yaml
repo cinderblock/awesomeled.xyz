@@ -32,6 +32,11 @@ datasheet:
       language: zh-CN
       host: community
       notes: Chinese V2.0, includes the protocol section missing from the English V2.2
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tls3001-a8dee8ba.pdf
+        sha256: a8dee8bae71d57bea8467f800c97e1b0da057408c379e1010a6231cbe168a2e6
+        retrieved: '2026-12-26'
+        source: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.0_chinese.pdf
   discrepancies:
     - The V2.2 datasheet (https://datasheet4u.com/datasheet-pdf/TERALANESEMICONDUCTOR/TLS3001/pdf.php?id=905218) specifies 8-bit PWM; Advatek's protocol overview says 12-bit (recorded in color.channel_bits).
 dead_links:

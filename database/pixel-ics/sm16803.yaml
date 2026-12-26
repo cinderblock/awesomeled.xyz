@@ -29,16 +29,31 @@ datasheet:
       language: zh-CN
       host: distributor
       notes: Full SM16803PB datasheet, with ratings, timing, and the frame
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16803-36a854f2.pdf
+        sha256: 36a854f2aa7eeec9d6017960fe6cd175f18cd212fedbb0bfb4755f6c443238b7
+        retrieved: '2026-12-26'
+        source: https://www.linkage.cn/uploads/allimg/20231204/2-2312041H124924.pdf
     - url: https://www.chinaasic.com/websiteManage/product/20201228162956065.pdf
       version: IBSZZOV1.0
       language: zh-CN
       host: manufacturer
       notes: SM16803PB brief, Chinese edition
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16803-644f9369.pdf
+        sha256: 644f93693981cd64457fb906090e6cb940763ef6924bfc8f48208638a473de98
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20201228162956065.pdf
     - url: https://www.chinaasic.com/websiteManage/product/202503271124042564.pdf
       version: IBSZZAV1.0
       language: zh-CN
       host: manufacturer
       notes: SM16803PH brief (2025, Chinese)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16803-7118751d.pdf
+        sha256: 7118751da4446ff581c4b1ace5fec7e52d402217264f85791c7f1cf6f88f1132
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/202503271124042564.pdf
 electrical:
   output_voltage: 26V
   supply_voltage: 5V

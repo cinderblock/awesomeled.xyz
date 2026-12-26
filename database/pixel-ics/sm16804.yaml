@@ -29,16 +29,31 @@ datasheet:
       language: en
       host: community
       notes: Full SM16804PB datasheet IBSZZIV1.1 (ratings, timing, frame format), copy watermarked by JIAANDA, an LED strip maker
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16804-a66e8747.pdf
+        sha256: a66e87479500cf09e7c935d5b01891f4048fd554e56f362c2a2b7b11fe1ee6c3
+        retrieved: '2026-12-26'
+        source: http://www.jad-leds.com/web/userfiles/download/SM16804PB-Datasheet.pdf
     - url: https://www.chinaasic.com/websiteManage/product/20201228163028065.pdf
       version: IBSZZOV1.0
       language: zh-CN
       host: manufacturer
       notes: SM16804PB brief, Chinese edition
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16804-5fa59b81.pdf
+        sha256: 5fa59b81c74ab2a4038b0accc7c9914e2e0f35f6b62600945ef32d0bd159df20
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20201228163028065.pdf
     - url: https://www.chinaasic.com/websiteManage/product/20230523114051341.pdf
       version: IBSZZIV1.1
       language: en
       host: manufacturer
       notes: SM16804EB (ESOP8) brief, English
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16804-1da4f2a9.pdf
+        sha256: 1da4f2a9db3f3f75de166fe4e9e909d890c2265f7bdcafc74049b9c20dd618fb
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20230523114051341.pdf
 electrical:
   output_voltage: 26V
   supply_voltage: 5V

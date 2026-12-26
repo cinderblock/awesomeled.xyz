@@ -34,6 +34,11 @@ datasheet:
       date: '2023-03-24'
       host: community
       notes: Superlighting LED copy, older revision
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2805-7e4052e1.pdf
+        sha256: 7e4052e17c76be2a3a9e17b49d86a9e30fd244666f821d4110545aa031a778c2
+        retrieved: '2026-12-26'
+        source: https://www.superlightingled.com/PDF/WS2805-IC-Specification.pdf
 price:
   - qty: 5
     price: 0.1592

@@ -41,6 +41,11 @@ datasheet:
       date: '2017-05-23'
       host: distributor
       notes: Wayback copy of the Newstar-hosted datasheet this entry used to link
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2815-11f883c6.pdf
+        sha256: 11f883c6093e607c8c0c8270da51c730dc1326500488116bad2e5a6832d704e1
+        retrieved: '2026-12-26'
+        source: https://web.archive.org/web/20210226215913id_/http://www.newstar-ledstrip.com/product/20180125101420006.pdf
   discrepancies:
     - GPIO min spec of 0.7*VDD (8.4V) is incorrect - actual threshold is 3.5V based on internal 5V Vdd
 electrical:

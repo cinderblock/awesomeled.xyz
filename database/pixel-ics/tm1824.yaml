@@ -30,6 +30,11 @@ datasheet:
       language: zh-CN
       host: distributor
       notes: LCSC C19192204 (same content as V1.1)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1824-91bd9bd5.pdf
+        sha256: 91bd9bd5935bcc929da32254ea487b060441dbe39cf610c401c7ff258e901cce
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/79f55d5adf81dcd2255a2f21219065a3.pdf
 electrical:
   output_voltage: 32V
   output_voltage_notes: OUT port rating; recommended off-state maximum 24 V

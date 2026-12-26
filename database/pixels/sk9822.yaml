@@ -38,6 +38,11 @@ datasheet:
       date: '2016-03-18'
       host: distributor
       notes: Opsco SK9822 rev 01 (2016-03-18), Pololu copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk9822-11102939.pdf
+        sha256: 11102939163c347649955cfd402e8c52249e14e3326b012fbb0bc2e70655dae4
+        retrieved: '2026-12-26'
+        source: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
   third_party_testing: https://cpldcpu.com/2016/12/13/sk9822-a-clone-of-the-apa102/
 electrical:
   led_voltage: 5V

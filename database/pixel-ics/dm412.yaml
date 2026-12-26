@@ -35,6 +35,11 @@ datasheet:
       date: '2007-08-27'
       host: manufacturer
       notes: Silicon Touch's version A.003 (2007-08-27), Wayback copy; same figures, A.004 adds the DIE option and pad layout
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/dm412-4151d5a3.pdf
+        sha256: 4151d5a3d9a54f9853162de2e7d82a97a6836a90461510d6a679a88a67cb05a0
+        retrieved: '2026-12-26'
+        source: https://web.archive.org/web/20250602135647id_/http://www.siti.com.tw/product/spec/LED/SP-DM412-A.003.pdf
       sources:
         - url: https://datasheet4u.com/pdf/664190/DM412.pdf
           host: community

@@ -29,6 +29,11 @@ datasheet:
       language: en
       host: community
       notes: English translation, LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1934-d2e29278.pdf
+        sha256: d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1934-datasheet.pdf
           host: community

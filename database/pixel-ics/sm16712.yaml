@@ -24,6 +24,11 @@ datasheet:
       language: zh-CN
       host: manufacturer
       notes: Chinese edition
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16712-0aa245ab.pdf
+        sha256: 0aa245ab6e0f01e13ab6d2a950776d141c1a50a43f1bb19f84ed95236bba70e8
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20201228162914065.pdf
 other_links:
   - https://www.advateklighting.com/pixel-protocols/sm16712
 physical:

@@ -32,6 +32,11 @@ datasheet:
       language: en
       host: community
       notes: English translation, LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1814-a8ad5099.pdf
+        sha256: a8ad5099affe04e7811eee2d501bcf080e4ec31da314d2e45d6239c601585b72
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/tm1814-datasheet_a8ad5099affe04e7811eee2d501bcf080e4ec31da314d2e45d6239c601585b72.pdf
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1814-datasheet.pdf
           host: community

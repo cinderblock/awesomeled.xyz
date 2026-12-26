@@ -38,6 +38,11 @@ datasheet:
       language: en
       host: manufacturer
       notes: Legacy Rev C System Reference Manual from the board's design repository
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/microboards/beaglebone-black-57be93ee.pdf
+        sha256: 57be93ee222ec7cb44e070f699b337e24905d4dd68f8831a0cdcb769f252f9bb
+        retrieved: '2026-12-26'
+        source: https://raw.githubusercontent.com/beagleboard/beaglebone-black/master/docs/OLD_BBB_SRM.pdf
 images:
   - file: beaglebone-black.webp
     source: https://commons.wikimedia.org/wiki/File:Beaglebone_Black_-_Top_(14491195107).jpg

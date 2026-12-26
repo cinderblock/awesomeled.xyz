@@ -29,6 +29,11 @@ datasheet:
       date: '2015-10-10'
       host: distributor
       notes: Wayback copy of Newstar's SK6822 spec (newstar-ledstrip.com now 404s)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6822-965378d6.pdf
+        sha256: 965378d64f7a149fc946e9cb9a6bf150354810de6f96b7157139b289b5cd78b7
+        retrieved: '2026-12-26'
+        source: https://web.archive.org/web/20210226221632id_/http://newstar-ledstrip.com/product/20180411113844377.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

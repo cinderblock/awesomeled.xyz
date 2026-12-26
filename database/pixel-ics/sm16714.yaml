@@ -31,21 +31,41 @@ datasheet:
       language: zh-CN
       host: distributor
       notes: Full SM16714PHT datasheet, with ratings, timing, and the frame
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16714-b9bc4b34.pdf
+        sha256: b9bc4b3484dbe67de673097bf794897374cd819199d18e817671e9b9bd17a4da
+        retrieved: '2026-12-26'
+        source: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G211552.pdf
     - url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G139305.pdf
       version: IBGSIBV1.1
       language: zh-CN
       host: distributor
       notes: Full datasheet of the older SM16714P
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16714-839e2447.pdf
+        sha256: 839e244708b927ff70dc5261567ac357214e7f659de10900ce23717005da8feb
+        retrieved: '2026-12-26'
+        source: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G139305.pdf
     - url: https://www.chinaasic.com/websiteManage/product/202504021552382564.pdf
       version: IBGSZZV1.0
       language: zh-CN
       host: manufacturer
       notes: SM16714PHT brief, Chinese edition
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16714-5f240a61.pdf
+        sha256: 5f240a6199fefddf3e91906eb97e7b64971bf52c119073ec5585077b80ed2728
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/202504021552382564.pdf
     - url: https://www.chinaasic.com/websiteManage/product/202504021623312564.pdf
       version: IBGSZAV1.0
       language: en
       host: manufacturer
       notes: SM16714TH (SOT23-8) brief, English V1.0
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16714-2f5ba51a.pdf
+        sha256: 2f5ba51a23b73f4bc1257a4ab75043cc67bedd2e6cc38a7693d77c057c85cfd2
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/202504021623312564.pdf
 electrical:
   output_voltage: 26V
   output_voltage_notes: Port withstand voltage of the current SM16714PHT and SM16714TH. The older SM16714P takes only 15V
