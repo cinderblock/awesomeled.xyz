@@ -162,6 +162,7 @@
 
 ### 16. The GitHub Pages backup has no CSS or JavaScript
 
+- **Fixed:** 2026-12-25. CI builds that copy with `SITE_BASE=/awesomeled.xyz/`, and `bun run test:backup` fails if any page names an address outside the folder or one that doesn't exist. Links with and without a trailing slash both work there. The site is still built twice per CI run, but no longer in a job of its own (#21).
 - **Severity / effort:** medium / S
 - **Seen:** `https://cinderblock.github.io/list.awesomeled.xyz/` returns 200, but its HTML asks for `/assets/root-….css` and `/assets/manifest-….js` at the domain root, which is 404 there (the files are under `/list.awesomeled.xyz/assets/`).
 - **Why it matters:** README calls this deploy the backup; if Cloudflare Pages were down, the backup would be an unstyled page with dead links.

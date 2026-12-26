@@ -33,13 +33,17 @@ One stage at a time, in this order: five at once used up the weekly limit on 202
 3. [x] Stream follow-ups, live 2026-12-25; Gemini copy review applied, with power drawn in its own color on the diagram: data doubts 1–9 ([data-doubts.md](data-doubts.md)), missing parts ([missing-parts.md](missing-parts.md)), datasheet editions 4–7 ([assets.md](assets.md)), and supplies, fuses, and wire on the System overview diagram ([designer.md](designer.md))
        Pushed 2026-12-25 (`076ab0b6..21c82c61`, CI green). The bot's 115 datasheet copies (PR #7) checked by hash, source, and part, and merged as `c90e4c32`; of the 21 editions it could not fetch, PRs #8 to #10 brought 11 (checked the same way); 10 are left, retried on each database push.
 
+## Third round (Cameron, 2026-12-25: "great. keep going")
+
+1. [x] #16, the GitHub Pages backup: a build of its own, with its own browser tests
+2. [ ] **(current)** Small audit findings that need no decision: #11 reduced motion, #13 controller order, #14 filter finder, #27 `color-scheme`, #28 exports, #29 empty search, #30 fact labels, #33 touch targets, #35 unknown filter fields, #37 names, #39 image sizes
+
 ## Open questions for the user
 
 1. Contributor names for the About page ([spreadsheet-parity.md](spreadsheet-parity.md)).
 2. Borderline image calls ([assets.md](assets.md), question 2).
 3. HD108 color order: Rose Lighting's sheet says RGB, Newstar's says GRB. The entry keeps RGB and notes the conflict; only a test on a real strip settles it.
 4. Delete the 83 stored datasheet files (57.6 MB) that no entry references? Recommendation: leave them; storage is 67% full.
-5. Which of the remaining audit findings to fix next ([site-audit.md](site-audit.md)). Recommendation: #16, the unstyled GitHub Pages backup, which also settles its 404s on old slash links.
 
 Freezing the Google Sheet is Cameron's to do (recommended; steps in [spreadsheet-parity.md](spreadsheet-parity.md)).
 
@@ -50,7 +54,7 @@ Freezing the Google Sheet is Cameron's to do (recommended; steps in [spreadsheet
 - Browser tests on the Linux build host: Playwright 1.58 refuses its Ubuntu release ("does not support chromium-headless-shell on ubuntu26.04-x64"). Set `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`. Three dev servers with five workers each timed out 14 of 163 tests; the same 14 passed with one server and three workers.
 - Playwright on the build host deletes browser versions other projects don't use from its shared cache. Set `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` there and run `bunx playwright install --only-shell chromium` if it is empty.
 - The WS2816A V1-B and V2-B differ by one header bit, so strictly they are two protocols. They share one file with a warning in its notes; split it if a controller ever lists them apart.
-- Since stage 1, pages answer without a trailing slash (`/pixels`), and `/pixels/` redirects to it. The GitHub Pages backup has no such redirect, so old slash links get a 404 there; settle that with audit #16.
+- Since stage 1, pages answer without a trailing slash (`/pixels`), and `/pixels/` redirects to it. The GitHub Pages backup answers both forms.
 - `.claude/skills/deploy/check-deploy.ts` has no `.env.local` on the development machine, so Cloudflare Pages build status can't be read here; deploys are confirmed by the GitHub Actions run and by probing https://awesomeled.xyz.
 
 ## Things not to do
