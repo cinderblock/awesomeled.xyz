@@ -81,9 +81,9 @@ sources:
     retrieved: '2026-11-18'
     notes: 'LCSC packages: TX1818BJJ-F01 SMD5050-6P, TX1818CWCJ-F01 SMD5050-4P (C27636975), TX1818HLJ-F01, TX1818HXJ-F01 (C784558) and TX1818GLJ-F01 (C7495085) SMD3535-6P'
   data.protocol:
-    url: https://www.lcsc.com/datasheet/C784552.pdf
-    retrieved: '2026-11-18'
-    notes: Unipolar return-to-zero code, '数据传输频率可达800Kbps'; T0H 0.3 us, T1H 0.9 us, T0L 0.9 us, T1L 0.3 us (+/-0.05 us), reset 80 us or more; 24 bits per pixel, MSB first. Same framing and timing as the WS2812.
+    url: https://datasheet.lcsc.com/datasheet/pdf/b153efab9bc27ebcdabd89857c3357d8.pdf
+    retrieved: '2026-12-25'
+    notes: "Unipolar return-to-zero code, '数据传输频率可达800Kbps'; T0H 0.3 us, T1H 0.9 us, T0L 0.9 us, T1L 0.3 us (+/-0.05 us), reset 80 us or more; 24 bits per pixel, high bit first. The WS2812 frame and pulse widths; its 0.3 us low after a 1 is shorter than current WorldSemi sheets allow (0.58 us or more)"
 technical_notes:
   - "The TX1818HLJ-F01 datasheet adds power-on and power-down reset: '上电不亮灯' (LEDs stay off at power-up)"
   - 'TCWIN recommends a 33 ohm resistor in series with the supply pin, a 330 ohm resistor on the data input and a 0.1 uF decoupling capacitor per LED'
