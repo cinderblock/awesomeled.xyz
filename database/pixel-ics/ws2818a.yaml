@@ -11,7 +11,7 @@ color:
 data:
   protocol: ws2811
   protocol_basis: datasheet
-  protocol_notes: Backup input
+  protocol_notes: RGB order; backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -99,3 +99,7 @@ sources:
     url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
     retrieved: '2026-11-18'
     notes: "'Single-line Return-to-Zero communication protocol', 24 bits per chip, 800Kbps; T0H 220-380ns, T1H 580ns-1.6us, T0L 580ns-1.6us, T1L 220-420ns, reset over 280us"
+  data.protocol_notes:
+    url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.0: 'Data transmit in order of RGB, high bit data is first'"
