@@ -7,9 +7,11 @@ color:
 data:
   protocol: ws2805
   protocol_basis: datasheet
-  protocol_notes: Backup input
+  protocol_notes: R, G, B, W1, W2 order; backup input
   clocked: false
   channels: 5
+  bitrate: 800kHz
+  pixel_size_bits: 40
   backup_line: true
 datasheet:
   url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf # Worldsemi V1.3
@@ -56,3 +58,11 @@ sources:
     url: https://www.lcsc.com/datasheet/C5446697.pdf
     retrieved: '2026-11-18'
     notes: WorldSemi WS2805 datasheet
+  data.pixel_size_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.6 p5: '40 bit Data Structure', 'Data transmit in order of RGBW1W2, high bit data at first'"
+  data.bitrate:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.6 p1: 'Data transmission speed can reach up to 800 Kbps'"
