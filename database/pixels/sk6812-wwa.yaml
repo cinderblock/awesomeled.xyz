@@ -51,7 +51,7 @@ datasheet:
       notes: SKC6812WWA rev A/0 (2021-09-09), Chinese
 electrical:
   led_voltage: 5V
-  led_voltage_notes: Datasheet claims "26V Vds, Max" but LEDs are built-in and share power with 5V VDD
+  led_voltage_notes: The 26V in rev 01 is what the outputs withstand (VDS max); the built-in LEDs share the 5V supply
   supply_voltage: 5.2V
   supply_voltage_notes: Datasheet typical; VDD range 3.5-5.5V (rev 01), 3.7-5.5V (rev 03)
   gpio:
@@ -103,6 +103,10 @@ sources:
     url: https://cdn-shop.adafruit.com/product-files/6509/P6509+SK6812WWA+LED+datasheet.pdf
     retrieved: '2026-11-18'
     notes: Section 8, FPWM 1.2kHz typical
+  electrical.led_voltage:
+    url: https://cdn-shop.adafruit.com/product-files/6509/P6509+SK6812WWA+LED+datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "Rev 01 p4: 'R/G/B port pressure VDS,MAX' 26 V. Rev 03 doesn't print it"
   electrical.channel_current:
     url: https://ge.voron.ua/files/pdf/Addressed_LEDs/SK6812_WWA/SK6812WWA%20LED%20Datasheet.pdf
     retrieved: '2026-11-18'
