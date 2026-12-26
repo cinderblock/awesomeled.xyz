@@ -1,13 +1,14 @@
 name: UCS1909
 status: active
 creator: Lianxinke Microelectronics
-notes: Nine outputs driving three RGB groups over the UCS1903 protocol; the current UCS1909BS selects 6 or 9 outputs
+notes: Nine outputs driving three RGB groups, or six driving two, chosen with the SET pin
 aliases:
+  - UCS1909B
   - UCS1909BS
 color:
   channel_bits: 8
   pwm_frequency: 1.8kHz
-  pwm_frequency_notes: UCS1909BS per the maker table; the older UCS1909 datasheet gives a PWM refresh period of about 1.5 ms
+  pwm_frequency_notes: Maker's product table; the 2012 datasheet says 1.5kHz
 data:
   protocol: ws2811
   protocol_basis: datasheet
@@ -15,22 +16,23 @@ data:
   clocked: false
   channels: 9
   bitrate: 800kHz
-  bitrate_notes: 800 or 400 kbps, picked by the SET pin (floating = 800 kbps, tied to VDD = 400 kbps)
   pixel_size_bits: 24
   backup_line: false
 datasheet:
-  url: https://datasheet4u.com/pdf/905175/UCS1909.pdf # '9 路 LED 驱动电路-UCS1909' (Chinese, distributor copy, maker not named); datasheet4u mirror
+  url: https://datasheet4u.com/pdf/905176/UCS1909B.pdf # UCS1909B ver2.2 (Chinese); datasheet4u mirror, maker (szucs.cn) hosts no PDFs
+  version: V2.2
   language: zh-CN
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs1909-76f99151.pdf
-    sha256: 76f99151f8a99bdd1b1b403c5274f86a8a3a20988be6878fd002048692525644
-    retrieved: '2026-11-28'
-    source: https://datasheet4u.com/pdf/905175/UCS1909.pdf
+  date: '2012-04-17'
+  editions:
+    - url: https://datasheet4u.com/pdf/905175/UCS1909.pdf
+      language: zh-CN
+      host: community
+      notes: The 2011 UCS1909, an earlier part with UCS1903 timing (0.25 / 1µs) and a SET pin that picks 800 or 400 kbit/s; distributor copy, maker not named
 electrical:
-  output_voltage: 40V
-  output_voltage_notes: Older UCS1909 datasheet; the maker's table lists 30 V for the UCS1909BS
+  output_voltage: 24V
+  output_voltage_notes: Recommended maximum; 30V absolute maximum
   supply_voltage: 5V
-  supply_voltage_notes: VDD 4.5-6 V; built-in regulator, so 6-40 V supplies feed VDD through a series resistor (3K at 12 V, 9K at 24 V)
+  supply_voltage_notes: Built-in 5V regulator, so 6-24V supplies feed VDD through a series resistor (1.2-1.5K at 12V, 3.8-4.2K at 24V)
 other_links:
   - http://szucs.cn/page136
 physical:
@@ -42,13 +44,13 @@ sources:
     retrieved: '2026-11-18'
     notes: "Maker's current 256-level single-wire cascade IC table lists UCS1909BS: 6/9 ch, 1.8 kHz, constant voltage, 50 mA max, 30 V, 800K, SOP14"
   data.channels:
-    url: https://datasheet4u.com/pdf/905175/UCS1909.pdf
-    retrieved: '2026-11-18'
-    notes: "'一个电路有 9 路 LED 输出端，即 3 组 RGB' (9 outputs = 3 RGB groups); the maker table gives 6/9 for UCS1909BS"
+    url: https://datasheet4u.com/pdf/905176/UCS1909B.pdf
+    retrieved: '2026-12-25'
+    notes: "ver2.2 pin table: SET '接 VDD：6 通道 悬空：9 通道' (to VDD: 6 channels; floating: 9 channels)"
   data.pixel_size_bits:
-    url: https://datasheet4u.com/pdf/905175/UCS1909.pdf
-    retrieved: '2026-11-18'
-    notes: "'一组 RGB 需要 24 位二进制数' (24 bits per RGB group; 72 per chip). At 800 kbps, 1024 groups at 30 frames/s."
+    url: https://datasheet4u.com/pdf/905176/UCS1909B.pdf
+    retrieved: '2026-12-25'
+    notes: "ver2.2: '72bit 数据结构' per chip, three groups of 24 bits (R, G, B)"
   creator:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
@@ -65,6 +67,13 @@ sources:
     url: https://datasheet4u.com/pdf/905176/UCS1909B.pdf
     retrieved: '2026-11-20'
     notes: 'UCS1909B ver2.2, page 5: T0H 0.4 us, T1H 0.8 us, reset over 24 us; 72 bits per chip, R G B, high bit first'
+  electrical.output_voltage:
+    - url: https://datasheet4u.com/pdf/905176/UCS1909B.pdf
+      retrieved: '2026-12-25'
+      notes: "ver2.2 recommended operating range: '输出端口耐压 Vout' 24 V; absolute maximum 30 V"
+    - url: http://szucs.cn/page136
+      retrieved: '2026-12-25'
+      notes: "Maker's table: 30 V for the UCS1909BS"
 technical_notes:
   - 'UCS1909BS outputs are constant-voltage (no current regulation; LED resistors set the current), 50 mA max per output (maker table); the constant-current sibling is the UCS2909'
   - "Falcon's pixel-type table lists UCS1909 as an alternative of its WS2811 type (https://pixelcontroller.com/store/PixelTypes.html)"
