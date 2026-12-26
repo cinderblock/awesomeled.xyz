@@ -54,8 +54,8 @@ Two deliverables:
 6. [x] Full checks, rebase, push the explainer (`9d521093`).
 7. [x] Cameron decided: every recommendation approved, 2026-12-25.
 8. [x] Schema change, migration, every consumer, `/protocols/<id>` pages ("Migration record" below).
-9. [ ] **(current)** Apply the [corrections](pixel-protocols/corrections.md), one commit per entry; that file holds the outcome of each.
-10. [ ] Review of the new visitor-facing text (the coordinating thread).
+9. [x] Apply the [corrections](pixel-protocols/corrections.md), one commit per entry; that file holds the outcome of each.
+10. [ ] **(current)** Review of the new visitor-facing text (the coordinating thread).
 
 ### Research agents (delegated 2026-11-20 5:45 PM PST, 01:45Z)
 
@@ -250,6 +250,10 @@ their frame: `pixels/9pdot`, `pixels/dycoled-pc5`, `pixel-ics/gs8202`,
 `gs8205`, `gs8304`, `gs8304d`, `gw6205`, `sm16705pd`, `sm8606s`, `tc2811`,
 and `ucs8603`.
 
+**After the corrections:** 193 entries (`pixels/ws2816a` and
+`pixel-ics/tm1829b` were split out), 182 with a protocol, the same 11
+without, and 56 protocols (`ws2816a` is new).
+
 ### Where the result differs from the approved table
 
 - `dmx512-d` is separate from `dmx512`: one takes the RS-485 pair, the other
@@ -286,6 +290,12 @@ and `ucs8603`.
   in its own commit.
 - Protocols are not separate search results; a protocol's names find its
   parts.
+
+### What the corrections changed in compatibility
+
+Only the two splits: `pixels/ws2816a` is driven by the 6 products that list it by name,
+not the 48 that take a plain 48-bit frame, and `pixel-ics/tm1829b` joins
+`tm1814` with its 52 products and 4 libraries. Nothing else moved.
 
 ### Compatibility before and after
 

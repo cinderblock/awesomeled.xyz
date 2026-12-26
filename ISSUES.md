@@ -283,9 +283,8 @@ what no maker document settles (with what was searched). Plan and findings:
   ge1603's Greeled may be its vendor, not its designer. **Left as is:**
   Greeled's own "GE1603R Mini IC" datasheet (archived, 2023) names only
   Greeled ("GREELED ELECTRONIC LTD" on its last page) and no IC house, so
-  nothing contradicts the entry and nothing names another designer. Linking
-  that sheet is item 10 of
-  [corrections.md](plans/pixel-protocols/corrections.md).
+  nothing contradicts the entry and nothing names another designer. The
+  entry links that sheet since 2026-12-25.
   - **Fixed:** tm1804. Titan prints both figures: 24 V is the recommended
     maximum, 30 V the feature line and the absolute maximum (V1.9 and V2.3
     alike). The field keeps 24 V with the 30 V in its note, as tm1812 does;
@@ -336,10 +335,8 @@ what no maker document settles (with what was searched). Plan and findings:
     - **Fixed:** ws2812's `channel_current` is the WS2812S V1.4 sheet's
       16.5 mA (18.5 mA was the original WS2812 sheet's figure, kept in the
       note).
-    - **Not this section's:** ws2811's 2 kHz PWM (the sheet says 4 kHz) and
-      ws2812's `pin_count: 4` are in
-      [corrections.md](plans/pixel-protocols/corrections.md), which the
-      pixel-protocols thread applies.
+    - **Fixed (2026-12-25, pixel-protocols):** ws2811's PWM is 4 kHz, and
+      ws2812 says why the linked sheet shows six pins.
   - [pass3-aggregators-distributors.md](plans/assets-research/pass3-aggregators-distributors.md):
     - **Fixed:** ld1510 is `active`: LDT's LED Driver IC page lists it as
       "Mass Production".
@@ -349,8 +346,7 @@ what no maker document settles (with what was searched). Plan and findings:
   - [pass3-ledyi-superlighting.md](plans/assets-research/pass3-ledyi-superlighting.md):
     tm1934 (14 mA vs 15 mA), lb1908 is probably a relabelled Titan part and
     cs8812 a Genesis part (their sheets carry those makers' disclaimers).
-    tm1934 and cs8812 are in
-    [corrections.md](plans/pixel-protocols/corrections.md). **lb1908 left
+    tm1934 and cs8812 were fixed 2026-12-25. **lb1908 left
     without a creator:** no maker-hosted LB1908 document exists. Its sheet
     copies Titan's TM1934 sheet (the same SOP8 pinout and Titan's ESD
     paragraph word for word) but its current, supply and PWM figures
@@ -377,8 +373,7 @@ copy). That sheet contradicts the product page the entry's figures came
 from (9 mA and 10.8-13.2 V against 17.5 mA and 9-15 V) and is itself a
 relabelled LC8808 sheet, so the values stand and the disagreement is in
 `datasheet.discrepancies`. The same PDF is the LED's sheet for
-`pixels/hd8808`, whose "8kHz per the datasheet" note is in
-[corrections.md](plans/pixel-protocols/corrections.md).
+`pixels/hd8808`, which follows it since 2026-12-25 (12 V, blue first).
 
 ## Connector and diffuser spec corrections (stream 2 or 6)
 
@@ -588,13 +583,6 @@ decision or is another thread's.
 Not fixed there: the thread only records each document's version, language
 and date.
 
-- **WS2811 `color.pwm_frequency` and `electrical.output_voltage` trail the
-  current sheet.** The entry says 2kHz and 12V. WorldSemi's current English
-  sheet (V1.52, 2026-07-28, `datasheet.url`) says on page 1: "The PWM control
-  unit supports 256-level adjustment with a scanning frequency of 4 kHz" and
-  "The OUTR, G, B, and DOUT ports withstand a voltage of 20V". To reproduce:
-  open the entry's datasheet, page 1, "Main Features". It matters because the
-  entry page now names that sheet as the primary.
 - **A stalled download ends the whole mirror run.** In
   `scripts/mirror-datasheets.ts`, `download()` reads the body with
   `await res.arrayBuffer()` outside its `try`, under the same 60 s
@@ -677,23 +665,20 @@ Noticed while reading maker documents for new entries
   lists UCS512B as a 4-channel SOP16 part of up to 60mA. `pixel-ics/ucs512b3`
   now holds the 3-channel chip, so the two entries overlap until `ucs512b` is
   rewritten as the 4-channel part or removed.
-- **`pixel-ics/gs8202`** gives the creator as Shenzhen Greesit Technology and
-  an 8kHz PWM; the maker's product table (Genesis Systech, 深圳君略科技) has
-  4kHz. **`pixels/gs8208`** has 8kHz where the same table has 6kHz.
+- **`pixels/gs8208`** has an 8kHz PWM where the maker's product table (Genesis
+  Systech, 深圳君略科技) has 6kHz. (`pixel-ics/gs8202` was fixed from the same
+  table 2026-12-25.)
 - **`pixel-ics/fw1906`** has no creator; the FW parts are Fuwei's
   (深圳市富微电子, fuweidianzi.cn).
 - **`pixel-ics/tm1914`** lists no SOP-8, the package of the TM1914A that is
-  now its alias. **`pixel-ics/p9813`** could gain SSOP-16 the same way (the
-  P9816 in its own datasheet's pin map).
-- **`pixels/pl9823`** has an 800Hz PWM; the P9823-F8/F5 sheet cited for its
-  new alias prints 400 Hz.
-- **`pixel-ics/ucs9812`** PWM frequency differs from the maker's table at
-  `szucs.cn/page140`.
+  now its alias.
 - **`pixels/sk6812`** lists a `'2040'` package where Opsco's side-emitting
-  part is 4.0 x 2.0mm (`pixels/sk6112` writes `'4020'`); its
-  `sources.data.protocol` note, and those of `pixels/sk6812-rgbw` and
-  `pixels/sk9822`, end mid-sentence ("specification Rev.").
+  part is 4.0 x 2.0mm (`pixels/sk6112` writes `'4020'`).
 - **`pixels/lc2823-2020`** holds `name: LC8823-2020`: the file name says 2823.
+  Kept on purpose, so the page's address keeps working.
+- **`pixels/apa105`** quotes currents and notes from "the datasheet", but links
+  none, and none was found (2026-12-25). It matters because a visitor can't
+  check them.
 - **`pixels/tx1818`**: the second `datasheet.sources` item is a different
   document, so it belongs under `editions`.
 - **Three deskontroller LITE V3 entries** cite the V3 manual for UCS2905,

@@ -1,11 +1,56 @@
 # Database corrections found by the protocol research
 
-Collected verbatim from each batch summary's "Database corrections"
-section (researched 2026-11-20). None is applied yet: they wait for the
-data-model decision in [../pixel-protocols.md](../pixel-protocols.md), and
-each will be its own reviewed commit (spec facts outside the protocol fields
-can go to stream 2 instead). The quotes behind every item are in the batch's
-YAML file.
+Collected from each batch summary's "Database corrections" section (researched 2026-11-20), then re-checked against the entry and the quoted source and applied 2026-12-25, one commit per entry (`data(<entry>): …`). The quotes behind every item are in the batch's YAML file, and now also under the entry's own `sources`.
+
+## Outcome, 2026-12-25
+
+Everything below was **applied** unless it is listed here.
+
+### Split
+
+- **ws2816:** the WS2816A opens its frame with a gain word (15 or 16 bits + 48 per LED) and WorldSemi sells and documents it on its own, so it is a new entry, `pixels/ws2816a`, with its own protocol, `ws2816a`. `pixels/ws2816` keeps its id for the B and C.
+- **tm1829:** Titan sells and documents the TM1829B separately, and its frame is the TM1814's with the white byte always 0. New entry `pixel-ics/tm1829b`, protocol `tm1814`. The price and stock moved there: they were the TM1829B's. `pixel-ics/tm1829` is now `discontinued` (LCSC lists it as stopped, Titan's list omits it).
+
+### Annotated instead of split
+
+- **ws2814:** the packages differ in channel order and in the backup input, not in the frame, so they stay one entry with a note on each.
+- **ucs1909, ucs1912:** the 2011 originals are not sold on their own today and have only distributor copies of their sheets. The entries now describe the B versions the maker lists.
+
+### Already fixed when I got there
+
+- `pixel-ics/ws2808` (the stale datasheet comment), `pixels/ws2812` (`datasheet.url` was already the WS2812S sheet; its pin count is explained now), `pixel-ics/ws2818b` (nothing left to fix).
+- `pixel-ics/sk6818`, `pixel-ics/sm16711`, `pixel-ics/qed3001`, `pixels/apa106`, `pixel-ics/ucs512b`: the missing or wrong `data.type` was settled by the migration.
+- `pixel-ics/tm1803`, `tm1809`, `tm1814`: `datasheet.url` was already Titan's current sheet.
+- `pixels/apa102c`: `datasheet.url` was already APA's own sheet of 2018-10-11, from APA's site. The clock's recommended range was added.
+- `pixel-ics/lpd8806`: 24 bits per pixel came with the migration; the PWM rate is applied.
+- `pixel-ics/ws2803`: its basis is `claim`, which is what the finding asked for.
+- `pixel-ics/dmx512`: the pixel size came with the migration (33 bit-times, as on ws2821 and ws2822s); the 750 kbit/s is applied.
+
+### Did not hold, so not applied as written
+
+- **`pixels/hd8808`:** the finding that Newstar has only a product page is out of date. Newstar's NS8808 LED specification (Rev 02) covers it, so both hd8808 and `pixel-ics/ns8808` went from `claim` to `datasheet`, with blue first.
+- **`pixels/apa102` "the 5050's only rating is 30 MHz":** the APA-102-256 sheet the entry now links limits the clock to 15 MHz (p6), like the 2020 package. It is 15 MHz now.
+- **`pixels/apa107` "9 kHz is only Rose's claim":** Newstar's own listing says 9 kHz too. The value stays, with that source; the 30 MHz clock had none and is gone.
+- **`pixel-ics/my9231` "should be 10 MHz":** `bitrate` counts bits, and the chip takes one on each clock edge, so 20 MHz stays and a note gives the clock.
+- **`pixel-ics/my9221` "17 V":** that is V1.0 (2011); the newer V3.0 says 24 V. The value stays and the note says so.
+- **`pixel-ics/sm16726` "SOP16, not SOP14":** both are Sunmoon's own, so both are listed. The current range is the SM16726's; the note gives the SM16726P's.
+- **`pixels/lc2823-2020` id:** kept, so links keep working. The name shown was already LC8823-2020.
+- **`pixels/hd108` color order:** disputed and left as Rose Lighting's (the only sheet titled HD108), with Newstar's order in the discrepancies.
+- **`pixel-ics/gs8202`:** more than the finding asked. The unsupported maker is gone, and Genesis Systech's own product table names the part, so it is the creator now, with that table's 4 kHz PWM.
+
+### Left for stage 3
+
+- `pixel-ics/ucs512b`: the entry describes the UCS512B3 and needs a rewrite. Its protocol, `dmx512`, holds for both.
+- `creator` on `pixel-ics/lpd6803`, `lpd8803`, and `lpd8806`.
+
+### Still weak
+
+- `pixels/apa105`: its currents and notes quote a datasheet the entry doesn't link, and none was found.
+- `pixels/sk6818`: `datasheet.url` is still a strip's product sheet. The LED's own sheet (Normand, marked provisional) is cited for the frame.
+
+# The findings, as collected 2026-11-20
+
+`data.type` below is today's `data.protocol`.
 
 ## a1-worldsemi ([summary](a1-worldsemi.md), [evidence](a1-worldsemi.yaml))
 
