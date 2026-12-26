@@ -1,7 +1,7 @@
 name: SK9822
 status: active
 release_year: 2016
-creator: Opsco/Newstar
+creator: Opsco Optoelectronics
 notes: APA102 Clone. Extra 5 bits uses constant current driver, no change in PWM.
 color:
   order: BGR
@@ -107,8 +107,12 @@ sources:
       notes: 'Rev 01: 5.5x5.0x1.6mm Top SMD Type 0.2Watt Power'
   data.protocol:
     url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: Opsco SK9822 specification Rev.
+    retrieved: '2026-12-25'
+    notes: "Opsco SPC / SK9822 Rev. No. 01 (2016-03-18) p4, 'Series data structure': 32 zero bits, then per LED 111, 5 bits of brightness, and blue, green, and red, 8 bits each"
+  creator:
+    url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "Rev 01 (2016-03-18): every page is headed 'DONGGUANG OPSCO OPTOELECTRONICS CO., LTD'. No Newstar sheet for it was found"
 technical_notes:
   - APA102 protocol compatible clone with improved brightness control
   - 5-bit brightness uses current control instead of APA102's PWM - no 400Hz flicker
