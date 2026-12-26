@@ -116,15 +116,18 @@ sources:
     retrieved: '2026-11-18'
     notes: Section 6, colour temperature bins (rev 03 widens warm white to 2600-3200K)
   technical_notes:
-    url: https://www.adafruit.com/product/6509
-    retrieved: '2026-11-18'
-    notes: NeoPixel Stick - 8 x 5050 WWA, built on the SK6812WWA
+    - url: https://datasheet.lcsc.com/datasheet/pdf/da311bc40b0f49c953cd4fed47b27c8e.pdf?productCode=C7423112
+      retrieved: '2026-12-25'
+      notes: "SKC6812WWA-000 A/0 p9: '按照WAW的顺序发送数据(W7 → W6 →……..W0)' (data sent in the order W, A, W)"
+    - url: https://www.adafruit.com/product/6509
+      retrieved: '2026-11-18'
+      notes: 'NeoPixel Stick - 8 x 5050 WWA, built on the SK6812WWA: with an RGB library, the red byte drives cool white'
   data.protocol:
     url: https://datasheet.lcsc.com/datasheet/pdf/da311bc40b0f49c953cd4fed47b27c8e.pdf?productCode=C7423112
     retrieved: '2026-11-20'
     notes: "SKC6812WWA-000 A/0, page 9: '24bit data structure', W7..W0 A7..A0 W7..W0, high bit first, sent in W, A, W order; page 7: T0H 0.2 / 0.3 / 0.4 us, T1H 0.65 / 0.75 / 1.0 us, reset over 200 us"
 technical_notes:
-  - The datasheet keeps the RGB SK6812's G-R-B bit names and doesn't say which byte drives which white
+  - Rev 01 and rev 03 keep the RGB SK6812's G-R-B bit names and don't say which byte drives which white. The SKC6812WWA sheet (2021) labels the bytes white, amber, white
   - "Adafruit's NeoPixel Stick WWA page: with an RGB NeoPixel library, the byte that would drive red drives cool white"
 variants:
   - name: SKC6812WWA
