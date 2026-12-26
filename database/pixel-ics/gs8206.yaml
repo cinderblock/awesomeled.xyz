@@ -12,6 +12,7 @@ data:
   protocol_notes: Backup input
   clocked: false
   channels: 3
+  backup_line: true
 datasheet:
   url: https://media.ledyi.com/gs8206-datasheet_5483119271b646243fa0f79c2eefc9b872194634f0b78c3d92ea852fc432c34e.pdf # Genesis Systech V0.2 (2016); LEDYi copy, no maker-hosted PDF found
   version: V0.2
@@ -44,3 +45,7 @@ sources:
     url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8206-datasheet.pdf
     retrieved: '2026-11-18'
     notes: Genesis Systech GS8206 datasheet version 0.2 (June 12, 2016), 'Data Format' section
+  data.backup_line:
+    url: https://media.ledyi.com/gs8206-datasheet_5483119271b646243fa0f79c2eefc9b872194634f0b78c3d92ea852fc432c34e.pdf
+    retrieved: '2026-12-25'
+    notes: 'V0.2 pin table and block diagram: a second series data input, SDI2, beside SDI'
