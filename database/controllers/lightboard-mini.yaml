@@ -10,6 +10,7 @@ inputs:
     Bluetooth: BLE
     NFC: true
     GPIO: 4
+  protocols: []
   standalone: true
 outputs:
   count: 1
@@ -54,6 +55,10 @@ software:
     - LightDesigner
     - LightMobile
 sources:
+  inputs.protocols:
+    url: https://web.archive.org/web/20191014174625/https://www.rocketlife.com/technology/
+    retrieved: '2026-12-25'
+    notes: "'your LEDs react in real time over Bluetooth as you scrub the timeline': its own LightDesigner and LightMobile software only. No network or DMX input is named"
   status:
     url: http://www.rocketlife.com/technology/
     retrieved: '2026-11-18'
