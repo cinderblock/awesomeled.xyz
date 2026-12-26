@@ -1,6 +1,6 @@
 name: P943
 creator: Power MOS Microelectronics
-notes: 5050 RGB LED with a built-in single-wire driver and a backup data line; known only from controller makers' protocol pages
+notes: 5050 RGB LED with a built-in single-wire driver and a backup data line
 color:
   channel_bits: 8
   pwm_frequency: 1.6kHz
@@ -9,7 +9,8 @@ data:
   protocol_basis: datasheet
   protocol_notes: RGB order; two inputs; a 12µs gap after every pixel
   clocked: false
-  bitrate: 800kHz
+  bitrate: ~585kHz
+  pixel_size_bits: 24
   backup_line: true
 other_links:
   - https://www.advateklighting.com/pixel-protocols/p943
@@ -30,9 +31,12 @@ sources:
       retrieved: '2026-11-18'
       notes: "'a redundant backup data line'; 'Redundant Data Line: Yes'"
   data.bitrate:
-    url: https://www.advateklighting.com/pixel-protocols/p943
-    retrieved: '2026-11-18'
-    notes: "'Clock Type Data-Only', 'Data Transfer Rate 800kbps', 'Color Resolution 8 Bits', 'Color Types RGB'"
+    - url: http://www.will-led.com/content/?70.html
+      retrieved: '2026-12-25'
+      notes: "Derived from WEERSOM's timing table: 0.35 + 1.36µs per bit"
+    - url: https://www.advateklighting.com/pixel-protocols/p943
+      retrieved: '2026-11-18'
+      notes: "'Data Transfer Rate 800kbps', which the packager's bit length rules out"
   color.pwm_frequency:
     url: https://www.advateklighting.com/pixel-protocols/p943
     retrieved: '2026-11-18'
@@ -45,6 +49,18 @@ sources:
     url: http://www.will-led.com/content/?70.html
     retrieved: '2026-11-20'
     notes: "WEERSOM's P943 page: T0H 0.35 us, T1H 1.36 us (+/-150 ns), reset 50 us, a 12 us wait between pixels; 24 bits, R G B, high bit first"
+  data.pixel_size_bits:
+    url: http://www.will-led.com/content/?70.html
+    retrieved: '2026-11-20'
+    notes: '24 bits: R, G, B, high bit first'
+  technical_notes:
+    - url: http://www.will-led.com/content/?70.html
+      retrieved: '2026-11-20'
+      notes: '6-pin P943: pins DI2, DI1, DO2, VDD, VCC, GND'
+    - url: http://www.will-led.com/content/?38.html
+      retrieved: '2026-11-20'
+      notes: '8-pin P943: OUT, DI1, DI2, R, G, B, and power; drives ordinary LEDs too'
 technical_notes:
-  - No maker datasheet found; all values are from Advatek's and ENTTEC's protocol pages, which give a 5V input and a 5-17V output pixel voltage
+  - The IC maker's own datasheet has not been found. WEERSOM, an LED packager, publishes P943 pinouts and timing; the PWM rate and the 5V input and 5-17V output come from Advatek's and ENTTEC's protocol pages
+  - Comes with 6 pins (two data inputs, one output) or 8 (which also bring out R, G, and B for external LEDs)
   - Advatek's P943 specs match its P9883 page (same designer, data-only 8-bit RGB, 800 kbps, 1600Hz PWM, 5-17V, redundant data line), but no source says the P943 contains a P9883
