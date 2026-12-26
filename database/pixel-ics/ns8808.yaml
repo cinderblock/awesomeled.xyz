@@ -11,8 +11,8 @@ color:
   pwm_frequency_notes: 12-bit built-in gamma correction on the PWM
 data:
   protocol: ws2811
-  protocol_basis: claim
-  protocol_notes: Backup input
+  protocol_basis: datasheet
+  protocol_notes: Blue, green, red order; backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -56,6 +56,9 @@ sources:
     retrieved: '2026-11-20'
     notes: '"Default 17.5mA constant current output, the minimum is 11mA"; "Max Power:0.2W"'
   data.protocol:
-    url: http://newstar-ledstrip.com/productshow855.html
-    retrieved: '2026-11-20'
-    notes: '"Use e-RZ code, serial data frequency 800kHz"; "8bits data transfer, 12bits build-in GAMMA correction of PWM display"; two-signal data input for redundancy'
+    - url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf
+      retrieved: '2026-12-25'
+      notes: "Rev 02 p5: T0H 0.3us, T1H 0.9us, T0L 0.9us, T1L 0.3us (±0.05us), reset 80us; p7, 24-bit data structure: B7-B0, G7-G0, R7-R0, 'high starting, in order to send data (B7 - B6 - ... R0)'"
+    - url: http://newstar-ledstrip.com/productshow855.html
+      retrieved: '2026-12-25'
+      notes: '"Use e-RZ code, serial data frequency 800kHz"; two-signal data input for redundancy'
