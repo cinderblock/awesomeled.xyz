@@ -11,6 +11,8 @@ data:
   protocol_basis: datasheet
   clocked: false
   channels: 4
+  bitrate: 800kHz
+  pixel_size_bits: 32
 datasheet:
   url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html # Titan Micro TM1814 V1.1 (Chinese); Wayback copy of titanmec.com's old download, byte-identical (apart from a leading BOM) to the file Titan's current product page serves only with a titanmec.com Referer
   version: V1.1
@@ -74,6 +76,10 @@ sources:
       retrieved: '2026-12-10'
       notes: "Titan's TM1814 is the 4-channel W/R/G/B part the suffix describes: '4通道LED恒流驱动专用电路 TM1814', outputs OUTW, OUTR, OUTG, OUTB, 32-bit packets W7-W0 R7-R0 G7-G0 B7-B0"
   data.protocol:
-    url: https://www.lcsc.com/datasheet/C62614.pdf
-    retrieved: '2026-11-18'
-    notes: Titan Micro TM1814 datasheet V1.0 (LCSC C62614), 功能说明 + 时序特性.
+    url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html
+    retrieved: '2026-12-25'
+    notes: 'V1.1, function description and timing: C1 and C2 current commands, then 32 bits (W, R, G, B) per chip; T0l up to 410 ns, T1l from 650 ns, reset high for 200-20000 µs'
+  data.bitrate:
+    url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html
+    retrieved: '2026-12-25'
+    notes: "V1.1 features: '外控模式数据传输速率800KHz'; periods up to 2.5µs (400 kHz) also work"
