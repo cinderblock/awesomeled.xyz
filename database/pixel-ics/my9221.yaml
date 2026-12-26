@@ -9,6 +9,8 @@ data:
   protocol_basis: datasheet
   clocked: true
   channels: 12
+  bitrate: 20MHz
+  bitrate_notes: A 10 MHz clock, with a bit on each edge
 datasheet:
   url: http://www.my-semi.com/file/MY9221_BF_3.0.pdf # MY-Semi v3.0 (http only; https cert mismatch)
   version: V3.0
@@ -28,6 +30,10 @@ datasheet:
       notes: Seeed Studio (Grove LED Bar), older v1.0
 electrical:
   output_voltage: 24V
+  output_voltage_notes: V3.0 (2013); V1.0 (2011) said 17 V
+  supply_voltage: 3.3-5V
+  max_current: 60mA
+  max_current_notes: At a 5 V supply; 35 mA at 3.3 V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/my9221
 physical:
@@ -54,6 +60,24 @@ sources:
     retrieved: '2026-11-18'
     notes: "'The MY9221, 12-channels (R/G/B x 4) constant current APDM LED driver'"
   data.protocol:
-    url: https://github.com/Seeed-Studio/Grove_LED_Bar/blob/master/Grove_LED_Bar.cpp
-    retrieved: '2026-11-18'
-    notes: Seeed Studio Grove_LED_Bar library
+    url: https://files.seeedstudio.com/wiki/Grove-LED_Bar/res/MY9221_DS_1.0.pdf
+    retrieved: '2026-12-25'
+    notes: 'V1.0 p13: a 208-bit shift register takes a 16-bit command and twelve 16-bit gray values, then latches on DI pulses while the clock stands still'
+  data.bitrate:
+    - url: http://www.my-semi.com/file/MY9221_BF_3.0.pdf
+      retrieved: '2026-12-25'
+      notes: "V3.0: '20Mbps(max.) ~ 140 Kbps(min.) data rate'"
+    - url: https://files.seeedstudio.com/wiki/Grove-LED_Bar/res/MY9221_DS_1.0.pdf
+      retrieved: '2026-12-25'
+      notes: 'V1.0 p4: input data clock frequency 0.07 to 10 MHz'
+  electrical.output_voltage:
+    - url: http://www.my-semi.com/file/MY9221_BF_3.0.pdf
+      retrieved: '2026-12-25'
+      notes: "V3.0: '24V Rated output channels for long LED strings'"
+    - url: https://files.seeedstudio.com/wiki/Grove-LED_Bar/res/MY9221_DS_1.0.pdf
+      retrieved: '2026-12-25'
+      notes: "V1.0 p1: '17V Rated output channels for long LED strings'"
+  electrical.max_current:
+    url: http://www.my-semi.com/file/MY9221_BF_3.0.pdf
+    retrieved: '2026-12-25'
+    notes: "V3.0: '3~60mA@5V Constant current output range', '3~35mA@3.3V'"
