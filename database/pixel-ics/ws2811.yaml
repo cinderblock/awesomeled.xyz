@@ -10,8 +10,8 @@ aliases:
   - WS2811F
 color:
   channel_bits: 8
-  pwm_frequency: 2kHz
-  pwm_frequency_notes: 400Hz was old spec. Newer WS2811 chips have 2kHz PWM like WS2812B post-2018
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: 400Hz in the original 2011 sheet, 4kHz in every sheet since the 2022 IC upgrade (V2.0)
 data:
   protocol: ws2811
   protocol_basis: datasheet
@@ -131,11 +131,18 @@ sources:
     url: https://cdn-shop.adafruit.com/datasheets/WS2811.pdf
     retrieved: '2026-11-18'
     notes: Original WorldSemi WS2811 English datasheet
+  color.pwm_frequency:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf
+      retrieved: '2026-12-25'
+      notes: "V1.52 p1: 'The PWM control unit supports 256-level adjustment with a scanning frequency of 4 kHz'"
+    - url: https://www.lcsc.com/datasheet/C114581.pdf
+      retrieved: '2026-12-25'
+      notes: "Chinese V2.2 p1: '扫描频率4KHz' (scan frequency 4 kHz)"
 technical_notes:
   - Standalone IC, not integrated with LEDs like WS2812
   - Commonly used for 12V pixels with 3 LEDs in series
   - "Fixed constant-current outputs with no current-setting pin; the resistor in WorldSemi's 12 V and 24 V circuits feeds VDD"
-  - PWM updated from 400Hz to 2kHz in newer silicon revisions
+  - PWM went from 400Hz in the original chip to 4kHz with the 2022 IC upgrade
   - Widely cloned - many compatible ICs available
   - Specs updated in 2018 to match the other WS281x parts
   - 'Packages per the V2.2 datasheet (2024): SOP-8, MSOP-8, FSOP-8 (FSOP-8 added 2022). DIP-8 appears only in pre-2017 datasheets.'
