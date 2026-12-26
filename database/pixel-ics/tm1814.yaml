@@ -27,21 +27,18 @@ datasheet:
       host: community
       notes: alldatasheet.com mirror
   editions:
-    - url: https://www.superlightingled.com/PDF/TM1814-TitanMicro.pdf
-      version: V1.0
-      language: en
-      host: community
-      notes: English translation, Superlighting LED copy
     - url: https://media.ledyi.com/tm1814-datasheet_a8ad5099affe04e7811eee2d501bcf080e4ec31da314d2e45d6239c601585b72.pdf
       version: V1.0
       language: en
       host: community
       notes: English translation, LEDYi copy
-    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1814-datasheet.pdf
-      version: V1.0
-      language: en
-      host: community
-      notes: Same LEDYi copy, older upload path
+      sources:
+        - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1814-datasheet.pdf
+          host: community
+          notes: older upload path
+        - url: https://www.superlightingled.com/PDF/TM1814-TitanMicro.pdf
+          host: community
+          notes: with its own page footer
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1814
 physical:

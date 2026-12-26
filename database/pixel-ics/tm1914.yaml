@@ -25,15 +25,15 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://web.archive.org/web/20200224201024id_/http://www.titanmec.com:80/index.php/project/download/id/678.html
   editions:
-    - url: https://www.superlightingled.com/PDF/SPEC/TM1914-Datasheet.pdf
-      language: en
-      host: community
-      notes: English translation, Superlighting LED copy; prints no version
     - url: https://media.ledyi.com/tm1914-datasheet_f53245ad945ae995c5711ffc5932c07ab88babf15d0e6f1a5859cfa9bc8c20e2.pdf
       version: V1.2
       language: en
       host: community
       notes: English translation, LEDYi copy
+      sources:
+        - url: https://www.superlightingled.com/PDF/SPEC/TM1914-Datasheet.pdf
+          host: community
+          notes: its own page footer replaces the version number
     - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1914-TitanMicro.pdf
       version: V1.0
       language: zh-CN

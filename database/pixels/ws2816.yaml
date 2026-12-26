@@ -26,18 +26,16 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://datasheet.lcsc.com/datasheet/pdf/33bcf57fa38933354736aabd35a09e83.pdf
   editions:
-    - url: https://www.world-semi.com/web/userfiles/productfile/WS2816B_2020_EN_V1.0.pdf
-      version: V1.0
-      language: en
-      date: '2020-12-06'
-      host: manufacturer
-      notes: WorldSemi's own WS2816B-2020 English datasheet V1.0 (2020-12-06, 2020 package); byte-identical to the LCSC copy below
     - url: https://datasheet.lcsc.com/datasheet/pdf/d13b7b1c4e768be6f2e6240e4c475b91.pdf
       version: V1.0
       language: en
       date: '2020-12-06'
       host: distributor
       notes: WS2816B-2020 English datasheet (2020 package), LCSC C4154877
+      sources:
+        - url: https://www.world-semi.com/web/userfiles/productfile/WS2816B_2020_EN_V1.0.pdf
+          host: manufacturer
+          notes: WorldSemi's own file
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

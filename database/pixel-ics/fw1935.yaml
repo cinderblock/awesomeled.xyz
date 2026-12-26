@@ -28,16 +28,15 @@ datasheet:
     retrieved: '2026-12-23'
     source: http://www.fuweidianzi.cn/upload/202305291529412.pdf
   editions:
-    - url: https://www.superlightingled.com/PDF/SPEC/FW1935-Datasheet.pdf
-      version: V1.0
-      language: en
-      host: community
-      notes: English V1.0, Superlighting LED copy (maker not named)
     - url: https://suntechlite.com/wp-content/uploads/2023/11/FW1935-specification-sheet-download.pdf
       version: V1.0
       language: en
       host: community
       notes: English V1.0, SuntechLite copy
+      sources:
+        - url: https://www.superlightingled.com/PDF/SPEC/FW1935-Datasheet.pdf
+          host: community
+          notes: without the Titan Micro Electronics page footer
   discrepancies:
     - 'The limit-parameter table gives the OUT port the same -0.4 to +9.0 V as VDD, while the features and the recommended conditions give the OUT port 24 V'
     - 'The English V1.0 that strip vendors host says 15mA fixed current where this V1.1 says 14mA (13.3 / 14 / 14.7mA), and its ESD paragraph still names Titan Micro Electronics'

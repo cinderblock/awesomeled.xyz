@@ -30,10 +30,9 @@ datasheet:
       language: en
       host: manufacturer
       notes: Earlier WorldSemi upload of the same English datasheet (2014-03-05), Wayback copy; quiescent current 1.5/3.0 mA where the later file says 3/4.5 mA, and no WS2821A (SOP8) application circuit
-    - url: https://www.acdcshop.gr/content/WS2821.pdf
-      language: en
-      host: distributor
-      notes: acdcshop.gr copy of the earlier (2014-03) English revision
+      sources:
+        - url: https://www.acdcshop.gr/content/WS2821.pdf
+          host: distributor
 electrical:
   output_voltage: 24V
   supply_voltage: 5V

@@ -30,11 +30,10 @@ datasheet:
       language: en
       host: community
       notes: English edition without a timing section (17mA outputs, 28V absolute maximum); LEDYi copy
-    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8903-datasheet.pdf
-      version: V1.0
-      language: en
-      host: community
-      notes: Same LEDYi copy, older upload path
+      sources:
+        - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8903-datasheet.pdf
+          host: community
+          notes: older upload path
 dead_links:
   - url: https://www.dhgate.com/product/ucs8903-ic-3-channel-led-constant-current/421634760.html
     checked: '2026-11-18'

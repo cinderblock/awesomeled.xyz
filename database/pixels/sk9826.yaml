@@ -37,12 +37,10 @@ datasheet:
       date: '2019-01-12'
       host: distributor
       notes: Newstar's copy of the same sheet, with its own company name on it
-    - url: https://web.archive.org/web/20220216171300id_/http://newstar-ledstrip.com/product/20190927165451294.pdf
-      version: Rev 04
-      language: en
-      date: '2019-01-12'
-      host: distributor
-      notes: Wayback Machine copy of Newstar's (newstar-ledstrip.com is intermittently unreachable)
+      sources:
+        - url: https://web.archive.org/web/20220216171300id_/http://newstar-ledstrip.com/product/20190927165451294.pdf
+          host: distributor
+          notes: for when newstar-ledstrip.com is unreachable
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

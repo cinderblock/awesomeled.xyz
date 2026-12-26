@@ -25,12 +25,10 @@ datasheet:
       date: '2022-09-15'
       host: community
       notes: Rougher translation, whose pin section is headed SOP8; LEDYi copy
-    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS7604-datasheet.pdf
-      version: V1.0
-      language: en
-      date: '2022-09-15'
-      host: community
-      notes: Same LEDYi copy, older upload path
+      sources:
+        - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS7604-datasheet.pdf
+          host: community
+          notes: older upload path
 electrical:
   output_voltage: 30V
   supply_voltage: 3-5.7V

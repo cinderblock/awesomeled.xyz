@@ -35,12 +35,10 @@ datasheet:
       date: '2007-08-27'
       host: manufacturer
       notes: Silicon Touch's version A.003 (2007-08-27), Wayback copy; same figures, A.004 adds the DIE option and pad layout
-    - url: https://datasheet4u.com/pdf/664190/DM412.pdf
-      version: A.003
-      language: en
-      date: '2007-08-27'
-      host: community
-      notes: datasheet4u copy of version A.003 (2007-08-27)
+      sources:
+        - url: https://datasheet4u.com/pdf/664190/DM412.pdf
+          host: community
+          notes: with its own watermark
 electrical:
   output_voltage: 17V
   output_voltage_notes: 'Driver-off maximum; 1-10 V across the output while driving'

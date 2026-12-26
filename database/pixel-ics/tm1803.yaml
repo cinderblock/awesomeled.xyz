@@ -27,10 +27,10 @@ datasheet:
       language: en
       host: community
       notes: LEDYi copy of an undated English edition (Titan Micro)
-    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1803-datasheet.pdf
-      language: en
-      host: community
-      notes: Same LEDYi copy, older upload path
+      sources:
+        - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1803-datasheet.pdf
+          host: community
+          notes: older upload path
 electrical:
   output_voltage: 24V
   output_voltage_notes: OUT port rating; absolute maximum 30V
