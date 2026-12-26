@@ -1,15 +1,18 @@
 name: LC8823-2020
 creator: Shenzhen LED Color
 color:
+  order: BGR
   channel_bits: 8
   brightness_control:
     bits: 5
     scope: global
-  pwm_frequency: 27kHz
 data:
   protocol: apa102
   protocol_basis: datasheet
   clocked: true
+  bitrate: 20MHz
+  bitrate_notes: Maximum rating; 15 MHz typical
+  pixel_size_bits: 32
   backup_line: false
 datasheet:
   url: https://www.szledcolor.com/Public/editor/attached/file/20191030/LC8823%202020.pdf
@@ -27,6 +30,9 @@ physical:
   packages:
     - '2020'
   pin_count: 6
+related:
+  - type: variant
+    ref: pixels/lc8823
 sources:
   name:
     url: https://www.szledcolor.com/Public/editor/attached/file/20191030/LC8823%202020.pdf
@@ -40,3 +46,11 @@ sources:
     url: https://www.szledcolor.com/Public/editor/attached/file/20191030/LC8823%202020.pdf
     retrieved: '2026-11-20'
     notes: 'LC8823-2020 datasheet, page 5: a 32-bit start frame of zeros, then per LED a marker, 5 bits of brightness (D4 to D0) and 8 bits each of blue, green, red'
+  data.bitrate:
+    url: https://www.szledcolor.com/Public/editor/attached/file/20191030/LC8823%202020.pdf
+    retrieved: '2026-12-25'
+    notes: "p2, maximum rating: 'Rate of data signal' FCLK 20 MHZ; p3: 0 minimum, 15 typical"
+  color.order:
+    url: https://www.szledcolor.com/Public/editor/attached/file/20191030/LC8823%202020.pdf
+    retrieved: '2026-12-25'
+    notes: 'p5: per LED a marker, 5 bits of brightness, then 8 bits each of blue, green, and red'
