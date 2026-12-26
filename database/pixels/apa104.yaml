@@ -6,7 +6,7 @@ notes: WS2812b clone like SK6812
 aliases:
   - APA-104
 color:
-  order: RGB
+  order: GRB
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
@@ -17,7 +17,7 @@ data:
   bitrate: 800kHz
   pixel_size_bits: 24
   backup_line: false
-  pixel_size_notes: The datasheet PDF says 32 bits
+  pixel_size_notes: The datasheet's introduction speaks of 32-bit data; its data structure is 24 bits
 datasheet:
   url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf # APA-104-4RGB (5050, 4-pin) spec, from APA's product page
   language: en
@@ -72,6 +72,14 @@ sources:
     url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
     retrieved: '2026-11-20'
     notes: 'APA-104-4RGB specification (APA Electronic), page 5: 800 kbps, T0H 0.3 us, T1H 0.6 us, reset 80 us; 24 bits per LED'
+  color.order:
+    url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
+    retrieved: '2026-12-25'
+    notes: "APA-104-4RGB p6: 'Note: high starting, in order to send data (G7 - G6 - ... B0)'. Only the sheet Newstar hosts, a WS2812B sheet with rows edited, says RGB"
+  data.pixel_size_bits:
+    url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
+    retrieved: '2026-12-25'
+    notes: "p6, section 13: 'The data structure of 24bit'"
 technical_notes:
   - WS2812 protocol compatible clone from APA Electronics
   - Available in very small 1212 package size
