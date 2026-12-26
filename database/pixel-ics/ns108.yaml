@@ -23,19 +23,9 @@ data:
   backup_line: false
   max_per_string: 1024
 datasheet:
-  url: https://web.archive.org/web/20230131080044id_/http://newstar-ledstrip.com/product/20220705164520116.pdf
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ns108-a9b5d598.pdf
-    sha256: a9b5d598df4047efad09cb6c27368582cf9afcf7a3ee0c5483040b9705581449
-    retrieved: '2026-11-28'
-    source: https://web.archive.org/web/20230131080044id_/http://newstar-ledstrip.com/product/20220705164520116.pdf
-  sources:
-    - url: https://web.archive.org/web/20230131080044id_/http://newstar-ledstrip.com/product/20220705164520116.pdf
-      host: manufacturer
-      notes: Newstar's NS108 spec (SPC/NS108 Rev. 04), Wayback capture
-    - url: https://voron.ua/files/pdf/led/NS108_5050.pdf
-      host: distributor
-      notes: Newstar NS108-5050-16bit spec (Rev. 04), distributor copy (Voron, UA)
+  url: https://voron.ua/files/pdf/led/NS108_5050.pdf # Newstar's own NS108-5050-16bit sheet, 18 pages; copy of the distributor Voron. Newstar's site no longer has the file, and the Wayback capture of it is cut off at 1 MB
+  version: Rev 04
+  language: en
 electrical:
   supply_voltage: 5.1V
   supply_voltage_notes: 'NS108 spec Rev. 04: VDD 5.1 V typical, 5.5 V max'
@@ -60,17 +50,17 @@ related:
       retrieved: '2026-11-18'
 sources:
   creator:
-    url: https://web.archive.org/web/20230131080044/http://newstar-ledstrip.com/product/20220705164520116.pdf
-    retrieved: '2026-11-18'
-    notes: 'Newstar NS108 spec: "NEWSTAR LED as the original IC developer of NS107S NS108 series digital led". Its Pixel LED Chip catalog lists each LED as "NS108 HD108": NS108 is the IC, HD108 the LED.'
+    url: https://voron.ua/files/pdf/led/NS108_5050.pdf
+    retrieved: '2026-12-25'
+    notes: 'Newstar NS108 spec: "NEWSTAR LED as the original IC developer of NS107S NS108 series digital led" (p1). Its Pixel LED Chip catalog lists each LED as "NS108 HD108": NS108 is the IC, HD108 the LED.'
   status:
     url: http://newstar-ledstrip.com/products.asp?sid=195&tid=274
     retrieved: '2026-11-20'
     notes: Newstar's Pixel LED Chip catalog lists NS108 HD108 in 5050 and 2020.
   release_year:
-    url: https://web.archive.org/web/20230131080044/http://newstar-ledstrip.com/product/20220705164520116.pdf
-    retrieved: '2026-11-18'
-    notes: The sheet's NS108 row says 2018; the NS108 spec's sample reel label is dated 2018-09-12.
+    url: https://voron.ua/files/pdf/led/NS108_5050.pdf
+    retrieved: '2026-12-25'
+    notes: The sheet's NS108 row says 2018; the NS108 spec's sample reel label is dated 2018-09-12 (p11).
   color.brightness_control:
     url: http://newstar-ledstrip.com/productshow847.html
     retrieved: '2026-11-20'
@@ -79,6 +69,10 @@ sources:
     url: https://web.archive.org/web/20250213151642/http://newstar-ledstrip.com/productshow847.html
     retrieved: '2026-11-18'
     notes: '"The maximum serial data input frequency 40MHZ, refresh rate of up to 27KHz, cascade up to 1024 points"'
+  electrical.gpio:
+    url: https://voron.ua/files/pdf/led/NS108_5050.pdf
+    retrieved: '2026-12-25'
+    notes: "Rev. 04 p6, '10. The IC electrical parameters': 'The signal input flip threshold VIH' min 3.0 V, VIL max 1.6 V, VDD=5.0V"
   electrical.max_current:
     url: http://newstar-ledstrip.com/productshow847.html
     retrieved: '2026-11-20'
