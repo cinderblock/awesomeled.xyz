@@ -8,11 +8,24 @@ data:
   protocol: icnd2110
   protocol_basis: datasheet
   clocked: true
+  channels: 12
+  bitrate: 30MHz
+  pixel_size_bits: 48
   backup_line: false
+datasheet:
+  url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf # Chipone's datasheet, hosted by Olympian LED
+  version: V1.1
+  language: en
+  date: '2018-08'
 electrical:
   output_voltage: 10V
-  output_voltage_notes: Top of the 5-10V output pixel voltage Advatek and ENTTEC list (no maker datasheet found)
-  supply_voltage: 5V
+  output_voltage_notes: Maximum rating
+  supply_voltage: 3.3-5.5V
+  max_current: 25mA
+  max_current_notes: At a 5 V supply; 15 mA at 3.3 V
+  current_programmable: true
+  current_range: 0.5-25mA
+  quiescent_current: 2.7mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/icnd2110
   - https://www.enttec.com/pixel-protocols/ICND2110
@@ -33,25 +46,41 @@ sources:
     retrieved: '2026-11-18'
     notes: "'Redundant Data Line: No'"
   color.channel_bits:
-    url: https://www.advateklighting.com/pixel-protocols/icnd2110
-    retrieved: '2026-11-18'
-    notes: "'It is a 16-bit protocol'; 'Color Types RGB'"
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.1 p2: '16 bit PWM gray scale'"
   color.pwm_frequency:
-    url: https://www.advateklighting.com/pixel-protocols/icnd2110
-    retrieved: '2026-11-18'
-    notes: "'PWM Rate 3840Hz' (ENTTEC: 3840Hz)"
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.1 p2: 'the super high refresh rate of 3840Hz can be easily reached'"
   electrical.supply_voltage:
-    url: https://www.advateklighting.com/pixel-protocols/icnd2110
-    retrieved: '2026-11-18'
-    notes: "'Input Voltage 5V', 'Output Pixel Voltage 5 - 10V'"
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-12-25'
+    notes: 'V1.1 p5: VDD 3.3 V minimum, 5 V typical, 5.5 V maximum'
   physical.packages:
-    url: https://www.advateklighting.com/pixel-protocols/icnd2110
-    retrieved: '2026-11-18'
-    notes: "'The control circuit comes in a QFN20 package' (ENTTEC: QFN20)"
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.1 p3: 'QFN20-4.5*2.5*0.8'"
   data.protocol:
     url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
     retrieved: '2026-11-20'
     notes: 'ICND2110 V1.1, page 8: a 128-bit start frame of ones, a 16-bit register, 96-bit data blocks with 16-bit blanks between them, and a 145-bit end frame of ones'
+  data.channels:
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.1 p2: '12-channel constant current output'"
+  data.bitrate:
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.1 p2: 'Data transfer frequency: fMAX=30MHz(Max)'"
+  electrical.output_voltage:
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-12-25'
+    notes: 'V1.1 p4, maximum ratings: output voltage 10V, output current 25 mA'
+  electrical.quiescent_current:
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-12-25'
+    notes: 'V1.1 p4: 2.7 mA typical with the outputs off and Rext open; 4.8 mA with Rext at 1.24 kΩ'
 technical_notes:
-  - No maker datasheet found; all values are from Advatek's and ENTTEC's protocol pages, so the channel count and frame format are unknown
-  - "Advatek: 'ICND2110 allows connection of three RGB LEDs per chip'"
+  - Twelve outputs, so four RGB LEDs per chip. Advatek says three
+  - One resistor sets the current of all twelve outputs
