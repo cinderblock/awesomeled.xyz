@@ -60,4 +60,4 @@ sources:
     retrieved: '2026-11-20'
     notes: 'Third party (Advatek): RGB, 8 bits, 800 kbps, data only. It also lists a 4-bit current control per color; no datasheet shows where that sits in the frame'
 technical_notes:
-  - No maker datasheet found; all values are from Advatek's and ENTTEC's protocol pages, so the frame format (and protocol family) is unknown
+  - No maker datasheet found; all values are from Advatek's and ENTTEC's protocol pages, so the frame format is unknown
