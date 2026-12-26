@@ -1,13 +1,14 @@
 name: UCS1912
 status: active
 creator: Lianxinke Microelectronics
-notes: Twelve outputs driving four RGB groups over the UCS1903 protocol, for 16-segment guardrail tubes
+notes: Twelve outputs driving four RGB groups, for 16-segment guardrail tubes
 aliases:
   - UCS1912B
   - UCS1912BS
 color:
   channel_bits: 8
   pwm_frequency: 1.8kHz
+  pwm_frequency_notes: Maker's product table; the 2012 datasheet says 1.5kHz
 data:
   protocol: ws2811
   protocol_basis: datasheet
@@ -17,8 +18,19 @@ data:
   bitrate: 800kHz
   pixel_size_bits: 24
   backup_line: false
+datasheet:
+  url: https://datasheet4u.com/pdf/753096/UCS1912B.pdf # UCS1912B ver2.3 (Chinese); datasheet4u mirror, maker (szucs.cn) hosts no PDFs
+  version: V2.3
+  language: zh-CN
+  date: '2012-09-11'
+  editions:
+    - url: https://datasheet4u.com/pdf/753097/UCS1912.pdf
+      language: zh-CN
+      host: community
+      notes: The 2011 UCS1912, an earlier part with UCS1903 timing (0.25 / 1µs); distributor copy, maker not named
 electrical:
-  output_voltage: 30V
+  output_voltage: 24V
+  output_voltage_notes: Recommended maximum; 30V absolute maximum
   supply_voltage: 5V
   supply_voltage_notes: VDD has a built-in 5 V regulator; 12 or 24 V supplies feed it through a series resistor (1K at 12 V, 3K at 24 V)
   max_current: 50mA
@@ -39,9 +51,9 @@ sources:
     retrieved: '2026-11-18'
     notes: 'Maker table: UCS1912BS, 12 channels. Pinout figure in the maker note shows R1-R4, G1-G4, B1-B4 (four RGB groups), DIN, DOUT.'
   data.pixel_size_bits:
-    url: http://szucs.cn/page165?article_id=19
-    retrieved: '2026-11-18'
-    notes: 'Derived: 800K/s and at least 1024 points at 30 frames/s leaves about 26 bits per point, i.e. one 24-bit RGB group per point (four per chip). No datasheet found.'
+    url: https://datasheet4u.com/pdf/753096/UCS1912B.pdf
+    retrieved: '2026-12-25'
+    notes: "ver2.3: '96bit 数据结构' per chip, four groups of 24 bits (R, G, B)"
   creator:
     url: http://szucs.cn/page165?article_id=19
     retrieved: '2026-11-18'
@@ -51,9 +63,12 @@ sources:
     retrieved: '2026-11-18'
     notes: UCS1912BS in the current product table; UCS1912B in the maker's application note and pinout figure
   electrical.output_voltage:
-    url: http://szucs.cn/page165?article_id=19
-    retrieved: '2026-11-18'
-    notes: "'输出端口耐压大于 30V' (output ports withstand more than 30 V); maker table 30 V"
+    - url: https://datasheet4u.com/pdf/753096/UCS1912B.pdf
+      retrieved: '2026-12-25'
+      notes: "ver2.3 p3, recommended operating range: '输出端口耐压 Vout' 24 V; absolute maximum 30 V"
+    - url: http://szucs.cn/page165?article_id=19
+      retrieved: '2026-11-18'
+      notes: "'输出端口耐压大于 30V' (more than 30 V); the maker's table says 30 V"
   data.protocol:
     url: https://datasheet4u.com/pdf/753096/UCS1912B.pdf
     retrieved: '2026-11-20'
