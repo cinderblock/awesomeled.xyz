@@ -92,10 +92,10 @@ sources:
     notes: "Sunmoon's product table lists the SM16804PB as SOP8 and the SM16804EB as ESOP8; the EB brief's text says 'Package: SOP8', but its pin diagram shows an exposed GND pad"
   data.protocol:
     - url: http://www.jad-leds.com/web/userfiles/download/SM16804PB-Datasheet.pdf
-      retrieved: '2026-11-18'
-      notes: "SM16804PB datasheet IBSZZIV1.1, Data Communication Protocol: single-polarity RZ code, T0H 0.3us / T1H 0.9us (+/-0.05us), reset at least 200us; 'Trst+ First chip 32bits data +Second chip 32bits data +......+ The N chip32bits data +16bits current gain +Trst', RGBW order, high bit first; the 16-bit gain word is 4 reserved bits then 4 bits each for R, G, B and W."
-    - url: https://www.advateklighting.com/pixel-protocols/sm16804
-      retrieved: '2026-11-18'
-      notes: "'SM16804 is equipped with all the same features as its previous version, SM16803, but is dedicated to RGBW'"
+      retrieved: '2026-12-25'
+      notes: "SM16804PB datasheet IBSZZIV1.1, Data Communication Protocol: single-polarity RZ code, T0H 0.3us / T1H 0.9us (+/-0.05us), reset at least 200us; 'Trst+ First chip 32bits data +Second chip 32bits data +......+ The N chip32bits data +16bits current gain +Trst', RGBW order, high bit first"
+    - url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041H15NV.pdf
+      retrieved: '2026-12-25'
+      notes: "SM16804PB full datasheet IBSZZOV1.0 (Chinese), p7: '电流增益数据共 16bits，红绿蓝白灯电流增益调节位各 4bits' (16 bits of gain: 4 each for red, green, blue, and white, sent in that order)"
 technical_notes:
   - Advatek lists a 5-30V output pixel voltage.
