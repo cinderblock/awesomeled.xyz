@@ -6,7 +6,9 @@ aliases:
 color:
   channel_bits: 5
 data:
-  type: LPD6803
+  protocol: lpd6803
+  protocol_basis: datasheet
+  protocol_notes: Four RGB pixels per chip
   clocked: true
   channels: 12
   bitrate: 15MHz
@@ -55,10 +57,6 @@ sources:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
     retrieved: '2026-12-10'
     notes: "'直接输入灰度数据，经内部逻辑调制成带反伽码校正的256级输出'; 输出占空比对照表 maps the 5-bit input 0-31 to a duty of 0-256 (in 1/256)"
-  data.type:
-    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
-    retrieved: '2026-12-10'
-    notes: "基本应用时序: '首先输入32BIT的“0”作为起始帧，再输入各点数据，数据均是高位先输入，数据在时钟上升沿输入'; '其格式包括1bit起始位“1”和3组5bit的灰度值' (bit15 start, bit14-10 R, bit9-5 G, bit4-0 B); '依次输入各点数据后，需要继续输入对应点数的附加脉冲（N个时钟脉冲），新数据才能完全生效'. That is the LPD6803 frame."
   data.clocked:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
     retrieved: '2026-12-10'
@@ -99,6 +97,10 @@ sources:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
     retrieved: '2026-12-10'
     notes: "'管脚图：SOP20' and '管脚图：DIP18', with outline drawings for both"
+  data.protocol:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "基本应用时序: '首先输入32BIT的“0”作为起始帧，再输入各点数据，数据均是高位先输入，数据在时钟上升沿输入'; '其格式包括1bit起始位“1”和3组5bit的灰度值' (bit15 start, bit14-10 R, bit9-5 G, bit4-0 B); '依次输入各点数据后，需要继续输入对应点数的附加脉冲（N个时钟脉冲），新数据才能完全生效'. That is the LPD6803 frame."
 technical_notes:
   - 'Pins: VDD, DI, CKI, CKO, DO, GND and twelve outputs (R1-R4, G1-G4, B1-B4); clock and data are regenerated for the next chip, and DI and CKI have built-in pull-ups'
   - The SOP20 package has three GND pins (1, 4 and 20), which must all be grounded on the board

@@ -3,7 +3,9 @@ notes: Nine outputs driving three RGB groups over the LPD6803 clock + data proto
 color:
   channel_bits: 5
 data:
-  type: LPD6803
+  protocol: lpd6803
+  protocol_basis: datasheet
+  protocol_notes: Three RGB pixels per chip; clock up to 15MHz
   clocked: true
   channels: 9
   bitrate: 15MHz
@@ -30,10 +32,6 @@ physical:
   packages:
     - DIP-16
 sources:
-  data.type:
-    url: https://datasheet4u.com/pdf/905173/UCS6909.pdf
-    retrieved: '2026-11-18'
-    notes: '基本应用时序: 32-bit 0 start frame, then per point a start bit 1 plus 5-bit R, G, B, MSB first on the clock rising edge, then N extra clocks: the LPD6803 frame. SanDevices and Falcon list it as LPD6803-equivalent.'
   data.channels:
     url: https://datasheet4u.com/pdf/905173/UCS6909.pdf
     retrieved: '2026-11-18'
@@ -50,6 +48,10 @@ sources:
     url: http://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
     retrieved: '2026-11-18'
     notes: "E682 manual, 'Full Pixel Type List': LPD6803 also equivalent to D705, LPD1101, UCS6909, UCS6912. Falcon's PixelTypes page agrees (LPD6803 type, 4 wires)."
+  data.protocol:
+    url: https://datasheet4u.com/pdf/905173/UCS6909.pdf
+    retrieved: '2026-11-18'
+    notes: '基本应用时序: 32-bit 0 start frame, then per point a start bit 1 plus 5-bit R, G, B, MSB first on the clock rising edge, then N extra clocks: the LPD6803 frame. SanDevices and Falcon list it as LPD6803-equivalent.'
 technical_notes:
   - 'Pins: VDD, DI, CKI, CKO, DO, two GND and nine outputs (DIP16); clock and data are regenerated for the next chip'
   - No maker is named in the datasheet. The 2012 T-1000S controller manual (https://www.nikom.biz/pdf/A404013.pdf) lists UCS6909 in both its LPD6803 group and its 32-gray-level UCS group (with UCS6912, UCS7009, UCS5903)

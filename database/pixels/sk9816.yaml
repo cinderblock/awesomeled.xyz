@@ -22,6 +22,8 @@ color:
     notes: One 16-bit gain word (4 bits each for R, G and B, plus 4 reserved) follows the last pixel's data in every frame
   pwm_frequency: 4kHz
 data:
+  protocol: sk9816
+  protocol_basis: datasheet
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -158,6 +160,10 @@ sources:
     - url: https://www.normandled.com/upload/201906/SK9816MICRO(SK9816-2427)%20LED%20Datasheet.pdf
       retrieved: '2026-12-11'
       notes: "SK9816MICRO: 'SK9816MICRO(SK9816-2427) is an intelligent external control LED light source that integrates a single-wire transmission three-channel (RGB) drive control circuit'; product naming 'SK 9816-MICRO-X-X', package outline 2.4x2.7x1.1mm"
+  data.protocol:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p8: 'First chip 24bits data +Second chip 24bits data ... +16bits current gain'; the per-chip stream diagram shows every chip passing on the 16-bit gain word"
 technical_notes:
   - 'Frame: reset, then 24 bits per pixel (R, G, B, most significant bit first), then one 16-bit current-gain word (4 bits R, 4 bits G, 4 bits B, 4 reserved), then reset (low for over 80us)'
   - The reserved 4 gain bits must still be sent; any value will do

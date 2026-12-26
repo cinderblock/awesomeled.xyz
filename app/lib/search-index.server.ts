@@ -4,12 +4,12 @@
  * by the browser the first time someone searches.
  */
 
-import { loadCategoryData } from './data';
+import { loadCategoryData, loadProtocols } from './data';
 import { entityName, fieldText, fieldValues, getPath, isEmptyValue } from './fields';
 import { loadFieldCatalog } from './fields.server';
 import { factColumns, keyFacts } from './key-facts.server';
 import { firstImageFile } from './images';
-import { otherNames } from './relations';
+import { otherNames, protocolIds } from './relations';
 import type { SearchDoc } from './search';
 import { CATEGORIES } from './types';
 
@@ -20,6 +20,7 @@ const PROSE_LIMIT = 240;
 /** The whole database as search records. */
 export function buildSearchIndex(): SearchDoc[] {
   const docs: SearchDoc[] = [];
+  const protocols = new Map(loadProtocols().map((p) => [p.id, p]));
   for (const category of CATEGORIES) {
     const fields = loadFieldCatalog(category.id);
     const columns = factColumns(category.id);
@@ -53,6 +54,10 @@ export function buildSearchIndex(): SearchDoc[] {
         } else if (['enum', 'tags', 'keys', 'entity'].includes(field.kind)) {
           for (const v of fieldValues(field, value)) parts.add(v);
         }
+      }
+      // What its protocol is also called ("WS281x"); the name is a field value
+      for (const id of protocolIds(entry)) {
+        for (const alias of protocols.get(id)?.aliases ?? []) parts.add(alias);
       }
       parts.delete(entry.name);
       if (maker) parts.delete(maker);

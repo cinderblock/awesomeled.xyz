@@ -31,11 +31,11 @@ function clockConflict(pixel: PixelOption, controller: ControllerOption | null):
   return null;
 }
 
-/** What the search box looks in: names, protocol family, and packages ("5050") */
+/** What the search box looks in: names, protocols, and packages ("5050") */
 const searchFields = (pixel: PixelOption) => ({
   n: pixel.name,
   a: pixel.aliases,
-  t: [pixel.family, pixel.packages].filter(Boolean).join(' | '),
+  t: [...pixel.protocols.map((p) => p.name), pixel.packages].filter(Boolean).join(' | '),
 });
 
 export function PixelPicker({ pixels, selectedId, controller, onSelect }: PixelPickerProps) {

@@ -11,7 +11,11 @@ color:
   pwm_frequency: 2kHz
   pwm_frequency_notes: 400Hz on the first revision
 data:
-  type: WS2811 # protocol family (stream 4 links ICs that speak it)
+  protocol: # files in database/protocols, the default first; most parts have one: protocol: ws2811
+    - ws2811
+    - ws2811-400k
+  protocol_basis: datasheet # or claim: a maker or controller maker says so, no datasheet does
+  protocol_notes: RGB order; the SET pin selects 400 kbit/s # what sets it apart (optional)
   clocked: false
   channels: 3
   bitrate: 800kHz

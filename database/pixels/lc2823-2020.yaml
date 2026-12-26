@@ -7,7 +7,8 @@ color:
     scope: global
   pwm_frequency: 27kHz
 data:
-  type: APA102
+  protocol: apa102
+  protocol_basis: datasheet
   clocked: true
   backup_line: false
 datasheet:
@@ -35,3 +36,7 @@ sources:
     url: https://www.szledcolor.com/Public/editor/attached/file/20191030/LC8823%202020.pdf
     retrieved: '2026-11-18'
     notes: Shenzhen LED Color Opto Electronic Co.,ltd
+  data.protocol:
+    url: https://www.szledcolor.com/Public/editor/attached/file/20191030/LC8823%202020.pdf
+    retrieved: '2026-11-20'
+    notes: 'LC8823-2020 datasheet, page 5: a 32-bit start frame of zeros, then per LED a marker, 5 bits of brightness (D4 to D0) and 8 bits each of blue, green, red'

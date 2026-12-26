@@ -18,7 +18,13 @@ import { formatPriceText, parsePrice, priceUSD, toUSD } from '../currency';
 import { optionPrice, priceOptions, type PriceOption } from '../price-options';
 import { flattenPlatforms } from '../platforms';
 import { firstImageFile, imageUrl } from '../images';
-import { normalizeName, otherNames, type Database, type RelationGraph } from '../relations';
+import {
+  namedProtocols,
+  normalizeName,
+  otherNames,
+  type Database,
+  type RelationGraph,
+} from '../relations';
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -254,8 +260,8 @@ export interface PixelOption {
   aliases?: string[];
   image?: string;
   status?: string;
-  /** Protocol family (data.type), e.g. "WS2811/12" */
-  family?: string;
+  /** The protocols it takes (data.protocol), its default first */
+  protocols: { id: string; name: string }[];
   /** true = clocked (data + clock), false = data-only, null = unknown */
   clocked: boolean | null;
   /** Has a failover data wire (WS2813-style) */
@@ -346,7 +352,7 @@ function sharedPixelFields(entry: BaseEntry) {
     name: entry.name,
     aliases: searchNames(entry),
     status: str(entry.status),
-    family: str(data.type),
+    protocols: [],
     clocked: typeof data.clocked === 'boolean' ? data.clocked : null,
     backupLine: data.backup_line === true,
     channels: pixelChannels(entry),
@@ -563,8 +569,8 @@ export interface ControllerOption {
   listedProtocols: string[];
   /** Pixel option ids those names resolve to (via names, aliases, variants) */
   drives: string[];
-  /** Normalized protocol families of the parts in `drives` */
-  driveFamilies: string[];
+  /** Ids of the protocols those names stand for (relations.ts namedProtocols) */
+  driveProtocols: string[];
   /** Normalized control-protocol tokens it accepts (artnet, sacn, …) */
   inputProtocols: string[];
   /** Physical inputs for display ("Ethernet", "Wi-Fi") */
@@ -734,7 +740,7 @@ export function buildControllerOption(
     clockedSupport,
     listedProtocols: strings(outputs.protocols),
     drives: outgoingIds(graph, ref, 'drives', PIXEL_ID),
-    driveFamilies: [],
+    driveProtocols: [],
     inputProtocols,
     inputs: Object.entries(dict(inputs.physical))
       .filter(([, v]) => v !== false && v != null)
@@ -859,7 +865,7 @@ export function buildBoardOption(entry: BaseEntry): ControllerOption | null {
     clockedSupport: 'unknown',
     listedProtocols: [],
     drives: [],
-    driveFamilies: [],
+    driveProtocols: [],
     inputProtocols: [],
     inputs: [],
     standalone: false,
@@ -1378,22 +1384,25 @@ export function buildCatalog(db: Database, graph?: RelationGraph): Catalog {
     ...entries('pixel-ics').map(buildPixelIcOption).sort(byName),
   ];
 
-  // A controller that lists one member of a protocol family can drive the
-  // rest of it (SK6812 speaks the WS2812 protocol)
-  const familyOf = new Map(pixels.map((p) => [p.id, p.family]));
-  const withFamilies = (option: ControllerOption): ControllerOption => {
-    option.driveFamilies = [
-      ...new Set(
-        option.drives
-          .map((id) => familyOf.get(id))
-          .filter((f): f is string => !!f)
-          .map(normalizeName)
-      ),
-    ];
+  for (const pixel of pixels) {
+    pixel.protocols = (graph?.protocolsOf.get(pixel.ref) ?? []).map((id) => ({
+      id,
+      name: graph?.names.get(`protocols/${id}`) ?? id,
+    }));
+  }
+
+  // A controller that lists one part can drive the others that take the same
+  // protocol (SK6812 takes the WS2812's)
+  const withProtocols = (option: ControllerOption): ControllerOption => {
+    if (!graph) return option;
+    const named = (graph.outgoing.get(option.ref) ?? [])
+      .filter((edge) => edge.kind === 'drives')
+      .map((edge) => edge.to);
+    option.driveProtocols = [...namedProtocols(graph, named)];
     return option;
   };
   const controllers = entries('controllers')
-    .map((e) => withFamilies(buildControllerOption(e, graph)))
+    .map((e) => withProtocols(buildControllerOption(e, graph)))
     .filter((c) => !drivesNoPixelStrings(c));
 
   const shifters = entries('level-converters').map(buildShifterOption).sort(byName);
@@ -1404,7 +1413,7 @@ export function buildCatalog(db: Database, graph?: RelationGraph): Catalog {
   const adapters = entries('adapters')
     .map((e) => buildAdapterOption(e, graph, buffers))
     .filter((a): a is ControllerOption => a !== null)
-    .map((a) => withFamilies(withHosts(a, hostIndex)))
+    .map((a) => withProtocols(withHosts(a, hostIndex)))
     // Every host has left the database: nothing to plug it into
     .filter((a) => a.hostIds.length > 0);
 

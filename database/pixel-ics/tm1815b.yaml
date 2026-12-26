@@ -14,6 +14,8 @@ color:
   pwm_frequency: 1kHz
   pwm_frequency_notes: 900-1100 Hz
 data:
+  protocol: tm1814-400k
+  protocol_basis: datasheet
   clocked: false
   channels: 4
   bitrate: 400kHz
@@ -135,6 +137,10 @@ sources:
     - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
       retrieved: '2026-12-10'
       notes: "Titan Micro TM1815A V1.2: '数据传输速率200KHz', T0l 1240 / 1440 / 1640 ns, T1l 2600 / 2880 / 4000 ns, period 5 us; the rest of the datasheet matches the TM1815B's"
+  data.protocol:
+    url: https://datasheet.lcsc.com/datasheet/pdf/94f025f5c4364a6d4bc3bf55239b6ade.pdf
+    retrieved: '2026-12-10'
+    notes: "'数据传输速率400KHz'; 开关特性 Fin 400 KHz; 时序特性: T0l 620 / 720 / 820 ns, T1l 1300 / 1440 / 2000 ns, period 2.5 us, Reset high at least 200 us; '0 码或 1 码周期在 2.5μs（频率 400KHz）至 5μs（频率 200KHz）范围内，芯片均可正常工作'"
 technical_notes:
   - 'Idle-high single-wire code: the line rests high, the 0 and 1 codes differ in their low time (720 ns and 1440 ns in a 2.5 us bit) and Reset is a high level of at least 200 us'
   - 'Every frame starts with two 32-bit words, C1 (a 6-bit current setting for each of W, R, G, B) and C2 (its bitwise complement), which every chip takes and forwards; the 32-bit W R G B PWM packets follow, one per chip'

@@ -14,7 +14,9 @@ color:
   pwm_frequency: 4.6kHz
   pwm_frequency_notes: Rev 07 (2019); the 2016 rev 01 sheet said 1.2kHz
 data:
-  type: APA102
+  protocol: apa102
+  protocol_basis: datasheet
+  protocol_notes: Shows each frame only after the next start frame
   clocked: true
   bitrate: 30MHz
   pixel_size_bits: 32
@@ -96,10 +98,6 @@ sources:
     - url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
       retrieved: '2026-11-22'
       notes: '8. The electrical parameters, page 4: The frequency of PWM, FPWM 1.2 KHZ typical (rev 01)'
-  data.type:
-    url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: "The YAML's datasheet: Opsco SK9822 specification Rev."
   electrical.wattage:
     - url: https://www.normandled.com/upload/201909/SK9822%20LED%20Datasheet.pdf
       retrieved: '2026-12-10'
@@ -107,6 +105,10 @@ sources:
     - url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
       retrieved: '2026-11-18'
       notes: 'Rev 01: 5.5x5.0x1.6mm Top SMD Type 0.2Watt Power'
+  data.protocol:
+    url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: Opsco SK9822 specification Rev.
 technical_notes:
   - APA102 protocol compatible clone with improved brightness control
   - 5-bit brightness uses current control instead of APA102's PWM - no 400Hz flicker

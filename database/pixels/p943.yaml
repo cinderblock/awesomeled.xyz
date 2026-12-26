@@ -5,6 +5,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.6kHz
 data:
+  protocol: apa106
+  protocol_basis: datasheet
+  protocol_notes: RGB order; two inputs; a 12µs gap after every pixel
   clocked: false
   bitrate: 800kHz
   backup_line: true
@@ -38,6 +41,10 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/p943
     retrieved: '2026-11-18'
     notes: "'The control circuit and LEDs are integrated in a 5050 SMD package'; ENTTEC: 'SMD5050 with integrated LEDs'"
+  data.protocol:
+    url: http://www.will-led.com/content/?70.html
+    retrieved: '2026-11-20'
+    notes: "WEERSOM's P943 page: T0H 0.35 us, T1H 1.36 us (+/-150 ns), reset 50 us, a 12 us wait between pixels; 24 bits, R G B, high bit first"
 technical_notes:
   - No maker datasheet found; all values are from Advatek's and ENTTEC's protocol pages, which give a 5V input and a 5-17V output pixel voltage
   - Advatek's P943 specs match its P9883 page (same designer, data-only 8-bit RGB, 800 kbps, 1600Hz PWM, 5-17V, redundant data line), but no source says the P943 contains a P9883

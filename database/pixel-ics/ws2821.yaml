@@ -7,7 +7,8 @@ aliases:
 color:
   channel_bits: 8
 data:
-  type: DMX512P
+  protocol: dmx512
+  protocol_basis: datasheet
   clocked: false
   channels: 3
   bitrate: 750kHz
@@ -52,17 +53,10 @@ sources:
     url: https://www.acdcshop.gr/content/WS2821.pdf
     retrieved: '2026-11-18'
     notes: WorldSemi document (http://www.world-semi.com on every page). The current world-semi.com driver-IC catalog does not list it.
-  data.type:
-    - url: https://www.acdcshop.gr/content/WS2821.pdf
-      retrieved: '2026-11-18'
-      notes: "'Signal adopts the single line parallel connection type', 'Signal can compatible and expand the DMX512(1990) protocol signal', 'Data transmission speed is 250Kbps~750Kbps'"
-    - url: https://www.advateklighting.com/pixel-protocols/dmx512
-      retrieved: '2026-11-18'
-      notes: Advatek's single-wire DMX512 chip table lists WS2821 (RGB, 250-750 kbps); differential parts are on its separate DMX512-D page
   data.pixel_size_bits:
     url: https://www.acdcshop.gr/content/WS2821.pdf
     retrieved: '2026-11-18'
-    notes: "One DMX512 slot per channel, 'each frame of data including 1 low start bit, 8 data bits, 2 stop bit high level': 3 x 11 bit-times per RGB pixel. The pixel-ics/dmx512 entry counts only the 24 data bits."
+    notes: "One DMX512 slot per channel, 'each frame of data including 1 low start bit, 8 data bits, 2 stop bit high level': 3 x 11 bit-times per RGB pixel."
   data.max_per_string:
     url: https://www.acdcshop.gr/content/WS2821.pdf
     retrieved: '2026-11-18'
@@ -79,6 +73,13 @@ sources:
     url: https://www.acdcshop.gr/content/WS2821.pdf
     retrieved: '2026-11-18'
     notes: "'R/G/B output default current 19mA,maximum 60mA'; 'When the REXT being non connected ... output current is 19mA(default value) ... its range is 19mA~60mA'"
+  data.protocol:
+    - url: https://www.acdcshop.gr/content/WS2821.pdf
+      retrieved: '2026-11-18'
+      notes: "'Signal adopts the single line parallel connection type', 'Signal can compatible and expand the DMX512(1990) protocol signal', 'Data transmission speed is 250Kbps~750Kbps'"
+    - url: https://www.advateklighting.com/pixel-protocols/dmx512
+      retrieved: '2026-11-18'
+      notes: Advatek's single-wire DMX512 chip table lists WS2821 (RGB, 250-750 kbps); differential parts are on its separate DMX512-D page
 technical_notes:
   - Each chip stores its own address; addresses are written in one pass along the ADRI/ADRO chain (an independent write-code line), so one failed chip doesn't affect the others
   - SPWM pin low reverses the output polarity of all three channels

@@ -7,7 +7,8 @@ color:
   pwm_frequency: 4kHz
   pwm_frequency_notes: "Patented SM-PWM, 'refresh rate is up to 4KHz'; the 8-bit input is gamma-corrected to 65,536 output levels"
 data:
-  type: SM16803
+  protocol: sm16803
+  protocol_basis: datasheet
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -54,13 +55,6 @@ sources:
     url: https://www.chinaasic.com/websiteManage/product/20230523111339341.pdf
     retrieved: '2026-11-18'
     notes: Sunmoon (chinaasic.com) SM16803PB brief
-  data.type:
-    - url: https://www.chinaasic.com/websiteManage/product/20230523111339341.pdf
-      retrieved: '2026-11-18'
-      notes: "New label. SM16803PB brief: 'Adopt single-line return-to-zero code SID data protocol', 800Kbps, 'OUT R/G/B each 4bits current gain adjustment bit'; the gain is sent on the data line, so the frame is not plain WS2811/12. The frame layout is not in the public brief; the RGBW SM16804PB datasheet sends 32 bits per chip plus one 16-bit current-gain word per frame."
-    - url: https://www.advateklighting.com/pixel-protocols/sm16803
-      retrieved: '2026-11-18'
-      notes: "'SM16803 receives 8-bit data, but upscales this to a gamma-corrected 16-bit curve'; 'Use the 4-bit current control per color ... can be set when configuring your PixLite Mk3 controller'"
   data.channels:
     url: https://www.chinaasic.com/websiteManage/product/20230523111339341.pdf
     retrieved: '2026-11-18'
@@ -77,5 +71,12 @@ sources:
     url: https://www.chinaasic.com/websiteManage/product/20230523111339341.pdf
     retrieved: '2026-11-18'
     notes: "'The default output current of SM16803PB is 19mA (REXT port is floating), and the current can be set to 1.8mA~19mA through the current gain adjustment function, a total of 16 current gain levels; the maximum current of OUT R/G/B can also be set to 60mA through the external resistor of the REXT port.'"
+  data.protocol:
+    - url: https://www.chinaasic.com/websiteManage/product/20230523111339341.pdf
+      retrieved: '2026-11-18'
+      notes: "SM16803PB brief: 'Adopt single-line return-to-zero code SID data protocol', 800Kbps, 'OUT R/G/B each 4bits current gain adjustment bit'; the gain is sent on the data line, so the frame is longer than a plain WS2811 one. The frame layout is not in the public brief; the RGBW SM16804PB datasheet sends 32 bits per chip plus one 16-bit current-gain word per frame."
+    - url: https://www.advateklighting.com/pixel-protocols/sm16803
+      retrieved: '2026-11-18'
+      notes: "'SM16803 receives 8-bit data, but upscales this to a gamma-corrected 16-bit curve'; 'Use the 4-bit current control per color ... can be set when configuring your PixLite Mk3 controller'"
 technical_notes:
   - Advatek lists a 5-30V output pixel voltage.

@@ -19,8 +19,11 @@
  *  - Slug refs: `outputs.connector.ref`.
  *  - The generic `related` array: `{type, ref}` items with any `<category>/<slug>`.
  *
- * Protocol families (pixels / pixel ICs sharing a `data.type`) are derived as
- * an implicit symmetric grouping, not stored as edges.
+ * Pixels and pixel ICs name their protocol by id (`data.protocol`, a file in
+ * database/protocols), so parts that share one are derived as an implicit
+ * symmetric grouping, not stored as edges. A protocol also answers to its own
+ * name and aliases where no part does: a controller that lists "WS281x" links
+ * to the WS2811 protocol.
  */
 
 import type { BaseEntry, SourceRecord } from './types';
@@ -28,8 +31,15 @@ import type { BaseEntry, SourceRecord } from './types';
 /** Entries per category id, as loaded from database/<category>/*.yaml */
 export type Database = ReadonlyMap<string, readonly BaseEntry[]>;
 
-/** "<category>/<slug>" */
+/** "<category>/<slug>"; a protocol's is "protocols/<id>" */
 export type EntryRef = string;
+
+const PROTOCOL_PREFIX = 'protocols/';
+
+/** Reference to a protocol, or null for an entry's */
+function protocolOfRef(ref: EntryRef): string | null {
+  return ref.startsWith(PROTOCOL_PREFIX) ? ref.slice(PROTOCOL_PREFIX.length) : null;
+}
 
 export type EdgeKind =
   // name-list and slug fields
@@ -311,25 +321,29 @@ export function makersOf(entry: BaseEntry): { key: string; label: string }[] {
   return out;
 }
 
-/** Protocol family label from a pixel / pixel IC entry's `data.type` */
-function protocolFamily(entry: BaseEntry): string | null {
-  const t = (entry.data as { type?: unknown } | undefined)?.type;
-  return typeof t === 'string' && t.trim() ? t.trim() : null;
+/** Protocol ids of a pixel / pixel IC (`data.protocol`), its default first */
+export function protocolIds(entry: BaseEntry): string[] {
+  return asStrings((entry.data as { protocol?: unknown } | undefined)?.protocol);
+}
+
+/** Whether only a maker's or a third party's statement supports `data.protocol` */
+export function protocolIsClaim(entry: BaseEntry): boolean {
+  return (entry.data as { protocol_basis?: unknown } | undefined)?.protocol_basis === 'claim';
 }
 
 export interface RelationGraph {
   edges: Edge[];
   outgoing: Map<EntryRef, Edge[]>;
   incoming: Map<EntryRef, Edge[]>;
-  /** ref → display name, for every entry in the database */
+  /** ref → display name, for every entry and protocol in the database */
   names: Map<EntryRef, string>;
   indexes: Record<IndexName, NameIndex>;
   unresolved: UnresolvedName[];
   dangling: DanglingRef[];
-  /** Normalized protocol family → member refs (pixels + pixel ICs) */
-  families: Map<string, EntryRef[]>;
-  /** ref → its protocol family label as written */
-  familyOf: Map<EntryRef, string>;
+  /** Protocol id → the parts that take it (pixels + pixel ICs) */
+  protocolMembers: Map<string, EntryRef[]>;
+  /** Pixel / pixel IC ref → its protocol ids, the default first */
+  protocolsOf: Map<EntryRef, string[]>;
   /** Derived per-entry compatibility summary (see LinkedSummary) */
   linked: Map<EntryRef, LinkedSummary>;
   /** Maker key → display label (most common spelling) + every entry it made */
@@ -344,8 +358,8 @@ export interface RelationGraph {
 export interface LinkedSummary {
   /**
    * Controllers / adapters: every pixel this hardware can drive — the names
-   * the maker lists, plus the same-protocol parts of those (`data.type`
-   * families), or, when the maker lists none, what its firmware (WLED, FPP,
+   * the maker lists, plus the same-protocol parts of those (`data.protocol`),
+   * or, when the maker lists none, what its firmware (WLED, FPP,
    * ESPixelStick) supports. Clocked parts are dropped for data-only outputs
    * and vice versa. Includes the maker's own spellings so a cell's pill can
    * be clicked into a filter.
@@ -369,13 +383,30 @@ export interface LinkedSummary {
 
 const PIXEL_HARDWARE = ['controllers', 'adapters'];
 
+/**
+ * The protocols something can send, from the parts and protocols it names. A
+ * part that takes several (a speed pin) only vouches for its default: a
+ * controller that lists the TM1809 may never send its 400 kbit/s mode.
+ */
+export function namedProtocols(
+  graph: Pick<RelationGraph, 'protocolsOf'>,
+  refs: Iterable<EntryRef>
+): Set<string> {
+  const out = new Set<string>();
+  for (const ref of refs) {
+    const id = protocolOfRef(ref) ?? graph.protocolsOf.get(ref)?.[0];
+    if (id) out.add(id);
+  }
+  return out;
+}
+
 function computeLinked(
   db: Database,
   names: Map<EntryRef, string>,
   outgoing: Map<EntryRef, Edge[]>,
   incoming: Map<EntryRef, Edge[]>,
-  families: Map<string, EntryRef[]>,
-  familyOf: Map<EntryRef, string>
+  protocolMembers: Map<string, EntryRef[]>,
+  protocolsOf: Map<EntryRef, string[]>
 ): Map<EntryRef, LinkedSummary> {
   const linked = new Map<EntryRef, LinkedSummary>();
   const summary = (ref: EntryRef) => {
@@ -390,13 +421,11 @@ function computeLinked(
     const c = (entryByRef.get(ref)?.data as { clocked?: unknown } | undefined)?.clocked;
     return typeof c === 'boolean' ? c : null;
   };
-  // A part plus every other part speaking the same protocol
-  const withFamily = (refs: Iterable<EntryRef>) => {
-    const out = new Set<EntryRef>();
-    for (const r of refs) {
-      out.add(r);
-      const fam = familyOf.get(r);
-      for (const m of fam ? (families.get(normalizeName(fam)) ?? []) : []) out.add(m);
+  // The named parts plus every other part that takes one of their protocols
+  const withSameProtocol = (refs: EntryRef[]) => {
+    const out = new Set(refs.filter((r) => protocolOfRef(r) == null));
+    for (const id of namedProtocols({ protocolsOf }, refs)) {
+      for (const m of protocolMembers.get(id) ?? []) out.add(m);
     }
     return out;
   };
@@ -422,7 +451,7 @@ function computeLinked(
       }
       if (base.length === 0 && listed.length === 0) continue;
       const clocked = get(entry, 'outputs.clocked');
-      const parts = [...withFamily(base)].filter((r) => {
+      const parts = [...withSameProtocol(base)].filter((r) => {
         const c = clockedOf(r);
         if (clocked === false && c === true) return false;
         if ((clocked === 'always' || clocked === true) && c === false) return false;
@@ -445,7 +474,7 @@ function computeLinked(
   const libraryCount = new Map<EntryRef, number>();
   for (const entry of db.get('drive-libraries') ?? []) {
     const ref = `drive-libraries/${entry.id}`;
-    for (const r of withFamily(targets(ref, 'supports'))) {
+    for (const r of withSameProtocol(targets(ref, 'supports'))) {
       libraryCount.set(r, (libraryCount.get(r) ?? 0) + 1);
     }
   }
@@ -483,11 +512,15 @@ function computeLinked(
   return linked;
 }
 
-export function buildRelationGraph(db: Database): RelationGraph {
+export function buildRelationGraph(
+  db: Database,
+  protocols: readonly BaseEntry[] = []
+): RelationGraph {
   const names = new Map<EntryRef, string>();
   for (const [category, entries] of db) {
     for (const e of entries) names.set(`${category}/${e.id}`, e.name);
   }
+  for (const p of protocols) names.set(PROTOCOL_PREFIX + p.id, p.name);
 
   const indexes = Object.fromEntries(
     (Object.keys(INDEX_CATEGORIES) as IndexName[]).map((k) => [
@@ -495,6 +528,14 @@ export function buildRelationGraph(db: Database): RelationGraph {
       buildIndex(db, INDEX_CATEGORIES[k]),
     ])
   ) as Record<IndexName, NameIndex>;
+  // A name that is some part's stays that part's: only what is left over
+  // ("WS281x", "DMX512-D") reaches the protocol
+  const partNames = new Set(indexes.pixel.keys());
+  for (const p of protocols) {
+    for (const key of entryNames(p).flatMap(nameKeys)) {
+      if (!partNames.has(key)) indexes.pixel.set(key, [PROTOCOL_PREFIX + p.id]);
+    }
+  }
 
   const edges: Edge[] = [];
   const unresolved: UnresolvedName[] = [];
@@ -572,17 +613,19 @@ export function buildRelationGraph(db: Database): RelationGraph {
     incoming.get(e.to)!.push(e);
   }
 
-  const families = new Map<string, EntryRef[]>();
-  const familyOf = new Map<EntryRef, string>();
+  const protocolMembers = new Map<string, EntryRef[]>(protocols.map((p) => [p.id, []]));
+  const protocolsOf = new Map<EntryRef, string[]>();
   for (const category of INDEX_CATEGORIES.pixel) {
     for (const entry of db.get(category) ?? []) {
-      const fam = protocolFamily(entry);
-      if (!fam) continue;
       const ref = `${category}/${entry.id}`;
-      familyOf.set(ref, fam);
-      const key = normalizeName(fam);
-      if (!families.has(key)) families.set(key, []);
-      families.get(key)!.push(ref);
+      const known = protocolIds(entry).filter((id) => {
+        if (protocolMembers.has(id)) return true;
+        dangling.push({ from: ref, field: 'data.protocol', ref: id, problem: 'no such protocol' });
+        return false;
+      });
+      if (!known.length) continue;
+      protocolsOf.set(ref, known);
+      for (const id of known) protocolMembers.get(id)!.push(ref);
     }
   }
 
@@ -611,9 +654,9 @@ export function buildRelationGraph(db: Database): RelationGraph {
     indexes,
     unresolved,
     dangling,
-    families,
-    familyOf,
-    linked: computeLinked(db, names, outgoing, incoming, families, familyOf),
+    protocolMembers,
+    protocolsOf,
+    linked: computeLinked(db, names, outgoing, incoming, protocolMembers, protocolsOf),
     makers,
   };
 }
@@ -642,10 +685,12 @@ export interface LinkRow {
   label: string;
   /**
    * Proper noun shown verbatim after the label: a maker ("beagleboard.org"),
-   * a protocol family ("(WS2811/12)"), a firmware ("(via WLED)")
+   * a protocol ("WS2811"), a firmware ("(via WLED)")
    */
   subject?: string;
-  kind: EdgeKind | 'family-protocol' | 'compatible-hardware' | 'via-firmware' | 'same-maker';
+  /** Page about the subject, linked from it */
+  subjectTo?: string;
+  kind: EdgeKind | 'same-protocol' | 'compatible-hardware' | 'via-firmware' | 'same-maker';
   direction: 'forward' | 'reverse' | 'derived';
   items: LinkItem[];
   /** One explanation for the whole row, shown once after its items */
@@ -700,6 +745,23 @@ function sortItems(items: LinkItem[]): LinkItem[] {
   );
 }
 
+/** How many controllers and adapters can drive a part, each a filtered table away */
+function compatibleHardwareRow(graph: RelationGraph, ref: EntryRef): LinkRow | null {
+  const counts = Object.entries(graph.linked.get(ref)?.hardwareBy ?? {});
+  if (!counts.length) return null;
+  const name = graph.names.get(ref) ?? ref;
+  return {
+    label: 'All compatible hardware',
+    kind: 'compatible-hardware',
+    direction: 'derived',
+    items: counts.map(([category, n]) => ({
+      name: `${n} ${n === 1 ? category.replace(/s$/, '') : category}`,
+      to: `/${category}?f=linked.pixels:${escapeFilterValue(name)}`,
+    })),
+    note: 'Every controller and adapter that lists this part or a same-protocol one, or runs firmware that supports it',
+  };
+}
+
 /**
  * Everything linked to `ref`, grouped into labeled rows for its detail page.
  * Forward name-list links are NOT included (pages render those inline, in the
@@ -749,30 +811,21 @@ export function linksForEntry(graph: RelationGraph, ref: EntryRef, entry: BaseEn
     );
   }
 
-  const fam = graph.familyOf.get(ref);
-  if (fam) {
-    const members = (graph.families.get(normalizeName(fam)) ?? []).filter((r) => r !== ref);
-    if (members.length) {
-      row('Same protocol', 'family-protocol', 'derived', `(${fam})`).items.push(
-        ...members.map((m) => itemFor(graph, m))
-      );
-    }
+  // One row per protocol: a part with a speed pin takes two
+  for (const id of graph.protocolsOf.get(ref) ?? []) {
+    const members = (graph.protocolMembers.get(id) ?? []).filter((r) => r !== ref);
+    if (!members.length) continue;
+    const protocolRef = PROTOCOL_PREFIX + id;
+    const r = row('Same protocol', 'same-protocol', 'derived', graph.names.get(protocolRef) ?? id);
+    r.subjectTo = `/${protocolRef}`;
+    r.items.push(...members.map((m) => itemFor(graph, m)));
   }
 
   // Pixels: everything that can drive this part (listed, same protocol, or
   // via firmware) is a filtered table away
   const summary = graph.linked.get(ref);
-  if (summary?.hardwareBy) {
-    const r = row('All compatible hardware', 'compatible-hardware', 'derived');
-    r.note =
-      'Every controller and adapter that lists this part or a same-protocol one, or runs firmware that supports it';
-    for (const [category, n] of Object.entries(summary.hardwareBy)) {
-      r.items.push({
-        name: `${n} ${n === 1 ? category.replace(/s$/, '') : category}`,
-        to: `/${category}?f=linked.pixels:${escapeFilterValue(entry.name)}`,
-      });
-    }
-  }
+  const hardware = compatibleHardwareRow(graph, ref);
+  if (hardware) rows.set(hardware.label, hardware);
   // Hardware with no maker-published IC list: what its firmware supports
   if (summary?.pixelsVia?.length) {
     for (const edge of graph.outgoing.get(ref) ?? []) {
@@ -799,11 +852,7 @@ export function linksForEntry(graph: RelationGraph, ref: EntryRef, entry: BaseEn
     }
   }
 
-  const DERIVED_ORDER: LinkRow['kind'][] = [
-    'via-firmware',
-    'family-protocol',
-    'compatible-hardware',
-  ];
+  const DERIVED_ORDER: LinkRow['kind'][] = ['via-firmware', 'same-protocol', 'compatible-hardware'];
   const order = (r: LinkRow) =>
     r.kind === 'same-maker'
       ? KIND_ORDER.length + DERIVED_ORDER.length
@@ -838,6 +887,79 @@ export function linksForEntry(graph: RelationGraph, ref: EntryRef, entry: BaseEn
   };
 }
 
+/**
+ * Everything linked to a protocol, for its page: the parts that take it, split
+ * by what says so, and what sends it. Hardware and libraries count when they
+ * name the protocol or a part that takes it by default (namedProtocols).
+ */
+export function linksForProtocol(
+  graph: RelationGraph,
+  db: Database,
+  id: string
+): { members: LinkRow[]; worksWith: LinkRow[] } {
+  const entryOf = (ref: EntryRef) => {
+    const [category, slug] = ref.split('/');
+    return db.get(category)?.find((e) => e.id === slug);
+  };
+  const refs = graph.protocolMembers.get(id) ?? [];
+  const memberItem = (ref: EntryRef): LinkItem => {
+    const notes = get(entryOf(ref), 'data.protocol_notes');
+    return { ...itemFor(graph, ref), notes: typeof notes === 'string' ? notes : undefined };
+  };
+  const isClaim = (ref: EntryRef) => {
+    const entry = entryOf(ref);
+    return entry != null && protocolIsClaim(entry);
+  };
+  const memberRow = (label: string, of: EntryRef[], note?: string): LinkRow => ({
+    label,
+    kind: 'same-protocol',
+    direction: 'derived',
+    items: sortItems(of.map(memberItem)),
+    note,
+  });
+  const members = [
+    memberRow(
+      'Per its own datasheet',
+      refs.filter((r) => !isClaim(r))
+    ),
+    memberRow(
+      'By claim only',
+      refs.filter(isClaim),
+      'No datasheet shows it: a maker, a controller maker, or a measurement says so.'
+    ),
+  ].filter((r) => r.items.length > 0);
+
+  const worksWith: LinkRow[] = [];
+  for (const kind of ['drives', 'supports', 'decodes'] as const) {
+    const from = [...graph.outgoing]
+      .filter(([, edges]) => {
+        const named = edges.filter((e) => e.kind === kind).map((e) => e.to);
+        return namedProtocols(graph, named).has(id);
+      })
+      .map(([ref]) => itemFor(graph, ref));
+    if (from.length) {
+      worksWith.push({
+        label: EDGE_KINDS[kind].reverse,
+        kind,
+        direction: 'reverse',
+        items: sortItems(from),
+      });
+    }
+  }
+  // A part that takes this protocol and no other works with exactly the
+  // hardware that sends it, so its count and its filtered table stand for all;
+  // best the part the protocol is named after
+  const only = refs.filter((r) => graph.protocolsOf.get(r)?.length === 1);
+  const typical = only.find((r) => r.endsWith(`/${id}`)) ?? only[0];
+  const hardware = typical ? compatibleHardwareRow(graph, typical) : null;
+  if (hardware) {
+    hardware.note =
+      'Every controller and adapter that lists one of these parts, or runs firmware that supports one';
+    worksWith.push(hardware);
+  }
+  return { members, worksWith };
+}
+
 /** Resolved targets for one name, as page-ready link items (empty = unresolved) */
 export type InlineNameLinks = Record<string, Record<string, LinkItem[]>>;
 
@@ -861,6 +983,12 @@ export function inlineNameLinks(
         itemFor(graph, ref)
       );
     }
+  }
+  const protocols = protocolIds(entry);
+  if (protocols.length) {
+    out['data.protocol'] = Object.fromEntries(
+      protocols.map((id) => [id, [itemFor(graph, PROTOCOL_PREFIX + id)]])
+    );
   }
   return out;
 }

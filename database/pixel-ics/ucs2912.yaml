@@ -9,7 +9,8 @@ color:
   pwm_frequency: 1.8kHz
   pwm_frequency_notes: Maker table (UCS2912S) gives 1.8kHz port refresh; Advatek lists 1600Hz
 data:
-  type: UCS1903
+  protocol: ws2811
+  protocol_basis: claim
   clocked: false
   channels: 12
   bitrate: 800kHz
@@ -52,10 +53,6 @@ sources:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
     notes: "Maker product table (深圳联芯科微电子有限公司); Advatek: 'This pixel protocol was designed by Lianxinke in China'"
-  data.type:
-    url: http://szucs.cn/page148
-    retrieved: '2026-11-18'
-    notes: "Maker's DMX512 forwarding-IC table: UCS512C0/UCS512EO forward to '单线256级灰度：19系列，29系列' (single-wire 256-level grayscale, 19 series and 29 series), i.e. one protocol for the UCS19xx/29xx parts. No UCS2912 datasheet was found online."
   data.channels:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
@@ -68,5 +65,9 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/ucs2912
     retrieved: '2026-11-18'
     notes: "Advatek 'Input Voltage 5V', 'Output Pixel Voltage 5 - 24V'"
+  data.protocol:
+    url: http://szucs.cn/page148
+    retrieved: '2026-11-18'
+    notes: "Maker's DMX512 forwarding-IC table: UCS512C0/UCS512EO forward to '单线256级灰度：19系列，29系列' (single-wire 256-level grayscale, 19 series and 29 series), i.e. one protocol for the UCS19xx/29xx parts. No UCS2912 datasheet was found online."
 technical_notes:
   - The maker's current part number is UCS2912S; its UCS1912BS is a 12-channel constant-voltage (not constant-current) part in the same SOP-16 package.

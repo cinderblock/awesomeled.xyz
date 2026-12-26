@@ -9,7 +9,9 @@ color:
   pwm_frequency: 2kHz
   pwm_frequency_notes: Datasheet 'port refresh rate is 2K'; Advatek and ENTTEC list 1000 Hz
 data:
-  type: UCS5603
+  protocol: ucs5603
+  protocol_basis: datasheet
+  protocol_notes: Backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -52,10 +54,6 @@ related:
       retrieved: '2026-11-18'
       notes: Overview paragraph
 sources:
-  data.type:
-    url: https://media.ledyi.com/ucs5603-datasheet_10a5b0d33bbbd52dad636818f8d527eeaf666755cb5d483bc36ff1f6ea804c5f.pdf
-    retrieved: '2026-11-18'
-    notes: "New label: no existing family is 12-bit RGB with a dual-input bad-point resume. Datasheet: 4096 gray, 800K/s, DIN + FDIN. Falcon's PixelTypes table files UCS5603 under its 'SJ1221' type (3 ch x 12 bit)."
   data.pixel_size_bits:
     url: https://media.ledyi.com/ucs5603-datasheet_10a5b0d33bbbd52dad636818f8d527eeaf666755cb5d483bc36ff1f6ea804c5f.pdf
     retrieved: '2026-11-18'
@@ -80,6 +78,10 @@ sources:
     url: https://media.ledyi.com/ucs5603-datasheet_10a5b0d33bbbd52dad636818f8d527eeaf666755cb5d483bc36ff1f6ea804c5f.pdf
     retrieved: '2026-11-18'
     notes: 'Datasheet current grades: UCS5603A (1.5-24 mA) and UCS5603B (3-48 mA). MADRIX NEBULA lists UCS5603A by name.'
+  data.protocol:
+    url: https://media.ledyi.com/ucs5603-datasheet_10a5b0d33bbbd52dad636818f8d527eeaf666755cb5d483bc36ff1f6ea804c5f.pdf
+    retrieved: '2026-11-18'
+    notes: "12-bit RGB with a dual-input bad-point resume. Datasheet: 4096 gray, 800K/s, DIN + FDIN. Falcon's PixelTypes table files UCS5603 under its 'SJ1221' type (3 ch x 12 bit)."
 technical_notes:
   - 'Per-channel current is set in software in 16 steps: UCS5603A 1.5-24 mA (power-on 18 mA), UCS5603B 3-48 mA (power-on 36 mA)'
   - DIN and FDIN are decoded in parallel and the chip switches to the healthy input; the controller's FDO port feeds the first chip's FDIN

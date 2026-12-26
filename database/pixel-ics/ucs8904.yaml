@@ -6,11 +6,13 @@ color:
   channel_bits: 16
   pwm_frequency: 1kHz
 data:
+  protocol: ws2811-16bit-rgbw
+  protocol_basis: datasheet
+  protocol_notes: RGBW order
   clocked: false
   channels: 4
   bitrate: 800kHz
   pixel_size_bits: 64
-  type: 4chUCS8903
 datasheet:
   url: https://media.ledyi.com/ucs8904-datasheet_e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7.pdf # Document covers UCS8904A; LEDYi copy, maker (szucs.cn) hosts no PDFs
   version: V1.0
@@ -48,11 +50,11 @@ sources:
     - url: https://media.ledyi.com/ucs8904-datasheet_e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7.pdf
       retrieved: '2026-12-11'
       notes: "The UCS8904 is the 4-channel R/G/B/W part the suffix describes: 'high gray scale display 4-channel LED constant current driver', outputs OUTR, OUTG, OUTB, OUTW, '64-bit data format ... The data is sent in the sequence of RGBW, and the MSB is sent first'"
-  data.type:
-    url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8904B-datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: UCS8904B datasheet ver2.2 (LEDYi-hosted; the UCS8904A copy at media.ledyi.com has the same frame text).
   creator:
     url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
     retrieved: '2026-11-18'
     notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+  data.protocol:
+    url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8904B-datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: UCS8904B datasheet ver2.2 (LEDYi-hosted; the UCS8904A copy at media.ledyi.com has the same frame text).

@@ -7,9 +7,11 @@ color:
   channel_bits: 8
   pwm_frequency: 666Hz
 data:
+  protocol: tm1914
+  protocol_basis: datasheet
+  protocol_notes: Backup input
   clocked: false
   channels: 3
-  type: TM1914
 datasheet:
   url: https://web.archive.org/web/20200224201024id_/http://www.titanmec.com:80/index.php/project/download/id/678.html # Titan Micro TM1914 V1.2 (Chinese); Wayback copy of titanmec.com's old download. TM1914 is gone from Titan's current site
   version: V1.2
@@ -62,10 +64,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C5174521.html
     retrieved: '2026-11-18'
     notes: 'TM1914A in stock at LCSC (20,945 pcs)'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C5174535.pdf
-    retrieved: '2026-11-18'
-    notes: Titan Micro TM1914 datasheet V1.2 (LCSC C5174535), 功能说明 sections 1-4.
   aliases:
     - url: https://web.archive.org/web/20191017052340/http://www.titanmec.com:80/index.php/product/viewlist/typeid/107.html
       retrieved: '2026-12-10'
@@ -73,5 +71,9 @@ sources:
     - url: https://web.archive.org/web/20200224201029id_/http://www.titanmec.com:80/index.php/project/download/id/679.html
       retrieved: '2026-12-10'
       notes: "Titan Micro TM1914A datasheet V1.2 (Chinese; Wayback copy of titanmec.com's old download; LCSC C5174521 carries V1.3): '封装形式：SOP8', pins OUTR, OUTG, OUTB, DO, DIN, GND, FDIN, VDD. Same text and figures as the TM1914 datasheet ('固定恒流输出18mA', '采用归一码的方式发送信号', T0l 310-410 ns, T1l 650-1000 ns, 48-bit mode-setting command, OUT PWM 666 Hz); the 10-pin TM1914 adds a second data output (DO2) and a SET test pin"
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C5174535.pdf
+    retrieved: '2026-11-18'
+    notes: Titan Micro TM1914 datasheet V1.2 (LCSC C5174535), 功能说明 sections 1-4.
 technical_notes:
   - TM1914A is the SOP-8 version; the listed prices are for TM1914A.

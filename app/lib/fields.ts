@@ -46,6 +46,8 @@ export interface FieldMeta {
   filled: number;
   /** For lists of objects: the property naming each item (vendors → name, storage → type) */
   itemKey?: string;
+  /** Display words for values that are stored as ids or terse enums */
+  valueLabels?: Record<string, string>;
   /** Path of a sibling free-text note about this field's value ("…_notes") */
   notesKey?: string;
   /** Long free text: truncate in tables */
@@ -211,7 +213,8 @@ const LABEL_OVERRIDES: Record<string, string> = {
   'core.IC': 'MCU',
   'core.family': 'MCU family',
   'case.waterproof': 'IP rating',
-  'data.type': 'Protocol family',
+  'data.protocol': 'Protocol',
+  'data.protocol_basis': 'Protocol according to',
   'data.pixel_size_bits': 'Bits per pixel',
   'data.pixel_rate_max': 'Max pixel rate',
   'data.max_per_string': 'Max pixels per string',
@@ -732,12 +735,21 @@ export function entityName(v: unknown, itemKey?: string): string | null {
   return String(v);
 }
 
+/** A stored value, or each of a list, under its display words */
+function labelled(labels: Record<string, string>, value: unknown): string[] {
+  return (Array.isArray(value) ? value : [value]).map((v) => labels[String(v)] ?? enumLabel(v));
+}
+
 /**
  * The discrete values an entry has for a field: what a select filter matches
  * and what a facet counts. Empty for free text and missing values.
  */
-export function fieldValues(field: Pick<FieldMeta, 'kind' | 'itemKey'>, value: unknown): string[] {
+export function fieldValues(
+  field: Pick<FieldMeta, 'kind' | 'itemKey' | 'valueLabels'>,
+  value: unknown
+): string[] {
   if (isEmptyValue(value)) return [];
+  if (field.valueLabels) return labelled(field.valueLabels, value);
   switch (field.kind) {
     case 'tags': {
       const items = Array.isArray(value) ? value : [value];
@@ -843,10 +855,12 @@ export function keyDetails(
 
 /** Plain-text form of a value: exports, clipboard, search and compare. */
 export function fieldText(
-  field: Pick<FieldMeta, 'kind' | 'quantity' | 'itemKey'>,
+  field: Pick<FieldMeta, 'kind' | 'quantity' | 'itemKey' | 'valueLabels'>,
   value: unknown
 ): string {
   if (isEmptyValue(value)) return '';
+  // "WS2811; WS2811 400 kbit/s": a protocol's name may hold a comma
+  if (field.valueLabels) return labelled(field.valueLabels, value).join('; ');
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   switch (field.kind) {
     case 'price':

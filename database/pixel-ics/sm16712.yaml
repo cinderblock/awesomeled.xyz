@@ -4,9 +4,11 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Four RGB pixels per chip
   clocked: false
   channels: 12
-  type: WS2811/12
 datasheet:
   url: https://www.chinaasic.com/websiteManage/product/20230523105111341.pdf # Sunmoon SM16712P, English V1.4
   version: IBOQZIV1.4
@@ -36,11 +38,11 @@ price_source:
   url: https://www.aliexpress.us/w/wholesale-SM16712.html
   vendor: AliExpress (street)
 sources:
-  data.type:
-    url: https://www.advateklighting.com/pixel-protocols/sm16712
-    retrieved: '2026-11-18'
-    notes: Advatek Lighting pixel-protocol page
   data.channels:
     url: https://www.advateklighting.com/pixel-protocols/sm16712
     retrieved: '2026-11-18'
     notes: "'supports 4 RGB pixels off the one chip'"
+  data.protocol:
+    url: https://www.advateklighting.com/pixel-protocols/sm16712
+    retrieved: '2026-11-18'
+    notes: Advatek Lighting pixel-protocol page

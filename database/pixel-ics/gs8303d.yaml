@@ -19,7 +19,9 @@ color:
   pwm_frequency: 48kHz
   pwm_frequency_notes: Maximum; the dynamic characteristics table gives 0.38-48kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: In its 8-bit mode; backup input
   clocked: false
   channels: 3
   bitrate: 3MHz
@@ -71,10 +73,6 @@ sources:
     - url: https://www.enttec.com/pixel-protocols/GS8303
       retrieved: '2026-12-10'
       notes: "Bare 'GS8303': ENTTEC's 'GS8303 Pixel Protocol' page describes this part ('The GS8303D is a Genesis-Systech single-wire NRZ pixel driver that runs RGB LEDs at 16-bit grayscale and a 48kHz refresh rate over a dual-wire redundant data path'), and Advatek's GS8303 page describes the same features ('SOP8 package, with RGB output pins, and redundant data connection', '4-bit current control per color'). The maker's product table has one GS8303 part, the GS8303D."
-  data.type:
-    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
-    retrieved: '2026-12-10'
-    notes: "'Extended protocol of return-to-zero (RZ) code', page 13: after a reset, 8 bits per channel (Ch00b7 ... Ch00b0), three channels per chip, each chip shaping and forwarding the rest; 'A single code uses a duty cycle of 1:3, with a standard transmission speed of 800 kHz' (code 0 high for 1/4 T, code 1 high for 3/4 T, T = 1/800kHz), reset >300us. 'The extended return-to-zero code is compatible with the ordinary return-to-zero code, so it is suitable for most return-to-zero code controls on the market.'"
   data.channels:
     url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
     retrieved: '2026-12-10'
@@ -123,6 +121,10 @@ sources:
     url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
     retrieved: '2026-12-10'
     notes: "'GS8303D is available in SOT23 - 8 and SOP8 package types'"
+  data.protocol:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'Extended protocol of return-to-zero (RZ) code', page 13: after a reset, 8 bits per channel (Ch00b7 ... Ch00b0), three channels per chip, each chip shaping and forwarding the rest; 'A single code uses a duty cycle of 1:3, with a standard transmission speed of 800 kHz' (code 0 high for 1/4 T, code 1 high for 3/4 T, T = 1/800kHz), reset >300us. 'The extended return-to-zero code is compatible with the ordinary return-to-zero code, so it is suitable for most return-to-zero code controls on the market.'"
 technical_notes:
   - Outputs stay off at power-on until valid data arrives, and hold the last frame when data stops
   - "A channel anomaly detection mode, switched on in software, lights the pixel's own LEDs to flag a faulty input: red for a main channel (SDI) fault, red + blue for an auxiliary channel (SDI2) fault, and for faults on both, red + green + blue (cold joint or open circuit) or green (reversed or shorted)"

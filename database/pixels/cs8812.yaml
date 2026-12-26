@@ -9,7 +9,9 @@ color:
   channel_bits: 8
   pwm_frequency: 8kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Backup input; its datasheet is a renamed GS8208 one
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -34,14 +36,14 @@ physical:
   packages:
     - '5050'
 sources:
-  data.type:
-    url: https://www.superlightingled.com/PDF/CS8812-LED-Chip-Datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: "CS8812 datasheet Version V0.1 (reseller-hosted copy), 'Data Format' section: 8 bits x 3 channels = 24 bits, 800 kHz, 0 code 1/4T high, 1 code 3/4T high, reset >300us, dual SDI/SDI2 inputs."
   variants:
     url: https://www.witop-tech.com/product-item/dc12v-addressable-high-brightness-smd5050-led-chip-cs8812b/
     retrieved: '2026-12-11'
     notes: "CS8812B: Witop's product page 'DC12V Built-In IC LED Chip – CS8812B': 'CS8812 led chip have two version:version A is have itself original programme but version B not. It is meaning,Version can run the programme when it connect power no need controller,but it only have 33 kinds simply effects.Version B need to connect the controller.' The CS8812 datasheet (V0.1) describes that programme: 'In the absence of signal input, CS8812 displays the built-in display patterns'"
+  data.protocol:
+    url: https://www.superlightingled.com/PDF/CS8812-LED-Chip-Datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: "CS8812 datasheet Version V0.1 (reseller-hosted copy), 'Data Format' section: 8 bits x 3 channels = 24 bits, 800 kHz, 0 code 1/4T high, 1 code 3/4T high, reset >300us, dual SDI/SDI2 inputs."
 variants:
   - name: CS8812B
     suffix: B

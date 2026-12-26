@@ -6,7 +6,8 @@ color:
   pwm_frequency: 4kHz
   pwm_frequency_notes: "Datasheet: built-in 1.2MHz oscillator, 'refresh rate greater than 4000Hz'"
 data:
-  type: LPD8806
+  protocol: lpd8806
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 20MHz
@@ -51,10 +52,6 @@ sources:
     url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
     retrieved: '2026-11-18'
     notes: "Datasheet watermark 'Greeled Electronic Ltd', as for the existing LPD6803/LPD8806 entries. Advatek instead says 'This pixel protocol was designed by Qiancai Electronics in China' (https://www.advateklighting.com/pixel-protocols/lpd8803)."
-  data.type:
-    url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
-    retrieved: '2026-11-18'
-    notes: "Shared LPD8803/8806 datasheet: two-wire SDI/SCLK input with regenerated SDO/SCLKO outputs, shift clock up to 20MHz; an LPD8806 with PMOD=0 'occupies only three sets of data on the data link', the same as the 3-channel LPD8803"
   data.backup_line:
     url: https://www.advateklighting.com/pixel-protocols/lpd8803
     retrieved: '2026-11-18'
@@ -75,3 +72,7 @@ sources:
     url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
     retrieved: '2026-11-18'
     notes: Pin figure shows the LPD8803 as a 16-pin SO package (outline SOT109-1)
+  data.protocol:
+    url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
+    retrieved: '2026-11-18'
+    notes: "Shared LPD8803/8806 datasheet: two-wire SDI/SCLK input with regenerated SDO/SCLKO outputs, shift clock up to 20MHz; an LPD8806 with PMOD=0 'occupies only three sets of data on the data link', the same as the 3-channel LPD8803"

@@ -5,7 +5,9 @@ color:
   channel_bits: 8
   pwm_frequency: 666Hz
 data:
-  type: TM1913
+  protocol: tm1913
+  protocol_basis: datasheet
+  protocol_notes: RGB order
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -39,10 +41,6 @@ sources:
     url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
     retrieved: '2026-11-18'
     notes: "'©Titan Micro Electronics', www.titanmec.com on every page"
-  data.type:
-    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
-    retrieved: '2026-11-18'
-    notes: "New label: inverted single-wire RZ. DO stays high until it forwards data ('在转发数据之前，DO端口一直为高电平'), the 0 and 1 codes are told apart by their low time (T0l 310-410 ns, T1l 650-1000 ns, 1.25 us period) and Reset is a high level of 200-20,000 us. Same polarity as the TM1829, but with no constant-current command packet (TM1829 treats a packet whose first byte is 0xFF as a current setting), so it is kept apart."
   data.pixel_size_bits:
     url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
     retrieved: '2026-11-18'
@@ -63,6 +61,10 @@ sources:
     url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
     retrieved: '2026-11-18'
     notes: "'封装形式：SOP8、MSOP8'"
+  data.protocol:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
+    retrieved: '2026-11-18'
+    notes: Inverted single-wire RZ. DO stays high until it forwards data ('在转发数据之前，DO端口一直为高电平'), the 0 and 1 codes are told apart by their low time (T0l 310-410 ns, T1l 650-1000 ns, 1.25 us period) and Reset is a high level of 200-20,000 us. Same polarity as the TM1829, but with no constant-current command packet (TM1829 treats a packet whose first byte is 0xFF as a current setting).
 technical_notes:
   - 'Internal-control mode: with no pulses on DIN for 600 ms the chip plays fixed seven-color patterns in sync and sends its own data downstream (500 kHz, up to 2048 points), so chips after a failed one keep running and strips can run without a controller'
   - Between bytes of one frame the line must not stay high for more than 50 us, or the chip resets

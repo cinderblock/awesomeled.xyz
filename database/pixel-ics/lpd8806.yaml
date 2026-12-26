@@ -7,7 +7,8 @@ color:
   pwm_frequency: 9.375kHz
   pwm_frequency_notes: 1.2MHz internal clock / 128
 data:
-  type: LPD8806
+  protocol: lpd8806
+  protocol_basis: datasheet
   clocked: true
   channels: 6
   bitrate: 20MHz
@@ -51,10 +52,6 @@ related:
       retrieved: '2026-11-18'
       notes: Intro and Features item 2. Maker wording is 'new generation' plus the LPD8803 pin-compatibility note
 sources:
-  data.type:
-    url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
-    retrieved: '2026-11-18'
-    notes: LPD8803/8806 datasheet (Greeled Electronic Ltd, Adafruit-hosted English), Features list. The data-frame layout is not in the text (likely in a figure). Confirms the existing label.
   data.channels:
     - url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
       retrieved: '2026-11-18'
@@ -67,3 +64,7 @@ sources:
     url: https://github.com/adafruit/LPD8806/blob/master/LPD8806.cpp
     retrieved: '2026-11-18'
     notes: 'Protocol notes: "All color data bytes have the high bit (128) set, with the remaining seven bits containing a brightness value (0-127)". The datasheet claims "256 independent PWM grayscale" levels inside.'
+  data.protocol:
+    url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
+    retrieved: '2026-11-18'
+    notes: LPD8803/8806 datasheet (Greeled Electronic Ltd, Adafruit-hosted English), Features list. The data-frame layout is not in the text (likely in a figure).

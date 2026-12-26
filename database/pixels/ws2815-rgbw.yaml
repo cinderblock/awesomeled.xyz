@@ -8,8 +8,10 @@ aliases:
 color:
   order: GRBW
 data:
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: GRBW order; backup input
   clocked: false
-  type: 4chWS2811/12
 datasheet:
   url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-rgbw-v1-1.0.pdf
   version: V1.3
@@ -60,10 +62,6 @@ sources:
     url: https://www.world-semi.com/products-rgbic-led.html
     retrieved: '2026-11-18'
     notes: 'WorldSemi catalog lists the WS2815 series as its 12 V RGB and RGBW family; WS2815B-RGBW is in its model list'
-  data.type:
-    url: https://www.lcsc.com/datasheet/lcsc_datasheet_2406271507_Worldsemi-WS2815B-RGBW_C19188610.pdf
-    retrieved: '2026-11-18'
-    notes: "The YAML's datasheet: WorldSemi WS2815B-RGBW V0.1 (Chinese). Product overview; '数据发送速度可达800Kbps'; T0H 220-380ns, T1H 580-840ns, RES >=280us; dual DIN1/DIN2 ('双路信号传输'). New value (YAML had none)."
   aliases:
     url: https://www.lcsc.com/datasheet/lcsc_datasheet_2406271507_Worldsemi-WS2815B-RGBW_C19188610.pdf
     retrieved: '2026-11-18'
@@ -80,3 +78,7 @@ sources:
     url: https://www.world-semi.com/
     retrieved: '2026-11-18'
     notes: © 2026 Worldsemi.
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/lcsc_datasheet_2406271507_Worldsemi-WS2815B-RGBW_C19188610.pdf
+    retrieved: '2026-11-18'
+    notes: WorldSemi WS2815B-RGBW V0.1 (Chinese). Product overview; '数据发送速度可达800Kbps'; T0H 220-380ns, T1H 580-840ns, RES >=280us; dual DIN1/DIN2 ('双路信号传输').

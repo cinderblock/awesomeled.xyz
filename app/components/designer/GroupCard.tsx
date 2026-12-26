@@ -430,7 +430,7 @@ export function GroupCard({
               {group.controllerFit?.support === 'listed' && (
                 <span className="designer-badge designer-badge--good">listed support</span>
               )}
-              {group.controllerFit?.support === 'family' && (
+              {group.controllerFit?.support === 'protocol' && (
                 <span className="designer-badge designer-badge--good">
                   lists {group.controllerFit.supportVia}
                 </span>

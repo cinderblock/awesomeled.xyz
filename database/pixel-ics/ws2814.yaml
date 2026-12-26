@@ -7,9 +7,11 @@ color:
   channel_bits: 8
   pwm_frequency: 2kHz
 data:
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: RGBW order on the SOP12 part, WRGB on the WS2814A, WS2814B, and WS2814F
   clocked: false
   channels: 4
-  type: 4chWS2811/12
 datasheet:
   url: https://www.superlightingled.com/PDF/SPEC/WS2814-RGBW-Datasheet.pdf # Worldsemi WS2814 (SOP12, dual input) V1.4; Superlighting LED copy, not on world-semi.com
   version: V1.4
@@ -56,10 +58,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C5446694.html
     retrieved: '2026-11-18'
     notes: 'WS2814F in stock at LCSC (79,595 pcs)'
-  data.type:
-    url: https://media.ledyi.com/ws2814-datasheet_2b10ca91206f21ee684c6d907b6ef50d26bc74be422a289c596752b36ad6c1cc.pdf
-    retrieved: '2026-11-18'
-    notes: 'WorldSemi WS2814 (SOP12) datasheet, revision log V1.0 2019-04-10 to V1.4 2022-07-26 (LEDYi-hosted copy), General description + timing: one-wire NZR, 800 kbps, 32 bits per chip RGBW MSB first, T0H 220-380 ns / T1H 580 ns-1 us, reset >280 us.'
   physical.packages:
     url: https://www.world-semi.com/downloads/datasheets/en/ws2814b-1.3.pdf
     retrieved: '2026-11-18'
@@ -71,5 +69,9 @@ sources:
     - url: https://www.world-semi.com/downloads/datasheets/en/ws2814f-2.1.pdf
       retrieved: '2026-12-11'
       notes: "WS2814F datasheet V2.1 (scanned, read from page renders) p1: 'WS2814F Single wire, 256 grayscale, 4 Channels Constant Current LED Drive IC', 'the first IC collect initial 32bit data then sent to the internal data latch', 'Data transmission speed can reach up to 800 Kbps', RESET 'above 280μs'; p2: 8 pins OUTR, OUTG, OUTB, GND, DOUT, DIN, VDD, OUTW; p7 revision log 'V1.0 New 20221027', 'V1.1 Modify PIN configuration 20230328'. The WS2814A datasheet V1.4 (https://www.world-semi.com/web/userfiles/productfile/WS2814A_V1.4_EN.pdf) says 'There are SOP8 and FSOP8 packages available', 'V1.4 Added FSOP8 package 20230328'"
+  data.protocol:
+    url: https://media.ledyi.com/ws2814-datasheet_2b10ca91206f21ee684c6d907b6ef50d26bc74be422a289c596752b36ad6c1cc.pdf
+    retrieved: '2026-11-18'
+    notes: 'WorldSemi WS2814 (SOP12) datasheet, revision log V1.0 2019-04-10 to V1.4 2022-07-26 (LEDYi-hosted copy), General description + timing: one-wire NZR, 800 kbps, 32 bits per chip RGBW MSB first, T0H 220-380 ns / T1H 580 ns-1 us, reset >280 us.'
 technical_notes:
   - 'Variants: WS2814A (SOP-8; its FSOP-8 version became WS2814F in 2023), WS2814B (SOP-10, adds a BIN backup data input), WS2814C (SOP-8), WS2814F (FSOP-8); the listed prices are for WS2814F.'

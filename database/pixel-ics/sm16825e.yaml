@@ -14,6 +14,8 @@ color:
     notes: One 5-bit current gain per output (R, G, B, W, Y), sent once per frame in a 32-bit word after the last chip's data
   pwm_frequency: 4kHz
 data:
+  protocol: sm16825
+  protocol_basis: datasheet
   clocked: false
   channels: 5
   bitrate: 800kHz
@@ -135,6 +137,10 @@ sources:
     - url: https://www.chinaasic.com/websiteManage/product/20230605140112082.pdf
       retrieved: '2026-12-10'
       notes: "Sunmoon SM15155E brief IBSSZZV1.6: '5-channel Low-voltage Linear Constant Current Drive IC', same feature list (5~40V, 10~300mA by 5-bit gain, 800Kbps RZ, 65536 levels, 160ns, 4KHz, standby under 2mW) and the same OUTW/OUTY/VIN/DIN/DOUT/OUTB/OUTG/OUTR pinout in ESOP8"
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "'The SM16825E inputs 80 bits of data for a single chip'; cascading figure: N x 80 bits, then one 32-bit word, then RESET"
 technical_notes:
   - 'Frame: 80 bits per chip (16 bits each for R, G, B, W, Y, high bit first), then one 32-bit word for the whole chain (five 5-bit current gains in R, G, B, W, Y order, a 2-bit standby field and 5 reserved bits, all 1 recommended), then a reset (low for at least 200µs); all chips update together after the reset'
   - 'Bit timing: code period at least 1.2µs; 0 code 300ns high (200-400ns), 1 code 900ns high (800-1000ns)'

@@ -108,7 +108,8 @@ export function FieldSources({ sources }: { sources?: FieldSource | FieldSource[
   );
 }
 
-function Pills({ items, limit = ROW_LIMIT }: { items: LinkItem[]; limit?: number }) {
+/** Links side by side; a long list folds up behind "+N more" */
+export function LinkPills({ items, limit = ROW_LIMIT }: { items: LinkItem[]; limit?: number }) {
   const shown = items.length > limit + COLLAPSE_SLACK ? limit : items.length;
   const head = items.slice(0, shown);
   const rest = items.slice(shown);
@@ -142,7 +143,7 @@ function RowItems({ items }: { items: LinkItem[] }) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(item);
   }
-  if (groups.size <= 1) return <Pills items={items} />;
+  if (groups.size <= 1) return <LinkPills items={items} />;
   return (
     <div className="entry-related-groups">
       {[...groups].map(([category, list]) => (
@@ -150,7 +151,7 @@ function RowItems({ items }: { items: LinkItem[] }) {
           <span className="entry-related-group-label">
             {categoryById.get(category)?.name ?? 'Other'}
           </span>
-          <Pills items={list} />
+          <LinkPills items={list} />
         </div>
       ))}
     </div>
@@ -169,7 +170,9 @@ export function EntryLinkRows({ rows }: { rows: LinkRow[] }) {
               <>
                 {' '}
                 {/* A maker or protocol name keeps its own spelling */}
-                <span className="detail-key-subject">{row.subject}</span>
+                <span className="detail-key-subject">
+                  {row.subjectTo ? <Link to={row.subjectTo}>{row.subject}</Link> : row.subject}
+                </span>
               </>
             )}
           </dt>
@@ -210,5 +213,5 @@ export function NameLinkList({
   });
   // Long vendor lists (PixLite Mk3 names 99 pixel types) collapse like link
   // rows, sooner: a field card is a third of the page wide
-  return <Pills items={items} limit={CARD_LIMIT} />;
+  return <LinkPills items={items} limit={CARD_LIMIT} />;
 }

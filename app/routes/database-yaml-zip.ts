@@ -6,11 +6,12 @@ import { CATEGORIES } from '~/lib/types';
 export async function loader() {
   const zip = new JSZip();
 
-  for (const category of CATEGORIES) {
-    const dir = join(process.cwd(), 'database', category.id);
+  // The protocols go along: pixels and pixel ICs name them by id
+  for (const folder of [...CATEGORIES.map((category) => category.id), 'protocols']) {
+    const dir = join(process.cwd(), 'database', folder);
     const files = readdirSync(dir).filter((f) => f.endsWith('.yaml'));
     for (const file of files) {
-      zip.file(`${category.id}/${file}`, readFileSync(join(dir, file)));
+      zip.file(`${folder}/${file}`, readFileSync(join(dir, file)));
     }
   }
 

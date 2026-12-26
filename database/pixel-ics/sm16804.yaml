@@ -7,7 +7,8 @@ color:
   pwm_frequency: 4kHz
   pwm_frequency_notes: "Patented SM-PWM, 'refresh rate is up to 4KHz' (fPWM 4KHz); the 8-bit input is gamma-corrected to 65,536 output levels"
 data:
-  type: 4chSM16803
+  protocol: sm16804
+  protocol_basis: datasheet
   clocked: false
   channels: 4
   bitrate: 800kHz
@@ -69,13 +70,6 @@ sources:
     url: https://www.chinaasic.com/websiteManage/product/20230523111738341.pdf
     retrieved: '2026-11-18'
     notes: Sunmoon (chinaasic.com) SM16804PB brief
-  data.type:
-    - url: http://www.jad-leds.com/web/userfiles/download/SM16804PB-Datasheet.pdf
-      retrieved: '2026-11-18'
-      notes: "New label (4-channel SM16803 protocol). SM16804PB datasheet IBSZZIV1.1, Data Communication Protocol: single-polarity RZ code, T0H 0.3us / T1H 0.9us (+/-0.05us), reset at least 200us; 'Trst+ First chip 32bits data +Second chip 32bits data +......+ The N chip32bits data +16bits current gain +Trst', RGBW order, high bit first; the 16-bit gain word is 4 reserved bits then 4 bits each for R, G, B and W."
-    - url: https://www.advateklighting.com/pixel-protocols/sm16804
-      retrieved: '2026-11-18'
-      notes: "'SM16804 is equipped with all the same features as its previous version, SM16803, but is dedicated to RGBW'"
   data.channels:
     url: https://www.chinaasic.com/websiteManage/product/20230523111738341.pdf
     retrieved: '2026-11-18'
@@ -96,5 +90,12 @@ sources:
     url: https://www.chinaasic.com/en/chipDetails/detail_138.html
     retrieved: '2026-11-18'
     notes: "Sunmoon's product table lists the SM16804PB as SOP8 and the SM16804EB as ESOP8; the EB brief's text says 'Package: SOP8', but its pin diagram shows an exposed GND pad"
+  data.protocol:
+    - url: http://www.jad-leds.com/web/userfiles/download/SM16804PB-Datasheet.pdf
+      retrieved: '2026-11-18'
+      notes: "SM16804PB datasheet IBSZZIV1.1, Data Communication Protocol: single-polarity RZ code, T0H 0.3us / T1H 0.9us (+/-0.05us), reset at least 200us; 'Trst+ First chip 32bits data +Second chip 32bits data +......+ The N chip32bits data +16bits current gain +Trst', RGBW order, high bit first; the 16-bit gain word is 4 reserved bits then 4 bits each for R, G, B and W."
+    - url: https://www.advateklighting.com/pixel-protocols/sm16804
+      retrieved: '2026-11-18'
+      notes: "'SM16804 is equipped with all the same features as its previous version, SM16803, but is dedicated to RGBW'"
 technical_notes:
   - Advatek lists a 5-30V output pixel voltage.

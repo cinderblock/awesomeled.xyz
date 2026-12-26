@@ -8,7 +8,8 @@ color:
     - 8
     - 12
 data:
-  type: LD1510
+  protocol: ld1510
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 10MHz
@@ -52,10 +53,6 @@ sources:
     url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: "'LDT Inc. does NOT assume any responsibility for use of circuits described'"
-  data.type:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
-    retrieved: '2026-11-18'
-    notes: "New label: no other family found with this latch. DI/CLKI in, DO/CLKO out; 24 (MOD low) or 36 (MOD high) clocks per chip, R then G then B, MSB first; data latches on a 'strobe' (DI toggled five times while CLKI is low) at least 10 us after the last clock."
   data.pixel_size_bits:
     url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
@@ -88,6 +85,10 @@ sources:
     url: https://www.ldt.co.kr/site/main/content/businessArea01-03
     retrieved: '2026-12-11'
     notes: "LDT's LED Driver IC page, Decorative-Lighting table: 'LD1510 | VCC Supply 17V, 3-channels, Max. 100mA, 8/12 bit PWM, 2-wire Interface | 16SOP, 16SSOP | Mass Production'"
+  data.protocol:
+    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    retrieved: '2026-11-18'
+    notes: DI/CLKI in, DO/CLKO out; 24 (MOD low) or 36 (MOD high) clocks per chip, R then G then B, MSB first; data latches on a 'strobe' (DI toggled five times while CLKI is low) at least 10 us after the last clock.
 technical_notes:
   - The 8- or 12-bit gray scale is spread over four PWM sub-cycles (4096 internal PWM clocks per cycle, internal PWM clock 8-12MHz) to raise the visual refresh rate
   - The datasheet's load-resistor example runs three LEDs in series per channel from 12V at 50mA, with the resistor sized to leave about 1V across the output; its application circuits also show 24V LED supplies

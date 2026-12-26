@@ -8,7 +8,9 @@ color:
   channel_bits: 8
   pwm_frequency: 4kHz
 data:
-  type: SM16716
+  protocol: sm16716
+  protocol_basis: datasheet
+  protocol_notes: With SET high
   clocked: true
   channels: 3
   bitrate: 30MHz
@@ -30,10 +32,6 @@ sources:
     url: https://www.chinaasic.com/chipDetails/detail_118.html
     retrieved: '2026-11-18'
     notes: Listed on Sunmoon's site under LED智能景观驱动芯片 > 串联驱动; the 2023 Q1 selection guide also lists SM16726P
-  data.type:
-    url: https://pixelcontroller.com/store/PixelTypes.html
-    retrieved: '2026-11-18'
-    notes: "Falcon's pixel-type table: type SM16716 (3 ch, 8 bit, 4 wires), alternatives SM16716 and SM16726. Sunmoon: 双线三通道, 时钟加数据信号协议 (two-wire, clock + data)."
   data.channels:
     url: https://www.chinaasic.com/chipDetails/detail_118.html
     retrieved: '2026-11-18'
@@ -58,6 +56,10 @@ sources:
     url: https://www.chinaasic.com/chipDetails/detail_118.html
     retrieved: '2026-11-18'
     notes: "'封装形式：SOP14，ESOP8'"
+  data.protocol:
+    url: https://pixelcontroller.com/store/PixelTypes.html
+    retrieved: '2026-11-18'
+    notes: "Falcon's pixel-type table: type SM16716 (3 ch, 8 bit, 4 wires), alternatives SM16716 and SM16726. Sunmoon: 双线三通道, 时钟加数据信号协议 (two-wire, clock + data)."
 technical_notes:
   - R, G and B LED current can be adjusted online for white balance; constant-current error under ±5% (Sunmoon product page)
   - Reverse-polarity protection against swapped power and ground; HBM ESD above 8 kV (Sunmoon product page)

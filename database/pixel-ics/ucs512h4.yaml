@@ -8,6 +8,8 @@ color:
   pwm_frequency: 32kHz
   pwm_frequency_notes: 'Port refresh selectable by parameter: 250Hz, 4kHz, 8kHz or 32kHz; reversing the output polarity does not change it'
 data:
+  protocol: dmx512-d
+  protocol_basis: datasheet
   clocked: false
   channels: 4
   bitrate: 750kHz
@@ -121,6 +123,10 @@ sources:
     - url: https://cn.made-in-china.com/gongying/szucs1-ABjERtlhHPkN.html
       retrieved: '2026-12-11'
       notes: "The maker's listing parameter table: 型号 Ucs512h4, 规格 Sop16"
+  data.protocol:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'Control mode: differential parallel connection, supports up to 4096 channels'; UCS512H4 pins 11 'A: Differential signal, positive' and 12 'B: Differential signal, negative': asynchronous DMX512 on an RS-485 pair, no clock"
 technical_notes:
   - 'Addressing: up to 4096 channels. With automatic addressing on, each chip passes the next address down the PI/PO line at power-up, so a replaced fixture picks up its address by itself; addresses assigned this way stop at 1501'
   - 'The first fixture gets its address from a UCS512H0L "prototype" placed ahead of it (the 0-field part of the series, which stores the start address), or is written by hand'

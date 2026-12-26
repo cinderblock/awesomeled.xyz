@@ -9,7 +9,9 @@ color:
   pwm_frequency: 400Hz
   pwm_frequency_notes: Given as a floor, 'scan frequency not less than 400Hz/s'
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -41,10 +43,6 @@ sources:
     url: https://www.optosupply.com/uppic/202381987843.pdf
     retrieved: '2026-12-11'
     notes: "OptoSupply logo and 'http://www.optosupply.com' on every page; header '2.2x2.0x0.85mm Intelligent Control RGB LED', 'OSTW2020C1E'"
-  data.type:
-    url: https://www.optosupply.com/uppic/202381987843.pdf
-    retrieved: '2026-12-11'
-    notes: "'Cascading port transmission signal by single line', 'Send data at speeds of 800Kbps'; 'Data transfer time' table: T0H 220ns~380ns, T1H 580ns~1us, T0L 580ns~1us, T1L 580ns~1us, RES 'Frame unit, low voltage time' >280us; 'Composition of 24bit data': G7..G0 R7..R0 B7..B0"
   data.bitrate:
     url: https://www.optosupply.com/uppic/202381987843.pdf
     retrieved: '2026-12-11'
@@ -97,6 +95,10 @@ sources:
     url: https://www.optosupply.com/uppic/202381987843.pdf
     retrieved: '2026-12-11'
     notes: "'Data transfer time' table; 'Intelligent reverse connect protection, the power supply reverse connection does not damage the IC'; application circuit: 'C1 is the filter capacitor for VDD, its value of 100nF'; switching characteristics: 'Transmission delay time tPLZ' max 300 ns"
+  data.protocol:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'Cascading port transmission signal by single line', 'Send data at speeds of 800Kbps'; 'Data transfer time' table: T0H 220ns~380ns, T1H 580ns~1us, T0L 580ns~1us, T1L 580ns~1us, RES 'Frame unit, low voltage time' >280us; 'Composition of 24bit data': G7..G0 R7..R0 B7..B0"
 technical_notes:
   - 'Bit timing: T0H 220-380 ns, T0L 580 ns-1 µs, T1H 580 ns-1 µs, T1L 580 ns-1 µs; reset low time over 280 µs'
   - 'Pins: 1 DOUT, 2 VSS, 3 DIN, 4 VDD'

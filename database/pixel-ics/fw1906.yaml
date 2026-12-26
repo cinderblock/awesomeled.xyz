@@ -5,7 +5,9 @@ color:
   pwm_frequency: 2.6kHz
   pwm_frequency_notes: 2.2-3.2 kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Two RGB pixels (48 bits) per chip
   clocked: false
   channels: 6
   bitrate: 800kHz
@@ -46,10 +48,6 @@ physical:
   packages:
     - SSOP-10
 sources:
-  data.type:
-    url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
-    retrieved: '2026-11-18'
-    notes: 'Single-wire RZ, T0H 360 ns, T1H 720 ns, 1250 ns bit (800 kHz), reset 200-500 us; each chip takes two 24-bit R G B packets (48 bits), so a WS2811 controller drives it as two pixels.'
   data.channels:
     url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
     retrieved: '2026-11-18'
@@ -66,6 +64,10 @@ sources:
     url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
     retrieved: '2026-11-18'
     notes: Recommended operating conditions table, VDD 10 / 24 / 27 V (min / typ / max)
+  data.protocol:
+    url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
+    retrieved: '2026-11-18'
+    notes: Single-wire RZ, T0H 360 ns, T1H 720 ns, 1250 ns bit (800 kHz), reset 200-500 us; each chip takes two 24-bit R G B packets (48 bits), so a WS2811 controller drives it as two pixels.
 technical_notes:
   - 'WLED drives one FW1906 as one pixel: G, R, B, cold white, warm white, sixth channel unused (TYPE_FW1906, wled00/const.h)'
   - Powers up with white on

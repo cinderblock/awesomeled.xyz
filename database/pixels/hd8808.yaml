@@ -9,7 +9,9 @@ color:
   pwm_frequency: 8kHz
   pwm_frequency_notes: 8kHz per the datasheet
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: claim
+  protocol_notes: Backup input
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -56,11 +58,11 @@ sources:
     url: http://newstar-ledstrip.com/productshow855.html
     retrieved: '2026-11-20'
     notes: '"Max Power:0.2W" (12 V x 17.5 mA = 210 mW). The sheet''s 45 mW has no source.'
-  data.type:
-    url: https://web.archive.org/web/20241102023333/http://newstar-ledstrip.com/productshow855.html
-    retrieved: '2026-11-18'
-    notes: "Newstar NS8808 product page (the YAML's datasheet link, Wayback). Feature list also: 'Use e-RZ code, serial data frequency 800kHz', '8bits data transfer, 12bits build-in GAMMA correction', dual-signal."
   status:
     url: http://newstar-ledstrip.com/productshow855.html
     retrieved: '2026-11-18'
     notes: NS8808 HD8808 DC12V Pixel LED Chip listed in Newstar's Pixel LED Chip catalog (inquiry, no price)
+  data.protocol:
+    url: https://web.archive.org/web/20241102023333/http://newstar-ledstrip.com/productshow855.html
+    retrieved: '2026-11-18'
+    notes: "Newstar NS8808 product page (Wayback). Feature list also: 'Use e-RZ code, serial data frequency 800kHz', '8bits data transfer, 12bits build-in GAMMA correction', dual-signal."

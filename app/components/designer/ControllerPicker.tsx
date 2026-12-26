@@ -96,7 +96,7 @@ function OptionRow({
                 <CircleCheck size={12} aria-hidden="true" /> listed support
               </span>
             )}
-            {fit.support === 'family' && (
+            {fit.support === 'protocol' && (
               <span className="designer-badge designer-badge--good">
                 <CircleCheck size={12} aria-hidden="true" /> lists {fit.supportVia}
               </span>

@@ -6,7 +6,9 @@ color:
   channel_bits: 5
   channel_bits_notes: 32 input levels per color, mapped through a fixed inverse-gamma table onto duty steps of 1/256
 data:
-  type: LPD6803
+  protocol: lpd6803
+  protocol_basis: datasheet
+  protocol_notes: Three RGB pixels per chip
   clocked: true
   channels: 9
   bitrate: 15MHz
@@ -50,10 +52,6 @@ sources:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
     retrieved: '2026-12-11'
     notes: "'直接输入灰度数据，经内部逻辑调制成带反伽码校正的32 级输出'; 输出占空比对照表 maps the 5-bit input 0-31 to a duty of 0-256 (in 1/256)"
-  data.type:
-    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
-    retrieved: '2026-12-11'
-    notes: "基本应用时序: '首先输入32BIT 的“0”作为起始帧，再输入各点数据，数据均是高位先输入，数据在时钟上升沿输入'; '数据格式包括1bit 起始位“1”和3 组5bit 的灰度值' (bit15 start, bit14-10 R, bit9-5 G, bit4-0 B); '依次输入各点数据后，需要继续输入对应点数的附加脉冲（N 个时钟脉冲），新数据才能完全生效'. That is the LPD6803 frame."
   data.clocked:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
     retrieved: '2026-12-11'
@@ -94,6 +92,10 @@ sources:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
     retrieved: '2026-12-11'
     notes: "'DIP16/SOP16 封装', with outline drawings for both"
+  data.protocol:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "基本应用时序: '首先输入32BIT 的“0”作为起始帧，再输入各点数据，数据均是高位先输入，数据在时钟上升沿输入'; '数据格式包括1bit 起始位“1”和3 组5bit 的灰度值' (bit15 start, bit14-10 R, bit9-5 G, bit4-0 B); '依次输入各点数据后，需要继续输入对应点数的附加脉冲（N 个时钟脉冲），新数据才能完全生效'. That is the LPD6803 frame."
 technical_notes:
   - 'Pins (DIP16): VDD, DI, CKI, GND (digital ground), VSS (analog ground), CKO, DO and nine outputs (R1-R3, G1-G3, B1-B3); clock and data are regenerated for the next chip, and DI and CKI have built-in pull-ups. Both grounds must be connected'
   - The 5-bit value is mapped onto 256 duty steps through a fixed inverse-gamma table (0, 1, 2, 4, 6, 9, 13 ... 226, 240, 256)

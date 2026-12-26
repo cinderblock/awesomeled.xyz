@@ -7,9 +7,10 @@ color:
   channel_bits: 8
   pwm_frequency: 1kHz
 data:
+  protocol: tm1814
+  protocol_basis: datasheet
   clocked: false
   channels: 4
-  type: TM1814
 datasheet:
   url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html # Titan Micro TM1814 V1.1 (Chinese); Wayback copy of titanmec.com's old download, byte-identical (apart from a leading BOM) to the file Titan's current product page serves only with a titanmec.com Referer
   version: V1.1
@@ -65,10 +66,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C20622183.html
     retrieved: '2026-11-18'
     notes: 'TM1814 (TA2105B) re-issue in stock at LCSC (3,125 pcs)'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C62614.pdf
-    retrieved: '2026-11-18'
-    notes: Titan Micro TM1814 datasheet V1.0 (LCSC C62614), 功能说明 + 时序特性.
   aliases:
     - url: https://rc4wireless.com/shop/rc4magic-s3/dmxpix/
       retrieved: '2026-12-10'
@@ -76,3 +73,7 @@ sources:
     - url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html
       retrieved: '2026-12-10'
       notes: "Titan's TM1814 is the 4-channel W/R/G/B part the suffix describes: '4通道LED恒流驱动专用电路 TM1814', outputs OUTW, OUTR, OUTG, OUTB, 32-bit packets W7-W0 R7-R0 G7-G0 B7-B0"
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C62614.pdf
+    retrieved: '2026-11-18'
+    notes: Titan Micro TM1814 datasheet V1.0 (LCSC C62614), 功能说明 + 时序特性.

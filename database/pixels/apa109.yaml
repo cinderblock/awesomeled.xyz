@@ -10,7 +10,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.1kHz
 data:
-  type: 4chWS2811/12
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: GRBW order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 32
@@ -46,11 +48,11 @@ sources:
     url: http://neon-world.com/en/product_detail.php?cid=59&id=167
     retrieved: '2026-11-18'
     notes: "APA-109-RGBW listed in APA Electronic's 5050 LED series catalog"
-  data.type:
-    url: https://web.archive.org/web/20250113200646/https://neon-world.com/en/product_detail.php?cid=59&id=167
-    retrieved: '2026-11-18'
-    notes: APA Electronic APA-109-RGBW product page ('4ch integrated RGBW SMD LED'). Bit rate not stated there; Advatek's protocol index lists APA109 as Data-Only, 8 bits, RGBW.
   aliases:
     url: https://web.archive.org/web/20250113200646/https://neon-world.com/en/product_detail.php?cid=59&id=167
     retrieved: '2026-11-18'
     notes: Maker's item number.
+  data.protocol:
+    url: https://web.archive.org/web/20250113200646/https://neon-world.com/en/product_detail.php?cid=59&id=167
+    retrieved: '2026-11-18'
+    notes: APA Electronic APA-109-RGBW product page ('4ch integrated RGBW SMD LED'). Bit rate not stated there; Advatek's protocol index lists APA109 as Data-Only, 8 bits, RGBW.

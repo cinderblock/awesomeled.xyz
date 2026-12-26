@@ -11,7 +11,8 @@ color:
     notes: sets the current of all three outputs together
   pwm_frequency: 1.2kHz
 data:
-  type: APA102
+  protocol: apa102
+  protocol_basis: datasheet
   clocked: true
   bitrate: 30MHz
   pixel_size_bits: 32
@@ -61,10 +62,6 @@ sources:
     url: https://www.gree-leds.com/web/userfiles/download/GE8822LEDdatasheetEN.pdf
     retrieved: '2026-11-18'
     notes: Greeled specification ('GREELED smart led'). Greeled names no other IC maker, but may be the LED packager rather than the IC designer.
-  data.type:
-    url: https://www.gree-leds.com/web/userfiles/download/GE8822LEDdatasheetEN.pdf
-    retrieved: '2026-11-18'
-    notes: "'two-wire transmission three channel (RGB)', 'The two-wire synchronous control', SDI/CKI in and SDO/CKO out; product page: 'compatible with SK9822 /APA102'"
   data.bitrate:
     url: https://www.gree-leds.com/web/userfiles/download/GE8822LEDdatasheetEN.pdf
     retrieved: '2026-11-18'
@@ -92,6 +89,10 @@ sources:
     - url: https://github.com/FalconChristmas/fpp/blob/10.4/www/co-pixelStrings.php
       retrieved: '2026-11-18'
       notes: "FPP's single-wire pixel timing table: label 'GE8822', t0 375, t1 1000, period 1375 (ns)"
+  data.protocol:
+    url: https://www.gree-leds.com/web/userfiles/download/GE8822LEDdatasheetEN.pdf
+    retrieved: '2026-11-18'
+    notes: "'two-wire transmission three channel (RGB)', 'The two-wire synchronous control', SDI/CKI in and SDO/CKO out; product page: 'compatible with SK9822 /APA102'"
 technical_notes:
   - 'Pins: SDI, CKI, GND, VCC, CKO, SDO'
   - FastLED (T0H 350 ns, T1H 1010 ns, 1360 ns bit, 4 extra bits per pixel) and FPP (T0H 375 ns, T1H 1000 ns, 1375 ns bit) drive a chip they call GE8822 as a single-wire part, which doesn't match Greeled's two-wire GE8822; the K-series controllers' GE8822 entry comes from FPP

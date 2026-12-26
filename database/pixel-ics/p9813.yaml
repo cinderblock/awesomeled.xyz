@@ -9,7 +9,8 @@ color:
   channel_bits: 8
   pwm_frequency: 4.687kHz
 data:
-  type: P9813
+  protocol: p9813
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 15MHz
@@ -51,10 +52,6 @@ sources:
     - url: https://web.archive.org/web/20250805041228/https://www.germanlightproducts.com/product/pp4-pixel-led-tape-drivers/
       retrieved: '2026-12-11'
       notes: "DMS9813: GLP's spelling on its Scenex PP4 page: 'Supported pixels include: LPD6803, LPD880x, WS2801, TM180x, TLS3001, CYT3005, DMS9813, WS2811, 1903, 9813, WS2801'. No document spells out the name; it reads as maker plus number, and the P9813 (datasheet header 'DMS MICROELECTRONICS LTD., P9813') is the only DMS part numbered 9813. GLP's own PP4 operating manual (https://www.germanlightproducts.com/wp-content/uploads/2016/01/PP4-Controller-Operating-Manual_08_2015.pdf) gives the list as 'LPD6803 , LPD880X, WS2801, WS2811, TLS3001, 1903, 9813'."
-  data.type:
-    url: https://www.electrokit.com/upload/product/41011/41011147/P9813_datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: DMS Microelectronics P9813 datasheet (English, distributor Electrokit-hosted), sections 二 Features and 五 'P9813 communication protocol'.
   creator:
     url: https://www.electrokit.com/upload/product/41011/41011147/P9813_datasheet.pdf
     retrieved: '2026-11-18'
@@ -67,3 +64,7 @@ sources:
     url: https://files.seeedstudio.com/wiki/Grove-Chainable_RGB_LED/res/P9813_datasheet.pdf
     retrieved: 2026-11-18
     notes: 'Features: "Serial input data the maximum clock frequency 15MHZ"'
+  data.protocol:
+    url: https://www.electrokit.com/upload/product/41011/41011147/P9813_datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: DMS Microelectronics P9813 datasheet (English, distributor Electrokit-hosted), sections 二 Features and 五 'P9813 communication protocol'.

@@ -1,64 +1,49 @@
-import { Fragment, useId, useMemo, useState } from 'react';
+import { Fragment, useId, useState } from 'react';
 import { Link } from 'react-router';
 import {
-  EVIDENCE_LABELS,
-  PROTOCOLS,
   SIGNAL_LABELS,
-  type PixelProtocol,
-  type ProtocolMember,
-  type SignalKind,
-} from '~/lib/protocols/families';
+  SIGNAL_ORDER,
+  type ProtocolPart,
+  type ProtocolSummary,
+} from '~/lib/protocols/types';
 
 const SHOWN = 10;
-const ORDER: SignalKind[] = [
-  'single-wire',
-  'single-wire-inverted',
-  'packet',
-  'manchester',
-  'uart',
-  'clocked',
-  'dmx512',
-];
+
+interface ProtocolTableProps {
+  protocols: ProtocolSummary[];
+  parts: ProtocolPart[];
+}
 
 /** A part's name, linked to its entry; parts without a datasheet are marked */
-function PartLink({ member }: { member: ProtocolMember }) {
-  const mark =
-    member.evidence === 'datasheet' ? null : (
-      <span className={`proto-evidence proto-evidence--${member.evidence}`}>
-        {member.evidence === 'claim' ? ' (claim)' : ' (no document)'}
-      </span>
-    );
+function PartLink({ part }: { part: ProtocolPart }) {
   return (
     <>
-      {member.ref ? <Link to={`/${member.ref}`}>{member.name}</Link> : member.name}
-      {mark}
+      <Link to={`/${part.ref}`}>{part.name}</Link>
+      {part.claim && <span className="proto-evidence"> (claim)</span>}
     </>
   );
 }
 
-function Members({ protocol }: { protocol: PixelProtocol }) {
-  const members = protocol.members;
-  const head = members.slice(0, SHOWN);
+function PartList({ parts }: { parts: ProtocolPart[] }) {
+  return parts.map((part, i) => (
+    <Fragment key={part.ref}>
+      {i > 0 && ', '}
+      <PartLink part={part} />
+    </Fragment>
+  ));
+}
+
+function Members({ members }: { members: ProtocolPart[] }) {
   const rest = members.slice(SHOWN);
-  const noted = members.filter((m) => m.note);
+  const noted = members.filter((m) => m.notes);
   return (
     <>
       <div className="proto-members">
-        {head.map((m, i) => (
-          <Fragment key={m.name}>
-            {i > 0 && ', '}
-            <PartLink member={m} />
-          </Fragment>
-        ))}
+        <PartList parts={members.slice(0, SHOWN)} />
         {rest.length > 0 && (
           <details className="proto-more">
             <summary>{rest.length} more</summary>
-            {rest.map((m, i) => (
-              <Fragment key={m.name}>
-                {i > 0 && ', '}
-                <PartLink member={m} />
-              </Fragment>
-            ))}
+            <PartList parts={rest} />
           </details>
         )}
       </div>
@@ -67,8 +52,8 @@ function Members({ protocol }: { protocol: PixelProtocol }) {
           <summary>What differs between them</summary>
           <ul>
             {noted.map((m) => (
-              <li key={m.name}>
-                <strong>{m.name}</strong>: {m.note}
+              <li key={m.ref}>
+                <strong>{m.name}</strong>: {m.notes}
               </li>
             ))}
           </ul>
@@ -79,30 +64,34 @@ function Members({ protocol }: { protocol: PixelProtocol }) {
 }
 
 /**
- * Every pixel and pixel IC in the database, grouped by what it receives on
- * the wire: one card per protocol, grouped by kind of signal.
+ * Every pixel and pixel IC with a known protocol, grouped by what it receives
+ * on the wire: one card per protocol, grouped by kind of signal.
  */
-export function ProtocolTable() {
+export function ProtocolTable({ protocols, parts }: ProtocolTableProps) {
   return (
     <div className="proto-families">
-      {ORDER.map((kind) => {
-        const protocols = PROTOCOLS.filter((p) => p.signal === kind);
-        if (protocols.length === 0) return null;
+      {SIGNAL_ORDER.map((kind) => {
+        // Largest first: the protocol most readers came for leads its group
+        const cards = protocols
+          .filter((p) => p.signal === kind)
+          .map((p) => ({ ...p, members: parts.filter((part) => part.protocols.includes(p.id)) }))
+          .sort((a, b) => b.members.length - a.members.length);
+        if (cards.length === 0) return null;
         return (
           // A plain group, not a landmark: "DMX512" would clash with the page's DMX512 section
           <div key={kind} className="proto-family-group">
             <h3>{SIGNAL_LABELS[kind]}</h3>
             <div className="proto-family-list">
-              {protocols.map((p) => (
+              {cards.map((p) => (
                 <article key={p.id} id={`protocol-${p.id}`} className="proto-family">
                   <h4>
-                    {p.name}{' '}
+                    <Link to={`/protocols/${p.id}`}>{p.name}</Link>{' '}
                     <span className="proto-family-count">
                       {p.members.length} {p.members.length === 1 ? 'part' : 'parts'}
                     </span>
                   </h4>
-                  <p className="proto-family-wire">{p.wire}</p>
-                  <Members protocol={p} />
+                  <p className="proto-family-wire">{p.summary}</p>
+                  <Members members={p.members} />
                 </article>
               ))}
             </div>
@@ -110,56 +99,42 @@ export function ProtocolTable() {
         );
       })}
       <p className="proto-caption">
-        &ldquo;(claim)&rdquo;: {EVIDENCE_LABELS.claim}, with no published timing to check it
-        against. &ldquo;(no document)&rdquo;: {EVIDENCE_LABELS.none}; where the part is filed is a
-        placeholder.
+        &ldquo;(claim)&rdquo;: a maker, a controller maker, or a measurement says so; no datasheet
+        shows it.
       </p>
     </div>
   );
 }
 
-interface Option {
-  key: string;
-  member: ProtocolMember;
-  protocol: PixelProtocol;
-}
-
 /** Pick two parts; say whether they are the same on the wire, and what differs */
-export function SameChecker() {
+export function SameChecker({ protocols, parts }: ProtocolTableProps) {
   const id = useId();
-  const options = useMemo<Option[]>(
-    () =>
-      PROTOCOLS.flatMap((protocol) =>
-        protocol.members.map((member) => ({
-          key: `${protocol.id}:${member.name}`,
-          member,
-          protocol,
-        }))
-      ).sort((a, b) => a.member.name.localeCompare(b.member.name, 'en', { numeric: true })),
-    []
-  );
-  const find = (name: string) => options.find((o) => o.member.name === name)!.key;
-  const [a, setA] = useState(() => find('WS2812, WS2812B'));
-  const [b, setB] = useState(() => find('SK6812'));
-  const first = options.find((o) => o.key === a)!;
-  const second = options.find((o) => o.key === b)!;
+  const [a, setA] = useState('pixels/ws2812');
+  const [b, setB] = useState('pixels/sk6812');
+  const first = parts.find((p) => p.ref === a)!;
+  const second = parts.find((p) => p.ref === b)!;
+  const protocolOf = (protocolId: string) => protocols.find((p) => p.id === protocolId)!;
+  // A part with a speed pin takes several: one in common is enough
+  const shared = first.protocols.find((p) => second.protocols.includes(p));
+  const firstProtocol = protocolOf(first.protocols[0]);
+  const secondProtocol = protocolOf(second.protocols[0]);
 
   let verdict: React.ReactNode;
-  if (first.key === second.key) {
+  if (first.ref === second.ref) {
     verdict = <>That&rsquo;s the same part twice.</>;
-  } else if (first.protocol.id === second.protocol.id) {
-    const notes = [first, second].filter((o) => o.member.note);
+  } else if (shared) {
+    const noted = [first, second].filter((p) => p.notes);
     verdict = (
       <>
-        <strong>The same on the wire</strong>: both take the {first.protocol.name} protocol.
-        {notes.length > 0 && (
+        <strong>The same on the wire</strong>: both take the {protocolOf(shared).name} protocol.
+        {noted.length > 0 && (
           <>
             {' '}
             What still differs:{' '}
-            {notes.map((o, i) => (
-              <Fragment key={o.key}>
-                {i > 0 && '; '}
-                {o.member.name}: {o.member.note}
+            {noted.map((p, i) => (
+              <Fragment key={p.ref}>
+                {i > 0 && '. '}
+                {p.name}: {p.notes}
               </Fragment>
             ))}
             .
@@ -167,33 +142,32 @@ export function SameChecker() {
         )}
       </>
     );
-  } else if (first.protocol.signal === second.protocol.signal) {
+  } else if (firstProtocol.signal === secondProtocol.signal) {
     verdict = (
       <>
         <strong>Not the same</strong>, though both use the same kind of signal (
-        {SIGNAL_LABELS[first.protocol.signal].toLowerCase()}). {first.member.name}:{' '}
-        {first.protocol.wire} {second.member.name}: {second.protocol.wire}
+        {SIGNAL_LABELS[firstProtocol.signal].toLowerCase()}). {first.name}: {firstProtocol.summary}{' '}
+        {second.name}: {secondProtocol.summary}
       </>
     );
   } else {
     verdict = (
       <>
-        <strong>Different signals</strong>: {first.member.name} takes{' '}
-        {SIGNAL_LABELS[first.protocol.signal].toLowerCase()} ({first.protocol.name}),{' '}
-        {second.member.name} {SIGNAL_LABELS[second.protocol.signal].toLowerCase()} (
-        {second.protocol.name}).
+        <strong>Different signals</strong>: {first.name} takes{' '}
+        {SIGNAL_LABELS[firstProtocol.signal].toLowerCase()} ({firstProtocol.name}), {second.name}{' '}
+        {SIGNAL_LABELS[secondProtocol.signal].toLowerCase()} ({secondProtocol.name}).
       </>
     );
   }
-  const weak = [first, second].filter((o) => o.member.evidence !== 'datasheet');
+  const claims = [first, second].filter((p) => p.claim);
 
   const select = (value: string, onChange: (v: string) => void, label: string, n: number) => (
     <label className="proto-checker-field" htmlFor={`${id}-${n}`}>
       <span>{label}</span>
       <select id={`${id}-${n}`} value={value} onChange={(e) => onChange(e.target.value)}>
-        {options.map((o) => (
-          <option key={o.key} value={o.key}>
-            {o.member.name}
+        {parts.map((p) => (
+          <option key={p.ref} value={p.ref}>
+            {p.name}
           </option>
         ))}
       </select>
@@ -208,15 +182,11 @@ export function SameChecker() {
       </div>
       <p className="proto-checker-verdict" aria-live="polite">
         {verdict}
-        {weak.length > 0 && (
+        {claims.length > 0 && (
           <>
             {' '}
             <span className="proto-evidence">
-              ({weak.map((o) => o.member.name).join(' and ')}:{' '}
-              {weak.length === 1
-                ? EVIDENCE_LABELS[weak[0].member.evidence]
-                : 'not backed by a datasheet'}
-              .)
+              ({claims.map((p) => p.name).join(' and ')}: a claim, not backed by a datasheet.)
             </span>
           </>
         )}

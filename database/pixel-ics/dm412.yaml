@@ -6,7 +6,8 @@ color:
   pwm_frequency: 267Hz
   pwm_frequency_notes: 'Free-running refresh from the internal oscillator (about 17.5 MHz); each 16-bit value mixes 8-bit PWM (MSBs) with 8-bit bit-angle modulation (LSBs)'
 data:
-  type: DM412
+  protocol: dm412
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 20MHz
@@ -65,10 +66,6 @@ sources:
     url: https://datasheet4u.com/pdf/664190/DM412.pdf
     retrieved: '2026-11-18'
     notes: 'Cover page: SILICON TOUCH TECHNOLOGY INC. (點晶科技), Hsin-Chu, Taiwan; file SP-DM412-A.003'
-  data.type:
-    url: https://datasheet4u.com/pdf/664190/DM412.pdf
-    retrieved: '2026-11-18'
-    notes: "New label: no existing family fits. 'Input Data Format': R[15:0], G[15:0], B[15:0], MSB shifted in first, sampled on the rising edge of CKI; DAI/CKI in, DAO/CKO/STO buffered out for cascading; strobe on STI or internal ('Selectable auto/manual strobe'). Advatek and ENTTEC list DM412 as its own clocked protocol."
   data.pixel_size_bits:
     url: https://datasheet4u.com/pdf/664190/DM412.pdf
     retrieved: '2026-11-18'
@@ -89,6 +86,10 @@ sources:
     url: https://datasheet4u.com/pdf/664190/DM412.pdf
     retrieved: '2026-11-18'
     notes: "'SSOP16, SOP16 (with exposed pad), TSSOP16 (with exposed pad), QFN16 (with exposed pad)'"
+  data.protocol:
+    url: https://datasheet4u.com/pdf/664190/DM412.pdf
+    retrieved: '2026-11-18'
+    notes: "'Input Data Format': R[15:0], G[15:0], B[15:0], MSB shifted in first, sampled on the rising edge of CKI; DAI/CKI in, DAO/CKO/STO buffered out for cascading; strobe on STI or internal ('Selectable auto/manual strobe'). Advatek and ENTTEC list DM412 as its own clocked protocol."
 technical_notes:
   - LED open detection writes a status bit into each channel's LSB, read back from DAO
   - The POL pin selects LED-driver mode (high) or PWM-generator mode for driving external high-power stages (low)

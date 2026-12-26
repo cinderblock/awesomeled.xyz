@@ -4,9 +4,10 @@ color:
   channel_bits: 12
   pwm_frequency: 1kHz
 data:
+  protocol: tls3001
+  protocol_basis: datasheet
   clocked: false
   channels: 3
-  type: TLS3001
 datasheet:
   url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.2_english_missingprotocol.pdf # Teralane V2.2 English, community copy (TLS3001_LED_ESP32 repo); no maker-hosted PDF found
   version: V2.2
@@ -40,7 +41,7 @@ physical:
     - SSOP-10
     - SOP-14
 sources:
-  data.type:
+  data.protocol:
     url: https://forkineye.github.io/ESPixelStick/doxy/_output_t_l_s3001_8hpp_source.html
     retrieved: '2026-11-18'
     notes: ESPixelStick firmware's TLS3001 output driver (OutputTLS3001.hpp, official ESPixelStick docs), header comment restating the chip's input-signal rules (looks translated from the datasheet).

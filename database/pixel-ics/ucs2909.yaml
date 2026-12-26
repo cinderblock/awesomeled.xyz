@@ -8,7 +8,8 @@ color:
   channel_bits: 8
   pwm_frequency: 1.8kHz
 data:
-  type: UCS1903
+  protocol: ws2811
+  protocol_basis: claim
   clocked: false
   channels: 9
   bitrate: 800kHz
@@ -35,10 +36,6 @@ sources:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
     notes: "Maker's current 256-level single-wire cascade IC table lists UCS2909S: 6/9 ch, 1.8 kHz, constant current ±5%, 17 mA default and max, 30 V, 800K, industrial grade, SOP14"
-  data.type:
-    url: http://szucs.cn/page136
-    retrieved: '2026-11-18'
-    notes: 'Listed with UCS1903B, UCS1909BS and UCS1912BS (all 800K, 256 levels); Falcon files UCS2909 under its WS2811 type. No datasheet found, so the frame layout is not confirmed.'
   data.channels:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
@@ -51,3 +48,7 @@ sources:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
     notes: UCS2909S is the orderable part in the maker's current table
+  data.protocol:
+    url: https://pixelcontroller.com/store/PixelTypes.html
+    retrieved: '2026-11-20'
+    notes: "Third party (Falcon): the pixel-type table lists the UCS2909 under its WS2811 type. No datasheet found; the maker's table gives 800K and 256 levels"

@@ -6,7 +6,9 @@ color:
   channel_bits: 8
   pwm_frequency: 8kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -48,10 +50,6 @@ sources:
     url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
     retrieved: '2026-12-10'
     notes: "The copies carry no letterhead, but the cover's sign-off block is headed 'Customer review' / 'LED Color', and the document number, version and date ('SPC-TOP-A/20701', 'A/20', '2020-9-1') and the approvers on the Superlighting copy (Mr Cheng, Mr Zhao) are those of Shenzhen LED Color Co.,LTD's own LC8812 specification (https://www.led-color.com/upload/202305/LC8812%20EN.pdf), which uses the same layout and wording"
-  data.type:
-    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
-    retrieved: '2026-12-10'
-    notes: "'The chip protocol uses a unipolar return-to-zero code'; data transmission time (TH+TL = 1.25 us): T0H 0.3 us, T1H 0.9 us, T0L 0.9 us, T1L 0.3 us, reset 80 us; data structure 'R7 ... R0 G7 ... G0 B7 ... B0', 'The high bit is sent first, and the data is sent in the order of RGB'; cascaded LEDs reshape and forward the rest"
   data.bitrate:
     url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
     retrieved: '2026-12-10'
@@ -104,6 +102,10 @@ sources:
     url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
     retrieved: '2026-12-10'
     notes: "'Its appearance is the same as a 5050 LED'; package drawing 5.0 x 5.4 x 1.57 mm, six pins: GND, DIN, BIN, VDD, NC, DOUT"
+  data.protocol:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "'The chip protocol uses a unipolar return-to-zero code'; data transmission time (TH+TL = 1.25 us): T0H 0.3 us, T1H 0.9 us, T0L 0.9 us, T1L 0.3 us, reset 80 us; data structure 'R7 ... R0 G7 ... G0 B7 ... B0', 'The high bit is sent first, and the data is sent in the order of RGB'; cascaded LEDs reshape and forward the rest"
 technical_notes:
   - Stays dark after power-on until data arrives (built-in power-on and power-down reset)
   - 'Recommended: 75-120 ohm (100 ohm) protection resistors in the data lines and 27-100 ohm (51 ohm) in series with VDD'

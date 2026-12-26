@@ -8,6 +8,9 @@ color:
   pwm_frequency: 32kHz
   pwm_frequency_notes: 'Port refresh selectable by parameter: 250Hz, 4kHz, 8kHz or 32kHz'
 data:
+  protocol: dmx512-d
+  protocol_basis: claim
+  protocol_notes: Up to six slots per chip
   clocked: false
   channels: 6
   bitrate: 750kHz
@@ -75,6 +78,10 @@ sources:
     url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
     retrieved: '2026-12-10'
     notes: "'芯片提供6个200毫安的高精度恒流输出通道，可藉由1个外接电阻来设定电流的输出大小'; '外置输出恒流可调电阻，每通道电流范围10mA~200mA'; '电流档： 1-64级'; both listings' parameter tables say 输出电流 200mA"
+  data.protocol:
+    url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+    retrieved: '2026-12-10'
+    notes: "'控制方式：差分并联，最大支持4096个通道': asynchronous DMX512 on a differential pair, no clock"
 technical_notes:
   - 'Addressing: up to 4096 channels. With automatic addressing switched on, no address programming is needed and a replaced fixture picks up its address by itself'
   - 'Field modes 1 to 6: how many DMX512 fields the chip reads for its six outputs'

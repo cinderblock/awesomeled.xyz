@@ -9,7 +9,9 @@ color:
   channel_bits: 8
   pwm_frequency: 666Hz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -75,10 +77,6 @@ sources:
     - url: http://en.fuweidianzi.cn/
       retrieved: '2026-12-11'
       notes: "The maker's English site signs itself 'Shenzhen Fu Microelectronics Co., Ltd'"
-  data.type:
-    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
-    retrieved: '2026-12-10'
-    notes: "'采用归0 码，串行数据传输速率800KHz'; timing table T0H 310 / 360 / 410 ns, T1H 650 / 720 / 1000 ns, 0/1-code period 1.25 us, Reset low >200 us; frame D1 D2 ... Dn then Reset, each packet 24 bits 'R7 ... R0 G7 ... G0 B7 ... B0', MSB first ('每个显示数据包包含8×3bit数据位，高位先发'). The same single-wire 24-bit frame and timing as the TM1934 and FW1906."
   data.channels:
     url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
     retrieved: '2026-12-10'
@@ -127,6 +125,10 @@ sources:
     url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
     retrieved: '2026-12-10'
     notes: "'封装形式：SOP8'"
+  data.protocol:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "'采用归0 码，串行数据传输速率800KHz'; timing table T0H 310 / 360 / 410 ns, T1H 650 / 720 / 1000 ns, 0/1-code period 1.25 us, Reset low >200 us; frame D1 D2 ... Dn then Reset, each packet 24 bits 'R7 ... R0 G7 ... G0 B7 ... B0', MSB first ('每个显示数据包包含8×3bit数据位，高位先发'). The same single-wire 24-bit frame and timing as the TM1934 and FW1906."
 technical_notes:
   - 'The controller feeds DIN on the first chip; data on FDIN runs one 24-bit packet ahead (Dx D1 D2 ...), and a chip receiving on FDIN drops that first packet so the pattern does not shift'
   - Without a reset, the low time between bytes must stay under 50 us or the chip may reset

@@ -15,7 +15,11 @@ color:
   pwm_frequency: 4kHz
   pwm_frequency_notes: ENTTEC's protocol table gives the range as 1k - 4kHz
 data:
-  type: UCS8903
+  protocol:
+    - ws2811-16bit
+    - ws2811-16bit-rgbw
+  protocol_basis: claim
+  protocol_notes: RGB dots take 48 bits, RGBW dots 64
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 48
@@ -117,10 +121,6 @@ sources:
     - url: https://www.advateklighting.com/pixel-protocols/enttec-spxl
       retrieved: '2026-12-10'
       notes: "Third party (Advatek): 'PWM Rate 4000Hz'"
-  data.type:
-    url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
-    retrieved: '2026-12-10'
-    notes: "ENTTEC's own statement: 'Compatible protocol: RGB UCS8903B (16-bit only), RGBW UCS8904B (16-bit only)'. The family here is that of the RGB dots; RGBW dots follow the 4-channel UCS8904 frame (4chUCS8903)."
   data.clocked:
     url: https://web.archive.org/web/20260315044413/https://www.enttec.com/pixel-protocols/SPXL
     retrieved: '2026-12-10'
@@ -157,6 +157,10 @@ sources:
     - url: https://cdn.enttec.com/pdf/assets/73010/73010_SMART_PXL_40_DOT_DATASHEET.pdf
       retrieved: '2026-12-10'
       notes: "Metal SMART PXL40 DOT (73010/73011/73012): '41.5 diameter 24V RGB dot', 'Marine grade aluminium housing', '6 pcs RGB SMD3535', '1.6 W/dot (1.4W nominal)', 'Compatible protocol: UCS8903 (16-bit ONLY)'"
+  data.protocol:
+    url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "ENTTEC's own statement: 'Compatible protocol: RGB UCS8903B (16-bit only), RGBW UCS8904B (16-bit only)'. RGB dots take the UCS8903 frame, RGBW dots the 4-channel UCS8904 one."
 technical_notes:
   - 'SPXL-16 sends a coarse and a fine byte per colour: 6 DMX slots per RGB dot and 8 per RGBW dot, so one DMX universe holds 85 RGB or 64 RGBW dots'
   - A dot is a sealed node (IP67, IK10) holding 6 or 12 LEDs that light as one pixel, not a single LED package, so no LED package is listed

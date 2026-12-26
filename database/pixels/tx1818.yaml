@@ -9,7 +9,9 @@ color:
   channel_bits: 8
   pwm_frequency: 8kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -62,10 +64,6 @@ sources:
     url: https://www.lcsc.com/datasheet/C784552.pdf
     retrieved: '2026-11-18'
     notes: "Cover: 深圳市天成照明有限公司 (Shenzhen Tiancheng Lighting), TCWIN, www.tcwinled.com. Naming rule: 'TX' = 内置IC 系列 (built-in IC series), '1818' = IC 分类 (IC type), then package size and drive current. Advatek: 'designed by TCWIN Lighting in China'."
-  data.type:
-    url: https://www.lcsc.com/datasheet/C784552.pdf
-    retrieved: '2026-11-18'
-    notes: "Unipolar return-to-zero code, '数据传输频率可达800Kbps'; T0H 0.3 us, T1H 0.9 us, T0L 0.9 us, T1L 0.3 us (+/-0.05 us), reset 80 us or more; 24 bits per pixel, MSB first. Same framing and timing as the WS2812."
   data.backup_line:
     url: https://www.lcsc.com/datasheet/C784552.pdf
     retrieved: '2026-11-18'
@@ -82,6 +80,10 @@ sources:
     url: https://www.lcsc.com/product-detail/C784552.html
     retrieved: '2026-11-18'
     notes: 'LCSC packages: TX1818BJJ-F01 SMD5050-6P, TX1818CWCJ-F01 SMD5050-4P (C27636975), TX1818HLJ-F01, TX1818HXJ-F01 (C784558) and TX1818GLJ-F01 (C7495085) SMD3535-6P'
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C784552.pdf
+    retrieved: '2026-11-18'
+    notes: Unipolar return-to-zero code, '数据传输频率可达800Kbps'; T0H 0.3 us, T1H 0.9 us, T0L 0.9 us, T1L 0.3 us (+/-0.05 us), reset 80 us or more; 24 bits per pixel, MSB first. Same framing and timing as the WS2812.
 technical_notes:
   - "The TX1818HLJ-F01 datasheet adds power-on and power-down reset: '上电不亮灯' (LEDs stay off at power-up)"
   - 'TCWIN recommends a 33 ohm resistor in series with the supply pin, a 330 ohm resistor on the data input and a 0.1 uF decoupling capacitor per LED'

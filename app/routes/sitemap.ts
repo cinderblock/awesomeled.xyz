@@ -1,4 +1,4 @@
-import { loadCategoryData } from '~/lib/data';
+import { loadCategoryData, loadProtocols } from '~/lib/data';
 import { absoluteUrl } from '~/lib/site';
 import { CATEGORIES } from '~/lib/types';
 
@@ -18,6 +18,9 @@ export async function loader() {
     { path: '/about' },
     { path: '/contribute' },
   ];
+  for (const protocol of loadProtocols()) {
+    urls.push({ path: `/protocols/${protocol.id}`, lastmod: protocol.updated });
+  }
   for (const category of CATEGORIES) {
     const entries = loadCategoryData(category.id);
     const newest = entries.reduce<Date | undefined>(

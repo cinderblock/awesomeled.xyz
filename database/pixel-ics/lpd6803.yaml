@@ -6,7 +6,8 @@ color:
   pwm_frequency: 1kHz
   pwm_frequency_notes: Not listed in the datasheet
 data:
-  type: LPD6803
+  protocol: lpd6803
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 15MHz
@@ -34,7 +35,7 @@ physical:
     - SOP-16
     - QFN-16
 sources:
-  data.type:
+  data.protocol:
     url: https://cdn-shop.adafruit.com/datasheets/LPD6803.pdf
     retrieved: '2026-11-18'
-    notes: LPD6803 datasheet (Adafruit-hosted English translation), 'Basic timing sequence' section; two-wire DIN + DCLK, data clocked on DCLK rising edge, 16 bits per pixel. Confirms the existing label.
+    notes: LPD6803 datasheet (Adafruit-hosted English translation), 'Basic timing sequence' section; two-wire DIN + DCLK, data clocked on DCLK rising edge, 16 bits per pixel.

@@ -7,7 +7,9 @@ color:
   channel_bits: 8
   pwm_frequency: 3kHz
 data:
-  type: DMX512P
+  protocol: dmx512
+  protocol_basis: claim
+  protocol_notes: A generic pixel type, not one chip
   clocked: false
   channels: 3
   bitrate: 650kHz
@@ -22,10 +24,6 @@ physical:
   packages:
     - SOP-8
 sources:
-  data.type:
-    url: https://www.advateklighting.com/pixel-protocols/dmx512
-    retrieved: '2026-11-18'
-    notes: Advatek Lighting pixel-protocol page (third-party controller maker; read via the advatek.netlify.app deployment of the same site); Overview + 'DMX512 Chips' table. Confirms the existing label.
   data.pixel_size_bits:
     url: https://www.hestore.hu/prod_getfile.php?id=10686
     retrieved: '2026-12-25'
@@ -37,3 +35,7 @@ sources:
     - url: https://www.digidot.eu/web/content/111291
       retrieved: '2026-12-11'
       notes: "DMX TTL is DiGidot's name for DMX512 sent on one logic-level wire. DiGidot Performance Guide v3.0.1-2, 'DMX AT HIGHER SPEEDS': 'Currently, only DMX TTL supports these higher speeds. These signals are TTL which means: 1 wire and they can cover only a short distance (up to 2 meters). You can make it DMX by using our PxLNet Transmitter.' Its IC overview lists 'DMX TTL' (8 bit, Data) at 250 kHz, 500 kHz, 750 kHz and 1 MHz."
+  data.protocol:
+    url: https://www.advateklighting.com/pixel-protocols/dmx512
+    retrieved: '2026-11-18'
+    notes: Advatek Lighting pixel-protocol page (third-party controller maker; read via the advatek.netlify.app deployment of the same site); Overview + 'DMX512 Chips' table.

@@ -8,6 +8,8 @@ aliases:
 color:
   channel_bits: 12
 data:
+  protocol: tls3001
+  protocol_basis: claim
   clocked: false
   channels: 3
   bitrate: 1MHz
@@ -105,6 +107,10 @@ sources:
     - url: https://www.lightstrade.com/view/16214/LED-Display-Driver.html
       retrieved: '2026-12-11'
       notes: "Trade listing by the maker (seller 'SHENZHEN CYT OPTO-ELECTRINIC TECHNOLOGY CO,LTD.', sic): '3-ch LED Drive IC CYT3005 ... Adopt Manchester encoding ... Support bidirectional data transmission ... Transmission distance chips is up to 5m'"
+  data.protocol:
+    url: http://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
+    retrieved: '2026-12-11'
+    notes: "Third party (SanDevices, E682 manual): 'CYT3005 = TLS3001'. Falcon's pixel-type table files it under TLS3001 too, and the maker's trade listing says it takes Manchester code; the datasheet gives no frame"
 technical_notes:
   - 'Two data inputs and two data outputs (IN1/OUT1, IN2/OUT2): a string can be fed from both ends at once. A chip listens on IN1 and switches to IN2 by itself when nothing arrives, which needs a controller at each end'
   - Data is Manchester encoded, according to the maker's trade listing; the datasheet gives no frame format or bit timing

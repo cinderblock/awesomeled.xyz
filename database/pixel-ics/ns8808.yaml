@@ -10,7 +10,9 @@ color:
   pwm_frequency: 8kHz
   pwm_frequency_notes: 12-bit built-in gamma correction on the PWM
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: claim
+  protocol_notes: Backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -49,11 +51,11 @@ sources:
     url: http://newstar-ledstrip.com/products.asp?sid=195&tid=274
     retrieved: '2026-11-20'
     notes: NS8808 HD8808 DC12V listed in Newstar's Pixel LED Chip catalog (inquiry, no price)
-  data.type:
-    url: http://newstar-ledstrip.com/productshow855.html
-    retrieved: '2026-11-20'
-    notes: '"Use e-RZ code, serial data frequency 800kHz"; "8bits data transfer, 12bits build-in GAMMA correction of PWM display"; two-signal data input for redundancy'
   electrical.max_current:
     url: http://newstar-ledstrip.com/productshow855.html
     retrieved: '2026-11-20'
     notes: '"Default 17.5mA constant current output, the minimum is 11mA"; "Max Power:0.2W"'
+  data.protocol:
+    url: http://newstar-ledstrip.com/productshow855.html
+    retrieved: '2026-11-20'
+    notes: '"Use e-RZ code, serial data frequency 800kHz"; "8bits data transfer, 12bits build-in GAMMA correction of PWM display"; two-signal data input for redundancy'

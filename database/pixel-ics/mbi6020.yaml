@@ -4,9 +4,11 @@ color:
   channel_bits: 10
   pwm_frequency: 9.766kHz
 data:
+  protocol: mbi6023
+  protocol_basis: datasheet
+  protocol_notes: Three words per chip
   clocked: true
   channels: 3
-  type: MBI6020
 electrical:
   output_voltage: 12V
 other_links:
@@ -15,7 +17,7 @@ physical:
   packages:
     - SSOP-16
 sources:
-  data.type:
+  data.protocol:
     url: https://www.datasheetcafe.com/mbi6020-pdf-27424/
     retrieved: '2026-11-18'
     notes: DatasheetCafe summary of the Macroblock MBI6020 datasheet

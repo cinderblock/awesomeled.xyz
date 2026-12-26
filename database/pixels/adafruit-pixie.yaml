@@ -7,7 +7,8 @@ color:
   channel_bits: 8
   pwm_frequency: 500Hz
 data:
-  type: Pixie
+  protocol: pixie
+  protocol_basis: datasheet
   clocked: false
   bitrate: 115.2kHz
   bitrate_notes: UART at 115200 baud, 8N1
@@ -45,13 +46,6 @@ sources:
     url: https://www.adafruit.com/product/2741
     retrieved: '2026-11-18'
     notes: Adafruit product; the learn guide credits Ytai Ben-Tsvi with the design
-  data.type:
-    - url: https://www.adafruit.com/product/2741
-      retrieved: '2026-11-18'
-      notes: "New label: plain UART serial, not a pixel-IC protocol. '115,200 baud 8N1', '1 byte per color'; each Pixie forwards the data it doesn't use 'so you can chain them like a shift register'."
-    - url: https://github.com/adafruit/Adafruit_Pixie/blob/master/Adafruit_Pixie.cpp
-      retrieved: '2026-11-18'
-      notes: Adafruit's library writes 3 bytes per pixel (r, g, b) and waits 1 ms after a frame before the next ('Wait for 1ms elapsed since prior call')
   color.order:
     url: https://github.com/adafruit/Adafruit_Pixie/blob/master/Adafruit_Pixie.cpp
     retrieved: '2026-11-18'
@@ -68,6 +62,13 @@ sources:
     url: https://www.adafruit.com/product/2741
     retrieved: '2026-11-18'
     notes: "'3W total, compared to 0.2W of a standard NeoPixel'; up to 1A per Pixie"
+  data.protocol:
+    - url: https://www.adafruit.com/product/2741
+      retrieved: '2026-11-18'
+      notes: Plain UART serial, not a pixel-IC protocol. '115,200 baud 8N1', '1 byte per color'; each Pixie forwards the data it doesn't use 'so you can chain them like a shift register'.
+    - url: https://github.com/adafruit/Adafruit_Pixie/blob/master/Adafruit_Pixie.cpp
+      retrieved: '2026-11-18'
+      notes: Adafruit's library writes 3 bytes per pixel (r, g, b) and waits 1 ms after a frame before the next ('Wait for 1ms elapsed since prior call')
 technical_notes:
   - Built around a PIC12F1572 microcontroller, one IRLML2060 MOSFET per color (no constant-current driver) and a 3W RGB LED
   - The colour must be refreshed at least every 2 seconds (Adafruit suggests every second) or the LED times out and turns off

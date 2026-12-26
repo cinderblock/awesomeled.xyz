@@ -9,7 +9,8 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: claim
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -36,7 +37,7 @@ related:
   - type: related
     ref: pixels/ws2812
 sources:
-  data.type:
+  data.protocol:
     url: https://www.advateklighting.com/pixel-protocols/apa105
     retrieved: '2026-11-18'
     notes: 'Advatek Lighting (pixel-controller maker, not the LED maker) protocol page, Specifications table: Data-Only, 8 bits, RGB, 800 kbps.'

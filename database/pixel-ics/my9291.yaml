@@ -5,9 +5,11 @@ color:
   channel_bits: 16
   pwm_frequency: 2kHz
 data:
+  protocol: my9231
+  protocol_basis: datasheet
+  protocol_notes: Four channels
   clocked: true
   channels: 4
-  type: MY9231
 datasheet:
   url: http://www.my-semi.com/file/MY9291_BF_0.91.pdf # MY-Semi v0.91 (http only; https cert mismatch)
   version: V0.91
@@ -34,7 +36,7 @@ sources:
     url: http://www.my-semi.com/content/products/product_mean.aspx?id=6
     retrieved: '2026-11-18'
     notes: "listed in MY-Semi's LED Lighting product catalog"
-  data.type:
+  data.protocol:
     url: https://www.ic118.com/pdf/detail_76245082848856.html
     retrieved: '2026-11-18'
     notes: Excerpt of the MY-Semi MY9291 datasheet Ver.

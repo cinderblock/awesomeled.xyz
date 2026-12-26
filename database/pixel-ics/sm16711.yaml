@@ -5,7 +5,8 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: WS2811/12
+  protocol: sm16711
+  protocol_basis: claim
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -46,10 +47,6 @@ sources:
     url: https://datasheet4u.com/pdf/905204/SM16711.pdf
     retrieved: '2026-11-18'
     notes: '深圳市明微电子股份有限公司 / SHENZHEN SUNMOON MICROELECTRONICS CO.,LTD header, www.chinaasic.com footer'
-  data.type:
-    url: https://pixelcontroller.com/store/PixelTypes.html
-    retrieved: '2026-11-18'
-    notes: "Falcon's pixel-type table lists SM16711 among the alternatives of its WS2811 type (3 channels, 8 bits, 3 wires). Datasheet: unipolar return-to-zero code where the high time decides 0 or 1 and the 0/1 periods are equal."
   data.channels:
     url: https://datasheet4u.com/pdf/905204/SM16711.pdf
     retrieved: '2026-11-18'
@@ -66,6 +63,10 @@ sources:
     url: https://datasheet4u.com/pdf/905204/SM16711.pdf
     retrieved: '2026-11-18'
     notes: "'芯片输出电流由输入数据设定，OUTR,OUTG,OUTB 默认输出恒流值18.8mA, 18.0mA, 18.0mA'; 'R/G/B 输出电流 IOL1 10——33 mA'; '可编程的增益调节实现LED 白平衡'"
+  data.protocol:
+    url: https://datasheet4u.com/pdf/905204/SM16711.pdf
+    retrieved: '2026-11-20'
+    notes: 'SM16711 datasheet V1.2: return-to-zero code at 833 kHz (417 kHz at low speed), with the output polarity and the R, G, B gains set by an instruction register in the data. The frame is not drawn'
 technical_notes:
   - 'Pins: OUTR, OUTG, OUTB, GND, DOUT, DIN, SET (speed select), VDD'
   - Output polarity can be inverted (instruction register bit 23 = 1) to drive external NPN transistors for LEDs above 33 mA

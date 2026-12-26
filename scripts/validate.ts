@@ -8,7 +8,9 @@
  * contributor documentation) is validated too, so the examples can't drift
  * from the schema; their refs are illustrative, so cross-refs aren't checked.
  * Datasheet blocks get the consistency checks in app/lib/datasheet.ts, in
- * entries and examples alike.
+ * entries and examples alike. The pixel protocols (database/protocols) are
+ * checked the same way, and against the parts that name them: ids exist, every
+ * protocol has a part, and a part's clocking and bits per pixel fit.
  *
  *   bun run validate                 # validate everything
  *   bun run validate controllers     # only one category folder
@@ -20,8 +22,9 @@ import { parse, parseAllDocuments } from 'yaml';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import sharp from 'sharp';
+import type { Protocol } from '../app/lib/protocols/types';
 import type { BaseEntry } from '../app/lib/types';
-import { buildRelationGraph, type DanglingRef } from '../app/lib/relations';
+import { buildRelationGraph, protocolIds, type DanglingRef } from '../app/lib/relations';
 import { USD_PER } from '../app/lib/currency';
 import { priceOptions } from '../app/lib/price-options';
 import { checkDatasheet } from '../app/lib/datasheet';
@@ -46,7 +49,11 @@ const FOLDER_SCHEMAS: Record<string, string> = {
   'power-supplies': 'power-supply.json',
   fuses: 'fuse.json',
   wire: 'wire.json',
+  protocols: 'protocol.json',
 };
+
+// Reference data that entries point at, not a category of products
+const PROTOCOLS = 'protocols';
 
 /**
  * `sources` keys (common.json#/definitions/sources) must name a field the
@@ -130,6 +137,44 @@ function checkCurrencies(data: unknown, path = ''): string[] {
       problems.push(`${p} "${v}": no rate in app/lib/currency.ts USD_PER`);
     } else if (v && typeof v === 'object') {
       problems.push(...checkCurrencies(v, p));
+    }
+  }
+  return problems;
+}
+
+/**
+ * A pixel's own `clocked` and `pixel_size_bits` must fit the protocol it names.
+ * A mismatch means one of the two was misread: go back to the datasheet.
+ * (That the id exists is checked with the other references.)
+ */
+function checkProtocol(entry: BaseEntry, protocols: Map<string, Protocol>): string[] {
+  const data = entry.data as { clocked?: unknown; pixel_size_bits?: unknown } | null | undefined;
+  const taken = protocolIds(entry).flatMap((id) => protocols.get(id) ?? []);
+  if (!data || taken.length === 0) return [];
+  const names = taken.map((p) => p.id).join(', ');
+  const problems: string[] = [];
+
+  const clocked = taken.some((p) => p.signal === 'clocked');
+  if (typeof data.clocked === 'boolean' && data.clocked !== clocked) {
+    problems.push(
+      `data.clocked is ${data.clocked}, but ${names} is ${clocked ? '' : 'not '}clocked`
+    );
+  }
+
+  const bits = data.pixel_size_bits;
+  if (typeof bits === 'number') {
+    const slot = taken.find((p) => p.frame?.slot_bits)?.frame?.slot_bits;
+    const allowed = taken.map((p) => p.frame?.pixel_bits);
+    if (slot) {
+      if (bits % slot !== 0) {
+        problems.push(
+          `data.pixel_size_bits is ${bits}, not a whole number of ${names} slots (${slot})`
+        );
+      }
+    } else if (allowed.every((b) => b != null) && !allowed.flat().includes(bits)) {
+      problems.push(
+        `data.pixel_size_bits is ${bits}, but ${names} takes ${allowed.flat().join(' or ')}`
+      );
     }
   }
   return problems;
@@ -264,7 +309,10 @@ async function main() {
     }
     db.set(folder, entries);
   }
-  const graph = buildRelationGraph(db);
+  const protocols = (db.get(PROTOCOLS) ?? []) as Protocol[];
+  const protocolById = new Map(protocols.map((p) => [p.id, p]));
+  db.delete(PROTOCOLS);
+  const graph = buildRelationGraph(db, protocols);
   const danglingByEntry = new Map<string, DanglingRef[]>();
   for (const d of graph.dangling) {
     if (!danglingByEntry.has(d.from)) danglingByEntry.set(d.from, []);
@@ -287,10 +335,15 @@ async function main() {
         console.log(`  ✗ ${folder}/${file}: ${data.message}`);
         continue;
       }
+      const id = file.replace(/\.yaml$/, '');
       const refProblems = [
-        ...(danglingByEntry.get(`${folder}/${file.replace(/\.yaml$/, '')}`) ?? []).map(
+        ...(danglingByEntry.get(`${folder}/${id}`) ?? []).map(
           (p) => `${p.field} "${p.ref}": ${p.problem}`
         ),
+        ...(folder === PROTOCOLS && !graph.protocolMembers.get(id)?.length
+          ? ['no pixel or pixel IC names this protocol']
+          : []),
+        ...checkProtocol(data, protocolById),
         ...checkSources(data as Record<string, unknown>),
         ...checkMeasurements(
           data as Record<string, unknown>,

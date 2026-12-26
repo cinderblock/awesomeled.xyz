@@ -4,9 +4,10 @@ color:
   channel_bits: 8
   pwm_frequency: 3kHz
 data:
+  protocol: dmx512
+  protocol_basis: datasheet
   clocked: false
   channels: 3
-  type: DMX512P
 datasheet:
   url: https://media.ledyi.com/ucs512b-datasheet_d3027bf8ccef6f06edc736bf690f6939f39e2a8707101b5e40ef2d278d3b9787.pdf # Document covers UCS512B3 (3-channel UCS512B); LEDYi copy, maker (szucs.cn) hosts no PDFs
   version: V1.2
@@ -32,11 +33,11 @@ physical:
   packages:
     - SOP-8
 sources:
-  data.type:
-    url: https://media.ledyi.com/ucs512b3-datasheet_8c7b137827d5ad9fe6e7dcca8d318bd9acb6f06bc4fb98c674334cbd3ce2bc92.pdf
-    retrieved: '2026-11-18'
-    notes: UCS512B3 datasheet
   creator:
     url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
     retrieved: '2026-11-18'
     notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+  data.protocol:
+    url: https://media.ledyi.com/ucs512b3-datasheet_8c7b137827d5ad9fe6e7dcca8d318bd9acb6f06bc4fb98c674334cbd3ce2bc92.pdf
+    retrieved: '2026-11-18'
+    notes: UCS512B3 datasheet

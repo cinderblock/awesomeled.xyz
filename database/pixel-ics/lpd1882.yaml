@@ -8,6 +8,8 @@ color:
   pwm_frequency: 600Hz
   pwm_frequency_notes: "Datasheet: free-run refresh 'greater than 600Hz'"
 data:
+  protocol: lpd1882
+  protocol_basis: datasheet
   clocked: false
   channels: 12
   bitrate: 1.25MHz
@@ -108,6 +110,10 @@ sources:
     url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
     retrieved: '2026-12-10'
     notes: "'封装形式：DIP16、SOP16'"
+  data.protocol:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'单线传输模式，数据速率可变，最高数据速率1.25MHz'; 开关参数: 数据速率 TDAT 0.1~1.25 MHz"
 technical_notes:
   - 'Single-wire return-to-zero code: recommended 0 code 200ns high + 600ns low, 1 code 600ns high + 200ns low (T0H 150-340ns, T1H 450-9000ns, each bit at least 800ns)'
   - 'Each chip takes 96 bits (R1 G1 B1 ... R4 G4 B4, 8 bits each) and then forwards the rest on SDO; the datasheet says each byte is sent low bit first'

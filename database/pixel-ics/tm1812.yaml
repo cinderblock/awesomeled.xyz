@@ -6,7 +6,9 @@ color:
   pwm_frequency: ~770Hz
   pwm_frequency_notes: "Output PWM period 1.3ms typical (1.0-1.5ms); the feature list only promises 'scanning frequency no less than 400Hz'"
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Four RGB pixels per chip
   clocked: false
   channels: 12
   bitrate: 800kHz
@@ -68,10 +70,6 @@ sources:
     url: https://www.lcsc.com/datasheet/C20622179.pdf
     retrieved: '2026-11-18'
     notes: "Datasheet footer '©Titan Micro Electronics, www.titanmec.com', V1.6; LCSC lists the maker as TM (Shenzhen Titan Micro Elec)"
-  data.type:
-    url: https://media.ledyi.com/tm1812-datasheet_6ef0c9a77a3a4c46a743ccc71fea5742267b75eb1a8bb3ddd20854bc6f5df778.pdf
-    retrieved: '2026-11-18'
-    notes: 'TM1812 V1.4 Function description + High speed mode time: single-line return-to-zero code, 96 bits per IC (4 groups of 24-bit RGB, high bit first), T0H 350-450ns, T1H 700-1000ns, 1.25us bit period (800KHz); low gaps over 8us reset the chip (Treset 8us min, 24us typical)'
   data.channels:
     url: https://media.ledyi.com/tm1812-datasheet_6ef0c9a77a3a4c46a743ccc71fea5742267b75eb1a8bb3ddd20854bc6f5df778.pdf
     retrieved: '2026-11-18'
@@ -96,6 +94,10 @@ sources:
     url: https://www.lcsc.com/datasheet/C5174608.pdf
     retrieved: '2026-11-18'
     notes: "TM1812B datasheet V1.2 (LCSC C5174608): '输出端口耐压30V' (30V outputs), '芯片VDD外接串联电阻，电压支持6～30V输入' (6-30V supply through a series resistor)"
+  data.protocol:
+    url: https://media.ledyi.com/tm1812-datasheet_6ef0c9a77a3a4c46a743ccc71fea5742267b75eb1a8bb3ddd20854bc6f5df778.pdf
+    retrieved: '2026-11-18'
+    notes: 'TM1812 V1.4 Function description + High speed mode time: single-line return-to-zero code, 96 bits per IC (4 groups of 24-bit RGB, high bit first), T0H 350-450ns, T1H 700-1000ns, 1.25us bit period (800KHz); low gaps over 8us reset the chip (Treset 8us min, 24us typical)'
 technical_notes:
   - Outputs are 4 groups of R/G/B PWM outputs (1OUTR-4OUTB); the chip forwards data only after it has taken its own 96 bits.
   - Titan Micro also sells the TM1812B (datasheet V1.2) with 30V outputs and a 6-30V supply range.

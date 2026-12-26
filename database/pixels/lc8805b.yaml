@@ -10,7 +10,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -92,10 +94,6 @@ sources:
     url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
     retrieved: '2026-12-11'
     notes: "Cover: 'Shenzhen LED Color Co.,LTD', 'Product No. LC8805B-2020'; the 2018 sheet is headed 'Shenzhen LED Color Opto Electronic Co.,ltd'"
-  data.type:
-    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
-    retrieved: '2026-12-11'
-    notes: "Single-wire return-to-zero code, 24 bits per LED sent G7..G0 R7..R0 B7..B0, 800 kHz; section 10 'Data transmission time (TH+TL=1.25us±600ns)': T0H 0.3us, T1H 0.9us, T0L 0.9us, T1L 0.3us, TRST 80us"
   data.bitrate:
     url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
     retrieved: '2026-12-11'
@@ -165,6 +163,10 @@ sources:
     - url: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-2020%20LED.pdf
       retrieved: '2026-12-11'
       notes: "Section 15 'The typical application circuit' draws a 'C 104' capacitor from VDD to ground at each LED; section 6 pin table 1 DIN, 2 VDD, 3 DOUT, 4 GND"
+  data.protocol:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Single-wire return-to-zero code, 24 bits per LED sent G7..G0 R7..R0 B7..B0, 800 kHz; section 10 'Data transmission time (TH+TL=1.25us±600ns)': T0H 0.3us, T1H 0.9us, T0L 0.9us, T1L 0.3us, TRST 80us"
 technical_notes:
   - 'Bit timing (1.25 µs period): T0H 0.3 µs, T0L 0.9 µs, T1H 0.9 µs, T1L 0.3 µs, each ±0.15 µs; reset low time 80 µs'
   - 'Pins: 1 DIN, 2 VDD, 3 DOUT, 4 GND'

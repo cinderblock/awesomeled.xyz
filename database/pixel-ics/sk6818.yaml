@@ -4,6 +4,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: GRBW order
   clocked: false
   channels: 4
 datasheet:
@@ -29,3 +32,8 @@ physical:
 related:
   - type: related
     ref: pixels/sk6818
+sources:
+  data.protocol:
+    url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
+    retrieved: '2026-11-20'
+    notes: 'Provisional specification of the SK6818 LED (Normand), page 9: 32-bit data structure G7..G0 R7..R0 B7..B0 W7..W0; page 8: T0H 0.2 / 0.3 / 0.4 us, T1H 0.7 / 0.9 / 1.0 us, reset over 200 us'

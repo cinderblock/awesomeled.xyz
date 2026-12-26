@@ -9,7 +9,9 @@ color:
   channel_bits: 8
   pwm_frequency: 2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -70,10 +72,6 @@ sources:
     url: https://web.archive.org/web/20171214195803/http://www.world-semi.com:80/technology/details-105-4.html
     retrieved: '2026-11-18'
     notes: "WorldSemi product page (2017): 'P/N.:WS2818A', 'Apply to products working under DC5V', 'Double signal,one pixel failure.others will work normally'"
-  data.type:
-    url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
-    retrieved: '2026-11-18'
-    notes: "'Single-line Return-to-Zero communication protocol', 24 bits per chip, 800Kbps; T0H 220-380ns, T1H 580ns-1.6us, T0L 580ns-1.6us, T1L 220-420ns, reset over 280us"
   data.backup_line:
     url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
     retrieved: '2026-11-18'
@@ -97,3 +95,7 @@ sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
       retrieved: '2026-12-11'
       notes: "WS2818M: the WS2818A datasheet (V1.0, 20170523) is the 5V dual-signal sheet that offers that package: 'SOP8 and CPC8 packaging available for sale', with a 'CPC8 Package' drawing under Packaging Information"
+  data.protocol:
+    url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
+    retrieved: '2026-11-18'
+    notes: "'Single-line Return-to-Zero communication protocol', 24 bits per chip, 800Kbps; T0H 220-380ns, T1H 580ns-1.6us, T0L 580ns-1.6us, T1L 220-420ns, reset over 280us"

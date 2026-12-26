@@ -6,6 +6,8 @@ notes: The 5-bit version of KIRRON light components' DycoLED, an LED with an int
 color:
   channel_bits: 5
 data:
+  protocol: lpd6803
+  protocol_basis: claim
   clocked: true
   bitrate: 15MHz
 electrical:
@@ -51,6 +53,10 @@ sources:
     url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
     retrieved: '2026-12-11'
     notes: "Datasheets list: 'PB3 XS301V050A 5V 5bit … V1.4' (file RD-TEDS-0038-PB3XS301V050A_v1.4.pdf) and 'PB3 XS721V120A 12V 5bit … V2.1' (file RD-TEDS-0038-PB3XS721V120A_v2.1.pdf)"
+  data.protocol:
+    url: https://www.dmx4all.de/download/manuals_english/dmx_multipixx_control_english.pdf
+    retrieved: '2026-12-11'
+    notes: "Third party (controller maker DMX4ALL, DMX-MultiPixx Control manual): one LED-type setting 'DycoLED PB3 / APA-101 / LPD1101 / LPD6803'"
 technical_notes:
   - No maker datasheet PDF was found; values are from the product table on KIRRON light components' 'DycoLED - Data & facts' page (Wayback capture). The page linked a datasheet for each version (PB3XS301V050A V1.4 and PB3XS721V120A V2.1), but neither file was archived
   - "KIRRON's order numbers: KLC110000 (5V RGB), KLC110016 (12V RGB) and KLC110018 (12V white, 'neutral white 4500K')"

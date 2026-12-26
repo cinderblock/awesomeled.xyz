@@ -9,12 +9,14 @@ color:
   channel_bits: 8
   pwm_frequency: 1.8kHz
 data:
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: RGBW order (UCS2904B)
   clocked: false
   channels: 4
   bitrate: 800kHz
   pixel_size_bits: 32
   backup_line: false
-  type: 4chUCS1903
 datasheet:
   url: https://www.superlightingled.com/PDF/UCS2904-Datasheet.pdf # Covers UCS2904B; Superlighting LED copy, maker (szucs.cn) hosts no PDFs
   language: en
@@ -97,10 +99,6 @@ sources:
     url: https://www.gree-leds.com/web/userfiles/download/UCS2904BGreeledEnglish.pdf
     retrieved: '2026-11-18'
     notes: Footprint (DIP8, SOP8)
-  data.type:
-    url: https://superlightingled.com/PDF/UCS2904-Datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: UCS2904B product sheet
   creator:
     url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
     retrieved: '2026-11-18'
@@ -118,6 +116,10 @@ sources:
     - url: https://www.gree-leds.com/rgbw-digital-strip/24v-ucs2904-digital-rgbw.html
       retrieved: '2026-11-18'
       notes: Greeled 24V UCS2904 RGBW strip, "UCS2904 Protocol (Pwm scanning frequency 1.8khz)"
+  data.protocol:
+    url: https://superlightingled.com/PDF/UCS2904-Datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: UCS2904B product sheet
 technical_notes:
   - The blue output lights at power-on as a self-test
   - Latches on a low level longer than 24µs

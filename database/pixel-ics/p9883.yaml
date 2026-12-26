@@ -5,7 +5,8 @@ color:
   channel_bits: 8
   pwm_frequency: 1.6kHz
 data:
-  type: P9883
+  protocol: ws2811
+  protocol_basis: claim
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -28,10 +29,6 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/p9883
     retrieved: '2026-11-18'
     notes: "'It offers a backup data line for redundancy in case of a chip failure'"
-  data.type:
-    url: https://www.advateklighting.com/pixel-protocols/p9883
-    retrieved: '2026-11-18'
-    notes: "New label: no maker datasheet found, and Advatek lists P9883 as its own pixel protocol ('Clock Type Data-Only', 'Data Transfer Rate 800kbps', 8 bits, RGB). Resellers describe the protocol as 'the same with UCS1903' (e.g. https://www.myneopixel.com/products/dc12v-30mm-p9883-dual-data-pixel-rgb-led-point-lights-string-1129), unverified."
   data.channels:
     url: https://www.advateklighting.com/pixel-protocols/p9883
     retrieved: '2026-11-18'
@@ -48,5 +45,9 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/p9883
     retrieved: '2026-11-18'
     notes: "'The control circuit comes in a ESOP8 package'"
+  data.protocol:
+    url: https://www.advateklighting.com/pixel-protocols/p9883
+    retrieved: '2026-11-18'
+    notes: No maker datasheet found. Advatek lists P9883 as its own pixel protocol ('Clock Type Data-Only', 'Data Transfer Rate 800kbps', 8 bits, RGB). Resellers describe the protocol as 'the same with UCS1903' (e.g. https://www.myneopixel.com/products/dc12v-30mm-p9883-dual-data-pixel-rgb-led-point-lights-string-1129), unverified.
 technical_notes:
   - No datasheet or maker page found online; all values are from Advatek's protocol page.

@@ -11,6 +11,8 @@ color:
   pwm_frequency: 2.9kHz
   pwm_frequency_notes: Display repeat rate (typ) from the internal 12MHz grayscale clock (8-16MHz across parts) divided by 4096
 data:
+  protocol: tlc5973
+  protocol_basis: datasheet
   clocked: false
   channels: 3
   bitrate: 3MHz
@@ -101,6 +103,10 @@ sources:
     url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
     retrieved: '2026-12-10'
     notes: "Device information: 'TLC5973, SOIC (8), 4.9 mm × 3.91 mm' (D package, SO-8)"
+  data.protocol:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'The 12-bit write command and 36-bit grayscale (GS) data for OUT0 to OUT2 (for a total of 48 bits of data) must be written to the device.'"
 technical_notes:
   - 'Protocol (EasySet): each chip takes a 48-bit packet, MSB first: a 12-bit write command 3AAh, then 12-bit grayscale for OUT0, OUT1 and OUT2. The first two bits of the command are 0 and their rising edges set the bit period tCYCLE'
   - 'Bits are pulse-count coded: one rising edge per tCYCLE is a 0, a second rising edge within half of tCYCLE makes it a 1'

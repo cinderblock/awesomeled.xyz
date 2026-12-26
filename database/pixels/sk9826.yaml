@@ -11,7 +11,9 @@ color:
     scope: per_channel
   pwm_frequency: 4kHz
 data:
-  type: SK9826
+  protocol: sk9826
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: true
   bitrate: 30MHz
   pixel_size_bits: 64
@@ -42,10 +44,6 @@ physical:
     - '3535'
   pin_count: 6
 sources:
-  data.type:
-    url: https://web.archive.org/web/20200925071204/http://newstar-ledstrip.com/product/20190927165451294.pdf
-    retrieved: '2026-11-18'
-    notes: "The YAML's (dead, previously unarchived) datasheet, found in Wayback (2020-09-25): Newstar SK9826 specification Rev. No. 04, section 12 'Data communication protocol'; 'GRB order to light'; 30 MHz."
   color.channel_bits:
     url: https://web.archive.org/web/20220216171300/http://newstar-ledstrip.com/product/20190927165451294.pdf
     retrieved: 2026-11-18
@@ -54,3 +52,7 @@ sources:
     url: http://newstar-ledstrip.com/product/20190927165451294.pdf
     retrieved: '2026-11-18'
     notes: 5.5x5.0x1.6mm Top SMD Type 0.3Watt Power
+  data.protocol:
+    url: https://web.archive.org/web/20200925071204/http://newstar-ledstrip.com/product/20190927165451294.pdf
+    retrieved: '2026-11-18'
+    notes: "Wayback capture of 2020-09-25: Newstar SK9826 specification Rev. No. 04, section 12 'Data communication protocol'; 'GRB order to light'; 30 MHz."

@@ -10,7 +10,9 @@ color:
   order: GRBW
   channel_bits: 8
 data:
-  type: 4chWS2811/12
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: GRBW order (RGBW on the 2015 sheet)
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 32
@@ -68,10 +70,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C5348912.html
     retrieved: '2026-11-18'
     notes: 'SKC6812RGBW-NW listed, 37000 in stock'
-  data.type:
-    url: https://cdn-shop.adafruit.com/product-files/2757/p2757_SK6812RGBW_REV01.pdf
-    retrieved: '2026-11-18'
-    notes: "The YAML's datasheet: Opsco SK6812RGBW specification Rev."
   aliases:
     - url: https://github.com/vanvught/rpidmx512/blob/master/lib-pixel/include/pixeltype.h
       retrieved: '2026-11-18'
@@ -86,6 +84,10 @@ sources:
     - url: https://www.opscoled.com/en/product/details.html?id=20
       retrieved: '2026-12-11'
       notes: "SK6812RGBWP8: Opsco product page: 'Within built SK6812(SK6818) IC 5050RGB(RGBW) SMD LED, 8PIN, It not only have the function of SOP8 IC, but also is a single led, collocate 5050RGB (RGBW), used in 12V (a P8, with 2 RGB (RGBW)), 24V (a P8, with 5 RGB (RGBW)) marquee'"
+  data.protocol:
+    url: https://cdn-shop.adafruit.com/product-files/2757/p2757_SK6812RGBW_REV01.pdf
+    retrieved: '2026-11-18'
+    notes: Opsco SK6812RGBW specification Rev.
 technical_notes:
   - 32 bits per pixel (8 per channel including white), so runs update ~25% slower than RGB SK6812 strings of the same length
 variants:

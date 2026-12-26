@@ -6,7 +6,9 @@ color:
   channel_bits: 8
   pwm_frequency: 2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -58,10 +60,6 @@ sources:
     url: https://web.archive.org/web/20160403050153/http://www.world-semi.com:80/LEDqudongIC/WS2811/WS2818/
     retrieved: '2026-11-18'
     notes: "WorldSemi's 2016 site (Shenzhen Huacaiwei / Worldsemi) lists WS2818 under LED driver ICs; Advatek: 'This pixel protocol was designed by World Semi in China'"
-  data.type:
-    url: https://www.superlightingled.com/PDF/WS2818.pdf
-    retrieved: '2026-11-18'
-    notes: "'Single-line Return-to-Zero communication protocol', 24 bits per chip, 'Send data at speeds of 800Kbps'; T0H 220-480ns, T1H 750ns-2us, reset 300us or more"
   data.backup_line:
     url: https://www.superlightingled.com/PDF/WS2818.pdf
     retrieved: '2026-11-18'
@@ -74,6 +72,10 @@ sources:
     url: https://www.superlightingled.com/PDF/WS2818.pdf
     retrieved: '2026-11-18'
     notes: "'SOP8, DIP8 and MSOP8 packaging available'"
+  data.protocol:
+    url: https://www.superlightingled.com/PDF/WS2818.pdf
+    retrieved: '2026-11-18'
+    notes: "'Single-line Return-to-Zero communication protocol', 24 bits per chip, 'Send data at speeds of 800Kbps'; T0H 220-480ns, T1H 750ns-2us, reset 300us or more"
 technical_notes:
   - "Features: '12V/24V available'. The WS2818A/WS2818B datasheets that followed shortened the timing (T0H 220-380ns, T1H 580ns-1.6us) and the reset (over 280us)."
   - When BIN is the first chip's input, the controller sends 24 more bits than on DIN, so both inputs drive the same number of pixels.

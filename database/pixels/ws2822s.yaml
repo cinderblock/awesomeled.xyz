@@ -7,7 +7,8 @@ color:
   channel_bits: 8
   pwm_frequency: 3kHz
 data:
-  type: DMX512P
+  protocol: dmx512
+  protocol_basis: datasheet
   clocked: false
   bitrate: 750kHz
   bitrate_notes: 250-750 kbps (standard DMX512 is 250 kbps); the protocol section gives 200-750 kHz
@@ -44,17 +45,10 @@ sources:
     url: https://www.hestore.hu/prod_getfile.php?id=10686
     retrieved: '2026-11-18'
     notes: WorldSemi document (http://www.world-semi.com on every page). The current world-semi.com catalog does not list it.
-  data.type:
-    - url: https://www.hestore.hu/prod_getfile.php?id=10686
-      retrieved: '2026-11-18'
-      notes: "'Signal adopts the single line parallel connection type', 'Signal can compatible and expand the DMX512(1990) protocol signal.Data transmission speed can be 250Kbps~750Kbps'"
-    - url: https://www.advateklighting.com/pixel-protocols/dmx512
-      retrieved: '2026-11-18'
-      notes: Advatek's single-wire DMX512 chip table lists WS2822 (RGB, 250-750 kbps)
   data.pixel_size_bits:
     url: https://www.hestore.hu/prod_getfile.php?id=10686
     retrieved: '2026-11-18'
-    notes: "'Each data frame consists of 11 data bits, the first bit (the start bit) is a low level, the middle 8 bits are with information data ... 10th and 11th bit data is the end bit': 3 x 11 bit-times per pixel. The pixel-ics/dmx512 entry counts only the 24 data bits."
+    notes: "'Each data frame consists of 11 data bits, the first bit (the start bit) is a low level, the middle 8 bits are with information data ... 10th and 11th bit data is the end bit': 3 x 11 bit-times per pixel."
   data.max_per_string:
     url: https://www.hestore.hu/prod_getfile.php?id=10686
     retrieved: '2026-11-18'
@@ -74,6 +68,13 @@ sources:
     url: https://www.hestore.hu/prod_getfile.php?id=10686
     retrieved: '2026-11-18'
     notes: Static current ICC 2.5-3.5mA (3mA typical) at VCC 5V
+  data.protocol:
+    - url: https://www.hestore.hu/prod_getfile.php?id=10686
+      retrieved: '2026-11-18'
+      notes: "'Signal adopts the single line parallel connection type', 'Signal can compatible and expand the DMX512(1990) protocol signal.Data transmission speed can be 250Kbps~750Kbps'"
+    - url: https://www.advateklighting.com/pixel-protocols/dmx512
+      retrieved: '2026-11-18'
+      notes: Advatek's single-wire DMX512 chip table lists WS2822 (RGB, 250-750 kbps)
 technical_notes:
   - 'Pins: DAI (data in), ADRI and ADRO (address chain in and out), VCC (logic), GND, VDD (LEDs)'
   - Addresses are written into each pixel's EEPROM in one pass along the ADRI/ADRO chain, using a 250 kHz DMX-like packet that starts with a low level of more than 5 ms

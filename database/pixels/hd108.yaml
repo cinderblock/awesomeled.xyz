@@ -19,7 +19,9 @@ color:
     scope: per_channel
   pwm_frequency: 27kHz
 data:
-  type: SK9826
+  protocol: sk9826
+  protocol_basis: datasheet
+  protocol_notes: RGB order, and no end frame needed, per Rose Lighting's sheet
   clocked: true
   bitrate: 40MHz
   pixel_size_bits: 64
@@ -111,10 +113,6 @@ sources:
     url: https://www.rose-lighting.com/products/hd108-rgb-5050-pixel-led-chip-with-gray-lever-65536/
     retrieved: '2026-11-18'
     notes: 'Rose Lighting lists the HD108 5050 chip, marked in stock (no price shown)'
-  data.type:
-    url: https://web.archive.org/web/20220216182230/https://www.rose-lighting.com/wp-content/uploads/sites/53/2021/03/HD108-5050-LED-Specificaion-V1.1.0-Rose-Lighting.pdf
-    retrieved: '2026-11-18'
-    notes: "Rose Lighting HD108 specification V1.1.0 (Nov 22, 2020), 'Operating Characteristic' p.6. Diagram: 128 bits of zero start frame; LED frame 64 bits = 1 | 5 bits R | 5 bits G | 5 bits B (brightness) | RED 16 | GREEN 16 | BLUE 16."
   electrical.wattage:
     url: https://voron.ua/files/pdf/led/NS108_5050.pdf
     retrieved: '2026-11-18'
@@ -126,5 +124,9 @@ sources:
     - url: https://voron.ua/files/pdf/led/NS108_5050.pdf
       retrieved: '2026-12-10'
       notes: "Newstar SPC/NS108 Rev. 04 p6, '10. The IC electrical parameters': 'Static power consumption IDD' typical 0 mA"
+  data.protocol:
+    url: https://web.archive.org/web/20220216182230/https://www.rose-lighting.com/wp-content/uploads/sites/53/2021/03/HD108-5050-LED-Specificaion-V1.1.0-Rose-Lighting.pdf
+    retrieved: '2026-11-18'
+    notes: "Rose Lighting HD108 specification V1.1.0 (Nov 22, 2020), 'Operating Characteristic' p.6. Diagram: 128 bits of zero start frame; LED frame 64 bits = 1 | 5 bits R | 5 bits G | 5 bits B (brightness) | RED 16 | GREEN 16 | BLUE 16."
 technical_notes:
   - "No idle current is recorded: the makers' sheets print a static current of 0 (Rose Lighting: typical 0, maximum 1 uA; Newstar's NS108: typical 0 mA), which no driver IC with a running oscillator draws. It needs a measurement."

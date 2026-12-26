@@ -12,7 +12,9 @@ color:
   pwm_frequency: 11.718kHz
   pwm_frequency_notes: Visual refresh rate in 16-bit S-PWM mode with the default ~12MHz gray scale clock (12MHz / 65536 x 64); the 10-bit mode uses conventional PWM
 data:
-  type: MBI6023
+  protocol: mbi6023
+  protocol_basis: datasheet
+  protocol_notes: Twelve words per chip
   clocked: true
   channels: 12
   bitrate: 10MHz
@@ -70,10 +72,6 @@ sources:
     url: https://www.mblock.com.tw/en/Driver_ICs/LED_Driver_ICs/detail/48
     retrieved: '2026-11-18'
     notes: "Macroblock product page 'PWM-Embedded 3x4-Channel Constant-Current Sink Driver for LED Strips'"
-  data.type:
-    url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
-    retrieved: '2026-11-18'
-    notes: "New label. Two-wire CKI/SDI interface; packet = prefix (CKI and SDI low for more than 172 CKI cycles), 48-bit header (16-bit mode) or 30-bit header (10-bit mode) holding the command and N-1 (N = number of ICs), then 12 words per IC, last IC first. Same packet format as the MBI6020, but each IC takes 12 words instead of 3, so the header's IC count differs for the same pixel count; kept apart from MBI6020."
   data.pixel_size_bits:
     url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
     retrieved: '2026-11-18'
@@ -98,6 +96,10 @@ sources:
     url: https://www.mblock.com.tw/en/Driver_ICs/LED_Driver_ICs/detail/48
     retrieved: '2026-11-18'
     notes: "'RoHS Compliant Package SSOP24 QFN24' (datasheet: GP SSOP24L-150-0.64, GFN QFN24L-4*4-0.5). Advatek says SOP24."
+  data.protocol:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
+    retrieved: '2026-11-18'
+    notes: Two-wire CKI/SDI interface; packet = prefix (CKI and SDI low for more than 172 CKI cycles), 48-bit header (16-bit mode) or 30-bit header (10-bit mode) holding the command and N-1 (N = number of ICs), then 12 words per IC, last IC first. Same packet format as the MBI6020, but each IC takes 12 words instead of 3, so the header's IC count differs for the same pixel count.
 technical_notes:
   - POL pin selects output polarity, so the chip can drive external regulators or MOSFETs as a PWM controller; with POL low it accepts only 10-bit data.
   - Phase-inverted clock output (CKO) to stop pulse-width distortion accumulating along the chain.

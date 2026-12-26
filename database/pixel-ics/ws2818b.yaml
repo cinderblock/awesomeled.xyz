@@ -7,7 +7,9 @@ color:
   channel_bits: 8
   pwm_frequency: 4kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -67,10 +69,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C114582.html
     retrieved: '2026-11-18'
     notes: 'in stock at LCSC (8,040 pcs)'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C114582.pdf
-    retrieved: '2026-11-18'
-    notes: WorldSemi WS2818B datasheet
   release_year:
     url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
     retrieved: '2026-11-20'
@@ -95,6 +93,10 @@ sources:
     url: https://atta.szlcsc.com/upload/public/pdf/source/20241202/4A771CD25CA8D056BF075AD1E8527C36.pdf
     retrieved: '2026-11-20'
     notes: V1.5 M 去除CPC8封装，增加FSOP8封装 20221027
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C114582.pdf
+    retrieved: '2026-11-18'
+    notes: WorldSemi WS2818B datasheet
 technical_notes:
   - Datasheet V1.3 (2019-09-06) raised the R/G/B port withstand voltage to 20 V and added 24 V applications.
   - Datasheet V1.5 (Oct 2022) dropped the CPC-8 package (a ~2.6 x 2.6 mm WorldSemi 8-lead part) and added FSOP-8; the English V1.5 still says 'SOP8, CPC8 and FSOP8 package types available'.

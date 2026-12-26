@@ -8,7 +8,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1kHz
 data:
-  type: SM16714
+  protocol: sm16714
+  protocol_basis: datasheet
+  protocol_notes: The SM16714P and SM16714PHT sheets print different timing for a 1
   clocked: false
   channels: 4
   bitrate: 800kHz
@@ -61,16 +63,6 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/sm16714
     retrieved: '2026-11-18'
     notes: "'SM16714, also known as SM16714P'"
-  data.type:
-    - url: https://www.chinaasic.com/websiteManage/product/202504021552422564.pdf
-      retrieved: '2026-11-18'
-      notes: "New label. SM16714PHT brief: 'Unipolar return-to-zero code protocol', 800kbps, 256-level output and 'OUT R/G/B/W each 5bits current gain adjustment bit'. The SOP8 pinout has no current-setting pin, so the gain travels in the data stream and the frame is not plain 4chWS2811/12."
-    - url: https://www.advateklighting.com/pixel-protocols/sm16714
-      retrieved: '2026-11-18'
-      notes: "'Use the 5-bit current control per color ... This individual current control can be set when configuring your PixLite Mk3 controller'"
-    - url: https://wled.discourse.group/t/sm16714-pixel-ic/9794
-      retrieved: '2026-11-18'
-      notes: "WLED forum user reading the datasheet (Oct 2024): 'After all RGBW data has been sent, 20 Bits of current adjustment is sent' (secondary; frame layout not in the public brief)"
   data.channels:
     url: https://www.chinaasic.com/websiteManage/product/202504021552422564.pdf
     retrieved: '2026-11-18'
@@ -91,3 +83,13 @@ sources:
     url: https://www.chinaasic.com/websiteManage/product/202504021623312564.pdf
     retrieved: '2026-11-18'
     notes: "SM16714PHT brief: 'Package: SOP8'; SM16714TH brief: 'Package: SOT23-8'"
+  data.protocol:
+    - url: https://www.chinaasic.com/websiteManage/product/202504021552422564.pdf
+      retrieved: '2026-11-18'
+      notes: "SM16714PHT brief: 'Unipolar return-to-zero code protocol', 800kbps, 256-level output and 'OUT R/G/B/W each 5bits current gain adjustment bit'. The SOP8 pinout has no current-setting pin, so the gain travels in the data stream after the pixel data."
+    - url: https://www.advateklighting.com/pixel-protocols/sm16714
+      retrieved: '2026-11-18'
+      notes: "'Use the 5-bit current control per color ... This individual current control can be set when configuring your PixLite Mk3 controller'"
+    - url: https://wled.discourse.group/t/sm16714-pixel-ic/9794
+      retrieved: '2026-11-18'
+      notes: "WLED forum user reading the datasheet (Oct 2024): 'After all RGBW data has been sent, 20 Bits of current adjustment is sent' (secondary; frame layout not in the public brief)"

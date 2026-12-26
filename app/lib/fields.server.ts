@@ -6,8 +6,9 @@
 
 import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
-import { getDatabasePath, loadCategoryData } from './data';
+import { getDatabasePath, loadCategoryData, loadProtocols } from './data';
 import { buildFieldCatalog, type FieldMeta, type JsonSchema } from './fields';
+import { BASIS_LABELS } from './protocols/types';
 
 // Category folder -> schema file (same mapping scripts/validate.ts uses)
 const CATEGORY_SCHEMAS: Record<string, string> = {
@@ -54,6 +55,13 @@ export function loadFieldCatalog(categoryId: string): FieldMeta[] {
   const schema = schemaFile ? readSchema(schemaFile) : null;
   const common = readSchema('common.json');
   const catalog = buildFieldCatalog(schema, common, loadCategoryData(categoryId));
+  for (const field of catalog) {
+    if (field.key === 'data.protocol') {
+      field.valueLabels = Object.fromEntries(loadProtocols().map((p) => [p.id, p.name]));
+    } else if (field.key === 'data.protocol_basis') {
+      field.valueLabels = BASIS_LABELS;
+    }
+  }
   if (process.env.NODE_ENV === 'production') catalogCache.set(categoryId, catalog);
   return catalog;
 }

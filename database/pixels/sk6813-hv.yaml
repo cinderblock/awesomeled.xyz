@@ -3,11 +3,13 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Backup input; GRB order in 2019, RGB from 2023
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
   backup_line: true
-  type: WS2811/12
 datasheet:
   url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf # SK6813HV-09-6P
   version: Rev 01
@@ -57,10 +59,6 @@ related:
   - type: variant
     ref: pixels/sk6813
 sources:
-  data.type:
-    url: https://www.lcsc.com/datasheet/C5378733.pdf
-    retrieved: '2026-11-18'
-    notes: Opsco SK6813HV-09-6P-001 specification Rev.
   data.backup_line:
     url: https://ge.voron.ua/files/pdf/Addressed_LEDs/12V_SK6813_LED_Datasheet.pdf
     retrieved: '2026-11-18'
@@ -85,3 +83,7 @@ sources:
     url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
     retrieved: '2026-12-10'
     notes: "Title, p1: '5.4x5.0x1.6mm Top SMD Type 0.2Watt Power'"
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C5378733.pdf
+    retrieved: '2026-11-18'
+    notes: Opsco SK6813HV-09-6P-001 specification Rev.

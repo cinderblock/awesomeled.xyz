@@ -14,7 +14,8 @@ color:
     notes: a 400 Hz PWM overlaid on the LEDs
   pwm_frequency: 20kHz
 data:
-  type: APA102
+  protocol: apa102
+  protocol_basis: datasheet
   clocked: true
   bitrate: 30MHz
   pixel_size_bits: 32
@@ -79,10 +80,6 @@ sources:
     url: https://neon-world.com/en/product_detail.php?cid=59&id=115
     retrieved: '2026-11-18'
     notes: "APA-102C-NEW listed in APA Electronic's 5050 LED series catalog"
-  data.type:
-    url: https://www.lcd-module.de/eng/pdf/zubehoer/APA102C.pdf
-    retrieved: '2026-11-18'
-    notes: APA ELECTRONIC CO., LTD. APA102C datasheet dated 2018/10/11, hosted by distributor Electronic Assembly. 'Communication protocol and timing' section; also states 30 MHz max clock, 20 kHz PWM.
   aliases:
     url: https://web.archive.org/web/20170808205413/http://neon-world.com:80/en/product_detail.php?cid=59&id=115
     retrieved: '2026-11-18'
@@ -99,6 +96,10 @@ sources:
     url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
     retrieved: '2026-11-18'
     notes: Power consumption … 0.2W (MAX:1W)
+  data.protocol:
+    url: https://www.lcd-module.de/eng/pdf/zubehoer/APA102C.pdf
+    retrieved: '2026-11-18'
+    notes: APA ELECTRONIC CO., LTD. APA102C datasheet dated 2018/10/11, hosted by distributor Electronic Assembly. 'Communication protocol and timing' section; also states 30 MHz max clock, 20 kHz PWM.
 technical_notes:
   - Improved thermal design over APA102
   - Clock signal degrades with each pixel - see https://www.pjrc.com/why-apa102-leds-have-trouble-at-24-mhz/

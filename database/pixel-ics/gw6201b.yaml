@@ -9,6 +9,8 @@ aliases:
 color:
   channel_bits: 8
 data:
+  protocol: ws2811
+  protocol_basis: claim
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -70,6 +72,10 @@ sources:
     url: http://www.gwsemi.com/product.asp?id=2
     retrieved: '2026-12-11'
     notes: "GW6201B row, package column: 'SOP8-1.27，QFN8(2*3)-0.5'"
+  data.protocol:
+    url: http://www.gwsemi.com/product.asp?id=2
+    retrieved: '2026-12-11'
+    notes: "GW6201B row: '3通道，256级灰度，电流固定18mA（17mA~19mA），频率400/800Khz，耐压24V，最小VDS值0.7V，RZ兼容协议' (3 channels, 256 gray levels, fixed 18 mA, 400/800 kHz, 24 V withstand, minimum VDS 0.7 V, RZ-compatible protocol)"
 technical_notes:
   - "No maker datasheet PDF was found; values are from the maker's own product table"
   - 'Outputs regulate with as little as 0.7 V across them (minimum VDS)'

@@ -6,7 +6,9 @@ color:
   channel_bits: 8
   pwm_frequency: 2.5kHz
 data:
-  type: WS2801
+  protocol: ws2801
+  protocol_basis: claim
+  protocol_notes: 18 outputs (six RGB pixels) per chip
   clocked: true
   channels: 18
   bitrate: 25MHz
@@ -43,10 +45,6 @@ sources:
     url: https://web.archive.org/web/20121117004251/http://www.world-semi.com:80/en/Driver/Lighting%5FLED%5Fdriver%5Fchip/WS2803/
     retrieved: '2026-11-18'
     notes: WorldSemi product page (2012), Home > Driver IC > Lighting LED driver chip > WS2803
-  data.type:
-    url: https://github.com/FastLED/FastLED/blob/master/src/fl/chipsets/ws2801.h
-    retrieved: '2026-11-18'
-    notes: FastLED's WS2803Controller is its WS2801Controller at 25MHz. WorldSemi page - 'The two-lane 18-channel programmable constant-current LED driver IC with PWM', data shifted in on the rising edge of CKI, data and clock output buffers for cascading.
   data.channels:
     url: https://web.archive.org/web/20121117004251/http://www.world-semi.com:80/en/Driver/Lighting%5FLED%5Fdriver%5Fchip/WS2803/
     retrieved: '2026-11-18'
@@ -67,6 +65,10 @@ sources:
     url: https://web.archive.org/web/20121117004251/http://www.world-semi.com:80/en/Driver/Lighting%5FLED%5Fdriver%5Fchip/WS2803/
     retrieved: '2026-11-18'
     notes: "'WS2803 provides two kinds of package and DIP-28 SOP-28'"
+  data.protocol:
+    url: https://github.com/FastLED/FastLED/blob/master/src/fl/chipsets/ws2801.h
+    retrieved: '2026-11-18'
+    notes: FastLED's WS2803Controller is its WS2801Controller at 25MHz. WorldSemi page - 'The two-lane 18-channel programmable constant-current LED driver IC with PWM', data shifted in on the rising edge of CKI, data and clock output buffers for cascading.
 technical_notes:
   - 144-bit shift register (18 channels x 8 bits); free-running PWM after the data is written, with staggered delays between output channels
   - 'Current accuracy: +/-1% between channels, +/-2% between chips'

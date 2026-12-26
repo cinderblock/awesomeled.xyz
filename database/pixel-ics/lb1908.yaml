@@ -4,7 +4,9 @@ color:
   channel_bits: 8
   pwm_frequency: 8kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -43,10 +45,6 @@ physical:
   packages:
     - SOP-8
 sources:
-  data.type:
-    url: https://media.ledyi.com/lb1908-datasheet_1309db21e23b3ebdc074abd8b810492aa543b85520f7cd25739da821d0d92aca.pdf
-    retrieved: '2026-11-18'
-    notes: "'Using return to 0 code, serial data transmission rate 800KHz'; T0H 250-350 ns, T1H 700-900 ns, bit period 1.1-1.3 us, reset 200 us or more; 24 bits R G B per chip, higher bits first. Falcon's pixel-type table (https://pixelcontroller.com/store/PixelTypes.html) lists LB1908 among its WS2811 alternatives."
   data.channels:
     url: https://media.ledyi.com/lb1908-datasheet_1309db21e23b3ebdc074abd8b810492aa543b85520f7cd25739da821d0d92aca.pdf
     retrieved: '2026-11-18'
@@ -63,6 +61,10 @@ sources:
     url: https://media.ledyi.com/lb1908-datasheet_1309db21e23b3ebdc074abd8b810492aa543b85520f7cd25739da821d0d92aca.pdf
     retrieved: '2026-11-18'
     notes: "'OUT output port withstand voltage 24V'; Maximum Ratings Vout 26 V"
+  data.protocol:
+    url: https://media.ledyi.com/lb1908-datasheet_1309db21e23b3ebdc074abd8b810492aa543b85520f7cd25739da821d0d92aca.pdf
+    retrieved: '2026-11-18'
+    notes: "'Using return to 0 code, serial data transmission rate 800KHz'; T0H 250-350 ns, T1H 700-900 ns, bit period 1.1-1.3 us, reset 200 us or more; 24 bits R G B per chip, higher bits first. Falcon's pixel-type table (https://pixelcontroller.com/store/PixelTypes.html) lists LB1908 among its WS2811 alternatives."
 technical_notes:
   - "FDIN carries the same stream as the previous chip's DIN and drops the first 24 bits, so wire the controller to the first chip's DIN and ground that chip's FDIN; leave FDIN floating if break-point resume isn't wanted"
   - 'Gaps over 80 us between bytes may reset the chip mid-frame'

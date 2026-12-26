@@ -6,7 +6,9 @@ color:
   pwm_frequency: 7kHz
   pwm_frequency_notes: 6.5-7.5 kHz
 data:
-  type: TM1913
+  protocol: tm1913
+  protocol_basis: datasheet
+  protocol_notes: Three RGB pixels per chip
   clocked: false
   channels: 9
   bitrate: 800kHz
@@ -47,10 +49,6 @@ sources:
     url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
     retrieved: '2026-12-10'
     notes: "'©Titan Micro Electronics', www.titanmec.com on every page; ESD note signed 天微电子"
-  data.type:
-    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
-    retrieved: '2026-12-10'
-    notes: "V1.1 功能说明 + 通讯速率: '采用归一码的方式发送信号', DO stays high until it forwards data ('在转发数据之前，DO口一直为高电平'), 0 and 1 codes told apart by their low time (T0L 150-450 ns, T1L 600-900 ns, 1200 ns period) and Reset is a high level of at least 140 us (500 us typical). Plain 24-bit R G B packets, no command packet: the TM1913's idle-high code, with the same 600 ms internal-control fallback. Titan's product table files it under 归1 with the TM1913."
   data.channels:
     url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
     retrieved: '2026-12-10'
@@ -109,6 +107,10 @@ sources:
     - url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
       retrieved: '2026-12-10'
       notes: "Titan's current single-line series list (two pages, 17 parts) has the TM1925D and TM1926D but no TM1925 or TM1925C. The TM1925D page (https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/20220825189.html) serves datasheet TM1925D_V1.2: '采用归零码的方式发送信号', T0H 250-450 ns, T1H 620-900 ns, Reset low at least 24 us, 'OUT端口固定恒流17mA', 'SET=1,6个通道有效；SET=0或悬空，9个通道有效', and no internal-control section"
+  data.protocol:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "V1.1 功能说明 + 通讯速率: '采用归一码的方式发送信号', DO stays high until it forwards data ('在转发数据之前，DO口一直为高电平'), 0 and 1 codes told apart by their low time (T0L 150-450 ns, T1L 600-900 ns, 1200 ns period) and Reset is a high level of at least 140 us (500 us typical). Plain 24-bit R G B packets, no command packet: the TM1913's idle-high code, with the same 600 ms internal-control fallback. Titan's product table files it under 归1 with the TM1913."
 technical_notes:
   - 'Internal-control mode: with no signal on DIN at power-up, or 600 ms after the signal stops, the chip cycles its outputs through the seven on/off combinations of R, G and B'
   - Between bytes of one frame the line must not stay high for longer than the Reset time, or the chip resets

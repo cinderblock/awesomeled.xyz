@@ -10,6 +10,8 @@ color:
   pwm_frequency: 400Hz
   pwm_frequency_notes: 'Free-running refresh from the internal oscillator (about 6.5 MHz); one PWM frame is 16384 oscillator clocks'
 data:
+  protocol: dm413
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 20MHz
@@ -100,6 +102,10 @@ sources:
     url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
     retrieved: '2026-12-11'
     notes: "Pin Description: STB ''H' means data is latched, 'L' means data on shift register goes through latch (level latch)'; POL 'PWM current output polarity selection: 'H' for positive polarity, 'L' for negative polarity'; SDO ''H' means data is shifted out on synchronization to falling edge of CKO, 'L' ... rising edge of CKO'; MOD note 'When choosing floating mode, a capacitor (>100pF) should be connected between MOD and GND'. General Description: 'the Output Polarity Reverse function is designed to adapt to more high power LED applications'."
+  data.protocol:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "Data Format figure (page 9, read from a page render): 8-bits/3byte mode = R[7:0] G[7:0] B[7:0]; 14-bits/4byte mode = R, G, B, two don't-care bits, Global Level L[5:0]; 13-bits/5byte mode = R, G, B, Correction r[4:0] g[4:0] b[4:0], one don't-care bit. 'The MSB, R[7], is the first serial input bit in all modes.' Block diagram: '5 x 8-bits Shift Register ... For 14-bits/4byte mode, there are 4 x 8-bits S-Rs. For 8-bits/3byte mode, there are 3 x 8-bits S-Rs.'"
 technical_notes:
   - 'Frame length follows the MOD pin: floating gives 3 bytes (R, G, B), low gives 4 bytes (R, G, B, then 6-bit global level) and high gives 5 bytes (R, G, B, then 5 correction bits per colour). Red comes first, MSB first, sampled on the rising edge of CKI'
   - A separate strobe line (STB) latches the shifted data into the outputs; held low, the data passes straight through

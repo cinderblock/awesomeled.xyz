@@ -8,6 +8,8 @@ color:
   pwm_frequency: 2kHz
   pwm_frequency_notes: Drops to 250Hz when the PWM pin selects reversed output polarity (for external transistors or drivers)
 data:
+  protocol: dmx512-d
+  protocol_basis: claim
   clocked: false
   channels: 4
   bitrate: 750kHz
@@ -81,6 +83,10 @@ sources:
     url: http://szucs.cn/page151
     retrieved: '2026-12-10'
     notes: "Maker product table: UCS512CN, 封装 'SOP16/SSOP16'"
+  data.protocol:
+    url: https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+    retrieved: '2026-12-10'
+    notes: "'控制方式：差分并联，最大支持4096个通道'; '内置485模块': asynchronous DMX512 on an RS-485 A/B pair, no clock"
 technical_notes:
   - 'Addressing: up to 4096 channels; the address is written over the A/B lines into dual-backup EEPROM, and the write protocol is the same as the UCS512C'
   - 'Field modes 1, 2, 3 or 4: how many DMX512 fields the chip reads for its four outputs'

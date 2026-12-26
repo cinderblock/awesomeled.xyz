@@ -8,9 +8,11 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order
   clocked: false
   channels: 3
-  type: WS2811/12
 datasheet:
   url: https://www.chinaasic.com/websiteManage/product/20230523095347341.pdf # Sunmoon SM16703P, English V1.3
   version: IBOBISV1.3
@@ -52,10 +54,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C155753.html
     retrieved: '2026-11-18'
     notes: 'SM16703P in stock at LCSC (38,710 pcs)'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C155753.pdf
-    retrieved: '2026-11-18'
-    notes: 'Sunmoon SM16703P datasheet IAV1.1 (LCSC C155753), 概述 + 编码描述 tables: single-wire unipolar RZ, 800 kbps, T0H 0.3 us / T1H 0.9 us (+/-0.05 us), reset 80 us low, 24 bits RGB MSB first.'
   aliases:
     - url: https://www.lcsc.com/datasheet/C155753.pdf
       retrieved: '2026-11-18'
@@ -63,3 +61,7 @@ sources:
     - url: https://image.chukouplus.com/themes/simplebootx/Upload/W_1027/download/20210327/605f262e8bc7e.pdf
       retrieved: '2026-12-10'
       notes: "Bare '16703': AUTUNEER's K-16000S listing (https://www.amazon.com/dp/B09PKDLHQG) reads 'Support Single wire IC: UCS1912, TM1803, TM1804, TM1809, TM1812, UCS2903, UCS2909, UCS2912, 8205,8206,16703, WS2811 etc', and the K-16000S manual gives the same chips with their prefixes: 'Supported chip models: UCS19**, UCS29**, TM18**, WS281*, SM1670*, GS8205, GS8206, ...'"
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C155753.pdf
+    retrieved: '2026-11-18'
+    notes: 'Sunmoon SM16703P datasheet IAV1.1 (LCSC C155753), 概述 + 编码描述 tables: single-wire unipolar RZ, 800 kbps, T0H 0.3 us / T1H 0.9 us (+/-0.05 us), reset 80 us low, 24 bits RGB MSB first.'

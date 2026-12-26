@@ -19,6 +19,8 @@ color:
     scope: global
     notes: Sent ahead of the colour in every frame and acts as a multiplier; the stock controller was never seen sending more than 0xCC
 data:
+  protocol: gece
+  protocol_basis: claim
   clocked: false
   bitrate: ~33kHz
   bitrate_notes: Each bit takes 30µs (10µs + 20µs)
@@ -115,6 +117,10 @@ sources:
     url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
     retrieved: '2026-12-11'
     notes: 'Third party (reverse engineered): ''There are three wires connecting all of the "bulbs" in the string: +5V, Data, and Ground''; ''the power supply for the string is nominally 5.6 volts'''
+  data.protocol:
+    url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+    retrieved: '2026-12-11'
+    notes: "Third party (reverse engineered): 'Idle bus state: Low; Start Bit: High for 10µSeconds; 0 Bit: Low for 10µSeconds, High for 20µSeconds; 1 Bit: Low for 20µSeconds, High for 10µSeconds; Minimum quiet-time between frames: 30µSeconds'. 30µs per bit is about 33kHz"
 technical_notes:
   - GE published no datasheet or protocol description. Product facts are from GE Holiday Lighting's own product pages (Wayback captures); every protocol and electrical value is from the 2010 reverse engineering of a 50-bulb set published on deepdarc.com and from the ESPixelStick driver written to it
   - 'Frame, as reverse engineered: a 10µs high start bit, then 26 bits sent MSB first: 6-bit bulb address, 8-bit brightness, 4-bit blue, 4-bit green, 4-bit red. A 0 is 10µs low then 20µs high, a 1 is 20µs low then 10µs high; the bus idles low with at least 30µs between frames'

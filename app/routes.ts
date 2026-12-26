@@ -4,6 +4,7 @@ export default [
   index('routes/home.tsx'),
   route('system-overview', 'routes/system-overview.tsx'),
   route('protocols', 'routes/protocols.tsx'),
+  route('protocols/:protocol', 'routes/protocol.tsx'),
   route('designer', 'routes/designer.tsx'),
   route('about', 'routes/about.tsx'),
   route('contribute', 'routes/contribute.tsx'),

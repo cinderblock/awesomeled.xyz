@@ -12,6 +12,8 @@ color:
   pwm_frequency: 1kHz
   pwm_frequency_notes: 900-1100 Hz
 data:
+  protocol: tm1814-200k
+  protocol_basis: datasheet
   clocked: false
   channels: 4
   bitrate: 200kHz
@@ -130,6 +132,10 @@ sources:
     url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
     retrieved: '2026-12-10'
     notes: "功能说明: '采用归一码的方式发送信号 ... 在转发数据之前，DO口一直为高电平'; frame 'C1 C2 D1 D2 D3 D4 ... Dn Reset', 'C1、C2为恒流值设置命令，每个芯片都会接收并转发C1、C2', 'Reset表示复位信号，高电平有效'; 时序特性 note 2: '字节之间的高电平时间不要超过 126μs，否则芯片可能复位'"
+  data.protocol:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "'数据传输速率200KHz'; 开关特性 Fin 200 KHz; 时序特性: T0l 1240 / 1440 / 1640 ns, T1l 2600 / 2880 / 4000 ns, period 5 us, Reset high at least 200 us; '0 码或 1 码周期在 5μs（频率 200KHz）至 10μs（频率 100KHz）范围内，芯片均可正常工作'"
 technical_notes:
   - 'Idle-high single-wire code: the line rests high, the 0 and 1 codes differ in their low time (1440 ns and 2880 ns in a 5 us bit) and Reset is a high level of at least 200 us'
   - 'Every frame starts with two 32-bit words, C1 (a 6-bit current setting for each of W, R, G, B) and C2 (its bitwise complement), which every chip takes and forwards; the 32-bit W R G B PWM packets follow, one per chip'

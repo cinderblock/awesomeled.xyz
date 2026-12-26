@@ -16,7 +16,8 @@ color:
     notes: a 400 Hz PWM overlaid on the LEDs
   pwm_frequency: 20kHz
 data:
-  type: APA102
+  protocol: apa102
+  protocol_basis: datasheet
   clocked: true
   bitrate: 30MHz
   pixel_size_bits: 32
@@ -93,10 +94,6 @@ sources:
     url: https://www.adafruit.com/product/3341
     retrieved: '2026-11-18'
     notes: 'DotStar Micro LEDs (APA102-2020) 10-pack in stock at $5.95'
-  data.type:
-    url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
-    retrieved: '2026-11-18'
-    notes: The YAML's datasheet. It is an image-only Shiji Lighting / iPixel LED sheet that is actually titled 'APA102C' (general description mentions 'APA102 with two-output WAY'). Page 3, '(1).cascading data structure' diagram.
   aliases:
     - url: https://web.archive.org/web/20170808203517/http://neon-world.com:80/en/product_detail.php?cid=59&id=114
       retrieved: '2026-11-18'
@@ -123,6 +120,10 @@ sources:
     url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
     retrieved: '2026-11-18'
     notes: Power consumption … 0.2W (MAX:1W)
+  data.protocol:
+    url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
+    retrieved: '2026-11-18'
+    notes: An image-only Shiji Lighting / iPixel LED sheet that is actually titled 'APA102C' (general description mentions 'APA102 with two-output WAY'). Page 3, '(1).cascading data structure' diagram.
 technical_notes:
   - Clock signal degrades with each pixel - see https://www.pjrc.com/why-apa102-leds-have-trouble-at-24-mhz/
   - Extra 5-bit brightness control is PWM-based, not current control

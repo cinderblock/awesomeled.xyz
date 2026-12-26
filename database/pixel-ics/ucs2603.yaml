@@ -5,6 +5,9 @@ color:
   channel_bits: 8
   pwm_frequency: 8kHz
 data:
+  protocol: ws2811
+  protocol_basis: claim
+  protocol_notes: Backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -52,5 +55,9 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/ucs2603
     retrieved: '2026-11-18'
     notes: "'The control circuit comes in a SOP8 package'"
+  data.protocol:
+    url: https://www.advateklighting.com/pixel-protocols/ucs2603
+    retrieved: '2026-11-20'
+    notes: 'Third party (Advatek): RGB, 8 bits, 800 kbps, data only. It also lists a 4-bit current control per color; no datasheet shows where that sits in the frame'
 technical_notes:
   - No maker datasheet found; all values are from Advatek's and ENTTEC's protocol pages, so the frame format (and protocol family) is unknown

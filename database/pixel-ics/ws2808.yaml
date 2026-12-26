@@ -7,7 +7,9 @@ color:
   channel_bits: 8
   pwm_frequency: 4kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order; backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -74,10 +76,6 @@ sources:
     url: https://www.lcsc.com/datasheet/C22371539.pdf
     retrieved: '2026-11-18'
     notes: WorldSemi header (www.world-semi.com) on every page; LCSC lists the maker as Worldsemi
-  data.type:
-    url: https://www.lcsc.com/datasheet/C22371539.pdf
-    retrieved: '2026-11-18'
-    notes: "'单线归零码' (single-wire return-to-zero), up to 800 Kbps; T0H 220-380 ns, T1H 580 ns-1 us, T0L/T1L 580 ns-1 us, reset 280 us or more; 24 bits per chip sent G R B, MSB first. Same framing and timing as the WS2812B."
   data.channels:
     url: https://www.lcsc.com/datasheet/C22371539.pdf
     retrieved: '2026-11-18'
@@ -97,6 +95,10 @@ sources:
     - url: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2808-1.2.pdf
       retrieved: '2026-12-10'
       notes: "WorldSemi's Chinese V1.2 (revision log: V1.2 '更新logo；增加应用电路' 20260716) p1: '提供SOP8、SOT23-8封装' (SOP8 and SOT23-8 offered). The English V1.1 still says 'SOP8 and FSOP8 package types available'."
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C22371539.pdf
+    retrieved: '2026-11-18'
+    notes: "'单线归零码' (single-wire return-to-zero), up to 800 Kbps; T0H 220-380 ns, T1H 580 ns-1 us, T0L/T1L 580 ns-1 us, reset 280 us or more; 24 bits per chip sent G R B, MSB first. Same framing and timing as the WS2812B."
 technical_notes:
   - 'Pins: OUT1-OUT3, DOUT, DIN1 (main data input), GND, DIN2 (auxiliary data input), VDD'
   - Up to 2 m between two points without extra circuitry; at least 1024 points at 30 frames/s

@@ -6,7 +6,9 @@ color:
   pwm_frequency: 1kHz
   pwm_frequency_notes: 900-1100 Hz
 data:
-  type: 4chWS2811/12
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: RGBW order
   clocked: false
   channels: 4
   bitrate: 800kHz
@@ -46,10 +48,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C19192204.html
     retrieved: '2026-11-18'
     notes: 'LCSC C19192204 product data: productCycle stop_product (the flag the discontinued original TM1814, C62614, carries), 165 pcs left in stock'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C19192204.pdf
-    retrieved: '2026-11-18'
-    notes: 'TM1824 V1.2 (LCSC C19192204): unipolar RZ single wire, T0h 360 ns, T1h 720 ns, 1.25 us bit, reset >=200 us, 32 bits R G B W MSB first. Same framing as WS2814 / SK6812 RGBW.'
   data.channels:
     url: https://www.lcsc.com/datasheet/C19192204.pdf
     retrieved: '2026-11-18'
@@ -62,5 +60,9 @@ sources:
     url: https://www.lcsc.com/datasheet/C19192204.pdf
     retrieved: '2026-11-18'
     notes: 开关特性 table, OUT PWM output frequency 900 / 1000 / 1100 Hz (min / typ / max)
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C19192204.pdf
+    retrieved: '2026-11-18'
+    notes: 'TM1824 V1.2 (LCSC C19192204): unipolar RZ single wire, T0h 360 ns, T1h 720 ns, 1.25 us bit, reset >=200 us, 32 bits R G B W MSB first. Same framing as WS2814 / SK6812 RGBW.'
 technical_notes:
   - Powers up with all outputs off

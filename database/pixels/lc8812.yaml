@@ -11,7 +11,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -85,10 +87,6 @@ sources:
     url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
     retrieved: '2026-12-10'
     notes: "Cover: 'Shenzhen LED Color Co.,LTD', 'Product No. LC8812'; the 2018 sheet is headed 'Shenzhen LED Color Opto Electronic Co.,ltd'"
-  data.type:
-    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
-    retrieved: '2026-12-10'
-    notes: "Single-wire return-to-zero code, 24 bits per LED sent G7..G0 R7..R0 B7..B0, 800 kHz; section 10 'Data transmission time (TH+TL=1.25us±600ns)': T0H 0.3us, T1H 0.6us, T0L 0.9us, T1L 0.6us, TRST 80us. Maker's product page: 'same function and same control way with sk6812 led'"
   data.bitrate:
     url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
     retrieved: '2026-12-10'
@@ -174,6 +172,10 @@ sources:
     - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812B%203210.pdf
       retrieved: '2026-12-11'
       notes: "LC8812B-3210: LED Color specification A/20 (2020-9-1), Chinese: product number 'LC8812B-3210', '3210SMD' 0.2W; default constant current OUTR/OUTG/OUTB 12mA; timing table as the LC8812B; pin table 1 DIN, 2 VDD, 3 GND, 4 DOUT. English product page 'LC8812B Side 3210 LED' ('has the shape of a 3210 LED chip'): https://www.szledcolor.com/product/view/id/630"
+  data.protocol:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "Single-wire return-to-zero code, 24 bits per LED sent G7..G0 R7..R0 B7..B0, 800 kHz; section 10 'Data transmission time (TH+TL=1.25us±600ns)': T0H 0.3us, T1H 0.6us, T0L 0.9us, T1L 0.6us, TRST 80us. Maker's product page: 'same function and same control way with sk6812 led'"
 technical_notes:
   - 'Bit timing (1.25 µs period): T0H 0.3 µs, T0L 0.9 µs, T1H 0.6 µs, T1L 0.6 µs, each ±0.15 µs; reset low time 80 µs'
   - "Maker's naming: LC8812 has a white face and the capacitor inside the 5050 package (the standard version); LC8812B is the same without the capacitor; a -B suffix (LC8812-B, LC8812B-B) means a black face"

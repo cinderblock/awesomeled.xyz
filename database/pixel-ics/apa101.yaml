@@ -8,6 +8,8 @@ color:
     scope: global
     notes: The datasheet's table maps the 5-bit value to a "Driving Current" of 0/31 to 31/31
 data:
+  protocol: apa101
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   pixel_size_bits: 32
@@ -75,6 +77,10 @@ sources:
     - url: https://web.archive.org/web/20140628103614/http://www.neon-world.com:80/pdf/led.pdf
       retrieved: '2026-12-11'
       notes: "APA Electronic 'SUPER LED' sheet: 'Our LED is integrated with driver IC'; the dimension drawing shows a 6-pin 5mm x 5mm x 1.4mm LED (SDI, CKI, GND, SDO, CKO, Vcc + 5V) with the die marked 'APA 101'; table: Full Color 16777216, 5VDC, 0.2W (MAX). The same drawing is the 'After' side of http://www.neon-world.com/pdf/led_compare_drawing.pdf (archived 2014-06-30)."
+  data.protocol:
+    url: https://web.archive.org/web/20140630195315/http://www.neon-world.com:80/pdf/apa-rgb%20color%20led%20contorer(se).pdf
+    retrieved: '2026-12-11'
+    notes: "p3 'Cascading data structure': 'LED Frame 32 Bits' = Verify 3 bits + Global 5 bits + BLUE 8 bits + GREEN 8 bits + RED 8 bits; 'Start Frame 40 Bits' = 00000000 00000000 00000000 00000000 00000001"
 technical_notes:
   - 'Frame: a 40-bit start frame (39 zeros, then a one), then 32 bits per LED: 3 verify bits, the 5-bit global value, then blue, green and red, 8 bits each, MSB first, clocked on the rising edge of CKI'
   - 'With self-detection on (VEN pad tied to VSS) the 3 verify bits must be the inverted top bits of blue, green and red, or the frame is treated as invalid'

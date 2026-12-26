@@ -8,7 +8,8 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: P9412
+  protocol: ws2811-rgbw
+  protocol_basis: claim
   clocked: false
   bitrate: 800kHz
   backup_line: false
@@ -38,10 +39,6 @@ sources:
     url: http://www.will-led.com/content/?82.html
     retrieved: '2026-11-18'
     notes: New-product announcement dated 2016-11-09
-  data.type:
-    url: https://www.advateklighting.com/pixel-protocols/p9412
-    retrieved: '2026-11-18'
-    notes: "New label: no datasheet or timing found. Advatek lists P9412 as its own protocol: 'Clock Type Data-Only', 'Data Transfer Rate 800kbps', 8 bits, RGBW. WEERSOM says it pairs with RGBW 幻彩 (addressable) controllers."
   data.backup_line:
     url: https://www.advateklighting.com/pixel-protocols/p9412
     retrieved: '2026-11-18'
@@ -62,6 +59,10 @@ sources:
     url: http://www.will-led.com/content/?82.html
     retrieved: '2026-11-18'
     notes: "'灯珠规格：5050 RGBW', '脚位数量：8个脚'"
+  data.protocol:
+    url: https://www.advateklighting.com/pixel-protocols/p9412
+    retrieved: '2026-11-18'
+    notes: "No datasheet or timing found. Advatek lists P9412 on a page of its own: 'Clock Type Data-Only', 'Data Transfer Rate 800kbps', 8 bits, RGBW. WEERSOM says it pairs with RGBW 幻彩 (addressable) controllers."
 technical_notes:
   - "WEERSOM: '12V实现 1拖2' (one P9412 LED plus two IC-less RGBW LEDs) and '24V实现 1拖5' (plus five)"
   - 'WEERSOM: Sanan or Epistar LED chips, white 7-8 lm, 120° viewing angle'

@@ -14,6 +14,7 @@ import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { RainbowText } from '~/components/ui/RainbowText';
 import { pageMeta } from '~/lib/meta';
 import { DMX512, WS2811_V15, WS2812B_EARLY, WS2813B_V6 } from '~/lib/protocols/reference';
+import { protocolOverview } from '~/lib/protocols/protocols.server';
 import { REPO_BRANCH, REPO_URL } from '~/lib/site';
 import type { Route } from './+types/protocols';
 
@@ -43,7 +44,11 @@ const TYPICAL_BIT = {
   period: 1250,
 };
 
-export default function Protocols() {
+export async function loader() {
+  return protocolOverview();
+}
+
+export default function Protocols({ loaderData }: Route.ComponentProps) {
   return (
     <div className="protocols-page">
       <div className="container page-section">
@@ -384,14 +389,15 @@ export default function Protocols() {
           <h2 id="who-title">Who speaks what</h2>
           <div className="proto-prose">
             <p>
-              Every pixel and pixel IC in this database, grouped by wire signal. Parts in one
-              protocol are interchangeable once channel order and reset time are set; every
-              datasheet quote lives in the{' '}
+              The pixels and pixel ICs in this database, grouped by what they take on the wire.
+              Parts in one protocol are interchangeable once channel order and reset time are set.
+              Each protocol&rsquo;s page has its timing, its frame, and what drives it; the
+              datasheet quotes behind the grouping are in the{' '}
               <a href={`${REPO_URL}/tree/${REPO_BRANCH}/plans/pixel-protocols`}>research notes</a>.
             </p>
           </div>
-          <SameChecker />
-          <ProtocolTable />
+          <SameChecker {...loaderData} />
+          <ProtocolTable {...loaderData} />
         </section>
 
         <section id="sources" className="proto-section" aria-labelledby="sources-title">

@@ -4,7 +4,8 @@ notes: 3-channel constant-current RGB driver with 5-bit gray per channel on the 
 color:
   channel_bits: 5
 data:
-  type: LPD6803
+  protocol: lpd6803
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 15MHz
@@ -53,10 +54,6 @@ sources:
     url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
     retrieved: '2026-12-10'
     notes: "基本时序描述: '其格式包括1比特起始位‘1’+ 三组5比特的灰度值' (1 start bit plus three 5-bit gray values). GMODE pin: 'GMODE=1，采用线性调制，GMODE=0，采用反伽码256级非线性调制'"
-  data.type:
-    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
-    retrieved: '2026-12-10'
-    notes: "基本时序描述: '先移入32BIT的‘0’作为起始帧，再移入各数据帧，起始帧和数据帧均是高位先移入，每个数据位在DCLK上升沿被打入；第1个数据帧是对应距移入端最近LED灯，其格式包括1比特起始位‘1’+ 三组5比特的灰度值；依次移入各点数据后，加对应点数的附加脉冲，新数据即开始生效'. That is the LPD6803 frame: 32 zero bits, then 16 bits per chip MSB first on the rising clock edge, then one extra clock per chip."
   data.clocked:
     url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
     retrieved: '2026-12-10'
@@ -97,6 +94,10 @@ sources:
     url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
     retrieved: '2026-12-10'
     notes: "特性: '采用SOP16 DIP16 SOP10无铅封装'"
+  data.protocol:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "基本时序描述: '先移入32BIT的‘0’作为起始帧，再移入各数据帧，起始帧和数据帧均是高位先移入，每个数据位在DCLK上升沿被打入；第1个数据帧是对应距移入端最近LED灯，其格式包括1比特起始位‘1’+ 三组5比特的灰度值；依次移入各点数据后，加对应点数的附加脉冲，新数据即开始生效'. That is the LPD6803 frame: 32 zero bits, then 16 bits per chip MSB first on the rising clock edge, then one extra clock per chip."
 technical_notes:
   - 'GMODE pin: high for linear gray, low for an inverse-gamma mapping of the 5-bit value onto 256 levels'
   - 'OMODE pin: high or floating for the built-in constant-current / constant-voltage outputs, low to drive external transistors'

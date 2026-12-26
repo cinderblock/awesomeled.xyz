@@ -13,7 +13,9 @@ color:
     scope: per_channel
   pwm_frequency: 27kHz
 data:
-  type: SK9826
+  protocol: sk9826
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: true
   channels: 3
   bitrate: 40MHz
@@ -81,3 +83,7 @@ sources:
     url: http://newstar-ledstrip.com/productshow847.html
     retrieved: '2026-11-20'
     notes: '"when REXT is floating, the three-channel constant current driver default output of 18mA ... Can also be REXT external resistor to adjust the required current"'
+  data.protocol:
+    url: https://voron.ua/files/pdf/led/NS108_5050.pdf
+    retrieved: '2026-11-20'
+    notes: "NS108 specification, page 7, section 12: at least 128 bits of start frame, then per chip '1'b1+15bits+48bits' in G, R, B order, then one extra clock per chip"

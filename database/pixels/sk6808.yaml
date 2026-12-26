@@ -17,7 +17,9 @@ color:
   pwm_frequency: 1.2kHz
   pwm_frequency_notes: SK6808MICRO; the SK6808D-EC3227 sheet gives 1kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -105,10 +107,6 @@ sources:
     - url: https://www.normandled.com/upload/202112/SK6808D-EC3227%20LED%20Datasheet.pdf
       retrieved: '2026-12-11'
       notes: "p6: 'The frequency of PWM FPWM' 1.0 KHZ typical"
-  data.type:
-    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
-    retrieved: '2026-12-11'
-    notes: "p3: 'The data protocol being used is unipolar RZ communication mode. The 24-bit data is transmitted from the controller to DIN of the first element ... the remaining data is passed through the internal amplification circuit and sent out on the DO port'; p7, data transmission time: code period 1.20us minimum, T0H 0.2 / 0.32 / 0.4 us, T1H 0.58 / 0.64 / 1.0 us, reset low over 80us; 'The speed of data transmission fDIN' 800 KHZ"
   data.backup_line:
     url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
     retrieved: '2026-12-11'
@@ -158,6 +156,10 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/sk6808
     retrieved: '2026-12-11'
     notes: "Advatek's SK6808 page: 'Sometimes referred to as SKC6808, it uses 12V as its main power input for each chip ... It is dedicated to RGBW, and the control circuit and LEDs are integrated in a 5050 SMD package'; PWM rate 8000Hz, 800kbps"
+  data.protocol:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'The data protocol being used is unipolar RZ communication mode. The 24-bit data is transmitted from the controller to DIN of the first element ... the remaining data is passed through the internal amplification circuit and sent out on the DO port'; p7, data transmission time: code period 1.20us minimum, T0H 0.2 / 0.32 / 0.4 us, T1H 0.58 / 0.64 / 1.0 us, reset low over 80us; 'The speed of data transmission fDIN' 800 KHZ"
 technical_notes:
   - "Advatek's SK6808 protocol page describes a different part under this name: a 12V RGBW 5050 pixel with an 8kHz PWM, 'sometimes referred to as SKC6808'. The Normand SK6808 datasheets are for the 5V RGB parts described here"
   - The SK6808D-EC3227 sheet asks for a reset of 200us; the SK6808MICRO sheet for over 80us

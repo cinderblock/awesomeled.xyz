@@ -6,9 +6,10 @@ color:
   channel_bits: 16
   pwm_frequency: 1.024kHz
 data:
+  protocol: ucs9812
+  protocol_basis: datasheet
   clocked: false
   channels: 12
-  type: UCS9812
 datasheet:
   url: https://media.ledyi.com/ucs9812-datasheet_3d133995e06893238670090b158d1da99ba5b2bbc1f6b4038b9a9c85ed2b753b.pdf # LEDYi copy, maker (szucs.cn) hosts no PDFs
   version: V1.0
@@ -35,10 +36,6 @@ sources:
     url: http://szucs.cn/page151
     retrieved: '2026-12-11'
     notes: "The maker's product table for its DMX512 forwarding IC UCS512EH, column 转发支持型号 (models it forwards to): '单线65536级灰度：UCS9812S,UCS8903B,UCS8904B,UCS8904BL'. The maker's own table of 65536-level single-wire ICs (http://szucs.cn/page140) lists those same four parts as UCS8903B, UCS8904B, UCS8904BL and UCS9812 (12 channels, SOP16). No document says outright that the two names are one part; the match is drawn from the two tables listing the same family."
-  data.type:
-    url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS9812-datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: UCS9812 datasheet VER1.0 (2012-02-15; LEDYi-hosted English copy), Features + '240-bit data format' section.
   data.channels:
     url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS9812-datasheet.pdf
     retrieved: '2026-11-18'
@@ -47,3 +44,7 @@ sources:
     url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
     retrieved: '2026-11-18'
     notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+  data.protocol:
+    url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS9812-datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: UCS9812 datasheet VER1.0 (2012-02-15; LEDYi-hosted English copy), Features + '240-bit data format' section.

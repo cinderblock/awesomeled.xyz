@@ -5,9 +5,13 @@ color:
   channel_bits: 8
   pwm_frequency: 400Hz
 data:
+  protocol:
+    - ws2811
+    - ws2811-400k
+  protocol_basis: datasheet
+  protocol_notes: Three RGB pixels per chip; the SET pin selects 400 kbit/s
   clocked: false
   channels: 9
-  type: WS2811/12
 datasheet:
   url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html # Titan Micro TM1809 V1.6 (Chinese); Wayback copy of titanmec.com's old download. Titan's current V1.8 is served only with a titanmec.com Referer and isn't archived
   version: V1.6
@@ -58,10 +62,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C20622180.html
     retrieved: '2026-11-18'
     notes: 'TM1809 (TA1515) in stock at LCSC (2,410 pcs) but flagged not recommended for new designs; original TM1809 C62083 discontinued'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C20622180.pdf
-    retrieved: '2026-11-18'
-    notes: Titan Micro TM1809 datasheet V1.6 (LCSC C20622180), 功能描叙 + 72bit data structure + 高速模式时间 table.
   data.channels:
     url: https://www.lcsc.com/datasheet/C20622180.pdf
     retrieved: '2026-11-18'
@@ -74,3 +74,7 @@ sources:
     url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html
     retrieved: '2026-12-10'
     notes: "V1.6 p1: '封装形式：SOP14、DIP14'; the current V1.8 says the same"
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C20622180.pdf
+    retrieved: '2026-11-18'
+    notes: Titan Micro TM1809 datasheet V1.6 (LCSC C20622180), 功能描叙 + 72bit data structure + 高速模式时间 table.

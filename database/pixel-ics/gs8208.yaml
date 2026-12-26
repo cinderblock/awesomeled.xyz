@@ -5,9 +5,11 @@ color:
   channel_bits_notes: 12-bit gamma correction per colour
   pwm_frequency: 8kHz
 data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Backup input
   clocked: false
   channels: 3
-  type: WS2811/12
 datasheet:
   url: https://media.ledyi.com/gs8208-datasheet_d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa.pdf # Genesis Technology GS8208; LEDYi copy, no maker-hosted PDF found
   language: en
@@ -35,11 +37,11 @@ related:
   - type: related
     ref: pixels/gs8208
 sources:
-  data.type:
-    url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: "GS8208 datasheet Version V0.1 (distributor Normand's copy; same PDF the pixels/gs8208 entry already cites), 'Data Format' section. Features: 'Use e-RZ code, serial data frequency 800kHz', '8bits data transfer'; reset '>300us'."
   creator:
     url: https://www.advateklighting.com/pixel-protocols/gs8208
     retrieved: '2026-11-18'
     notes: "'This pixel protocol was designed by Genesis-Systech in China'"
+  data.protocol:
+    url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: "GS8208 datasheet Version V0.1 (distributor Normand's copy; same PDF the pixels/gs8208 entry already cites), 'Data Format' section. Features: 'Use e-RZ code, serial data frequency 800kHz', '8bits data transfer'; reset '>300us'."

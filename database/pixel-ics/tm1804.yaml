@@ -5,7 +5,11 @@ color:
   channel_bits: 8
   pwm_frequency: 285.7Hz
 data:
-  type: WS2811/12
+  protocol:
+    - ws2811
+    - ws2811-400k
+  protocol_basis: datasheet
+  protocol_notes: RGB order; the SET pin selects 400 kbit/s
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -70,10 +74,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C20622206.html
     retrieved: '2026-11-18'
     notes: 'TM1804 (TA1610B SOP8) in stock at LCSC (1,090 pcs)'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C20622206.pdf
-    retrieved: '2026-11-18'
-    notes: 'Titan Micro TM1804 datasheet V1.9 (LCSC C20622206), 功能特点 + 高速模式时间 table: one-wire RZ, 24-bit RGB MSB first'
   electrical.output_voltage:
     url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1804_V1.9.pdf
     retrieved: '2026-12-10'
@@ -85,3 +85,7 @@ sources:
     - url: https://www.titanmec.com/upload/twdz_cn/20250602/20250602112122574.pdf
       retrieved: '2026-12-10'
       notes: "Titan's current V2.3 p1: '封装形式：SOP8、DIP8、SOT23-8' (the file is served only with a titanmec.com Referer)"
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C20622206.pdf
+    retrieved: '2026-11-18'
+    notes: 'Titan Micro TM1804 datasheet V1.9 (LCSC C20622206), 功能特点 + 高速模式时间 table: one-wire RZ, 24-bit RGB MSB first'

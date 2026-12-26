@@ -5,6 +5,7 @@ import {
   fieldNames,
   inlineNameLinks,
   linksForEntry,
+  linksForProtocol,
   makersOf,
   normalizeName,
   type Database,
@@ -25,7 +26,7 @@ const db: Database = new Map<string, BaseEntry[]>([
         name: 'WS2811',
         creator: 'WorldSemi',
         aliases: ['WS281X'],
-        data: { type: 'WS2811/12', clocked: false },
+        data: { protocol: 'ws2811', clocked: false },
         related: [
           { type: 'variant', ref: 'pixel-ics/ws2811-v14', notes: 'newer die', source: SOURCE },
         ],
@@ -33,13 +34,23 @@ const db: Database = new Map<string, BaseEntry[]>([
       entry('ws2811-v14', {
         name: 'WS2811 V1.4',
         creator: 'WorldSemi',
-        data: { type: 'WS2811/12', clocked: false },
+        data: { protocol: ['ws2811', 'ws2811-400k'], clocked: false },
       }),
       entry('ws2801', {
         name: 'WS2801',
         creator: 'WorldSemi',
-        data: { type: 'WS2801', clocked: true },
+        data: { protocol: 'ws2801', clocked: true },
       }),
+      entry('tm1803', {
+        name: 'TM1803',
+        data: {
+          protocol: 'ws2811-400k',
+          protocol_basis: 'claim',
+          protocol_notes: 'RGB order',
+          clocked: false,
+        },
+      }),
+      entry('typo', { name: 'Typo', data: { protocol: 'ws2818' } }),
     ],
   ],
   [
@@ -49,13 +60,13 @@ const db: Database = new Map<string, BaseEntry[]>([
         name: 'WS2812',
         creator: 'WorldSemi',
         variants: [{ name: 'WS2812B' }],
-        data: { type: 'WS2811/12', clocked: false },
+        data: { protocol: 'ws2811', clocked: false },
       }),
       entry('apa102', {
         name: 'APA102',
         creator: 'APA Electronic',
         aliases: ['DotStar'],
-        data: { type: 'APA102', clocked: true },
+        data: { protocol: 'apa102', clocked: true },
       }),
     ],
   ],
@@ -78,6 +89,8 @@ const db: Database = new Map<string, BaseEntry[]>([
         inputs: { requires_host: 'BeagleBone Black, or PocketBeagle' },
         outputs: { connector: { ref: 'no-such-connector' } },
       }),
+      entry('slow', { name: 'Slow', outputs: { protocols: ['TM1803'] } }),
+      entry('generic', { name: 'Generic', outputs: { protocols: ['Pulse-800'] } }),
     ],
   ],
   ['drive-libraries', [entry('wled', { name: 'WLED', supported_ics: ['WS281X', 'DotStar'] })]],
@@ -98,7 +111,14 @@ const db: Database = new Map<string, BaseEntry[]>([
   ],
 ]);
 
-const graph = buildRelationGraph(db);
+const protocols = [
+  // "WS281X" is an alias of the WS2811 part above: the part wins
+  entry('ws2811', { name: 'WS2811', aliases: ['WS281x', 'Pulse 800'] }),
+  entry('ws2811-400k', { name: 'WS2811, 400 kbit/s' }),
+  entry('ws2801', { name: 'WS2801' }),
+  entry('apa102', { name: 'APA102' }),
+];
+const graph = buildRelationGraph(db, protocols);
 const byId = (ref: string) => {
   const [category, id] = ref.split('/');
   return db.get(category)!.find((e) => e.id === id)!;
@@ -170,8 +190,67 @@ describe('makers', () => {
   });
 });
 
+describe('protocols', () => {
+  test('a name no part answers to reaches the protocol', () => {
+    const to = (ref: string) => graph.outgoing.get(ref)!.map((e) => e.to);
+    expect(to('controllers/generic')).toEqual(['protocols/ws2811']);
+    expect(to('drive-libraries/wled')).toEqual(['pixel-ics/ws2811', 'pixels/apa102']);
+    expect(graph.linked.get('controllers/generic')?.pixels).toEqual([
+      'Pulse-800',
+      'WS2811',
+      'WS2811 V1.4',
+      'WS2812',
+    ]);
+  });
+
+  test('an id without a protocol file is a dangling reference', () => {
+    expect(graph.dangling.filter((d) => d.from === 'pixel-ics/typo')).toEqual([
+      {
+        from: 'pixel-ics/typo',
+        field: 'data.protocol',
+        ref: 'ws2818',
+        problem: 'no such protocol',
+      },
+    ]);
+    expect(graph.protocolsOf.has('pixel-ics/typo')).toBe(false);
+  });
+
+  test('naming a part that takes several vouches for its default only', () => {
+    // WS2811 V1.4 also takes 400 kbit/s; TM1803 takes nothing else
+    const names = (ref: string) => graph.linked.get(ref)?.pixels;
+    expect(names('controllers/slow')).toEqual(['TM1803', 'WS2811 V1.4']);
+    expect(names('controllers/data-only')).not.toContain('TM1803');
+  });
+
+  test('an entry page names its protocols, each linked to its page', () => {
+    const inline = inlineNameLinks(graph, 'pixel-ics', byId('pixel-ics/ws2811-v14'));
+    const items = Object.values(inline['data.protocol']).flat();
+    expect(items.map((i) => [i.name, `/${i.category}/${i.id}`])).toEqual([
+      ['WS2811', '/protocols/ws2811'],
+      ['WS2811, 400 kbit/s', '/protocols/ws2811-400k'],
+    ]);
+  });
+
+  test('a protocol page lists its parts by evidence, and what sends it', () => {
+    const slow = linksForProtocol(graph, db, 'ws2811-400k');
+    expect(slow.members.map((r) => [r.label, namesIn(r)])).toEqual([
+      ['Per its own datasheet', ['WS2811 V1.4']],
+      ['By claim only', ['TM1803']],
+    ]);
+    expect(slow.members[1].items[0].notes).toBe('RGB order');
+    expect(namesIn(rowOf(slow.worksWith, 'Driven by'))).toEqual(['Slow']);
+
+    const fast = linksForProtocol(graph, db, 'ws2811');
+    expect(namesIn(rowOf(fast.worksWith, 'Driven by'))).toEqual(['Box', 'Data Only', 'Generic']);
+    expect(namesIn(rowOf(fast.worksWith, 'Supported by'))).toEqual(['WLED']);
+    expect(rowOf(fast.worksWith, 'All compatible hardware')?.items).toEqual([
+      { name: '4 controllers', to: '/controllers?f=linked.pixels:WS2811' },
+    ]);
+  });
+});
+
 describe('linked summary', () => {
-  test('listed pixels grow by protocol family, keeping the maker spelling', () => {
+  test('listed pixels grow by protocol, keeping the maker spelling', () => {
     expect(new Set(graph.linked.get('controllers/box')?.pixels)).toEqual(
       new Set(['Mystery9000', 'ws-2801', 'WS2801', 'WS2811', 'WS2811 V1.4', 'WS2812', 'WS2812B'])
     );
@@ -194,8 +273,8 @@ describe('linked summary', () => {
 
   test('pixels count the hardware and libraries that can drive them', () => {
     const s = graph.linked.get('pixels/ws2812');
-    expect(s?.hardware).toBe(3);
-    expect(s?.hardwareBy).toEqual({ controllers: 3 });
+    expect(s?.hardware).toBe(4);
+    expect(s?.hardwareBy).toEqual({ controllers: 4 });
     expect(s?.libraries).toBe(1);
   });
 
@@ -213,15 +292,21 @@ describe('entry page rows', () => {
     expect(ws2811?.items.map((i) => [i.id, i.via])).toEqual([['data-only', undefined]]);
   });
 
-  test('same-protocol parts are a row named after the family', () => {
-    const row = rowOf(links('pixel-ics/ws2811').worksWith, 'Same protocol', '(WS2811/12)');
+  test('same-protocol parts are a row per protocol, linked to its page', () => {
+    const row = rowOf(links('pixel-ics/ws2811').worksWith, 'Same protocol', 'WS2811');
     expect(namesIn(row)).toEqual(['WS2811 V1.4', 'WS2812']);
+    expect(row?.subjectTo).toBe('/protocols/ws2811');
+    const both = links('pixel-ics/ws2811-v14').worksWith.filter((r) => r.label === 'Same protocol');
+    expect(both.map((r) => [r.subject, namesIn(r)])).toEqual([
+      ['WS2811', ['WS2811', 'WS2812']],
+      ['WS2811, 400 kbit/s', ['TM1803']],
+    ]);
   });
 
   test('all compatible hardware is one filtered-table link per category, explained once', () => {
     const row = rowOf(links('pixels/ws2812').worksWith, 'All compatible hardware');
     expect(row?.items).toEqual([
-      { name: '3 controllers', to: '/controllers?f=linked.pixels:WS2812' },
+      { name: '4 controllers', to: '/controllers?f=linked.pixels:WS2812' },
     ]);
     expect(row?.note).toBeTruthy();
   });

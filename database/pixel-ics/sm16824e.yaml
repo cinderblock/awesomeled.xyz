@@ -9,7 +9,8 @@ color:
   pwm_frequency: 4kHz
   pwm_frequency_notes: "Patented SM-PWM, 'refresh rate is up to 4KHz'; output gray level 65,536 (gamma correction)"
 data:
-  type: 4chSM16803
+  protocol: sm16804
+  protocol_basis: datasheet
   clocked: false
   channels: 4
   bitrate: 800kHz
@@ -64,16 +65,6 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/sm16824
     retrieved: '2026-11-18'
     notes: "Advatek and the controller lists write SM16824 ('SM16824, designed by Sunmoon Microelectronics in China, is dedicated to RGBW ... SOP8 package'); Sunmoon's catalog has only the SM16824E"
-  data.type:
-    - url: https://www.chinaasic.com/websiteManage/product/20230523140052341.pdf
-      retrieved: '2026-11-18'
-      notes: "'Single-line RZ code SID data protocol', 'Signal transmission speed: 800Kbps', 'OUT R/G/B/W each 4bits current gain adjustment bit' - the same feature list as Sunmoon's SM16804 briefs, whose full datasheet gives the 4-channel SM16803 frame (32 bits per chip plus a 16-bit current-gain word). The SM16824E brief doesn't show the frame."
-    - url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x4Features.h
-      retrieved: '2026-11-18'
-      notes: 'NeoPixelBus drives the SM16804EB and SM16824E with one element class (NeoRgbwSm168x4Elements): 4 bytes R, G, B, W per pixel and a 2-byte settings word (4-bit gain each for R, G, B, W) at the end of the data stream'
-    - url: https://github.com/FastLED/FastLED/issues/1941
-      retrieved: '2026-11-18'
-      notes: FastLED's SM16824E timing, from the datasheet a user attached (https://de.scribd.com/document/757938003/SM16824E-zh-CN-en-1), is T0H 0.3 us, T0L 0.9 us, T1H 0.9 us, T1L 0.3 us, reset 200 us, like the SM16703
   data.pixel_size_bits:
     url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x4Features.h
     retrieved: '2026-11-18'
@@ -94,6 +85,16 @@ sources:
     url: https://www.chinaasic.com/en/chipDetails/detail_140.html
     retrieved: '2026-11-18'
     notes: "Sunmoon's product table lists ESOP8 and the brief's pin diagram is labeled ESOP8; the brief's feature list says 'Package: SOP8', as does Advatek"
+  data.protocol:
+    - url: https://www.chinaasic.com/websiteManage/product/20230523140052341.pdf
+      retrieved: '2026-11-18'
+      notes: "'Single-line RZ code SID data protocol', 'Signal transmission speed: 800Kbps', 'OUT R/G/B/W each 4bits current gain adjustment bit' - the same feature list as Sunmoon's SM16804 briefs, whose full datasheet gives the 4-channel SM16803 frame (32 bits per chip plus a 16-bit current-gain word). The SM16824E brief doesn't show the frame."
+    - url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x4Features.h
+      retrieved: '2026-11-18'
+      notes: 'NeoPixelBus drives the SM16804EB and SM16824E with one element class (NeoRgbwSm168x4Elements): 4 bytes R, G, B, W per pixel and a 2-byte settings word (4-bit gain each for R, G, B, W) at the end of the data stream'
+    - url: https://github.com/FastLED/FastLED/issues/1941
+      retrieved: '2026-11-18'
+      notes: FastLED's SM16824E timing, from the datasheet a user attached (https://de.scribd.com/document/757938003/SM16824E-zh-CN-en-1), is T0H 0.3 us, T0L 0.9 us, T1H 0.9 us, T1L 0.3 us, reset 200 us, like the SM16703
 technical_notes:
   - Works with Sunmoon's SM17500P DMX512 transcoder in parallel-serial schemes
   - Over-temperature protection; outputs are off at power-on

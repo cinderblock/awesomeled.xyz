@@ -271,11 +271,30 @@ related:
       retrieved: '2026-11-18'
 ```
 
-`outputs.connector.ref` names a connector entry by its id. Pixels and pixel
-ICs that speak the same protocol share a `data.type` family (`WS2811/12`,
-`APA102`, `TM1814`, …): hardware that drives one part of a family can drive
-the rest, which is what the tables' "Pixel ICs" filter relies on, so set it
-from the datasheet.
+`outputs.connector.ref` names a connector entry by its id.
+
+### Pixel protocols
+
+Pixels and pixel ICs name the protocol they take on the wire by the id of a
+file in `database/protocols`. Hardware that drives one part of a protocol can
+drive the rest, which is what the tables' "Pixel ICs" filter relies on, so set
+it from the datasheet, never from the look of the part's name:
+
+```yaml
+data:
+  protocol: ws2811 # or a list for a part with a speed pin, the default first
+  protocol_basis: datasheet # claim: a maker or controller maker says so, no datasheet does
+  protocol_notes: GRB order; backup input # what sets it apart within the protocol
+```
+
+Two parts take the same protocol when one transmitter setting drives both.
+Channel order, a backup data input, the supply voltage, and the reset time
+don't split a protocol; the timing of the bits, the bits per pixel, and any
+header or trailer do. When a datasheet shows a frame no file describes, add
+one: a name, the kind of signal, a one-sentence summary, the timing and frame,
+and their sources. When nothing documents the protocol, leave the field out.
+`bun run validate` checks that the id exists and that the part's `clocked` and
+`pixel_size_bits` fit it.
 
 ### Sources
 
@@ -284,7 +303,7 @@ path (one source or a list):
 
 ```yaml
 sources:
-  data.type:
+  data.protocol:
     url: https://example.com/datasheet.pdf
     retrieved: '2026-11-18'
     notes: "'Compatible with the WS2811 protocol'" # optional: what it says

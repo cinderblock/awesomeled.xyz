@@ -13,7 +13,8 @@ color:
   pwm_frequency: 27kHz
   pwm_frequency_notes: Newstar's NS107S page says ">27kHz"
 data:
-  type: APA102
+  protocol: apa102
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 30MHz
@@ -65,13 +66,13 @@ sources:
     url: http://newstar-ledstrip.com/productshow818.html
     retrieved: '2026-11-20'
     notes: '"PWM refresh rate: >27kHz, Oscillator frequency: >30Mhz"'
-  data.type:
-    url: https://web.archive.org/web/20220216171258/http://www.newstar-ledstrip.com/product/20190710114547839.pdf
-    retrieved: '2026-11-18'
-    notes: Same frame as the APA102 (per LED 111, a 5-bit global brightness, then blue, green, red). Rose Lighting's HD107S spec is a reworded copy of this one.
   technical_notes:
     url: https://web.archive.org/web/20220216171258/http://www.newstar-ledstrip.com/product/20190710114547839.pdf
     retrieved: '2026-12-10'
     notes: "p5: 'Static power consumption IDD --- 0 --- mA'"
+  data.protocol:
+    url: https://web.archive.org/web/20220216171258/http://www.newstar-ledstrip.com/product/20190710114547839.pdf
+    retrieved: '2026-11-18'
+    notes: Same frame as the APA102 (per LED 111, a 5-bit global brightness, then blue, green, red). Rose Lighting's HD107S spec is a reworded copy of this one.
 technical_notes:
   - "No idle current is recorded: Newstar's sheet prints a static current of 0 mA, which no driver IC with a running oscillator draws. It needs a measurement."

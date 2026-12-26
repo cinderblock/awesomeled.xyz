@@ -7,7 +7,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -57,10 +59,6 @@ sources:
     url: https://www.gree-leds.com/web/userfiles/download/GE8812BLEDDatasheetEN.pdf
     retrieved: '2026-11-18'
     notes: Greeled specification. Greeled names no other IC maker, but may be the LED packager rather than the IC designer.
-  data.type:
-    url: https://www.gree-leds.com/web/userfiles/download/GE8812BLEDDatasheetEN.pdf
-    retrieved: '2026-11-18'
-    notes: "Unipolar return-to-zero code, 24-bit data per pixel (G7...G0 R7...R0 B7...B0), 800 Kbps; T0H 0.3 us, T1H 0.9 us (+/-0.05 us), 1.25 us bit, reset 200 us low; product page: 'compatible with SK6812'"
   color.pwm_frequency:
     url: https://www.gree-leds.com/web/userfiles/download/GE8812BLEDDatasheetEN.pdf
     retrieved: '2026-11-18'
@@ -77,6 +75,10 @@ sources:
     url: https://www.gree-leds.com/web/userfiles/download/GE8812BLEDDatasheetEN.pdf
     retrieved: '2026-11-18'
     notes: Section 4, Product Naming
+  data.protocol:
+    url: https://www.gree-leds.com/web/userfiles/download/GE8812BLEDDatasheetEN.pdf
+    retrieved: '2026-11-18'
+    notes: "Unipolar return-to-zero code, 24-bit data per pixel (G7...G0 R7...R0 B7...B0), 800 Kbps; T0H 0.3 us, T1H 0.9 us (+/-0.05 us), 1.25 us bit, reset 200 us low; product page: 'compatible with SK6812'"
 technical_notes:
   - 'Pins: VDD, DOUT, VSS, DIN'
   - The B versions have no decoupling capacitor inside the LED; the application circuit adds a 104 (100 nF) capacitor at each one

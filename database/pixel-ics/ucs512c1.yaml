@@ -8,6 +8,8 @@ color:
   channel_bits_notes: One 8-bit DMX512 field per channel, output at 65536 levels with gamma 2.2 correction
   pwm_frequency: 16kHz
 data:
+  protocol: dmx512-d
+  protocol_basis: datasheet
   clocked: false
   channels: 4
   bitrate: 750kHz
@@ -104,6 +106,10 @@ sources:
     url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
     retrieved: '2026-12-11'
     notes: "Pin Diagrams: 'UCS512C1L/C2L(SOP10)', 'UCS512C1/C2(SOP16)'; 'Encapsulation Outline Drawing and Dimensions' shows SOP16 and SOP10"
+  data.protocol:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'Control mode: UCS512C1/C1L/C2/C2L are differential parallel connection'; the data pins are AI ('Differential signal, positive') and BI ('Differential signal, negative'): asynchronous DMX512 on an RS-485 pair, no clock"
 technical_notes:
   - 'Addressing: up to 4096 channels. Address and parameters are written either chip by chip along a PI/PO line chained between chips (cascaded writing) or as one value to every chip on the bus (parallel writing, which works even with a broken PI/PO line)'
   - 'Field modes 4, 3, 2 or 1: four DMX512 fields map to R, G, B, W; three to R, G, B with W off; two to RG and BW; one drives all four outputs (for paralleling outputs)'

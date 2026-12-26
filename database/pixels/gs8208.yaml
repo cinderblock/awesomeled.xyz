@@ -10,7 +10,9 @@ color:
   pwm_frequency: 8kHz
   pwm_frequency_notes: 8kHz according to datasheet - uses MPWM to effectively multiply 2kHz PWM to 8kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Backup input
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -57,10 +59,6 @@ sources:
     url: https://www.normandled.com/Product/view/id/827.html
     retrieved: '2026-11-18'
     notes: "GS8208 LED listed in Normand's LED chip catalog (inquiry, no price)"
-  data.type:
-    url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: GS8208 datasheet Version V0.1 (Normand), 'Data Format' page 6.
   creator:
     url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8206-datasheet.pdf
     retrieved: '2026-11-18'
@@ -69,6 +67,10 @@ sources:
     url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
     retrieved: '2026-11-22'
     notes: "Electrical Characteristics, page 4: Output current IOUT at VDH=12V, 11mA min, 15mA typical. Page 1's feature list says 'Default 17.5mA constant current output, the minimum is 11mA'"
+  data.protocol:
+    url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: GS8208 datasheet Version V0.1 (Normand), 'Data Format' page 6.
 technical_notes:
   - Built-in 8-bit to 12-bit gamma correction for smoother fades
   - Uses MPWM (multiplexed PWM) for effective 8kHz refresh rate

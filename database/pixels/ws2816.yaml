@@ -13,7 +13,9 @@ color:
     notes: 'WS2816A only: 5-bit current gain on each RGB channel. WS2816B and WS2816C have none (16-bit grayscale with 4-bit gamma correction).'
   pwm_frequency: 10kHz
 data:
-  type: WS2816
+  protocol: ws2811-16bit
+  protocol_basis: datasheet
+  protocol_notes: GRB order; the WS2816A adds a current-gain word to every frame
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 48
@@ -81,10 +83,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C4154877.html
     retrieved: '2026-11-18'
     notes: 'Worldsemi WS2816B-2020 listed, 11800 in stock'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C4154877.pdf
-    retrieved: '2026-11-18'
-    notes: WorldSemi WS2816B-2020 V1.0 (2020-12-06), the LCSC part already used for the YAML price.
   color.channel_bits:
     url: https://www.lcsc.com/datasheet/C4154877.pdf
     retrieved: '2026-11-18'
@@ -97,6 +95,10 @@ sources:
     url: https://datasheet.lcsc.com/datasheet/pdf/6bd8afedb2468ec953fc8ec232561b98.pdf
     retrieved: '2026-11-18'
     notes: RGB通道各具有5bit电流增益功能
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C4154877.pdf
+    retrieved: '2026-11-18'
+    notes: WorldSemi WS2816B-2020 V1.0 (2020-12-06).
 technical_notes:
   - 48-bit pixel data for 16-bit per channel color depth
   - 'WS2816A only: independent 5-bit current gain for each R, G, B channel'

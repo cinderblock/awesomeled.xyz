@@ -8,6 +8,9 @@ color:
   pwm_frequency: 1kHz
   pwm_frequency_notes: PWM period 1 ms typical (0.8-1.2 ms); the feature list promises a scan frequency of at least 900 Hz
 data:
+  protocol: tm1913
+  protocol_basis: datasheet
+  protocol_notes: Four RGB pixels per chip
   clocked: false
   channels: 12
   bitrate: 800kHz
@@ -116,6 +119,10 @@ sources:
     - url: https://web.archive.org/web/20191017052335/http://www.titanmec.com:80/index.php/product/viewlist/typeid/106.html
       retrieved: '2026-12-10'
       notes: "Titan's single-line series table (Wayback, 2019-10-17): '归1 | TM1912 | 12 | | 32V | SOP16 | 256 | 恒压七彩内控' beside '归0 | TM1812 | 12 | | 24V | SOP16/DIP16 | 256 | 恒压'"
+  data.protocol:
+    url: https://web.archive.org/web/20200224200959id_/http://www.titanmec.com:80/index.php/project/download/id/673.html
+    retrieved: '2026-12-10'
+    notes: "'数据发送速率为800Kbps'; 开关特性 Fosc 800 KHz, T0L 240 / 300 / 360 ns, T1L 800 / 900 / 1000 ns, period 1.25 us (8 us maximum), Treset high at least 150 us"
 technical_notes:
   - 'Idle-high single-wire code: the line rests high, the 0 and 1 codes differ in their low time (300 ns and 900 ns in a 1.25 us bit) and Reset is a high level of at least 150 us'
   - 'Internal-control mode: after 60 ms without data on DIN the chip steps its outputs through seven color combinations, one cycle taking about 13.5 s'

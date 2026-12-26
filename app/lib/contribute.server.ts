@@ -104,7 +104,8 @@ function examplesOf(field: FieldMeta, entries: BaseEntry[]): string[] {
       field.kind === 'price' ||
       field.kind === 'year'
         ? [fieldText(field, value)]
-        : fieldValues(field, value);
+        : // As written in the file, not under the site's display words
+          fieldValues({ kind: field.kind, itemKey: field.itemKey }, value);
     for (const v of values) {
       if (v && v.length <= EXAMPLE_MAX_LENGTH) counts.set(v, (counts.get(v) ?? 0) + 1);
     }

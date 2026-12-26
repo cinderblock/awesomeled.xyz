@@ -5,9 +5,11 @@ color:
   channel_bits: 8
   pwm_frequency: 7kHz
 data:
+  protocol: tm1829
+  protocol_basis: datasheet
+  protocol_notes: The newer TM1829B takes the TM1814 frame instead
   clocked: false
   channels: 3
-  type: TM1829
 datasheet:
   url: https://web.archive.org/web/20221129143749id_/http://titanmec.com/index.php/en/project/download/id/664.html # Titan Micro TM1829 V1.5 (English, TM1829_V1.5_EN.pdf); Wayback copy of titanmec.com's old English download. TM1829 is gone from Titan's current site
   version: V1.5
@@ -49,7 +51,7 @@ sources:
     url: https://www.lcsc.com/product-detail/C52109855.html
     retrieved: '2026-11-18'
     notes: 'TM1829B-SOP8-TA2105B in stock at LCSC (50 pcs)'
-  data.type:
+  data.protocol:
     url: https://www.lcsc.com/datasheet/C5174518.pdf
     retrieved: '2026-11-18'
     notes: Titan Micro TM1829 datasheet V1.5, English

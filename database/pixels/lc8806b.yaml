@@ -10,7 +10,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -71,13 +73,6 @@ sources:
     url: https://www.color-led.com/upload/202109/LC8806B-EN.pdf
     retrieved: '2026-12-11'
     notes: "Cover: 'Shenzhen LED Color Co.,LTD', 'Product No. LC8806B'"
-  data.type:
-    - url: https://www.color-led.com/upload/202109/LC8806B-EN.pdf
-      retrieved: '2026-12-11'
-      notes: "Single-wire return-to-zero code, 24 bits per LED sent G7..G0 R7..R0 B7..B0, 800 kHz; section 10 'Data transmission time (TH+TL=1.25us±600ns)': T0H 0.3us, T1H 0.9us, T0L 0.9us, T1L 0.3us, TRST 80us"
-    - url: https://www.led-color.com/index.php/product/view/id/847.html
-      retrieved: '2026-12-11'
-      notes: "'LC8806B LED is completely compatible with WS2811 and UCS1903'"
   data.bitrate:
     url: https://www.color-led.com/upload/202109/LC8806B-EN.pdf
     retrieved: '2026-12-11'
@@ -137,6 +132,13 @@ sources:
     url: https://www.color-led.com/upload/202109/LC8806B-EN.pdf
     retrieved: '2026-12-11'
     notes: "Section 10 timing table (allowable error ±0.05); section 5 pin table ('G Green output', 'R Red output', 'B Blue output'); section 14: 'For 12V applications ... it is recommended to take between 51-75 ohms, the distance between two points can reach 10 meters', 'For 24V application ... it is recommended to be 120 ohms', RIN table '5V 33, 6V 100, 9V 470, 12V 1K, 15V 1.5K, 18V 2K, 24V 3K'"
+  data.protocol:
+    - url: https://www.color-led.com/upload/202109/LC8806B-EN.pdf
+      retrieved: '2026-12-11'
+      notes: "Single-wire return-to-zero code, 24 bits per LED sent G7..G0 R7..R0 B7..B0, 800 kHz; section 10 'Data transmission time (TH+TL=1.25us±600ns)': T0H 0.3us, T1H 0.9us, T0L 0.9us, T1L 0.3us, TRST 80us"
+    - url: https://www.led-color.com/index.php/product/view/id/847.html
+      retrieved: '2026-12-11'
+      notes: "'LC8806B LED is completely compatible with WS2811 and UCS1903'"
 technical_notes:
   - 'Bit timing (1.25 µs period): T0H 0.3 µs, T0L 0.9 µs, T1H 0.9 µs, T1L 0.3 µs, each ±0.05 µs; reset low time 80 µs'
   - 'Pins: 1 DOUT, 2 DIN, 3 NC, 4 VDD, 5 G, 6 R, 7 B, 8 GND; pins 5-7 are the green, red and blue driver outputs'

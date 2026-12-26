@@ -11,7 +11,9 @@ color:
   pwm_frequency: 11.718kHz
   pwm_frequency_notes: Visual refresh rate in 16-bit S-PWM mode with the default ~12MHz gray scale clock (12MHz / 65536 x 64); the 10-bit mode uses conventional PWM
 data:
-  type: MBI6023
+  protocol: mbi6023
+  protocol_basis: datasheet
+  protocol_notes: Twelve words per chip, plus correction and configuration packets
   clocked: true
   channels: 12
   bitrate: 10MHz
@@ -65,10 +67,6 @@ sources:
     url: https://www.mblock.com.tw/en/Driver_ICs/LED_Driver_ICs/detail/49
     retrieved: '2026-11-18'
     notes: Macroblock product page, 'PWM-Embedded 3x4-Channel Constant-Current Sink Driver for LED Strips'
-  data.type:
-    url: https://www.neumueller.com/datenblatt/macroblock/MBI6024%20Datenblatt%20-%20Datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: "Gray-scale packets match the MBI6023's (see related). 'SPI-like interface (CKI, SDI)', sampled on the falling clock edge, no latch command."
   data.pixel_size_bits:
     url: https://www.neumueller.com/datenblatt/macroblock/MBI6024%20Datenblatt%20-%20Datasheet.pdf
     retrieved: '2026-11-18'
@@ -93,6 +91,10 @@ sources:
     url: https://www.mblock.com.tw/en/Driver_ICs/LED_Driver_ICs/detail/49
     retrieved: '2026-11-18'
     notes: "'RoHS Compliant Package SSOP24 QFN24' (datasheet: GP SSOP24L-150-0.64, GFN QFN24L-4*4-0.5)"
+  data.protocol:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6024%20Datenblatt%20-%20Datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: Gray-scale packets match the MBI6023's (see related). 'SPI-like interface (CKI, SDI)', sampled on the falling clock edge, no latch command.
 technical_notes:
   - 'Dot correction: 8-bit (16-bit mode) or 6-bit (10-bit mode) gain per output, sent as its own packet before the gray-scale data and multiplied in on chip; Advatek presents it as 8-bit current control per color'
   - Phase-inverted clock output (CKO) to stop pulse-width distortion accumulating along the chain

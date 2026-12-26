@@ -5,7 +5,9 @@ color:
   channel_bits: 8
   pwm_frequency: 666Hz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; reset between 200µs and 20ms
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -57,10 +59,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C5352786.html
     retrieved: '2026-11-18'
     notes: 'TM1903 in stock at LCSC (7,875 pcs), normal lifecycle'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C5352786.pdf
-    retrieved: '2026-11-18'
-    notes: 'Titan Micro TM1903 datasheet V1.3 (LCSC C5352786), 时序特性 + 功能说明: T0H 360 ns (max 410), T1H 720 ns (min 650), 1.25 us bit, reset 200-20000 us, 24 bits R G B MSB first. Same framing and timing as WS2811.'
   data.channels:
     url: https://www.lcsc.com/datasheet/C5352786.pdf
     retrieved: '2026-11-18'
@@ -77,3 +75,7 @@ sources:
     url: https://www.lcsc.com/datasheet/C5352786.pdf
     retrieved: '2026-11-18'
     notes: 开关特性 table, OUT PWM output frequency 666 Hz typical
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C5352786.pdf
+    retrieved: '2026-11-18'
+    notes: 'Titan Micro TM1903 datasheet V1.3 (LCSC C5352786), 时序特性 + 功能说明: T0H 360 ns (max 410), T1H 720 ns (min 650), 1.25 us bit, reset 200-20000 us, 24 bits R G B MSB first. Same framing and timing as WS2811.'

@@ -9,6 +9,8 @@ color:
   pwm_frequency: 32kHz
   pwm_frequency_notes: 'Port refresh selectable by parameter: 250Hz, 4kHz (factory default), 8kHz or 32kHz'
 data:
+  protocol: dmx512-d
+  protocol_basis: datasheet
   clocked: false
   channels: 4
   bitrate: 750kHz
@@ -105,6 +107,10 @@ sources:
     url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
     retrieved: '2026-12-11'
     notes: "Pin diagram 'SOP10'; the pin table headed 'UCS512H4L/UCS512H5L/UCS512H0L' has 10 pins; Package Outline and Dimensions shows SOP16 and SOP10"
+  data.protocol:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'Control mode: differential parallel connection, supports up to 4096 channels'; pin table 'UCS512H4L/UCS512H5L/UCS512H0L', pins 8 'A: Differential signal, positive' and 9 'B: Differential signal, negative': asynchronous DMX512 on an RS-485 pair, no clock"
 technical_notes:
   - 'Addressing: up to 4096 channels. With automatic addressing on (the factory default), each chip passes the next address down the PI/PO line at power-up, so a replaced fixture picks up its address by itself; addresses assigned this way stop at 1501'
   - 'Field modes 4, 3, 2 or 1: four DMX512 fields map to R, G, B, W; three to R, G, B with W off; two to RG and BW; one drives all four outputs'

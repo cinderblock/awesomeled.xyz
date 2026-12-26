@@ -13,7 +13,9 @@ color:
   channel_bits: 8 # PWM bits per channel
   pwm_frequency: 2kHz
 data:
-  type: WS2812 # protocol family (stream 4 links pixels that speak it)
+  protocol: ws2811 # a file in database/protocols; leave it out when nothing documents it
+  protocol_basis: datasheet # or claim: a maker or controller maker says so, no datasheet does
+  protocol_notes: GRB order; the reset grew to 280µs with V1.1 # what sets it apart (optional)
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24 # pixel_rate_max is derived from bitrate / pixel_size_bits

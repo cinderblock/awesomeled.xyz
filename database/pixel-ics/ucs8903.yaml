@@ -6,7 +6,9 @@ color:
   channel_bits: 16
   pwm_frequency: 1kHz
 data:
-  type: UCS8903
+  protocol: ws2811-16bit
+  protocol_basis: datasheet
+  protocol_notes: RGB order; needs at least 1ms of low to latch
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -44,11 +46,11 @@ physical:
   packages:
     - SOP-8
 sources:
-  data.type:
-    url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8903-datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: "UCS8903 datasheet (LEDYi-hosted English copy), Features + '48-bit data format' figure (rendered and read): one-wire RZ, 800 kbps, 3 x 16-bit (R15..R0, G15..G0, B15..B0) MSB first."
   creator:
     url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
     retrieved: '2026-11-18'
     notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+  data.protocol:
+    url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8903-datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: "UCS8903 datasheet (LEDYi-hosted English copy), Features + '48-bit data format' figure (rendered and read): one-wire RZ, 800 kbps, 3 x 16-bit (R15..R0, G15..G0, B15..B0) MSB first."

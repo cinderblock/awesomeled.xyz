@@ -14,7 +14,8 @@ color:
   pwm_frequency: 4kHz
   pwm_frequency_notes: "Patented SM-PWM, 'refresh rate is up to 4KHz'; output gray level 65,536 (gamma correction)"
 data:
-  type: SM16803
+  protocol: sk9816
+  protocol_basis: claim
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -77,13 +78,6 @@ sources:
     - url: https://www.chinaasic.com/en/chipDetails/detail_139.html
       retrieved: '2026-12-10'
       notes: "Sunmoon's catalog has one SM16823 part, the SM16823E"
-  data.type:
-    - url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
-      retrieved: '2026-12-10'
-      notes: "'Single-line RZ code SID data protocol', 'Signal transmission speed: 800Kbps', 'OUT R/G/B each 4bits current gain adjustment bit', 'sets the OUT R/G/B port current gain through the controller protocol data' - the same feature list as Sunmoon's SM16803PB brief, which defines this family. The SM16823E brief doesn't show the frame."
-    - url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x3Features.h
-      retrieved: '2026-12-10'
-      notes: "NeoPixelBus drives the SM16803PB and SM16823E with one element class (NeoRgbSm168x3Elements): 3 bytes R, G, B per pixel and a 2-byte settings word at the end of the data stream. The gain nibbles sit differently in that word: SM16823E 'RGB0 4 bits each', SM16803PB '0RGB 4 bits each' (the latter marked 'need spec sheet to get accurate implementation')."
   data.clocked:
     url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
     retrieved: '2026-12-10'
@@ -135,6 +129,10 @@ sources:
     url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
     retrieved: '2026-12-10'
     notes: "'Package: ESOP8', and the pin diagram shows the exposed GND pad; the older Chinese edition (IBZOZOV1.4) says '封装形式：SOP8'"
+  data.protocol:
+    url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x3Features.h
+    retrieved: '2026-12-10'
+    notes: "Third party (NeoPixelBus): 3 bytes R, G, B per pixel and a 2-byte settings word at the end of the stream, 'RGB0 4 bits each' for the SM16823E and '0RGB 4 bits each' for the SM16803PB. Sunmoon's public brief doesn't show the frame"
 technical_notes:
   - Can be combined with Sunmoon's SM17500P in parallel-serial schemes
   - Over-temperature protection; outputs are off at power-on

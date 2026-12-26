@@ -5,11 +5,13 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: false
   channels: 3
   bitrate: 800kHz
   pixel_size_bits: 24
-  type: WS2811/12
 datasheet:
   url: https://www.normandled.com/upload/201805/SK6812%205050%20Datasheet.pdf # Shenzhen Normand SK6812 (5050), rev 06 (2019-01-02)
   version: Rev 06
@@ -55,7 +57,7 @@ sources:
     url: https://www.lcsc.com/product-detail/C5378720.html
     retrieved: '2026-11-18'
     notes: 'SK6812 5050 in stock at LCSC (15,300 pcs)'
-  data.type:
+  data.protocol:
     url: https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf
     retrieved: '2026-11-18'
-    notes: "SK6812 Technical Data Sheet Rev. No. 01 (LED Color / szledcolor.com, Adafruit-hosted; the YAML's own datasheet). Product overview + timing: 24 bits GRB per pixel, T0H 0.3 us / T1H 0.6 us, reset 80 us (frame diagram says >=50 us)."
+    notes: 'SK6812 Technical Data Sheet Rev. No. 01 (LED Color / szledcolor.com, Adafruit-hosted). Product overview + timing: 24 bits GRB per pixel, T0H 0.3 us / T1H 0.6 us, reset 80 us (frame diagram says >=50 us).'

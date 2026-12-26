@@ -5,7 +5,9 @@ color:
   channel_bits: 8
   pwm_frequency: 666Hz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -51,10 +53,6 @@ physical:
     - SOP-8
     - SOT-23-8
 sources:
-  data.type:
-    url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
-    retrieved: '2026-11-18'
-    notes: 'TM1934 V1.0: 24-bit R G B packets MSB first, frame D1...Dn + Reset (>200 us), T0H 360 ns, T1H 720 ns, 1.25 us bit. Plain WS2811 framing plus a backup input, labelled like WS2813/WS2815.'
   data.backup_line:
     url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
     retrieved: '2026-11-18'
@@ -71,5 +69,9 @@ sources:
     url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
     retrieved: '2026-11-18'
     notes: "Features: 'Packaging mode: SOP8 and SOT23-8'"
+  data.protocol:
+    url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
+    retrieved: '2026-11-18'
+    notes: 'TM1934 V1.0: 24-bit R G B packets MSB first, frame D1...Dn + Reset (>200 us), T0H 360 ns, T1H 720 ns, 1.25 us bit. Plain WS2811 framing plus a backup input.'
 technical_notes:
   - 'Test modes: the chip can be locked to DI-only or FDI-only input to check wiring during aging and installation (datasheet, Functions of different operating modes)'

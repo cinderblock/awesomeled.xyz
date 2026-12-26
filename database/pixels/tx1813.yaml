@@ -9,7 +9,9 @@ color:
   channel_bits: 8
   pwm_frequency: 4kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order; backup input
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -69,10 +71,6 @@ sources:
     url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
     retrieved: '2026-12-11'
     notes: "Cover: 深圳市天成照明有限公司 (Shenzhen Tiancheng Lighting), 天成照明 TCWIN, www.tcwinled.com, 产品型号 TX1813N1. Section 5 naming rule: 'TX' = 内置 IC 系列 (built-in IC series), '1813' = IC 型号 (IC type), 'N1' = 2020 六脚 (2020, six pins)."
-  data.type:
-    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
-    retrieved: '2026-12-11'
-    notes: "Section 1: '数据协议采用单极性归零码的通讯方式' (unipolar return-to-zero code), each pixel takes the first 24 bits and forwards the rest on DO. Section 11: T0H 245 / 295 / 345 ns, T0L 545 / 595 / 645 ns, T1H 545 / 595 / 645 ns, T1L 245 / 295 / 345 ns, reset low at least 80 us. Same framing as the WS2812, with timing inside the WS2812B's windows."
   data.bitrate:
     url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
     retrieved: '2026-12-11'
@@ -150,6 +148,10 @@ sources:
     url: https://github.com/FastLED/FastLED/blob/180218560aec55ac8883943db02d6dfbfb579f07/src/FastLED.h
     retrieved: '2026-12-11'
     notes: "FastLED.h: 'TX1813N1 controller class (2020-package 3-in-1 RGB). Protocol-compatible with TM1829 per reporter field-testing on 2.2 mm × 2.2 mm 2020-package parts. Uses the TM1829 800 kHz timing.' The other notes are from the TCWIN datasheets."
+  data.protocol:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 1: '数据协议采用单极性归零码的通讯方式' (unipolar return-to-zero code), each pixel takes the first 24 bits and forwards the rest on DO. Section 11: T0H 245 / 295 / 345 ns, T0L 545 / 595 / 645 ns, T1H 545 / 595 / 645 ns, T1L 245 / 295 / 345 ns, reset low at least 80 us. Same framing as the WS2812, with timing inside the WS2812B's windows."
 technical_notes:
   - "The TX1813N1, TX1813Y5 and TX1813M5 sheets list built-in power-on and power-down reset: '上电不亮灯' (LEDs stay off at power-up)"
   - 'TCWIN recommends a 300 ohm resistor in series with the data input and a 0.1 uF capacitor between GND and VDD'

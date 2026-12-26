@@ -5,10 +5,12 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
+  protocol: apa106
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input; a 12µs gap after every pixel
   clocked: false
   bitrate: 800kHz
   backup_line: true
-  type: WS2811/12
 datasheet:
   url: http://addressable-led.com/UploadFile/upi/file/20170621/SK6822-LED-Chip.pdf # LED Color SK6822 spec rev 01 (2015)
   version: Rev 01
@@ -44,7 +46,7 @@ sources:
     url: https://www.addressable-led.com/Products/SK6822-Dual-Signal-LED.html
     retrieved: '2026-11-18'
     notes: 'Led-Color lists the SK6822 Dual-Signal LED, DC5V 5050 (inquiry, no price)'
-  data.type:
+  data.protocol:
     url: https://web.archive.org/web/20190221140257/http://newstar-ledstrip.com/product/20180411113844377.pdf
     retrieved: '2026-11-18'
     notes: SK6822 specification Rev. No. 01 (2015-10-10), Newstar-hosted (Wayback).

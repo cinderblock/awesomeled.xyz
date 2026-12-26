@@ -12,6 +12,9 @@ color:
     notes: 128 current levels per channel, 2-25 mA (I = 2 + 23 x D / 127 mA), sent in the C3 word of every frame
   pwm_frequency: 2kHz
 data:
+  protocol: tm1908
+  protocol_basis: datasheet
+  protocol_notes: Backup input
   clocked: false
   channels: 3
   bitrate: 1.2MHz
@@ -112,6 +115,10 @@ sources:
     - url: https://web.archive.org/web/20191017052340/http://www.titanmec.com:80/index.php/product/viewlist/typeid/107.html
       retrieved: '2026-12-10'
       notes: "Titan's double-line series table (Wayback, 2019-10-17): '归0 | TM1908 | 3 | 2-25mA | 24V | SOP8 灯芯合封 | 65536'. The 24V in the port-voltage column disagrees with the datasheet's 5 V OUT rating."
+  data.protocol:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: "'数据传输速率1.2MHz'; 时序特性: T0h 200 / 240 / 280 ns, T1h 400 / 480 / 560 ns, period 830 ns, Reset low at least 80 us; '0 码或 1 码周期在 830ns（频率 1.2MHz）至 2.5μs（频率 400KHz）范围内，芯片均可正常工作'"
 technical_notes:
   - 'Every frame starts with three 24-bit words that each chip takes and forwards: C1 and C2 (a mode command and its bitwise complement) and C3 (a 7-bit current setting for each of R, G, B); the 24-bit R G B packets follow, one per chip, and a low level of at least 80 us latches them'
   - 'Mode commands: 0xFFFFFF_000000 normal (listens on DIN and switches to FDIN, and back, after 160 ms without data), 0xFFFFFA_000005 DIN only, 0xFFFFF5_00000A FDIN only, 0xFFFFF0_00000F test'

@@ -89,25 +89,13 @@ function amps(value: number): string {
 // ---------------------------------------------------------------------------
 // Protocol support
 
-export type ProtocolSupport = 'listed' | 'family' | 'unlisted' | 'unknown';
-
-/** "WS2811/12" -> ["ws2811", "ws2812"]; other labels -> [normalized label] */
-function familyTokens(family: string | undefined): string[] {
-  if (!family) return [];
-  const shorthand = family.match(/^(\d*[A-Za-z]+)(\d+)\/(\d+)$/);
-  if (shorthand) {
-    const [, prefix, first, suffix] = shorthand;
-    const second = first.slice(0, first.length - suffix.length) + suffix;
-    return [normalizeName(prefix + first), normalizeName(prefix + second)];
-  }
-  return [normalizeName(family)];
-}
+export type ProtocolSupport = 'listed' | 'protocol' | 'unlisted' | 'unknown';
 
 /**
  * Does the vendor's protocol list cover this pixel?
  *  - listed:   the list names this very part (or one of its aliases/variants)
- *  - family:   the list names another part with the same wire protocol, or a
- *              wildcard such as "WS281x"
+ *  - protocol: the list names the pixel's protocol, another part that takes it,
+ *              or a wildcard such as "TM180x"
  *  - unlisted: there is a list, and nothing in it matches
  *  - unknown:  no list recorded (the usual case — say nothing)
  */
@@ -118,28 +106,31 @@ export function protocolSupport(
   if (controller.listedProtocols.length === 0) return { support: 'unknown' };
   if (controller.drives.includes(pixel.id)) return { support: 'listed' };
 
-  const pixelKey = normalizeName(pixel.name);
-  const tokens = new Set([...familyTokens(pixel.family), pixelKey]);
-  if (pixel.family && controller.driveFamilies.includes(normalizeName(pixel.family))) {
-    return { support: 'family', via: pixel.family };
-  }
+  const shared = pixel.protocols.find((p) => controller.driveProtocols.includes(p.id));
+  if (shared) return { support: 'protocol', via: shared.name };
+
+  // What a wildcard can stand for: the part itself, or the chip its protocol is
+  // named after. A variant such as ws2811-rgbw is not what "WS28xx" promises.
+  const tokens = [
+    normalizeName(pixel.name),
+    ...pixel.protocols.map((p) => p.id).filter((id) => !id.includes('-')),
+  ];
   for (const listed of controller.listedProtocols) {
     const key = normalizeName(listed);
     if (!key) continue;
-    if (tokens.has(key)) return { support: 'family', via: listed };
-    // "WS281x": a trailing x stands for any one character
+    // "TM180x": a trailing x stands for any one character
     if (/x$/.test(key) && key.length > 3) {
       const stem = key.slice(0, -1);
-      if ([...tokens].some((t) => t.length > stem.length && t.startsWith(stem))) {
-        return { support: 'family', via: listed };
+      if (tokens.some((t) => t.length > stem.length && t.startsWith(stem))) {
+        return { support: 'protocol', via: listed };
       }
     }
     // "WS", "SK", "APA": a maker's prefix alone stands for its whole range
     if (
       /^[a-z]{2,4}$/.test(key) &&
-      [...tokens].some((t) => t.startsWith(key) && /^\d/.test(t.slice(key.length)))
+      tokens.some((t) => t.startsWith(key) && /^\d/.test(t.slice(key.length)))
     ) {
-      return { support: 'family', via: listed };
+      return { support: 'protocol', via: listed };
     }
   }
   return { support: 'unlisted' };

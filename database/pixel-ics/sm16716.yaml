@@ -6,9 +6,10 @@ color:
   channel_bits: 8
   pwm_frequency: 2.5kHz
 data:
+  protocol: sm16716
+  protocol_basis: datasheet
   clocked: true
   channels: 3
-  type: SM16716
 datasheet:
   url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf # Sunmoon SM16716 V1.1; LEDYi copy, not on the Sunmoon site (chinaasic.com)
   version: OTWB2011V1.1
@@ -35,7 +36,7 @@ sources:
     - url: https://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
       retrieved: '2026-12-11'
       notes: "The SanDevices E682 manual carries the same sentence word for word ('6803, 2801, GE Color Effects, 1804/2811, 16716, 880x, 981x and 3001') and names that type with its prefix in its 'Full Pixel Type List': WS2801, LPD6803, GE ColorEffects, TM1804 (fast mode), SM16716, LPD8806, P981x, TLS3001"
-  data.type:
+  data.protocol:
     url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf
     retrieved: '2026-11-18'
     notes: Sunmoon SM16716 datasheet OTWB2011V1.1 (LEDYi-hosted copy), 'Function Description'.

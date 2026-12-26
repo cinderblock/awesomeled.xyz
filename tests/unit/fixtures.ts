@@ -23,7 +23,7 @@ export const PIXELS: BaseEntry[] = [
     name: 'RGB5',
     status: 'active',
     color: { order: 'GRB', channel_bits: 8 },
-    data: { type: 'WS2811/12', clocked: false, bitrate: '800kHz', pixel_size_bits: 24 },
+    data: { protocol: 'ws2811', clocked: false, bitrate: '800kHz', pixel_size_bits: 24 },
     // channel_current wins over the maker's whole-pixel wattage
     electrical: {
       led_voltage: '5V',
@@ -44,14 +44,14 @@ export const PIXELS: BaseEntry[] = [
   entry('range5', {
     name: 'Range5',
     color: { order: 'GRB' },
-    data: { type: 'WS2811/12', clocked: false, bitrate: '800kHz', pixel_size_bits: 24 },
+    data: { protocol: 'ws2811', clocked: false, bitrate: '800kHz', pixel_size_bits: 24 },
     electrical: { led_voltage: '5V', supply_voltage: '5V', channel_current: '20mA' },
     price: { amount: 0.1, max: 0.25 },
   }),
   entry('rgb5-lowvih', {
     name: 'RGB5 LowVIH',
     color: { order: 'GRB' },
-    data: { type: 'WS2811/12', clocked: false, bitrate: '800kHz', pixel_size_bits: 24 },
+    data: { protocol: 'ws2811', clocked: false, bitrate: '800kHz', pixel_size_bits: 24 },
     electrical: {
       led_voltage: '5V',
       supply_voltage: '5V',
@@ -62,7 +62,7 @@ export const PIXELS: BaseEntry[] = [
   entry('rgbw5', {
     name: 'RGBW5',
     color: { order: 'GRBW' },
-    data: { type: 'WS2811/12', clocked: false, bitrate: '800kHz', pixel_size_bits: 32 },
+    data: { protocol: 'ws2811', clocked: false, bitrate: '800kHz', pixel_size_bits: 32 },
     electrical: { led_voltage: '5V', supply_voltage: '5V', channel_current: '20mA' },
   }),
   entry('clk5', {
@@ -73,7 +73,7 @@ export const PIXELS: BaseEntry[] = [
       brightness_control: { bits: 5, method: 'pwm', scope: 'global' },
     },
     data: {
-      type: 'APA102',
+      protocol: 'apa102',
       clocked: true,
       bitrate: '30MHz',
       pixel_size_bits: 32,
@@ -91,7 +91,7 @@ export const PIXELS: BaseEntry[] = [
     name: 'RGB12',
     color: { order: 'RGB' },
     data: {
-      type: 'WS2811/12',
+      protocol: 'ws2811',
       clocked: false,
       bitrate: '800kHz',
       pixel_size_bits: 24,
@@ -109,7 +109,7 @@ export const PIXELS: BaseEntry[] = [
   entry('series12', {
     name: 'SERIES12',
     color: { order: 'RGB' },
-    data: { type: 'WS2811/12', clocked: false, bitrate: '800kHz', pixel_size_bits: 24 },
+    data: { protocol: 'ws2811', clocked: false, bitrate: '800kHz', pixel_size_bits: 24 },
     electrical: {
       led_voltage: '12V',
       supply_voltage: '5V',
@@ -125,7 +125,7 @@ export const PIXELS: BaseEntry[] = [
       channel_bits: 16,
       brightness_control: { bits: 5, method: 'current', scope: 'global' },
     },
-    data: { type: 'HD108', clocked: true, bitrate: '40MHz', pixel_size_bits: 64 },
+    data: { protocol: 'hd108', clocked: true, bitrate: '40MHz', pixel_size_bits: 64 },
     electrical: { led_voltage: '5V', supply_voltage: '5V' },
   }),
   entry('wide', {
@@ -142,7 +142,7 @@ export const PIXEL_ICS: BaseEntry[] = [
     name: 'IC12',
     aliases: ['IC-Twelve'],
     data: {
-      type: 'WS2811/12',
+      protocol: 'ws2811',
       clocked: false,
       channels: 3,
       bitrate: '800kHz',
@@ -608,12 +608,19 @@ export function powerDatabase(): Database {
 
 export function powerCatalog(): Catalog {
   const db = powerDatabase();
-  return buildCatalog(db, buildRelationGraph(db));
+  return buildCatalog(db, buildRelationGraph(db, fixtureProtocols));
 }
 
 export function powerIndex(): CatalogIndex {
   return indexCatalog(powerCatalog());
 }
+
+/** The protocols the fixture pixels name */
+export const fixtureProtocols: BaseEntry[] = [
+  entry('ws2811', { name: 'WS2811', aliases: ['WS281x'], signal: 'single-wire' }),
+  entry('apa102', { name: 'APA102', signal: 'clocked' }),
+  entry('hd108', { name: 'HD108', signal: 'clocked' }),
+];
 
 export function fixtureDatabase(): Database {
   return new Map([
@@ -631,7 +638,7 @@ export function fixtureDatabase(): Database {
 
 export function fixtureCatalog(): Catalog {
   const db = fixtureDatabase();
-  return buildCatalog(db, buildRelationGraph(db));
+  return buildCatalog(db, buildRelationGraph(db, fixtureProtocols));
 }
 
 export function fixtureIndex(): CatalogIndex {

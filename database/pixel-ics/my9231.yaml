@@ -11,7 +11,8 @@ color:
   pwm_frequency: 2kHz
   pwm_frequency_notes: 'Uses "adaptive pulse density modulation": 2kHz is the maximum at 16 bits, 512kHz at 8 bits'
 data:
-  type: MY9231
+  protocol: my9231
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 20MHz
@@ -46,7 +47,7 @@ sources:
     url: http://www.my-semi.com/content/products/product_mean.aspx?id=5
     retrieved: '2026-11-18'
     notes: "listed in MY-Semi's LED Lighting product catalog"
-  data.type:
+  data.protocol:
     url: http://www.my-semi.com/file/MY9231_BF_0.91.pdf
     retrieved: '2026-11-18'
     notes: MY-Semi MY9231 brief datasheet Ver. 0.91

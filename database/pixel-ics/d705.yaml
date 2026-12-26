@@ -7,7 +7,8 @@ aliases:
 color:
   channel_bits: 5
 data:
-  type: LPD6803
+  protocol: lpd6803
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 15MHz
@@ -60,10 +61,6 @@ sources:
     url: https://web.archive.org/web/20120312160731/http://www.leds.ru/pdf/D705_en.pdf
     retrieved: '2026-11-18'
     notes: "'D705 is available in D705A and D705G. Generally speaking, D705A is used for ads; D705G with the function of Gamma Correction ... the grade-color of D705G will be up to 256 when the serial input clock frequency is not less than 1MHZ'. Order codes D705AD14, D705AS14, D705AMS10, D705AQF16, D705ADF10."
-  data.type:
-    url: https://web.archive.org/web/20120312160731/http://www.leds.ru/pdf/D705_en.pdf
-    retrieved: '2026-11-18'
-    notes: "'Communication protocol and timing': 32 bits of 0 as the start frame, then per chip one start bit '1' and three 5-bit RGB gray values, MSB first on the rising edge of Cin; a further clock pulse per chip makes the new data take effect. That is the LPD6803 frame."
   data.bitrate:
     url: https://web.archive.org/web/20120312160731/http://www.leds.ru/pdf/D705_en.pdf
     retrieved: '2026-11-18'
@@ -76,6 +73,10 @@ sources:
     url: https://web.archive.org/web/20120312160731/http://www.leds.ru/pdf/D705_en.pdf
     retrieved: '2026-11-18'
     notes: "'available in SOP14、DIP14、QFN3.3X3.3-16L、DFN3.3X3.3-10L、MSOP10 package and DIE of COB package'"
+  data.protocol:
+    url: https://web.archive.org/web/20120312160731/http://www.leds.ru/pdf/D705_en.pdf
+    retrieved: '2026-11-18'
+    notes: "'Communication protocol and timing': 32 bits of 0 as the start frame, then per chip one start bit '1' and three 5-bit RGB gray values, MSB first on the rising edge of Cin; a further clock pulse per chip makes the new data take effect. That is the LPD6803 frame."
 technical_notes:
   - Built-in 1.2 MHz ring oscillator keeps the outputs modulating (free-run) without a running clock, so a static image holds
   - 'MODE pin: high (default) for constant-current outputs, low to drive external transistors in constant-voltage mode'

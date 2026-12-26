@@ -7,7 +7,9 @@ aliases:
 color:
   channel_bits: 8
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Contains the INK1003
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -44,10 +46,6 @@ related:
       retrieved: '2026-11-18'
       notes: "Description: 'integrates high quality LED chips and INK1003 single-wire cascadable LED driver IC in a small SMD5050 LED package'"
 sources:
-  data.type:
-    url: https://pixelcontroller.com/store/PixelTypes.html
-    retrieved: '2026-11-18'
-    notes: "Falcon's pixel-type table lists INK1002 and INK1003 as alternatives of its WS2811 type. Datasheet: 'AUTO-ZERO' code, 24-bit packets, 800 kHz, about 150 ns forwarding delay."
   data.pixel_size_bits:
     url: https://embdev.net/attachment/199047/INK1002_RGB_LED__GEINK1002RGB_.pdf
     retrieved: '2026-11-18'
@@ -60,6 +58,10 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/ink1003
     retrieved: '2026-11-18'
     notes: "'It can also be integrated into a 5050 package with built-in LEDs in its INK1002B variant, but with the same protocol'. GEINK1002RGB is the datasheet's part code."
+  data.protocol:
+    url: https://embdev.net/attachment/199047/INK1002_RGB_LED__GEINK1002RGB_.pdf
+    retrieved: '2026-11-20'
+    notes: 'INK1002 datasheet, page 1: 24-bit data packets at 800 kHz. The INK1003 inside it prints T0H 0.25 us and T1H 1.0 us'
 technical_notes:
   - 'Pins: NC, VLED, GND, SDO, SDI, VCC'
   - 'Datasheet claims up to 2048 cascaded lamps without distortion, then says the cascade length is limited only by the data rate'

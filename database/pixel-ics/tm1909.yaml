@@ -7,6 +7,11 @@ color:
   pwm_frequency: 1kHz
   pwm_frequency_notes: PWM period 1 ms typical (0.8-1.2 ms); the feature list promises a scan frequency of at least 900 Hz
 data:
+  protocol:
+    - tm1913
+    - tm1913-400k
+  protocol_basis: datasheet
+  protocol_notes: Three RGB pixels per chip; the SET pin selects 400 kbit/s
   clocked: false
   channels: 9
   bitrate: 800kHz
@@ -98,6 +103,10 @@ sources:
     - url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
       retrieved: '2026-12-10'
       notes: "Titan's current single-line series list (two pages, 17 parts) has the 12-channel TM1912 but no TM1909, and the site's product search for TM1909 returns nothing"
+  data.protocol:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "'数据发送速率可为400Kbps或800Kbps两种模式'; pin table SET '接VDD：低速模式；悬空：高速模式'; 开关特性 Fosc1 400 KHz, Fosc2 800 KHz; high-speed timing T0L 240 / 300 / 360 ns, T1L 800 / 900 / 1000 ns, period 1.25 us; low-speed T0L 500 / 700 / 900 ns, T1L 1600 / 1800 / 2000 ns, period 2.5 us; Reset high at least 150 us in both"
 technical_notes:
   - 'The outputs are PWM switches (on-resistance 13-14 ohm), so series resistors set the LED current; the only current figure in the datasheet is the absolute maximum, 60 mA per output'
   - 'Idle-high single-wire code: the line rests high, the 0 and 1 codes differ in their low time (300 ns and 900 ns in a 1.25 us bit at high speed) and Reset is a high level of at least 150 us'

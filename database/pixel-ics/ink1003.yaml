@@ -6,7 +6,9 @@ color:
   pwm_frequency: ~312Hz
   pwm_frequency_notes: "Datasheet: 'The period of output signal is 3.2mS'; Advatek lists 400Hz"
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order
   clocked: false
   channels: 3
   bitrate: 800kHz
@@ -44,10 +46,6 @@ sources:
     url: https://embdev.net/attachment/199047/INK1002_RGB_LED__GEINK1002RGB_.pdf
     retrieved: '2026-11-18'
     notes: "Greeled INK1002 (GEINK1002RGB) datasheet: 'INK1003 and RGB LED chips are packaged in a single 5050 LED package'; Advatek: 'integrated into a 5050 package with built-in LEDs in its INK1002B variant, but with the same protocol'"
-  data.type:
-    url: https://monitor.espec.ws/download.php?id=205360
-    retrieved: '2026-11-18'
-    notes: 'One-line return-to-zero code, 24 bits per chip, R then G then B, MSB first; T0H 0.25us, T1H 1.0us, T0L 1.0us, T1L 0.25us (+/-75ns); RESET is a low signal of more than 24us'
   data.backup_line:
     url: https://www.advateklighting.com/pixel-protocols/ink1003
     retrieved: '2026-11-18'
@@ -64,6 +62,10 @@ sources:
     url: https://monitor.espec.ws/download.php?id=205360
     retrieved: '2026-11-18'
     notes: ISTB 1000uA typical, 1600uA maximum
+  data.protocol:
+    url: https://monitor.espec.ws/download.php?id=205360
+    retrieved: '2026-11-18'
+    notes: One-line return-to-zero code, 24 bits per chip, R then G then B, MSB first; T0H 0.25us, T1H 1.0us, T0L 1.0us, T1L 0.25us (+/-75ns); RESET is a low signal of more than 24us
 technical_notes:
   - POL pin (pin 7) inverts the outputs so the chip can drive external transistors or constant-current drivers for high-power LEDs
   - "'When 800KHz, it can achieve 1024Pixels cascade connection'"

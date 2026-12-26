@@ -5,7 +5,8 @@ notes: Single-wire 3-channel 12-bit S-PWM driver for small LED clusters, with a 
 color:
   channel_bits: 12
 data:
-  type: MBI6120
+  protocol: mbi6120
+  protocol_basis: datasheet
   clocked: false
   channels: 3
   bitrate: 1MHz
@@ -43,10 +44,6 @@ sources:
     url: https://www.neumueller.com/datenblatt/macroblock/MBI6120%20Datenblatt%20-%20Datasheet.pdf
     retrieved: '2026-11-18'
     notes: "'©Macroblock, Inc. 2012', 'Single-wire 3-Channel Constant Current Sink Driver for Small LED Clusters'"
-  data.type:
-    url: https://www.neumueller.com/datenblatt/macroblock/MBI6120%20Datenblatt%20-%20Datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: "New label: Macroblock's own one-wire protocol ('a unique protocol (patent pending)'). RZ bits sampled between rising edges; SDI low for more than 750 us, then a 36-bit header (12 ones for data-rate detection, 4-bit gray-scale clock select, 8-bit command 0x00 gray scale or 0x55 software reset, 12-bit cascade count), then each IC's 3 x 12-bit data plus a gap symbol, last IC first."
   data.pixel_size_bits:
     url: https://www.neumueller.com/datenblatt/macroblock/MBI6120%20Datenblatt%20-%20Datasheet.pdf
     retrieved: '2026-11-18'
@@ -67,6 +64,10 @@ sources:
     url: https://www.neumueller.com/datenblatt/macroblock/MBI6120%20Datenblatt%20-%20Datasheet.pdf
     retrieved: '2026-11-18'
     notes: "Ordering information: 'MBI6120GD SOP8L-150-1.27', with a thermal pad"
+  data.protocol:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6120%20Datenblatt%20-%20Datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: Macroblock's own one-wire protocol ('a unique protocol (patent pending)'). RZ bits sampled between rising edges; SDI low for more than 750 us, then a 36-bit header (12 ones for data-rate detection, 4-bit gray-scale clock select, 8-bit command 0x00 gray scale or 0x55 software reset, 12-bit cascade count), then each IC's 3 x 12-bit data plus a gap symbol, last IC first.
 technical_notes:
   - S-PWM splits each 12-bit PWM cycle into 16 segments of 256 gray scale clocks; the clock is 5.2MHz (default), 2.6, 1.3 or 0.65MHz, chosen in each packet header
   - Not on Macroblock's current RGB lighting product list (MBI6023, MBI6024, MBI6030, MBI6033, MBI6034 at https://www.mblock.com.tw/en/Driver_ICs/LED_Driver_ICs/2?sub, 2026-11-18)

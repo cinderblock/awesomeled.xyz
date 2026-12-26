@@ -20,7 +20,9 @@ color:
     scope: global
   pwm_frequency: 27kHz
 data:
-  type: APA102
+  protocol: apa102
+  protocol_basis: datasheet
+  protocol_notes: Rated for a 40MHz clock
   clocked: true
   bitrate: 40MHz
   pixel_size_bits: 32
@@ -111,10 +113,6 @@ sources:
     url: http://newstar-ledstrip.com/products.asp?sid=195&tid=274
     retrieved: '2026-11-18'
     notes: Newstar's Pixel LED Chip catalog lists NS107S HD107S in 2020, 3535 and 5050.
-  data.type:
-    url: https://web.archive.org/web/20220216171018/https://www.rose-lighting.com/wp-content/uploads/sites/53/2019/10/0000155-1.pdf
-    retrieved: '2026-11-18'
-    notes: Rose Lighting HD107S specification V1.0.1 (March 18, 2019); the YAML's datasheet URL (site now returns 522; Wayback capture). 'Operating Characteristic' section + frame diagram 111 | Global | BLUE | GREEN | RED.
   status:
     url: https://www.rose-lighting.com/products/fastest-digital-addressable-rgb-5050led-chip-hd107s/
     retrieved: '2026-11-18'
@@ -137,6 +135,10 @@ sources:
     - url: https://web.archive.org/web/20210924031804/https://www.deskontrol.net/en/art-net-led-controller/362-art-net-led-controller-deskontroller-lite-16-universes.html
       retrieved: '2026-12-11'
       notes: "NS107SA: Deskontrol's 'LED types supported' list has the line 'NS107(S)(SA) , NS108(E)', all Newstar part names. NS107S-SA is the only Newstar part with an SA suffix, so 'NS107SA' is that LED."
+  data.protocol:
+    url: https://web.archive.org/web/20220216171018/https://www.rose-lighting.com/wp-content/uploads/sites/53/2019/10/0000155-1.pdf
+    retrieved: '2026-11-18'
+    notes: Rose Lighting HD107S specification V1.0.1 (March 18, 2019); the original URL (site now returns 522; Wayback capture). 'Operating Characteristic' section + frame diagram 111 | Global | BLUE | GREEN | RED.
 technical_notes:
   - High-speed 40MHz data rate - faster than APA102's 30MHz
   - 27kHz PWM frequency for flicker-free video

@@ -12,7 +12,9 @@ color:
   pwm_frequency: 2kHz
   pwm_frequency_notes: 400Hz is an old PWM spec. Newer WS2812b (post 2018) use updated IC with 2.0kHz PWM rate same as WS2813
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order; the reset grew from 50µs to 280µs with V5 (2019)
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -89,10 +91,6 @@ sources:
     - url: https://cdn-shop.adafruit.com/datasheets/WS2812.pdf
       retrieved: '2026-12-10'
       notes: 'Original WS2812 sheet p3: low voltage output current IOL 18.5 mA typical'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C2761795.pdf
-    retrieved: '2026-11-18'
-    notes: WorldSemi WS2812B Ver. No. V5 (new version 2019-02-19), general description
   aliases:
     - url: https://web.archive.org/web/20180101003828/http://www.world-semi.com:80/Certifications/details-115-4.html
       retrieved: '2026-11-18'
@@ -135,6 +133,10 @@ sources:
     - url: https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf
       retrieved: '2026-12-11'
       notes: "WS2812-2020: WorldSemi datasheet headed 'WS2812B-2020' (V1.3; 'New-Official release' 20180808; Adafruit's copy): '12mA operating current per channel', 'Control circuit and RGB chip are integrated in a package of 2020 components', 'All external electronic components including capacitors are not required'"
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C2761795.pdf
+    retrieved: '2026-11-18'
+    notes: WorldSemi WS2812B Ver. No. V5 (new version 2019-02-19), general description
 spec_update_year: 2018
 technical_notes:
   - PWM frequency updated from 400Hz to 2.0kHz in 2018 silicon revision

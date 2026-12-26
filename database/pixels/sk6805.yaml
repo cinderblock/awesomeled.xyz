@@ -6,7 +6,9 @@ color:
   order: GRB
   channel_bits: 8
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -68,10 +70,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C2890035.html
     retrieved: '2026-11-18'
     notes: 'SK6805-EC15 listed, 37210 in stock'
-  data.type:
-    url: https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: Opsco SK6805-2427 specification Rev. No. 01 (2016-08-08), product overview; 800 Kbps, TH+TL=1.25us+-600ns.
   variants:
     - url: https://datasheet.lcsc.com/datasheet/pdf/0f4b58ac8908ccf8037b2d7ca0ec1e91.pdf
       retrieved: '2026-12-11'
@@ -82,6 +80,10 @@ sources:
     - url: https://www.opscoled.com/en/product/details.html?id=26
       retrieved: '2026-12-11'
       notes: "SK6805-EC15: Opsco product page (CHIP Series): 'Within built SK6812 IC 1515RGB SMD LED, achieve single pixel control'"
+  data.protocol:
+    url: https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: Opsco SK6805-2427 specification Rev. No. 01 (2016-08-08), product overview; 800 Kbps, TH+TL=1.25us+-600ns.
 technical_notes:
   - 24-bit color (8 bits per channel) over a single-wire unipolar RZ protocol
   - NeoPixel-compatible; sold by Adafruit as nano (2427) and other micro packages

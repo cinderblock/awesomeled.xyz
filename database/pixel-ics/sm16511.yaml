@@ -5,19 +5,16 @@ color:
   pwm_frequency: 3.3kHz
   pwm_frequency_notes: Configurable to 800Hz
 data:
+  protocol: dmx512
+  protocol_basis: claim
   clocked: false
   channels: 3
-  type: DMX512P
 other_links:
   - https://www.advateklighting.com/pixel-protocols/dmx512
 physical:
   packages:
     - SOP-8
 sources:
-  data.type:
-    url: https://www.advateklighting.com/pixel-protocols/sm16511
-    retrieved: '2026-11-18'
-    notes: Advatek Lighting pixel-protocol page
   data.channels:
     url: https://www.chinaasic.com/chipDetails/detail_141.html
     retrieved: '2026-11-18'
@@ -26,3 +23,7 @@ sources:
     url: https://www.chinaasic.com/chipDetails/detail_141.html
     retrieved: '2026-11-18'
     notes: 封装形式：SOP8
+  data.protocol:
+    url: https://www.advateklighting.com/pixel-protocols/sm16511
+    retrieved: '2026-11-18'
+    notes: Advatek Lighting pixel-protocol page

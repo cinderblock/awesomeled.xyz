@@ -9,11 +9,13 @@ color:
   channel_bits: 8
   pwm_frequency: 8kHz
 data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Backup input; its datasheet is a renamed GS8208 one
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
   backup_line: true
-  type: WS2811/12
 datasheet:
   url: http://addressable-led.com/UploadFile/upi/file/20190318/LC8808-LED.pdf
   version: Rev 01
@@ -49,10 +51,6 @@ related:
       url: https://www.addressable-led.com/Products/DC12V-Pixel-LED-LC8808.html
       retrieved: '2026-11-18'
 sources:
-  data.type:
-    url: http://addressable-led.com/UploadFile/upi/file/20190318/LC8808-LED.pdf
-    retrieved: '2026-11-18'
-    notes: "Shenzhen LED Color 'LC8808B LED SERIES' specification (the YAML's datasheet). Same e-RZ text as GS8208: 800 kHz, 1:3 duty, 8 bits x 3, dual SDI/SDI2. New value (YAML had none)."
   aliases:
     url: https://www.addressable-led.com/Products/DC12V-Pixel-LED-LC8808.html
     retrieved: '2026-11-18'
@@ -69,3 +67,7 @@ sources:
     url: http://addressable-led.com/UploadFile/upi/file/20190318/LC8808-LED.pdf
     retrieved: '2026-11-18'
     notes: It is RGB LED series structure. Power supply voltage is 12V, and the LED constant current is 18mA.
+  data.protocol:
+    url: http://addressable-led.com/UploadFile/upi/file/20190318/LC8808-LED.pdf
+    retrieved: '2026-11-18'
+    notes: "Shenzhen LED Color 'LC8808B LED SERIES' specification. Same e-RZ text as GS8208: 800 kHz, 1:3 duty, 8 bits x 3, dual SDI/SDI2."

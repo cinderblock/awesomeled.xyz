@@ -8,7 +8,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: 4chWS2811/12
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: RGBW order
   clocked: false
   channels: 4
   bitrate: 800kHz
@@ -79,10 +81,6 @@ sources:
     url: https://www.ledyilighting.com/wp-content/uploads/2025/02/SM16704PB-datasheet.pdf
     retrieved: '2026-11-18'
     notes: Order information, SM16704PB in SOP8
-  data.type:
-    url: https://www.ledyilighting.com/wp-content/uploads/2025/02/SM16704PB-datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: "SM16704PB datasheet IBIBZIV1.3, Data Communication Protocol: single-polarity RZ code, T0H 200-400ns (300 typ), T1H 800-1000ns (900 typ), code period at least 1.2us, reset (Trst) at least 200us; 'Trst+ First chip 32bits data + ... + The N chip 32bits data +Trst', high bit first. Same RZ protocol as the SM16703 with a fourth (W) byte; note the longer 200us reset."
   data.channels:
     url: https://www.chinaasic.com/websiteManage/product/20230523101647341.pdf
     retrieved: '2026-11-18'
@@ -121,6 +119,10 @@ sources:
     url: https://www.superlightingled.com/PDF/sm16704-datasheet-en.pdf
     retrieved: '2026-11-18'
     notes: Electrical characteristics, static current 1.2mA (VDD 4.5V, outputs off)
+  data.protocol:
+    url: https://www.ledyilighting.com/wp-content/uploads/2025/02/SM16704PB-datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: "SM16704PB datasheet IBIBZIV1.3, Data Communication Protocol: single-polarity RZ code, T0H 200-400ns (300 typ), T1H 800-1000ns (900 typ), code period at least 1.2us, reset (Trst) at least 200us; 'Trst+ First chip 32bits data + ... + The N chip 32bits data +Trst', high bit first. Same RZ protocol as the SM16703 with a fourth (W) byte; note the longer 200us reset."
 technical_notes:
   - Sunmoon currently lists two SOP-8 part numbers, SM16704PB and SM16704PK, with the same feature list.
   - Outputs stay off at power-on

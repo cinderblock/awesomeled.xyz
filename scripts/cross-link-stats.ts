@@ -21,7 +21,6 @@ import {
   NAME_FIELDS,
   EDGE_KINDS,
   INDEX_CATEGORIES,
-  normalizeName,
   type EdgeKind,
 } from '../app/lib/relations';
 
@@ -64,7 +63,10 @@ function pct(n: number, d: number): string {
 }
 
 const db = loadDatabase();
-const graph = buildRelationGraph(db);
+// Protocols are reference data the pixels point at, not a category of products
+const protocols = db.get('protocols') ?? [];
+db.delete('protocols');
+const graph = buildRelationGraph(db, protocols);
 
 // --- per category connectivity --------------------------------------------
 interface CategoryStats {
@@ -80,11 +82,12 @@ for (const [category, entries] of db) {
     const ref = `${category}/${e.id}`;
     const out = (graph.outgoing.get(ref)?.length ?? 0) > 0;
     const inc = (graph.incoming.get(ref)?.length ?? 0) > 0;
-    const family = graph.familyOf.get(ref);
-    const fam = family ? (graph.families.get(normalizeName(family))?.length ?? 0) > 1 : false;
+    const shared = (graph.protocolsOf.get(ref) ?? []).some(
+      (id) => (graph.protocolMembers.get(id)?.length ?? 0) > 1
+    );
     if (out) s.outgoing++;
     if (inc) s.incoming++;
-    if (out || inc || fam) s.linked++;
+    if (out || inc || shared) s.linked++;
   }
   perCategory.set(category, s);
 }
@@ -123,7 +126,7 @@ const perField: FieldStats[] = NAME_FIELDS.map((nf) => {
 const kindCounts = new Map<EdgeKind, number>();
 for (const e of graph.edges) kindCounts.set(e.kind, (kindCounts.get(e.kind) ?? 0) + 1);
 
-// --- protocol families --------------------------------------------------------
+// --- protocols ---------------------------------------------------------------
 let pixelEntries = 0;
 for (const c of INDEX_CATEGORIES.pixel) pixelEntries += db.get(c)?.length ?? 0;
 
@@ -149,7 +152,7 @@ if (process.argv.includes('--json')) {
         kinds: Object.fromEntries(kindCounts),
         categories: Object.fromEntries(perCategory),
         fields: perField,
-        families: { members: graph.familyOf.size, of: pixelEntries },
+        protocols: { count: protocols.length, members: graph.protocolsOf.size, of: pixelEntries },
         unresolved: Object.fromEntries([...unresolvedCounts].map(([k, v]) => [k, v.n])),
         dangling: graph.dangling.length,
       },
@@ -162,7 +165,7 @@ if (process.argv.includes('--json')) {
 
 const lines: string[] = [];
 lines.push(
-  `**${graph.edges.length} links**; ${totalLinked}/${totalEntries} entries (${pct(totalLinked, totalEntries)}) have at least one link (either direction, or a shared protocol family).`,
+  `**${graph.edges.length} links**; ${totalLinked}/${totalEntries} entries (${pct(totalLinked, totalEntries)}) have at least one link (either direction, or a shared protocol).`,
   ''
 );
 
@@ -192,7 +195,7 @@ for (const kind of Object.keys(EDGE_KINDS) as EdgeKind[]) {
 lines.push('');
 
 lines.push(
-  `Protocol family (\`data.type\`) recorded on ${graph.familyOf.size}/${pixelEntries} pixels + pixel ICs (${pct(graph.familyOf.size, pixelEntries)}), in ${graph.families.size} families.`,
+  `Protocol (\`data.protocol\`) recorded on ${graph.protocolsOf.size}/${pixelEntries} pixels + pixel ICs (${pct(graph.protocolsOf.size, pixelEntries)}), in ${protocols.length} protocols.`,
   ''
 );
 

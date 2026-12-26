@@ -12,7 +12,9 @@ color:
   channel_bits: 8
   pwm_frequency: 800Hz
 data:
-  type: WS2811/12
+  protocol: apa106
+  protocol_basis: datasheet
+  protocol_notes: RGB order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -60,10 +62,6 @@ related:
       url: https://web.archive.org/web/20220130150056/https://content.instructables.com/ORIG/FW0/YN1X/IHDUL683/FW0YN1XIHDUL683.pdf
       retrieved: '2026-11-18'
 sources:
-  data.type:
-    url: https://web.archive.org/web/20220130150056/https://content.instructables.com/ORIG/FW0/YN1X/IHDUL683/FW0YN1XIHDUL683.pdf
-    retrieved: '2026-11-18'
-    notes: The YAML's datasheet
   aliases:
     - url: https://web.archive.org/web/20220130150056/https://content.instructables.com/ORIG/FW0/YN1X/IHDUL683/FW0YN1XIHDUL683.pdf
       retrieved: '2026-11-18'
@@ -78,3 +76,7 @@ sources:
     url: https://www.aliexpress.us/item/2251832603710986.html
     retrieved: '2026-11-18'
     notes: PL9823 F5/F8 listed in 50-1000 pc lots, 11000+ in stock; several other sellers
+  data.protocol:
+    url: https://web.archive.org/web/20220130150056/https://content.instructables.com/ORIG/FW0/YN1X/IHDUL683/FW0YN1XIHDUL683.pdf
+    retrieved: '2026-11-18'
+    notes: PL9823 datasheet

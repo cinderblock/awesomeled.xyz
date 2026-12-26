@@ -126,7 +126,7 @@ describe('pixel options', () => {
   test('records protocol facts used by the checks', () => {
     const clk = must(index.pixels, 'clk5');
     expect(clk.clocked).toBe(true);
-    expect(clk.family).toBe('APA102');
+    expect(clk.protocols).toEqual([{ id: 'apa102', name: 'APA102' }]);
     expect(clk.bitrateHz).toBe(30e6);
     expect(clk.bitsPerPixel).toBe(32);
     expect(clk.maxPerString).toBe(250);
@@ -237,7 +237,7 @@ describe('controller options', () => {
     const c = must(index.controllers, 'async4');
     expect(c.listedProtocols).toEqual(['RGB5', 'IC-Twelve']);
     expect(c.drives).toEqual(['rgb5', 'ic-ic12']);
-    expect(c.driveFamilies).toEqual(['ws281112']);
+    expect(c.driveProtocols).toEqual(['ws2811']);
     expect(must(index.controllers, 'big16').drives).toEqual([]);
   });
 

@@ -6,7 +6,8 @@ color:
   pwm_frequency: 400Hz
   pwm_frequency_notes: "Datasheet: free-run refresh 'more than 400Hz'"
 data:
-  type: LPD1886
+  protocol: lpd1886
+  protocol_basis: datasheet
   clocked: false
   channels: 3
   bitrate: 1.6MHz
@@ -34,10 +35,6 @@ physical:
     - DIP-8
     - SOP-8
 sources:
-  data.type:
-    url: https://www.dmx4all.de/download/manuals_english/datasheet_lpd1886_english.pdf
-    retrieved: '2026-11-18'
-    notes: 'New label: single-wire RZ, 36 bits per chip (3 x 12-bit, each sent 4 + 8 bits, high first), recommended T0H 200 / T1H 600 ns, reset over 24 us. No existing family matches.'
   data.channels:
     url: https://www.dmx4all.de/download/manuals_english/datasheet_lpd1886_english.pdf
     retrieved: '2026-11-18'
@@ -54,6 +51,10 @@ sources:
     url: https://www.dmx4all.de/download/manuals_english/datasheet_lpd1886_english.pdf
     retrieved: '2026-11-18'
     notes: "Every page is branded 'Insomnia Lighting LPD1886 IC Datasheet', www.insomnialighting.com; no other maker is named"
+  data.protocol:
+    url: https://www.dmx4all.de/download/manuals_english/datasheet_lpd1886_english.pdf
+    retrieved: '2026-11-18'
+    notes: Single-wire RZ, 36 bits per chip (3 x 12-bit, each sent 4 + 8 bits, high first), recommended T0H 200 / T1H 600 ns, reset over 24 us.
 technical_notes:
   - 'GM pin floating: 256 levels (8-bit); tied low: 4096 levels (12-bit)'
   - Each frame latches automatically 10 us after the last bit; a low of more than 24 us marks the start of a new frame

@@ -15,7 +15,8 @@ color:
   pwm_frequency: 9kHz
   pwm_frequency_notes: Unverified. The datasheet gives only its oscillator, 800-1200 kHz, which at 8-bit PWM means about 3.1-4.7 kHz, as on the SK9822 (measured at 4.7 kHz); no source found for 9 kHz
 data:
-  type: APA102
+  protocol: apa102
+  protocol_basis: datasheet
   clocked: true
   bitrate: 30MHz
   pixel_size_bits: 32
@@ -63,10 +64,6 @@ sources:
     url: https://www.newstarleds.com/APA107-HD107-NS107-digital-LED-Chip-with-clock-wire-replace-APA102-SK9822-p6304060.html
     retrieved: '2026-12-11'
     notes: "Newstar's own listing of this LED is titled 'APA107 HD107 NS107 digital LED Chip with clock wire replace APA102 SK9822' (Product Name 'APA107', 'the upgrade type of APA102 with 9khz fresh rate'); its 27 kHz successor is listed the same way as 'HD107S NS107S'. Archived at https://web.archive.org/web/20260509131719/https://www.newstarleds.com/APA107-HD107-NS107-digital-LED-Chip-with-clock-wire-replace-APA102-SK9822-p6304060.html"
-  data.type:
-    url: https://web.archive.org/web/20220216185116/http://www.newstar-ledstrip.com/product/20180820112602493.pdf
-    retrieved: '2026-11-18'
-    notes: "Newstar APA107 SPECIFICATION Rev. No. 01 (linked from the YAML's Newstar product page). Page 5 'cascading data structure' diagram: 0*32 start frame, LED frame 111 + Global + BLUE + GREEN + RED, 1*32 end frame."
   status:
     url: http://newstar-ledstrip.com/productshow816.html
     retrieved: '2026-11-18'
@@ -75,3 +72,7 @@ sources:
     url: http://www.newstar-ledstrip.com/product/20180820112602493.pdf
     retrieved: '2026-11-18'
     notes: 5.5x5.0x1.6mm Top SMD Type 0.2Watt Power
+  data.protocol:
+    url: https://web.archive.org/web/20220216185116/http://www.newstar-ledstrip.com/product/20180820112602493.pdf
+    retrieved: '2026-11-18'
+    notes: "Newstar APA107 SPECIFICATION Rev. No. 01 (linked from the Newstar product page). Page 5 'cascading data structure' diagram: 0*32 start frame, LED frame 111 + Global + BLUE + GREEN + RED, 1*32 end frame."

@@ -8,6 +8,8 @@ color:
   pwm_frequency: 4kHz
   pwm_frequency_notes: Unchanged when the PWM pin selects reversed output polarity
 data:
+  protocol: dmx512-d
+  protocol_basis: claim
   clocked: false
   channels: 4
   bitrate: 750kHz
@@ -76,6 +78,10 @@ sources:
     url: http://szucs.cn/page165?article_id=17
     retrieved: '2026-12-10'
     notes: "Maker application note, 管脚图: '1. UCS512D SOP16', 'UCS512D-H ESOP16'. The maker's product table (http://szucs.cn/page151) gives 'SOP16/ESOP16' for 'UCS512D/DH'."
+  data.protocol:
+    url: https://cn.made-in-china.com/gongying/szucs1-PXsQRtDMhLVq.html
+    retrieved: '2026-12-10'
+    notes: "'控制方式：差分并联，最大支持4096个通道'; '内置485模块': asynchronous DMX512 on an RS-485 A/B pair, no clock"
 technical_notes:
   - 'Addressing: up to 4096 channels; the address is written over the A/B lines, so the programmer does not connect to the address line'
   - 'Field modes 1, 2 or 4 (the listing text also says 1/2/3/4-channel output)'

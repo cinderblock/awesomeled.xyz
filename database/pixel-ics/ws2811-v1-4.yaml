@@ -4,9 +4,11 @@ color:
   channel_bits: 8
   pwm_frequency: 2kHz
 data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order
   clocked: false
   channels: 3
-  type: WS2811/12
 datasheet:
   url: https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf # Worldsemi; pages labelled V1.4, revision history to V1.5 (2019)
   version: V1.5
@@ -26,7 +28,7 @@ related:
   - type: variant
     ref: pixel-ics/ws2811
 sources:
-  data.type:
+  data.protocol:
     url: https://www.lcsc.com/datasheet/C114581.pdf
     retrieved: '2026-11-18'
     notes: "WorldSemi WS2811 datasheet V2.2 (LCSC C114581), 开关特性 table + revision log: 'V1.4' is the 2018-09-10 datasheet revision that changed T1L and the logic-input spec."

@@ -11,7 +11,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -90,10 +92,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C5378720.html
     retrieved: '2026-11-18'
     notes: 'OPSCO SK6812 listed, 15300 in stock'
-  data.type:
-    url: https://www.lcsc.com/datasheet/C5378720.pdf
-    retrieved: '2026-11-18'
-    notes: "The YAML's datasheet: Opsco SK6812-012 specification Rev."
   color.pwm_frequency:
     url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
     retrieved: 2026-11-18
@@ -132,6 +130,10 @@ sources:
     - url: https://www.normandled.com/upload/202005/SK6812RGBP8%20LED%20Datasheet.pdf
       retrieved: '2026-12-11'
       notes: "SK6812RGBP8: SPC / SK6812RGBP8 Rev. No. 04 (2019-01-18), Normand's edition: 'SK6812RGBP8 is a smart LED control circuit and light emitting circuit in one controlled LED source, which has the shape of a 5050 LED chip'; product naming 'SK 6812RGB P8': 'Refers to the 68 series IC 12MA current version', 'P8: 8 BIN pins'; pins VSS, DOUT, DIN, VDD, OUTG, OUTR, OUTB, NC; 24 bits G7...B0. LCSC C7423115 carries Opsco's own SK6812RGBP8-003 sheet (https://datasheet.lcsc.com/datasheet/pdf/7bedb3da9656aebc58131bacc96dc544.pdf)"
+  data.protocol:
+    url: https://www.lcsc.com/datasheet/C5378720.pdf
+    retrieved: '2026-11-18'
+    notes: Opsco SK6812-012 specification Rev.
 variants:
   - name: SKC6812RV
     differences: "Opsco's 2020 revision of the 5050 RGB SK6812 (5.0x4.8x1.6mm): 4kHz PWM, 0.25mA quiescent current, reset 200µs"

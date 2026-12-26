@@ -9,7 +9,9 @@ color:
   pwm_frequency: 2kHz
   pwm_frequency_notes: 2kHz according to datasheet
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order; backup input
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -76,10 +78,6 @@ sources:
     url: https://www.lcsc.com/product-detail/C114592.html
     retrieved: '2026-11-18'
     notes: 'Worldsemi WS2813B-B listed, 79420 in stock'
-  data.type:
-    url: https://web.archive.org/web/20220216172054/http://newstar-ledstrip.com/product/20171208112004735.pdf
-    retrieved: '2026-11-18'
-    notes: "The YAML's datasheet: WorldSemi WS2813 sheet hosted by Newstar (Wayback)."
   variants:
     - url: https://signliteled.com/wp-content/uploads/2024/08/WS2813-Datasheet.pdf
       retrieved: '2026-12-11'
@@ -90,6 +88,10 @@ sources:
     - url: https://www.world-semi.com/products-rgbic-led.html
       retrieved: '2026-12-11'
       notes: "WorldSemi's current catalog (page data in /assets/modules/lib/catalog/groupProducts.js), series 'WS2813 5V 8-Bit Single-Wire Self-Bypass Protocol RGBIC LED': WS2813A '3.3V-5.5V · 16mA ... Package options: 5050, 3535, 2121' (WS2813A-V7, WS2813A-MINI-V7, WS2813A-2121-V7); WS2813B '3.3V-5.5V · 16mA ... 6-pin RGBIC LED, Package options: 5050, 3535, 2121, 2020'; WS2813C '3.3V-5.5V · 5mA ... Package options: 5050, 3535, 2121, 2020'; then WS2813E. No WS2813D"
+  data.protocol:
+    url: https://web.archive.org/web/20220216172054/http://newstar-ledstrip.com/product/20171208112004735.pdf
+    retrieved: '2026-11-18'
+    notes: WorldSemi WS2813 sheet hosted by Newstar (Wayback).
 spec_update_year: 2018
 technical_notes:
   - Backup/failover data line allows signal to continue if a pixel fails

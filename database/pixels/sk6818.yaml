@@ -4,10 +4,12 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: GRBW order
   clocked: false
   bitrate: 800kHz
   backup_line: false
-  type: 4chWS2811/12
 datasheet:
   url: https://asset.conrad.com/media10/add/160267/c1/-/en/001575814DS01/datasheet-1575814-thomsen-strip-5m-300-rgbw-ip68-led-pasik-entrieda-a-a-e-zastrcky-zasuvka-5-v-5-m-rgbw.pdf
   language: en
@@ -27,7 +29,7 @@ physical:
     - '5050'
   pin_count: 4
 sources:
-  data.type:
-    url: https://www.enttec.com/pixel-protocols/SK6818
-    retrieved: '2026-11-18'
-    notes: 'Controller vendor page (ENTTEC), not the maker. Advatek agrees: RGBW, Data-Only, 8 bits, 800 kbps, no redundant line (https://www.advateklighting.com/pixel-protocols/sk6818). New value (YAML had none).'
+  data.protocol:
+    url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
+    retrieved: '2026-11-20'
+    notes: 'SK6818 provisional specification (Normand), page 9: 32-bit data structure G7..G0 R7..R0 B7..B0 W7..W0; page 8: T0H 0.2 / 0.3 / 0.4 us, T1H 0.7 / 0.9 / 1.0 us, reset over 200 us'

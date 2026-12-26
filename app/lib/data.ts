@@ -5,8 +5,9 @@ import { fileURLToPath } from 'url';
 import { parse } from 'yaml';
 import type { BaseEntry, Category } from './types';
 import { CATEGORIES } from './types';
+import type { Protocol } from './protocols/types';
 import { parseQuantity } from './quantity';
-import { buildRelationGraph, type RelationGraph } from './relations';
+import { buildRelationGraph, type Database, type RelationGraph } from './relations';
 
 // Cache for git timestamps (file path -> Date)
 let gitTimestampCache: Map<string, Date> | null = null;
@@ -466,6 +467,19 @@ export function loadEntry(categoryId: string, entryId: string): BaseEntry | null
   }
 }
 
+/**
+ * Every pixel protocol (database/protocols): reference data that pixels and
+ * pixel ICs point at, not a product category, so it is not in CATEGORIES.
+ */
+export function loadProtocols(): Protocol[] {
+  return readCategory('protocols') as Protocol[];
+}
+
+/** Every category's entries, without cross-links: what the relation graph is built from */
+export function getDatabase(): Database {
+  return new Map(CATEGORIES.map((category) => [category.id, readCategory(category.id)]));
+}
+
 // The cross-category relationship graph (relations.ts), built from every
 // category at once, cached like the category data (for good in production
 // builds, briefly in dev).
@@ -473,14 +487,18 @@ let relationGraphCache: { at: number; version: number; graph: RelationGraph } | 
 
 export function getRelationGraph(): RelationGraph {
   if (relationGraphCache && isFresh(relationGraphCache.at)) return relationGraphCache.graph;
-  const db = new Map<string, BaseEntry[]>();
-  for (const category of CATEGORIES) db.set(category.id, readCategory(category.id));
+  const db = getDatabase();
+  const protocols = loadProtocols();
   // No category was parsed again, so the graph still describes these entries
   if (relationGraphCache && relationGraphCache.version === dataVersion) {
     relationGraphCache.at = Date.now();
     return relationGraphCache.graph;
   }
-  relationGraphCache = { at: Date.now(), version: dataVersion, graph: buildRelationGraph(db) };
+  relationGraphCache = {
+    at: Date.now(),
+    version: dataVersion,
+    graph: buildRelationGraph(db, protocols),
+  };
   return relationGraphCache.graph;
 }
 
@@ -523,6 +541,8 @@ export function getAllRoutes(): string[] {
   routes.push('/database.csv.zip', '/database.yaml.zip', '/search-index.json');
   // For search engines and link previews (routes/sitemap.ts, robots.ts, og.*.ts)
   routes.push('/sitemap.xml', '/robots.txt', '/og/site.jpg');
+
+  for (const protocol of loadProtocols()) routes.push(`/protocols/${protocol.id}`);
 
   for (const category of CATEGORIES) {
     // Add category page and its link-preview image

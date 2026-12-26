@@ -8,7 +8,8 @@ color:
   channel_bits: 5
   channel_bits_notes: 32 input levels per color; the UCS5903G maps them through gamma correction onto up to 256 output levels
 data:
-  type: LPD6803
+  protocol: lpd6803
+  protocol_basis: datasheet
   clocked: true
   channels: 3
   bitrate: 20MHz
@@ -50,10 +51,6 @@ sources:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
     retrieved: '2026-12-11'
     notes: "'可提供三路恒流驱动输出及32 级灰度调制输出'; 通讯协议和时序: '其格式包含起始位“1”和RGB 三组5 位的灰度值'; UCS5903G '可达256 级灰度'"
-  data.type:
-    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
-    retrieved: '2026-12-11'
-    notes: "通讯协议和时序 (figure: '32位起始帧数据', '第1点的16位灰度数据', '第2点的16位灰度数据'): '前32 位“0”为起始帧，后移入的数据为数据帧，起始帧和数据帧都是高位先移入，在CIN 上升沿时打入'; '距离输入最近的LED 灯是第一个数据帧，其格式包含起始位“1”和RGB 三组5 位的灰度值'; '在数据依次移入各点以后，再发对应点数的附加脉冲，新数据开始生效'. That is the LPD6803 frame."
   data.clocked:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
     retrieved: '2026-12-11'
@@ -94,6 +91,10 @@ sources:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
     retrieved: '2026-12-11'
     notes: "'电路采用DIP−14 和SOP−14 封装'"
+  data.protocol:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "通讯协议和时序 (figure: '32位起始帧数据', '第1点的16位灰度数据', '第2点的16位灰度数据'): '前32 位“0”为起始帧，后移入的数据为数据帧，起始帧和数据帧都是高位先移入，在CIN 上升沿时打入'; '距离输入最近的LED 灯是第一个数据帧，其格式包含起始位“1”和RGB 三组5 位的灰度值'; '在数据依次移入各点以后，再发对应点数的附加脉冲，新数据开始生效'. That is the LPD6803 frame."
 technical_notes:
   - 'Pins: DIN, CIN, DOUT, COUT, OUT1-OUT3 (red, blue, green) with one feedback pin each (FB1-FB3), MODE, VCC, VOUT (4.5V rail, 0.1 uF to ground) and GND; data and clock are regenerated for the next chip'
   - 'Frame: 32 zero bits, then 16 bits per point (start bit 1 + 5-bit R, G, B), MSB first on the rising clock edge; after the last point, one extra clock pulse per point makes the new data take effect'

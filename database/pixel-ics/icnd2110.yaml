@@ -5,6 +5,8 @@ color:
   channel_bits: 16
   pwm_frequency: 3.84kHz
 data:
+  protocol: icnd2110
+  protocol_basis: datasheet
   clocked: true
   backup_line: false
 electrical:
@@ -46,6 +48,10 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/icnd2110
     retrieved: '2026-11-18'
     notes: "'The control circuit comes in a QFN20 package' (ENTTEC: QFN20)"
+  data.protocol:
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-11-20'
+    notes: 'ICND2110 V1.1, page 8: a 128-bit start frame of ones, a 16-bit register, 96-bit data blocks with 16-bit blanks between them, and a 145-bit end frame of ones'
 technical_notes:
   - No maker datasheet found; all values are from Advatek's and ENTTEC's protocol pages, so the channel count and frame format are unknown
   - "Advatek: 'ICND2110 allows connection of three RGB LEDs per chip'"

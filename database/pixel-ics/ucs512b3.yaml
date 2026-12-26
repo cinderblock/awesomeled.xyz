@@ -7,7 +7,8 @@ color:
   pwm_frequency: 3kHz
   pwm_frequency_notes: "The maker's product table says 3.2kHz"
 data:
-  type: DMX512P
+  protocol: dmx512
+  protocol_basis: datasheet
   clocked: false
   channels: 3
   bitrate: 750kHz
@@ -73,13 +74,6 @@ sources:
     - url: http://szucs.cn/page159
       retrieved: '2026-12-11'
       notes: 'Maker product table: UCS512B3, 端口刷新率（KHZ） 3.2'
-  data.type:
-    - url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
-      retrieved: '2026-12-11'
-      notes: "'UCS512B3是DMX512单线并联协议LED驱动芯片'; '兼容并扩展DMX512(1990)信号协议'; '控制方式：单线并联，支持4096个通道'. The datasheet's protocol section gives the DMX512 frame on the single DAI line: reset signal 88 us min, 11-bit fields, the first field the 0 start code."
-    - url: https://www.advateklighting.com/pixel-protocols/dmx512
-      retrieved: '2026-12-11'
-      notes: "Advatek's single-wire DMX512 chip table lists UCS512B3 (RGB, 250 - 750 kbps); differential parts are on its separate DMX512-D page"
   data.channels:
     url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
     retrieved: '2026-12-11'
@@ -132,6 +126,13 @@ sources:
     - url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
       retrieved: '2026-12-11'
       notes: 'Listing parameter table: 型号 Ucs512b3, 规格 Sop8'
+  data.protocol:
+    - url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+      retrieved: '2026-12-11'
+      notes: "'UCS512B3是DMX512单线并联协议LED驱动芯片'; '兼容并扩展DMX512(1990)信号协议'; '控制方式：单线并联，支持4096个通道'. The datasheet's protocol section gives the DMX512 frame on the single DAI line: reset signal 88 us min, 11-bit fields, the first field the 0 start code."
+    - url: https://www.advateklighting.com/pixel-protocols/dmx512
+      retrieved: '2026-12-11'
+      notes: Advatek's single-wire DMX512 chip table lists UCS512B3 (RGB, 250 - 750 kbps); differential parts are on its separate DMX512-D page
 technical_notes:
   - 'Addressing: up to 4096 channels. Addresses are written in one pass along a separate PI/PO line chained from chip to chip (the maker gives 1024 chips per pass), so fixtures can be installed first and addressed afterwards; the address is stored twice in EEPROM'
   - 'Power-on self-test lights white; blue after an address has been written and verified. A new address takes effect without cycling power'

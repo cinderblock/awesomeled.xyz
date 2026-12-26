@@ -8,6 +8,8 @@ color:
   pwm_frequency: 4kHz
   pwm_frequency_notes: Unchanged when the SPWM pin reverses the output polarity
 data:
+  protocol: dmx512-d
+  protocol_basis: datasheet
   clocked: false
   channels: 4
   bitrate: 750kHz
@@ -99,6 +101,10 @@ sources:
     url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
     retrieved: '2026-12-11'
     notes: "'封装形式：SOP16'; 订购信息: SM18512P, SOP16"
+  data.protocol:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin 1 'B 差分信号输入-', pin 2 'A 差分信号输入+'; '差分并联信号传输': asynchronous DMX512 on an RS-485 pair, no clock"
 technical_notes:
   - 'Addressing: up to 4096 channels. The address is written over the A/B bus with an ADRI/ADRO enable line chained between chips, so the controller needs only A, B and ground to the first fixture'
   - 'Three automatic modes, one at a time: automatic addressing (every power-up renumbers the run from the first chip in a set step), automatic address finding and self-adaptation (a replaced fixture picks up its address, or address, parameters and current gain, by itself)'

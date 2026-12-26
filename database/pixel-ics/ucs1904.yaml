@@ -4,20 +4,22 @@ color:
   channel_bits: 8
   pwm_frequency: 1.5kHz
 data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; may latch after as little as 8µs of low
   clocked: false
   channels: 3
-  type: UCS1903
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ucs1904
 physical:
   packages:
     - SOP-8
 sources:
-  data.type:
-    url: http://szucs.cn/page148
-    retrieved: '2026-11-18'
-    notes: "Maker product table, Shenzhen Lianxinke Microelectronics (深圳联芯科微电子, www.szucs.cn), DMX512 forwarding-IC table: the maker's UCS512C0/UCS512EO forwarding chips output one single-wire 256-level format for both the '19 series' and '29 series'…"
   creator:
     url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
     retrieved: '2026-11-18'
     notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+  data.protocol:
+    url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
+    retrieved: '2026-11-20'
+    notes: 'UCS1904 datasheet, page 7: suggested controller timing of 0.4 us high for a 0 and 0.85 us for a 1 in a 1.25 us bit; page 6: a high time under 0.55 us is read as a 0, over 0.69 us as a 1; reset at least 24 us'

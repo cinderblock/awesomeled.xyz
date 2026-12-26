@@ -354,7 +354,7 @@ export const COLUMNS: Record<string, ColumnSpec[]> = {
       note: 'Standardized package list (0bb3346)',
     }),
     col('Pin Count', num, ['physical.pin_count']),
-    col('Data Type', text, ['data.type']),
+    col('Data Type', text, ['data.protocol']),
     col('Backup Data Line', bool, ['data.backup_line']),
     col('Max pixel per string', text, ['data.max_per_string', 'data.max_per_string_notes']),
     col('Release Year', num, ['release_year']),
@@ -394,7 +394,7 @@ export const COLUMNS: Record<string, ColumnSpec[]> = {
     col('Pin Count', packagePins, ['physical.packages'], {
       note: 'Pin counts now come from the package names (SOP8, QFN16, ...)',
     }),
-    col('Data Type', text, ['data.type']),
+    col('Data Type', text, ['data.protocol']),
     col('Backup Data Line', bool, ['data.backup_line']),
     col('Max pixel per string', text, ['data.max_per_string', 'data.max_per_string_notes']),
     col('Release Year', num, ['release_year']),

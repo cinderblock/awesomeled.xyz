@@ -7,7 +7,9 @@ color:
   channel_bits: 8
   pwm_frequency: 2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: claim
+  protocol_notes: Contains a WS2811
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -41,7 +43,7 @@ related:
       url: https://web.archive.org/web/20200920151054/http://www.world-semi.com/Certifications/details-121-4.html
       retrieved: '2026-11-18'
 sources:
-  data.type:
+  data.protocol:
     url: https://web.archive.org/web/20200920151054/http://www.world-semi.com/Certifications/details-121-4.html
     retrieved: '2026-11-18'
-    notes: "The YAML's datasheet link: WorldSemi WS2851 product page (Wayback). Speaks the WS2811 protocol because it contains a WS2811; Advatek lists 800 kbps, 8 bits, RGB (https://www.advateklighting.com/pixel-protocols/ws2851)."
+    notes: WorldSemi WS2851 product page (Wayback). Speaks the WS2811 protocol because it contains a WS2811; Advatek lists 800 kbps, 8 bits, RGB (https://www.advateklighting.com/pixel-protocols/ws2851).

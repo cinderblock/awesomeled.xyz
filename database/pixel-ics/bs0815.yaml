@@ -6,6 +6,8 @@ color:
   pwm_frequency: 550Hz
   pwm_frequency_notes: The datasheet calls it the picture refresh rate of the free-running PWM
 data:
+  protocol: bs0815
+  protocol_basis: datasheet
   clocked: false
   channels: 3
   bitrate: 1.1MHz
@@ -91,6 +93,10 @@ sources:
     url: https://www.nikom.biz/pdf/A404013.pdf
     retrieved: '2026-12-11'
     notes: "T-1000S manual ('2012 T-1000S Operating manual'), chip table: 'BS0815 ... T-1000-0815 ... 2048 pixels'. The other notes are from the datasheet pages cited above (page 8 protocol, page 3 pins, page 6 and 10 timing, page 9 and 11 application notes)."
+  data.protocol:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/929/8/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 8 '数据接口信号协议定义': '芯片采用曼彻斯特编码方案：0（0->1）,1(1->0)'; pins are SDI and SDO only (page 3), no clock pin"
 technical_notes:
   - 'No direct PDF of the datasheet was found; values are from the 13-page Chinese datasheet of 宁波市东利电子有限公司 as Alldatasheet shows it page by page (the maker site on its letterhead, www.led-dl.com, is gone)'
   - 'Manchester coding: a 0 is a low-to-high transition, a 1 is high-to-low. The timing diagram names a reset frame, an address frame, a data frame and a display frame; each chip takes 36 bits of RGB data (three 12-bit values)'

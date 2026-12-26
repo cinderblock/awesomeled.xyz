@@ -14,7 +14,8 @@ color:
     scope: global
   pwm_frequency: 1.2kHz
 data:
-  type: APA102
+  protocol: apa102
+  protocol_basis: datasheet
   clocked: true
   bitrate: 30MHz
   pixel_size_bits: 32
@@ -107,10 +108,6 @@ sources:
     url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
     retrieved: '2026-12-11'
     notes: "Cover: 'Shenzhen LED Color Co.,LTD', 'Product No. LC8822'; the older sheet is headed 'Shenzhen LED Color Opto Electronic Co.,ltd'"
-  data.type:
-    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
-    retrieved: '2026-12-11'
-    notes: "Section 9 'Data communication protocol description (the protocol uses a two-wire protocol)': Start Frame 32 bits of 0, then per LED a Data Frame of '111' (3 bits) + 'Brightness adjustment' (5 bits) + BLUE (8 bits) + GREEN (8 bits) + RED (8 bits), End Frame 32 bits of 1. Pins SDI / CKI in, SDO / CKO out"
   data.clocked:
     url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
     retrieved: '2026-12-11'
@@ -183,6 +180,10 @@ sources:
     - url: https://www.led-color.com/upload/202210/LC8822-2020-6%20EN.pdf
       retrieved: '2026-12-11'
       notes: 'Section 5 pin table: 1 VCC, 2 CKO, 3 SDO, 4 SDI, 5 CKI, 6 GND'
+  data.protocol:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 9 'Data communication protocol description (the protocol uses a two-wire protocol)': Start Frame 32 bits of 0, then per LED a Data Frame of '111' (3 bits) + 'Brightness adjustment' (5 bits) + BLUE (8 bits) + GREEN (8 bits) + RED (8 bits), End Frame 32 bits of 1. Pins SDI / CKI in, SDO / CKO out"
 technical_notes:
   - 'Frame format: a start frame of 32 zero bits, then 32 bits per LED (111, 5 bits of brightness, 8 bits each of blue, green and red, high bit first), then an end frame of 32 one bits'
   - "Clock high and low widths of more than 30 ns and a data setup time of more than 10 ns in the older sheet ('>30', '>10'); the A/20 table prints 30 and 10 in its Max column"

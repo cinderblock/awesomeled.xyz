@@ -4,6 +4,8 @@ notes: Single-wire RGB constant-current driver with Manchester-coded data, the 8
 color:
   channel_bits: 8
 data:
+  protocol: tls3008
+  protocol_basis: datasheet
   clocked: false
   channels: 3
   bitrate: 1MHz
@@ -83,6 +85,10 @@ sources:
     url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
     retrieved: '2026-12-11'
     notes: 'p6: ''a. 有效输入数据必须为曼彻斯特编码，信号从高到低跳变表示"1"，从低到高跳变表示"0"''; ''b. 在芯片上电后必须先发一次同步帧，以便芯片检测通讯的波特率。同步帧的格式为： 15’b111111111111111+4’b0001+11’b00000000000 ... 延时时间（us）大于：连接芯片数÷通讯波率(MHz)×30''; ''c. ... 复位帧格式为：15’b111111111111111+4’b0100''; ''f. 数据先发送MSB''; ''g. ... 节点间数据IDLE 时间不能超过100uS，发送频率也不能改变''; ''h. 帧间idle SDI 输入脚需为低电平，且最少保持500us 以上''; p7: ''OUT1、OUT2、OUT3依照40ns的延迟时间依序输出电流'', ''发完M 帧数据需要大概3 秒钟的时候发送一次复位帧，然后延时1ms，再发送同步帧''; p2: ''低耗电量：<100mW'', ''ESD > 7KV''; p4: 内建时钟频率 OSC 13 to 27 MHz, 输出通道间的交错迟滞时间 80 ns'
+  data.protocol:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p6 数据通讯协议: 'd. 数据帧格式为：15’b111111111111111+4’b0010（数据头）+ 第一个芯片27bit 数据 + 第二个芯片27bit 数据 + …… + 第n 个芯片27bit 数据'; 'e. ... 芯片的数据格式为：1’b0(标识位) + 8’bxxxxxxxx（输出端口1 数据） + 1’b0(标识位) + 8’bxxxxxxxx（输出端口2数据） + 1’b0(标识位) + 8’bxxxxxxxx（输出端口3 数据）'"
 technical_notes:
   - 'Manchester coding: a high-to-low transition is a 1, low-to-high a 0. Every frame starts with fifteen 1 bits and a 4-bit header'
   - 'Sync frame (header 0001, then eleven 0 bits) must be sent after power-up so the chips can measure the bit rate; wait at least (chips / bit rate in MHz) x 30 µs before sending data'

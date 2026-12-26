@@ -5,7 +5,8 @@ color:
   channel_bits: 8
   pwm_frequency: 16kHz
 data:
-  type: UCS7804
+  protocol: ucs7804
+  protocol_basis: claim
   clocked: false
   channels: 4
   bitrate: 660kHz
@@ -21,10 +22,6 @@ physical:
   packages:
     - SOP-8
 sources:
-  data.type:
-    url: https://www.advateklighting.com/pixel-protocols/ucs7804
-    retrieved: '2026-11-18'
-    notes: 'New label (no datasheet found): 8-bit data gamma-expanded to 16-bit, 6-bit current per color, 660 kbps. The UCS7604 differs (800/1600 kbps, 4-bit current), so it is not the same family.'
   data.channels:
     url: https://www.advateklighting.com/pixel-protocols/ucs7804
     retrieved: '2026-11-18'
@@ -49,6 +46,10 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/ucs7804
     retrieved: '2026-11-18'
     notes: Specifications table, Physical Package SOP8 (ENTTEC agrees)
+  data.protocol:
+    url: https://www.advateklighting.com/pixel-protocols/ucs7804
+    retrieved: '2026-11-18'
+    notes: No datasheet found. 8-bit data gamma-expanded to 16-bit, 6-bit current per color, 660 kbps. The UCS7604 differs (800/1600 kbps, 4-bit current).
 technical_notes:
   - 'Per-channel current control: 6 bits per color (Advatek)'
   - Built-in gray-level smoothing on top of the 16-bit gamma curve (Advatek)

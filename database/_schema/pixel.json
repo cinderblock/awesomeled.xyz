@@ -50,10 +50,22 @@
       "type": ["object", "null"],
       "additionalProperties": false,
       "description": "Signalling / protocol characteristics",
+      "dependencies": {
+        "protocol": ["protocol_basis"],
+        "protocol_basis": ["protocol"]
+      },
       "properties": {
-        "type": {
-          "type": ["string", "null"],
-          "description": "Protocol family (WS2812, APA102, ...)"
+        "protocol": {
+          "description": "The pixel protocol it takes on the wire: parts with the same one are interchangeable to a controller",
+          "$ref": "common.json#/definitions/pixel_protocol"
+        },
+        "protocol_basis": {
+          "description": "Whether the protocol comes from the part's own datasheet, or only from a claim",
+          "$ref": "common.json#/definitions/protocol_basis"
+        },
+        "protocol_notes": {
+          "type": "string",
+          "description": "What sets this part apart within its protocol: channel order, a backup input, an unusual reset time"
         },
         "clocked": {
           "type": ["boolean", "null"],

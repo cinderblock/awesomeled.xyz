@@ -21,7 +21,9 @@ color:
   pwm_frequency: 20kHz
   pwm_frequency_notes: Default; the setup mode selects 1.25kHz, 2.5kHz, 10kHz or 20kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order; its feedback, setup, and sleep modes take extra commands
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -105,10 +107,6 @@ sources:
     url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
     retrieved: '2026-12-11'
     notes: "p3: 'PWM 1.2-20KHz adjustment, default: 20KHz'; p11, setup command bits: 'Display data update setting: 00:1.25kHz; 01:2.5khz; 10: 10kHz; 11: 20khz (Default value 11)'"
-  data.type:
-    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
-    retrieved: '2026-12-11'
-    notes: "p3: 'Single-line zero code transmission protocol, can be infinite cascade', 800Kbps; p7: symbol period 1.20us minimum, T0H 0.25 / 0.32 / 0.40 us, T1H 0.75 / 0.90 / 1.00 us, reset low over 250us; 'Trst+first chip 24bit data+second chip 24bit data+...+ Nth chip 24bit data+Trst'. The feedback, setup, sleep and ID modes need extra commands on top of this frame"
   data.backup_line:
     url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
     retrieved: '2026-12-11'
@@ -153,6 +151,10 @@ sources:
     - url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
       retrieved: '2026-12-11'
       notes: "SK6112-RG: product naming 'SK 6112-RG-002': '6112: 6112 IC, 12mA / Refers to the 6112 series IC, 12mA current version', 'RG-002: Internal code'"
+  data.protocol:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'Single-line zero code transmission protocol, can be infinite cascade', 800Kbps; p7: symbol period 1.20us minimum, T0H 0.25 / 0.32 / 0.40 us, T1H 0.75 / 0.90 / 1.00 us, reset low over 250us; 'Trst+first chip 24bit data+second chip 24bit data+...+ Nth chip 24bit data+Trst'. The feedback, setup, sleep and ID modes need extra commands on top of this frame"
 technical_notes:
   - 'Normal mode: reset (low for over 250us), then 24 bits per LED in G, R, B order, most significant bit first'
   - 'Feedback mode (Trst + a 50us pulse): each LED answers with a pulse on its data input, so the controller can count the LEDs on the line; the pulse width tells the channel current version (20us for 12mA, 10us for 5mA)'

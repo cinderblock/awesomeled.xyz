@@ -4,9 +4,11 @@ color:
   channel_bits: 8
   pwm_frequency: 400Hz
 data:
+  protocol: ucs1903
+  protocol_basis: datasheet
+  protocol_notes: RGB order; the SET pin selects 400 kbit/s
   clocked: false
   channels: 3
-  type: UCS1903
 datasheet:
   url: https://www.superlightingled.com/PDF/UCS1903%20datasheet.pdf # Original UCS1903 (6-12 V, 400 Hz); Superlighting LED copy, maker (szucs.cn) hosts no PDFs
   language: en
@@ -21,11 +23,11 @@ physical:
   packages:
     - SOP-8
 sources:
-  data.type:
-    url: https://www.superlightingled.com/PDF/UCS1903%20datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: UCS1903 datasheet V. 1.0 (English; reseller superlightingled.com copy), Functional Description + timing table.
   creator:
     url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
     retrieved: '2026-11-18'
     notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+  data.protocol:
+    url: https://www.superlightingled.com/PDF/UCS1903%20datasheet.pdf
+    retrieved: '2026-11-18'
+    notes: UCS1903 datasheet V. 1.0 (English; reseller superlightingled.com copy), Functional Description + timing table.

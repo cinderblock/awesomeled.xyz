@@ -7,6 +7,8 @@ aliases:
 color:
   channel_bits: 8
 data:
+  protocol: dmx512
+  protocol_basis: claim
   clocked: false
   channels: 4
   bitrate: 750kHz
@@ -69,6 +71,10 @@ sources:
     url: https://cn.made-in-china.com/gongying/szucs1-IBNJrYighLcv.html
     retrieved: '2026-12-11'
     notes: 'Listing parameter table: 型号 UCS512B4L, 规格 SOP10'
+  data.protocol:
+    url: https://cn.made-in-china.com/gongying/szucs1-IBNJrYighLcv.html
+    retrieved: '2026-12-11'
+    notes: "Title 'UCS512B4L单总线DMX512解码驱动IC' (single-bus); 'UCS512B4L是DMX512单线并联协议LED驱动芯片': asynchronous DMX512 on one wire, no clock"
 technical_notes:
   - 'Addressing: up to 4096 channels. Addresses are written in one pass along a separate address line chained from chip to chip (the maker gives 1024 chips per pass), so fixtures can be installed first and addressed afterwards; the address is stored twice in built-in EEPROM'
   - 'Power-on self-test lights white; blue after an address has been written and verified. A new address takes effect without cycling power'

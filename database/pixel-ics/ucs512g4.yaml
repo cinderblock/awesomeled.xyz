@@ -8,6 +8,8 @@ color:
   pwm_frequency: 32kHz
   pwm_frequency_notes: 'Port refresh selectable by parameter: 250Hz, 4kHz, 8kHz or 32kHz'
 data:
+  protocol: dmx512-d
+  protocol_basis: claim
   clocked: false
   channels: 4
   bitrate: 750kHz
@@ -76,6 +78,10 @@ sources:
     url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
     retrieved: '2026-12-10'
     notes: 'Listing parameter table: 型号 Ucs512g4, 规格 Sop16. No package is given for the UCS512G4H.'
+  data.protocol:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: "'控制方式：差分并联，最大支持4096个通道': asynchronous DMX512 on a differential pair, no clock"
 technical_notes:
   - 'Addressing: up to 4096 channels. With automatic addressing switched on, no address programming is needed and a replaced fixture picks up its address by itself'
   - 'Field modes 1, 2, 3 or 4; the UCS512G6 of the same series has six outputs and field modes 1 to 6'

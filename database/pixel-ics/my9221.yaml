@@ -5,9 +5,10 @@ color:
   channel_bits: 16
   pwm_frequency: 1kHz
 data:
+  protocol: my9221
+  protocol_basis: datasheet
   clocked: true
   channels: 12
-  type: MY9221
 datasheet:
   url: http://www.my-semi.com/file/MY9221_BF_3.0.pdf # MY-Semi v3.0 (http only; https cert mismatch)
   version: V3.0
@@ -44,10 +45,6 @@ price_source:
   url: https://www.aliexpress.us/w/wholesale-MY9221SS.html
   vendor: AliExpress (street)
 sources:
-  data.type:
-    url: https://github.com/Seeed-Studio/Grove_LED_Bar/blob/master/Grove_LED_Bar.cpp
-    retrieved: '2026-11-18'
-    notes: Seeed Studio Grove_LED_Bar library
   status:
     url: http://www.my-semi.com/content/products/product_mean.aspx?id=4
     retrieved: '2026-11-18'
@@ -56,3 +53,7 @@ sources:
     url: https://www.allproducts.com/manufacture100/MYSemi/product3.html
     retrieved: '2026-11-18'
     notes: "'The MY9221, 12-channels (R/G/B x 4) constant current APDM LED driver'"
+  data.protocol:
+    url: https://github.com/Seeed-Studio/Grove_LED_Bar/blob/master/Grove_LED_Bar.cpp
+    retrieved: '2026-11-18'
+    notes: Seeed Studio Grove_LED_Bar library

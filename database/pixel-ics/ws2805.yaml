@@ -5,10 +5,12 @@ notes: RGB+CCT with data backup line
 color:
   channel_bits: 8
 data:
+  protocol: ws2805
+  protocol_basis: datasheet
+  protocol_notes: Backup input
   clocked: false
   channels: 5
   backup_line: true
-  type: 5chWS2811/12
 datasheet:
   url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf # Worldsemi V1.3
   version: V1.3
@@ -50,7 +52,7 @@ sources:
     url: https://www.lcsc.com/product-detail/C5446697.html
     retrieved: '2026-11-18'
     notes: 'in stock at LCSC (6,560 pcs)'
-  data.type:
+  data.protocol:
     url: https://www.lcsc.com/datasheet/C5446697.pdf
     retrieved: '2026-11-18'
     notes: WorldSemi WS2805 datasheet

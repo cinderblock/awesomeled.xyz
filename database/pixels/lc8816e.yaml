@@ -13,7 +13,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.5kHz
 data:
-  type: 4chWS2811/12
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: GRBW order
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 32
@@ -68,10 +70,6 @@ sources:
     - url: https://www.addressable-led.com/Products/LC8816E-LED.html
       retrieved: '2026-12-11'
       notes: "LC8816E-RGBW, LC8816E-RGBX: the product page 'DC12V Addressable RGBW LED Pixel LC8816E' ('IC type:LC8816E') uses all three names for the one LED: 'LC8816E-RGBW LED is an intelligent external controlled LED light source ...', 'LC8816E-RGBX has the advantages of low voltage drive ...'"
-  data.type:
-    url: https://www.addressable-led.com/UploadFile/upi/file/20250703/LC8816E-RGBW.pdf
-    retrieved: '2026-12-11'
-    notes: "Single-wire return-to-zero code, 32 bits per LED sent G7..G0 R7..R0 B7..B0 W7..W0, 800 Kbps; section 10 'Data output time': symbol period 1.2us min, T0H 0.3us, T1H 0.9us, T0L 0.9us, T1L 0.3us (±0.05), Trst 80us min; section 12: 'Trst+32bit data of the first LED+32bit data of the second LED+...+32bit data of the Nth LED+Trst'"
   data.bitrate:
     url: https://www.addressable-led.com/UploadFile/upi/file/20250703/LC8816E-RGBW.pdf
     retrieved: '2026-12-11'
@@ -130,6 +128,10 @@ sources:
     url: https://www.addressable-led.com/UploadFile/upi/file/20250703/LC8816E-RGBW.pdf
     retrieved: '2026-12-11'
     notes: "Section 10 timing table; section 6: 'White 3000/6000K', CRI 90; feature list: 'There is no self-test mode when powering on, the light doesn't light up when there is no signal input'; section 14: protection resistance 'between 510-620 ohms, the recommended value is 560 ohms', 'VCC 12V, RV 33', 'The recommended value of C is 0.1UF'"
+  data.protocol:
+    url: https://www.addressable-led.com/UploadFile/upi/file/20250703/LC8816E-RGBW.pdf
+    retrieved: '2026-12-11'
+    notes: "Single-wire return-to-zero code, 32 bits per LED sent G7..G0 R7..R0 B7..B0 W7..W0, 800 Kbps; section 10 'Data output time': symbol period 1.2us min, T0H 0.3us, T1H 0.9us, T0L 0.9us, T1L 0.3us (±0.05), Trst 80us min; section 12: 'Trst+32bit data of the first LED+32bit data of the second LED+...+32bit data of the Nth LED+Trst'"
 technical_notes:
   - 'Bit timing (symbol period 1.2 µs or longer): T0H 0.3 µs, T0L 0.9 µs, T1H 0.9 µs, T1L 0.3 µs, each ±0.05 µs; reset low time 80 µs or longer'
   - 'Pins: 1 DIN, 2 GND, 3 VDD, 4 NC, 5 NC, 6 DOUT'

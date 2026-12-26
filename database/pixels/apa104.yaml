@@ -10,7 +10,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
-  type: WS2811/12
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Per APA's own sheet; a sheet hosted by Newstar prints APA106 timing
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
@@ -58,10 +60,6 @@ sources:
     url: https://neon-world.com/en/product.php?cid=59
     retrieved: '2026-11-18'
     notes: "APA Electronic's 5050 LED series lists APA-104-22C and APA-104-4RGB"
-  data.type:
-    url: https://web.archive.org/web/20210411015822/http://www.newstar-ledstrip.com/product/20141229104216693.pdf
-    retrieved: '2026-11-18'
-    notes: "'APA104 LED CHIP' sheet hosted by Newstar (Wayback). General description + timing table: 24bit, 'Send data at speeds of 800Kbps', TH+TL=1.25us+-600ns with T0H 0.35us / T1H 1.36us."
   aliases:
     url: https://web.archive.org/web/20260520135812/https://neon-world.com/en/product_detail.php?cid=60&id=171
     retrieved: '2026-11-18'
@@ -70,6 +68,10 @@ sources:
     url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
     retrieved: '2026-11-18'
     notes: 5.5x5.0x1.6mm Top SMD Type 0.25 Watt Power
+  data.protocol:
+    url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
+    retrieved: '2026-11-20'
+    notes: 'APA-104-4RGB specification (APA Electronic), page 5: 800 kbps, T0H 0.3 us, T1H 0.6 us, reset 80 us; 24 bits per LED'
 technical_notes:
   - WS2812 protocol compatible clone from APA Electronics
   - Available in very small 1212 package size

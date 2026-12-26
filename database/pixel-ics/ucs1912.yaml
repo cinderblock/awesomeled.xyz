@@ -9,7 +9,9 @@ color:
   channel_bits: 8
   pwm_frequency: 1.8kHz
 data:
-  type: UCS1903
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Four RGB pixels per chip. This is the current UCS1912B; the 2011 UCS1912 used UCS1903 timing
   clocked: false
   channels: 12
   bitrate: 800kHz
@@ -32,10 +34,6 @@ sources:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
     notes: "Maker's current 256-level single-wire cascade IC table lists UCS1912BS: 12 ch, 1.8 kHz, constant voltage, 50 mA max, 30 V, 800K, SOP16"
-  data.type:
-    url: http://szucs.cn/page165?article_id=19
-    retrieved: '2026-11-18'
-    notes: "Maker note 'UCS1912B在十六段护栏管上的应用': single wire, 800K/s, 256 levels, 1.8 kHz scan, 1024+ points at 30 frames/s. Same table and rate as UCS1903B; Falcon files UCS1912 under its WS2811 type."
   data.channels:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
@@ -56,6 +54,10 @@ sources:
     url: http://szucs.cn/page165?article_id=19
     retrieved: '2026-11-18'
     notes: "'输出端口耐压大于 30V' (output ports withstand more than 30 V); maker table 30 V"
+  data.protocol:
+    url: https://datasheet4u.com/pdf/753096/UCS1912B.pdf
+    retrieved: '2026-11-20'
+    notes: 'UCS1912B ver2.3, page 6: T0H 0.4 us, T1H 0.8 us, reset over 24 us; 96 bits per chip, R G B, high bit first'
 technical_notes:
   - Power-on self-test lights the LEDs blue (maker note)
   - 'Put at least 120 ohms in series with DIN and DOUT at 24 V, 68 ohms at 12 V (maker note)'

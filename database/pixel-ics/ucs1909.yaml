@@ -9,7 +9,9 @@ color:
   pwm_frequency: 1.8kHz
   pwm_frequency_notes: UCS1909BS per the maker table; the older UCS1909 datasheet gives a PWM refresh period of about 1.5 ms
 data:
-  type: UCS1903
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: Three RGB pixels per chip. This is the current UCS1909B; the 2011 UCS1909 used UCS1903 timing
   clocked: false
   channels: 9
   bitrate: 800kHz
@@ -39,10 +41,6 @@ sources:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
     notes: "Maker's current 256-level single-wire cascade IC table lists UCS1909BS: 6/9 ch, 1.8 kHz, constant voltage, 50 mA max, 30 V, 800K, SOP14"
-  data.type:
-    url: https://datasheet4u.com/pdf/905175/UCS1909.pdf
-    retrieved: '2026-11-18'
-    notes: '72 bits per chip as R1G1B1 R2G2B2 R3G3B3 (24 bits each, MSB first); T0H 250 ns, T1H 1000 ns, reset 24 us, SET selects 400 kbps (times doubled): the same codes as the UCS1903 datasheet.'
   data.channels:
     url: https://datasheet4u.com/pdf/905175/UCS1909.pdf
     retrieved: '2026-11-18'
@@ -63,6 +61,10 @@ sources:
     url: http://szucs.cn/page136
     retrieved: '2026-11-18'
     notes: Maker table, port refresh rate 1.8 kHz for UCS1909BS
+  data.protocol:
+    url: https://datasheet4u.com/pdf/905176/UCS1909B.pdf
+    retrieved: '2026-11-20'
+    notes: 'UCS1909B ver2.2, page 5: T0H 0.4 us, T1H 0.8 us, reset over 24 us; 72 bits per chip, R G B, high bit first'
 technical_notes:
   - 'UCS1909BS outputs are constant-voltage (no current regulation; LED resistors set the current), 50 mA max per output (maker table); the constant-current sibling is the UCS2909'
   - "Falcon's pixel-type table lists UCS1909 as an alternative of its WS2811 type (https://pixelcontroller.com/store/PixelTypes.html)"
