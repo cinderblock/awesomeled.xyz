@@ -1,5 +1,4 @@
 name: GS8202
-creator: Shenzhen Greesit Technology
 color:
   channel_bits: 8
   channel_bits_notes: 12-bit gamma correction per colour
