@@ -210,6 +210,25 @@ export function searchIndex(index: PreparedIndex, query: string, limit = 50): Se
 }
 
 /**
+ * Searches that show what the index understands: a part number, a maker, a
+ * board family, a protocol, a color arrangement, a connector.
+ */
+export const SEARCH_EXAMPLES = ['WS2812B', 'Falcon', 'ESP32', 'sACN', 'RGBW', 'JST SM'];
+
+/**
+ * What to search for instead of a query without results: the same words with
+ * one left out, or else each word alone, as far as those find something.
+ */
+export function shorterQueries(index: PreparedIndex, query: string, limit = 4): string[] {
+  const words = query.trim().split(/\s+/);
+  if (words.length < 2) return [];
+  const finds = (candidate: string) => searchIndex(index, candidate, 1).length > 0;
+  const withoutOne = words.map((_, i) => words.filter((_, j) => j !== i).join(' ')).filter(finds);
+  const found = withoutOne.length > 0 ? withoutOne : words.filter(finds);
+  return [...new Set(found)].slice(0, limit);
+}
+
+/**
  * The same matching for a list that keeps its own order (the designer's
  * pickers): prepare the items once, then ask which ones a query leaves. An
  * empty query leaves all of them. Near misses count only when nothing matches

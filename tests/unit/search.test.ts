@@ -4,6 +4,7 @@ import {
   prepareIndex,
   queryFromPath,
   searchIndex,
+  shorterQueries,
   type SearchDoc,
 } from '../../app/lib/search';
 import { highlightParts, queryTerms, squash } from '../../app/lib/search-text';
@@ -65,6 +66,15 @@ describe('matching', () => {
     expect(ids('falcon f48')).toEqual(['falcon-f48']);
     expect(ids('falcon ethernet')).toEqual(['falcon-f16v4']);
     expect(ids('falcon zigbee')).toEqual([]);
+  });
+
+  test('a query without results has shorter ones that work', () => {
+    expect(shorterQueries(index, 'falcon zigbee')).toEqual(['falcon']);
+    expect(shorterQueries(index, 'falcon f48 zigbee')).toEqual(['falcon f48']);
+    // Leaving one word out isn't enough: each that finds something, once
+    expect(shorterQueries(index, 'falcon zigbee matter acme')).toEqual(['falcon', 'acme']);
+    expect(shorterQueries(index, 'zigbee')).toEqual([]);
+    expect(shorterQueries(index, 'zigbee matter')).toEqual([]);
   });
 
   test('one-letter slips still find the name', () => {

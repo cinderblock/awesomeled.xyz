@@ -7,8 +7,8 @@ import { useUrlText } from '~/hooks/useUrlText';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { resultPath, SearchResult } from '~/components/search/SearchResult';
 import { pageMeta } from '~/lib/meta';
-import { SITE_NAME } from '~/lib/site';
-import { searchIndex, type SearchHit } from '~/lib/search';
+import { newIssueUrl, SITE_NAME } from '~/lib/site';
+import { SEARCH_EXAMPLES, searchIndex, shorterQueries, type SearchHit } from '~/lib/search';
 import { useSearchIndex } from '~/lib/search-client';
 import { CATEGORIES } from '~/lib/types';
 import type { Route } from './+types/search';
@@ -63,6 +63,12 @@ export default function SearchPage() {
     [index, query]
   );
 
+  const nothing = index != null && query !== '' && hits.length === 0;
+  const shorter = useMemo(
+    () => (index && nothing ? shorterQueries(index, query) : []),
+    [index, nothing, query]
+  );
+
   // Categories in order of their best hit
   const groups = useMemo(() => {
     const byCategory = new Map<string, SearchHit[]>();
@@ -112,49 +118,83 @@ export default function SearchPage() {
         </p>
       </header>
 
-      {groups.map(({ category, hits: categoryHits }) => (
-        <section
-          key={category!.id}
-          className="search-page-group"
-          style={{ '--chip-hue': category!.color.hue } as React.CSSProperties}
-        >
-          <h2 className="search-page-group-title">
-            <Link to={category!.path}>{category!.name}</Link>
-            <span className="search-page-group-count">{categoryHits.length}</span>
-            <Link
-              className="search-page-group-table"
-              to={`${category!.path}?q=${encodeURIComponent(query)}`}
-            >
-              Open in the table
-            </Link>
-          </h2>
-          <ul className="search-page-list">
-            {categoryHits.map((hit) => (
-              <li key={hit.doc.i}>
-                <Link className="search-result" to={resultPath(hit.doc)}>
-                  <SearchResult doc={hit.doc} query={query} />
+      <div className="search-page-results">
+        {nothing && (
+          <div className="search-page-empty">
+            <p className="search-page-suggestions">
+              <span>{shorter.length > 0 ? 'Try fewer words:' : 'Try one of these:'}</span>
+              {(shorter.length > 0 ? shorter : SEARCH_EXAMPLES).map((suggestion) => (
+                <Link
+                  key={suggestion}
+                  className="search-example"
+                  to={`/search?q=${encodeURIComponent(suggestion)}`}
+                >
+                  {suggestion}
+                </Link>
+              ))}
+            </p>
+            <p>
+              Not on the list?{' '}
+              <a
+                href={newIssueUrl({
+                  template: '2-new-entry.yml',
+                  title: `Add: ${query}`,
+                  name: query,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Tell us about it
+              </a>{' '}
+              or <Link to="/contribute">add it yourself</Link>.
+            </p>
+          </div>
+        )}
+
+        {groups.map(({ category, hits: categoryHits }) => (
+          <section
+            key={category!.id}
+            className="search-page-group"
+            style={{ '--chip-hue': category!.color.hue } as React.CSSProperties}
+          >
+            <h2 className="search-page-group-title">
+              <Link to={category!.path}>{category!.name}</Link>
+              <span className="search-page-group-count">{categoryHits.length}</span>
+              <Link
+                className="search-page-group-table"
+                to={`${category!.path}?q=${encodeURIComponent(query)}`}
+              >
+                Open in the table
+              </Link>
+            </h2>
+            <ul className="search-page-list">
+              {categoryHits.map((hit) => (
+                <li key={hit.doc.i}>
+                  <Link className="search-result" to={resultPath(hit.doc)}>
+                    <SearchResult doc={hit.doc} query={query} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        {index && !query && (
+          <ul className="search-page-categories">
+            {CATEGORIES.map((category) => (
+              <li key={category.id}>
+                <Link
+                  to={category.path}
+                  className="search-result-category"
+                  style={{ '--chip-hue': category.color.hue } as React.CSSProperties}
+                >
+                  {category.name}
                 </Link>
               </li>
             ))}
           </ul>
-        </section>
-      ))}
-
-      {index && !query && (
-        <ul className="search-page-categories">
-          {CATEGORIES.map((category) => (
-            <li key={category.id}>
-              <Link
-                to={category.path}
-                className="search-result-category"
-                style={{ '--chip-hue': category.color.hue } as React.CSSProperties}
-              >
-                {category.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+        )}
+      </div>
     </PageWrapper>
   );
 }

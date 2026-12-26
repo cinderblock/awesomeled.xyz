@@ -88,6 +88,44 @@ test.describe('Search everything', () => {
 });
 
 test.describe('Search page', () => {
+  test('nothing found: searches that work, and how to add it', async ({ page }) => {
+    await gotoReady(page, '/search?q=falcon%20zzzzqqqq');
+    await expect(page.locator('.search-page-status')).toContainText('Nothing matches');
+    const missing = page.getByRole('link', { name: 'Tell us about it' });
+    await expect(missing).toHaveAttribute('href', /issues\/new\?.*name=falcon\+zzzzqqqq/);
+    await expect(page.getByRole('link', { name: 'add it yourself' })).toBeVisible();
+
+    // One of its words does find something
+    await page.locator('.search-example', { hasText: 'falcon' }).click();
+    await expect(page).toHaveURL(/\/search\?q=falcon$/);
+    await expect(page.getByRole('searchbox', { name: 'Search every category' })).toHaveValue(
+      'falcon'
+    );
+    await expect(page.locator('.search-page-group').first()).toBeVisible();
+    await expect(missing).toHaveCount(0);
+
+    // No word to keep: the home page's examples
+    await gotoReady(page, '/search?q=zzzzqqqq');
+    await expect(page.locator('.search-example')).toHaveCount(6);
+  });
+
+  test('the footer stays put when results arrive', async ({ page }) => {
+    await page.addInitScript(() => {
+      const shifts: number[] = [];
+      Object.assign(window, { shifts });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries())
+          shifts.push((entry as PerformanceEntry & { value: number }).value);
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await gotoReady(page, '/search?q=falcon');
+    await expect(page.locator('.search-page-group').first()).toBeVisible();
+    const total = await page.evaluate(() =>
+      (window as unknown as { shifts: number[] }).shifts.reduce((sum, value) => sum + value, 0)
+    );
+    expect(total).toBeLessThan(0.02);
+  });
+
   test('lists every match grouped by category, and the URL carries the query', async ({ page }) => {
     await gotoReady(page, '/search?q=falcon');
     await expect(page.locator('.search-page-status')).toContainText(/\d+ results? in \d+ categor/);

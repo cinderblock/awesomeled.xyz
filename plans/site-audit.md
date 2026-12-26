@@ -263,6 +263,7 @@
 
 ### 29. `/search` with no results is a dead end, and the footer jumps
 
+- **Fixed:** 2026-12-26, with unit and browser tests. A search without results offers shorter versions of itself that do find something (or the home page's examples), and the table's "Not on the list?" line. The results area always fills the window, so the footer no longer moves in view.
 - **Severity / effort:** low / S
 - **Seen:** "Nothing matches “zzzzqqq”." with nothing else; the "Not on the list?" link exists only in the table's empty state (`app/components/data/DataTable.tsx:837`). `/search` also has the site's only layout shift, CLS 0.169: the footer moves when results appear after the URL-state hold-back.
 - **Fix:** add the contribute link and a few suggestions; reserve the results area's height.

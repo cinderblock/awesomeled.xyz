@@ -52,7 +52,7 @@ test.describe('Home page', () => {
 
   test('the example searches are links', async ({ page }) => {
     await gotoReady(page, '/');
-    const example = page.locator('.home-search-example').first();
+    const example = page.locator('.search-example').first();
     const text = (await example.innerText()).trim();
     await example.click();
     await expect.poll(() => searchParams(page).get('q')).toBe(text);

@@ -3,17 +3,13 @@ import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { resultPath, SearchResult } from '~/components/search/SearchResult';
 import { withBase } from '~/lib/base';
-import { searchIndex } from '~/lib/search';
+import { SEARCH_EXAMPLES, searchIndex } from '~/lib/search';
 import { useSearchIndex } from '~/lib/search-client';
 
 // Results shown under the box; the rest are one click away on /search
 const SHOWN = 6;
 // Enough to say how many there are without ranking the whole database twice
 const COUNT_LIMIT = 300;
-
-// Searches that show what the index understands: a part number, a maker, a
-// board family, a protocol, a colour arrangement, a connector
-const EXAMPLES = ['WS2812B', 'Falcon', 'ESP32', 'sACN', 'RGBW', 'JST SM'];
 
 const searchHref = (query: string) =>
   query ? `/search?q=${encodeURIComponent(query)}` : '/search';
@@ -154,8 +150,8 @@ export function HomeSearch({ total }: { total: number }) {
       {!query && (
         <p className="home-search-examples">
           <span>Try</span>
-          {EXAMPLES.map((example) => (
-            <Link key={example} to={searchHref(example)} className="home-search-example">
+          {SEARCH_EXAMPLES.map((example) => (
+            <Link key={example} to={searchHref(example)} className="search-example">
               {example}
             </Link>
           ))}

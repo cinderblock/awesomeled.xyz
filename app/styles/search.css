@@ -461,6 +461,51 @@ a.search-result-category:hover {
   color: var(--muted-foreground);
 }
 
+/* Always tall enough to keep the footer below the fold, so that results
+   arriving don't push it down in view */
+.search-page-results {
+  min-height: calc(100vh - 12rem);
+}
+
+.search-page-empty p {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.search-page-empty p + p {
+  margin-top: var(--space-4);
+}
+
+.search-page-empty a:not(.search-example) {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.search-page-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* A search to try, as a pill (home page, and /search without a result) */
+.search-example {
+  padding: 0.1875rem 0.625rem;
+  color: var(--foreground);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast);
+}
+
+.search-example:hover,
+.search-example:focus-visible {
+  background-color: var(--accent);
+  border-color: var(--ring);
+  text-decoration: none;
+}
+
 .search-page-group {
   margin-top: var(--space-6);
 }

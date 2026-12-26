@@ -136,22 +136,6 @@
   color: var(--muted-foreground);
 }
 
-.home-search-example {
-  padding: 0.1875rem 0.625rem;
-  color: var(--foreground);
-  background-color: var(--secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-  transition: background-color var(--transition-fast);
-}
-
-.home-search-example:hover,
-.home-search-example:focus-visible {
-  background-color: var(--accent);
-  border-color: var(--ring);
-  text-decoration: none;
-}
-
 /* ---- The database in four numbers ----------------------------------------- */
 .home-stats {
   display: flex;
