@@ -17,7 +17,7 @@ sources:
     notes: >-
       TM1909 V1.0, low-speed mode: T0L 500 / 700 / 900ns, T1L 1600 / 1800 / 2000ns, period 2.5µs,
       reset high at least 150µs
-summary: 'The TM1913 frame at half speed: an inverted line with a 2.5 µs bit.'
+summary: 'The TM1913 frame at half speed: an inverted line (idle high, low pulses) with a 2.5 µs bit.'
 timing:
   bitrate: 400kHz
   bit_period: 2.5µs

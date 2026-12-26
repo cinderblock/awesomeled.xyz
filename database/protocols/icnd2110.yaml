@@ -5,7 +5,7 @@ frame:
   channel_bits: 16
   start: 128 ones, then a 16-bit register word
   pixel: >-
-    Per chip outputs 5 to 0, then 11 to 6, 16 bits each, with 16 zero bits between the blocks: four
+    Per chip: outputs 5 to 0, then 11 to 6, 16 bits each, with 16 zero bits between the blocks: four
     pixels
   end: 145 ones, then the data line low until the next frame
   latch: The 145 ones

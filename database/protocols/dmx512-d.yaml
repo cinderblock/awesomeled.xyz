@@ -5,10 +5,10 @@ frame:
   slot_bits: 11
   channel_bits: 8
   start: >-
-    A break, a mark, and a start code of 0. The UCS512C accepts a break from 88µs and a mark from
-    8µs
+    A break, a mark, and a start code of 0. The UCS512C accepts a break from 88 µs and a mark from
+    8 µs
   pixel: >-
-    One 11-bit slot per channel: a start bit, 8 data bits (low bit first), two stop bits
+    One 11-bit slot per channel: a start bit, 8 data bits (low bit first), and two stop bits
   latch: The break that starts the next packet
 signal: dmx512
 sources:

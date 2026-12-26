@@ -107,7 +107,7 @@ export function protocolSupport(
   if (controller.drives.includes(pixel.id)) return { support: 'listed' };
 
   const shared = pixel.protocols.find((p) => controller.driveProtocols.includes(p.id));
-  if (shared) return { support: 'protocol', via: shared.name };
+  if (shared) return { support: 'protocol', via: `${shared.name} protocol` };
 
   // What a wildcard can stand for: the part itself, or the chip its protocol is
   // named after. A variant such as ws2811-rgbw is not what "WS28xx" promises.
@@ -122,7 +122,7 @@ export function protocolSupport(
     if (/x$/.test(key) && key.length > 3) {
       const stem = key.slice(0, -1);
       if (tokens.some((t) => t.length > stem.length && t.startsWith(stem))) {
-        return { support: 'protocol', via: listed };
+        return { support: 'protocol', via: `lists ${listed}` };
       }
     }
     // "WS", "SK", "APA": a maker's prefix alone stands for its whole range
@@ -130,7 +130,7 @@ export function protocolSupport(
       /^[a-z]{2,4}$/.test(key) &&
       tokens.some((t) => t.startsWith(key) && /^\d/.test(t.slice(key.length)))
     ) {
-      return { support: 'protocol', via: listed };
+      return { support: 'protocol', via: `lists ${listed}` };
     }
   }
   return { support: 'unlisted' };
@@ -181,6 +181,7 @@ export interface ControllerFit {
   /** Units of this controller needed for the strings it must drive */
   units: number;
   support: ProtocolSupport;
+  /** What a "protocol" match rests on, as its badge says it: "WS2811 protocol", "lists TM180x" */
   supportVia?: string;
   level: LevelNeed;
   issues: Issue[];
@@ -349,7 +350,7 @@ export function evaluateController(controller: ControllerOption, input: FitInput
     add(
       'info',
       'deep-colour',
-      `${pixel.name} sends ${pixel.channelBits} bits per channel.`,
+      `${pixel.name} takes ${pixel.channelBits} bits per channel.`,
       `Confirm ${name} (and its firmware) supports that format, not just 8-bit pixels.`
     );
   }
@@ -737,7 +738,7 @@ export function evaluateSource(source: SourceOption, controllers: ControllerOpti
         message: `${source.name} can't reach ${controller.name}: it sends ${
           source.outputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join(', ') ||
           'no network protocol'
-        }, the controller accepts ${controller.inputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join(', ')}.`,
+        }; the controller accepts ${controller.inputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join(', ')}.`,
       });
       continue;
     }

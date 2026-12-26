@@ -5,7 +5,8 @@ frame:
   channel_bits: 8
   pixel: R, G, B, 8 bits each, high bit first
   end: >-
-    One 16-bit gain word for the whole chain: 4 bits each for R, G, B, then 4 reserved bits
+    One 16-bit current-gain word for the whole chain: 4 bits each for R, G, and B, then 4 reserved
+    bits
   latch: Every chip updates once the line has stayed low for the reset time
 signal: single-wire
 sources:
@@ -20,8 +21,8 @@ sources:
       SK9816 Rev 04, page 7: T0H 0.2 / 0.3 / 0.4µs, T1H 0.8 / 0.9 / 1.0µs, period at least 1.2µs,
       reset over 80µs
 summary: >-
-  The SM16803 frame with the gain word the other way round: 24 bits per chip, then 16 bits of R, G,
-  B gain with the reserved bits last.
+  WS2811-style bits, 24 bits per chip, then one 16-bit current-gain word after the last chip. Like
+  the SM16803, but the reserved bits of the gain word come last instead of first.
 timing:
   bitrate: 800kHz
   bit_period: 1.2µs

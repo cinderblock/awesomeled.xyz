@@ -6,7 +6,7 @@ frame:
   start: At least 128 zero bits
   pixel: A 1, three 5-bit current gains, then three 16-bit values, high bit first
   end: >-
-    One extra clock per chip with the data line high. The HD108 sheet says none is needed
+    One extra clock pulse per chip with the data line high. The HD108 datasheet says none is needed
 signal: clocked
 sources:
   frame:
@@ -24,9 +24,9 @@ sources:
       retrieved: '2026-11-20'
       notes: 'NS108 specification, page 3: 40MHz'
 summary: >-
-  At least 128 zero bits, then 64 bits per pixel (a start bit, three 5-bit gains, three 16-bit
-  values), then one extra clock per chip.
+  At least 128 zero bits, then 64 bits per pixel (a start bit, three 5-bit current gains, and three
+  16-bit values), then one extra clock pulse per chip.
 timing:
   bitrate: 30MHz
-  bitrate_notes: The top clock rate; the NS108 and HD108 sheets print 40MHz
+  bitrate_notes: The top clock rate; the NS108 and HD108 datasheets print 40 MHz
   notes: Data is read on the rising clock edge

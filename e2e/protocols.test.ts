@@ -20,12 +20,15 @@ test.describe('One protocol', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('WS2811');
     for (const title of ['Timing', 'Frame', 'Parts that take it', 'Works with'])
       await expect(page.getByRole('heading', { level: 2, name: title })).toBeVisible();
+    // Labeled by which level is timed: the inverted protocols time the low one
+    await expect(page.getByText('High time for a 0')).toBeVisible();
     await page.getByRole('link', { name: 'SK6812', exact: true }).first().click();
     await expect(page).toHaveURL(/\/pixels\/sk6812$/);
 
     await gotoReady(page, '/protocols');
     await page.locator('#protocol-dmx512').getByRole('link', { name: 'DMX512' }).first().click();
     await expect(page).toHaveURL(/\/protocols\/dmx512$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('DMX512 single-wire');
   });
 
   test('its compatible controllers are the filtered table', async ({ page }) => {

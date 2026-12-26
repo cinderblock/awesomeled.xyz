@@ -4,7 +4,8 @@ frame:
   channels: 3
   channel_bits: 8
   start: >-
-    C1, a 24-bit mode command that picks which data input is used, then C2, its bitwise complement
+    C1, a 24-bit mode command that picks which data input is used, then C2, its complement (every
+    bit flipped)
   pixel: R, G, B, 8 bits each, high bit first
   latch: Every chip updates once the line has stayed high for the reset time
 signal: single-wire-inverted
@@ -20,8 +21,8 @@ sources:
       TM1914 V1.2, page 4: T0L 310 / 360 / 410ns, T1L 650 / 720 / 1000ns, period 1.25µs, reset high
       over 200µs
 summary: >-
-  An inverted line; every frame starts with a 48-bit mode command (a code and its complement), then
-  24 bits of R, G, B per chip.
+  An inverted line (it idles high, and every bit starts with a low pulse); every frame starts with a
+  48-bit mode command (a code and its complement), then 24 bits of R, G, B per chip.
 timing:
   bitrate: 800kHz
   bit_period: 1.25µs

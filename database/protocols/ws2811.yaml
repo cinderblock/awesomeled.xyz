@@ -38,8 +38,8 @@ sources:
         WS2811 Chinese V2.5, page 3: the same bit times, code period at least 1.25µs, reset at least
         350µs
 summary: >-
-  A 0 is high for about 0.3 µs and a 1 for about 0.75 µs in a 1.25 µs bit; 24 bits per pixel, most
-  significant bit first; latched by holding the line low.
+  A 0 is high for about 0.3 µs and a 1 for about 0.75 µs in a 1.25 µs bit; 24 bits per pixel, high
+  bit first. Holding the line low makes every pixel show its new color.
 timing:
   bitrate: 800kHz
   bit_period: 1.25µs
@@ -51,5 +51,5 @@ timing:
     max: 1µs
   reset: 350µs
   reset_notes: >-
-    The longest any member asks for. Sheets from before 2017 ask for only 24 to 80µs, WorldSemi's
-    current ones for 280 or 350µs
+    The longest any member asks for. Datasheets from before 2017 ask for only 24 to 80 µs;
+    WorldSemi's current ones ask for 280 or 350 µs

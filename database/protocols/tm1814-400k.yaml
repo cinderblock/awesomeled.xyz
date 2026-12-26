@@ -4,7 +4,8 @@ frame:
   channels: 4
   channel_bits: 8
   start: >-
-    C1, a 6-bit current setting for each of W, R, G, B in 32 bits, then C2, its bitwise complement
+    C1, a 6-bit current setting for each of W, R, G, B in 32 bits, then C2, its complement (every
+    bit flipped)
   pixel: W, R, G, B, 8 bits each, high bit first
   latch: Every chip updates once the line has stayed high for the reset time
 signal: single-wire-inverted
@@ -20,8 +21,8 @@ sources:
       TM1815B V1.2: T0L 620 / 720 / 820ns, T1L 1300 / 1440 / 2000ns, period 2.5µs, reset high at
       least 200µs
 summary: >-
-  The TM1814 frame at half speed: an inverted line, two 32-bit current words, then 32 bits of W, R,
-  G, B per chip.
+  The TM1814 frame at half speed: an inverted line (idle high, low pulses), two 32-bit current
+  words, then 32 bits of W, R, G, B per chip.
 timing:
   bitrate: 400kHz
   bit_period: 2.5µs

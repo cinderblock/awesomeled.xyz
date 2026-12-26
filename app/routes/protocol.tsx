@@ -7,7 +7,7 @@ import { EntryLinkRows, FieldSources } from '~/components/ui/EntryLinks';
 import { LocalDate } from '~/components/ui/LocalDate';
 import { getDatabase, getRelationGraph, loadProtocols } from '~/lib/data';
 import { breadcrumbJsonLd, pageMeta, pageTitle } from '~/lib/meta';
-import { SIGNAL_LABELS, type SignalKind } from '~/lib/protocols/types';
+import { SIGNAL_LABELS, type Protocol, type SignalKind } from '~/lib/protocols/types';
 import { linksForProtocol } from '~/lib/relations';
 import { entryHistoryUrl } from '~/lib/site';
 import type { Route } from './+types/protocol';
@@ -19,6 +19,21 @@ const EXPLAINED: Partial<Record<SignalKind, string>> = {
   clocked: 'clocked',
   dmx512: 'dmx512',
 };
+
+// What a pulse or a rate means depends on the signal: say which level is timed,
+// and that a clocked line may run slower
+function timingLabels({ signal, timing }: Protocol): Record<string, string> {
+  if (signal === 'single-wire' || signal === 'single-wire-inverted') {
+    const level = signal === 'single-wire' ? 'High' : 'Low';
+    return {
+      'timing.zero_pulse': `${level} time for a 0`,
+      'timing.one_pulse': `${level} time for a 1`,
+    };
+  }
+  if (signal === 'clocked' && typeof timing?.bitrate === 'string')
+    return { 'timing.bitrate': 'Max clock rate' };
+  return {};
+}
 
 export function meta({ data: loaderData }: Route.MetaArgs) {
   if (!loaderData) return [{ title: pageTitle('Not Found') }];
@@ -54,6 +69,8 @@ export default function ProtocolPage({ loaderData }: Route.ComponentProps) {
   const { protocol, members, worksWith } = loaderData;
   const path = `/protocols/${protocol.id}`;
   const explained = EXPLAINED[protocol.signal];
+  const labels = timingLabels(protocol);
+  const memberCount = members.reduce((sum, row) => sum + row.items.length, 0);
   const groups = [
     { key: 'timing', title: 'Timing', fields: protocol.timing },
     { key: 'frame', title: 'Frame', fields: protocol.frame },
@@ -114,6 +131,7 @@ export default function ProtocolPage({ loaderData }: Route.ComponentProps) {
                 filterableFields={new Map()}
                 sources={protocol.sources}
                 pathPrefix={key}
+                labels={labels}
               />
               <FieldSources sources={protocol.sources[key]} />
             </Section>
@@ -128,6 +146,12 @@ export default function ProtocolPage({ loaderData }: Route.ComponentProps) {
 
         {members.length > 0 && (
           <Section title="Parts that take it" wide>
+            {memberCount > 1 && (
+              <p className="entry-notes">
+                What drives one of these parts can drive the others. Channel order can differ, so
+                set it for the part you have.
+              </p>
+            )}
             <EntryLinkRows rows={members} />
           </Section>
         )}

@@ -283,7 +283,7 @@ it from the datasheet, never from the look of the part's name:
 ```yaml
 data:
   protocol: ws2811 # or a list for a part with a speed pin, the default first
-  protocol_basis: datasheet # claim: a maker or controller maker says so, no datasheet does
+  protocol_basis: datasheet # claim: a maker, a controller maker, or a measurement says so, no datasheet does
   protocol_notes: GRB order; backup input # what sets it apart within the protocol
 ```
 

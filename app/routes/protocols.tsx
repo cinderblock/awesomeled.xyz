@@ -22,7 +22,7 @@ export function meta(_args: Route.MetaArgs) {
   return pageMeta({
     title: 'Pixel Protocols',
     description:
-      'What addressable LEDs actually receive on the wire: single-wire pulse timing, clocked two-wire data, backup data lines and DMX512, animated, with which part names are the same signal.',
+      'What addressable LEDs actually receive on the wire: single-wire pulse timing, clocked two-wire data, backup data lines, and DMX512, animated, with which part names are the same signal.',
     path: '/protocols',
   });
 }
@@ -90,7 +90,7 @@ export default function Protocols({ loaderData }: Route.ComponentProps) {
                   <a href="#single-wire">Single wire</a>
                 </th>
                 <td>1 data (+ optional backup)</td>
-                <td>800 kbit/s typical (some dual-speed: 400k, 1.6M)</td>
+                <td>800 kbit/s typical (some also 400 kbit/s or 1.6 Mbit/s)</td>
                 <td className="num">~33 fps (30.3 ms)</td>
                 <td>Chain: keep first, pass rest</td>
                 <td>No</td>
@@ -127,9 +127,9 @@ export default function Protocols({ loaderData }: Route.ComponentProps) {
               With no clock wire, bit timing lives inside every pulse: the line goes high, and a
               short pulse is a 0 (~0.4 µs) while a long pulse is a 1 (~0.8 µs), at 1.25 µs per bit
               (800 kbit/s).
-              <Cite source="ws2812b-adafruit" /> Each RGB pixel takes 24 bits MSB first; channel
-              order (GRB on WS2812B vs RGB on WS2811) is a controller setting, not a different
-              protocol.
+              <Cite source="ws2812b-adafruit" /> Each RGB pixel takes 24 bits, high bit first;
+              channel order (GRB on WS2812B vs RGB on WS2811) is a controller setting, not a
+              different protocol.
               <Cite source={['ws2813b-v6', 'ws2811-v15']} />
             </p>
           </div>
@@ -149,9 +149,10 @@ export default function Protocols({ loaderData }: Route.ComponentProps) {
             <p>
               Pixels have no addresses. Pixel 1 keeps the first 24 bits, then reshapes and forwards
               the rest to Pixel 2, so the thousandth pixel still sees a clean signal.
-              <Cite source="ws2812b-adafruit" /> Holding the line low ends the update and latches
-              every pixel at once: older sheets ask for 50 µs, newer WorldSemi sheets for &gt;280 µs
-              so brief controller interrupts don&rsquo;t cut a frame short.
+              <Cite source="ws2812b-adafruit" /> Holding the line low ends the frame and makes every
+              pixel show its new color at once (the &ldquo;latch&rdquo;): older sheets ask for 50
+              µs, newer WorldSemi sheets for &gt;280 µs so brief controller interrupts don&rsquo;t
+              cut a frame short.
               <Cite source={['ws2812b-adafruit', 'ws2813b-v6']} /> Waiting the longest reset time
               drives both.
             </p>
@@ -172,6 +173,13 @@ export default function Protocols({ loaderData }: Route.ComponentProps) {
               <Cite source="ucs1904-cn" />, and newer chips like the UCS7604 add an optional{' '}
               <strong>1.6 Mbit/s</strong> mode.
               <Cite source="ucs7604-ver1.1" />
+            </p>
+            <p>
+              <strong>Inverted lines:</strong> A few Titan Micro chips flip the signal: the line
+              idles high, every bit starts with a low pulse, and a long high resets it. See{' '}
+              <Link to="/protocols/tm1913">TM1913</Link>, <Link to="/protocols/tm1814">TM1814</Link>
+              , <Link to="/protocols/tm1829">TM1829</Link>, and{' '}
+              <Link to="/protocols/tm1914">TM1914</Link>.
             </p>
           </div>
 
@@ -253,7 +261,7 @@ export default function Protocols({ loaderData }: Route.ComponentProps) {
               <li>
                 <strong>Pass-through + end clocks:</strong> Everything after its 32 bits forwards
                 straight down the chain, delayed half a clock per pixel, so the controller appends
-                at least <code>n/2</code> extra clock edges to flush the last pixel (32 bits only
+                at least <code>n/2</code> extra clock pulses to flush the last pixel (32 bits only
                 cover 64 pixels).
               </li>
             </ol>
@@ -318,7 +326,7 @@ export default function Protocols({ loaderData }: Route.ComponentProps) {
             <p>
               Two wires don&rsquo;t guarantee APA102 compatibility. 16-bit parts like the SK9826,
               NS108, and HD108 need a &ge;128-zero start frame, 64 bits per pixel (1 start bit,
-              three 5-bit current gains, three 16-bit colours), and extra end clocks.
+              three 5-bit current gains, three 16-bit colors), and extra end clocks.
               <Cite source={['sk9826-opsco', 'ns108-newstar', 'hd108-rose']} />
             </p>
           </div>
@@ -331,7 +339,7 @@ export default function Protocols({ loaderData }: Route.ComponentProps) {
             <p>
               In a plain single-wire chain, one dead pixel blacks out everything downstream. Parts
               with a backup input (WS2813, WS2815, GS8208) wire each pixel&rsquo;s <code>BI</code>{' '}
-              pin one pixel further back: if its neighbour dies, it switches to <code>BI</code> and
+              pin one pixel further back: if its neighbor dies, it switches to <code>BI</code> and
               skips the dead pixel&rsquo;s 24 bits.
               <Cite source="ws2813b-v6" /> Two dead pixels in a row still break the chain. On the
               wire nothing changes&mdash;send the same WS2812B stream and tie pixel 1&rsquo;s{' '}
@@ -364,6 +372,12 @@ export default function Protocols({ loaderData }: Route.ComponentProps) {
               the WS2821) and grabs its own slots as they pass, so a dead pixel never takes out the
               rest.
               <Cite source="ws2821-acdc" />
+            </p>
+            <p>
+              Check how the chip takes the signal: some connect straight to the RS-485 pair (
+              <Link to="/protocols/dmx512-d">DMX512 differential</Link>), while others, like the
+              WS2821, take the same packets on one wire at logic levels (
+              <Link to="/protocols/dmx512">DMX512 single-wire</Link>).
             </p>
           </div>
         </section>

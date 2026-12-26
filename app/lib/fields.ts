@@ -253,15 +253,18 @@ const FIELD_LABELS: Record<string, string> = {
   'wiring.largest_gauge': 'Thickest wire (AWG)',
   'input.selector_switch': '115/230 V switch',
   // Pixel protocols (database/protocols)
+  'data.protocol_basis': 'Protocol known from',
   'timing.bitrate': 'Bit rate',
   'timing.bitrate_notes': 'Bit rate notes',
   'timing.zero_pulse': 'Pulse for a 0',
   'timing.one_pulse': 'Pulse for a 1',
+  'timing.reset': 'Reset time',
   'frame.pixel_bits': 'Bits per pixel',
   'frame.slot_bits': 'Bits per slot',
   'frame.channels': 'Channels per pixel',
   'frame.channel_bits': 'Bits per channel',
   'frame.pixel': 'Each pixel',
+  'frame.latch': 'Update (latch)',
   'safety.class': 'Protection class',
   'safety.output_class_2': 'UL Class 2 (LPS) output',
 };

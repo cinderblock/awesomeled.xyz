@@ -1,15 +1,17 @@
-name: DMX512
+name: DMX512 single-wire
+
 notes: >-
   The same packets as stage DMX512, but not its RS-485 pair. Parts that take the pair directly have
   their own protocol, DMX512 differential.
 aliases:
+  - DMX512
   - DMX512-P
 frame:
   slot_bits: 11
   channel_bits: 8
   start: A break, a mark, and a start code of 0
   pixel: >-
-    One 11-bit slot per channel: a start bit, 8 data bits (low bit first), two stop bits
+    One 11-bit slot per channel: a start bit, 8 data bits (low bit first), and two stop bits
   latch: The break that starts the next packet
 signal: dmx512
 sources:

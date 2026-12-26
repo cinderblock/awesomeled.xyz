@@ -30,4 +30,4 @@ timing:
     min: 650ns
     max: 1µs
   reset: 200µs
-  reset_notes: A high level; no more than 20ms
+  reset_notes: A high level; no more than 20 ms

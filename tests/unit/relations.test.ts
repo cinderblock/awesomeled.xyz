@@ -234,7 +234,7 @@ describe('protocols', () => {
   test('a protocol page lists its parts by evidence, and what sends it', () => {
     const slow = linksForProtocol(graph, db, 'ws2811-400k');
     expect(slow.members.map((r) => [r.label, namesIn(r)])).toEqual([
-      ['Per its own datasheet', ['WS2811 V1.4']],
+      ['Shown by a datasheet', ['WS2811 V1.4']],
       ['By claim only', ['TM1803']],
     ]);
     expect(slow.members[1].items[0].notes).toBe('RGB order');

@@ -8,7 +8,7 @@ frame:
     - 14
     - 16
   start: One 8-bit command per chip, latched on its own
-  latch: At least 12µs of silence, then eight pulses on the data line
+  latch: At least 12 µs of silence, then eight pulses on the data line
 signal: clocked
 sources:
   frame:
@@ -22,10 +22,10 @@ sources:
     notes: >-
       MY9231 brief Ver. 0.91: 10MHz clock input, 20Mbps maximum and 220Kbps minimum data rate
 summary: >-
-  An 8-bit command per chip in its own phase, then 8- to 16-bit words, read on both clock edges;
-  latched by pulses on the data line.
+  An 8-bit command per chip, sent and latched first, then 8- to 16-bit words, read on both clock
+  edges; latched by pulses on the data line.
 timing:
   bitrate:
     min: 220kHz
     max: 20MHz
-  bitrate_notes: 'Data bits: the clock runs at up to 10MHz and carries two bits per cycle'
+  bitrate_notes: 'Data bits: the clock runs at up to 10 MHz and carries two bits per cycle'

@@ -29,4 +29,4 @@ timing:
   zero_pulse: 350ns
   one_pulse: 700ns
   reset: 250µs
-  notes: Between two codes of one frame the line must not stay low for more than 50µs
+  notes: Between two codes of one frame the line must not stay low for more than 50 µs

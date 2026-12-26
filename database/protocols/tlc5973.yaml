@@ -6,7 +6,7 @@ frame:
   channels: 3
   channel_bits: 12
   pixel: >-
-    Write command 3AAh (12 bits), then OUT0, OUT1, OUT2, 12 bits each, high bit first; low for 3.5
+    Write command 0x3AA (12 bits), then OUT0, OUT1, OUT2, 12 bits each, high bit first; low for 3.5
     to 5.5 bit periods ends each packet
   latch: Low for 8 bit periods or more latches every chip at once
 signal: packet

@@ -4,7 +4,7 @@ frame:
   channels: 3
   channel_bits: 8
   pixel: R, G, B, 8 bits each, low bit first; four pixels (96 bits) per chip
-  latch: All chips update together 10µs after the last bit
+  latch: All chips update together 10 µs after the last bit
 signal: single-wire
 sources:
   frame:
@@ -32,4 +32,4 @@ timing:
     min: 450ns
     max: 9µs
   reset: 24µs
-  reset_notes: Marks the start of a new frame; the outputs latch 10µs after the last bit
+  reset_notes: Marks the start of a new frame; the outputs latch 10 µs after the last bit

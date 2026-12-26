@@ -18,8 +18,8 @@ sources:
     retrieved: '2026-11-20'
     notes: 'LPD8803 / LPD8806 datasheet, page 1: shift clock up to 20MHz'
 summary: >-
-  Three bytes per LED, each a 1 and a 7-bit value; zero bytes reset the strip. From Adafruit's
-  library: the maker prints no frame.
+  Three bytes per LED, each a 1 and a 7-bit value; zero bytes reset the strip. Known from Adafruit's
+  library: the datasheet does not show the frame.
 timing:
   bitrate: 20MHz
-  bitrate_notes: The top clock rate; 2MHz recommended
+  bitrate_notes: The top clock rate; 2 MHz recommended

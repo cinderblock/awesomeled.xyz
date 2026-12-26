@@ -56,7 +56,7 @@ export function ClockedChain() {
       : 'SK9822s without a reset frame: each pixel shows what it read only when the next update’s start frame arrives, so the string runs one update behind.'
     : reading >= 0
       ? `Pixel ${reading + 1} is reading its LED frame and sending zeros in its place: the next pixel sees a new start frame.`
-      : 'APA102s show each colour as soon as their frame is in, one pixel after another.';
+      : 'APA102s show each color as soon as their frame is in, one pixel after another.';
 
   const toggle = (patch: Partial<ClockedOptions>) => {
     setOpts((o) => ({ ...o, ...patch }));

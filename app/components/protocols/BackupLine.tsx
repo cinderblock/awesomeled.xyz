@@ -36,7 +36,7 @@ export function BackupLine({ part, skipOnBackup }: { part: string; skipOnBackup:
       ? 'All pixels work: each one listens to its main input.'
       : dark > 0
         ? `${dark} working pixel${dark === 1 ? ' gets' : 's get'} no data: two broken pixels in a row leave the backup line nothing to carry.`
-        : `${dead.size === 1 ? 'The broken pixel stays dark' : 'The broken pixels stay dark'}; ${rerouted.length === 1 ? 'the pixel after it switches' : 'the pixels after them switch'} to the backup input, and every other pixel shows its own colour.`;
+        : `${dead.size === 1 ? 'The broken pixel stays dark' : 'The broken pixels stay dark'}; ${rerouted.length === 1 ? 'the pixel after it switches' : 'the pixels after them switch'} to the backup input, and every other pixel shows its own color.`;
 
   return (
     <figure className="proto-figure">
@@ -144,7 +144,7 @@ export function BackupLine({ part, skipOnBackup }: { part: string; skipOnBackup:
       </p>
       <figcaption className="proto-caption">
         Tap a pixel (or button) to break it. Each {part}&rsquo;s backup input (BI) taps one pixel
-        back—break two neighbours to cut the chain.
+        back—break two neighbors to cut the chain.
       </figcaption>
     </figure>
   );

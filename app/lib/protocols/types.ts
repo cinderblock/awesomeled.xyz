@@ -31,10 +31,18 @@ export const SIGNAL_LABELS: Record<SignalKind, string> = {
   'single-wire-inverted': 'Single wire, inverted',
   clocked: 'Clock and data',
   dmx512: 'DMX512',
-  uart: 'Asynchronous serial',
+  uart: 'Serial (UART)',
   manchester: 'Manchester code',
   packet: 'Single wire, packets',
 };
+
+/** The same inside a sentence: "single wire, inverted", but "DMX512" and "Manchester code" */
+export function signalInSentence(signal: SignalKind): string {
+  const label = SIGNAL_LABELS[signal];
+  return signal === 'dmx512' || signal === 'manchester'
+    ? label
+    : label[0].toLowerCase() + label.slice(1);
+}
 
 /** Display words for `data.protocol_basis` */
 export const BASIS_LABELS: Record<string, string> = {

@@ -5,7 +5,7 @@ frame:
   channel_bits: 8
   start: At least 50 zero bits
   pixel: A 1, then three 8-bit values, high bit first
-  end: One extra clock per chip; the new values show after them
+  end: One extra clock pulse per chip; the new values show after them
 signal: clocked
 sources:
   frame:
@@ -21,8 +21,8 @@ sources:
     retrieved: '2026-11-20'
     notes: 'SM16716 V1.1, page 1: maximum clock 30MHz'
 summary: >-
-  At least 50 zero bits, then 25 bits per chip (a 1 and 24 bits of color), then one extra clock per
-  chip.
+  At least 50 zero bits, then 25 bits per chip (a 1 and 24 bits of color), then one extra clock
+  pulse per chip.
 timing:
   bitrate: 30MHz
   bitrate_notes: The top clock rate

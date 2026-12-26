@@ -4,8 +4,8 @@ frame:
   channels: 3
   channel_bits: 8
   start: >-
-    C1 and C2, a 24-bit mode command and its bitwise complement, then C3, a byte each for R, G, and
-    B: a 0 and a 7-bit current setting
+    C1 and C2, a 24-bit mode command and its complement (every bit flipped), then C3, a byte each
+    for R, G, and B: a 0 and a 7-bit current setting
   pixel: R, G, B, 8 bits each, high bit first
   latch: Every chip updates once the line has stayed low for the reset time
 signal: single-wire
@@ -31,7 +31,7 @@ summary: >-
   current word, then 24 bits of R, G, B per chip.
 timing:
   bitrate: 1.2MHz
-  bitrate_notes: The chips also accept slower bits, down to 400kHz
+  bitrate_notes: The chips also accept slower bits, down to 400 kbit/s
   bit_period: 830ns
   zero_pulse:
     min: 200ns
@@ -40,4 +40,4 @@ timing:
     min: 440ns
     max: 560ns
   reset: 80µs
-  notes: Between bytes of one frame the line must not stay low for more than 25µs
+  notes: Between bytes of one frame the line must not stay low for more than 25 µs

@@ -44,6 +44,6 @@ summary: >-
 timing:
   bitrate: 30MHz
   bitrate_notes: >-
-    The top clock rate, which differs by part: datasheets print 15 to 40MHz. Long chains stop
+    The top clock rate, which differs by part: datasheets print 15 to 40 MHz. Long chains stop
     working well below it
   notes: Data is read on the rising clock edge

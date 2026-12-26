@@ -18,5 +18,5 @@ sources:
 summary: 48 bits per chip into a shift register, latched by a third (strobe) wire.
 timing:
   bitrate: 20MHz
-  bitrate_notes: The top clock rate; 10MHz in a chain with SDO low
+  bitrate_notes: The top clock rate; 10 MHz in a chain with SDO low
   notes: Data is read on the rising clock edge

@@ -4,8 +4,8 @@ frame:
   channels: 3
   channel_bits: 12
   start: >-
-    A 36-bit header: twelve ones to measure the bit rate, 4 bits of gray-scale clock, an 8-bit
-    command (0x00 gray scale, 0x55 reset), a 12-bit chip count
+    A 36-bit header: twelve ones to measure the bit rate, 4 bits of grayscale clock, an 8-bit
+    command (0x00 grayscale, 0x55 reset), and a 12-bit chip count
   pixel: Three 12-bit values and a gap of two bit widths for each chip, last chip first
 signal: packet
 sources:

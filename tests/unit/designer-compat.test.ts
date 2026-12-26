@@ -204,17 +204,20 @@ describe('vendor protocol lists', () => {
   test('another part with the same protocol counts as protocol support', () => {
     const result = protocolSupport(controller('async4'), pixel('rgb12'));
     expect(result.support).toBe('protocol');
-    expect(result.via).toBe('WS2811');
+    expect(result.via).toBe('WS2811 protocol');
   });
 
   test('a protocol the list names by an alias ("WS281x") covers its parts', () => {
     const result = protocolSupport(controller('wild8'), pixel('rgb5'));
-    expect(result).toEqual({ support: 'protocol', via: 'WS2811' });
+    expect(result).toEqual({ support: 'protocol', via: 'WS2811 protocol' });
   });
 
   test('a wildcard stands for part numbers and for the chip a protocol is named after', () => {
     const wild = { ...controller('prefixes'), listedProtocols: ['WS281x'] };
-    expect(protocolSupport(wild, pixel('rgb5'))).toEqual({ support: 'protocol', via: 'WS281x' });
+    expect(protocolSupport(wild, pixel('rgb5'))).toEqual({
+      support: 'protocol',
+      via: 'lists WS281x',
+    });
     // A variant of that protocol is another frame: the wildcard doesn't promise it
     const rgbw = { ...pixel('rgbw5'), protocols: [{ id: 'ws2811-rgbw', name: 'WS2811 RGBW' }] };
     expect(protocolSupport(wild, rgbw).support).toBe('unlisted');
@@ -222,10 +225,10 @@ describe('vendor protocol lists', () => {
 
   test('a maker’s prefix alone ("WS", "APA") stands for its whole range', () => {
     const ws = protocolSupport(controller('prefixes'), pixel('rgb5'));
-    expect(ws).toEqual({ support: 'protocol', via: 'WS' });
+    expect(ws).toEqual({ support: 'protocol', via: 'lists WS' });
     expect(protocolSupport(controller('prefixes'), pixel('clk5'))).toEqual({
       support: 'protocol',
-      via: 'APA',
+      via: 'lists APA',
     });
     // Another maker's part is still not on the list
     expect(protocolSupport(controller('prefixes'), pixel('deep5')).support).toBe('unlisted');

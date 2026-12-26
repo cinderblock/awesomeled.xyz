@@ -9,7 +9,7 @@ frame:
   channels: 3
   channel_bits: 16
   pixel: G, R, B, 16 bits each, high bit first
-  latch: Every LED updates once the line has stayed low for the reset time
+  latch: Every chip updates once the line has stayed low for the reset time
 signal: single-wire
 sources:
   frame:

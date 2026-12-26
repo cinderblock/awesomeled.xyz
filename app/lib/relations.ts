@@ -919,7 +919,7 @@ export function linksForProtocol(
   });
   const members = [
     memberRow(
-      'Per its own datasheet',
+      'Shown by a datasheet',
       refs.filter((r) => !isClaim(r))
     ),
     memberRow(

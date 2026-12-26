@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import {
   SIGNAL_LABELS,
   SIGNAL_ORDER,
+  signalInSentence,
   type ProtocolPart,
   type ProtocolSummary,
 } from '~/lib/protocols/types';
@@ -148,7 +149,7 @@ export function SameChecker({ protocols, parts }: ProtocolTableProps) {
     verdict = (
       <>
         <strong>Not the same</strong>, though both use the same kind of signal (
-        {SIGNAL_LABELS[firstProtocol.signal].toLowerCase()}). {first.name}: {firstProtocol.summary}{' '}
+        {signalInSentence(firstProtocol.signal)}). {first.name}: {firstProtocol.summary}{' '}
         {second.name}: {secondProtocol.summary}
       </>
     );
@@ -156,8 +157,8 @@ export function SameChecker({ protocols, parts }: ProtocolTableProps) {
     verdict = (
       <>
         <strong>Different signals</strong>: {first.name} takes{' '}
-        {SIGNAL_LABELS[firstProtocol.signal].toLowerCase()} ({firstProtocol.name}), {second.name}{' '}
-        {SIGNAL_LABELS[secondProtocol.signal].toLowerCase()} ({secondProtocol.name}).
+        {signalInSentence(firstProtocol.signal)} ({firstProtocol.name}); {second.name} takes{' '}
+        {signalInSentence(secondProtocol.signal)} ({secondProtocol.name}).
       </>
     );
   }

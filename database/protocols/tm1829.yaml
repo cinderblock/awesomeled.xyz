@@ -22,8 +22,8 @@ sources:
       TM1829 V1.5, page 7: T0L 150 / 300 / 450ns, T1L 600 / 800 / 1000ns, period at least 1.2µs,
       reset high for 140µs or more, 500µs typical
 summary: >-
-  An inverted line with its own timing; a 24-bit packet that starts with 0xFF sets the current, so
-  the first byte of a color packet must stay below 0xFF.
+  An inverted line (it idles high, and every bit starts with a low pulse); a 24-bit packet that
+  starts with 0xFF sets the current, so the first byte of a color packet must stay below 0xFF.
 timing:
   bitrate: 800kHz
   bit_period: 1.2µs
@@ -34,4 +34,4 @@ timing:
     min: 600ns
     max: 1µs
   reset: 500µs
-  reset_notes: 'A high level: 140µs at least, 500µs typical'
+  reset_notes: 'A high level: 140 µs at least, 500 µs typical'

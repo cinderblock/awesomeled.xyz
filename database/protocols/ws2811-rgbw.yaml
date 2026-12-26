@@ -37,4 +37,4 @@ timing:
     max: 1µs
   reset: 350µs
   reset_notes: >-
-    The longest any member asks for (WS2814A); the 2015 SK6812RGBW sheet asks for 80µs
+    The longest any member asks for (WS2814A); the 2015 SK6812RGBW datasheet asks for 80 µs

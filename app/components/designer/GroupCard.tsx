@@ -330,7 +330,7 @@ export function GroupCard({
                   pixel.channels === 3 ? null : `${pixel.channels} channels`,
                   pixel.pixelsPerPart > 1 ? `${pixel.pixelsPerPart} pixels per chip` : null,
                   power
-                    ? `${fmtWatts(power.pixelMaxWatts)} at full white${pixel.series ? ' (colours in series)' : ''}`
+                    ? `${fmtWatts(power.pixelMaxWatts)} at full white${pixel.series ? ' (colors in series)' : ''}`
                     : null,
                   pixel.bitrateHz ? fmtHz(pixel.bitrateHz) : null,
                 ]
@@ -432,7 +432,7 @@ export function GroupCard({
               )}
               {group.controllerFit?.support === 'protocol' && (
                 <span className="designer-badge designer-badge--good">
-                  lists {group.controllerFit.supportVia}
+                  {group.controllerFit.supportVia}
                 </span>
               )}
               <span className="designer-slot-facts">

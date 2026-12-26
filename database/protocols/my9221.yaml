@@ -4,7 +4,7 @@ frame:
   channels: 3
   channel_bits: 16
   pixel: >-
-    Per chip a 16-bit command, then twelve 16-bit values, high bit first: four pixels in 208 bits
+    Per chip: a 16-bit command, then twelve 16-bit values, high bit first: four pixels in 208 bits
   latch: After the reset time, four pulses on the data line
 signal: clocked
 sources:
@@ -20,11 +20,11 @@ sources:
       220µs before the latch
 summary: >-
   208 bits per chip (a 16-bit command and twelve 16-bit words), read on both clock edges; latched by
-  pulses on the data line with the clock parked.
+  pulses on the data line with the clock held still.
 timing:
   bitrate:
     min: 140kHz
     max: 20MHz
-  bitrate_notes: 'Data bits: the clock runs at 0.07 to 10MHz and carries two bits per cycle'
+  bitrate_notes: 'Data bits: the clock runs at 0.07 to 10 MHz and carries two bits per cycle'
   reset: 220µs
   reset_notes: The clock held still before the latch pulses

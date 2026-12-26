@@ -6,7 +6,7 @@ frame:
   start: 32 zero bits
   pixel: A 1, then three 5-bit values, high bit first
   end: >-
-    One extra clock per pixel with the data line low; the new values show after them
+    One extra clock pulse per pixel with the data line low; the new values show after them
 signal: clocked
 sources:
   frame:
@@ -22,9 +22,9 @@ sources:
       retrieved: '2026-11-20'
       notes: 'UCS6909 datasheet, page 1: maximum 15MHz, 10MHz recommended'
 summary: >-
-  32 zero bits, then a 16-bit word per pixel (a 1 and three 5-bit values), then one extra clock per
-  word.
+  32 zero bits, then 16 bits per pixel (a 1 and three 5-bit values), then one extra clock pulse per
+  pixel.
 timing:
   bitrate: 25MHz
-  bitrate_notes: The top clock rate; 15MHz is recommended, and is the most the UCS6909 takes
+  bitrate_notes: The top clock rate; 15 MHz is recommended, and is the most the UCS6909 takes
   notes: Data is read on the rising clock edge

@@ -3,7 +3,7 @@ frame:
   pixel_bits: 48
   channels: 3
   channel_bits: 16
-  pixel: Three 16-bit values, high byte first
+  pixel: Three 16-bit values, high bit first
   latch: Every chip updates once the line has stayed low for the reset time
 signal: single-wire
 sources:
@@ -36,6 +36,7 @@ timing:
     min: 520ns
     max: 800ns
   reset: 1ms
-  reset_notes: What the UCS8903 needs; the WS2816 latches after 280µs
+  reset_notes: What the UCS8903 needs; the WS2816 latches after 280 µs
   notes: >-
-    The pulse times are the WS2816's. The UCS8903 datasheet suggests 400ns for a 0 and 850ns for a 1
+    The pulse times are the WS2816's. The UCS8903 datasheet suggests 400 ns for a 0 and 850 ns for a
+    1

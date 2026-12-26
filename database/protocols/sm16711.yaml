@@ -14,10 +14,11 @@ sources:
       SM16711 V1.2, page 3: fDIN 833kHz at high speed, 417kHz at low speed, tested at 33% duty for a
       0 and 67% for a 1
 summary: >-
-  Return-to-zero bits with the current gain and output polarity set by an instruction register in
-  the stream. The only datasheet found prints no frame.
+  Single-wire pulses, high for a third of the bit for a 0 and two thirds for a 1. An instruction
+  register in the stream sets the current gain and output polarity. The only datasheet found does
+  not show the frame.
 timing:
   bitrate: 833kHz
-  bitrate_notes: The default speed; the chip also has a 417kHz mode
+  bitrate_notes: The default speed; the chip also has a 417 kbit/s mode
   notes: >-
     The datasheet gives duty cycles, not times: high for 33% of the bit for a 0 and 67% for a 1

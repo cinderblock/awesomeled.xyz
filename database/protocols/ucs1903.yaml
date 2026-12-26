@@ -25,7 +25,7 @@ summary: >-
   timing; 24 bits per chip.
 timing:
   bitrate: 800kHz
-  bitrate_notes: A SET pin selects 400kHz, with every time doubled
+  bitrate_notes: A SET pin selects 400 kbit/s, with every time doubled
   bit_period: 1.25µs
   zero_pulse: 250ns
   one_pulse: 1µs

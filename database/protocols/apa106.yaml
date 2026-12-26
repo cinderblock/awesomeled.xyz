@@ -1,7 +1,8 @@
 name: APA106
 notes: >-
-  The sheets also claim 800 kbps, which a 1.7µs bit cannot reach. A measured PD9823 (the PL9823
-  driver) decides like a WS2812, so WS2811 timing probably works, but no datasheet promises it.
+  The datasheets also claim 800 kbit/s, which a 1.7 µs bit cannot reach. A measured PD9823 (the
+  PL9823 driver) decides like a WS2812, so WS2811 timing probably works, but no datasheet promises
+  it.
 frame:
   pixel_bits: 24
   channels: 3
@@ -33,4 +34,4 @@ timing:
   zero_pulse: 350ns
   one_pulse: 1.36µs
   reset: 50µs
-  notes: The SK6822 and P943 sheets also draw a 12µs gap after every pixel
+  notes: The SK6822 and P943 datasheets also draw a 12 µs gap after every pixel

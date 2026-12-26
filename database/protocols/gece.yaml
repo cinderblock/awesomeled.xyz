@@ -5,7 +5,7 @@ frame:
   pixel_bits: 26
   channels: 3
   channel_bits: 4
-  start: A start bit, high for 10µs
+  start: A start bit, high for 10 µs
   pixel: >-
     A 6-bit bulb address, 8 bits of brightness, then 4 bits each of blue, green, and red, high bit
     first
@@ -32,4 +32,5 @@ timing:
   reset: 30µs
   reset_notes: The quiet time between packets
   notes: >-
-    After a 10µs high start bit, a 0 is 10µs low then 20µs high, and a 1 is 20µs low then 10µs high
+    After a 10 µs high start bit, a 0 is 10 µs low then 20 µs high, and a 1 is 20 µs low then 10 µs
+    high

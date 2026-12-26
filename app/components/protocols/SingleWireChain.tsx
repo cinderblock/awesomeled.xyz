@@ -42,7 +42,7 @@ function pixelDone(k: number): number {
  * A single-wire chain: the controller sends one frame per pixel, back to
  * back. Each pixel keeps the first frame that reaches it and passes the rest
  * on; nothing lights up until the line has been low for the reset time, then
- * every pixel shows its new colour at once.
+ * every pixel shows its new color at once.
  */
 export function SingleWireChain({
   bitsPerPixel,
@@ -100,12 +100,12 @@ export function SingleWireChain({
     } else if (done === 0) {
       status = `The controller sends ${GEO.pixels} frames back to back, one per pixel, ${frameUs} µs each.`;
     } else {
-      status = `${done} of ${GEO.pixels} pixels have their new colour stored, but still show the old one.`;
+      status = `${done} of ${GEO.pixels} pixels have their new color stored, but still show the old one.`;
     }
   } else if (phase.stage === 'reset') {
     status = `The line stays low. After ${resetUs} µs every pixel takes this as the end of the update.`;
   } else {
-    status = 'Latched: every pixel shows its new colour at the same moment.';
+    status = 'Latched: every pixel shows its new color at the same moment.';
   }
 
   return (
@@ -117,7 +117,7 @@ export function SingleWireChain({
       caption={
         <>
           Slowed down ({Math.round(realUs)} µs real time: {frameUs} µs/pixel + {resetUs} µs reset
-          for {resetPart}). Bars show buffered colours waiting for the reset latch.
+          for {resetPart}). Bars show buffered colors waiting for the reset latch.
         </>
       }
     >

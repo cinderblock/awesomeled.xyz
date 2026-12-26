@@ -4,8 +4,8 @@ frame:
   channels: 3
   channel_bits: 8
   pixel: >-
-    R, G, B, one serial character each: a start bit, 8 data bits (low bit first) and a stop bit
-  latch: Every Pixie updates after 1ms without data
+    R, G, B, one serial character each: a start bit, 8 data bits (low bit first), and a stop bit
+  latch: Every Pixie updates after 1 ms without data
 signal: uart
 sources:
   frame:

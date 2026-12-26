@@ -4,9 +4,9 @@ frame:
   channels: 3
   channel_bits: 16
   start: >-
-    A prefix (time-out, one clock pulse, time-out, at least 21µs each), then 48 bits: an 8-bit
+    A prefix (time-out, one clock pulse, time-out, at least 21 µs each), then 48 bits: an 8-bit
     command, a 14-bit wait counter, the number of chips minus one in 14 bits, 8 configuration bits,
-    4 reserved
+    and 4 reserved
   pixel: >-
     C, B, A, 16 bits each, last chip first; one command adds 24 bits of current gain per chip
   latch: 'None: a recognized packet restarts the PWM cycle with the new data'

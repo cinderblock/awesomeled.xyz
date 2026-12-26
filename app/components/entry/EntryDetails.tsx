@@ -66,6 +66,7 @@ export function KeyValueGrid({
   sources = {},
   measurements = {},
   pathPrefix,
+  labels = {},
   status,
 }: {
   entries: [string, unknown][];
@@ -81,6 +82,8 @@ export function KeyValueGrid({
   measurements?: Record<string, Measurement[]>;
   /** Dotted path of the group these entries sit in ("outputs"), for nameLinks/sources lookup */
   pathPrefix?: string;
+  /** Labels for this page only, by dotted path, over the usual ones */
+  labels?: Record<string, string>;
   status?: string | null;
 }) {
   const ctx: FormatContext = {
@@ -96,7 +99,8 @@ export function KeyValueGrid({
       {entries.map(([key, value]) => (
         <div key={key} className="detail-row">
           <dt className="detail-key detail-key--label">
-            {fieldLabel(key, pathPrefix ? `${pathPrefix}.${key}` : key)}
+            {labels[pathPrefix ? `${pathPrefix}.${key}` : key] ??
+              fieldLabel(key, pathPrefix ? `${pathPrefix}.${key}` : key)}
           </dt>
           <dd className="detail-value">
             {key === 'price' && priceSource !== undefined ? (

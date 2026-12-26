@@ -26,5 +26,5 @@ timing:
     max: 1MHz
   bitrate_notes: The chips measure the rate from the sync frame
   reset: 500µs
-  reset_notes: Low between frames; gaps inside a frame must stay under 100µs
+  reset_notes: Low between frames; gaps inside a frame must stay under 100 µs
   notes: A high-to-low change is a 1 and low-to-high a 0; the line idles low

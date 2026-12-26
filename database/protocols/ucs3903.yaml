@@ -24,7 +24,7 @@ timing:
   zero_pulse: 250ns
   one_pulse: 450ns
   reset: 24µs
-  reset_notes: A gap as short as 8µs inside a frame may already latch
+  reset_notes: A gap as short as 8 µs inside a frame may already latch
   notes: >-
-    The pulse times the datasheet asks a controller to send; the chip itself passes on 200ns and
-    400ns
+    The pulse times the datasheet asks a controller to send; the chip itself passes on 200 ns and
+    400 ns

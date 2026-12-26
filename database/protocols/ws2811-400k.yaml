@@ -33,4 +33,4 @@ timing:
     min: 1.6µs
     max: 2µs
   reset: 200µs
-  reset_notes: What the TM1809 asks for; the TM1803 latches after 24µs
+  reset_notes: What the TM1809 asks for; the TM1803 latches after 24 µs

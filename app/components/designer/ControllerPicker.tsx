@@ -98,7 +98,7 @@ function OptionRow({
             )}
             {fit.support === 'protocol' && (
               <span className="designer-badge designer-badge--good">
-                <CircleCheck size={12} aria-hidden="true" /> lists {fit.supportVia}
+                <CircleCheck size={12} aria-hidden="true" /> {fit.supportVia}
               </span>
             )}
             {c.kind === 'board' && (

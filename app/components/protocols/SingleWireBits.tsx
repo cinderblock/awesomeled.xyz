@@ -85,12 +85,12 @@ export function SingleWireBits({
   return (
     <AnimatedFigure
       timeline={timeline}
-      label={`The colour ${COLOURS[pick].name.toLowerCase()} as ${total} pulses on the data line, ${order} order`}
+      label={`The color ${COLOURS[pick].name.toLowerCase()} as ${total} pulses on the data line, ${order} order`}
       status={status}
       onStep={() => timeline.seek((read >= total ? 0 : read + 1) * SECONDS_PER_BIT + 0.001)}
       stepLabel="Next bit"
       extraControls={
-        <div className="proto-swatches" role="group" aria-label="Colour to send">
+        <div className="proto-swatches" role="group" aria-label="Color to send">
           {COLOURS.map((c, i) => (
             <button
               key={c.name}
@@ -111,7 +111,7 @@ export function SingleWireBits({
       }
       caption={
         <>
-          Pick a colour or step bit by bit ({order} order, {orderPart}).
+          Pick a color or step bit by bit ({order} order, {orderPart}).
           {windows && (
             <>
               {' '}
