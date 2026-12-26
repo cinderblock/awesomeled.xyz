@@ -4,7 +4,7 @@ creator:
   page: https://www.witop-tech.com/product-item/dc12v-addressable-high-brightness-smd5050-led-chip-cs8812b/
 manufacturers:
   - Witop
-notes: Built-in 8->12bit gamma correction. "B" version is "without original program". Similar to GS8208
+notes: Built-in 8->12bit gamma correction. "B" version is "without original program"
 color:
   channel_bits: 8
   pwm_frequency: 8kHz
@@ -35,6 +35,14 @@ other_links:
 physical:
   packages:
     - '5050'
+related:
+  - type: related
+    ref: pixel-ics/gs8208
+    notes: The CS8812 datasheet is the GS8208 V0.1 text with the name changed
+    source:
+      url: https://www.superlightingled.com/PDF/CS8812-LED-Chip-Datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: "Same tables and drawings as Genesis's GS8208 V0.1; the PDF's hidden text still names the GS8208 where the page shows 'The CS8812'"
 sources:
   variants:
     url: https://www.witop-tech.com/product-item/dc12v-addressable-high-brightness-smd5050-led-chip-cs8812b/
