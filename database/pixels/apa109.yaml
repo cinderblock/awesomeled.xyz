@@ -8,7 +8,7 @@ aliases:
 color:
   order: GRBW
   channel_bits: 8
-  pwm_frequency: 1.1kHz
+  pwm_frequency: 1.2kHz
 data:
   protocol: ws2811-rgbw
   protocol_basis: datasheet
@@ -56,3 +56,7 @@ sources:
     url: https://web.archive.org/web/20250113200646/https://neon-world.com/en/product_detail.php?cid=59&id=167
     retrieved: '2026-11-18'
     notes: APA Electronic APA-109-RGBW product page ('4ch integrated RGBW SMD LED'). Bit rate not stated there; Advatek's protocol index lists APA109 as Data-Only, 8 bits, RGBW.
+  color.pwm_frequency:
+    url: https://neon-world.com/uploads/soft/20180416/1523869790.pdf
+    retrieved: '2026-12-25'
+    notes: "APA-109-RGBW Rev 02 p5: 'The frequency FPWM' 1.2 KHZ typical"
