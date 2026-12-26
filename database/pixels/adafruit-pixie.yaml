@@ -51,9 +51,9 @@ sources:
     retrieved: '2026-11-18'
     notes: setPixelColor stores p[0] = r, p[1] = g, p[2] = b
   color.pwm_frequency:
-    url: https://www.advateklighting.com/pixel-protocols/adafruit-pixie
-    retrieved: '2026-11-18'
-    notes: "'PWM Rate 500Hz', 'Unsuitable for cameras' (ENTTEC: 500Hz); Adafruit gives no PWM rate"
+    url: https://cdn-learn.adafruit.com/downloads/pdf/pixie-3-watt-smart-chainable-led-pixels.pdf
+    retrieved: '2026-12-25'
+    notes: "Guide p9: 'The PWM peripheral runs at about 500Hz'"
   electrical.supply_voltage:
     url: https://learn.adafruit.com/pixie-3-watt-smart-chainable-led-pixels/pinouts
     retrieved: '2026-11-18'
@@ -69,8 +69,12 @@ sources:
     - url: https://github.com/adafruit/Adafruit_Pixie/blob/master/Adafruit_Pixie.cpp
       retrieved: '2026-11-18'
       notes: Adafruit's library writes 3 bytes per pixel (r, g, b) and waits 1 ms after a frame before the next ('Wait for 1ms elapsed since prior call')
+  technical_notes:
+    url: https://cdn-learn.adafruit.com/downloads/pdf/pixie-3-watt-smart-chainable-led-pixels.pdf
+    retrieved: '2026-12-25'
+    notes: "Guide p7: 'Microchip PIC12F1571'"
 technical_notes:
-  - Built around a PIC12F1572 microcontroller, one IRLML2060 MOSFET per color (no constant-current driver) and a 3W RGB LED
+  - Built around a PIC12F1571 microcontroller, one IRLML2060 MOSFET per color (no constant-current driver) and a 3W RGB LED
   - The colour must be refreshed at least every 2 seconds (Adafruit suggests every second) or the LED times out and turns off
   - A temperature cutoff turns the LED off until it cools
   - 24.1 x 19.7 x 8.2 mm, 2 g, with M2 mounting holes
