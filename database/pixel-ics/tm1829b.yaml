@@ -1,0 +1,73 @@
+name: TM1829B
+status: active
+creator: Titan Micro Electronics
+notes: Newer than the TM1829 and not a drop-in for it. It takes the TM1814 frame, with finer current steps
+color:
+  channel_bits: 8
+  pwm_frequency: 1kHz
+  pwm_frequency_notes: 900-1100 Hz
+data:
+  protocol: tm1814
+  protocol_basis: datasheet
+  protocol_notes: The frame's white byte is always 0
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: Works with 0/1-code periods from 1.25 us (800 kHz) to 2.5 us (400 kHz)
+  pixel_size_bits: 32
+  backup_line: false
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/b3457266985477c4a79c75dd89d81ec9.pdf # Titan Micro TM1829B V1.0 (Chinese), LCSC's direct file for C52109855
+  version: V1.0
+  language: zh-CN
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: Recommended maximum on the OUT ports; the feature list and the absolute maximum say 32V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 4.5-6.5 V; built-in 5 V regulator, so 6-24 V supplies feed VDD through a series resistor
+  max_current: 38mA
+  current_programmable: true
+  current_range: 6.5-38mA
+physical:
+  packages:
+    - SOP-8
+price:
+  - qty: 10
+    price: 0.0695
+    sku: TM1829B-SOP8-TA2105B
+  - qty: 1000
+    price: 0.0431
+    sku: TM1829B-SOP8-TA2105B
+  - qty: 8000
+    price: 0.0368
+    sku: TM1829B-SOP8-TA2105B
+price_source:
+  part: C52109855
+  retrieved: '2026-12-25'
+  url: https://www.lcsc.com/product-detail/C52109855.html
+  vendor: LCSC
+related:
+  - type: variant
+    ref: pixel-ics/tm1829
+    notes: The original TM1829 takes a different frame, with 24 bits per chip and 32 current steps from 10 to 41mA
+sources:
+  status:
+    url: https://www.lcsc.com/product-detail/C52109855.html
+    retrieved: '2026-12-25'
+    notes: TM1829B-SOP8-TA2105B in stock at LCSC (50 pcs), normal lifecycle
+  data.protocol:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b3457266985477c4a79c75dd89d81ec9.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.0 section 12: frame 'C1 C2 D1 D2 D3 D4 ... Dn Reset', reset active high; C1, C2 and each D are 8 x 4 bits (W, R, G, B), and 'W[7:0]为无效数据位，固定设置为0' (W is not used, always 0). Timing: T0l up to 410 ns, T1l from 650 ns, reset 200 us"
+  color.pwm_frequency:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b3457266985477c4a79c75dd89d81ec9.pdf
+    retrieved: '2026-12-25'
+    notes: "Switching characteristics, 'OUT PWM 输出频率 Fout' 900 / 1000 / 1100 Hz"
+  electrical.max_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b3457266985477c4a79c75dd89d81ec9.pdf
+    retrieved: '2026-12-25'
+    notes: "Features: '恒流电流能够实现64级调节（6.5mA—38mA）' (constant current in 64 steps)"
+  electrical.output_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b3457266985477c4a79c75dd89d81ec9.pdf
+    retrieved: '2026-12-25'
+    notes: "Recommended operating conditions: 'OUT 端口电压 Vout' maximum 24.0V; features 'OUT输出端口耐压32V'; absolute maximum -0.4 to +32.0V"
