@@ -241,6 +241,12 @@ test.describe('System Designer: building a design', () => {
     const lines = await meta.allInnerTexts();
     const firstShield = lines.findIndex((line) => line.includes('needs '));
     expect(firstShield).toBeGreaterThan(20);
+
+    // One line says why the prices start over, right before the first of them
+    const list = controllers.locator('.designer-options').first();
+    const rows = await list.locator('> li').allInnerTexts();
+    expect(rows[firstShield]).toBe('These also need a host board, which is not in the price.');
+    await expect(list.locator('.designer-options-note')).toHaveCount(1);
   });
 
   test('an adapter brings its host board into the parts list', async ({ page }) => {

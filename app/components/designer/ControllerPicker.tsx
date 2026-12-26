@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { CircleCheck, Cpu, Search } from 'lucide-react';
 import {
@@ -6,6 +6,7 @@ import {
   controllerPrice,
   describeLayout,
   evaluateController,
+  needsHost,
   fmtCost,
   fmtInt,
   fmtUsd,
@@ -215,6 +216,8 @@ export function ControllerPicker({
 
   const selected = sorted.find((c) => c.controller.id === selectedId);
   const fits = sorted.filter((c) => c.fit.ok && c.controller.id !== selectedId);
+  // Sorted by price, the list starts over where the half-controllers begin
+  const firstWithHost = sort === 'price' ? fits.findIndex((c) => needsHost(c.controller)) : -1;
   const unfit = sorted.filter((c) => !c.fit.ok && c.controller.id !== selectedId);
   const target = group.pixel
     ? `${describeLayout(group.layout)} ${group.pixel.name}`
@@ -273,13 +276,19 @@ export function ControllerPicker({
         {group.pixel ? '' : ' (pick pixels for a sharper list)'}.
       </p>
       <ul className="designer-options">
-        {fits.map((candidate) => (
-          <OptionRow
-            key={candidate.controller.id}
-            candidate={candidate}
-            selected={false}
-            onSelect={() => onSelect(candidate.controller.id)}
-          />
+        {fits.map((candidate, i) => (
+          <Fragment key={candidate.controller.id}>
+            {i === firstWithHost && (
+              <li className="designer-options-note">
+                These also need a host board, which is not in the price.
+              </li>
+            )}
+            <OptionRow
+              candidate={candidate}
+              selected={false}
+              onSelect={() => onSelect(candidate.controller.id)}
+            />
+          </Fragment>
         ))}
       </ul>
 
