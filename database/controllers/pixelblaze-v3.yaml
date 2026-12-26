@@ -8,7 +8,7 @@ creator:
 vendors:
   - name: Crowd Supply
     page: https://www.crowdsupply.com/hencke-technologies/pixelblaze-v3
-notes: $19 busable output expanders have 8ch ea (max 51K pixels).
+notes: Pattern software cannot send it pixels. Art-Net and sACN reach only its brightness, speed, playlist, and pattern controls. $19 busable output expanders have 8 channels each (51K pixels at most).
 inputs:
   physical:
     Wi-Fi:
@@ -71,6 +71,10 @@ software:
   firmware:
     - Pixelblaze
 sources:
+  notes:
+    url: https://electromage.com/docs/dmx
+    retrieved: '2026-12-25'
+    notes: "'Pixelblaze does not accept raw pixel data over DMX'. inputs.protocols is left out for that reason"
   inputs.physical:
     url: https://electromage.com/pixelblaze
     retrieved: '2026-11-18'
