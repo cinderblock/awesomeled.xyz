@@ -65,6 +65,11 @@ sources:
     url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
     retrieved: '2026-11-18'
     notes: Inverted single-wire RZ. DO stays high until it forwards data ('在转发数据之前，DO端口一直为高电平'), the 0 and 1 codes are told apart by their low time (T0l 310-410 ns, T1l 650-1000 ns, 1.25 us period) and Reset is a high level of 200-20,000 us. Same polarity as the TM1829, but with no constant-current command packet (TM1829 treats a packet whose first byte is 0xFF as a current setting).
+  technical_notes:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
+    retrieved: '2026-12-25'
+    notes: "V1.3 p4: '外控切换至内控时间 Tos, DIN 无脉冲输入' 600 ms minimum; built-in patterns section: '突然丢失300ms左右后，芯片进入内控模式'; data section: '高电平时间不应大于20000μs，否则芯片有可能切换至内控模式'"
 technical_notes:
-  - 'Internal-control mode: with no pulses on DIN for 600 ms the chip plays fixed seven-color patterns in sync and sends its own data downstream (500 kHz, up to 2048 points), so chips after a failed one keep running and strips can run without a controller'
+  - 'Internal-control mode: with no pulses on DIN the chip plays fixed seven-color patterns in sync and sends its own data downstream (500 kHz, up to 2048 points), so chips after a failed one keep running and strips can run without a controller. The datasheet gives two figures for how long the signal must be gone: 600 ms at least (switching table) and about 300 ms (built-in patterns section)'
+  - 'Hold the reset level between 200 us and 20 ms: any longer and the chip may switch to internal control'
   - Between bytes of one frame the line must not stay high for more than 50 us, or the chip resets
