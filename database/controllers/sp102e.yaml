@@ -8,6 +8,7 @@ vendors:
 inputs:
   physical:
     IR: true
+  protocols: []
   standalone: true # built-in patterns, chosen with the IR remote
 outputs:
   count: 1
@@ -24,6 +25,10 @@ images:
     credit: Sperll
 price: 13
 sources:
+  inputs.protocols:
+    url: https://web.archive.org/web/20170926215041/http://www.sperll.com/a/chanpinzhongxin/SP102E/2017/0802/115.html
+    retrieved: '2026-12-25'
+    notes: "Sperll: '一款红外控制器' (an infrared controller). It names no other input"
   status:
     url: https://sperll.com/
     retrieved: '2026-11-18'
