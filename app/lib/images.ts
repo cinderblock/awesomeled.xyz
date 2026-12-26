@@ -1,3 +1,4 @@
+import { withBase } from './base';
 import type { BaseEntry } from './types';
 
 /**
@@ -14,10 +15,15 @@ export const THUMB_SIZES = { xs: 80, sm: 240, md: 480 } as const;
 export type ThumbSize = keyof typeof THUMB_SIZES;
 export type ImageSize = ThumbSize | 'full';
 
-/** Public URL of an entry image (full original, or a derived thumbnail). */
-export function imageUrl(category: string, file: string, size: ImageSize = 'full'): string {
+/** Path of an entry image on the site (full original, or a derived thumbnail). */
+export function imagePath(category: string, file: string, size: ImageSize = 'full'): string {
   if (size === 'full') return `/database-images/${category}/${file}`;
   return `/database-thumbs/${size}/${category}/${file.replace(/\.[^.]+$/, '')}.webp`;
+}
+
+/** The same image as this copy of the site serves it, for a `src`. */
+export function imageUrl(category: string, file: string, size: ImageSize = 'full'): string {
+  return withBase(imagePath(category, file, size));
 }
 
 /**

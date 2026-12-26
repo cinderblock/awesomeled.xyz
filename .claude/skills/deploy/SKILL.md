@@ -30,8 +30,9 @@ or `gh`** — you must query the Cloudflare API. That's what `check-deploy.ts` d
 ### 2. GitHub Actions — CI + backup
 
 `.github/workflows/deploy.yml` runs on push to `master` and on PRs:
-lint/typecheck → Playwright tests → build → **deploy to GitHub Pages** (backup
-of the public site). This _is_ visible to `gh`:
+lint/typecheck → Playwright tests, on the production build and the backup's own
+build too → **deploy to GitHub Pages** (backup of the public site, at
+https://cinderblock.github.io/awesomeled.xyz/). This _is_ visible to `gh`:
 
 ```sh
 gh run list --workflow=deploy.yml --limit 5      # recent runs

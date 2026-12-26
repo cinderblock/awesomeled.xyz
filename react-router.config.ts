@@ -1,15 +1,33 @@
 import type { Config } from '@react-router/dev/config';
-import { copyFile, readdir, rename, rm, rmdir } from 'node:fs/promises';
-import { join } from 'node:path';
+import { copyFile, mkdir, readdir, rename, rm, rmdir } from 'node:fs/promises';
+import { dirname, join, relative } from 'node:path';
 import { getAllRoutes } from './app/lib/data';
+import { siteBase } from './scripts/site-base';
 
 /** rmdir refuses a folder with something in it, which is what we want. */
 function ignoreNotEmpty(error: NodeJS.ErrnoException) {
   if (error.code !== 'ENOTEMPTY' && error.code !== 'EEXIST') throw error;
 }
 
+/**
+ * Prerendering puts pages under the site's folder (awesomeled.xyz/pixels/...)
+ * and leaves the assets beside it. The host serves that folder from the top of
+ * the build, so everything belongs there.
+ */
+async function liftOutOfFolder(client: string, folder: string) {
+  const files = await readdir(folder, { recursive: true, withFileTypes: true });
+  for (const file of files.filter((f) => f.isFile())) {
+    const from = join(file.parentPath, file.name);
+    const to = join(client, relative(folder, from));
+    await mkdir(dirname(to), { recursive: true });
+    await rename(from, to);
+  }
+  await rm(folder, { recursive: true });
+}
+
 export default {
   ssr: false,
+  basename: siteBase(),
   // Pre-render routes for static site generation
   // This generates static HTML files for each route
   async prerender() {
@@ -26,6 +44,8 @@ export default {
   // URL was asked for, and the router renders the not-found page.
   async buildEnd({ reactRouterConfig }) {
     const client = join(reactRouterConfig.buildDirectory, 'client');
+    const base = siteBase();
+    if (base !== '/') await liftOutOfFolder(client, join(client, base));
     await copyFile(join(client, '__spa-fallback.html'), join(client, '404.html'));
 
     // Every prerendered path also gets a `.data` file, which the app fetches
@@ -43,7 +63,10 @@ export default {
     // serve at /pixels/ after redirecting /pixels there. Every link, the
     // sitemap and the canonical tags say /pixels, so each visit from outside
     // paid for that redirect. As pixels.html the page is served at /pixels
-    // itself, and Cloudflare Pages sends the old /pixels/ to it.
+    // itself, and Cloudflare Pages sends the old /pixels/ to it. GitHub Pages
+    // has no such redirect: there /pixels/ would be a 404, while the folder's
+    // index.html answers both.
+    if (base !== '/') return;
     const pages = (await readdir(client, { recursive: true, withFileTypes: true })).filter(
       (file) => file.isFile() && file.name === 'index.html' && file.parentPath !== client
     );

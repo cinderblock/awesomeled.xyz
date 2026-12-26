@@ -5,13 +5,14 @@
  */
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { withBase } from './base';
 import { prepareIndex, type PreparedIndex, type SearchDoc } from './search';
 
 let indexPromise: Promise<PreparedIndex> | null = null;
 
 /** The search index, fetched on first call and cached for the page's life. */
 export function loadSearchIndex(): Promise<PreparedIndex> {
-  indexPromise ??= fetch('/search-index.json')
+  indexPromise ??= fetch(withBase('/search-index.json'))
     .then((res) => {
       if (!res.ok) throw new Error(`search index: HTTP ${res.status}`);
       return res.json() as Promise<SearchDoc[]>;

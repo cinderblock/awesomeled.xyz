@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router';
+import { withBase } from '~/lib/base';
 import type { Category } from '~/lib/types';
 
 interface DiagramNodeProps {
@@ -365,7 +366,7 @@ export function DiagramNode({
 
   return (
     <a
-      href={category.path}
+      href={withBase(category.path)}
       onClick={handleClick}
       className={`diagram-node ${isMain ? 'diagram-node--main' : ''} ${isHighlighted ? 'diagram-node--highlighted' : ''} ${isDimmed ? 'diagram-node--dimmed' : ''}`}
       style={{ '--node-hue': category.color.hue } as React.CSSProperties}

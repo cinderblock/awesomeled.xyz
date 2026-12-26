@@ -13,13 +13,14 @@ import interLatin from './fonts/inter-latin.woff2?url';
 import { RainbowProvider } from '~/context/RainbowContext';
 import { Layout as AppLayout } from '~/components/layout/Layout';
 import { NotFound } from '~/components/search/NotFound';
+import { withBase } from '~/lib/base';
 import { pageTitle } from '~/lib/meta';
 
 export const links: Route.LinksFunction = () => [
-  { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
-  { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml' },
-  { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
-  { rel: 'manifest', href: '/site.webmanifest' },
+  { rel: 'icon', href: withBase('/favicon.ico'), sizes: '48x48' },
+  { rel: 'icon', href: withBase('/icon.svg'), type: 'image/svg+xml' },
+  { rel: 'apple-touch-icon', href: withBase('/apple-touch-icon.png'), sizes: '180x180' },
+  { rel: 'manifest', href: withBase('/site.webmanifest') },
   // The one font file every page needs, fetched alongside the stylesheet
   // instead of after it (styles/fonts.css has the rest, loaded on demand).
   // Fonts are always fetched in CORS mode, so the preload must say so too.

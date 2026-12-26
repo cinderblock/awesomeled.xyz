@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -90,7 +90,7 @@ jobs:
     steps:
       # Full history: "Reviewed" dates are each entry's last reviewing commit
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -107,63 +107,43 @@ jobs:
         run: bun run test:e2e
 
       # The suite above runs against the dev server, which is not prerendered.
-      # Hydration errors only exist in the static build, so test that too.
-      - name: Build
+      # Hydration errors only exist in the static build, so test that too. This
+      # is the same build Cloudflare Pages makes for awesomeled.xyz.
+      - name: Build for production
         run: bun run build
 
       - name: Test the production build
         run: bun run test:prod
 
+      # GitHub Pages serves the repository's site from a folder, so the backup
+      # copy needs a build that knows it. It replaces the one above in build/.
+      - name: Build for the GitHub Pages backup
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}/
+        run: bun run build
+
+      - name: Test the backup build
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}/
+        run: bun run test:backup
+
       - name: Upload test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
 
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      # Full history: "Reviewed" dates are each entry's last reviewing commit
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Build
-        run: bun run build
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-bundle
-          path: build/
-          retention-days: 30
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-        with:
-          # Self-enable the Pages site on first run (the repo had Pages off).
-          enablement: true
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload the backup
+        uses: actions/upload-pages-artifact@v5
         with:
           path: build/client
 
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
-    needs: build
+    needs: test
     if: github.ref == 'refs/heads/master' && github.event_name == 'push'
     environment:
       name: github-pages
@@ -171,4 +151,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

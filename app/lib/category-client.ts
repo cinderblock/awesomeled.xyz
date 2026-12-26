@@ -5,6 +5,7 @@
  * show any combination of entries.
  */
 
+import { withBase } from './base';
 import type { FieldMeta } from './fields';
 import type { BaseEntry } from './types';
 
@@ -26,7 +27,7 @@ const cache = new Map<string, Promise<CategoryData>>();
 export function loadCategory(categoryId: string): Promise<CategoryData> {
   let promise = cache.get(categoryId);
   if (!promise) {
-    promise = fetch(`/${encodeURIComponent(categoryId)}.json`)
+    promise = fetch(withBase(`/${encodeURIComponent(categoryId)}.json`))
       .then((res) => {
         if (!res.ok) throw new Error(`${categoryId}: HTTP ${res.status}`);
         return res.json() as Promise<CategoryExport>;

@@ -1,6 +1,7 @@
 import { PageWrapper } from '~/components/layout/PageWrapper';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { RainbowText } from '~/components/ui/RainbowText';
+import { SiteLink } from '~/components/ui/SiteLink';
 import AboutContent, { lead } from '~/content/about.mdx';
 import { pageMeta } from '~/lib/meta';
 import { SITE_NAME } from '~/lib/site';
@@ -27,7 +28,7 @@ export default function About() {
 
       <div className="prose">
         <p className="prose-lead">{lead}</p>
-        <AboutContent />
+        <AboutContent components={{ a: SiteLink }} />
       </div>
     </PageWrapper>
   );

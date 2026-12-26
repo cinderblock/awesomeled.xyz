@@ -5,6 +5,7 @@ import { defineConfig, normalizePath, type Plugin } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import path from 'path';
+import { siteBase } from './scripts/site-base';
 import { databaseThumbs } from './scripts/thumbs';
 
 function relativeSourcemaps(): Plugin {
@@ -81,6 +82,7 @@ function quietWatcher(): Plugin {
 }
 
 export default defineConfig({
+  base: siteBase(),
   plugins: [
     mdx({
       rehypePlugins: [[rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }]],

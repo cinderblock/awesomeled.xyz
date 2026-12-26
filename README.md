@@ -182,7 +182,7 @@ The site ships as prerendered HTML that React then takes over. A page whose
 first render in the browser differs from that HTML (because it reads the query
 string or saved preferences too early) fails only in the built site, never on
 the dev server, which is why `test:prod` exists. All three run in CI before a
-deploy.
+deploy, and so does `test:backup` (see [Deployments](#deployments)).
 
 `e2e/a11y.test.ts` runs [axe](https://github.com/dequelabs/axe-core) on the
 main pages in both themes, on a phone, and with each menu open: contrast,
@@ -217,7 +217,8 @@ It builds from git itself; its build settings live in the Cloudflare dashboard, 
 All branches are deployed automatically, to their own subdomains.
 See CloudFlare Pages' [documentation](https://developers.cloudflare.com/pages/configuration/preview-deployments/) for more information about preview deployments.
 
-The GitHub Pages deploy in [`deploy.yml`](.github/workflows/deploy.yml) is only a backup copy on github.io.
+The GitHub Pages deploy in [`deploy.yml`](.github/workflows/deploy.yml) is only a backup copy, at <https://cinderblock.github.io/awesomeled.xyz/>.
+It lives in a folder there, so its build differs: `SITE_BASE=/awesomeled.xyz/ bun run build`, then `bun run test:backup` with the same variable.
 It is not production: don't point the site's domain at it in the repository settings.
 
 ## License

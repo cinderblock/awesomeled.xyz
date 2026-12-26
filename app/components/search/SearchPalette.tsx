@@ -2,6 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowRight, CornerDownLeft, Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { withBase } from '~/lib/base';
 import { searchIndex, type SearchDoc } from '~/lib/search';
 import {
   closeSearch,
@@ -248,7 +249,7 @@ function PaletteBody({ initialQuery, pick }: { initialQuery: string; pick?: Pale
               role="option"
               aria-selected={i === activeIndex}
               data-index={i}
-              href={item.path}
+              href={withBase(item.path)}
               className={`search-result${i === activeIndex ? ' search-result--active' : ''}`}
               onMouseMove={() => setActive(i)}
               onClick={(e) => {

@@ -7,15 +7,20 @@
  * actually ships — the dev server is not prerendered, so hydration problems
  * never show up there.
  *
+ * With SITE_BASE set it serves a backup build the way GitHub Pages does: from
+ * that folder, with a 404 for anything outside it, and without `_headers`.
+ *
  *   bun scripts/serve-build.ts [dir]      # PORT=4173 by default
  */
 
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { siteBase } from './site-base';
 
 const root = resolve(process.argv[2] ?? 'build/client');
 const port = Number(process.env.PORT) || 4173;
+const base = siteBase();
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -62,9 +67,11 @@ for (const line of readFileSync(join(root, '_headers'), 'utf-8').split(/\r?\n/))
 
 createServer((req, res) => {
   const { pathname, search } = new URL(req.url ?? '/', 'http://localhost');
-  const target = resolve(root, `.${normalize(decodeURIComponent(pathname))}`);
+  const inBase = pathname.startsWith(base);
+  const path = inBase ? pathname.slice(base.length - 1) : pathname;
+  const target = resolve(root, `.${normalize(decodeURIComponent(path))}`);
   // Never serve anything outside the build directory
-  const inside = target === root || target.startsWith(root + sep);
+  const inside = inBase && (target === root || target.startsWith(root + sep));
 
   let file: string | null = null;
   let redirect: string | null = null;
@@ -95,7 +102,9 @@ createServer((req, res) => {
     'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
     'cache-control': 'no-store',
     ...Object.fromEntries(
-      headerRules.filter((rule) => rule.path.test(pathname)).flatMap((rule) => rule.headers)
+      (base === '/' ? headerRules : [])
+        .filter((rule) => rule.path.test(pathname))
+        .flatMap((rule) => rule.headers)
     ),
   });
   createReadStream(file).pipe(res);

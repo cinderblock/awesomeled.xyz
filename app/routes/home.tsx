@@ -18,6 +18,7 @@ import { Link } from 'react-router';
 import { HomeSearch } from '~/components/home/HomeSearch';
 import { RainbowText } from '~/components/ui/RainbowText';
 import { RelativeDate } from '~/components/ui/RelativeDate';
+import { withBase } from '~/lib/base';
 import { loadHomeSummary } from '~/lib/home.server';
 import { imageUrl } from '~/lib/images';
 import { pageMeta, siteJsonLd } from '~/lib/meta';
@@ -130,8 +131,9 @@ const FEATURES: Feature[] = [
     title: 'Take the data with you',
     body: (
       <>
-        CSV, JSON, or YAML of any view, or <a href="/database.csv.zip">the whole database</a>, under
-        the Open Database License.
+        CSV, JSON, or YAML of any view, or{' '}
+        <a href={withBase('/database.csv.zip')}>the whole database</a>, under the Open Database
+        License.
       </>
     ),
   },

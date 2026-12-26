@@ -9,7 +9,7 @@ import { parsePrice, type ParsedPrice } from './currency';
 import { priceOptions } from './price-options';
 import { getDatabasePath, loadCategoryData } from './data';
 import { entityName } from './fields';
-import { firstImageFile, imageUrl } from './images';
+import { firstImageFile, imagePath } from './images';
 import { factColumns, keyFacts } from './key-facts.server';
 import { breadcrumbJsonLd } from './meta';
 import type { OgCard } from './og.server';
@@ -151,7 +151,7 @@ export function entrySeo(category: Category, entry: BaseEntry): PageSeo {
       url: absoluteUrl(path),
       category: category.name,
       ...(maker ? { brand: { '@type': 'Brand', name: maker } } : {}),
-      ...(image ? { image: absoluteUrl(imageUrl(category.id, image)) } : {}),
+      ...(image ? { image: absoluteUrl(imagePath(category.id, image)) } : {}),
       offers: offer,
     });
   }

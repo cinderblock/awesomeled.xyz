@@ -2,6 +2,7 @@ import { ArrowRight, Search as SearchIcon } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { resultPath, SearchResult } from '~/components/search/SearchResult';
+import { withBase } from '~/lib/base';
 import { searchIndex } from '~/lib/search';
 import { useSearchIndex } from '~/lib/search-client';
 
@@ -69,7 +70,7 @@ export function HomeSearch({ total }: { total: number }) {
       <form
         className="home-search-form"
         role="search"
-        action="/search"
+        action={withBase('/search')}
         method="get"
         onSubmit={(e) => {
           e.preventDefault();

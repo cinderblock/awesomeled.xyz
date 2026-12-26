@@ -19,6 +19,7 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:visual": "E2E_VISUAL=1 playwright test --project=visual --workers=1",
     "test:prod": "playwright test --config playwright.prod.config.ts",
+    "test:backup": "playwright test --config playwright.backup.config.ts",
     "agent-review": "bun run scripts/agent-review.ts",
     "review": "bun run scripts/review-entry.ts",
     "review:agent": "bun run scripts/review-entry-agent.ts",
