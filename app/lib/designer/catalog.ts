@@ -779,6 +779,32 @@ export function buildControllerOption(
   };
 }
 
+/**
+ * Half of a controller: it only works on a host board (or computer) that has
+ * to be bought with it.
+ */
+export function needsHost(
+  option: Pick<ControllerOption, 'kind' | 'requiresHost' | 'hostIds'>
+): boolean {
+  return option.kind === 'adapter' || !!option.requiresHost || option.hostIds.length > 0;
+}
+
+/**
+ * Cheapest first, unknown prices last, and everything that needs a host after
+ * everything that doesn't: its price is only half of what it takes.
+ */
+export function byControllerPrice(
+  a: { controller: Parameters<typeof needsHost>[0]; totalUSD: number | null },
+  b: { controller: Parameters<typeof needsHost>[0]; totalUSD: number | null }
+): number {
+  const byHost = Number(needsHost(a.controller)) - Number(needsHost(b.controller));
+  if (byHost !== 0) return byHost;
+  if (a.totalUSD == null || b.totalUSD == null) {
+    return Number(a.totalUSD == null) - Number(b.totalUSD == null);
+  }
+  return a.totalUSD - b.totalUSD;
+}
+
 /** Matrix-panel interfaces ("HUB75", "HUB75E", "HUB08"): rows of LEDs, not pixel strings */
 const PANEL_INTERFACE = /^hub[\s-]?\d+[a-z]?$/i;
 

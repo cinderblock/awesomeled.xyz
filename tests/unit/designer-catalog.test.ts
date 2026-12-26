@@ -14,12 +14,14 @@ import {
   buildSourceOption,
   buildSupplyOption,
   buildWireOption,
+  byControllerPrice,
   fmtPackages,
   isCopper,
   isDataBuffer,
   isPanelOnly,
   isPlugIn,
   isRetired,
+  needsHost,
   nominalVoltage,
   parseIp,
   pixelChannels,
@@ -903,5 +905,40 @@ describe('the real database builds a sane catalog', () => {
         if (i > 0) expect(tiers[i].qty).toBeGreaterThanOrEqual(tiers[i - 1].qty);
       }
     }
+  });
+});
+
+describe('controllers that need a host board', () => {
+  const alone = { kind: 'controller' as const, hostIds: [] };
+  const board = { kind: 'board' as const, hostIds: [] };
+  const cape = { kind: 'controller' as const, requiresHost: 'PocketBeagle', hostIds: [] };
+  const linked = { kind: 'controller' as const, hostIds: ['mb-pi'] };
+  const shield = { kind: 'adapter' as const, hostIds: ['mb-pi'] };
+
+  test('shields, capes, and anything linked to a host do; boards and controllers do not', () => {
+    expect([alone, board, cape, linked, shield].map(needsHost)).toEqual([
+      false,
+      false,
+      true,
+      true,
+      true,
+    ]);
+  });
+
+  test('come after the ones that work alone, each group cheapest first', () => {
+    const sorted = [
+      { name: 'shield $4', controller: shield, totalUSD: 4 },
+      { name: 'unpriced', controller: alone, totalUSD: null },
+      { name: 'unpriced cape', controller: cape, totalUSD: null },
+      { name: '$200', controller: alone, totalUSD: 200 },
+      { name: '$20', controller: board, totalUSD: 20 },
+    ].sort(byControllerPrice);
+    expect(sorted.map((r) => r.name)).toEqual([
+      '$20',
+      '$200',
+      'unpriced',
+      'shield $4',
+      'unpriced cape',
+    ]);
   });
 });

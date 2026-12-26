@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { CircleCheck, Cpu, Search } from 'lucide-react';
 import {
+  byControllerPrice,
   controllerPrice,
   describeLayout,
   evaluateController,
@@ -202,7 +203,7 @@ export function ControllerPicker({
     });
 
   const compare: Record<Sort, (a: Candidate, b: Candidate) => number> = {
-    price: (a, b) => (a.totalUSD ?? Infinity) - (b.totalUSD ?? Infinity),
+    price: byControllerPrice,
     outputs: (a, b) =>
       (a.controller.outputs ?? Infinity) * a.fit.units -
       (b.controller.outputs ?? Infinity) * b.fit.units,

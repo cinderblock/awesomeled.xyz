@@ -140,6 +140,7 @@
 
 ### 13. The designer's controller list leads with boards that need another board
 
+- **Fixed:** 2026-12-26, with unit and browser tests. In the default sort, everything that needs a host board comes after everything that works on its own (dev boards included), each group cheapest first; the other two sorts are unchanged.
 - **Severity / effort:** medium / S
 - **Seen:** for 300 WS2812 the controller picker's default sort, "Total price", starts with the 4x LED Mini Shield, OctoWS2811 Adaptor, Orange Pi DMX, and 6x LED Shield: add-on adapters that need a host board, some with no pixels-per-output limit recorded. The first standalone controller is fifth.
 - **Why it matters:** a newcomer picking the top result gets half a controller. (ROADMAP's "Choose the host board" item covers the picker for the host, not this ordering.)

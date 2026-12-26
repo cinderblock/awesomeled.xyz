@@ -233,6 +233,16 @@ test.describe('System Designer: building a design', () => {
     await expect(page.locator('#designer-power [data-rail="5"]')).toBeVisible();
   });
 
+  test('controllers that work on their own lead the list', async ({ page }) => {
+    await open(page, '/designer?p=ws2812&x=1&n=300');
+    const controllers = await openPicker(page, 'g0-controller');
+    const meta = controllers.locator('.designer-options').first().locator('.designer-option-meta');
+    await expect(meta.first()).toBeVisible();
+    const lines = await meta.allInnerTexts();
+    const firstShield = lines.findIndex((line) => line.includes('needs '));
+    expect(firstShield).toBeGreaterThan(20);
+  });
+
   test('an adapter brings its host board into the parts list', async ({ page }) => {
     await open(page, '/designer?p=ws2812&x=8&n=300');
     const controllers = await openPicker(page, 'g0-controller');
