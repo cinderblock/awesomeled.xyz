@@ -6,10 +6,10 @@ notes: 12V WS2813
 aliases:
   - WS2815B
 color:
-  order: RGB
+  order: GRB
   channel_bits: 8
-  pwm_frequency: 2kHz
-  pwm_frequency_notes: 2kHz according to datasheet
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: 2kHz in the 2017 sheet. The English V2.2 prints both figures; the Chinese V2.4 only 4kHz
 data:
   protocol: ws2811
   protocol_basis: datasheet
@@ -94,9 +94,20 @@ sources:
     retrieved: '2026-11-18'
     notes: "WorldSemi product page: the maker's model name for this 12 V dual-signal part (WS2815B-B = black face, WS2815B-Mini = 3535)."
   data.protocol:
-    url: https://www.lcsc.com/datasheet/C5446699.pdf
-    retrieved: '2026-11-18'
-    notes: WorldSemi WS2815B-V1 datasheet (revision record up to V1.4). General description; 'Send data at speeds of 800Kbps'; 'Composition of 24bit Data', GRB; RESET >280us.
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-v1-v1.pdf
+    retrieved: '2026-12-25'
+    notes: "WS2815B-V1 V2.2 (its log ends 'Timing sequence modified'): 'Send data at speeds of 800Kbps', 24 bits per LED sent G, R, B, reset over 280µs"
+  color.order:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-v1-v1.pdf
+    retrieved: '2026-12-25'
+    notes: "WS2815B-V1 V2.2, 'Composition of 24bit Data': 'Data transmit in order of GRB, high bit data at first'. The 2017 sheet says the same"
+  color.pwm_frequency:
+    - url: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2815b-v1-v2.4.pdf
+      retrieved: '2026-12-25'
+      notes: "WorldSemi's Chinese WS2815B-V1 V2.4 p1: '端口扫描频率4KHz' (port scan frequency 4 kHz)"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-v1-v1.pdf
+      retrieved: '2026-12-25'
+      notes: "English V2.2 p1: 'scan frequency is of 2KHz' in the feature list, 'Refresh Frequency updates to 4KHz' in the description"
 technical_notes:
   - 12V version allows longer cable runs with less voltage drop
   - Internal regulator provides 5V logic from 12V supply
