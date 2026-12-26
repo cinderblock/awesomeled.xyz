@@ -12,14 +12,14 @@ sources:
   frame:
     url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.0_chinese.pdf
     retrieved: '2026-11-20'
-    notes: 'Page 6: sync, reset and data frame formats, 39 bits per chip'
+    notes: 'Page 6: sync, reset, and data frame formats, 39 bits per chip'
   timing:
     url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.0_chinese.pdf
     retrieved: '2026-11-20'
     notes: >-
       TLS3001 V2.0, page 6: Manchester code, 100kHz to 2MHz, the rate detected from a sync frame
 summary: >-
-  Manchester code at 100 kbit/s to 2 Mbit/s with sync, reset and data frames, 39 bits per chip.
+  Manchester code at 100 kbit/s to 2 Mbit/s with sync, reset, and data frames, 39 bits per chip.
 timing:
   bitrate:
     min: 100kHz

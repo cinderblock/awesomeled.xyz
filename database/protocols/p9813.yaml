@@ -5,7 +5,7 @@ frame:
   channel_bits: 8
   start: 32 bits; the datasheet does not print their value
   pixel: >-
-    11, the inverted top two bits of blue, green and red, then blue, green, red, 8 bits each, high
+    11, the inverted top two bits of blue, green, and red, then blue, green, red, 8 bits each, high
     bit first
 signal: clocked
 sources:

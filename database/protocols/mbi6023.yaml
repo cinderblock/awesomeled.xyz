@@ -17,7 +17,7 @@ sources:
   frame:
     - url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Preliminary%20Datasheet%20V2.00-EN.pdf
       retrieved: '2026-11-20'
-      notes: Prefix, header and data formats for the 16-bit and 10-bit modes
+      notes: Prefix, header, and data formats for the 16-bit and 10-bit modes
     - url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
       retrieved: '2026-11-20'
       notes: 'MBI6023 VB.01: the same packet with 12 words per chip'

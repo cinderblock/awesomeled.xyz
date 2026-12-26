@@ -29,6 +29,8 @@ const PAGES = [
   '/about',
   '/system-overview',
   '/protocols',
+  '/protocols/ws2811',
+  '/protocols/apa102',
   '/designer',
 ];
 

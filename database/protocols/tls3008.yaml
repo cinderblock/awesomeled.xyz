@@ -12,7 +12,7 @@ sources:
   frame:
     url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
     retrieved: '2026-12-11'
-    notes: 'Page 6: sync, reset and data frame formats, 27 bits per chip'
+    notes: 'Page 6: sync, reset, and data frame formats, 27 bits per chip'
   timing:
     url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
     retrieved: '2026-12-11'

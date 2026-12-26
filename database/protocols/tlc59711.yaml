@@ -4,7 +4,7 @@ frame:
   channels: 3
   channel_bits: 16
   pixel: >-
-    Per chip a write command (25h, 6 bits), 5 control bits, 7-bit brightness for blue, green and
+    Per chip a write command (25h, 6 bits), 5 control bits, 7-bit brightness for blue, green, and
     red, then 16-bit blue, green, red for outputs 3 to 0: four pixels in 224 bits
 signal: clocked
 sources:

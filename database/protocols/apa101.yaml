@@ -5,7 +5,7 @@ frame:
   channel_bits: 8
   start: '40 bits: 39 zeros, then a one'
   pixel: >-
-    Three check bits (the inverted top bits of blue, green and red), 5 bits of brightness, then
+    Three check bits (the inverted top bits of blue, green, and red), 5 bits of brightness, then
     blue, green, red, 8 bits each, high bit first
 signal: clocked
 sources:

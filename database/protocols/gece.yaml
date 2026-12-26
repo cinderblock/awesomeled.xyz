@@ -7,7 +7,7 @@ frame:
   channel_bits: 4
   start: A start bit, high for 10µs
   pixel: >-
-    A 6-bit bulb address, 8 bits of brightness, then 4 bits each of blue, green and red, high bit
+    A 6-bit bulb address, 8 bits of brightness, then 4 bits each of blue, green, and red, high bit
     first
 signal: packet
 sources:
@@ -25,7 +25,7 @@ sources:
       20µs low, 10µs high; at least 30µs between frames
 summary: >-
   A slow addressed packet per bulb: a start bit, then 26 bits of bulb address, brightness, blue,
-  green and red. Known only from reverse engineering.
+  green, and red. Known only from reverse engineering.
 timing:
   bitrate: ~33kHz
   bit_period: 30µs

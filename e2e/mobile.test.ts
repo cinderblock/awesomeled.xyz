@@ -13,6 +13,7 @@ const PAGES = [
   '/search?q=falcon',
   '/about',
   '/protocols',
+  '/protocols/ws2811',
   '/designer',
 ];
 

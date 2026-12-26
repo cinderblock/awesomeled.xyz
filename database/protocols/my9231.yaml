@@ -15,7 +15,7 @@ sources:
     url: https://github.com/xoseperez/my92xx
     retrieved: '2026-11-20'
     notes: >-
-      Third party (my92xx Arduino library): the command phase, word widths and latch pulses
+      Third party (my92xx Arduino library): the command phase, word widths, and latch pulses
   timing:
     url: http://www.my-semi.com/file/MY9231_BF_0.91.pdf
     retrieved: '2026-11-20'

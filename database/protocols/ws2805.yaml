@@ -17,7 +17,7 @@ sources:
     notes: >-
       WS2805 V1.3, page 3: T0H 220 to 380ns, T1H 580ns to 1µs, code period at least 1.25µs, RES over
       280µs
-summary: 'The WS2811 signal with 40 bits per pixel: red, green, blue and two whites.'
+summary: 'The WS2811 signal with 40 bits per pixel: red, green, blue, and two whites.'
 timing:
   bitrate: 800kHz
   bit_period: 1.25µs

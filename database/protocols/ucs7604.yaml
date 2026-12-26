@@ -22,7 +22,7 @@ sources:
     retrieved: '2026-11-20'
     notes: 'UCS7604 VER1.1, pages 1 and 4: 800K and 1.6M data rates'
 summary: >-
-  A configuration preamble before the pixel data sets the data depth, the speed and the currents. No
+  A configuration preamble before the pixel data sets the data depth, the speed, and the currents. No
   maker document describes it; FastLED sends a 15-byte one.
 timing:
   bitrate:

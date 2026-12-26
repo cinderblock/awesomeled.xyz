@@ -985,6 +985,7 @@
   line-height: 1.7;
 }
 
+.proto-family h4 a,
 .proto-members a,
 .proto-more a {
   color: var(--primary);

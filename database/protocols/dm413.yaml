@@ -21,7 +21,7 @@ sources:
     retrieved: '2026-12-11'
     notes: 'DM413 A.003: maximum serial-in clock frequency 20MHz'
 summary: >-
-  24, 32 or 40 bits per chip, picked by a mode pin, into a shift register latched by a third
+  24, 32, or 40 bits per chip, picked by a mode pin, into a shift register latched by a third
   (strobe) wire.
 timing:
   bitrate: 20MHz

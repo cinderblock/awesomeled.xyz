@@ -649,6 +649,10 @@ a.entry-updated:hover {
 .detail-key-subject {
   text-transform: none;
 }
+.detail-key-subject a {
+  color: var(--primary);
+  text-decoration: underline;
+}
 .entry-related-groups {
   display: flex;
   flex-direction: column;

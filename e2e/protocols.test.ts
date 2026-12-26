@@ -9,6 +9,51 @@ const figure = (page: Page, label: RegExp) =>
   page.locator('figure.proto-figure').filter({ has: page.getByRole('img', { name: label }) });
 const status = (fig: Locator) => fig.locator('.proto-status');
 
+test.describe('One protocol', () => {
+  test('an entry, its protocol and the list link to each other', async ({ page }) => {
+    await gotoReady(page, '/pixels/ws2812');
+    // The field, and the row of parts that share the protocol
+    const links = page.locator('main a[href="/protocols/ws2811"]');
+    await expect(links).toHaveCount(2);
+    await links.first().click();
+    await expect(page).toHaveURL(/\/protocols\/ws2811$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('WS2811');
+    for (const title of ['Timing', 'Frame', 'Parts that take it', 'Works with'])
+      await expect(page.getByRole('heading', { level: 2, name: title })).toBeVisible();
+    await page.getByRole('link', { name: 'SK6812', exact: true }).first().click();
+    await expect(page).toHaveURL(/\/pixels\/sk6812$/);
+
+    await gotoReady(page, '/protocols');
+    await page.locator('#protocol-dmx512').getByRole('link', { name: 'DMX512' }).first().click();
+    await expect(page).toHaveURL(/\/protocols\/dmx512$/);
+  });
+
+  test('its compatible controllers are the filtered table', async ({ page }) => {
+    await gotoReady(page, '/protocols/apa102');
+    const link = page.getByRole('link', { name: /^\d+ controllers/ });
+    const count = Number((await link.innerText()).match(/\d+/)![0]);
+    await link.click();
+    await expect(page).toHaveURL(/\/controllers\?f=linked\.pixels/);
+    // At least: the table also shows a data-only controller whose maker lists the part
+    await expect
+      .poll(() => page.locator('.data-table-container tbody tr').count())
+      .toBeGreaterThanOrEqual(count);
+  });
+
+  test('comparing two parts says whether they are the same on the wire', async ({ page }) => {
+    await gotoReady(page, '/protocols');
+    const verdict = page.locator('.proto-checker-verdict');
+    await expect(verdict).toHaveText(/^The same on the wire/);
+    await page.getByLabel('and this one').selectOption('pixels/apa102');
+    await expect(verdict).toHaveText(/^Different signals/);
+  });
+
+  test('a protocol nobody has is a not-found page', async ({ page }) => {
+    await page.goto('/protocols/no-such-protocol');
+    await expect(page).toHaveTitle(/not found/i);
+  });
+});
+
 test.describe('Pixel protocols page', () => {
   test('is in the header, the footer and the search palette', async ({ page }) => {
     await gotoReady(page, '/');

@@ -5,7 +5,7 @@ frame:
   channel_bits: 8
   pixel: >-
     Four 8-bit values, high bit first. Where the white byte sits differs: last on most parts, first
-    on the WS2814A, WS2814B and WS2814F
+    on the WS2814A, WS2814B, and WS2814F
   latch: Every chip updates once the line has stayed low for the reset time
 signal: single-wire
 sources:

@@ -16,7 +16,7 @@ sources:
       BS0815 datasheet, page 8: Manchester code, 0 is low to high and 1 high to low; page 6 gives
       0.4 to 1.1MHz
 summary: >-
-  Manchester code at 400 kbit/s to 1.1 Mbit/s with reset, address, data and display frames, 36 bits
+  Manchester code at 400 kbit/s to 1.1 Mbit/s with reset, address, data, and display frames, 36 bits
   per chip.
 timing:
   bitrate:

@@ -49,7 +49,9 @@ function Members({ members }: { members: ProtocolPart[] }) {
       </div>
       {noted.length > 0 && (
         <details className="proto-differences">
-          <summary>What differs between them</summary>
+          <summary>
+            {members.length === 1 ? 'What to know about it' : 'What differs between them'}
+          </summary>
           <ul>
             {noted.map((m) => (
               <li key={m.ref}>
