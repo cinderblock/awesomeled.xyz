@@ -8,6 +8,7 @@ vendors:
 inputs:
   physical:
     Bluetooth: true # configured via smartphone app
+  protocols: []
   standalone: true # plays patterns from onboard memory, controlled over Bluetooth
 outputs:
   count: 1
@@ -48,6 +49,10 @@ price_source:
   url: https://www.btf-lighting.com/products/sp105e-spi-led-controller
   vendor: BTF-Lighting
 sources:
+  inputs.protocols:
+    url: https://www.ledlightinghut.com/sp105e-bluetooth-spi-controller.html
+    retrieved: '2026-12-25'
+    notes: "'Download Magic-LED mobile application … hardware should support Bluetooth 4.0'. Sperll lists it under Bluetooth Controller, apart from its Wi-Fi ones (https://sperll.com/product/82). Neither names a network or DMX input"
   status:
     url: https://www.btf-lighting.com/products/sp105e-spi-led-controller
     retrieved: '2026-11-18'
