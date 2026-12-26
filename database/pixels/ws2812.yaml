@@ -42,7 +42,8 @@ electrical:
   led_voltage_notes: Datasheet claims "26V Vds, Max" but LEDs are built-in and share power with 5V VDD
   supply_voltage: 5V
   gpio:
-    min: 3V
+    min: 3.5V
+    min_notes: 0.7 × VDD, at a 5V supply
     max: 5V
   channel_current: 16.5mA
   channel_current_notes: RGB channel current of the 6-pin WS2812S (15.5-17.5mA); the original WS2812 sheet said 18.5mA
@@ -84,6 +85,13 @@ related:
       url: https://web.archive.org/web/20180325050654/http://www.world-semi.com:80/Certifications/details-134-4.html
       retrieved: '2026-11-18'
 sources:
+  electrical.gpio.min:
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf
+      retrieved: '2026-12-25'
+      notes: "WS2812S V1.4 p3: 'Input voltage level VIH' 0.7VDD minimum, at DIN and SET"
+    - url: https://cdn-shop.adafruit.com/datasheets/WS2812.pdf
+      retrieved: '2026-12-25'
+      notes: "Original WS2812 sheet p3: 'Input voltage level VIH' 0.7VDD minimum"
   electrical.channel_current:
     - url: https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf
       retrieved: '2026-12-10'
