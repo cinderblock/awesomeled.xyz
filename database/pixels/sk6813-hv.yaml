@@ -1,5 +1,6 @@
 name: SK6813 HV
 color:
+  order: RGB
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
@@ -85,5 +86,12 @@ sources:
     notes: "Title, p1: '5.4x5.0x1.6mm Top SMD Type 0.2Watt Power'"
   data.protocol:
     url: https://www.lcsc.com/datasheet/C5378733.pdf
-    retrieved: '2026-11-18'
-    notes: Opsco SK6813HV-09-6P-001 specification Rev.
+    retrieved: '2026-12-25'
+    notes: 'Opsco SK6813HV-09-6P-001 B/1 (2025-07-25): single wire, 24 bits per LED sent R, G, B, high bit first, 800 Kbps'
+  color.order:
+    - url: https://www.lcsc.com/datasheet/C5378733.pdf
+      retrieved: '2026-12-25'
+      notes: "SK6813HV-09-6P-001 B/1 (2025-07-25): '按照RGB的顺序发送数据' (data sent in RGB order); A/2 (2023-05-09) agrees"
+    - url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: "Rev 01 (2019) has green first: 'in order to send data (G7 - G6 - ... B0)'"
