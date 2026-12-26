@@ -19,7 +19,8 @@ data:
   protocol: apa102
   protocol_basis: datasheet
   clocked: true
-  bitrate: 30MHz
+  bitrate: 15MHz
+  bitrate_notes: The limit for both packages; 0-5 MHz is recommended. The 5050 sheet also says "Transmission frequency is 30MHz", the limit its APA102C sheet gives
   pixel_size_bits: 32
   backup_line: false
   max_per_string: 250
@@ -124,6 +125,13 @@ sources:
     url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
     retrieved: '2026-11-18'
     notes: An image-only Shiji Lighting / iPixel LED sheet that is actually titled 'APA102C' (general description mentions 'APA102 with two-output WAY'). Page 3, '(1).cascading data structure' diagram.
+  data.bitrate:
+    - url: https://neon-world.com/uploads/soft/20200310/1583823021.pdf
+      retrieved: '2026-12-25'
+      notes: "APA-102-256 sheet p6, limit parameters: FCLK 15 MHZ; recommended 0-5 MHZ. p4: 'Maximum serial input data clock frequency 15MHZ', then 'PWM:20KHZ Transmission frequency is 30MHz'"
+    - url: https://cdn-shop.adafruit.com/product-files/3341/APA102-2020-8A+LED+Datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: 'APA102-2020 sheet: rate of data signal FCLK 15 MHZ maximum, 5 MHZ recommended'
 technical_notes:
   - Clock signal degrades with each pixel - see https://www.pjrc.com/why-apa102-leds-have-trouble-at-24-mhz/
   - Extra 5-bit brightness control is PWM-based, not current control
