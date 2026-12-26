@@ -1,43 +1,64 @@
 name: UCS512B
 creator: Lianxinke Microelectronics
+notes: 4-channel constant-current DMX512 driver with a single-wire data input; chips hang in parallel on the data line. Lighting brands often write "UCS512B" for its 3-channel sibling, the UCS512B3
 color:
   channel_bits: 8
-  pwm_frequency: 3kHz
+  pwm_frequency: 3.2kHz
 data:
   protocol: dmx512
-  protocol_basis: datasheet
+  protocol_basis: claim
   clocked: false
-  channels: 3
-datasheet:
-  url: https://media.ledyi.com/ucs512b-datasheet_d3027bf8ccef6f06edc736bf690f6939f39e2a8707101b5e40ef2d278d3b9787.pdf # Document covers UCS512B3 (3-channel UCS512B); LEDYi copy, maker (szucs.cn) hosts no PDFs
-  version: V1.2
-  language: en
-  date: '2020-04-11'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512b-d3027bf8.pdf
-    sha256: d3027bf8ccef6f06edc736bf690f6939f39e2a8707101b5e40ef2d278d3b9787
-    retrieved: '2026-11-28'
-    source: https://media.ledyi.com/ucs512b-datasheet_d3027bf8ccef6f06edc736bf690f6939f39e2a8707101b5e40ef2d278d3b9787.pdf
-  sources:
-    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS512B-datasheet.pdf
-      host: community
-      notes: Same LEDYi copy, older upload path
-dead_links:
-  - url: https://www.advateklights.com/knowledge-base/ucs512B
-    checked: '2026-11-18'
-    notes: Advatek moved its pixel-protocol pages; this one now redirects to the home page
-    archive: https://web.archive.org/web/20230605223544/https://www.advateklights.com/knowledge-base/ucs512b
+  channels: 4
+electrical:
+  max_current: 60mA
+  max_current_notes: 17mA per channel by default
+  current_programmable: true
+  current_range: 17-60mA
 other_links:
-  - https://www.advateklights.com/knowledge-base/ucs512B
+  - http://szucs.cn/page159
 physical:
   packages:
-    - SOP-8
+    - SOP-16
+related:
+  - type: variant
+    ref: pixel-ics/ucs512b3
+    notes: 4-channel version of the UCS512B3, in a larger package and with adjustable current
+    source:
+      url: http://szucs.cn/page159
+      retrieved: '2026-12-25'
+      notes: "Adjacent rows of the maker's table 'DMX512 单线并联': UCS512B3, 3 channels, 17mA, SOP8; UCS512B, 4 channels, 17mA default and 60mA maximum, SOP16"
 sources:
+  notes:
+    url: http://szucs.cn/page159
+    retrieved: '2026-12-25'
+    notes: "Maker's table 'DMX512 单线并联' (DMX512, single-wire parallel): UCS512B, 通道数 4, 恒流 (constant current). ENTTEC (https://www.enttec.com/pixel-protocols/ucs512b) and Advatek give the name UCS512B to an RGB chip in SOP8, which in the maker's table is the UCS512B3"
   creator:
-    url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
-    retrieved: '2026-11-18'
-    notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+    url: http://szucs.cn/page159
+    retrieved: '2026-12-25'
+    notes: 深圳联芯科微电子有限公司 (Lianxinke Microelectronics) product table
+  color.channel_bits:
+    url: http://szucs.cn/page159
+    retrieved: '2026-12-25'
+    notes: UCS512B, 灰度 (gray levels) 256
+  color.pwm_frequency:
+    url: http://szucs.cn/page159
+    retrieved: '2026-12-25'
+    notes: UCS512B, 端口刷新率（KHZ） 3.2
   data.protocol:
-    url: https://media.ledyi.com/ucs512b3-datasheet_8c7b137827d5ad9fe6e7dcca8d318bd9acb6f06bc4fb98c674334cbd3ce2bc92.pdf
-    retrieved: '2026-11-18'
-    notes: UCS512B3 datasheet
+    url: http://szucs.cn/page159
+    retrieved: '2026-12-25'
+    notes: Listed under DMX512 单线并联 (DMX512, single-wire parallel)
+  data.channels:
+    url: http://szucs.cn/page159
+    retrieved: '2026-12-25'
+    notes: UCS512B, 通道数 4
+  electrical.max_current:
+    url: http://szucs.cn/page159
+    retrieved: '2026-12-25'
+    notes: UCS512B, 电流默认值（MA） 17, 电流最大值（MA） 60
+  physical.packages:
+    url: http://szucs.cn/page159
+    retrieved: '2026-12-25'
+    notes: UCS512B, 封装 SOP16
+technical_notes:
+  - No datasheet found. Files named "UCS512B datasheet" describe the UCS512B3 and are linked there
