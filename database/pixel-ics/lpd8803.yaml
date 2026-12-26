@@ -1,5 +1,6 @@
 name: LPD8803
-creator: Greeled Electronic
+vendors:
+  - Greeled Electronic
 notes: 3-channel sibling of the LPD8806, pin-compatible with the LPD6803
 color:
   channel_bits: 7
@@ -48,10 +49,10 @@ related:
       retrieved: '2026-11-18'
       notes: "'LPD8803/LPD8806 as a new generation of driver chips'; 'LPD8803 support three-way output (pin downward compatible with LPD6803)'. Advatek: 'Very similar to its previous version, LPD6803'"
 sources:
-  creator:
+  vendors:
     url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
-    retrieved: '2026-11-18'
-    notes: "Datasheet watermark 'Greeled Electronic Ltd', as for the existing LPD6803/LPD8806 entries. Advatek instead says 'This pixel protocol was designed by Qiancai Electronics in China' (https://www.advateklighting.com/pixel-protocols/lpd8803)."
+    retrieved: '2026-12-25'
+    notes: 'The English LPD8803/LPD8806 sheet is a 2012 re-typeset with the watermark "Greeled Electronic Ltd". Greeled says it was founded in 2010, after the original sheets (2008 and 2009), so it sells the parts and did not design them; no maker document names who did. Advatek credits "Qiancai Electronics in China" (https://www.advateklighting.com/pixel-protocols/lpd8803)'
   data.backup_line:
     url: https://www.advateklighting.com/pixel-protocols/lpd8803
     retrieved: '2026-11-18'
