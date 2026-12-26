@@ -705,7 +705,7 @@ matters because a full run then reads like a regression.
 
 ## Pages on a cold e2e dev server sometimes never hydrate
 
-2026-12-22, Windows, sentinel and CI: in a run of many e2e tests, a few fail in
+2026-12-22, Windows, Linux, and CI: in a run of many e2e tests, a few fail in
 `gotoReady` (`e2e/helpers.ts`), waiting for `html[data-hydrated]` until the test
 times out. It is mostly the first tests of the run, `/controllers` above all,
 and which ones varies. 5 of 53 failed with 3 workers here; the same tests alone
