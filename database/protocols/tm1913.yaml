@@ -1,0 +1,33 @@
+name: TM1913
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: R, G, B, 8 bits each, high bit first
+  latch: Every chip updates once the line has stayed high for the reset time
+signal: single-wire-inverted
+sources:
+  frame:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
+    retrieved: '2026-11-20'
+    notes: '24-bit data: R7 to R0, G7 to G0, B7 to B0'
+  timing:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      TM1913 V1.3, page 4: T0L 310 / 360 / 410ns, T1L 650 / 720 / 1000ns, period 1.25µs, reset high
+      for 200 to 20000µs
+summary: >-
+  A WS2811 frame on an inverted line: it idles high, every bit starts with a low pulse, and reset is
+  a high level.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.25µs
+  zero_pulse:
+    min: 310ns
+    max: 410ns
+  one_pulse:
+    min: 650ns
+    max: 1µs
+  reset: 200µs
+  reset_notes: A high level; no more than 20ms

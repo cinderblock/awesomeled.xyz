@@ -1,0 +1,25 @@
+name: SM16804
+frame:
+  pixel_bits: 32
+  channels: 4
+  channel_bits: 8
+  pixel: R, G, B, W, 8 bits each, high bit first
+  end: 'One 16-bit gain word for the whole chain: 4 bits each for R, G, B, W'
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041H15NV.pdf
+    retrieved: '2026-11-20'
+    notes: '32 bits per chip, then a 16-bit gain word: R, G, B, W, 4 bits each'
+  timing:
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041H15NV.pdf
+    retrieved: '2026-11-20'
+    notes: 'SM16804PB V1.0, page 6: T0H 0.3µs, T1H 0.9µs, reset at least 200µs'
+summary: >-
+  WS2811-style bits, 32 bits per chip, then one 16-bit R, G, B, W gain word after the last chip.
+timing:
+  bitrate: 800kHz
+  zero_pulse: 300ns
+  one_pulse: 900ns
+  reset: 200µs

@@ -1,0 +1,31 @@
+name: MBI6120
+frame:
+  pixel_bits: 38
+  channels: 3
+  channel_bits: 12
+  start: >-
+    A 36-bit header: twelve ones to measure the bit rate, 4 bits of gray-scale clock, an 8-bit
+    command (0x00 gray scale, 0x55 reset), a 12-bit chip count
+  pixel: Three 12-bit values and a gap of two bit widths for each chip, last chip first
+signal: packet
+sources:
+  frame:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6120%20Datenblatt%20-%20Datasheet.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      Packet format: header H1, CLK, CMD, NUM, then the data for IC N first and IC1 last, each with
+      a gap symbol
+  timing:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6120%20Datenblatt%20-%20Datasheet.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      MBI6120 V1.00, page 10: bit width 1 to 10µs, SDI low for more than 750µs before a packet
+summary: >-
+  Macroblock's own coding: each packet lets the chips measure the bit width, then a 36-bit header
+  with the chip count, then 12-bit channels, last chip first.
+timing:
+  bitrate:
+    min: 100kHz
+    max: 1MHz
+  reset: 750µs
+  reset_notes: Low before every packet; there is no latch command

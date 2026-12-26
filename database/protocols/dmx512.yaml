@@ -1,0 +1,36 @@
+name: DMX512
+notes: >-
+  The same packets as stage DMX512, but not its RS-485 pair. Parts that take the pair directly have
+  their own protocol, DMX512 differential.
+aliases:
+  - DMX512-P
+frame:
+  slot_bits: 11
+  channel_bits: 8
+  start: A break, a mark, and a start code of 0
+  pixel: >-
+    One 11-bit slot per channel: a start bit, 8 data bits (low bit first), two stop bits
+  latch: The break that starts the next packet
+signal: dmx512
+sources:
+  frame:
+    url: https://www.hestore.hu/prod_getfile.php?id=10686
+    retrieved: '2026-11-20'
+    notes: 'Page 5: 11-bit slots; three consecutive channels from the written address'
+  timing:
+    - url: https://www.hestore.hu/prod_getfile.php?id=10686
+      retrieved: '2026-11-20'
+      notes: 'WS2822S datasheet: 250K timing table, 250 to 750 kbps accepted'
+    - url: https://www.advateklighting.com/pixel-protocols/dmx512
+      retrieved: '2026-11-20'
+      notes: 'Third party (Advatek): DMX512P pixels at 250 to 750 kbps'
+summary: >-
+  DMX512 data on a single wire at logic levels: every chip shares the line and takes its slots from
+  a start address stored in the chip.
+timing:
+  bitrate:
+    min: 250kHz
+    max: 750kHz
+  bitrate_notes: Standard DMX512 is 250 kbit/s; the chips adapt to faster data
+  bit_period: 4µs
+  bit_period_notes: At the standard 250 kbit/s

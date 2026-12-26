@@ -1,0 +1,40 @@
+name: WS2811 RGBW
+frame:
+  pixel_bits: 32
+  channels: 4
+  channel_bits: 8
+  pixel: >-
+    Four 8-bit values, high bit first. Where the white byte sits differs: last on most parts, first
+    on the WS2814A, WS2814B and WS2814F
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    - url: https://media.ledyi.com/ws2814-datasheet_2b10ca91206f21ee684c6d907b6ef50d26bc74be422a289c596752b36ad6c1cc.pdf
+      retrieved: '2026-11-20'
+      notes: 32 bits per chip, R G B W, high bit first
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814a-2.1.pdf
+      retrieved: '2026-11-20'
+      notes: 32 bits per chip, W R G B
+  timing:
+    - url: https://media.ledyi.com/ws2814-datasheet_2b10ca91206f21ee684c6d907b6ef50d26bc74be422a289c596752b36ad6c1cc.pdf
+      retrieved: '2026-11-20'
+      notes: >-
+        WS2814 V1.4, page 3: T0H 220 to 380ns, T1H 580ns to 1µs, code period at least 1.25µs, RES
+        over 280µs
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814a-2.1.pdf
+      retrieved: '2026-11-20'
+      notes: 'WS2814A V2.1, page 3: the same bit times, reset over 350µs'
+summary: 'The WS2811 signal with 32 bits per pixel: a fourth byte, usually white.'
+timing:
+  bitrate: 800kHz
+  bit_period: 1.25µs
+  zero_pulse:
+    min: 220ns
+    max: 380ns
+  one_pulse:
+    min: 580ns
+    max: 1µs
+  reset: 350µs
+  reset_notes: >-
+    The longest any member asks for (WS2814A); the 2015 SK6812RGBW sheet asks for 80µs

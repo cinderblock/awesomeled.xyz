@@ -1,0 +1,25 @@
+name: Adafruit Pixie
+frame:
+  pixel_bits: 30
+  channels: 3
+  channel_bits: 8
+  pixel: >-
+    R, G, B, one serial character each: a start bit, 8 data bits (low bit first) and a stop bit
+  latch: Every Pixie updates after 1ms without data
+signal: uart
+sources:
+  frame:
+    url: https://cdn-learn.adafruit.com/downloads/pdf/pixie-3-watt-smart-chainable-led-pixels.pdf
+    retrieved: '2026-11-20'
+    notes: 'One byte per color: red, green, blue'
+  timing:
+    url: https://cdn-learn.adafruit.com/downloads/pdf/pixie-3-watt-smart-chainable-led-pixels.pdf
+    retrieved: '2026-11-20'
+    notes: 'Page 5: 115,200 baud 8N1, latched after 1ms of silence'
+summary: >-
+  Plain asynchronous serial at 115200 baud, 8N1, three bytes per pixel; latches after 1 ms of
+  silence.
+timing:
+  bitrate: 115.2kHz
+  reset: 1ms
+  reset_notes: The line stays high (idle)

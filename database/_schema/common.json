@@ -185,6 +185,62 @@
         { "type": "string", "pattern": "^~?\\d+(\\.\\d+)?\\s?(Hz|kHz|MHz|GHz)$" }
       ]
     },
+    "frequency_or_range": {
+      "description": "One frequency, or {min, max}",
+      "oneOf": [
+        { "$ref": "common.json#/definitions/frequency" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "$ref": "common.json#/definitions/frequency" },
+            "max": { "$ref": "common.json#/definitions/frequency" }
+          }
+        }
+      ]
+    },
+    "duration": {
+      "description": "A time with its unit, always: '350ns', '1.25µs', '1ms' ('us' is accepted for keyboards without µ)",
+      "type": "string",
+      "pattern": "^~?\\d+(\\.\\d+)?\\s?(ns|µs|us|ms|s)$"
+    },
+    "duration_or_range": {
+      "description": "One duration, or {min, max}",
+      "oneOf": [
+        { "$ref": "common.json#/definitions/duration" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "$ref": "common.json#/definitions/duration" },
+            "max": { "$ref": "common.json#/definitions/duration" }
+          }
+        }
+      ]
+    },
+    "pixel_protocol": {
+      "description": "The protocol it takes: the id of a file in database/protocols, or a list for a part with a speed or mode pin, the default first. Absent when nothing documents it: never file a part by the look of its name",
+      "oneOf": [
+        { "$ref": "common.json#/definitions/protocol_id" },
+        {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "common.json#/definitions/protocol_id" }
+        }
+      ]
+    },
+    "protocol_id": {
+      "description": "File name (without .yaml) of a protocol in database/protocols; scripts/validate.ts checks that it exists",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "protocol_basis": {
+      "description": "datasheet: the part's own datasheet shows the frame or the timing. claim: no datasheet does, and the protocol rests on a statement by its maker or a controller maker, or on third-party measurement",
+      "enum": ["datasheet", "claim"]
+    },
     "power": {
       "description": "Bare number = watts; or a strict unit string ('110mW', '5W'). Parsed by app/lib/quantity.ts.",
       "oneOf": [

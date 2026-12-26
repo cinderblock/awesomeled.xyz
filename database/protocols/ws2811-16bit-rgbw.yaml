@@ -1,0 +1,23 @@
+name: WS2811 16-bit RGBW
+notes: >-
+  The datasheet prints the frame and the data rate but no bit timing. NeoPixelBus and controllers
+  send it WS2811-style bits.
+frame:
+  pixel_bits: 64
+  channels: 4
+  channel_bits: 16
+  pixel: R, G, B, W, 16 bits each, high bit first
+signal: single-wire
+sources:
+  frame:
+    url: https://media.ledyi.com/ucs8904b-datasheet_dbf76048a2ea95153b1887b7e3dab392f87445ad47ff9560bcd01cb8d66a062f.pdf
+    retrieved: '2026-11-20'
+    notes: '64-bit data structure: R15 to R0, G15 to G0, B15 to B0, W15 to W0'
+  timing:
+    url: https://media.ledyi.com/ucs8904b-datasheet_dbf76048a2ea95153b1887b7e3dab392f87445ad47ff9560bcd01cb8d66a062f.pdf
+    retrieved: '2026-11-20'
+    notes: 'UCS8904B ver2.2, page 4: 800 kbps'
+summary: >-
+  WS2811-style bits with 16 bits per channel and a white channel: 64 bits per pixel.
+timing:
+  bitrate: 800kHz

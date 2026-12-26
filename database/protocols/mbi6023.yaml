@@ -1,0 +1,35 @@
+name: MBI602x
+frame:
+  pixel_bits:
+    - 30
+    - 48
+  channels: 3
+  channel_bits:
+    - 10
+    - 16
+  start: >-
+    Clock and data low for more than 172 clock cycles, then a header (48 bits in 16-bit mode, 30
+    bits in 10-bit mode) with a 6-bit command and the number of chips minus one
+  pixel: C, B, A, 16 or 10 bits each, last chip first
+  latch: 'None: the chips take a packet once they recognize it'
+signal: clocked
+sources:
+  frame:
+    - url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Preliminary%20Datasheet%20V2.00-EN.pdf
+      retrieved: '2026-11-20'
+      notes: Prefix, header and data formats for the 16-bit and 10-bit modes
+    - url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
+      retrieved: '2026-11-20'
+      notes: 'MBI6023 VB.01: the same packet with 12 words per chip'
+  timing:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Preliminary%20Datasheet%20V2.00-EN.pdf
+    retrieved: '2026-11-20'
+    notes: 'MBI6020 V2.00, page 10: CKI 0.2 to 10MHz, SDI sampled on the falling edge'
+summary: >-
+  Packets read on the falling clock edge: a stopped-clock prefix, a header with the data type and
+  chip count, then the data for the last chip first.
+timing:
+  bitrate:
+    min: 200kHz
+    max: 10MHz
+  notes: Data is read on the falling clock edge

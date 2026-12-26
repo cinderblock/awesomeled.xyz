@@ -1,0 +1,25 @@
+name: LPD8806
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 7
+  pixel: Three bytes per LED, each with its top bit set and a 7-bit value
+  end: Zero bytes, one for every 32 LEDs, which reset the chain for the next frame
+signal: clocked
+sources:
+  frame:
+    url: https://github.com/adafruit/LPD8806/blob/master/LPD8806.cpp
+    retrieved: '2026-11-20'
+    notes: >-
+      Third party (Adafruit's library): 7-bit color bytes with the top bit set, then (LEDs + 31) /
+      32 zero bytes
+  timing:
+    url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
+    retrieved: '2026-11-20'
+    notes: 'LPD8803 / LPD8806 datasheet, page 1: shift clock up to 20MHz'
+summary: >-
+  Three bytes per LED, each a 1 and a 7-bit value; zero bytes reset the strip. From Adafruit's
+  library: the maker prints no frame.
+timing:
+  bitrate: 20MHz
+  bitrate_notes: The top clock rate; 2MHz recommended

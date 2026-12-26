@@ -1,0 +1,35 @@
+name: LPD1882
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: R, G, B, 8 bits each, low bit first; four pixels (96 bits) per chip
+  latch: All chips update together 10µs after the last bit
+signal: single-wire
+sources:
+  frame:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-11'
+    notes: 96 bits per chip, R1 G1 B1 to R4 G4 B4, each byte low bit first
+  timing:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-11'
+    notes: >-
+      LPD1882 datasheet: 0.1 to 1.25MHz; recommended 0 code 200ns high and 600ns low, 1 code 600ns
+      high and 200ns low (T0H 150 to 340ns, T1H 450 to 9000ns), reset code over 24µs
+summary: >-
+  WS2811-style bits, 24 bits per pixel, with each byte sent low bit first. Latches after only 10 µs
+  of low.
+timing:
+  bitrate:
+    min: 100kHz
+    max: 1.25MHz
+  bit_period: 800ns
+  zero_pulse:
+    min: 150ns
+    max: 340ns
+  one_pulse:
+    min: 450ns
+    max: 9µs
+  reset: 24µs
+  reset_notes: Marks the start of a new frame; the outputs latch 10µs after the last bit

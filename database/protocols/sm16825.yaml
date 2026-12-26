@@ -1,0 +1,36 @@
+name: SM16825
+frame:
+  pixel_bits: 80
+  channels: 5
+  channel_bits: 16
+  pixel: R, G, B, W, Y, 16 bits each, high bit first
+  end: >-
+    One 32-bit word for the whole chain: five 5-bit gains (R, G, B, W, Y), a 2-bit standby field, 5
+    reserved bits
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-11'
+    notes: >-
+      Page 5: 80 bits per chip; cascading figure: N x 80 bits, one 32-bit word, then RESET
+  timing:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-11'
+    notes: >-
+      SM16825E Data Format table: period at least 1200ns, T0H 200 / 300 / 400ns, T1H 800 / 900 /
+      1000ns, reset at least 200µs
+summary: >-
+  WS2811-style bits, 80 bits per chip (five 16-bit channels), then one 32-bit gain and standby word
+  after the last chip.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.2µs
+  zero_pulse:
+    min: 200ns
+    max: 400ns
+  one_pulse:
+    min: 800ns
+    max: 1µs
+  reset: 200µs

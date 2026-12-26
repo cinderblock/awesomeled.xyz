@@ -1,0 +1,34 @@
+name: SK9816
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: R, G, B, 8 bits each, high bit first
+  end: >-
+    One 16-bit gain word for the whole chain: 4 bits each for R, G, B, then 4 reserved bits
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: 'Page 8: 24 bits per chip, then 16 bits of current gain (R, G, B, 4 reserved)'
+  timing:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: >-
+      SK9816 Rev 04, page 7: T0H 0.2 / 0.3 / 0.4µs, T1H 0.8 / 0.9 / 1.0µs, period at least 1.2µs,
+      reset over 80µs
+summary: >-
+  The SM16803 frame with the gain word the other way round: 24 bits per chip, then 16 bits of R, G,
+  B gain with the reserved bits last.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.2µs
+  zero_pulse:
+    min: 200ns
+    max: 400ns
+  one_pulse:
+    min: 800ns
+    max: 1µs
+  reset: 80µs

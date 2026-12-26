@@ -1,0 +1,29 @@
+name: DM413
+frame:
+  pixel_bits:
+    - 24
+    - 32
+    - 40
+  channels: 3
+  channel_bits: 8
+  pixel: >-
+    R, G, B, 8 bits each, high bit first; the longer modes add a 6-bit global level or 5 bits of
+    correction per color
+  latch: The strobe pin
+signal: clocked
+sources:
+  frame:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: 'Data Format figure, page 9: 3-byte, 4-byte and 5-byte modes, R[7] first'
+  timing:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: 'DM413 A.003: maximum serial-in clock frequency 20MHz'
+summary: >-
+  24, 32 or 40 bits per chip, picked by a mode pin, into a shift register latched by a third
+  (strobe) wire.
+timing:
+  bitrate: 20MHz
+  bitrate_notes: The top clock rate
+  notes: Data is read on the rising clock edge

@@ -1,0 +1,30 @@
+name: WS2805
+frame:
+  pixel_bits: 40
+  channels: 5
+  channel_bits: 8
+  pixel: R, G, B, W1, W2, 8 bits each, high bit first
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+    retrieved: '2026-11-20'
+    notes: 'Composition of 40bit data: R, G, B, W1, W2'
+  timing:
+    url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      WS2805 V1.3, page 3: T0H 220 to 380ns, T1H 580ns to 1µs, code period at least 1.25µs, RES over
+      280µs
+summary: 'The WS2811 signal with 40 bits per pixel: red, green, blue and two whites.'
+timing:
+  bitrate: 800kHz
+  bit_period: 1.25µs
+  zero_pulse:
+    min: 220ns
+    max: 380ns
+  one_pulse:
+    min: 580ns
+    max: 1µs
+  reset: 280µs

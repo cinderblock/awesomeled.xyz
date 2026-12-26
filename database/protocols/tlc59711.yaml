@@ -1,0 +1,26 @@
+name: TLC59711
+frame:
+  pixel_bits: 56
+  channels: 3
+  channel_bits: 16
+  pixel: >-
+    Per chip a write command (25h, 6 bits), 5 control bits, 7-bit brightness for blue, green and
+    red, then 16-bit blue, green, red for outputs 3 to 0: four pixels in 224 bits
+signal: clocked
+sources:
+  frame:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-11'
+    notes: 'The 224-bit shift register: 6-bit write command and 218-bit data latch'
+  timing:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-11'
+    notes: 'TLC59711 datasheet: SCKI 0.007 to 10MHz'
+summary: >-
+  One 224-bit packet per chip, the last chip's first: a 6-bit write command, control bits, three
+  7-bit brightness values and twelve 16-bit values.
+timing:
+  bitrate:
+    min: 7kHz
+    max: 10MHz
+  notes: Data is read on the rising clock edge

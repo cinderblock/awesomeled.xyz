@@ -1,0 +1,30 @@
+name: LD1510
+frame:
+  pixel_bits:
+    - 24
+    - 36
+  channels: 3
+  channel_bits:
+    - 8
+    - 12
+  pixel: R, G, B, 8 or 12 bits each (the MOD pin picks), high bit first
+  latch: The data line toggles five times while the clock is low
+signal: clocked
+sources:
+  frame:
+    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    retrieved: '2026-11-20'
+    notes: 24 clocks per chip with MOD low, 36 with MOD high
+  timing:
+    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    retrieved: '2026-11-20'
+    notes: 'LD1510 Ver. 3.0: CLKI 0.5 to 10MHz, strobe at least 10µs after the last clock'
+summary: >-
+  24 or 36 bits per chip into a shift register, latched by toggling the data line with the clock low.
+timing:
+  bitrate:
+    min: 500kHz
+    max: 10MHz
+  reset: 10µs
+  reset_notes: From the last clock to the latch
+  notes: Data is read on the rising clock edge

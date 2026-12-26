@@ -1,0 +1,22 @@
+name: DM412
+frame:
+  pixel_bits: 48
+  channels: 3
+  channel_bits: 16
+  pixel: R, G, B, 16 bits each, high bit first
+  latch: The strobe pin, or eight data pulses with the clock held high
+signal: clocked
+sources:
+  frame:
+    url: https://datasheet4u.com/pdf/664190/DM412.pdf
+    retrieved: '2026-11-20'
+    notes: Input data format R[15:0], G[15:0], B[15:0]; manual or automatic strobe
+  timing:
+    url: https://datasheet4u.com/pdf/664190/DM412.pdf
+    retrieved: '2026-11-20'
+    notes: 'DM412 A.003: 20MHz clock for a single chip, 10MHz when cascaded with SDO low'
+summary: 48 bits per chip into a shift register, latched by a third (strobe) wire.
+timing:
+  bitrate: 20MHz
+  bitrate_notes: The top clock rate; 10MHz in a chain with SDO low
+  notes: Data is read on the rising clock edge

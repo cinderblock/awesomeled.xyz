@@ -1,0 +1,26 @@
+name: P9813
+frame:
+  pixel_bits: 32
+  channels: 3
+  channel_bits: 8
+  start: 32 bits; the datasheet does not print their value
+  pixel: >-
+    11, the inverted top two bits of blue, green and red, then blue, green, red, 8 bits each, high
+    bit first
+signal: clocked
+sources:
+  frame:
+    url: https://files.seeedstudio.com/wiki/Grove-Chainable_RGB_LED/res/P9813_datasheet.pdf
+    retrieved: '2026-11-20'
+    notes: Flag bits 1 1, check bits, then B7 to B0, G7 to G0, R7 to R0
+  timing:
+    url: https://files.seeedstudio.com/wiki/Grove-Chainable_RGB_LED/res/P9813_datasheet.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      P9813 datasheet, page 3: maximum clock frequency 15MHz, data latched on the rising edge
+summary: >-
+  A 32-bit start frame, then 32 bits per pixel: 11, six inverted check bits, then blue, green, red.
+timing:
+  bitrate: 15MHz
+  bitrate_notes: The top clock rate
+  notes: Data is read on the rising clock edge

@@ -1,0 +1,32 @@
+name: SK9826
+frame:
+  pixel_bits: 64
+  channels: 3
+  channel_bits: 16
+  start: At least 128 zero bits
+  pixel: A 1, three 5-bit current gains, then three 16-bit values, high bit first
+  end: >-
+    One extra clock per chip with the data line high. The HD108 sheet says none is needed
+signal: clocked
+sources:
+  frame:
+    - url: https://ecksteinimg.de/Datasheet/LED/LED0032/SK9826_REV04_EN.pdf
+      retrieved: '2026-11-20'
+      notes: Section 12, data communication protocol
+    - url: https://web.archive.org/web/20220216182230id_/https://www.rose-lighting.com/wp-content/uploads/sites/53/2021/03/HD108-5050-LED-Specificaion-V1.1.0-Rose-Lighting.pdf
+      retrieved: '2026-11-20'
+      notes: 'HD108 V1.1: the same frame, and "the end frame is not required"'
+  timing:
+    - url: https://ecksteinimg.de/Datasheet/LED/LED0032/SK9826_REV04_EN.pdf
+      retrieved: '2026-11-20'
+      notes: 'SK9826 Rev 04, page 3: maximum serial data input frequency 30MHz'
+    - url: https://voron.ua/files/pdf/led/NS108_5050.pdf
+      retrieved: '2026-11-20'
+      notes: 'NS108 specification, page 3: 40MHz'
+summary: >-
+  At least 128 zero bits, then 64 bits per pixel (a start bit, three 5-bit gains, three 16-bit
+  values), then one extra clock per chip.
+timing:
+  bitrate: 30MHz
+  bitrate_notes: The top clock rate; the NS108 and HD108 sheets print 40MHz
+  notes: Data is read on the rising clock edge

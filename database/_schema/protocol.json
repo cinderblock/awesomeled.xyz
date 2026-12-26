@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://awesomeled.xyz/schema/protocol.json",
+  "title": "Pixel protocol",
+  "description": "A pixel protocol: everything a transmitter must get right for a part to work. Reference data, not a product: pixels and pixel ICs point here with data.protocol, and the file does not list its members. Parts belong to one protocol when one transmitter setting drives them all; channel order, a backup data input and supply voltage do not split one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "signal", "summary", "sources"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Short name, used in tables, filters and links: the part that defined it ('WS2811'), plus what sets a variant apart ('WS2811 RGBW')"
+    },
+    "notes": {
+      "type": "string",
+      "description": "What a reader should know beyond the summary: how members were told apart, known traps"
+    },
+    "aliases": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string" },
+      "description": "Other names vendors and libraries use for the protocol itself ('WS281x', 'DMX512-D'). A product that lists one is linked to the protocol. Names of parts belong on the part's own entry"
+    },
+    "signal": {
+      "enum": [
+        "single-wire",
+        "single-wire-inverted",
+        "packet",
+        "manchester",
+        "uart",
+        "clocked",
+        "dmx512"
+      ],
+      "description": "How bits are put on the wire. single-wire: the length of a high pulse, idle low. single-wire-inverted: the length of a low pulse, idle high. packet: another single-wire coding. manchester: a change in mid-bit. uart: asynchronous serial. clocked: separate clock and data lines. dmx512: DMX512 slots"
+    },
+    "summary": {
+      "type": "string",
+      "description": "What a transmitter sends, in one or two sentences"
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "bitrate": {
+          "description": "Bit rate; for a clocked protocol the top clock rate a datasheet allows",
+          "$ref": "common.json#/definitions/frequency_or_range"
+        },
+        "bitrate_notes": { "type": "string" },
+        "bit_period": {
+          "description": "Length of one bit",
+          "$ref": "common.json#/definitions/duration_or_range"
+        },
+        "bit_period_notes": { "type": "string" },
+        "zero_pulse": {
+          "description": "How long the line leaves its idle level for a 0: high for single-wire, low for single-wire-inverted",
+          "$ref": "common.json#/definitions/duration_or_range"
+        },
+        "one_pulse": {
+          "description": "How long the line leaves its idle level for a 1",
+          "$ref": "common.json#/definitions/duration_or_range"
+        },
+        "reset": {
+          "description": "How long the line must stay quiet to end a frame: the longest any member needs, so a transmitter that waits this long drives them all",
+          "$ref": "common.json#/definitions/duration_or_range"
+        },
+        "reset_notes": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "pixel_bits": {
+          "description": "Bits on the data line per pixel, everything a pixel is sent included; a list when a pin or header selects. Entries' data.pixel_size_bits must agree",
+          "$ref": "#/definitions/bits"
+        },
+        "slot_bits": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Bits per channel slot, for protocols where the number of slots per pixel is up to the part (DMX512). Entries' data.pixel_size_bits must be a multiple"
+        },
+        "channels": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Color channels per pixel"
+        },
+        "channel_bits": {
+          "description": "Bits per channel; a list when a pin or header selects",
+          "$ref": "#/definitions/bits"
+        },
+        "start": { "type": "string", "description": "What comes before the first pixel" },
+        "pixel": { "type": "string", "description": "What one pixel or chip is sent, in order" },
+        "end": { "type": "string", "description": "What follows the last pixel" },
+        "latch": { "type": "string", "description": "What makes the new data show" }
+      }
+    },
+    "sources": { "$ref": "common.json#/definitions/sources" }
+  },
+  "definitions": {
+    "bits": {
+      "oneOf": [
+        { "type": "integer", "minimum": 1 },
+        {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      ]
+    }
+  }
+}

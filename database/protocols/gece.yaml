@@ -1,0 +1,35 @@
+name: GE Color Effects
+aliases:
+  - GECE
+frame:
+  pixel_bits: 26
+  channels: 3
+  channel_bits: 4
+  start: A start bit, high for 10µs
+  pixel: >-
+    A 6-bit bulb address, 8 bits of brightness, then 4 bits each of blue, green and red, high bit
+    first
+signal: packet
+sources:
+  frame:
+    url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+    retrieved: '2026-12-11'
+    notes: >-
+      Third party (reverse engineered): 6-bit address, 8-bit brightness, 4-bit blue, 4-bit green,
+      4-bit red; each frame is 26 bits
+  timing:
+    url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+    retrieved: '2026-12-11'
+    notes: >-
+      Third party (reverse engineered): start bit high for 10µs; 0 bit 10µs low, 20µs high; 1 bit
+      20µs low, 10µs high; at least 30µs between frames
+summary: >-
+  A slow addressed packet per bulb: a start bit, then 26 bits of bulb address, brightness, blue,
+  green and red. Known only from reverse engineering.
+timing:
+  bitrate: ~33kHz
+  bit_period: 30µs
+  reset: 30µs
+  reset_notes: The quiet time between packets
+  notes: >-
+    After a 10µs high start bit, a 0 is 10µs low then 20µs high, and a 1 is 20µs low then 10µs high

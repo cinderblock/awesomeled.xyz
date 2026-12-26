@@ -1,0 +1,32 @@
+name: SM16714
+frame:
+  pixel_bits: 32
+  channels: 4
+  channel_bits: 8
+  pixel: R, G, B, W, 8 bits each, high bit first
+  end: 'One 20-bit gain word for the whole chain: 5 bits each for W, B, G, R'
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G139305.pdf
+    retrieved: '2026-11-20'
+    notes: 'SM16714P V1.1: 32 bits per chip, then a 20-bit gain word (W, B, G, R)'
+  timing:
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041G211552.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      SM16714PHT V1.0, page 5: T0H 0.2 / 0.3 / 0.4µs, T1H 0.7 / 0.9 / 1.0µs, period at least 1.2µs,
+      reset at least 200µs
+summary: >-
+  WS2811-style bits, 32 bits per chip, then a 20-bit W, B, G, R gain word after the last chip.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.2µs
+  zero_pulse:
+    min: 200ns
+    max: 400ns
+  one_pulse:
+    min: 700ns
+    max: 1µs
+  reset: 200µs

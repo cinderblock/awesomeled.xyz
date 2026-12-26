@@ -1,0 +1,32 @@
+name: UCS1903
+notes: >-
+  The timing of the 2010 and 2011 UCS parts. Their successors from 2012 on (UCS1903B, UCS1904,
+  UCS1909B, UCS1912B) take WS2811 timing.
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: R, G, B, 8 bits each, high bit first
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://d1.amobbs.com/bbs_upload782111/files_40/ourdev_643603HLLVCD.pdf
+    retrieved: '2026-11-20'
+    notes: '24-bit data: R7 to R0, G7 to G0, B7 to B0'
+  timing:
+    url: https://d1.amobbs.com/bbs_upload782111/files_40/ourdev_643603HLLVCD.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      UCS1903 datasheet, page 3: high-speed mode 0.25µs / 1.0µs and 1.0µs / 0.25µs, low-speed mode
+      0.5µs / 2.0µs and 2.0µs / 0.5µs, reset over 24µs
+summary: >-
+  Like WS2811, with a 1 that is high for 1.0 µs and low for only 0.25 µs, at the far edge of WS2811
+  timing; 24 bits per chip.
+timing:
+  bitrate: 800kHz
+  bitrate_notes: A SET pin selects 400kHz, with every time doubled
+  bit_period: 1.25µs
+  zero_pulse: 250ns
+  one_pulse: 1µs
+  reset: 24µs

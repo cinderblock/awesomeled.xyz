@@ -1,0 +1,55 @@
+name: WS2811
+notes: >-
+  What makes a part a member is where it decides between a 0 and a 1, not the window its datasheet
+  prints: the printed windows contradict each other, even between revisions of one part. UCS prints
+  the rule (high under 0.55 µs is a 0, over 0.69 µs a 1), and a measured WS2812B decides near 0.6
+  µs. Channel order differs between members and is a setting on every controller.
+aliases:
+  - WS281x
+  - NeoPixel
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: >-
+    Three 8-bit values, high bit first. Chips that drive several pixels take 24 bits for each
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf
+    retrieved: '2026-11-20'
+    notes: 'Composition of 24bit data: R7 to R0, G7 to G0, B7 to B0'
+  notes:
+    - url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
+      retrieved: '2026-11-20'
+      notes: "UCS1904 datasheet: the maker's rule for telling a 0 from a 1 by its high time"
+    - url: https://cpldcpu.github.io/2014/01/14/light_ws2812-library-v2-0-part-i-understanding-the-ws2812/
+      retrieved: '2026-11-20'
+      notes: >-
+        Measured WS2812 and WS2812B: high times up to 563ns read as a 0, from 625ns as a 1
+  timing:
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf
+      retrieved: '2026-11-20'
+      notes: 'WS2811 V1.5, page 3: T0H 220 to 380ns, T1H 580ns to 1µs, RES over 280µs'
+    - url: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2811-2.5.pdf
+      retrieved: '2026-11-20'
+      notes: >-
+        WS2811 Chinese V2.5, page 3: the same bit times, code period at least 1.25µs, reset at least
+        350µs
+summary: >-
+  A 0 is high for about 0.3 µs and a 1 for about 0.75 µs in a 1.25 µs bit; 24 bits per pixel, most
+  significant bit first; latched by holding the line low.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.25µs
+  zero_pulse:
+    min: 220ns
+    max: 380ns
+  one_pulse:
+    min: 580ns
+    max: 1µs
+  reset: 350µs
+  reset_notes: >-
+    The longest any member asks for. Sheets from before 2017 ask for only 24 to 80µs, WorldSemi's
+    current ones for 280 or 350µs

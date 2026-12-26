@@ -1,0 +1,35 @@
+name: TM1814
+frame:
+  pixel_bits: 32
+  channels: 4
+  channel_bits: 8
+  start: >-
+    C1, a 6-bit current setting for each of W, R, G, B in 32 bits, then C2, its bitwise complement
+  pixel: W, R, G, B, 8 bits each, high bit first
+  latch: Every chip updates once the line has stayed high for the reset time
+signal: single-wire-inverted
+sources:
+  frame:
+    url: https://datasheet.lcsc.com/datasheet/pdf/5269fb470c5b479e9ed9d3118f9f14fe.pdf
+    retrieved: '2026-11-20'
+    notes: Frame C1 C2 D1 D2 ... Dn Reset; every chip takes and forwards C1 and C2
+  timing:
+    url: https://datasheet.lcsc.com/datasheet/pdf/5269fb470c5b479e9ed9d3118f9f14fe.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      TM1814 V1.0, page 4: T0L 310 / 360 / 410ns, T1L 650 / 720 / 1000ns, period 1.25µs, reset high
+      for 200 to 20000µs
+summary: >-
+  An inverted line; every frame starts with two 32-bit current words, then 32 bits of W, R, G, B per
+  chip.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.25µs
+  zero_pulse:
+    min: 310ns
+    max: 410ns
+  one_pulse:
+    min: 650ns
+    max: 1µs
+  reset: 200µs
+  reset_notes: A high level

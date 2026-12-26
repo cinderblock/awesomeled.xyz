@@ -1,0 +1,36 @@
+name: LPD1886
+frame:
+  pixel_bits: 36
+  channels: 3
+  channel_bits: 12
+  pixel: R, G, B; within each channel bits 3 to 0 first, then bits 11 to 4
+  latch: All chips update together 10µs after the last bit
+signal: single-wire
+sources:
+  frame:
+    url: https://www.dmx4all.de/download/manuals_english/datasheet_lpd1886_english.pdf
+    retrieved: '2026-11-20'
+    notes: 36 bits per chip in the 4096-level mode, each channel sent as 4 + 8 bits
+  timing:
+    url: https://www.dmx4all.de/download/manuals_english/datasheet_lpd1886_english.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      LPD1886 datasheet, page 5: 0.1 to 1.6MHz; T0H 150 / 200 / 280ns, T1H 450 / 600 / 9000ns, reset
+      code over 24µs
+summary: >-
+  WS2811-style bits, 36 bits per chip: 12 per channel, the low four bits first. Latches after only
+  10 µs of low.
+timing:
+  bitrate:
+    min: 100kHz
+    max: 1.6MHz
+  bitrate_notes: 1.25MHz recommended
+  bit_period: 800ns
+  zero_pulse:
+    min: 150ns
+    max: 280ns
+  one_pulse:
+    min: 450ns
+    max: 9µs
+  reset: 24µs
+  reset_notes: Marks the start of a new frame; the outputs latch 10µs after the last bit

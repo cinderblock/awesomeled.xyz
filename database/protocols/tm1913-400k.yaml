@@ -1,0 +1,31 @@
+name: TM1913 400 kbit/s
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: R, G, B, 8 bits each, high bit first
+  latch: Every chip updates once the line has stayed high for the reset time
+signal: single-wire-inverted
+sources:
+  frame:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-11'
+    notes: 72 bits per chip, three 24-bit R G B groups, high bit first
+  timing:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-11'
+    notes: >-
+      TM1909 V1.0, low-speed mode: T0L 500 / 700 / 900ns, T1L 1600 / 1800 / 2000ns, period 2.5µs,
+      reset high at least 150µs
+summary: 'The TM1913 frame at half speed: an inverted line with a 2.5 µs bit.'
+timing:
+  bitrate: 400kHz
+  bit_period: 2.5µs
+  zero_pulse:
+    min: 500ns
+    max: 900ns
+  one_pulse:
+    min: 1.6µs
+    max: 2µs
+  reset: 150µs
+  reset_notes: A high level

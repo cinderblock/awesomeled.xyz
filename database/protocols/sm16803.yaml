@@ -1,0 +1,26 @@
+name: SM16803
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: R, G, B, 8 bits each, high bit first
+  end: >-
+    One 16-bit gain word for the whole chain: 4 reserved bits, then 4 bits each for R, G, B
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041H124924.pdf
+    retrieved: '2026-11-20'
+    notes: '24 bits per chip, then a 16-bit gain word: 4 reserved bits, R, G, B'
+  timing:
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041H124924.pdf
+    retrieved: '2026-11-20'
+    notes: 'SM16803PB V1.0, page 6: T0H 0.3µs, T1H 0.9µs, reset at least 200µs'
+summary: >-
+  WS2811-style bits, 24 bits per chip, then one 16-bit current-gain word after the last chip.
+timing:
+  bitrate: 800kHz
+  zero_pulse: 300ns
+  one_pulse: 900ns
+  reset: 200µs

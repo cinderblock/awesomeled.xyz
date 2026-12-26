@@ -1,0 +1,32 @@
+name: UCS5603
+frame:
+  pixel_bits: 36
+  channels: 3
+  channel_bits: 12
+  start: >-
+    A work code: four 12-bit words of ones, 000000000001, one 12-bit slot of low, then 4-bit
+    currents for R, G, B
+  pixel: R, G, B, 12 bits each, high bit first
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
+    retrieved: '2026-12-11'
+    notes: Work code layout and the 36-bit data table, R11 to R0, G11 to G0, B11 to B0
+  timing:
+    url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
+    retrieved: '2026-12-11'
+    notes: >-
+      SJ1221 control protocol (its current table is headed UCS5603A / UCS5603B): T0H 0.35µs, T1H
+      0.7µs, period 1.25µs, reset over 250µs
+summary: >-
+  WS2811-style bits, 36 bits per chip (12 per channel); every frame starts with a work code that
+  carries three 4-bit currents.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.25µs
+  zero_pulse: 350ns
+  one_pulse: 700ns
+  reset: 250µs
+  notes: Between two codes of one frame the line must not stay low for more than 50µs

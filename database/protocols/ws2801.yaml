@@ -1,0 +1,27 @@
+name: WS2801
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: R, G, B, 8 bits each, high bit first
+  latch: Every chip updates once the clock has stayed low for the reset time
+signal: clocked
+sources:
+  frame:
+    url: https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf
+    retrieved: '2026-11-20'
+    notes: '24 bits per chip: R7 to R0, G7 to G0, B7 to B0'
+  timing:
+    url: https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      WS2801S V2.0, page 1: maximum input clock frequency 25MHz; the clock low for more than 500µs
+      latches
+summary: >-
+  24 bits per pixel, no start or end frame; latched by holding the clock low for more than 500 µs.
+timing:
+  bitrate: 25MHz
+  bitrate_notes: The top clock rate
+  reset: 500µs
+  reset_notes: The clock held low
+  notes: Data is read on the rising clock edge

@@ -1,0 +1,30 @@
+name: TLS3008
+frame:
+  pixel_bits: 27
+  channels: 3
+  channel_bits: 8
+  start: >-
+    Fifteen ones and a 4-bit code: 0001 and eleven zeros for a sync frame, 0100 for a reset, 0010
+    for data
+  pixel: A 0 and an 8-bit value, three times, high bit first
+signal: manchester
+sources:
+  frame:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: 'Page 6: sync, reset and data frame formats, 27 bits per chip'
+  timing:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: >-
+      TLS3008 V1.0, pages 2 and 6: Manchester code, 100kHz to 1MHz, at least 500µs of low between
+      frames
+summary: 'The TLS3001 frames with 8-bit channels: 27 bits per chip, at up to 1 Mbit/s.'
+timing:
+  bitrate:
+    min: 100kHz
+    max: 1MHz
+  bitrate_notes: The chips measure the rate from the sync frame
+  reset: 500µs
+  reset_notes: Low between frames; gaps inside a frame must stay under 100µs
+  notes: A high-to-low change is a 1 and low-to-high a 0; the line idles low

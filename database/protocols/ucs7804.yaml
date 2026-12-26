@@ -1,0 +1,18 @@
+name: UCS7804
+signal: single-wire
+sources:
+  summary:
+    url: https://www.advateklighting.com/pixel-protocols/ucs7804
+    retrieved: '2026-11-20'
+    notes: >-
+      Third party (Advatek): 8-bit data, 6-bit current control per color, RGB or RGBW by
+      configuration
+  timing:
+    url: https://www.advateklighting.com/pixel-protocols/ucs7804
+    retrieved: '2026-11-20'
+    notes: 'Third party (Advatek): 660 kbps'
+summary: >-
+  8-bit RGB or RGBW data at 660 kbit/s with a 6-bit current setting per color. Known only from
+  controller makers; the frame is not published.
+timing:
+  bitrate: 660kHz

@@ -1,0 +1,39 @@
+name: WS2811 16-bit
+frame:
+  pixel_bits: 48
+  channels: 3
+  channel_bits: 16
+  pixel: Three 16-bit values, high byte first
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    - url: https://www.lcsc.com/datasheet/C4154877.pdf
+      retrieved: '2026-11-20'
+      notes: '48 bits per LED: G, R, B, 16 bits each'
+    - url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
+      retrieved: '2026-11-20'
+      notes: '48 bits per chip: R15 to R0, G15 to G0, B15 to B0'
+  timing:
+    - url: https://www.lcsc.com/datasheet/C4154877.pdf
+      retrieved: '2026-11-20'
+      notes: >-
+        WS2816B-2020 V1.0, page 4: T0H 200 to 320ns, T1H 520 to 800ns, code period at least 1.25µs,
+        RES over 280µs
+    - url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
+      retrieved: '2026-11-20'
+      notes: >-
+        UCS8903 VER1.1, page 6: suggested high times of 400ns for a 0 and 850ns for a 1, reset at
+        least 1ms (a low of 0.1 to 1ms may or may not latch)
+summary: 'WS2811-style bits with 16 bits per channel: 48 bits per RGB pixel.'
+timing:
+  bitrate: 800kHz
+  bit_period: 1.25µs
+  zero_pulse:
+    min: 200ns
+    max: 320ns
+  one_pulse:
+    min: 520ns
+    max: 800ns
+  reset: 1ms
+  reset_notes: What the UCS8903 needs; the WS2816 latches after 280µs

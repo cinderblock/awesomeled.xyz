@@ -1,0 +1,36 @@
+name: WS2811 400 kbit/s
+notes: Several 800 kbit/s chips switch to it with a SET pin.
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: R, G, B, 8 bits each, high bit first
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://www.titanmec.com/upload/twdz_cn/20221202/20221202110627637.pdf
+    retrieved: '2026-11-20'
+    notes: '24-bit data: R7 to R0, G7 to G0, B7 to B0'
+  timing:
+    - url: https://www.titanmec.com/upload/twdz_cn/20221202/20221202110627637.pdf
+      retrieved: '2026-11-20'
+      notes: >-
+        TM1803 V1.5, page 4: 400kHz, T0H 500 / 700 / 900ns, T1H 1600 / 1800 / 2000ns, reset 24µs
+        typical
+    - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1809_V1.6.pdf
+      retrieved: '2026-11-20'
+      notes: 'TM1809 V1.6, page 6: the same low-speed table, reset at least 200µs'
+summary: >-
+  The WS2811 frame at half speed: a 2.5 µs bit, a 0 high for about 0.7 µs and a 1 for about 1.8 µs.
+timing:
+  bitrate: 400kHz
+  bit_period: 2.5µs
+  zero_pulse:
+    min: 500ns
+    max: 900ns
+  one_pulse:
+    min: 1.6µs
+    max: 2µs
+  reset: 200µs
+  reset_notes: What the TM1809 asks for; the TM1803 latches after 24µs

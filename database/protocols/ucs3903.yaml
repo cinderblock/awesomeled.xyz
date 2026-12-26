@@ -1,0 +1,30 @@
+name: UCS3903
+frame:
+  pixel_bits: 30
+  channels: 3
+  channel_bits: 10
+  pixel: R, G, B, 10 bits each, high bit first
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: '30-bit data structure: R9 to R0, G9 to G0, B9 to B0, high bit first'
+  timing:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: >-
+      UCS3903 V2.0: 1.6M/s; regenerated 0 code 0.2 + 0.45µs, 1 code 0.4 + 0.25µs; suggested
+      controller timing 0.25 / 0.45µs high with a period over 0.65µs; reset over 24µs
+summary: 'WS2811-style coding at 1.6 Mbit/s with 10 bits per channel: 30 bits per chip.'
+timing:
+  bitrate: 1.6MHz
+  bit_period: 650ns
+  zero_pulse: 250ns
+  one_pulse: 450ns
+  reset: 24µs
+  reset_notes: A gap as short as 8µs inside a frame may already latch
+  notes: >-
+    The pulse times the datasheet asks a controller to send; the chip itself passes on 200ns and
+    400ns

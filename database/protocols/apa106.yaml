@@ -1,0 +1,36 @@
+name: APA106
+notes: >-
+  The sheets also claim 800 kbps, which a 1.7µs bit cannot reach. A measured PD9823 (the PL9823
+  driver) decides like a WS2812, so WS2811 timing probably works, but no datasheet promises it.
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: R, G, B, 8 bits each, high bit first
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://kyohritsu.com/eclib/PDF/L/LEDX226-APA-Z.pdf
+    retrieved: '2026-11-20'
+    notes: 24-bit data sent in R, G, B order
+  notes:
+    url: https://cpldcpu.com/2014/06/16/timing-of-ws2812-clones-pd9823/
+    retrieved: '2026-11-20'
+    notes: Measured decision point of the PD9823 driver
+  timing:
+    - url: https://kyohritsu.com/eclib/PDF/L/LEDX226-APA-Z.pdf
+      retrieved: '2026-11-20'
+      notes: 'APA106 datasheet, page 5: T0H 0.35µs, T1H 1.36µs, RES 50µs'
+    - url: http://addressable-led.com/UploadFile/upi/file/20170621/SK6822-LED-Chip.pdf
+      retrieved: '2026-11-20'
+      notes: >-
+        SK6822 Rev 01, page 5: the same bit times, period 1.7µs, a 12µs WT gap between 24-bit groups
+summary: >-
+  Like WS2811, with a longer 1: datasheets print a 1 as high for 1.36 µs in a bit of about 1.7 µs.
+timing:
+  bit_period: ~1.7µs
+  zero_pulse: 350ns
+  one_pulse: 1.36µs
+  reset: 50µs
+  notes: The SK6822 and P943 sheets also draw a 12µs gap after every pixel

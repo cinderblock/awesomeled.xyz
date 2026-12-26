@@ -1,0 +1,25 @@
+name: BS0815
+frame:
+  pixel_bits: 36
+  channels: 3
+  channel_bits: 12
+signal: manchester
+sources:
+  frame:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/227/2/BS0815.html
+    retrieved: '2026-12-11'
+    notes: 'Page 2 block diagram: three 12-bit PWM generators fed from 36 bits of RGB data'
+  timing:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/929/8/BS0815.html
+    retrieved: '2026-12-11'
+    notes: >-
+      BS0815 datasheet, page 8: Manchester code, 0 is low to high and 1 high to low; page 6 gives
+      0.4 to 1.1MHz
+summary: >-
+  Manchester code at 400 kbit/s to 1.1 Mbit/s with reset, address, data and display frames, 36 bits
+  per chip.
+timing:
+  bitrate:
+    min: 400kHz
+    max: 1.1MHz
+  notes: A low-to-high change is a 0 and high-to-low a 1

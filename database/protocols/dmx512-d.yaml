@@ -1,0 +1,34 @@
+name: DMX512 differential
+aliases:
+  - DMX512-D
+frame:
+  slot_bits: 11
+  channel_bits: 8
+  start: A break of at least 88µs, a mark of at least 8µs, and a start code of 0
+  pixel: >-
+    One 11-bit slot per channel: a start bit, 8 data bits (low bit first), two stop bits
+  latch: The break that starts the next packet
+signal: dmx512
+sources:
+  frame:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: >-
+      Communication Data Protocol: 11-bit fields; break at least 88µs, mark after break at least 8µs
+  timing:
+    - url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+      retrieved: '2026-12-11'
+      notes: 'UCS512C V1.5: adapts to 200 to 750 kbps on a differential AI / BI pair'
+    - url: https://www.advateklighting.com/pixel-protocols/dmx512-d
+      retrieved: '2026-11-20'
+      notes: 'Third party (Advatek): DMX512-D listed as its own pixel protocol'
+summary: >-
+  DMX512 on its standard RS-485 pair, wired straight to each chip: every chip shares the pair and
+  takes its slots from a start address stored in the chip.
+timing:
+  bitrate:
+    min: 200kHz
+    max: 750kHz
+  bitrate_notes: Standard DMX512 is 250 kbit/s; the chips adapt to other rates
+  bit_period: 4µs
+  bit_period_notes: At the standard 250 kbit/s

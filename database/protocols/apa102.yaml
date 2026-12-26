@@ -1,0 +1,49 @@
+name: APA102
+notes: >-
+  Datasheets draw a 32-bit end frame of ones, which only reaches 64 pixels: each pixel delays the
+  data by half a clock, so a longer chain needs more clocks at the end. The SK9822 shows a frame
+  only once the next start frame arrives.
+aliases:
+  - DotStar
+frame:
+  pixel_bits: 32
+  channels: 3
+  channel_bits: 8
+  start: 32 zero bits
+  pixel: 111, 5 bits of brightness, then blue, green, red, 8 bits each, high bit first
+  end: At least one clock edge for every two pixels
+signal: clocked
+sources:
+  frame:
+    - url: https://www.lcd-module.de/eng/pdf/zubehoer/APA102C.pdf
+      retrieved: '2026-11-20'
+      notes: Start frame of 32 zeros; LED frame 111, brightness D4 to D0, blue, green, red
+    - url: https://cpldcpu.com/2014/11/30/understanding-the-apa102-superled/
+      retrieved: '2026-11-20'
+      notes: 'Third-party measurement: the end frame needs half a clock for every pixel'
+  notes:
+    url: https://cpldcpu.com/2016/12/13/sk9822-a-clone-of-the-apa102/
+    retrieved: '2026-11-20'
+    notes: 'Third-party measurement: the SK9822 updates on the start frame that follows'
+  timing:
+    - url: https://www.lcd-module.de/eng/pdf/zubehoer/APA102C.pdf
+      retrieved: '2026-11-20'
+      notes: 'APA102C Rev 01, page 6: data clock up to 30MHz'
+    - url: https://cdn-shop.adafruit.com/product-files/3341/APA102-2020-8A+LED+Datasheet.pdf
+      retrieved: '2026-11-20'
+      notes: 'APA102 (2020), page 2: maximum rating 15MHz'
+    - url: https://web.archive.org/web/20220216171018id_/https://www.rose-lighting.com/wp-content/uploads/sites/53/2019/10/0000155-1.pdf
+      retrieved: '2026-11-20'
+      notes: 'HD107S V1.0.1, page 6: up to 40MHz'
+    - url: https://www.pjrc.com/why-apa102-leds-have-trouble-at-24-mhz/
+      retrieved: '2026-11-20'
+      notes: 'Third-party measurement: why long chains fail at 24MHz'
+summary: >-
+  32 zero bits, then 32 bits per pixel (111, a 5-bit brightness, blue, green, red), then at least
+  one clock edge for every two pixels.
+timing:
+  bitrate: 30MHz
+  bitrate_notes: >-
+    The top clock rate, which differs by part: datasheets print 15 to 40MHz. Long chains stop
+    working well below it
+  notes: Data is read on the rising clock edge

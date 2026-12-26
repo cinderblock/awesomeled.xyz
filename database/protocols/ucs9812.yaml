@@ -1,0 +1,25 @@
+name: UCS9812
+notes: The datasheet prints the frame and the data rate but no bit timing.
+frame:
+  pixel_bits: 60
+  channels: 3
+  channel_bits: 20
+  pixel: >-
+    R, G, B, 20 bits each: 16 bits of level, then 4 bits of current; four pixels per chip
+signal: single-wire
+sources:
+  frame:
+    url: https://media.ledyi.com/ucs9812-datasheet_3d133995e06893238670090b158d1da99ba5b2bbc1f6b4038b9a9c85ed2b753b.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      240 bits per chip, BIT19 to BIT0 per channel: BIT19 to BIT4 are the level, BIT3 to BIT0 the
+      current (2.4 to 20.4mA)
+  timing:
+    url: https://media.ledyi.com/ucs9812-datasheet_3d133995e06893238670090b158d1da99ba5b2bbc1f6b4038b9a9c85ed2b753b.pdf
+    retrieved: '2026-11-20'
+    notes: 'UCS9812 VER1.0, page 4: 1100 kbps'
+summary: >-
+  1.1 Mbit/s with 20 bits per channel (a 16-bit level and a 4-bit current code): 240 bits per
+  12-channel chip.
+timing:
+  bitrate: 1.1MHz

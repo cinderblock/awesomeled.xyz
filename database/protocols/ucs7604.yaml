@@ -1,0 +1,31 @@
+name: UCS7604
+frame:
+  channel_bits:
+    - 8
+    - 12
+    - 14
+    - 16
+  start: >-
+    15 bytes in FastLED's encoder: six 0xFF bytes, 0x00 0x03, a mode byte, a 4-bit current for each
+    of R, G, B, W, and two reserved bytes
+signal: single-wire
+sources:
+  frame:
+    - url: https://www.led-stuebchen.de/download/UCS7604.pdf
+      retrieved: '2026-11-20'
+      notes: 'Page 1: 8, 12, 14 or 16 data bits, selectable'
+    - url: https://github.com/FastLED/FastLED/blob/master/src/fl/chipsets/encoders/ucs7604.h
+      retrieved: '2026-11-20'
+      notes: 'Third party (FastLED): the preamble it sends'
+  timing:
+    url: https://www.led-stuebchen.de/download/UCS7604.pdf
+    retrieved: '2026-11-20'
+    notes: 'UCS7604 VER1.1, pages 1 and 4: 800K and 1.6M data rates'
+summary: >-
+  A configuration preamble before the pixel data sets the data depth, the speed and the currents. No
+  maker document describes it; FastLED sends a 15-byte one.
+timing:
+  bitrate:
+    min: 800kHz
+    max: 1.6MHz
+  bitrate_notes: One of the two, set by the preamble

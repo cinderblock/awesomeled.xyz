@@ -1,0 +1,37 @@
+name: TM1829
+frame:
+  pixel_bits: 24
+  channels: 3
+  channel_bits: 8
+  pixel: >-
+    R, G, B, 8 bits each, high bit first. A packet whose first byte is 0xFF is a current setting
+    instead: 5 bits each for R, G, B
+  latch: Every chip updates once the line has stayed high for the reset time
+signal: single-wire-inverted
+sources:
+  frame:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1829_V1.5_EN.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      PWM packet R7 to R0, G7 to G0, B7 to B0; a packet starting with 0xFF is the constant-current
+      setting
+  timing:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1829_V1.5_EN.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      TM1829 V1.5, page 7: T0L 150 / 300 / 450ns, T1L 600 / 800 / 1000ns, period at least 1.2µs,
+      reset high for 140µs or more, 500µs typical
+summary: >-
+  An inverted line with its own timing; a 24-bit packet that starts with 0xFF sets the current, so
+  the first byte of a color packet must stay below 0xFF.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.2µs
+  zero_pulse:
+    min: 150ns
+    max: 450ns
+  one_pulse:
+    min: 600ns
+    max: 1µs
+  reset: 500µs
+  reset_notes: 'A high level: 140µs at least, 500µs typical'

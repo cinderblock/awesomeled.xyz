@@ -1,0 +1,21 @@
+name: APA101
+frame:
+  pixel_bits: 32
+  channels: 3
+  channel_bits: 8
+  start: '40 bits: 39 zeros, then a one'
+  pixel: >-
+    Three check bits (the inverted top bits of blue, green and red), 5 bits of brightness, then
+    blue, green, red, 8 bits each, high bit first
+signal: clocked
+sources:
+  frame:
+    url: https://web.archive.org/web/20140630195315/http://www.neon-world.com:80/pdf/apa-rgb%20color%20led%20contorer(se).pdf
+    retrieved: '2026-12-11'
+    notes: >-
+      APA101 datasheet, page 3: 40-bit start frame ending in 00000001; LED frame of 3 verify bits, 5
+      global bits, blue, green, red. Page 4: with self-detection on, frames with wrong verify bits
+      are invalid
+summary: >-
+  The APA102's predecessor: a 40-bit start frame (39 zeros and a one), then 32 bits per pixel whose
+  first three bits are a check, not 111.

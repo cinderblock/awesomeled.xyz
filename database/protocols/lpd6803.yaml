@@ -1,0 +1,30 @@
+name: LPD6803
+frame:
+  pixel_bits: 16
+  channels: 3
+  channel_bits: 5
+  start: 32 zero bits
+  pixel: A 1, then three 5-bit values, high bit first
+  end: >-
+    One extra clock per pixel with the data line low; the new values show after them
+signal: clocked
+sources:
+  frame:
+    url: https://cdn-shop.adafruit.com/datasheets/LPD6803.pdf
+    retrieved: '2026-11-20'
+    notes: >-
+      Basic timing sequence: 32 zero bits, a start bit and 15 data bits per pixel, then extra pulses
+  timing:
+    - url: https://cdn-shop.adafruit.com/datasheets/LPD6803.pdf
+      retrieved: '2026-11-20'
+      notes: 'LPD6803 datasheet, page 3: data clock frequency 25MHz (15MHz recommended)'
+    - url: https://datasheet4u.com/pdf/905173/UCS6909.pdf
+      retrieved: '2026-11-20'
+      notes: 'UCS6909 datasheet, page 1: maximum 15MHz, 10MHz recommended'
+summary: >-
+  32 zero bits, then a 16-bit word per pixel (a 1 and three 5-bit values), then one extra clock per
+  word.
+timing:
+  bitrate: 25MHz
+  bitrate_notes: The top clock rate; 15MHz is recommended, and is the most the UCS6909 takes
+  notes: Data is read on the rising clock edge
