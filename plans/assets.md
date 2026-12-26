@@ -101,6 +101,15 @@ so the entry page shows them (see Plan step 4).
     - [x] First batch: six Titan parts (tm1803/09/12/14, tm1914/34) and ws2811, moved and given version/language/date from the documents.
     - [x] Audit every other `datasheet.sources` list and move the other documents: 64 entries now carry 99 editions; three manuals and notes went to `other_links` instead (an edition is the same datasheet in another revision or language). Entries other threads add with old-style `sources` are listed by the migration as "added since the audit": audit them, add them to its data file, re-run.
     - [x] Version/language/date read from each document, every category: 323 of 352 datasheets carry a language, 166 a version, 175 a date. Left alone: documents that would not download (LCSC and alldatasheet viewer pages; Hirose, Molex, Phoenix Contact, Analog Devices and Littelfuse block bots; the cut-off NS108 capture; the Orange Pi manuals) and the scanned SP13/SP17 sheets. No fuse datasheet downloaded.
+15. [x] Editions: their own hosts, and mirrored (questions 4 to 7, Cameron's yes 2026-12-25).
+    - [x] `datasheet.editions[]` takes `sources` and a CI-written `mirror`, like the primary. The validator refuses a link listed under two documents.
+    - [x] `scripts/mirror-datasheets.ts` mirrors editions, after every primary, each from its own `url` and `sources`. An edition is never a fallback for the primary, nor the other way round (tests). A host that stalls halfway no longer ends the run.
+    - [x] Entry page: "Our copy" on every mirrored edition, "Also at" with its other hosts.
+    - [x] Every edition was downloaded and compared. 15 rows on 14 entries repeated another row and moved into its `sources` (`scripts/migrations/2026-12-25-edition-sources.ts`). The LEDYi and ArtLEDs copies of GS8208 V0.1 stay separate: their drawings label the outputs differently.
+    - [x] LCSC's `lcsc.com/datasheet/C….pdf` links are viewer pages, which is why they would not download. The page names the real file on `datasheet.lcsc.com`; the five editions that used one now link that. Citations in `sources` still use the viewer links, which open fine for a reader.
+    - [x] Swapped: `pixel-ics/ns108` to Voron's complete copy (and `pixels/hd108` drops the cut-off one), `microboards/teensy-plus-plus-2-0` to Microchip's 7593L. Sunmoon version codes stay.
+    - **Size:** 132 editions on 84 entries after folding. The first run with editions uploads 132 PDFs, 126 MB, on top of the 581 MB held on 2026-12-25: about 707 MB, 69% of the 1024 MB budget. The two largest are the AT90USB1286 (10.6 MB) and BeagleBone Black (9.6 MB) manuals. `connectors/mini-fit-jr`'s Farnell copy timed out here and may in CI too.
+    - The uploads and the `mirror` blocks come from CI, in the bot PR for the owner to merge.
 
 ## Working method (two worktrees)
 
@@ -226,20 +235,20 @@ pattern drivers.
 - [x] commercial systems, diffusive materials, ISSUES.md (41295f3).
 - [x] Pattern-driver screenshots (ea8f9ac); controller/adapter datasheets (9ef42f2).
 - [x] Storage guard + report, mirror links on entry pages (2eab8e6); ops R2 change staged (not committed).
-- [ ] R2 mirror switched on (Cameron).
+- [x] R2 mirror switched on (Cameron, 2026-11-22).
 - [ ] Second sourcing pass for new entries (step 12).
 
 ## Open questions for the user
 
-Questions 4 to 7 are approved as recommended (Cameron, 2026-12-25). Question 2 is still open.
+Questions 4 to 7 were approved as recommended (Cameron, 2026-12-25) and are done: see step 15. Question 2 is still open.
 
 1. ~~R2 mirror setup~~: answered 2026-11-22 ("go for it", as staged); see step 11.
 2. **Borderline image calls** worth a glance (details in `plans/assets-research/`): neopixelbooster recorded as CC BY-NC-SA 4.0 (README) though its LICENCE file says CC BY-SA 4.0; LED-strip sellers (LEDYi, Superlighting) as `community` datasheet hosts for Titan/UCS ICs whose makers publish none; a few retailer photos for generic diffusers (Screwfix, eplastics).
 3. ~~Keep both editions, with version metadata~~: answered 2026-12-10 (yes, as proposed); built in step 14. (Cameron, 2026-11-27: "can we keep both? having translations (and the modern version) are both valuable. we could even mark things like version number"). The proposal was: `version`, `language`, `date` on `datasheet`; a new `datasheet.editions[]` (`{url, version, language, date, host, notes}`) for other revisions and translations, listed under the datasheet link on entry pages; `sources` stays "the same file on another host" (the mirror's fallback), so the Titan English copies, ws2811's original Adafruit sheet and similar move from `sources` to `editions`. Editions not mirrored at first. Primary stays the maker's newest.
-4. **Mirror the editions to R2 too?** They are links to other hosts today, so an old revision disappears when its host does. Recommendation: yes, as a follow-up; 99 documents, well inside the 1 GB budget.
-5. **One edition on several hosts** shows as several rows. Recommendation: give an edition its own `sources`, as the primary has, when that follow-up happens; leave as is until then.
-6. **Two primaries are not the best copy:** `pixel-ics/ns108` links a cut-off PDF (the complete Voron copy is known), and `microboards/teensy-plus-plus-2-0` links PJRC's 7593K while Microchip's 7593L is listed as an edition. Recommendation: swap both (ISSUES.md has the details).
-7. **Sunmoon versions are recorded as the whole printed code** (`IBZOZIV1.5`), since the sheet prints nothing else. Recommendation: keep; say if plain `V1.5` reads better.
+4. ~~Mirror the editions to R2 too?~~: yes, built in step 15. They are links to other hosts today, so an old revision disappears when its host does. Recommendation: yes, as a follow-up; 99 documents, well inside the 1 GB budget.
+5. ~~One edition on several hosts~~: folded in step 15. It shows as several rows. Recommendation: give an edition its own `sources`, as the primary has, when that follow-up happens; leave as is until then.
+6. ~~Two primaries are not the best copy~~: swapped in step 15. `pixel-ics/ns108` links a cut-off PDF (the complete Voron copy is known), and `microboards/teensy-plus-plus-2-0` links PJRC's 7593K while Microchip's 7593L is listed as an edition. Recommendation: swap both (ISSUES.md has the details).
+7. ~~Sunmoon versions are recorded as the whole printed code~~: kept (`IBZOZIV1.5`), since the sheet prints nothing else. Recommendation: keep; say if plain `V1.5` reads better.
 
 ## Things not to do
 

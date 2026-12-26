@@ -542,8 +542,8 @@ decision or is another thread's.
 
 - **`gpio.min: 3V` on other WorldSemi-style parts is unchecked.** ws2811 and
   ws2812 were corrected to 3.5 V (their sheets print VIH 0.7 VDD).
-  `ws2813`, `ws2818b`, `ns108`, and `ucs8903` still carry 3 V with no source
-  for it. It matters because the designer reads it to decide whether a 3.3 V
+  `ws2813`, `ws2818b`, and `ucs8903` still carry 3 V with no source for it
+  (`ns108`'s sheet does print 3.0 V). It matters because the designer reads it to decide whether a 3.3 V
   board needs a level shifter.
 - **`pixels/apa104` has a `channel_current` of 20 mA** that its linked sheet
   does not print. The sheet's 49 mA is its data output's drive.
@@ -559,34 +559,11 @@ decision or is another thread's.
 Not fixed there: the thread only records each document's version, language
 and date.
 
-- **A stalled download ends the whole mirror run.** In
-  `scripts/mirror-datasheets.ts`, `download()` reads the body with
-  `await res.arrayBuffer()` outside its `try`, under the same 60 s
-  `AbortSignal.timeout` as the request. When a host sends headers and then
-  stalls, the script exits with `TimeoutError: The operation timed out.`
-  instead of trying curl or the next `datasheet.sources` copy. Seen
-  2026-12-10 calling `download()` on
-  `https://media.ledyi.com/fw1906-datasheet_27ce…fe22.pdf` and
-  `https://www.artleds.com/images/Specs/gs8208-datasheet.pdf` with eight
-  downloads in flight. It matters because one slow host would fail the
-  "Mirror datasheets to R2" workflow for every entry after it.
-- **The NS108 datasheet is a cut-off file.** `pixel-ics/ns108`'s
-  `datasheet.url` (a Wayback capture of Newstar's
-  `20220705164520116.pdf`) and our mirror of it are exactly 1,048,576 bytes
-  and end mid-stream, with no `%%EOF`; `pypdf` reports "Stream has ended
-  unexpectedly" and no page opens. To reproduce: download
-  `datasheet.mirror.url` and open it. The same capture is an edition on
-  `pixels/hd108`. The Voron copy (`voron.ua/files/pdf/led/NS108_5050.pdf`,
-  18 pages, Rev. No. 04) is complete. It matters because the entry's primary
-  datasheet link opens a broken PDF.
 - **`pixel-ics/ws2811-v1-4` is named "WS2811 V1.4" but links the V1.5
   sheet.** `WS2811_V1.5_EN.pdf` prints "V1.4" in its page footers, and its
   Modify Records table ends at "V1.5 M Typical Application Circuit 20190920".
   The entry now records `version: V1.5`. To reproduce: open the datasheet,
   last page. It matters if the entry is meant to describe V1.4 specifically.
-- **`microboards/teensy-plus-plus-2-0`'s primary is not the newest
-  edition.** PJRC's copy of the AT90USB1286 datasheet is revision 7593K
-  (11/09); Microchip's own (`doc7593.pdf`, now an edition) is 7593L (09/12).
 - **The WT32-ETH01 datasheet disagrees with itself about its version.**
   `microboards/wt32-eth01`'s `datasheet.url` prints "Version 1.3" and
   "23 October, 2019" on its title page, while its revision history ends at
