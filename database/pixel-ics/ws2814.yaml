@@ -6,6 +6,7 @@ aliases:
 color:
   channel_bits: 8
   pwm_frequency: 2kHz
+  pwm_frequency_notes: The SOP-12 part (over 2kHz). The WS2814A, WS2814B, and WS2814F run at 4kHz
 data:
   protocol: ws2811-rgbw
   protocol_basis: datasheet
@@ -73,5 +74,21 @@ sources:
     url: https://media.ledyi.com/ws2814-datasheet_2b10ca91206f21ee684c6d907b6ef50d26bc74be422a289c596752b36ad6c1cc.pdf
     retrieved: '2026-11-18'
     notes: 'WorldSemi WS2814 (SOP12) datasheet, revision log V1.0 2019-04-10 to V1.4 2022-07-26 (LEDYi-hosted copy), General description + timing: one-wire NZR, 800 kbps, 32 bits per chip RGBW MSB first, T0H 220-380 ns / T1H 580 ns-1 us, reset >280 us.'
+  color.pwm_frequency:
+    - url: https://www.superlightingled.com/PDF/SPEC/WS2814-RGBW-Datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: "SOP-12 WS2814 V1.4 p1: '256 Gray-scale adjustable and scan frequency is more than 2KHz'"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814f-2.1.pdf
+      retrieved: '2026-12-25'
+      notes: "WS2814F V2.1 p1: 'a scanning frequency of 4 kHz'; the WS2814A V2.1 and WS2814B V1.3 say the same"
+  technical_notes:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814f-2.1.pdf
+      retrieved: '2026-12-25'
+      notes: "WS2814F V2.1 p4: 'Data transmit in order of WRGB, high bit data at first' (WS2814A V2.1 p4 and WS2814B V1.3 likewise)"
+    - url: https://www.superlightingled.com/PDF/SPEC/WS2814-RGBW-Datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: "SOP-12 WS2814 V1.4: 'Data transmit in order of RGBW, high bit data at first'"
 technical_notes:
   - 'Variants: WS2814A (SOP-8; its FSOP-8 version became WS2814F in 2023), WS2814B (SOP-10, adds a BIN backup data input), WS2814C (SOP-8), WS2814F (FSOP-8); the listed prices are for WS2814F.'
+  - 'Channel order depends on the package: the SOP-12 WS2814 takes R, G, B, W; the WS2814A, WS2814B, and WS2814F take W, R, G, B.'
+  - 'Backup data input: only the SOP-12 WS2814 (DIN1 and DIN2) and the WS2814B (BIN) have one.'
