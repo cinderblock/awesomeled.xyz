@@ -1,9 +1,11 @@
 name: SK9826
 release_year: 2016
-creator: Newstar LED Co.
+creator: Opsco Optoelectronics
+vendors:
+  - Newstar LED Co.
 notes: 16bit/color version of APA102 copy SK9822
 color:
-  order: RGB
+  order: GRB
   channel_bits: 16
   brightness_control:
     bits: 5
@@ -13,25 +15,29 @@ color:
 data:
   protocol: sk9826
   protocol_basis: datasheet
-  protocol_notes: GRB order
+  protocol_notes: Takes green, red, blue
   clocked: true
   bitrate: 30MHz
   pixel_size_bits: 64
   backup_line: false
 datasheet:
-  url: http://newstar-ledstrip.com/product/20190927165451294.pdf
+  url: https://ecksteinimg.de/Datasheet/LED/LED0032/SK9826_REV04_EN.pdf # Opsco's own sheet, hosted by the distributor Eckstein
   version: Rev 04
   language: en
   date: '2019-01-12'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixels/sk9826-82d786de.pdf
-    sha256: 82d786de1c4474544e11cc2e5bf808ecda65157c24460a598cbefacbea36796e
-    retrieved: '2026-11-28'
-    source: http://newstar-ledstrip.com/product/20190927165451294.pdf
-  sources:
+  editions:
+    - url: http://newstar-ledstrip.com/product/20190927165451294.pdf
+      version: Rev 04
+      language: en
+      date: '2019-01-12'
+      host: distributor
+      notes: Newstar's copy of the same sheet, with its own company name on it
     - url: https://web.archive.org/web/20220216171300id_/http://newstar-ledstrip.com/product/20190927165451294.pdf
-      host: manufacturer
-      notes: Wayback Machine copy (newstar-ledstrip.com is intermittently unreachable)
+      version: Rev 04
+      language: en
+      date: '2019-01-12'
+      host: distributor
+      notes: Wayback Machine copy of Newstar's (newstar-ledstrip.com is intermittently unreachable)
 electrical:
   led_voltage: 5V
   supply_voltage: 5V
@@ -53,6 +59,14 @@ sources:
     retrieved: '2026-11-18'
     notes: 5.5x5.0x1.6mm Top SMD Type 0.3Watt Power
   data.protocol:
-    url: https://web.archive.org/web/20200925071204/http://newstar-ledstrip.com/product/20190927165451294.pdf
-    retrieved: '2026-11-18'
-    notes: "Wayback capture of 2020-09-25: Newstar SK9826 specification Rev. No. 04, section 12 'Data communication protocol'; 'GRB order to light'; 30 MHz."
+    url: https://ecksteinimg.de/Datasheet/LED/LED0032/SK9826_REV04_EN.pdf
+    retrieved: '2026-12-25'
+    notes: "p7, '12. Data communication protocol': at least 128 zero bits, then per LED a 1, 15 gain bits, and 48 bits of gray; p3: 'maximum serial data input frequency 30MHZ'"
+  creator:
+    url: https://ecksteinimg.de/Datasheet/LED/LED0032/SK9826_REV04_EN.pdf
+    retrieved: '2026-12-25'
+    notes: "Every page is headed 'DONGGUAN OPSCO OPTOELECTRONICS CO., LTD'; SPC / SK9826 Rev. No. 04. Newstar publishes the same sheet under its own name"
+  color.order:
+    url: https://ecksteinimg.de/Datasheet/LED/LED0032/SK9826_REV04_EN.pdf
+    retrieved: '2026-12-25'
+    notes: "p7: b47-b32 OUTG, b31-b16 OUTR, b15-b0 OUTB; 'Product output structure: GRB order to light'. The gain bits before them go red, green, blue in the text"
