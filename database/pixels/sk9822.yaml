@@ -48,7 +48,7 @@ electrical:
   channel_current_notes: 19-22mA in 5050 package, 10mA for 2020 package; extra 5 bits control current, not PWM
   quiescent_current: 1mA
   wattage: 300mW
-  led_voltage_notes: Datasheet claims "17V Vds, Max" but LEDs are built-in and share power with 5V VDD
+  led_voltage_notes: The 17V in rev 01 is what the R/G/B outputs withstand (VDS max); the built-in LEDs share the 5V supply
 images:
   - file: sk9822.webp
     source: https://www.adafruit.com/product/2343
@@ -98,6 +98,10 @@ sources:
     - url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
       retrieved: '2026-11-22'
       notes: '8. The electrical parameters, page 4: The frequency of PWM, FPWM 1.2 KHZ typical (rev 01)'
+  electrical.led_voltage:
+    url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "Rev 01 p4: 'R/G/B port pressure VDS,MAX' 17 V; chip supply voltage 5.0 V typical. Rev 07 doesn't print the 17 V"
   electrical.wattage:
     - url: https://www.normandled.com/upload/201909/SK9822%20LED%20Datasheet.pdf
       retrieved: '2026-12-10'
