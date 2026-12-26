@@ -151,6 +151,7 @@ export const IGNORED_COMMITS = new Set([
   'b9aeec749cd8c81a05f136fd3aa8e6ca3f6673ab', // price versions moved out of the notes (amounts unchanged)
   '90042580a49d3e4241dd0a997a8b994172d0cc56', // two archived prices back to their 2020 dates (2)
   '460f291565d9535d9916ddaed0fe542c2758c265', // link sweep: two moved links, one archived (3)
+  '78baec73b6eaa869eaa63b59d508ee719ee861be', // protocol pages: wording from a copy review, no facts changed
 ]);
 
 /**
