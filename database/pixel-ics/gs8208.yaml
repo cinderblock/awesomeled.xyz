@@ -10,19 +10,19 @@ data:
   protocol_notes: Backup input
   clocked: false
   channels: 3
+  bitrate: 800kHz
+  bitrate_notes: V0.7 gives a range of 400-1200kHz
+  pixel_size_bits: 24
+  backup_line: true
 datasheet:
-  url: https://media.ledyi.com/gs8208-datasheet_d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa.pdf # Genesis Technology GS8208; LEDYi copy, no maker-hosted PDF found
+  url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf # Genesis Systech V0.7; LED-Stübchen copy, no maker-hosted PDF found
+  version: V0.7
   language: en
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/gs8208-d7eeffbc.pdf
-    sha256: d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa
-    retrieved: '2026-11-28'
-    source: https://media.ledyi.com/gs8208-datasheet_d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa.pdf
-  sources:
-    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8208-datasheet.pdf
-      host: community
-      notes: Same LEDYi copy, older upload path
   editions:
+    - url: https://media.ledyi.com/gs8208-datasheet_d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa.pdf
+      language: en
+      host: community
+      notes: LEDYi copy; prints no version, same content as V0.1
     - url: https://www.artleds.com/images/Specs/gs8208-datasheet.pdf
       version: V0.1
       language: en
@@ -33,6 +33,8 @@ datasheet:
 physical:
   packages:
     - SOP-8
+    - DFN-8
+    - SOT-23-8
 related:
   - type: related
     ref: pixels/gs8208
@@ -45,3 +47,15 @@ sources:
     url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
     retrieved: '2026-11-18'
     notes: "GS8208 datasheet Version V0.1 (distributor Normand's copy; same PDF the pixels/gs8208 entry already cites), 'Data Format' section. Features: 'Use e-RZ code, serial data frequency 800kHz', '8bits data transfer'; reset '>300us'."
+  data.backup_line:
+    url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+    retrieved: '2026-12-25'
+    notes: "V0.7 pin table: SDI2 'Spare signal input terminal'; 'dual data input paths for redundant control'"
+  data.bitrate:
+    url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+    retrieved: '2026-12-25'
+    notes: 'V0.7 p7, dynamic characteristics: FDATA 400 / 800 / 1200 kHz'
+  physical.packages:
+    url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+    retrieved: '2026-12-25'
+    notes: 'V0.7 p1, Device Information: SOP8, DFN8, SOT23-8, and an LED5050 package (the pixels entry)'
