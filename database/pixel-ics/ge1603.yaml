@@ -1,17 +1,29 @@
 name: GE1603
 creator: Greeled Electronic
-notes: Greeled RGB driver IC with a backup data line, used on its 24V strips; no datasheet found
+notes: Greeled RGB driver IC with a backup data line, used on its 24V strips
 aliases:
   - GE1603R
 color:
   channel_bits: 8
+  pwm_frequency: 4kHz
 data:
   protocol: ws2811
   protocol_basis: datasheet
   protocol_notes: RGB order; backup input; reset at least 350µs
   clocked: false
   channels: 3
+  bitrate: 800kHz
+  pixel_size_bits: 24
   backup_line: true
+datasheet:
+  url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf # Greeled 'GE1603R Mini IC'; Wayback copy, greeled.net now redirects to a parking page
+  language: en
+electrical:
+  output_voltage: 28V
+  supply_voltage: 5V
+  supply_voltage_notes: 7V recommended maximum
+  max_current: 16.5mA
+  max_current_notes: Default per output
 images:
   - file: ge1603.webp
     source: https://www.gree-leds.com/web/index.php?topclassid=16&classid=130&id=286&lanstr=en&wap=1
@@ -34,8 +46,28 @@ sources:
     retrieved: '2026-11-18'
     notes: "'SMD3535 RGB Color,8bit/color,256 grayscale'; emitting color RGB"
   data.protocol:
-    url: https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
+    url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
     retrieved: '2026-11-20'
-    notes: "GE1603R datasheet, page 6: code period 1.20 us or more, T0H 0.20 to 0.35 us, T1H 0.55 to 1.0 us, reset at least 350 us; page 5: 24 bits, high bit first, 'the data is sent in the order of RGB'"
+    notes: "Page 6: code period 1.20 us or more, T0H 0.20 to 0.35 us, T1H 0.55 to 1.0 us, reset at least 350 us; page 5: 24 bits, high bit first, 'the data is sent in the order of RGB'"
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "p1: 'The PWM scanning frequency 4KHz'"
+  data.bitrate:
+    url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "p1: 'It can support standard high speed data rate 800kbps'"
+  data.pixel_size_bits:
+    url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "p5: 8 bits each of R, G, B; 'The high bit is sent first, and the data is sent in the order of RGB'"
+  electrical.output_voltage:
+    url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "p1: 'The R/G/B output ports withstand value max 28V'; p3 recommended and absolute maximum both 28 V"
+  electrical.max_current:
+    url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "p1: 'default current 16.5mA/CH'"
 technical_notes:
-  - "Greeled's only description is a strip listing: 8 mm 24V tape with 120 SMD3535 LEDs/m driven as 20 pixels/m (6 LEDs per pixel) by GE1603R ICs measuring 3.8 x 1.8 mm"
+  - "Greeled's strip listing: 8 mm 24V tape with 120 SMD3535 LEDs/m driven as 20 pixels/m (6 LEDs per pixel) by GE1603R ICs measuring 3.8 x 1.8 mm"
