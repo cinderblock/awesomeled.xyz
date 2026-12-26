@@ -24,9 +24,9 @@ physical:
     - SOP-8
 sources:
   creator:
-    url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
-    retrieved: '2026-11-18'
-    notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+    url: http://szucs.cn/page136
+    retrieved: '2026-12-25'
+    notes: 'The product table of Shenzhen Lianxinke Microelectronics (深圳联芯科微电子, www.szucs.cn) lists the current version, UCS1903B'
   data.protocol:
     url: https://www.superlightingled.com/PDF/UCS1903%20datasheet.pdf
     retrieved: '2026-11-18'
