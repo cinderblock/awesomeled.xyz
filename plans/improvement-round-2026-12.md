@@ -36,7 +36,8 @@ One stage at a time, in this order: five at once used up the weekly limit on 202
 ## Third round (Cameron, 2026-12-25: "great. keep going")
 
 1. [x] #16, the GitHub Pages backup: a build of its own, with its own browser tests
-2. [ ] **(current)** Small audit findings that need no decision: #11 reduced motion, #13 controller order, #14 filter finder, #27 `color-scheme`, #28 exports, #29 empty search, #30 fact labels, #33 touch targets, #35 unknown filter fields, #37 names, #39 image sizes
+2. [x] Small audit findings that need no decision: #11 reduced motion, #13 controller order, #14 filter finder, #27 `color-scheme`, #28 exports, #29 empty search, #30 fact labels, #33 touch targets, #35 unknown filter fields, #37 names, #39 image sizes
+3. [x] The Gemini copy review of that work (fact wording, page descriptions, the downloads' README), and a line in the designer where the controllers that need a host board begin. Datasheet copies: PR #11 (9)
 
 ## Open questions for the user
 
