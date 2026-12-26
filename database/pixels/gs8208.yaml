@@ -2,7 +2,7 @@ name: GS8208
 status: active
 release_year: 2018
 creator: Genesis Systech
-notes: Built-in 8->12bit gamma correction! Similar to WS2815; early version booted with onboard patterns - now eliminated
+notes: Built-in 8->12bit gamma correction! Similar to WS2815. Plays built-in patterns when it gets no data; the GS8208B does not
 color:
   order: RGB
   channel_bits: 8
@@ -18,19 +18,20 @@ data:
   pixel_size_bits: 24
   backup_line: true
 datasheet:
-  url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
-  version: V0.1
+  url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf # Genesis Systech V0.7; LED-Stübchen copy, no maker-hosted PDF found
+  version: V0.7
   language: en
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixels/gs8208-5bbe85a5.pdf
-    sha256: 5bbe85a5a4c67c89e37be35fdd867074c6372f67d830a3c88103d98f79f5a53a
-    retrieved: '2026-11-28'
-    source: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
+  editions:
+    - url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
+      version: V0.1
+      language: en
+      host: distributor
+      notes: Normand's copy of the 2017 edition
   discrepancies:
-    - "The feature list (page 1) says 'Default 17.5mA constant current output'; the electrical table (page 4) gives 15mA typical"
+    - "V0.7's first page says '10mA/15mA by default'; its electrical table gives the GS8208 15mA and the GS8208B_10 10mA"
 electrical:
   led_voltage: 12V
-  led_voltage_notes: Datasheet 10.8-13.2V
+  led_voltage_notes: The chip takes 8-36V (V0.7); the 2017 edition said 9-15V
   supply_voltage: 12V
   gpio:
     min: 3.5V
@@ -64,15 +65,30 @@ sources:
     retrieved: '2026-11-18'
     notes: Genesis Systech
   electrical.channel_current:
-    url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
-    retrieved: '2026-11-22'
-    notes: "Electrical Characteristics, page 4: Output current IOUT at VDH=12V, 11mA min, 15mA typical. Page 1's feature list says 'Default 17.5mA constant current output, the minimum is 11mA'"
+    url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+    retrieved: '2026-12-25'
+    notes: 'V0.7 p6, DC characteristics: IOUT 15 mA for the GS8208 and GS8208B, 10 mA for the GS8208B_10'
   data.protocol:
     url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: GS8208 datasheet Version V0.1 (Normand), 'Data Format' page 6.
+    retrieved: '2026-12-25'
+    notes: "V0.1, 'Data Format', p6: 24 bits per chip, high bit first, e-RZ code at 800 kHz, reset over 300 us. V0.7 gives a data rate of 400-1200 kHz"
+  electrical.led_voltage:
+    - url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+      retrieved: '2026-12-25'
+      notes: "V0.7 p1: 'operating voltage range of 8V to 36V'; DC characteristics: VDH 8 / 24 / 36 V"
+    - url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: 'V0.1: VDH 9 / 12 / 15 V'
+  color.order:
+    url: http://www.normandled.com/upload/201805/GS8208%20LED%20Datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: 'Derived: the data goes out channel 0, 1, 2 (p6), and the block diagram (p2) gives OUT1 to the red driver, OUT2 to green, and OUT3 to blue. No edition states the order in words'
+  technical_notes:
+    url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+    retrieved: '2026-12-25'
+    notes: "V0.7 p2, Chip Selection: GS8208 'Equipped with built-in animation effects' 15mA; GS8208B 'Without built-in animation effects' 15mA; GS8208B_10 'Small current' 10mA"
 technical_notes:
   - Built-in 8-bit to 12-bit gamma correction for smoother fades
   - Uses MPWM (multiplexed PWM) for effective 8kHz refresh rate
-  - Early versions had boot pattern bug - fixed in current production
+  - The GS8208 plays built-in animations when it has no data input, for use without a controller. The GS8208B leaves them out, and the GS8208B_10 also drops the output current to 10mA
   - Internal 36-bit interpolation with 12-bit gamma per color channel
