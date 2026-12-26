@@ -137,8 +137,16 @@ sources:
     url: https://www.lcsc.com/datasheet/C2761795.pdf
     retrieved: '2026-11-18'
     notes: WorldSemi WS2812B Ver. No. V5 (new version 2019-02-19), general description
+  physical.pin_count:
+    - url: https://www.lcsc.com/datasheet/C2761795.pdf
+      retrieved: '2026-12-25'
+      notes: 'WS2812B-V5: 4 pins (VDD, DOUT, VSS, DIN)'
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf
+      retrieved: '2026-12-25'
+      notes: 'WS2812S V1.4: 6 pins'
 spec_update_year: 2018
 technical_notes:
+  - 'Pin count is for the common 4-pin WS2812B and its successors; the original WS2812 and the WS2812S (the linked datasheet) have 6 pins'
   - PWM frequency updated from 400Hz to 2.0kHz in 2018 silicon revision
   - Datasheet max current (49mA) differs from actual measured values (19-22mA)
   - Available in many package sizes with varying current specs
