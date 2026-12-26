@@ -608,6 +608,19 @@ test.describe('System Designer: checks', () => {
     ).toBeVisible();
   });
 
+  test('a controller that accepts no protocol takes only software its maker names', async ({
+    page,
+  }) => {
+    // The REPLAY plays files xLights and Jinx export; nothing can stream to it
+    await open(page, '/designer?p=ws2812&x=1&n=100&c=replay');
+    const sources = await openPicker(page, 'system-source');
+    const xlights = sources.locator('[data-id="xlights"]');
+    await expect(xlights).toContainText('works with the controller');
+    await expect(sources.locator('.designer-picker-hint')).toHaveCount(0);
+    await xlights.locator('> button').click();
+    await expect(slot(page, 'system-source')).toContainText('xLights');
+  });
+
   test('a 3.3 V board driving 5 V pixels asks for a level shifter', async ({ page }) => {
     await open(page, '/designer?p=apa102&x=2&n=144&c=mb-esp-32s');
     const shifterSlot = slot(page, 'g0-shifter');

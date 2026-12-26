@@ -35,6 +35,15 @@ test.describe('Entry page', () => {
   });
 });
 
+test('a controller checked to accept no protocol says "None"', async ({ page }) => {
+  // The REPLAY plays files from an SD card (inputs.protocols: [])
+  await gotoReady(page, '/controllers/replay');
+  const row = page
+    .locator('.detail-section', { has: page.getByRole('heading', { name: 'Inputs' }) })
+    .locator('.detail-row', { hasText: 'Protocols' });
+  await expect(row.locator('.detail-value')).toContainText('None');
+});
+
 // Datasheet editions (app/lib/datasheet.ts): the primary document and the
 // other revisions and translations kept beside it. Which parts have which
 // editions is the database's business; these two are long-standing cases.
