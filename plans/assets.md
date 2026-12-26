@@ -65,7 +65,7 @@ so the entry page shows them (see Plan step 4).
 8. [x] Mirror bot commits keep "Reviewed" dates: `Not-A-Review:` trailer honored by `app/lib/data.ts`; workflow sets it and runs prettier + validate.
 9. [x] Docs: CONTRIBUTING "Adding Images", README licence carve-out for product images, `docs/datasheet-mirroring.md` (incl. owner setup), ROADMAP, ISSUES.md (suspected data errors).
 10. [x] Pattern-driver screenshots (30/40) and controller/adapter datasheets (54).
-11. [ ] R2 setup — Cameron, one step at a time (see Open questions). ← current (blocked on Cameron)
+11. [x] R2 setup — Cameron, one step at a time (see Open questions). Done 2026-11-22.
     - [x] Repo side: storage budget (`MIRROR_BUDGET_MB`, default 1024), per-run storage report (log, job summary, PR body), no re-upload of stored keys, `--check` total; entry pages link the mirror (2eab8e6).
     - [x] Ops change staged, uncommitted: worktree `C:/Users/camer/.t3/worktrees/ops/awesomeled-datasheets-r2` (branch `awesomeled-datasheets-r2`, no upstream). It adds R2 custom-domain support to the IaC and declares bucket `awesomeled-datasheets` + `assets.awesomeled.xyz`. Read-only dry run: exactly 2 creates; tests 405 pass. Plan: `plans/awesomeled-datasheets-r2.md` there.
     - [x] Cameron's yes (2026-11-22 "go for it") → ops `34faf883` pushed; CI applied 6:51 PM PST (02:51Z Nov 23): bucket `awesomeled-datasheets` (wnam) + custom domain `assets.awesomeled.xyz`; `sync-verify` green; a missing key returns 404 from R2.
@@ -110,6 +110,7 @@ so the entry page shows them (see Plan step 4).
     - [x] Swapped: `pixel-ics/ns108` to Voron's complete copy (and `pixels/hd108` drops the cut-off one), `microboards/teensy-plus-plus-2-0` to Microchip's 7593L. Sunmoon version codes stay.
     - **Size:** 132 editions on 84 entries after folding. The first run with editions uploads 132 PDFs, 126 MB, on top of the 581 MB held on 2026-12-25: about 707 MB, 69% of the 1024 MB budget. The two largest are the AT90USB1286 (10.6 MB) and BeagleBone Black (9.6 MB) manuals. `connectors/mini-fit-jr`'s Farnell copy timed out here and may in CI too.
     - The uploads and the `mirror` blocks come from CI, in the bot PR for the owner to merge.
+    - **First run (2026-12-26 03:18Z): PR #7**, 110 editions and 5 primaries on 79 entries. The bucket holds 566 PDFs, 669.0 MB (65%). All 115 links in the PR were downloaded and match their sha256. 20 editions were not fetched: the runner could not resolve `led-color.com`, `szledcolor.com`, and `normandled.com` (all three answer elsewhere), so the next run picks them up, about 26 MB more; and the Farnell copy timed out. The 14 Eaton and Littelfuse sheets still answer 403 to CI.
 
 ## Working method (two worktrees)
 
