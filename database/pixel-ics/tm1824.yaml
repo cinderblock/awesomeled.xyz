@@ -1,5 +1,5 @@
 name: TM1824
-status: discontinued
+status: active
 creator: Titan Micro Electronics
 color:
   channel_bits: 8
@@ -16,7 +16,7 @@ data:
   pixel_size_bits: 32
   backup_line: false
 datasheet:
-  url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1824_V1.1.pdf # Titan Micro TM1824 V1.1 (Chinese); Lumikit copy, not on titanmec.com
+  url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1824_V1.1.pdf # Titan Micro TM1824 V1.1 (Chinese); Lumikit copy. Titan's current V1.2 is served only with a titanmec.com Referer
   version: V1.1
   language: zh-CN
   mirror:
@@ -26,8 +26,10 @@ datasheet:
     source: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1824_V1.1.pdf
   editions:
     - url: https://www.lcsc.com/datasheet/C19192204.pdf
+      version: V1.2
+      language: zh-CN
       host: distributor
-      notes: LCSC C19192204, Chinese V1.2 (same content as V1.1)
+      notes: LCSC C19192204 (same content as V1.1)
 electrical:
   output_voltage: 32V
   output_voltage_notes: OUT port rating; recommended off-state maximum 24 V
@@ -45,9 +47,12 @@ physical:
     - SOP-8
 sources:
   status:
-    url: https://www.lcsc.com/product-detail/C19192204.html
-    retrieved: '2026-11-18'
-    notes: 'LCSC C19192204 product data: productCycle stop_product (the flag the discontinued original TM1814, C62614, carries), 165 pcs left in stock'
+    - url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
+      retrieved: '2026-12-25'
+      notes: "Titan's own single-line series list still offers the TM1824, with a V1.2 datasheet uploaded in April 2026"
+    - url: https://www.lcsc.com/product-detail/C19192204.html
+      retrieved: '2026-12-25'
+      notes: 'LCSC is dropping it (productCycle stop_product), with 165 pcs left'
   data.channels:
     url: https://www.lcsc.com/datasheet/C19192204.pdf
     retrieved: '2026-11-18'
@@ -62,7 +67,7 @@ sources:
     notes: 开关特性 table, OUT PWM output frequency 900 / 1000 / 1100 Hz (min / typ / max)
   data.protocol:
     url: https://www.lcsc.com/datasheet/C19192204.pdf
-    retrieved: '2026-11-18'
-    notes: 'TM1824 V1.2 (LCSC C19192204): unipolar RZ single wire, T0h 360 ns, T1h 720 ns, 1.25 us bit, reset >=200 us, 32 bits R G B W MSB first. Same framing as WS2814 / SK6812 RGBW.'
+    retrieved: '2026-12-25'
+    notes: 'V1.2: unipolar RZ single wire, T0h 360 ns, T1h 720 ns, 1.25 us bit, reset >=200 us, 32 bits, high bit first. The channels go out as R, G, B, W, where the SK6812 RGBW sends G, R, B, W'
 technical_notes:
   - Powers up with all outputs off
