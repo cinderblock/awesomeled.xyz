@@ -122,8 +122,8 @@ export function FilterDrawer({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Find a field or a value…"
-              aria-label="Find a field or a value"
+              placeholder="Find a filter or value…"
+              aria-label="Find a filter or value"
               className="filter-input"
             />
             {activeCount > 0 && (
@@ -194,7 +194,7 @@ export function FilterDrawer({
               </section>
             ))}
             {groups.length === 0 && (
-              <div className="filter-no-options">No matching fields or values</div>
+              <div className="filter-no-options">No matching filters or values</div>
             )}
           </div>
 

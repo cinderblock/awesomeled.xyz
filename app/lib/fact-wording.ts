@@ -8,6 +8,8 @@ type Wording = (text: string) => string;
 
 const asIs: Wording = (text) => text;
 const lower: Wording = (text) => text.toLowerCase();
+/** "Live / VJ" → "live / VJ": ordinary words, while abbreviations keep their capitals */
+const plainWords: Wording = (text) => text.replace(/\b[A-Z](?=[a-z])/g, (c) => c.toLowerCase());
 const before =
   (word: string): Wording =>
   (text) =>
@@ -36,9 +38,9 @@ export function spacedUnits(text: string): string {
 const WORDING: Record<string, Wording> = {
   // Shared
   price: asIs,
-  'pricing.price': asIs,
+  'pricing.price': plainWords,
   'outputs.count': count('output'),
-  'linked.pixels': before('drives'),
+  'linked.pixels': (text) => `drives ${count('pixel type')(text)}`,
   'physical.packages': asIs,
   foss: () => 'open source',
 
@@ -53,7 +55,7 @@ const WORDING: Record<string, Wording> = {
 
   // Pixels and pixel ICs
   'color.order': after('order'),
-  'electrical.led_voltage': before('LED'),
+  'electrical.led_voltage': after('LEDs'),
   'color.channel_bits': (text) => `${bits(text)} color`,
   'color.pwm_frequency': after('PWM'),
   'data.channels': count('channel'),
@@ -64,7 +66,7 @@ const WORDING: Record<string, Wording> = {
   'linked.libraries': count('compatible library', 'compatible libraries'),
 
   // Pattern software and driver libraries
-  kind: asIs,
+  kind: plainWords,
   'platforms.os': asIs,
   platforms: asIs,
   language: asIs,
@@ -74,7 +76,7 @@ const WORDING: Record<string, Wording> = {
   'linked.runsOn': (text) => `runs on ${count('device')(text)}`,
 
   // Power supplies, fuses, and wire
-  form: asIs,
+  form: plainWords,
   'output.voltage': asIs,
   'output.current': asIs,
   'output.power': asIs,
@@ -94,7 +96,7 @@ const WORDING: Record<string, Wording> = {
   spool_length: after('spool'),
 
   // Connectors
-  'mechanical.outline': asIs,
+  'mechanical.outline': plainWords,
   'ratings.max_current': before('up to'),
   'ratings.max_voltage': before('up to'),
   'ratings.ip_rating': asIs,
@@ -113,7 +115,7 @@ const WORDING: Record<string, Wording> = {
 
   // Level converters and pixel decoders
   'io.channels': count('channel'),
-  'io.direction': words({ Auto: 'automatic direction', 'DIR pin': 'direction pin' }, lower),
+  'io.direction': words({ Auto: 'automatic direction sensing', 'DIR pin': 'direction pin' }, lower),
   'outputs.types': (text) =>
     text
       .replace('pixel-data', 'pixel data')
@@ -122,22 +124,22 @@ const WORDING: Record<string, Wording> = {
   // Diffusers: the ratings run from 1 to 5
   materials: asIs,
   'optical.diffusivity': (text) => `diffusivity ${text} of 5`,
-  'optical.light_transmission': (text) => `transmission ${text} of 5`,
+  'optical.light_transmission': (text) => `light transmission ${text} of 5`,
   'optical.color_rendition': (text) => `color rendition ${text} of 5`,
   'physical.flexible': () => 'flexible',
   'pricing.price_range': asIs,
 
   // Commercial systems
-  'specs.pixels_per_run': count('pixel per run', 'pixels per run'),
+  'specs.pixels_per_run': (text) => `up to ${count('pixel per run', 'pixels per run')(text)}`,
   'specs.color_type': asIs,
   'specs.dimming_bits': (text) => `${bits(text)} dimming`,
-  'pricing.tier': asIs,
+  'pricing.tier': plainWords,
 };
 
 // One field, two meanings: a pixel's driver has a supply of its own, next to
 // the LEDs'; a level converter has only the one
 const SUPPLY_WORDING: Record<string, Wording> = {
-  pixels: before('logic'),
+  pixels: after('logic'),
   'level-converters': after('supply'),
 };
 

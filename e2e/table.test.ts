@@ -131,7 +131,7 @@ test.describe('Filtering', () => {
     await gotoReady(page, '/controllers');
     await page.getByRole('button', { name: /^Filters/ }).click();
     const drawer = page.getByRole('dialog', { name: 'Filters' });
-    const finder = drawer.getByPlaceholder('Find a field or a value…');
+    const finder = drawer.getByPlaceholder('Find a filter or value…');
     // Ethernet is a value of "Interfaces"; no field is called that
     await finder.fill('ethernet');
     const interfaces = drawer.locator('.filter-drawer-field', { hasText: /^Interfaces/ });
@@ -143,7 +143,7 @@ test.describe('Filtering', () => {
     await expect.poll(() => searchParams(page).get('f')).toMatch(/^inputs\.physical:Ethernet/);
 
     await finder.fill('zzzzqqq');
-    await expect(drawer.getByText('No matching fields or values')).toBeVisible();
+    await expect(drawer.getByText('No matching filters or values')).toBeVisible();
   });
 
   test('the filters panel reaches fields that are not columns', async ({ page }) => {
@@ -152,7 +152,7 @@ test.describe('Filtering', () => {
 
     await page.getByRole('button', { name: /^Filters/ }).click();
     const drawer = page.getByRole('dialog', { name: 'Filters' });
-    await drawer.getByPlaceholder('Find a field or a value…').fill('standalone');
+    await drawer.getByPlaceholder('Find a filter or value…').fill('standalone');
     await drawer.getByRole('button', { name: 'Standalone' }).click();
     await drawer.getByRole('button', { name: /^Yes/ }).click();
 

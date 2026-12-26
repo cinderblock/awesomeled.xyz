@@ -24,16 +24,29 @@ const WHAT_IT_IS: Record<string, string> = {
   'pattern-drivers': 'pattern software',
   connectors: 'a connector',
   'power-supplies': 'a power supply',
-  fuses: 'a fuse or fuse holder',
   wire: 'wire',
   microboards: 'a microcontroller board',
   'level-converters': 'a level converter',
   adapters: 'an adapter',
   'drive-libraries': 'an LED driver library',
   'pixel-decoders': 'a pixel decoder',
-  'diffusive-materials': 'diffuser material',
+  'diffusive-materials': 'a diffuser material',
   'commercial-systems': 'a commercial pixel system',
 };
+
+// The fuses category holds three things, told apart by `kind`
+const WHAT_FUSE_IT_IS: Record<string, string> = {
+  fuse: 'a fuse',
+  holder: 'a fuse holder',
+  block: 'a fuse block',
+};
+
+function whatItIs(category: Category, entry: BaseEntry): string {
+  const what =
+    category.id === 'fuses' ? WHAT_FUSE_IT_IS[String(entry.kind)] : WHAT_IT_IS[category.id];
+  if (!what) throw new Error(`Say what ${category.id}/${entry.id} is in lib/seo.server.ts`);
+  return what;
+}
 
 // Creators that stand for "nobody in particular"
 const NO_MAKER = new Set(['unknown', 'generic']);
@@ -50,6 +63,18 @@ const DESCRIPTION_LIMIT = 160;
 function listOf(items: string[]): string {
   if (items.length <= 2) return items.join(' and ');
   return `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`;
+}
+
+/**
+ * The maker as a sentence names them, or null when the entry's name already
+ * starts with theirs.
+ */
+function makerInSentence(entry: BaseEntry): string | null {
+  const maker = makerOf(entry);
+  if (!maker || entry.name.toLowerCase().startsWith(`${maker} `.toLowerCase())) return null;
+  // Not every comma separates makers ("Bekonix, Inc."), but these do
+  const people = maker.match(/^(.+), community$/)?.[1];
+  return people ? listOf([...people.split(', '), 'the community']) : maker;
 }
 
 export interface PageSeo {
@@ -116,20 +141,24 @@ function entryOffer(entry: BaseEntry, url: string): object | null {
 }
 
 /**
- * "INK1002 is an addressable LED by Greeled Electronic: LED 3.5-7.5 V, logic
- * 5 V, 8-bit color. Specs, links, and compatible parts."
+ * "INK1002 is an addressable LED by Greeled Electronic: 3.5-7.5 V LEDs, 5 V
+ * logic, 8-bit color. Specs, links, and compatible parts."
  */
 function entryDescription(category: Category, entry: BaseEntry): string {
-  const maker = makerOf(entry);
+  const maker = makerInSentence(entry);
   const lead = [
     entry.name,
     entry.status === 'discontinued' ? ' (discontinued)' : '',
-    ` is ${WHAT_IT_IS[category.id] ?? `one of the ${category.name}`}`,
+    ` is ${whatItIs(category, entry)}`,
     maker ? ` by ${maker}` : '',
   ].join('');
   const tail = ' Specs, links, and compatible parts.';
   // As many facts as fit in what a search result shows, then the closing words
-  const facts = keyFacts(category.id, entry, factColumns(category.id), 4);
+  const columns = factColumns(category.id).filter(
+    // The sentence has just said whether it is a fuse, a holder, or a block
+    (c) => !(category.id === 'fuses' && c.key === 'kind')
+  );
+  const facts = keyFacts(category.id, entry, columns, 4);
   for (let n = facts.length; n > 0; n--) {
     const sentence = `${lead}: ${facts.slice(0, n).join(', ')}.`;
     for (const text of [sentence + tail, sentence])

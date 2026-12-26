@@ -15,7 +15,7 @@ import { CATEGORIES } from './types';
 function readme(contents: string): string {
   return `${SITE_NAME} database
 
-A community-maintained reference for addressable LEDs, pixel controllers, and the parts that connect them.
+A community-maintained reference for addressable LEDs, pixel controllers, and related hardware and software.
 
 ${contents}
 
@@ -23,9 +23,9 @@ Website: ${SITE_ORIGIN}
 Source and history: ${REPO_URL}
 Corrections and additions: ${absoluteUrl('/contribute')}
 
-License: Open Database License (ODbL) 1.0. The full text is in LICENSE. If you share a changed version of the database, share it under the same license and credit ${SITE_NAME}.
+License: Open Database License (ODbL) 1.0. The full text is in LICENSE. Credit ${SITE_NAME} if you use or share this database, and share any adapted version under the same license.
 
-The data is provided as-is, with no guarantee of accuracy. Check the maker's own documents before you buy or build.
+The data is provided as-is, with no guarantee of accuracy. Check the maker's datasheet or documentation before you buy or build.
 `;
 }
 
@@ -49,7 +49,7 @@ export function csvZip(): JSZip {
 /** database.yaml.zip: the source files, one per entry */
 export function yamlZip(): JSZip {
   const zip = zipOf(
-    'One YAML file per entry, in a folder per category. Pixels and pixel ICs name their protocols by the file names in the protocols folder.'
+    'One YAML file per entry, in one folder per category. Pixels and pixel ICs refer to protocols by their file names in the protocols folder, without the .yaml extension.'
   );
   for (const folder of [...CATEGORIES.map(({ id }) => id), 'protocols']) {
     const dir = join(getDatabasePath(), folder);

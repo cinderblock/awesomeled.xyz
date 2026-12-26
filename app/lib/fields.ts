@@ -210,7 +210,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
   'outputs.auxiliary': 'Aux outputs',
   'outputs.driver.buffered': 'Buffered',
   'outputs.pixels.max_per_output': 'Max pixels per output',
-  'outputs.pixels.max_total': 'Max pixels in total',
+  'outputs.pixels.max_total': 'Max total pixels',
   'core.IC': 'MCU',
   'core.family': 'MCU family',
   'case.waterproof': 'IP rating',
