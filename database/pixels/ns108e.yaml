@@ -3,7 +3,7 @@ release_year: 2019
 creator: Newstar LED Co.
 notes: 16bit/color version of APA102 copy SK9822, aka SK9826
 color:
-  order: RGB
+  order: GRB
   channel_bits: 16
   brightness_control:
     bits: 5
@@ -13,7 +13,7 @@ color:
 data:
   protocol: sk9826
   protocol_basis: datasheet
-  protocol_notes: GRB order
+  protocol_notes: Takes green, red, blue
   clocked: true
   bitrate: 30MHz
   pixel_size_bits: 64
@@ -67,3 +67,7 @@ sources:
     url: https://web.archive.org/web/20250818161935/http://newstar-ledstrip.com/product/20191018160652775.pdf
     retrieved: '2026-11-18'
     notes: Newstar NS108E-5050 specification Rev. No. 04 (2019-01-12), section 12 'Data communication protocol'. Also requires extra DCLK pulses after the data.
+  color.order:
+    url: https://web.archive.org/web/20250818161935/http://newstar-ledstrip.com/product/20191018160652775.pdf
+    retrieved: '2026-12-25'
+    notes: "p7: b47-b32 OUTG, b31-b16 OUTR, b15-b0 OUTB; 'Product output structure: GRB order to light'"
