@@ -4,25 +4,30 @@ release_year: 2018
 creator: Newstar LED Co.
 notes: 12 V 5050 RGB LED built around Newstar's NS8808 IC. Same protocol as WS2815 and sold as its drop-in replacement (12 V, dual signal).
 color:
-  order: RGB
+  order: BGR
   channel_bits: 8
   pwm_frequency: 8kHz
   pwm_frequency_notes: 8kHz per the datasheet
 data:
   protocol: ws2811
-  protocol_basis: claim
+  protocol_basis: datasheet
   protocol_notes: Backup input
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 24
   backup_line: true
+datasheet:
+  url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf # Newstar's NS8808 LED specification; its product page gives this one LED both names, NS8808 and HD8808
+  version: Rev 02
+  language: en
 electrical:
   led_voltage: 12V
-  supply_voltage: 5V
+  supply_voltage: 12V
+  supply_voltage_notes: 10.8-13.2V in the specification, 9-15V on the product page
   gpio:
-    min: 3.5V
-    max: 5V
+    min: 4V
   channel_current: 17.5mA
+  channel_current_notes: Product page; the specification says 9mA
   quiescent_current: 2mA
   wattage: 200mW
   led_voltage_notes: Datasheet range 10.8-13.2V
@@ -51,9 +56,12 @@ related:
       retrieved: '2026-11-18'
 sources:
   electrical.channel_current:
-    url: http://newstar-ledstrip.com/productshow855.html
-    retrieved: '2026-11-20'
-    notes: '"Default 17.5mA constant current output, the minimum is 11mA". The sheet''s 9 mA has no source.'
+    - url: http://newstar-ledstrip.com/productshow855.html
+      retrieved: '2026-12-25'
+      notes: '"Default 17.5mA constant current output, the minimum is 11mA"'
+    - url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf
+      retrieved: '2026-12-25'
+      notes: "p4: IOUT 8.82 / 9 / 9.18 mA; p2: 'The default output constant current value is 9mA'"
   electrical.wattage:
     url: http://newstar-ledstrip.com/productshow855.html
     retrieved: '2026-11-20'
@@ -63,6 +71,17 @@ sources:
     retrieved: '2026-11-18'
     notes: NS8808 HD8808 DC12V Pixel LED Chip listed in Newstar's Pixel LED Chip catalog (inquiry, no price)
   data.protocol:
-    url: https://web.archive.org/web/20241102023333/http://newstar-ledstrip.com/productshow855.html
-    retrieved: '2026-11-18'
-    notes: "Newstar NS8808 product page (Wayback). Feature list also: 'Use e-RZ code, serial data frequency 800kHz', '8bits data transfer, 12bits build-in GAMMA correction', dual-signal."
+    - url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf
+      retrieved: '2026-12-25'
+      notes: 'p5: T0H 0.3us, T1H 0.9us, T0L 0.9us, T1L 0.3us (±0.05us), reset 80us; 24 bits per LED'
+    - url: http://newstar-ledstrip.com/productshow855.html
+      retrieved: '2026-12-25'
+      notes: "'it is same protocol with ws2815'; 'Use e-RZ code, serial data frequency 800kHz'; dual-signal"
+  color.order:
+    url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf
+    retrieved: '2026-12-25'
+    notes: "p7, 24-bit data structure: B7-B0, G7-G0, R7-R0, 'high starting, in order to send data (B7 - B6 - ... R0)'"
+  electrical.supply_voltage:
+    url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf
+    retrieved: '2026-12-25'
+    notes: "p4: 'The chip supply Voltage VIN' 10.8 / 12 / 13.2 V; static current 2 mA; signal input VIH 4 V minimum"
