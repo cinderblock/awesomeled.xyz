@@ -30,17 +30,14 @@ datasheet:
     - url: https://web.archive.org/web/20231206170247id_/http://neon-world.com/uploads/soft/20170622/1498136682.pdf
       host: manufacturer
       notes: Wayback Machine copy (neon-world.com is slow and sometimes times out)
-  discrepancies:
-    - Datasheet claims max 49mA but actual is ~19-22mA per channel
 electrical:
   led_voltage: 5V
-  led_voltage_notes: Datasheet claims "26V Vds, Max" but LEDs are built-in and share power with 5V VDD
+  led_voltage_notes: The sheet's 26V is what the R/G/B outputs withstand (VDS max); the built-in LEDs share the 5V supply
   supply_voltage: 5V
   gpio:
     min: 3.5V
     max: 5V
   channel_current: 20mA
-  channel_current_notes: Datasheet states max 49mA current, but graph for 5050 package shows R=19mA, G,B=22mA
   quiescent_current: 1mA
   wattage: 250mW
 other_links:
@@ -68,6 +65,10 @@ sources:
     url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
     retrieved: '2026-11-18'
     notes: 5.5x5.0x1.6mm Top SMD Type 0.25 Watt Power
+  electrical.led_voltage:
+    url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
+    retrieved: '2026-12-25'
+    notes: "p4 electrical parameters: chip supply voltage VDD 5.2 V typical; 'R/G/B port pressure VDS,MAX' 26 V. The 49 mA in the same table is 'DOUT drive capability', the data output's, not an LED current"
   data.protocol:
     url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
     retrieved: '2026-11-20'
