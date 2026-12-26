@@ -1,7 +1,7 @@
 name: UCS8903
-release_year: 2013
+release_year: 2012
 creator: Lianxinke Microelectronics
-notes: Early 16bit/color version of UCS1903 (WS2811 equiv)
+notes: Early 16-bit version of the UCS1903. The current version is the UCS8903B
 color:
   channel_bits: 16
   pwm_frequency: 1kHz
@@ -15,17 +15,19 @@ data:
   pixel_size_bits: 48
   backup_line: false
 datasheet:
-  url: https://media.ledyi.com/ucs8903-datasheet_06b0ecc6a47dd8e088d100a5976cef7e24ad8a3fee463edb061bb535cc57b56e.pdf # LEDYi copy, maker (szucs.cn) hosts no PDFs
-  version: V1.0
-  language: en
-  date: '2010-02-20'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs8903-06b0ecc6.pdf
-    sha256: 06b0ecc6a47dd8e088d100a5976cef7e24ad8a3fee463edb061bb535cc57b56e
-    retrieved: '2026-11-28'
-    source: https://media.ledyi.com/ucs8903-datasheet_06b0ecc6a47dd8e088d100a5976cef7e24ad8a3fee463edb061bb535cc57b56e.pdf
-  sources:
+  url: https://datasheet4u.com/pdf/838056/UCS8903.pdf # UCS8903 VER1.1 (Chinese), with the maker's footer; datasheet4u mirror, maker (szucs.cn) hosts no PDFs
+  version: V1.1
+  language: zh-CN
+  date: '2012-10-25'
+  editions:
+    - url: https://media.ledyi.com/ucs8903-datasheet_06b0ecc6a47dd8e088d100a5976cef7e24ad8a3fee463edb061bb535cc57b56e.pdf
+      version: V1.0
+      language: en
+      host: community
+      notes: English edition without a timing section (17mA outputs, 28V absolute maximum); LEDYi copy
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8903-datasheet.pdf
+      version: V1.0
+      language: en
       host: community
       notes: Same LEDYi copy, older upload path
 dead_links:
@@ -33,12 +35,14 @@ dead_links:
     checked: '2026-11-18'
     notes: DHgate listing removed (HTTP 410); no Wayback capture
 electrical:
-  output_voltage: 26V
+  output_voltage: 24V
+  output_voltage_notes: Recommended maximum; 30V absolute maximum
   supply_voltage: 5V
   gpio:
     min: 3V
     max: 5V
-  max_current: 17mA
+  max_current: 32mA
+  max_current_notes: With the SET pin tied to VDD; 18mA with it floating
   quiescent_current: 1mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ucs8903
@@ -47,10 +51,22 @@ physical:
     - SOP-8
 sources:
   creator:
-    url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
-    retrieved: '2026-11-18'
-    notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+    url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
+    retrieved: '2026-12-25'
+    notes: "'联芯科（深圳）微电子' and www.szucs.cn in the footer of every page"
   data.protocol:
-    url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8903-datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: "UCS8903 datasheet (LEDYi-hosted English copy), Features + '48-bit data format' figure (rendered and read): one-wire RZ, 800 kbps, 3 x 16-bit (R15..R0, G15..G0, B15..B0) MSB first."
+    url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
+    retrieved: '2026-12-25'
+    notes: 'VER1.1: one-wire RZ at 800 kbps, 48 bits per chip (R, G, B, 16 bits each, high bit first); 0.4µs high for a 0, 0.85µs for a 1, and at least 1ms low to latch'
+  release_year:
+    url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
+    retrieved: '2026-12-25'
+    notes: "VER1.1 revision table: 'VER1.0 2012-6-25 第一版' (first edition). The English edition's revision table says 2010-2-20, but the UCS8904A's prints that same date"
+  electrical.output_voltage:
+    url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
+    retrieved: '2026-12-25'
+    notes: "VER1.1 recommended operating range: '输出端口耐压 Vout' 24 V; absolute maximum 30 V"
+  electrical.max_current:
+    url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
+    retrieved: '2026-12-25'
+    notes: "VER1.1 pin table: SET '悬空时 RGB 输出端口为 18mA，接 VDD 为 32mA' (floating: 18 mA; to VDD: 32 mA)"
