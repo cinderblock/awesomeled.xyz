@@ -198,6 +198,8 @@ test.describe('Search page', () => {
     };
     const artNet = ['artnet', 'art-net', 'art net'];
     await gotoReady(page, '/search?q=falcon');
+    // counts() reads the line once: the index has to be there first
+    await expect(page.locator('.search-page-status')).toContainText(' results in ');
     expect(await counts(artNet, '.search-page-status', 'Search every category')).toEqual([
       expect.stringMatching(/^\d{2,} results in /),
     ]);
