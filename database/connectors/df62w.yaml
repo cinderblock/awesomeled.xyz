@@ -21,6 +21,11 @@ datasheet:
       date: '2022-06'
       host: distributor
       notes: Jun 2022 revision of the series catalog
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/connectors/df62w-394d9c93.pdf
+        sha256: 394d9c9314a79b88692f1654632f82735d06f0bc264f90b4fbdc7c0b83905c7f
+        retrieved: '2026-12-26'
+        source: https://cdn.components.ru/media/PDF/8050245.pdf
 images:
   - file: df62w.webp
     source: https://www.hirose.com/en/product/series/DF62W

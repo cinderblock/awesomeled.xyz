@@ -31,12 +31,22 @@ datasheet:
       date: '2015-08'
       host: manufacturer
       notes: Two-page summary, newer, with the same ratings
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/mbi6020-260390ab.pdf
+        sha256: 260390abb350308f97980c18be55dc4000726ee66915e73b8fcf15b5220e6472
+        retrieved: '2026-12-26'
+        source: https://www.mblock.com.tw/upload/Datasheet/RGB/MBI6020/MBI6020%20Datasheet%20VA%2000_EN.pdf
     - url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Datenblatt%20-%20Datasheet.pdf
       version: V1.01
       language: en
       date: '2010-05'
       host: distributor
       notes: Neumüller copy, older revision
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/mbi6020-80f153d0.pdf
+        sha256: 80f153d07e8f2a8112a5cd85771000fe5cd4c3b46a23d5cd5e1f12957874fa61
+        retrieved: '2026-12-26'
+        source: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Datenblatt%20-%20Datasheet.pdf
 electrical:
   output_voltage: 17V
   supply_voltage: 3-5.5V

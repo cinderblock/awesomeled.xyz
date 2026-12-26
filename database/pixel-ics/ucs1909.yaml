@@ -33,6 +33,11 @@ datasheet:
       language: zh-CN
       host: community
       notes: The 2011 UCS1909, an earlier part with UCS1903 timing (0.25 / 1µs) and a SET pin that picks 800 or 400 kbit/s; distributor copy, maker not named
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs1909-76f99151.pdf
+        sha256: 76f99151f8a99bdd1b1b403c5274f86a8a3a20988be6878fd002048692525644
+        retrieved: '2026-12-26'
+        source: https://datasheet4u.com/pdf/905175/UCS1909.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: Recommended maximum; 30V absolute maximum

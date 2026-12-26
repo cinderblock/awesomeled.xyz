@@ -33,11 +33,21 @@ datasheet:
       language: zh-CN
       host: distributor
       notes: LCSC C5352786 (adds the SOT23-8 package); the version Titan hosts today
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1903-6aa90463.pdf
+        sha256: 6aa90463ec76d9aef8bf93bb78ba02a417e7f57bda208449ae1909b7238d1a3a
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/179deb9c690eea27fc1738f19b0be997.pdf
     - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1903_V1.0.pdf
       version: V1.0
       language: zh-CN
       host: community
       notes: Lumikit copy, Chinese V1.0
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1903-df3f121f.pdf
+        sha256: df3f121f930f5d8aa72349b8c660a422a8bdd210f804ed196037c37a3a49bf94
+        retrieved: '2026-12-26'
+        source: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1903_V1.0.pdf
   discrepancies:
     - The V1.2 English 'current expansion' section says each OUT port sinks 18 mA (54 mA with all three shorted), but Features and the electrical table give a fixed 14 mA
 electrical:

@@ -30,10 +30,20 @@ datasheet:
       language: en
       host: community
       notes: LEDYi copy of an older UCS2904B specification (24V rated, 28V absolute maximum output)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs2904-a45d67cf.pdf
+        sha256: a45d67cf4e3b1d1a08fee9363c80c1a2f2d0539c2dee0514b16fe88fa559d27d
+        retrieved: '2026-12-26'
+        source: https://www.ledyilighting.com/wp-content/uploads/2022/02/UCS2904-Specification_English.pdf
     - url: https://www.gree-leds.com/web/userfiles/download/UCS2904BGreeledEnglish.pdf
       language: en
       host: distributor
       notes: Greeled copy of the UCS2904B datasheet
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs2904-d918474d.pdf
+        sha256: d918474d91f1113410aceb45d121cb16dd0069a25ca6b85cd4b5740642be4b73
+        retrieved: '2026-12-26'
+        source: https://www.gree-leds.com/web/userfiles/download/UCS2904BGreeledEnglish.pdf
 electrical:
   output_voltage: 26V
   output_voltage_notes: Rated port withstand voltage; 30V absolute maximum. An older UCS2904B spec gives 24V rated, 28V absolute maximum.

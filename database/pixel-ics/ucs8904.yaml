@@ -30,11 +30,21 @@ datasheet:
       language: en
       host: community
       notes: English UCS8904B sheet with the data format, but older ratings (24V ports, 17mA); LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs8904-dbf76048.pdf
+        sha256: dbf76048a2ea95153b1887b7e3dab392f87445ad47ff9560bcd01cb8d66a062f
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/ucs8904b-datasheet_dbf76048a2ea95153b1887b7e3dab392f87445ad47ff9560bcd01cb8d66a062f.pdf
     - url: https://media.ledyi.com/ucs8904-datasheet_e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7.pdf
       version: V1.0
       language: en
       host: community
       notes: English UCS8904A sheet; LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs8904-e73207d6.pdf
+        sha256: e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/ucs8904-datasheet_e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7.pdf
 electrical:
   output_voltage: 28V
   output_voltage_notes: Recommended maximum; 30V absolute maximum. The older English sheets say 24V and 28V

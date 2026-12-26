@@ -32,6 +32,11 @@ datasheet:
       date: '2020-12-06'
       host: distributor
       notes: WS2816B-2020 English datasheet (2020 package), LCSC C4154877
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2816-aab690e4.pdf
+        sha256: aab690e497bbba93d915abf8be8ebb017e12c77808f3d3f8c9b29b3d0a659254
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/d13b7b1c4e768be6f2e6240e4c475b91.pdf
       sources:
         - url: https://www.world-semi.com/web/userfiles/productfile/WS2816B_2020_EN_V1.0.pdf
           host: manufacturer

@@ -34,6 +34,11 @@ datasheet:
       language: en
       host: distributor
       notes: Original WorldSemi WS2812 (6-pin 5050) sheet, 400Hz PWM, Adafruit copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2812-66279391.pdf
+        sha256: 66279391569b79a0958c0ef94eb746a3d9cc02f89d2f04279d8fc59fa366b3bd
+        retrieved: '2026-12-26'
+        source: https://cdn-shop.adafruit.com/datasheets/WS2812.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

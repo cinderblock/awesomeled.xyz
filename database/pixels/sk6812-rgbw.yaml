@@ -34,6 +34,11 @@ datasheet:
       date: '2015-07-31'
       host: distributor
       notes: Opsco SK6812RGBW rev 01 (2015-07-31), Adafruit copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6812-rgbw-28d3467c.pdf
+        sha256: 28d3467c603cb1e2869b76e94c141e520f78e846e80efa94d7175e20c0005ac0
+        retrieved: '2026-12-26'
+        source: https://cdn-shop.adafruit.com/product-files/2757/p2757_SK6812RGBW_REV01.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

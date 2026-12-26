@@ -32,6 +32,11 @@ datasheet:
       language: en
       host: community
       notes: English translation, LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1812-6ef0c9a7.pdf
+        sha256: 6ef0c9a77a3a4c46a743ccc71fea5742267b75eb1a8bb3ddd20854bc6f5df778
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/tm1812-datasheet_6ef0c9a77a3a4c46a743ccc71fea5742267b75eb1a8bb3ddd20854bc6f5df778.pdf
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1812-datasheet.pdf
           host: community
@@ -41,6 +46,11 @@ datasheet:
       language: zh-CN
       host: manufacturer
       notes: Wayback copy of Titan's earlier revision, the one the English copy translates
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1812-a365dae2.pdf
+        sha256: a365dae2702b6f5dd695fcc2ba9e79ecce2ac095d557c5dcf40ae0b8fbb6ff33
+        retrieved: '2026-12-26'
+        source: https://web.archive.org/web/20150805133644id_/http://www.titanmec.com:80/index.php/en/product/download/id/231.html
 electrical:
   output_voltage: 24V
   output_voltage_notes: 24V recommended maximum (V1.4 features '24V output port voltage endurance'); 30V absolute maximum, which the V1.6 feature list quotes

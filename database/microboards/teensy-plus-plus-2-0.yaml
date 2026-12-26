@@ -23,6 +23,11 @@ datasheet:
   version: Rev 7593L
   language: en
   date: '2012-09'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/teensy-plus-plus-2-0-35fbe95d.pdf
+    sha256: 35fbe95dd74314a933d5a602a6fc4ae23bfff2a81936ff1764db2a0a0d18fc59
+    retrieved: '2026-12-26'
+    source: https://ww1.microchip.com/downloads/en/DeviceDoc/doc7593.pdf
   editions:
     - url: https://www.pjrc.com/teensy/at90usb1286.pdf
       version: Rev 7593K

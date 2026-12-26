@@ -32,18 +32,33 @@ datasheet:
       date: '2026-07-16'
       host: manufacturer
       notes: "WorldSemi's Chinese V1.2 (2026-07-16, new logo and added application circuit; scanned, no text layer). Lists SOP8 and SOT23-8 packages, where V1.0/V1.1 say SOP8 and FSOP8"
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2808-eddd6014.pdf
+        sha256: eddd60142cf3a3a32d845fbb685c0e951f0451843ef3156fa161ade9f1ab0ce6
+        retrieved: '2026-12-26'
+        source: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2808-1.2.pdf
     - url: https://datasheet.lcsc.com/datasheet/pdf/9bdb899d7b2bb4530abe13559ef03ef5.pdf
       version: V1.0
       language: zh-CN
       date: '2022-10-28'
       host: distributor
       notes: LCSC C22371539
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2808-0a16aa2c.pdf
+        sha256: 0a16aa2ce8b525a5b1c9f21ea175482ad0b75af4de8d33b8f9c3086759c0aad8
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/9bdb899d7b2bb4530abe13559ef03ef5.pdf
     - url: https://atta.szlcsc.com/upload/public/pdf/source/20251204/DA4CE1D18ACFD372B14BFCC64B6F5187.pdf
       version: V1.2
       language: zh-CN
       date: '2025-12-02'
       host: distributor
       notes: LCSC China (szlcsc) copy of V1.2 (2025-12-02), titled WS2808F; same specifications, revised application circuit
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2808-661a7971.pdf
+        sha256: 661a79714cbcdd146a60f708573beb7940f5a2342746f12c8cdb62f2e832fe11
+        retrieved: '2026-12-26'
+        source: https://atta.szlcsc.com/upload/public/pdf/source/20251204/DA4CE1D18ACFD372B14BFCC64B6F5187.pdf
   discrepancies:
     - "Advatek and ENTTEC list a 2000 Hz PWM rate; the datasheet gives a 4 kHz scan frequency ('扫描频率4KHz')"
     - Advatek and ENTTEC describe WS2808 as an SMD5050 with integrated LEDs; WorldSemi sells it as a driver IC in SOP8 and FSOP8

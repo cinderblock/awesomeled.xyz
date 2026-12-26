@@ -32,6 +32,11 @@ datasheet:
       date: '2008-11'
       host: distributor
       notes: Adafruit, older revision
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2801-581c6631.pdf
+        sha256: 581c6631b3a9fbce704760b5d69bde7e0684902c99fda61c3ac597ad86de9c6c
+        retrieved: '2026-12-26'
+        source: https://cdn-shop.adafruit.com/datasheets/WS2801.pdf
 electrical:
   output_voltage: 5.5V
   output_voltage_notes: 6 V absolute maximum

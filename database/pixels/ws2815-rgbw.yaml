@@ -32,6 +32,11 @@ datasheet:
       date: '2023-03-21'
       host: distributor
       notes: LCSC C19188610 copy (Chinese, V0.1)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2815-rgbw-dcf050b4.pdf
+        sha256: dcf050b418d69940b634a71c62dfb9521656bba129c530833c98efb1781a6f14
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/49a37bdac5d2d8ee03c993e3239b63f2.pdf
 electrical:
   led_voltage: 12V
   supply_voltage: 12V

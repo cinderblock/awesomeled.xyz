@@ -33,6 +33,11 @@ datasheet:
       language: en
       host: community
       notes: English V1.0, SuntechLite copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1935-f0e6bf87.pdf
+        sha256: f0e6bf877f118413a17b06dfc01e1be6ae9f6b4f6e66fedbdd14265b1f172acf
+        retrieved: '2026-12-26'
+        source: https://suntechlite.com/wp-content/uploads/2023/11/FW1935-specification-sheet-download.pdf
       sources:
         - url: https://www.superlightingled.com/PDF/SPEC/FW1935-Datasheet.pdf
           host: community

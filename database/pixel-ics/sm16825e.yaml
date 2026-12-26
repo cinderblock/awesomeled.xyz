@@ -36,11 +36,21 @@ datasheet:
       language: en
       host: distributor
       notes: Full 13-page datasheet (ratings, timing, frame format, gain table); LCSC C54300420
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16825e-e396e8ec.pdf
+        sha256: e396e8ec437ddcabd733cb775526b7c399198ace7c6ff1ed00dd2742d1e7a841
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/3937ab1e86ae3ecc359f507ec3bf4987.pdf
     - url: https://www.chinaasic.com/websiteManage/product/202504011628332564.pdf
       version: IBSSZIV1.1
       language: zh-CN
       host: manufacturer
       notes: SM16825E brief, Chinese edition IBSSZIV1.1
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16825e-a429c1a2.pdf
+        sha256: a429c1a25acd9f4e0e42999e3cd05477e448d305d21ed9c0b01dcd5873c9e4ab
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/202504011628332564.pdf
 electrical:
   output_voltage: 40V
   output_voltage_notes: OUT breakdown voltage, 40V minimum (absolute maximum 45V)

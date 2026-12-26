@@ -30,6 +30,11 @@ datasheet:
       date: '2016-08-08'
       host: distributor
       notes: SK6805-2427 rev 01 (2016-08-08), Adafruit copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sk6805-0bd417f5.pdf
+        sha256: 0bd417f5a15675fc2b45a19956acf99d64c9dfd0b46a22f2156bcc8ff15462e2
+        retrieved: '2026-12-26'
+        source: https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf
 electrical:
   supply_voltage: 5V
   max_current: 5mA

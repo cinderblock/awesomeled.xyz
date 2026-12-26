@@ -46,12 +46,22 @@ datasheet:
       date: '2015-07-08'
       host: distributor
       notes: Opsco SK6812WWA rev 01 (2015-07), Adafruit copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6812-wwa-890859a2.pdf
+        sha256: 890859a2e0e28f42afe9e9e03dc0e47b9546c628deb24fdc425b1b4a275f3ab6
+        retrieved: '2026-12-26'
+        source: https://cdn-shop.adafruit.com/product-files/6509/P6509+SK6812WWA+LED+datasheet.pdf
     - url: https://datasheet.lcsc.com/datasheet/pdf/da311bc40b0f49c953cd4fed47b27c8e.pdf
       version: Rev A/0
       language: zh-CN
       date: '2021-09-09'
       host: distributor
       notes: SKC6812WWA; LCSC C7423112
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6812-wwa-9cbda95a.pdf
+        sha256: 9cbda95a9efac0a5873ca1a2d5bfc3693585e7830aa7439e0abe02a1228d2ded
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/da311bc40b0f49c953cd4fed47b27c8e.pdf
 electrical:
   led_voltage: 5V
   led_voltage_notes: The 26V in rev 01 is what the outputs withstand (VDS max); the built-in LEDs share the 5V supply

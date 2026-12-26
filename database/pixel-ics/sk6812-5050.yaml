@@ -28,6 +28,11 @@ datasheet:
       language: en
       host: distributor
       notes: SK6812 rev 01, Adafruit copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sk6812-5050-6ef959ba.pdf
+        sha256: 6ef959baa1ec3ab761bf8a64a5b4ab385419b1b3d3209053a88acc8ef21bd04a
+        retrieved: '2026-12-26'
+        source: https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf
 electrical:
   supply_voltage: 5V
   quiescent_current: 1mA

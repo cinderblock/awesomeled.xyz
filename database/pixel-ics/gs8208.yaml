@@ -18,17 +18,32 @@ datasheet:
   url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf # Genesis Systech V0.7; LED-Stübchen copy, no maker-hosted PDF found
   version: V0.7
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/gs8208-a362c54e.pdf
+    sha256: a362c54eaed2c538c04bd53b0dcfb21698b612870230b8f714231a5fa9ceb0a8
+    retrieved: '2026-12-26'
+    source: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
   editions:
     - url: https://media.ledyi.com/gs8208-datasheet_d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa.pdf
       language: en
       host: community
       notes: LEDYi copy; prints no version, same content as V0.1
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/gs8208-d7eeffbc.pdf
+        sha256: d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/gs8208-datasheet_d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa.pdf
     - url: https://www.artleds.com/images/Specs/gs8208-datasheet.pdf
       version: V0.1
       language: en
       date: '2017-07-14'
       host: community
       notes: ArtLEDs copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/gs8208-bf8360be.pdf
+        sha256: bf8360be0a2f7d50f8e4643ed7abb73a4287fe66fbfe860a8383277272aa99f9
+        retrieved: '2026-12-26'
+        source: https://www.artleds.com/images/Specs/gs8208-datasheet.pdf
   third_party_testing: https://www.advateklighting.com/pixel-protocols/gs8208
 physical:
   packages:

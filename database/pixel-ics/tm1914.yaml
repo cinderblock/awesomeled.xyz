@@ -30,6 +30,11 @@ datasheet:
       language: en
       host: community
       notes: English translation, LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1914-f53245ad.pdf
+        sha256: f53245ad945ae995c5711ffc5932c07ab88babf15d0e6f1a5859cfa9bc8c20e2
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/tm1914-datasheet_f53245ad945ae995c5711ffc5932c07ab88babf15d0e6f1a5859cfa9bc8c20e2.pdf
       sources:
         - url: https://www.superlightingled.com/PDF/SPEC/TM1914-Datasheet.pdf
           host: community
@@ -39,6 +44,11 @@ datasheet:
       language: zh-CN
       host: community
       notes: Titan's earlier revision, Lumikit copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1914-c295b449.pdf
+        sha256: c295b449bdb2bdffd120cf7a59ac47a5fa9faae9194ca8dbbe2fb632e2f0b13f
+        retrieved: '2026-12-26'
+        source: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1914-TitanMicro.pdf
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1914
 physical:

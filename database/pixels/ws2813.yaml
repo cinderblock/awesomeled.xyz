@@ -35,6 +35,11 @@ datasheet:
       language: en
       host: distributor
       notes: Wayback copy of the Newstar-hosted datasheet this entry used to link
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2813-1f3a8a24.pdf
+        sha256: 1f3a8a247a448fd6ed6b9e0fbb4085adaa7f2652a473603c17cf081da23ae1a1
+        retrieved: '2026-12-26'
+        source: https://web.archive.org/web/20220216172054id_/http://newstar-ledstrip.com/product/20171208112004735.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

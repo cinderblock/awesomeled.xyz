@@ -84,6 +84,11 @@ datasheet:
       date: '2016-05-13'
       host: manufacturer
       notes: older datasheet for firmware version 1 (2016)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/controllers/nled-pixel-controller-electron-9e20eb77.pdf
+        sha256: 9e20eb779e7ed7d8c635e23bb4a426a7f7f41fe091f673e89f967d4b6e3d0ef4
+        retrieved: '2026-12-26'
+        source: https://www.nledshop.com/downloads/datasheets/nled-pixel-controller-electron-v1c.pdf
 features:
   - 3-axis accelerometer
   - Optional WiFi/Bluetooth add-on modules

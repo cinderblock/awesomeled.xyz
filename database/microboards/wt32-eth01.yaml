@@ -37,6 +37,11 @@ datasheet:
       date: '2019-10-23'
       host: manufacturer
       notes: V1.2 EN, Wayback Machine capture of the original wireless-tag.com file
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/microboards/wt32-eth01-1498f65e.pdf
+        sha256: 1498f65e0bc05acd0bd637ff75e342f9aa2b76268cf42b8fc5ff39b17fe10780
+        retrieved: '2026-12-26'
+        source: https://web.archive.org/web/20211019172238id_/http://www.wireless-tag.com/wp-content/uploads/2020/08/WT32-ETH01%E8%A7%84%E6%A0%BC%E4%B9%A6V1.2EN%EF%BC%88%E8%8B%B1%E6%96%87%EF%BC%89.pdf
       sources:
         - url: http://www.wireless-tag.com/wp-content/uploads/2020/08/WT32-ETH01%E8%A7%84%E6%A0%BC%E4%B9%A6V1.2EN%EF%BC%88%E8%8B%B1%E6%96%87%EF%BC%89.pdf
           host: manufacturer

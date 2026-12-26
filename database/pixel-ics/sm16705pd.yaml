@@ -27,6 +27,11 @@ datasheet:
       language: zh-CN
       host: manufacturer
       notes: Chinese edition, IBSSZZV1.0
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16705pd-399d7992.pdf
+        sha256: 399d7992c4964eba5f449353f6da4d90d48fa7c1902b014e9ace43788b0c20cd
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/202504020942262564.pdf
 electrical:
   output_voltage: 40V
   output_voltage_notes: "'OUT port BV>40V'; Sunmoon's 2023 Q1 selection guide lists 30V"

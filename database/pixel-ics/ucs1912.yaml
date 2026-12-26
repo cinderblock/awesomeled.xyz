@@ -33,6 +33,11 @@ datasheet:
       language: zh-CN
       host: community
       notes: The 2011 UCS1912, an earlier part with UCS1903 timing (0.25 / 1µs); distributor copy, maker not named
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs1912-7d930ac1.pdf
+        sha256: 7d930ac1e9eb5b7de5b5115682e5de2dc6cdeec8fb167b0ba7ae8b922650e8e0
+        retrieved: '2026-12-26'
+        source: https://datasheet4u.com/pdf/753097/UCS1912.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: Recommended maximum; 30V absolute maximum

@@ -40,21 +40,41 @@ datasheet:
       date: '2026-03'
       host: manufacturer
       notes: SMART PXL60 DOT (24V) datasheet, March 2026
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/smart-pxl-87abb888.pdf
+        sha256: 87abb888dccf7469b08a0146194bc285c1ae37daceae47e0dc7a07da733baf1c
+        retrieved: '2026-12-26'
+        source: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_24V_DATASHEET.pdf
     - url: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_48V_DATASHEET.pdf
       language: en
       date: '2026-03'
       host: manufacturer
       notes: SMART PXL60 DOT (48V) datasheet, March 2026
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/smart-pxl-a40e3e98.pdf
+        sha256: a40e3e984b0a66941be0c2e2b5aee676c400620dda83eea385a53c2b5f40d4ab
+        retrieved: '2026-12-26'
+        source: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_48V_DATASHEET.pdf
     - url: https://cdn.enttec.com/pdf/assets/73030/73030_SMART_PXL_100x25_DATASHEET.pdf
       language: en
       date: '2026-03'
       host: manufacturer
       notes: SMART PXL100x25 DOT datasheet (24V and 48V), March 2026
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/smart-pxl-0b4cf6e5.pdf
+        sha256: 0b4cf6e54839cef45fd1c3b14374a5e278ba3e9fa882ed84bf8c121655c38259
+        retrieved: '2026-12-26'
+        source: https://cdn.enttec.com/pdf/assets/73030/73030_SMART_PXL_100x25_DATASHEET.pdf
     - url: https://cdn.enttec.com/pdf/assets/73010/73010_SMART_PXL_40_DOT_DATASHEET.pdf
       language: en
       date: '2025-07'
       host: manufacturer
       notes: Metal SMART PXL40 DOT (73010/73011/73012) datasheet, July 2025
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/smart-pxl-106844f3.pdf
+        sha256: 106844f323283b2855b21d06b674434313efb41d0389d3a8a059a751521e5454
+        retrieved: '2026-12-26'
+        source: https://cdn.enttec.com/pdf/assets/73010/73010_SMART_PXL_40_DOT_DATASHEET.pdf
 electrical:
   led_voltage: 24-48V
   led_voltage_notes: Input voltage of the dot. PXL40 dots are 24V only; PXL60 and PXL100x25 dots are made in 24V and 48V versions

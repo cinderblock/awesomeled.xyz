@@ -84,6 +84,11 @@ datasheet:
       language: en
       host: manufacturer
       notes: older revision (6 Art-Net universes per output, 24 total; the current sheet says 7 and 28)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/controllers/spi-matrix-aaefdb53.pdf
+        sha256: aaefdb53daad996bc7c76bd84438711dddb627beb67f3dd08d22cae021e0f28d
+        retrieved: '2026-12-26'
+        source: https://www.ledstripstudio.com/download/tech-specs/SPI_MATRIX_tech.specs.pdf
 images:
   - file: spi-matrix.webp
     source: https://www.ledstripstudio.com/products/spi_matrix/

@@ -37,6 +37,11 @@ datasheet:
       date: '2011-10'
       host: distributor
       notes: Full preliminary datasheet V2.00 (October 2011), Neumüller (authorized distributor) copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/mbi6024-2d1771e8.pdf
+        sha256: 2d1771e8f8bf1a42a00a355a2f2f7dd90dd6a0960a38e49936e0fbd50cdefd35
+        retrieved: '2026-12-26'
+        source: https://www.neumueller.com/datenblatt/macroblock/MBI6024%20Datenblatt%20-%20Datasheet.pdf
 electrical:
   output_voltage: 17V
   supply_voltage: 3-5.5V

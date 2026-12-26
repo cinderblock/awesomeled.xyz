@@ -33,18 +33,33 @@ datasheet:
       date: '2023-03-27'
       host: distributor
       notes: TX1813Y5 (3010, 3.2 x 1.0 x 1.4 mm, 5 pins, 5 mA) specification, LCSC C3975084
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/tx1813-d97309b5.pdf
+        sha256: d97309b5d2e30b21eac7812b59cde96366e076ad10367611a21c3e1d16f2a24d
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/49a841db3124dd83661bb80c9925b89c.pdf
     - url: https://datasheet.lcsc.com/datasheet/pdf/2c3e14193038aac882ba56461d852a50.pdf
       version: A2
       language: zh-CN
       date: '2023-03-27'
       host: distributor
       notes: TX1813M5 (1515, 1.6 x 1.5 x 0.68 mm, 5 pins, 5 mA) specification, LCSC C5137307
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/tx1813-c69e8fbc.pdf
+        sha256: c69e8fbc6696bc489ce6301e9ad33067c8b1b559ee40201a07c3e173109b0622
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/2c3e14193038aac882ba56461d852a50.pdf
     - url: https://datasheet.lcsc.com/datasheet/pdf/31b030abc38cffe6c1cdaf42dab9d8b5.pdf
       version: A2
       language: zh-CN
       date: '2023-03-27'
       host: distributor
       notes: TX1813AXA-F02 (5050, 5.0 x 5.4 x 1.6 mm, 6 pins, 12 mA) specification, LCSC C7495083
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/tx1813-d1dd9019.pdf
+        sha256: d1dd90197fe05e90b28ad1c4b012d717f38d0fc7a6297b95a9478274aa82f441
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/31b030abc38cffe6c1cdaf42dab9d8b5.pdf
 electrical:
   supply_voltage: 5V
   supply_voltage_notes: 'VDD 3.5-5.5 V'

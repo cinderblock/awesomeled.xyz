@@ -36,6 +36,11 @@ datasheet:
       language: en
       host: distributor
       notes: Original pre-2017 WorldSemi WS2811 English sheet (400Hz PWM, 12V outputs, SOP8/DIP8), Adafruit copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2811-b679e125.pdf
+        sha256: b679e125ca8793e9c2fc5dbe19897c2ca92226409459f2e590b38634a832f59e
+        retrieved: '2026-12-26'
+        source: https://cdn-shop.adafruit.com/datasheets/WS2811.pdf
 electrical:
   output_voltage: 20V
   output_voltage_notes: OUTR/G/B and DOUT withstand voltage in the current sheet (also its absolute maximum); the original sheet said 12V

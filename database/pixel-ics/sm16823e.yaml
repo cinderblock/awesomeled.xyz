@@ -36,6 +36,11 @@ datasheet:
       language: zh-CN
       host: manufacturer
       notes: Chinese edition, IBZOZOV1.4
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16823e-bc7bef0d.pdf
+        sha256: bc7bef0d06f654b5eb78ed16a23357922240df1af0e369bda8369567f418aba5
+        retrieved: '2026-12-26'
+        source: https://www.chinaasic.com/websiteManage/product/20201228163129065.pdf
 electrical:
   output_voltage: 26V
   supply_voltage: 5-24V

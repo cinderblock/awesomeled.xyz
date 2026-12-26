@@ -26,6 +26,11 @@ datasheet:
   url: https://voron.ua/files/pdf/led/NS108_5050.pdf # Newstar's own NS108-5050-16bit sheet, 18 pages; copy of the distributor Voron. Newstar's site no longer has the file, and the Wayback capture of it is cut off at 1 MB
   version: Rev 04
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ns108-edd9c5be.pdf
+    sha256: edd9c5be0614a1ac7e2dc94fd893db51f6292c819d7ed3438fb8e1eb7fe0cbd8
+    retrieved: '2026-12-26'
+    source: https://voron.ua/files/pdf/led/NS108_5050.pdf
 electrical:
   supply_voltage: 5.1V
   supply_voltage_notes: 'NS108 spec Rev. 04: VDD 5.1 V typical, 5.5 V max'

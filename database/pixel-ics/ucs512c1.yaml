@@ -32,12 +32,22 @@ datasheet:
       date: '2022-08-27'
       host: community
       notes: Same ver 1.5 document with the maker imprint, re-saved as a smaller file; Signlite copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512c1-00700028.pdf
+        sha256: 00700028aca1f75a62e0fc894a9cba719c0c7864ecfb53789ad25b81b3fbf54d
+        retrieved: '2026-12-26'
+        source: https://signliteled.com/wp-content/uploads/2024/08/UCS512C-Datasheet.pdf
     - url: https://media.ledyi.com/ucs512c1-datasheet_bf0cbe649f4744a7ff8d8961e28de2f69082162e22b48b4249e1d4db630fcc88.pdf
       version: V1.5
       language: en
       date: '2022-08-27'
       host: community
       notes: Same ver 1.5 text with the maker's name and address removed; LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs512c1-bf0cbe64.pdf
+        sha256: bf0cbe649f4744a7ff8d8961e28de2f69082162e22b48b4249e1d4db630fcc88
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/ucs512c1-datasheet_bf0cbe649f4744a7ff8d8961e28de2f69082162e22b48b4249e1d4db630fcc88.pdf
 electrical:
   output_voltage: 30V
   supply_voltage: 5V

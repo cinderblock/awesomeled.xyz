@@ -36,6 +36,11 @@ datasheet:
       date: '2018-06-12'
       host: distributor
       notes: Adafruit-hosted copy (older revision) linked from the Feather nRF52840 guide
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/microboards/nrf-52840-feather-d0831776.pdf
+        sha256: d08317761b2a1777faa9b0c64ba73b13c47f999dd2770e3a12c5b70500189724
+        retrieved: '2026-12-26'
+        source: https://cdn-learn.adafruit.com/assets/assets/000/068/544/original/Raytac_MDBT50Q.pdf
 images:
   - file: nrf-52840-feather.webp
     source: https://www.adafruit.com/product/4062

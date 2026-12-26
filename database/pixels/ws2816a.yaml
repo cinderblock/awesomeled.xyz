@@ -39,6 +39,11 @@ datasheet:
       date: '2023-04-22'
       host: distributor
       notes: The earlier WS2816A-2121-V1-B, with a 15-bit gain word and other pin positions
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2816a-63edd0c8.pdf
+        sha256: 63edd0c81ca2af6a9b5d683a43f02685511fb173ea143e17ba118e16e2dfaa5e
+        retrieved: '2026-12-26'
+        source: https://datasheet.lcsc.com/datasheet/pdf/6bd8afedb2468ec953fc8ec232561b98.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

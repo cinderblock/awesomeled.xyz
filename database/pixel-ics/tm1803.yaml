@@ -27,6 +27,11 @@ datasheet:
       language: en
       host: community
       notes: LEDYi copy of an undated English edition (Titan Micro)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1803-1b245d16.pdf
+        sha256: 1b245d169446ce40cd2040738412bfc19511917f20c4d9c8a77c679cfab57aad
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/tm1803-datasheet_1b245d169446ce40cd2040738412bfc19511917f20c4d9c8a77c679cfab57aad.pdf
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1803-datasheet.pdf
           host: community

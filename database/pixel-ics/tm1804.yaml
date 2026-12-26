@@ -38,6 +38,11 @@ datasheet:
       language: en
       host: community
       notes: Older English translation (24 V outputs, 5-24 V supply); LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1804-58c656ea.pdf
+        sha256: 58c656eae88e684e5fc0bb39b47ea8668c1825a43072c464a3a19284676787f4
+        retrieved: '2026-12-26'
+        source: https://media.ledyi.com/tm1804-datasheet_58c656eae88e684e5fc0bb39b47ea8668c1825a43072c464a3a19284676787f4.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: Recommended maximum on the OUT ports; the feature list and the absolute maximum say 30V
