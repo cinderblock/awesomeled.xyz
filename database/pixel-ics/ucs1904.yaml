@@ -14,6 +14,11 @@ data:
 datasheet:
   url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf # UCS1904 (Chinese, distributor-branded); datasheet4u mirror, maker (szucs.cn) hosts no PDFs
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs1904-11fa3a8a.pdf
+    sha256: 11fa3a8a78d4e93b29fbf867d1f3a6d1c5fee52c5825097db5589a6f91153418
+    retrieved: '2026-12-26'
+    source: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: Recommended maximum; 30V absolute maximum

@@ -19,6 +19,11 @@ datasheet:
   url: https://suntechlite.com/wp-content/uploads/2024/08/SM16703P-Specification-Sheet.pdf # Sunmoon SM16703P, full English datasheet with the maker's header and footer; Suntech Lite copy, Sunmoon's site has only the brief
   version: IBZGZIV1.3
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16703-cb114738.pdf
+    sha256: cb11473880bcc95712b46482e1e9d8830de2d951095ef239915afb4b1dcd7134
+    retrieved: '2026-12-26'
+    source: https://suntechlite.com/wp-content/uploads/2024/08/SM16703P-Specification-Sheet.pdf
   sources:
     - url: https://ipixelled.oss-cn-shenzhen.aliyuncs.com/Specification/IC/SM16703P-datasheet.pdf
       host: community

@@ -27,6 +27,11 @@ datasheet:
   version: V1.1
   language: zh-CN
   date: '2025-10-12'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/ws2816a-58b53b5a.pdf
+    sha256: 58b53b5a79159d4efc663e756338eb60bc91a74f86f29f0e4c48b21a47cce037
+    retrieved: '2026-12-26'
+    source: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
   editions:
     - url: https://datasheet.lcsc.com/datasheet/pdf/6bd8afedb2468ec953fc8ec232561b98.pdf
       version: V1.0

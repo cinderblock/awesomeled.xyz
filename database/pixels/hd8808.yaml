@@ -20,6 +20,11 @@ datasheet:
   url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf # Newstar's NS8808 LED specification; its product page gives this one LED both names, NS8808 and HD8808
   version: Rev 02
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/hd8808-d4b999a3.pdf
+    sha256: d4b999a31243dc8a3249d956f6ee33b1009479e17f3d083f7c3108886f8111a7
+    retrieved: '2026-12-26'
+    source: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf
 electrical:
   led_voltage: 12V
   supply_voltage: 12V

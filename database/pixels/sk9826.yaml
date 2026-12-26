@@ -25,6 +25,11 @@ datasheet:
   version: Rev 04
   language: en
   date: '2019-01-12'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk9826-938addd2.pdf
+    sha256: 938addd292d51460dcb71827d7b9b4453aa1fa25e723357b532ff4c0b0d5ada6
+    retrieved: '2026-12-26'
+    source: https://ecksteinimg.de/Datasheet/LED/LED0032/SK9826_REV04_EN.pdf
   editions:
     - url: http://newstar-ledstrip.com/product/20190927165451294.pdf
       version: Rev 04

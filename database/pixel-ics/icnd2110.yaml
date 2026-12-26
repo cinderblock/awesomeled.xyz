@@ -17,6 +17,11 @@ datasheet:
   version: V1.1
   language: en
   date: '2018-08'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/icnd2110-4c5cfb30.pdf
+    sha256: 4c5cfb303d5928653b6570b18f36f52408274cfc03b7d94df6ba84243de64175
+    retrieved: '2026-12-26'
+    source: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
 electrical:
   output_voltage: 10V
   output_voltage_notes: Maximum rating

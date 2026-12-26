@@ -18,6 +18,11 @@ datasheet:
   url: https://datasheet4u.com/pdf/796033/SM16726.pdf # Sunmoon's datasheet, third-party copy; the download link on Sunmoon's own page is broken
   version: IGQZ-IZV1.0
   language: zh
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16726-40039ba8.pdf
+    sha256: 40039ba8cdaa7b1f85acd58034c0948ee9b92bc96cea87caa713a60446897937
+    retrieved: '2026-12-26'
+    source: https://datasheet4u.com/pdf/796033/SM16726.pdf
 electrical:
   output_voltage: 26V
   output_voltage_notes: "Product page 'OUT R/G/B 端口耐压 26V 以上' (26 V or more); the 2023 selection guide lists 30 V for SM16726P"
