@@ -18,6 +18,7 @@ data:
   protocol_basis: datasheet
   clocked: true
   bitrate: 30MHz
+  bitrate_notes: The limit; 0-5 MHz is recommended
   pixel_size_bits: 32
   backup_line: false
   max_per_string: 250
@@ -100,6 +101,10 @@ sources:
     url: https://www.lcd-module.de/eng/pdf/zubehoer/APA102C.pdf
     retrieved: '2026-11-18'
     notes: APA ELECTRONIC CO., LTD. APA102C datasheet dated 2018/10/11, hosted by distributor Electronic Assembly. 'Communication protocol and timing' section; also states 30 MHz max clock, 20 kHz PWM.
+  data.bitrate:
+    url: https://neon-world.com/uploads/soft/20220718/1658169041.pdf
+    retrieved: '2026-12-25'
+    notes: 'APA-102C-NEW sheet p6, limit parameters: FCLK 30 MHZ; recommended 0-5 MHZ'
 technical_notes:
   - Improved thermal design over APA102
   - Clock signal degrades with each pixel - see https://www.pjrc.com/why-apa102-leds-have-trouble-at-24-mhz/
