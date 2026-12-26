@@ -127,7 +127,7 @@ export function Cell({
 /** Part thumbnail, or a neutral placeholder so rows line up */
 export function Thumb({ src, children }: { src?: string; children?: React.ReactNode }) {
   return src ? (
-    <img className="designer-thumb" src={src} alt="" loading="lazy" />
+    <img className="designer-thumb" src={src} alt="" loading="lazy" width={44} height={34} />
   ) : (
     <span className="designer-thumb designer-thumb--empty" aria-hidden="true">
       {children}

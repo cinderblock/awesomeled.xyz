@@ -31,7 +31,8 @@ import {
   Section,
   type FilterableFields,
 } from '~/components/entry/EntryDetails';
-import { entryImages, imageUrl, licenseUrl, type EntryImage } from '~/lib/images';
+import { entryImageSizes } from '~/lib/image-size.server';
+import { entryImages, imageUrl, licenseUrl, thumbSize, type EntryImage } from '~/lib/images';
 import { CopyLinkButton, EntryContribute } from '~/components/entry/EntryActions';
 import { ImageViewer } from '~/components/entry/ImageViewer';
 import { pageMeta, pageTitle } from '~/lib/meta';
@@ -112,6 +113,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     connectorNames,
     // Parts the System Designer can use get a link that starts a design with them
     designer: designerHref(params.category, entry, graph),
+    imageSizes: await entryImageSizes(category.id, entry),
     // Description, preview image and structured data for the page's <head>
     seo: entrySeo(category, entry),
   };
@@ -387,7 +389,7 @@ function isGroup(v: unknown): v is Record<string, unknown> {
 const emptySubscribe = () => () => {};
 
 export default function EntryPage({ loaderData }: Route.ComponentProps) {
-  const { category, entry, links: entryLinks, siblings } = loaderData;
+  const { category, entry, links: entryLinks, siblings, imageSizes } = loaderData;
   const connectorNames = loaderData.connectorNames ?? {};
   const nameLinks = loaderData.nameLinks ?? {};
   // Per-field provenance (common.json#/definitions/sources)
@@ -605,10 +607,14 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
             <button
               type="button"
               className="entry-hero-image"
-              onClick={() => setModalImage(imageUrl(category.id, hero.file))}
+              onClick={() => setModalImage(hero.file)}
               aria-label={`Enlarge image of ${entry.name}`}
             >
-              <img src={imageUrl(category.id, hero.file, 'md')} alt={entry.name} />
+              <img
+                src={imageUrl(category.id, hero.file, 'md')}
+                alt={entry.name}
+                {...thumbSize(imageSizes[hero.file]!, 'md')}
+              />
             </button>
             {images.length > 1 && (
               <div className="entry-hero-thumbs">
@@ -620,7 +626,13 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
                     onClick={() => setActiveImage(i)}
                     aria-label={`Show image ${i + 1} of ${images.length}`}
                   >
-                    <img src={imageUrl(category.id, img.file, 'sm')} alt="" loading="lazy" />
+                    <img
+                      src={imageUrl(category.id, img.file, 'sm')}
+                      alt=""
+                      loading="lazy"
+                      width={34}
+                      height={26}
+                    />
                   </button>
                 ))}
               </div>
@@ -770,7 +782,13 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
         path={`${category.path}/${entry.id}`}
       />
 
-      <ImageViewer src={modalImage} alt={entry.name} onClose={() => setModalImage(null)} />
+      <ImageViewer
+        image={
+          modalImage ? { src: imageUrl(category.id, modalImage), ...imageSizes[modalImage]! } : null
+        }
+        alt={entry.name}
+        onClose={() => setModalImage(null)}
+      />
     </PageWrapper>
   );
 }

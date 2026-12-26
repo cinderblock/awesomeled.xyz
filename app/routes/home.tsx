@@ -260,6 +260,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                         <img
                           src={imageUrl(entry.category, entry.image, 'sm')}
                           alt=""
+                          width={48}
+                          height={36}
                           loading="lazy"
                           decoding="async"
                         />

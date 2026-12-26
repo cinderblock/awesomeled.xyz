@@ -704,6 +704,9 @@ a.entry-updated:hover {
   cursor: pointer;
 }
 .image-modal img {
+  /* The size in the markup only gives the shape until the file arrives */
+  width: auto;
+  height: auto;
   max-width: min(90vw, 100%);
   max-height: 90vh;
 }

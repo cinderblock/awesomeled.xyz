@@ -487,6 +487,8 @@ function CompareHeader({
           className="compare-header-image"
           src={imageUrl(slot.categoryId, image, 'sm')}
           alt=""
+          width={72}
+          height={52}
           loading="lazy"
           decoding="async"
         />

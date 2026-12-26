@@ -40,6 +40,20 @@ export function thumbSources(category: string, file: string) {
   };
 }
 
+export interface PixelSize {
+  width: number;
+  height: number;
+}
+
+/** How big a thumbnail comes out: inside its size's square, never enlarged. */
+export function thumbSize({ width, height }: PixelSize, size: ThumbSize): PixelSize {
+  const scale = Math.min(1, THUMB_SIZES[size] / Math.max(width, height));
+  return {
+    width: Math.max(1, Math.round(width * scale)),
+    height: Math.max(1, Math.round(height * scale)),
+  };
+}
+
 export interface EntryImage {
   file: string;
   source?: string;

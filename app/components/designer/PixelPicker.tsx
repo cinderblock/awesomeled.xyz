@@ -113,7 +113,7 @@ export function PixelPicker({ pixels, selectedId, controller, onSelect }: PixelP
                     onClick={() => onSelect(selected ? '' : p.id)}
                   >
                     {p.image ? (
-                      <img src={p.image} alt="" loading="lazy" />
+                      <img src={p.image} alt="" loading="lazy" width={120} height={40} />
                     ) : (
                       <span className="designer-pixel-card-noimg" aria-hidden="true">
                         <Zap size={18} />

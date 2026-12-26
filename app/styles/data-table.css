@@ -533,6 +533,8 @@ body:has(.more-info-popover) .data-table-img-preview {
 }
 .data-table-img-preview img {
   display: block;
+  width: auto;
+  height: auto;
   max-width: 220px;
   max-height: 200px;
   object-fit: contain;

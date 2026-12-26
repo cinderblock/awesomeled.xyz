@@ -893,6 +893,8 @@ export function DataTable({ data, fields, category }: DataTableProps) {
           <img
             src={imageUrl(categoryId, previewFile, 'md')}
             alt=""
+            width={220}
+            height={200}
             loading="lazy"
             decoding="async"
           />

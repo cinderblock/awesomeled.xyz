@@ -331,6 +331,7 @@
 
 ### 39. Images have no width or height
 
+- **Fixed:** 2026-12-26, with unit and browser tests. An entry's picture carries its real size (read from the original, scaled by the same rule as `scripts/thumbs.ts`); images in a box of fixed size carry the box's. Drawn as before.
 - **Severity / effort:** low / S
 - **Seen:** 372 `<img>` elements across the crawl lack `width` and `height` (Lighthouse `unsized-images` on home and entry pages). Measured CLS is still 0 because CSS boxes reserve the space, so this is insurance.
 - **Fix:** emit the dimensions `scripts/thumbs.ts` already knows.

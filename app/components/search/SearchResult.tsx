@@ -33,7 +33,14 @@ export function SearchResult({ doc, query }: { doc: SearchDoc; query: string }) 
     <>
       <span className="search-result-thumb" aria-hidden="true">
         {doc.img && (
-          <img {...thumbSources(doc.c, doc.img)} alt="" loading="lazy" decoding="async" />
+          <img
+            {...thumbSources(doc.c, doc.img)}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width={36}
+            height={28}
+          />
         )}
       </span>
       <span className="search-result-main">

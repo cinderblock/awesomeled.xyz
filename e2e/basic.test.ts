@@ -446,3 +446,17 @@ test.describe('Data loading', () => {
     await expect(page.locator('footer')).toContainText('community resource');
   });
 });
+
+test('images say how big they are', async ({ page }) => {
+  for (const path of [
+    '/',
+    '/controllers',
+    '/controllers/falcon-f16v4',
+    '/search?q=falcon',
+    '/compare?e=controllers/falcon-f16v4,controllers/falcon-f16v5',
+  ]) {
+    await gotoReady(page, path);
+    await expect(page.locator('main img').first(), path).toBeAttached();
+    expect(await page.locator('main img:not([width][height])').count(), path).toBe(0);
+  }
+});
