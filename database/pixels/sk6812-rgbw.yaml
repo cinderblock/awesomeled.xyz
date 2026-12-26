@@ -85,9 +85,16 @@ sources:
       retrieved: '2026-12-11'
       notes: "SK6812RGBWP8: Opsco product page: 'Within built SK6812(SK6818) IC 5050RGB(RGBW) SMD LED, 8PIN, It not only have the function of SOP8 IC, but also is a single led, collocate 5050RGB (RGBW), used in 12V (a P8, with 2 RGB (RGBW)), 24V (a P8, with 5 RGB (RGBW)) marquee'"
   data.protocol:
-    url: https://cdn-shop.adafruit.com/product-files/2757/p2757_SK6812RGBW_REV01.pdf
-    retrieved: '2026-11-18'
-    notes: Opsco SK6812RGBW specification Rev.
+    url: https://www.normandled.com/upload/201805/SK6812RGBX-XX%20Datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "Opsco SK6812RGBX-XX Rev 07 (2019-01-21): 'The data protocol being used is unipolar RZ communication mode', 32 bits per LED; T0H 0.2 / 0.35 / 0.4µs, T1H 0.58 / 0.64 / 1.0µs"
+  color.order:
+    - url: https://www.normandled.com/upload/201805/SK6812RGBX-XX%20Datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: "Rev 07 (2019), section 15: 'in order to send data (G7 - G6 - ... W0)': G, R, B, W"
+    - url: https://cdn-shop.adafruit.com/product-files/2757/p2757_SK6812RGBW_REV01.pdf
+      retrieved: '2026-12-25'
+      notes: "Rev 01 (2015), section 13, has red first: 'in order to send data (R7 - R6 - ... W0)'"
 technical_notes:
   - 32 bits per pixel (8 per channel including white), so runs update ~25% slower than RGB SK6812 strings of the same length
 variants:
