@@ -6,8 +6,8 @@ frame:
     - 14
     - 16
   start: >-
-    15 bytes in FastLED's encoder: six 0xFF bytes, 0x00 0x03, a mode byte, a 4-bit current for each
-    of R, G, B, W, and two reserved bytes
+    15 bytes in FastLED's encoder: six 0xFF bytes, 0x00 0x03, a mode byte, a byte each for the R, G,
+    B, and W currents (0 to 15), and two reserved bytes
 signal: single-wire
 sources:
   frame:
@@ -22,8 +22,8 @@ sources:
     retrieved: '2026-11-20'
     notes: 'UCS7604 VER1.1, pages 1 and 4: 800K and 1.6M data rates'
 summary: >-
-  A configuration preamble before the pixel data sets the data depth, the speed, and the currents. No
-  maker document describes it; FastLED sends a 15-byte one.
+  A configuration preamble before the pixel data sets the data depth, the speed, and the currents.
+  No maker document describes it; FastLED sends a 15-byte one.
 timing:
   bitrate:
     min: 800kHz

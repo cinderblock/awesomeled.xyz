@@ -20,7 +20,8 @@ sources:
     retrieved: '2026-11-20'
     notes: 'LD1510 Ver. 3.0: CLKI 0.5 to 10MHz, strobe at least 10µs after the last clock'
 summary: >-
-  24 or 36 bits per chip into a shift register, latched by toggling the data line with the clock low.
+  24 or 36 bits per chip into a shift register, latched by toggling the data line with the clock
+  low.
 timing:
   bitrate:
     min: 500kHz

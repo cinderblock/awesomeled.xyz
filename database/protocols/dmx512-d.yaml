@@ -4,7 +4,9 @@ aliases:
 frame:
   slot_bits: 11
   channel_bits: 8
-  start: A break of at least 88µs, a mark of at least 8µs, and a start code of 0
+  start: >-
+    A break, a mark, and a start code of 0. The UCS512C accepts a break from 88µs and a mark from
+    8µs
   pixel: >-
     One 11-bit slot per channel: a start bit, 8 data bits (low bit first), two stop bits
   latch: The break that starts the next packet

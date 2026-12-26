@@ -1,4 +1,8 @@
 name: WS2816A
+notes: >-
+  The two versions differ by one bit: the WS2816A-2121-V1-B takes a 15-bit gain word and the
+  WS2816A-2121-V2-B a 16-bit one, so a stream built for one puts every color one bit out on the
+  other. Check which version you have.
 frame:
   start: 'One current-gain word for the whole chain: 5 bits each for G, R, and B. The WS2816A-2121-V2-B adds a 16th bit, of either value'
   pixel_bits: 48
@@ -22,7 +26,9 @@ sources:
     - url: https://datasheet.lcsc.com/datasheet/pdf/6bd8afedb2468ec953fc8ec232561b98.pdf
       retrieved: '2026-11-20'
       notes: 'WS2816A-2121-V1-B V1.0, page 4: T0H 200 to 320ns, T1H 520 to 800ns, bit at least 1.25µs, reset 280µs or more'
-summary: WS2811-style bits with 16 bits per channel, and one current-gain word ahead of the first LED's 48 bits.
+summary: >-
+  WS2811-style bits with 16 bits per channel, and one current-gain word ahead of the first LED's 48
+  bits.
 timing:
   bitrate: 800kHz
   bit_period: 1.25µs

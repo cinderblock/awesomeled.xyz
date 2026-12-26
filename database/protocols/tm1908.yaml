@@ -4,8 +4,8 @@ frame:
   channels: 3
   channel_bits: 8
   start: >-
-    C1 and C2, a 24-bit mode command and its bitwise complement, then C3, a 7-bit current setting
-    for each of R, G, B
+    C1 and C2, a 24-bit mode command and its bitwise complement, then C3, a byte each for R, G, and
+    B: a 0 and a 7-bit current setting
   pixel: R, G, B, 8 bits each, high bit first
   latch: Every chip updates once the line has stayed low for the reset time
 signal: single-wire
@@ -14,7 +14,8 @@ sources:
     url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
     retrieved: '2026-12-11'
     notes: >-
-      Frame C1 C2 C3 D1 D2 ... Dn Reset; the mode command is 48 bits, a code and its complement
+      Frame C1 C2 C3 D1 D2 ... Dn Reset; the mode command is 48 bits, a code and its complement; C3
+      is 24 bits with R7, G7, and B7 at 0
   timing:
     - url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
       retrieved: '2026-12-11'

@@ -11,7 +11,7 @@ frame:
   channel_bits: 8
   start: 32 zero bits
   pixel: 111, 5 bits of brightness, then blue, green, red, 8 bits each, high bit first
-  end: At least one clock edge for every two pixels
+  end: At least one clock pulse for every two pixels
 signal: clocked
 sources:
   frame:
@@ -20,7 +20,7 @@ sources:
       notes: Start frame of 32 zeros; LED frame 111, brightness D4 to D0, blue, green, red
     - url: https://cpldcpu.com/2014/11/30/understanding-the-apa102-superled/
       retrieved: '2026-11-20'
-      notes: 'Third-party measurement: the end frame needs half a clock for every pixel'
+      notes: 'Third-party measurement: the end frame needs half a clock pulse for every pixel'
   notes:
     url: https://cpldcpu.com/2016/12/13/sk9822-a-clone-of-the-apa102/
     retrieved: '2026-11-20'
@@ -40,7 +40,7 @@ sources:
       notes: 'Third-party measurement: why long chains fail at 24MHz'
 summary: >-
   32 zero bits, then 32 bits per pixel (111, a 5-bit brightness, blue, green, red), then at least
-  one clock edge for every two pixels.
+  one clock pulse for every two pixels.
 timing:
   bitrate: 30MHz
   bitrate_notes: >-
