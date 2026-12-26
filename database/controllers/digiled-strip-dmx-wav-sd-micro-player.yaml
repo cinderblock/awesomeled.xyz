@@ -7,6 +7,7 @@ notes: 35 x 18 mm micro-SD player board, sold in one of three firmware modes cho
 inputs:
   physical:
     triggers: 6 # dry-contact solder pads
+  protocols: []
   standalone: true
 outputs:
   count: 1
@@ -51,6 +52,10 @@ software:
   works_with:
     - ArtRender
 sources:
+  inputs.protocols:
+    url: https://www.boutique-electroconcept.com/micro-sd-player-digiled-strip-ou-dmx-512.html
+    retrieved: '2026-12-25'
+    notes: "'Six entrées pour contact sec lancent PROG1.DMX à PROG6.DMX': it plays files from the card, started by six dry contacts. DMX512 is an output"
   status:
     - url: https://www.boutique-electroconcept.com/micro-sd-player-digiled-strip-ou-dmx-512.html
       retrieved: '2026-11-18'
