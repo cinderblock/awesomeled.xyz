@@ -34,12 +34,8 @@ datasheet:
       language: en
       host: distributor
       notes: Original WorldSemi WS2812 (6-pin 5050) sheet, 400Hz PWM, Adafruit copy
-  discrepancies:
-    - Datasheet claims max 49mA but actual is ~18-22mA per channel
-    - Vds max of 26V is misleading - LEDs are integrated at 5V
 electrical:
   led_voltage: 5V
-  led_voltage_notes: Datasheet claims "26V Vds, Max" but LEDs are built-in and share power with 5V VDD
   supply_voltage: 5V
   gpio:
     min: 3.5V
@@ -156,7 +152,6 @@ spec_update_year: 2018
 technical_notes:
   - 'Pin count is for the common 4-pin WS2812B and its successors; the original WS2812 and the WS2812S (the linked datasheet) have 6 pins'
   - PWM frequency updated from 400Hz to 2.0kHz in 2018 silicon revision
-  - Datasheet max current (49mA) differs from actual measured values (19-22mA)
   - Available in many package sizes with varying current specs
 variants:
   - name: WS2812B

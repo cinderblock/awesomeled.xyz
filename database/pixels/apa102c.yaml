@@ -44,7 +44,6 @@ datasheet:
       notes: iPixel LED (Shiji Lighting) APA102C sheet, Adafruit copy (file named APA102.pdf)
 electrical:
   led_voltage: 5V
-  led_voltage_notes: Datasheet claims "26V Vds, Max" but LEDs are built-in and share power with 5V VDD
   supply_voltage: 5V
   gpio:
     min: 3.5V

@@ -46,7 +46,6 @@ datasheet:
   third_party_testing: https://cpldcpu.com/2014/08/27/apa102/
 electrical:
   led_voltage: 5V
-  led_voltage_notes: Datasheet claims "26V Vds, Max" but LEDs are built-in and share power with 5V VDD
   supply_voltage: 5V
   gpio:
     min: 3.5V
