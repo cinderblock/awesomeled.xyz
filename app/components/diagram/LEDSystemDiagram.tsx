@@ -69,6 +69,8 @@ interface Connection {
   from: string;
   to: string;
   bias?: 'horizontal' | 'vertical';
+  /** Carries power rather than data: drawn in its own color */
+  isPower?: boolean;
 }
 
 const CONNECTIONS: Connection[] = [
@@ -83,9 +85,12 @@ const CONNECTIONS: Connection[] = [
   { from: 'connectors', to: 'pixel-ics', bias: 'horizontal' },
 
   // Power
-  { from: 'power-supplies', to: 'fuses' },
-  { from: 'fuses', to: 'wire' },
+  { from: 'power-supplies', to: 'fuses', isPower: true },
+  { from: 'fuses', to: 'wire', isPower: true },
 ];
+
+// Zone labels start at the left edge, so a phone shows them before any scrolling
+const ZONE_LABEL_INSET = 14;
 
 // Bottom edge of the three zones that sit side by side
 const ZONES_BOTTOM = 520;
@@ -208,6 +213,16 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
         <marker id="arrowhead" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto">
           <polygon points="0 0, 6 2.5, 0 5" className="diagram-arrow" />
         </marker>
+        <marker
+          id="arrowhead-power"
+          markerWidth="6"
+          markerHeight="5"
+          refX="5"
+          refY="2.5"
+          orient="auto"
+        >
+          <polygon points="0 0, 6 2.5, 0 5" className="diagram-arrow diagram-arrow--power" />
+        </marker>
         {/* Rainbow gradient for binary text - tiles every 20px to match scroll animation */}
         <linearGradient
           id="rainbow-text-gradient"
@@ -276,7 +291,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
               height={zone.height}
               rx="8"
             />
-            <text className="diagram-zone-label" x={zone.x + zone.width / 2} y={zone.labelY}>
+            <text className="diagram-zone-label" x={zone.x + ZONE_LABEL_INSET} y={zone.labelY}>
               {zone.label}
             </text>
           </g>
@@ -285,7 +300,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
         {/* Commercial Systems zone (bottom) - full width */}
         <g className={isNodeDimmed('commercial-systems') ? 'diagram-zone--dimmed' : ''}>
           <rect className="diagram-zone" x={10} y={720} width={1180} height={165} rx="8" />
-          <text className="diagram-zone-label" x={600} y={743}>
+          <text className="diagram-zone-label" x={10 + ZONE_LABEL_INSET} y={743}>
             Complete Solutions
           </text>
         </g>
@@ -483,6 +498,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
             toY={ZONES_BOTTOM}
             bias="vertical"
             isHighlighted={isActive('wire')}
+            isPower
           />
         ))}
 
@@ -502,6 +518,7 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
               bias={points.bias}
               isHighlighted={highlightedConnections.has(key)}
               isDimmed={connDimmed}
+              isPower={conn.isPower}
             />
           );
         })}

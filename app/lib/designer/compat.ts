@@ -748,13 +748,13 @@ export function evaluateSource(source: SourceOption, controllers: ControllerOpti
       slot: 'source',
       message:
         accepted.length === 0
-          ? `${source.name} can't reach ${controller.name}: the controller accepts no control protocol.`
+          ? `${source.name} can't reach ${controller.name}: the controller doesn't accept control protocols.`
           : `${source.name} can't reach ${controller.name}: it sends ${
               source.outputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join(', ') ||
               'no network protocol'
             }; the controller accepts ${accepted.map((p) => PROTOCOL_LABELS[p] ?? p).join(', ')}.`,
       ...(accepted.length === 0 && controller.standalone
-        ? { fix: 'Choose standalone playback: it plays patterns on its own.' }
+        ? { fix: 'Choose standalone playback: the controller plays patterns on its own.' }
         : {}),
     });
   }

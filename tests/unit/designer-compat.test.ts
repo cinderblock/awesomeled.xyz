@@ -677,7 +677,7 @@ describe('pattern sources', () => {
     expect(result.ok).toBe(false);
     expect(result.links).toEqual(['none']);
     const issue = find(result.issues, 'source-protocol');
-    expect(issue?.message).toContain('accepts no control protocol');
+    expect(issue?.message).toContain("doesn't accept control protocols");
     expect(issue?.fix).toBeUndefined();
     const player = evaluateSource(source('seq'), [{ ...closed, standalone: true }]);
     expect(find(player.issues, 'source-protocol')?.fix).toContain('standalone');

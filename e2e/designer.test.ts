@@ -615,7 +615,7 @@ test.describe('System Designer: checks', () => {
     await open(page, '/designer?p=ws2812&x=1&n=100&c=replay');
     const sources = await openPicker(page, 'system-source');
     const xlights = sources.locator('[data-id="xlights"]');
-    await expect(xlights).toContainText('works with the controller');
+    await expect(xlights).toContainText('listed by the maker');
     await expect(sources.locator('.designer-picker-hint')).toHaveCount(0);
     await xlights.locator('> button').click();
     await expect(slot(page, 'system-source')).toContainText('xLights');
@@ -859,6 +859,11 @@ test.describe('System overview', () => {
     await page.goto('/system-overview');
     await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
     await expect(page.locator('.diagram-scroll')).toHaveAttribute('tabindex', '0');
+    // Each row says what it is before anyone scrolls
+    for (const label of ['Power', 'Complete Solutions']) {
+      const box = await page.locator('.diagram-zone-label', { hasText: label }).boundingBox();
+      expect((box?.x ?? Infinity) + (box?.width ?? 0), label).toBeLessThan(390);
+    }
     expect(await a11yViolations(page)).toEqual([]);
   });
 });

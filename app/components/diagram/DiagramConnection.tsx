@@ -8,6 +8,8 @@ interface DiagramConnectionProps {
   endBias?: 'horizontal' | 'vertical';
   isHighlighted?: boolean;
   isDimmed?: boolean;
+  /** Carries power rather than data: drawn in its own color */
+  isPower?: boolean;
 }
 
 export function DiagramConnection({
@@ -20,6 +22,7 @@ export function DiagramConnection({
   endBias,
   isHighlighted = false,
   isDimmed = false,
+  isPower = false,
 }: DiagramConnectionProps) {
   const dx = toX - fromX;
   const dy = toY - fromY;
@@ -98,11 +101,18 @@ export function DiagramConnection({
 
   const className = [
     'connection-line',
+    isPower ? 'connection-line--power' : '',
     isHighlighted ? 'connection-line--highlighted' : '',
     isDimmed ? 'connection-line--dimmed' : '',
   ]
     .filter(Boolean)
     .join(' ');
 
-  return <path className={className} d={path} markerEnd="url(#arrowhead)" />;
+  return (
+    <path
+      className={className}
+      d={path}
+      markerEnd={isPower ? 'url(#arrowhead-power)' : 'url(#arrowhead)'}
+    />
+  );
 }

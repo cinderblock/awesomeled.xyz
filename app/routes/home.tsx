@@ -83,7 +83,7 @@ const STARTS: Start[] = [
     to: '/system-overview',
     icon: Workflow,
     title: 'How do the pieces fit together?',
-    hint: 'The signal path from pattern software to light, as a diagram.',
+    hint: 'How the parts connect, from pattern software and power supplies to light, as a diagram.',
   },
 ];
 

@@ -488,9 +488,7 @@ export function SourcePicker({ sources, controllers, selected, onSelect }: Sourc
                 </span>
               )}
               {fit.links.includes('works-with') && (
-                <span className="designer-badge designer-badge--good">
-                  works with the controller
-                </span>
+                <span className="designer-badge designer-badge--good">listed by the maker</span>
               )}
               {fit.ok && fit.links.includes('unverified') && (
                 <span className="designer-badge designer-badge--warn">verify</span>
@@ -533,7 +531,7 @@ export function SourcePicker({ sources, controllers, selected, onSelect }: Sourc
               )
               .join(
                 ', '
-              )}: over a shared network protocol, listed by the controller’s maker, or running on the controller itself.`}
+              )}: it shares a control protocol, the controller’s maker lists it, or it runs on the controller itself.`}
       </p>
       {unverified.length > 0 && (
         <p className="designer-picker-hint">
