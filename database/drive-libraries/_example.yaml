@@ -21,7 +21,7 @@ platforms:
 protocols: # spelled as in common.json control_protocol where one applies
   - Art-Net
   - DDP
-supported_ics: # pixel ICs or protocol families it drives
+supported_ics: # pixel parts or protocols it drives
   - WS2812B
   - APA102
 ---

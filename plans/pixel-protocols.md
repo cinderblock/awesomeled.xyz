@@ -34,7 +34,7 @@ Two deliverables:
 - Ship: rebase onto `origin/master`, `git push origin HEAD:master` (fast-forward only, never force). Every push deploys production (Cloudflare Pages; GitHub Pages is the CI backup).
 - Checks before a push: `bun run validate`, `bun run lint`, `bun run format:check`, `bun run typecheck`, `bun run test:unit`, plus `bun run test:e2e` (headless chromium) for UI changes.
 - Code this stream touches: new `app/routes/protocols.tsx` + components under `app/components/protocols/`, styles in `app/styles/protocols.css`; one-line additions to `app/routes.ts`, `app/lib/data.ts` (`getAllRoutes`), `app/routes/sitemap.ts`, the header nav (stream 7's) and the search palette's page list.
-- Protocol families today come from `data.type` (free text) on pixels and pixel ICs. Consumers: `app/lib/relations.ts` (families, "Same protocol (…)" rows, `linked.pixels`), `tests/unit/relations.test.ts`, `scripts/cross-link-stats.ts`, the designer (`app/lib/designer/catalog.ts` `family`, `compat.ts` `familyTokens` parses "WS2811/12" shorthand), `app/lib/fields.ts` label "Protocol family".
+- Until stage 2, protocol families came from `data.type` (free text) on pixels and pixel ICs. Consumers then: `app/lib/relations.ts` (families, "Same protocol (…)" rows, `linked.pixels`), `tests/unit/relations.test.ts`, `scripts/cross-link-stats.ts`, the designer (`app/lib/designer/catalog.ts` `family`, `compat.ts` `familyTokens` parses "WS2811/12" shorthand), `app/lib/fields.ts` label "Protocol family".
 - Research notes and evidence: `plans/pixel-protocols/` (one file per batch, every claim with its URL and quote).
 
 ## Decisions already made (don't re-ask)
@@ -52,8 +52,10 @@ Two deliverables:
 4. [x] Nav entry, search palette, sitemap, e2e + a11y coverage; ISSUES.md notes for streams 2, 3, 7.
 5. [x] Data-model proposal (above) and the mapping of every `data.type` value.
 6. [x] Full checks, rebase, push the explainer (`9d521093`).
-7. [ ] **(current)** Cameron decides the open questions on the proposal.
-8. [ ] After approval: schema change (with stream 2), migrate entries, update `relations.ts`, its tests, `cross-link-stats.ts`, designer `familyTokens` (with stream 3), `/protocols/<id>` pages, entry-page links; apply [corrections](pixel-protocols/corrections.md).
+7. [x] Cameron decided: every recommendation approved, 2026-12-25.
+8. [x] Schema change, migration, every consumer, `/protocols/<id>` pages ("Migration record" below).
+9. [ ] **(current)** Apply the [corrections](pixel-protocols/corrections.md), one commit per entry; that file holds the outcome of each.
+10. [ ] Review of the new visitor-facing text (the coordinating thread).
 
 ### Research agents (delegated 2026-11-20 5:45 PM PST, 01:45Z)
 
@@ -82,7 +84,7 @@ values: `WS2811/12` 44, `APA102` 10, `UCS1903` 7, `4chWS2811/12` 7,
 trailing-space `WS2811 ` / `WS2812 ` values mentioned in the brief are gone
 already.
 
-## Data-model proposal (for Cameron; nothing migrated yet)
+## Data-model proposal (approved 2026-12-25, migrated: see "Migration record")
 
 ### What a "protocol" is
 
@@ -233,6 +235,86 @@ a maker's or controller maker's statement; "(no doc)": no document found.
    ([corrections](pixel-protocols/corrections.md)), each as its own
    reviewed commit.
 
+## Migration record (stage 2, 2026-12-25)
+
+`scripts/migrations/2026-12-25-protocols.ts` with its table in
+`2026-12-25-protocols.data.ts` (every assignment, its basis, and the entries
+left without one). Running it again changes nothing. If a new pixel or pixel
+IC arrives in the old shape, add it to the table from its datasheet and run
+it again.
+
+**Census:** 191 pixels and pixel ICs; 180 name a protocol, 11 don't. 55
+protocols (the proposal had 37; the database grew by 64 parts since, and a
+closer read of the sheets split some). The 11 have no document that shows
+their frame: `pixels/9pdot`, `pixels/dycoled-pc5`, `pixel-ics/gs8202`,
+`gs8205`, `gs8304`, `gs8304d`, `gw6205`, `sm16705pd`, `sm8606s`, `tc2811`,
+and `ucs8603`.
+
+### Where the result differs from the approved table
+
+- `dmx512-d` is separate from `dmx512`: one takes the RS-485 pair, the other
+  a single logic-level wire, so a controller output fits only one of them.
+- `ws2811-16bit-rgbw` (UCS8904): 64 bits per pixel, not the 48 of
+  `ws2811-16bit`. One protocol per frame layout.
+- `sk9816` (SK9816, SM16823E): the SM16803 frame with the gain word in
+  another order.
+- GS8202 and TC2811 have no protocol: the table marked them "(no doc)".
+- WS2811 is `ws2811` only. Its 2011 sheet had a 400 kbit/s mode; the current
+  ones don't.
+- `ws2811` and `ws2811-rgbw` state a 350 µs reset, not 280: a protocol gives
+  the longest any member needs, and the WS2811 Chinese V2.5, WS2814A V2.1,
+  and GE1603R sheets ask for 350.
+- `bitrate` on a clocked protocol is the top clock rate.
+
+### Rules decided from the data
+
+- `protocol_basis` is required with `protocol` and refused without it.
+  `protocol_notes` holds what differs between members (channel order, backup
+  input, pixels per chip).
+- **A part with a list of protocols** (TM1804, TM1809, TM1909, Smart PXL): a
+  pin or a setting picks the speed or depth. The first id is the default. The
+  entry page links each protocol and has a "Same protocol" row for each;
+  `/protocols` lists the part under each. A transmitter that covers any of
+  them drives the part. The other way round, a controller that names such a
+  part is credited only with its first protocol, since the name alone doesn't
+  say it can send the other.
+- A protocol's aliases ("WS281x", "NeoPixel") resolve names in controller and
+  library lists that no entry answers to; entries win.
+- `validate.ts` fails an entry whose `clocked` or `pixel_size_bits`
+  contradicts its protocol, a protocol id that doesn't exist, and a protocol
+  no part uses. It found two wrong entries: `lpd8806` (24 bits a pixel, not 32) and `dmx512` (33 bit-times, not 24); each was corrected from its source
+  in its own commit.
+- Protocols are not separate search results; a protocol's names find its
+  parts.
+
+### Compatibility before and after
+
+Compared for every pixel and pixel IC (hardware that drives it, libraries
+that support it, "Same protocol" members). Overall 3911 → 3917 links;
+unresolved names 81 → 80. Anything not listed is unchanged.
+
+| Parts                                        | Change                                      | Why                                                             |
+| -------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------- |
+| apa106, pl9823, sk6822                       | hardware 131 → 50, libraries 31 → 6         | The approved APA106 split: only what lists one of them counts   |
+| p943                                         | 6 → 50                                      | Had no type; its maker's sheet prints APA106 timing             |
+| sm16711                                      | 131 → 8, libraries 31 → 0                   | Its stream carries an instruction register, so it is not WS2811 |
+| ucs1903                                      | 72 → 67                                     | The later UCS parts left for `ws2811`                           |
+| ucs1903b, 1904, 1909, 1912, 2903, 2909, 2912 | 72 → 131                                    | WS2811 timing per UCS's sheets (approved)                       |
+| p9883                                        | 19 → 131                                    | WS2811 by its controller makers' claim                          |
+| ge1603, gw6201b, ucs2603                     | → 131                                       | Had no type                                                     |
+| WS2811 members                               | "Same protocol" 54 → 61, hardware unchanged | The parts above joined                                          |
+| ws2816, ucs8903, smart-pxl                   | 8 → 48, 46 → 48, 46 → 49                    | One 48-bit frame, once filed under two names                    |
+| ws2811-rgbw members, ucs2904, p9412          | 61, 39, 10 → 65                             | One 32-bit frame, once filed under three names                  |
+| sm16823e, sm16803                            | −14 +5, −1                                  | SM16823E takes SK9816's frame, not SM16803's                    |
+| sk9816                                       | 5 → 6                                       | The same                                                        |
+| `dmx512-d` parts                             | → 13                                        | Controllers that list "DMX512-D" now reach them                 |
+| ucs512b4l                                    | 2 → 33                                      | Had no type; `dmx512`                                           |
+| cyt3005, qed3001                             | → 34                                        | Had no type; TLS3001 by claim                                   |
+| dycoled-pb3                                  | 1 → 49                                      | Had no type; LPD6803 by claim                                   |
+| mbi6020                                      | 14 → 17                                     | MBI6020, 6023, and 6024 share one packet                        |
+| tm1913 and its group; tm1909, tm1912         | 6 → 7; 1 → 7                                | One inverted frame; the last two had no type                    |
+| tm1908                                       | 0 → 1                                       | Shares TM1904's frame                                           |
+
 ## Findings / gotchas
 
 - **Datasheet revisions disagree on single-wire timing, and the intersection
@@ -307,7 +389,7 @@ a maker's or controller maker's statement; "(no doc)": no document found.
 - [x] Proposal and mapping written (above); corrections collected in `plans/pixel-protocols/corrections.md`; ISSUES.md entry for streams 2, 3, 7.
 - [x] 2026-11-20 7:11 PM PST (03:11Z): pushed `8c28a2f7..9d521093` after validate (609 entries), typecheck, lint, format, 428 unit tests, the full e2e suite (168 of 178 under load; the 10 were 2 real fixes, now committed, and 8 load timeouts that passed re-run alone: 72 of 72), a production build and the 22 static-build tests. Live on Cloudflare at 7:13 PM PST (03:13Z), checked headless (no console errors, no sideways scroll on a phone); CI run 44859771905 green.
 - [x] 2026-11-20 8:15 PM PST (04:15Z): tightened copy across `/protocols` and figure captions, added top at-a-glance comparison table, clarified APA102 eat-frame-emit-zeros addressing and immediate-vs-latched split, added dual-speed single-wire notes (400k/800k/1.6M), added interactive `SpeedCompare` throughput comparison and linked PJRC's 24 MHz clock-shrinkage research.
-- [ ] Cameron's decisions on the proposal (open questions below); then the migration (step 7).
+- [x] 2026-12-25: all recommendations approved; migration done (record above). `families.ts` and the "WS2811/12" parsing are gone.
 
 ## Open questions for the user
 
@@ -331,7 +413,7 @@ a maker's or controller maker's statement; "(no doc)": no document found.
 
 ## Things not to do
 
-- Don't migrate `data.type` values before Cameron approves the data model.
+- Don't bring back `data.type` or a fallback for it.
 - Don't batch-derive families from name similarity; every assignment needs a datasheet or maker source.
 - Don't edit `DataTable.tsx` / `ColumnFilter.tsx` internals (stream 7) or the designer's code (stream 3) without coordinating in ISSUES.md.
 - Don't put `title=` tooltips on anything.

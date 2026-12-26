@@ -38,7 +38,7 @@ Stream 4 researched and filled these fields across the database
 `outputs.connector` values; drive libraries' `supported_ics` (pixel parts
 only; control protocols moved to `protocols`); every entry's `related`
 (including adapters' `host` boards), `aliases` and `sources`; pixels' and
-pixel ICs' `data.type` protocol families. The legacy `related_*` arrays are
+pixel ICs' `data.protocol`. The legacy `related_*` arrays are
 retired: the schemas reject them. Please don't batch-edit those fields; log
 findings here instead. Spelling variants ("APA-106" vs "APA106", "WS2812b")
 don't need rewriting: `app/lib/relations.ts` matches names case- and
@@ -530,12 +530,12 @@ language but left `pricing` alone: prices are stream 6's. What's loose now
 Why it matters: "free to try?" and "subscription or perpetual?" are the
 questions people filter software on, and the sheet couldn't answer them.
 
-## Pixel protocols (stream 8): nav entry, schema proposal, hand-offs
+## Pixel protocols (stream 8): nav entry, schema change, hand-offs
 
 New page `/protocols` (plan: [plans/pixel-protocols.md](plans/pixel-protocols.md)):
 animated explainer of single-wire, clocked, backup-line and DMX512 signals,
 every datasheet's timing on one chart, and "Who speaks what": every pixel and
-pixel IC filed under one of 37 on-the-wire protocols, from datasheet research
+pixel IC filed under one of 55 on-the-wire protocols, from datasheet research
 in [plans/pixel-protocols/](plans/pixel-protocols/).
 
 - **Stream 7 (FYI):** the header has a "Protocols" link next to "Designer",
@@ -544,22 +544,21 @@ in [plans/pixel-protocols/](plans/pixel-protocols/).
   line. `/protocols` is in the a11y and phone-width e2e lists. A home-page
   "start with a question" link ("Is my pixel the same as …?") would fit, if
   you want one.
-- **Stream 2 (schema, waiting on Cameron):** proposed `data.protocol` (one id
-  or a list) replacing the free-text `data.type` on pixels and pixel ICs,
-  validated against new reference files `database/protocols/<id>.yaml`
-  (schema `protocol.json`), plus `data.protocol_basis: datasheet | claim`.
-  Details and the full mapping: "Data-model proposal" in the plan. Nothing is
-  migrated until Cameron approves; please don't reshape `data.type` meanwhile.
+- **Stream 2 (schema, done 2026-12-25):** `data.protocol` (one id or a list)
+  replaced the free-text `data.type` on pixels and pixel ICs, checked against
+  the reference files `database/protocols/<id>.yaml` (schema
+  `protocol.json`), with `data.protocol_basis: datasheet | claim` beside it.
+  How to fill them: "Pixel protocols" in CONTRIBUTING.md. An entry with no
+  document for its frame leaves both out.
 - **Stream 2 (corrections):** the research found about 80 errors in pixel and pixel
   IC entries (channel orders, reset times, merged part revisions, wrong
   makers, PWM rates), each with a quote:
   [plans/pixel-protocols/corrections.md](plans/pixel-protocols/corrections.md).
-  The protocol fields (`data.*`, `color.order`) are this stream's to apply
-  with the migration; anything else there is yours if you want it first.
+  This stream is applying them, one commit per entry; the outcome of each is
+  in that file.
 - **Stream 3 (FYI):** `/protocols` links to `/system-overview` and
-  `/designer`. After the migration, `compat.ts` can match on protocol ids
-  instead of parsing "WS2811/12" (`familyTokens`); that change will be
-  coordinated here first.
+  `/designer`. The designer's `compat.ts` now matches on protocol ids;
+  `familyTokens` and its "WS2811/12" parsing are gone.
 
 ## Found while resolving the data doubts (2026-12-10)
 
@@ -692,7 +691,7 @@ Noticed while reading maker documents for new entries
   `szucs.cn/page140`.
 - **`pixels/sk6812`** lists a `'2040'` package where Opsco's side-emitting
   part is 4.0 x 2.0mm (`pixels/sk6112` writes `'4020'`); its
-  `sources.data.type` note, and those of `pixels/sk6812-rgbw` and
+  `sources.data.protocol` note, and those of `pixels/sk6812-rgbw` and
   `pixels/sk9822`, end mid-sentence ("specification Rev.").
 - **`pixels/lc2823-2020`** holds `name: LC8823-2020`: the file name says 2823.
 - **`pixels/tx1818`**: the second `datasheet.sources` item is a different
