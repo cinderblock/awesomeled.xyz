@@ -1,6 +1,6 @@
 name: SK6818
 color:
-  order: RGBW
+  order: GRBW
   channel_bits: 8
   pwm_frequency: 1.2kHz
 data:
@@ -33,3 +33,7 @@ sources:
     url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
     retrieved: '2026-11-20'
     notes: 'SK6818 provisional specification (Normand), page 9: 32-bit data structure G7..G0 R7..R0 B7..B0 W7..W0; page 8: T0H 0.2 / 0.3 / 0.4 us, T1H 0.7 / 0.9 / 1.0 us, reset over 200 us'
+  color.order:
+    url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "Normand's SK6818 sheet (the 24V version) p9: '高位先发，按照GRBW的顺序发送数据' (high bit first, sent in GRBW order). No sheet for the 5V version was found"
