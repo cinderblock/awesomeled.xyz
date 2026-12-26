@@ -41,8 +41,8 @@ electrical:
   output_voltage_notes: OUT port rating; absolute maximum 32 V
   supply_voltage: 5V
   supply_voltage_notes: VDD 4.5-6.5 V; built-in 5 V regulator, so 6-24 V supplies feed VDD through a series resistor (1.5K at 12 V, 2.4K at 24 V)
-  max_current: 15mA
-  max_current_notes: Fixed constant current, 14-16 mA
+  max_current: 14mA
+  max_current_notes: Fixed constant current; the older V1.0 says 15 mA (14-16 mA)
   current_programmable: false
   quiescent_current: 1.2mA
 other_links:
@@ -51,7 +51,6 @@ other_links:
 physical:
   packages:
     - SOP-8
-    - SOT-23-8
 sources:
   data.backup_line:
     url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
@@ -66,12 +65,22 @@ sources:
     retrieved: '2026-11-18'
     notes: "'This pixel protocol was designed by Titan Micro Electronics in China'; the datasheet text is Titan Micro's"
   physical.packages:
-    url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
-    retrieved: '2026-11-18'
-    notes: "Features: 'Packaging mode: SOP8 and SOT23-8'"
+    - url: https://www.titanmec.com/upload/twdz_cn/20231124/20231124144200915.pdf
+      retrieved: '2026-12-25'
+      notes: "Titan's current V1.4 p1: '封装形式： SOP8' (the file is served only with a titanmec.com Referer)"
+    - url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
+      retrieved: '2026-12-25'
+      notes: "V1.0 (English) also lists SOT23-8: 'Packaging mode: SOP8 and SOT23-8'"
   data.protocol:
     url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
     retrieved: '2026-11-18'
     notes: 'TM1934 V1.0: 24-bit R G B packets MSB first, frame D1...Dn + Reset (>200 us), T0H 360 ns, T1H 720 ns, 1.25 us bit. Plain WS2811 framing plus a backup input.'
+  electrical.max_current:
+    - url: https://www.titanmec.com/upload/twdz_cn/20231124/20231124144200915.pdf
+      retrieved: '2026-12-25'
+      notes: "Titan's current V1.4 p1: '固定恒流输出 14mA'; p3 electrical table: Iout 14 mA typical at Vout 3.0V (the file is served only with a titanmec.com Referer)"
+    - url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
+      retrieved: '2026-12-25'
+      notes: 'V1.0 (English): 14 / 15 / 16 mA'
 technical_notes:
   - 'Test modes: the chip can be locked to DI-only or FDI-only input to check wiring during aging and installation (datasheet, Functions of different operating modes)'
