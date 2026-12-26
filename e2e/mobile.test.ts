@@ -29,6 +29,32 @@ test.describe('Phone widths', () => {
     });
   }
 
+  test('small controls are at least 24 px to touch', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const expectBigEnough = async (selector: string, sides: ('width' | 'height')[]) => {
+      const targets = page.locator(selector);
+      await expect(targets.first(), selector).toBeVisible();
+      const sizes = await targets.evaluateAll((elements) =>
+        elements.map((el) => {
+          const { width, height } = el.getBoundingClientRect();
+          return { width, height };
+        })
+      );
+      for (const side of sides)
+        expect(Math.min(...sizes.map((size) => size[side])), `${selector} ${side}`).toBeGreaterThan(
+          23.9
+        );
+    };
+    await gotoReady(page, '/controllers');
+    await expectBigEnough('.data-table-select-target', ['width', 'height']);
+    await expectBigEnough('.site-footer-nav a', ['width', 'height']);
+    await gotoReady(page, '/controllers/falcon-f16v4');
+    await expectBigEnough('.entry-source > a', ['width', 'height']);
+    await expectBigEnough('.entry-source-note > summary', ['width', 'height']);
+    await gotoReady(page, '/protocols');
+    await expectBigEnough('.proto-members > a', ['height']);
+  });
+
   test('the header still fits when the page is set in a wider font', async ({ page }) => {
     // Until Inter arrives (or if it never does) the text is in whatever the
     // device has, and on Linux that is a much wider face: the header's

@@ -623,6 +623,36 @@
   text-decoration: none;
 }
 
+/* A finger gets 24 px around each number, reaching away from a second one
+   beside it. The text doesn't move. */
+@media (pointer: coarse) {
+  .proto-cite a {
+    position: relative;
+  }
+
+  .proto-cite a::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+  }
+
+  .proto-cite a:not(:last-child)::after {
+    left: auto;
+    right: 0;
+    transform: translateY(-50%);
+  }
+
+  .proto-cite a:not(:first-child)::after {
+    left: 0;
+    right: auto;
+    transform: translateY(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .proto-led {
     transition: none;
@@ -982,7 +1012,12 @@
 
 .proto-members {
   font-size: 0.875rem;
-  line-height: 1.7;
+  line-height: 1.5rem;
+}
+
+/* The lines are 24 px apart: let each link fill its own */
+.proto-members a {
+  padding-block: 0.25rem;
 }
 
 .proto-family h4 a,

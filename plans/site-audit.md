@@ -290,6 +290,7 @@
 
 ### 33. Several touch targets are under 24 px
 
+- **Fixed:** 2026-12-26, with a browser test. 24 px each: the compare checkbox (in a label around it), the footer's links, source links and their "note", and the protocol lists' part links; citation numbers get it on touchscreens, where they reach away from each other. Table rows are as tall as before.
 - **Severity / effort:** low / S
 - **Seen:** table compare checkboxes 16×16 (about 19 px effective in cards); footer links 19.5 px tall with 3.5 px gaps; entry "note" toggles 38.8×15; entry source links 15 px tall; protocol citation superscripts 4.9×15; protocol member links 34.9×17.
 - **Fix:** pad the hit areas to 24 px (WCAG 2.5.8).

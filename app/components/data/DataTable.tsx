@@ -940,12 +940,15 @@ const TableRow = memo(function TableRow({
       onMouseLeave={() => onLeave(id)}
     >
       <td className="data-table-select" data-col="__select">
-        <input
-          type="checkbox"
-          checked={picked}
-          aria-label={`Compare ${item.name}`}
-          onChange={() => onTogglePick(item)}
-        />
+        {/* The label widens what a finger can hit; the input keeps its size */}
+        <label className="data-table-select-target">
+          <input
+            type="checkbox"
+            checked={picked}
+            aria-label={`Compare ${item.name}`}
+            onChange={() => onTogglePick(item)}
+          />
+        </label>
       </td>
       {columns.map((col) => (
         <TableCell

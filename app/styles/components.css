@@ -561,8 +561,20 @@ a.entry-updated:hover {
 .entry-source-note[open] > summary::before {
   content: '▾ ';
 }
+/* 24 px targets (WCAG 2.2): inline padding makes the links taller without
+   moving anything, and on a touchscreen the lines make room for it */
+.entry-source > a,
+.entry-source-note > summary {
+  padding-block: 0.3rem;
+}
+@media (pointer: coarse) {
+  .entry-source {
+    line-height: 1.5rem;
+  }
+}
 .entry-source-note-body {
   display: block;
+  line-height: 1.5;
   margin: 0.15rem 0 0.25rem;
   padding-left: 0.5rem;
   border-left: 2px solid var(--border);

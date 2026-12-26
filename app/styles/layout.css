@@ -141,10 +141,17 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-1) var(--space-4);
-  margin-top: var(--space-2);
+  gap: 0 var(--space-4);
+  margin-top: var(--space-1);
   font-size: 0.8125rem;
   color: var(--muted-foreground);
+}
+
+/* 24 px tall each, wrapped rows included (WCAG 2.2 target size) */
+.site-footer-nav .site-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .site-footer-link:hover {
