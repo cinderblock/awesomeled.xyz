@@ -26,7 +26,7 @@ datasheet:
   sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8206-datasheet.pdf
       host: community
-      notes: Same LEDYi copy, older upload path
+      notes: Same LEDYi copy, older URL
 other_links:
   - https://www.advateklighting.com/pixel-protocols/gs8206
 physical:

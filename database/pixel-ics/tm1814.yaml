@@ -40,7 +40,7 @@ datasheet:
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1814-datasheet.pdf
           host: community
-          notes: older upload path
+          notes: older URL
         - url: https://www.superlightingled.com/PDF/TM1814-TitanMicro.pdf
           host: community
           notes: with its own page footer

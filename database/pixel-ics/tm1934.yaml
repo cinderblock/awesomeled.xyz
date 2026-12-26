@@ -37,7 +37,7 @@ datasheet:
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1934-datasheet.pdf
           host: community
-          notes: older upload path
+          notes: older URL
   discrepancies:
     - "Features and the refresh-rate note still mention TM1914-style mode-setting commands (normal, DI and FDI modes; 'omitting C1, C2'), but the frame and controller data structures show only D1...Dn plus Reset and there is no mode-setting section"
 electrical:

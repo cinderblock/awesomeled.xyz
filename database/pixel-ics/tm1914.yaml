@@ -38,7 +38,7 @@ datasheet:
       sources:
         - url: https://www.superlightingled.com/PDF/SPEC/TM1914-Datasheet.pdf
           host: community
-          notes: its own page footer replaces the version number
+          notes: with its own page footer replacing the version number
     - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1914-TitanMicro.pdf
       version: V1.0
       language: zh-CN

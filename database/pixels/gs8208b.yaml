@@ -26,7 +26,7 @@ datasheet:
   sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8208B-datasheet.pdf
       host: community
-      notes: Same LEDYi copy, older upload path
+      notes: Same LEDYi copy, older URL
     - url: https://www.superlightingled.com/PDF/SPEC/GS8208B%20Datasheet.pdf
       host: community
       notes: Superlighting LED copy of the same A/20 specification, stamped with its own address; its sign-off block still names the approvers

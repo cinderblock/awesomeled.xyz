@@ -29,7 +29,7 @@ datasheet:
       notes: LEDYi copy
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/WS2814-datasheet.pdf
       host: community
-      notes: LEDYi copy, older upload path
+      notes: LEDYi copy, older URL
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ws2814
 physical:

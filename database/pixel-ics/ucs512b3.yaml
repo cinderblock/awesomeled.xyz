@@ -157,5 +157,5 @@ technical_notes:
   - 'DMX512 framing per the datasheet - reset 88 us min, mark after reset 8 us min, 11-bit fields (1 start, 8 data, 2 stop); the first field is the 0 start code. All fields must use the same bit time as the start field'
   - "The maker's product table lists the UCS512B beside it as the 4-channel part of the family (SOP16, up to 60mA); its storefront also sells a 4-channel UCS512B4L in SOP10"
   - 'The datasheet found is a machine translation into English; only the copy LEDYi files as UCS512B prints a version and date (V1.2, 2020-04-11); the Chinese wording quoted in the sources is from the listing the maker itself publishes'
-  - ENTTEC and Advatek describe this chip (RGB, SOP8) under the name UCS512B, which in the maker's table is the 4-channel part
+  - ENTTEC and Advatek describe this chip (RGB, SOP8) under the name UCS512B, which in the maker's product table is the 4-channel part
   - Advatek lists the UCS512B3 among the chips of its single-wire DMX512 pixel protocol

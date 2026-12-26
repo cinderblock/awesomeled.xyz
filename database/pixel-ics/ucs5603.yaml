@@ -30,7 +30,7 @@ datasheet:
   sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS5603-datasheet.pdf
       host: community
-      notes: Same LEDYi copy, older upload path
+      notes: Same LEDYi copy, older URL
 electrical:
   output_voltage: 30V
   supply_voltage: 2.5-6V

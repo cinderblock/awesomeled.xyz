@@ -8,7 +8,7 @@ creator:
 vendors:
   - name: Crowd Supply
     page: https://www.crowdsupply.com/hencke-technologies/pixelblaze-v3
-notes: Pattern software cannot send it pixels. Art-Net and sACN reach only its brightness, speed, playlist, and pattern controls. $19 busable output expanders have 8 channels each (51K pixels at most).
+notes: Pattern software cannot send it pixel data. Art-Net and sACN reach only its brightness, speed, playlist, and pattern controls. Optional $19 output expanders add 8 channels each on a shared bus (up to 51K pixels in total).
 inputs:
   physical:
     Wi-Fi:

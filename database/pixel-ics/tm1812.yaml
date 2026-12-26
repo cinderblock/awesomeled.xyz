@@ -40,7 +40,7 @@ datasheet:
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1812-datasheet.pdf
           host: community
-          notes: older upload path
+          notes: older URL
     - url: https://web.archive.org/web/20150805133644id_/http://www.titanmec.com:80/index.php/en/product/download/id/231.html
       version: V1.4
       language: zh-CN

@@ -25,7 +25,7 @@ datasheet:
       notes: LEDYi copy of the same English V1.5, with Titan's page footers removed
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1829-datasheet.pdf
       host: community
-      notes: Same LEDYi copy, older upload path
+      notes: Same LEDYi copy, older URL
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1829
 physical:

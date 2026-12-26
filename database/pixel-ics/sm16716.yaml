@@ -24,7 +24,7 @@ datasheet:
   sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/SM16716-datasheet.pdf
       host: community
-      notes: Same LEDYi copy, older upload path
+      notes: Same LEDYi copy, older URL
 electrical:
   output_voltage: 26V
   supply_voltage: 5V

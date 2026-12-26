@@ -38,7 +38,7 @@ datasheet:
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8903-datasheet.pdf
           host: community
-          notes: older upload path
+          notes: older URL
 dead_links:
   - url: https://www.dhgate.com/product/ucs8903-ic-3-channel-led-constant-current/421634760.html
     checked: '2026-11-18'

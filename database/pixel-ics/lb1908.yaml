@@ -23,7 +23,7 @@ datasheet:
   sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/LB1908-datasheet.pdf
       host: community
-      notes: Same LEDYi copy, older upload path (redirects to media.ledyi.com)
+      notes: Same LEDYi copy, older URL (redirects to media.ledyi.com)
     - url: https://suntechlite.com/wp-content/uploads/2023/11/LB1908-specification-sheet-download.pdf
       host: community
       notes: SuntechLite copy, same text

@@ -35,7 +35,7 @@ datasheet:
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1803-datasheet.pdf
           host: community
-          notes: older upload path
+          notes: older URL
 electrical:
   output_voltage: 24V
   output_voltage_notes: OUT port rating; absolute maximum 30V

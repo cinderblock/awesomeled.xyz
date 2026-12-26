@@ -45,7 +45,7 @@ datasheet:
       version: Rev 04
       language: en
       host: distributor
-      notes: Newstar's NS108-5050-16bit spec, from the IC's developer; copy of the distributor Voron
+      notes: Newstar's NS108-5050-16bit spec, from the IC's developer; hosted by the distributor Voron
       mirror:
         url: https://assets.awesomeled.xyz/datasheets/pixels/hd108-edd9c5be.pdf
         sha256: edd9c5be0614a1ac7e2dc94fd893db51f6292c819d7ed3438fb8e1eb7fe0cbd8

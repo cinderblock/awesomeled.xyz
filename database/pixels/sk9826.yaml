@@ -46,7 +46,7 @@ datasheet:
       sources:
         - url: https://web.archive.org/web/20220216171300id_/http://newstar-ledstrip.com/product/20190927165451294.pdf
           host: distributor
-          notes: for when newstar-ledstrip.com is unreachable
+          notes: backup if newstar-ledstrip.com is unreachable
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

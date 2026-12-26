@@ -26,7 +26,7 @@ datasheet:
   sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1903-datasheet.pdf
       host: community
-      notes: Same LEDYi copy, older upload path
+      notes: Same LEDYi copy, older URL
   editions:
     - url: https://datasheet.lcsc.com/datasheet/pdf/179deb9c690eea27fc1738f19b0be997.pdf
       version: V1.3

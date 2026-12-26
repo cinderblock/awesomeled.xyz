@@ -1,6 +1,6 @@
 name: UCS512B
 creator: Lianxinke Microelectronics
-notes: 4-channel constant-current DMX512 driver with a single-wire data input; chips hang in parallel on the data line. Lighting brands often write "UCS512B" for its 3-channel sibling, the UCS512B3
+notes: 4-channel constant-current DMX512 driver with a single-wire data input; chips connect in parallel on the data line. Lighting brands often write "UCS512B" for its 3-channel sibling, the UCS512B3.
 color:
   channel_bits: 8
   pwm_frequency: 3.2kHz
@@ -22,7 +22,7 @@ physical:
 related:
   - type: variant
     ref: pixel-ics/ucs512b3
-    notes: 4-channel version of the UCS512B3, in a larger package and with adjustable current
+    notes: The UCS512B is the 4-channel version of the UCS512B3, in a larger package and with adjustable current
     source:
       url: http://szucs.cn/page159
       retrieved: '2026-12-25'
@@ -61,4 +61,4 @@ sources:
     retrieved: '2026-12-25'
     notes: UCS512B, 封装 SOP16
 technical_notes:
-  - No datasheet found. Files named "UCS512B datasheet" describe the UCS512B3 and are linked there
+  - No datasheet found. Files named "UCS512B datasheet" describe the UCS512B3 and are linked on its page

@@ -38,7 +38,7 @@ datasheet:
       sources:
         - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS7604-datasheet.pdf
           host: community
-          notes: older upload path
+          notes: older URL
 electrical:
   output_voltage: 30V
   supply_voltage: 3-5.7V

@@ -28,7 +28,7 @@ datasheet:
       notes: Superlighting LED copy of the same V1.0
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/FW1906-datasheet.pdf
       host: community
-      notes: Same LEDYi copy, older upload path
+      notes: Same LEDYi copy, older URL
   discrepancies:
     - The package section is titled SSOP10, but the drawing gives both MSOP10 and SSOP10 dimensions
     - Recommended VDD is 10-27 V (typ. 24 V), yet the application notes still call for a VDD series resistor (1.2K at 12 V, 3K at 24 V)
