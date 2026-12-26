@@ -6,8 +6,13 @@ color:
 data:
   protocol: tls3001
   protocol_basis: datasheet
+  protocol_notes: Backup data path on the SOP-14 only
   clocked: false
   channels: 3
+  bitrate: 1MHz
+  bitrate_notes: From 100kHz up to 1MHz (V2.2) or 2MHz (V2.0)
+  pixel_size_bits: 39
+  backup_line: true
 datasheet:
   url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.2_english_missingprotocol.pdf # Teralane V2.2 English, community copy (TLS3001_LED_ESP32 repo); no maker-hosted PDF found
   version: V2.2
@@ -42,6 +47,21 @@ physical:
     - SOP-14
 sources:
   data.protocol:
-    url: https://forkineye.github.io/ESPixelStick/doxy/_output_t_l_s3001_8hpp_source.html
-    retrieved: '2026-11-18'
-    notes: ESPixelStick firmware's TLS3001 output driver (OutputTLS3001.hpp, official ESPixelStick docs), header comment restating the chip's input-signal rules (looks translated from the datasheet).
+    url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.0_chinese.pdf
+    retrieved: '2026-12-25'
+    notes: 'V2.0 p6: Manchester code with sync, reset, and data frames'
+  data.bitrate:
+    - url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.2_english_missingprotocol.pdf
+      retrieved: '2026-12-25'
+      notes: "V2.2 p1: '100KHz～1MHz clock frequency'"
+    - url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.0_chinese.pdf
+      retrieved: '2026-12-25'
+      notes: "V2.0 p1: '较宽的数据传送速率范围：100KHz～2MHz'"
+  data.backup_line:
+    url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.0_chinese.pdf
+    retrieved: '2026-12-25'
+    notes: "V2.0 p1: '可支持双通道数据传送，提高系统的可靠性' (dual-channel data for reliability); the SOP14 has SDI1/SDO1 and SDI2/SDO2, the smaller packages one SDI and one SDO"
+  data.pixel_size_bits:
+    url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.0_chinese.pdf
+    retrieved: '2026-12-25'
+    notes: 'V2.0 p6, data frame: a 0 and 12 bits for each of three channels, 39 bits per chip'
