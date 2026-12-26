@@ -42,9 +42,9 @@ electrical:
   supply_voltage: 5V
   supply_voltage_notes: VCC range 4.5-5.5V. Can use an external resistor to supply 5V Vdd from a higher system voltage
   gpio:
-    min: 3V
+    min: 3.5V
     max: 5V
-    notes: 0.6*VDD at 5V supply
+    notes: 0.7 × VDD, at a 5V supply
   max_current: 16.5mA
   max_current_notes: Fixed constant current, 15.5-17.5mA with DIN at FFh; the original sheet said 18.5mA. No current-setting pin
   current_programmable: false
@@ -123,6 +123,13 @@ sources:
     url: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf
     retrieved: '2026-12-10'
     notes: "V1.52 p2 pin table: OUTR, OUTG, OUTB, GND, DO, DIN, NC ('Empty Pin'), VDD. No REXT or other current-setting pin (the original sheet's pin 7 was SET, the speed select), and one IOL figure in both sheets"
+  electrical.gpio.min:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf
+      retrieved: '2026-12-25'
+      notes: "V1.52 p3 electrical parameters: 'High-level input VIH' 0.7VDD minimum, at DIN"
+    - url: https://cdn-shop.adafruit.com/datasheets/WS2811.pdf
+      retrieved: '2026-12-25'
+      notes: "Original sheet p3: 'Input voltage level VIH' 0.7VDD minimum, at DIN and SET"
   electrical.quiescent_current:
     url: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf
     retrieved: '2026-12-10'
