@@ -38,7 +38,7 @@ export function buildSearchIndex(): SearchDoc[] {
       if (aliases.length) doc.a = aliases;
 
       // A few facts to tell results apart: the first default columns with a value
-      const facts = keyFacts(entry, columns, KEY_FACT_COUNT);
+      const facts = keyFacts(category.id, entry, columns, KEY_FACT_COUNT);
       if (facts.length) doc.k = facts.join(' · ');
 
       // Everything else worth matching: facet values and the start of prose.

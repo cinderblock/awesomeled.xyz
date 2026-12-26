@@ -5,11 +5,21 @@
  */
 
 import { buildTableColumns, type TableColumn } from '~/components/data/table-columns';
+import { factWording, spacedUnits } from './fact-wording';
 import { loadFieldCatalog } from './fields.server';
 import type { BaseEntry } from './types';
 
 // Columns that are shown elsewhere next to the facts, or say nothing about the entry
-const NOT_KEY_FACTS = new Set(['links', 'name', 'creator', 'status', 'updated']);
+const NOT_KEY_FACTS = new Set([
+  'links',
+  'name',
+  'creator',
+  'status',
+  'updated',
+  // Worked out from several examples: they mean little without their notes
+  'pricing',
+  'pricing.examples',
+]);
 const KEY_FACT_MAX_LENGTH = 36;
 
 // Like the catalog itself: cached for a production build (prerendering asks
@@ -29,16 +39,25 @@ export function factColumns(categoryId: string): TableColumn[] {
   return columns;
 }
 
-/** Up to `count` short facts about an entry ("Outputs 16", "sACN, Art-Net", "$219"). */
-export function keyFacts(entry: BaseEntry, columns: TableColumn[], count = 3): string[] {
+/**
+ * Up to `max` short facts about an entry, each readable on its own
+ * ("16 outputs", "sACN, Art-Net", "$219").
+ */
+export function keyFacts(
+  categoryId: string,
+  entry: BaseEntry,
+  columns: TableColumn[],
+  max = 3
+): string[] {
   const facts: string[] = [];
   for (const col of columns) {
-    if (facts.length >= count) break;
+    if (facts.length >= max) break;
     const text = col.text(entry);
     // "No", "None" and zero counts are not what tells two entries apart
     if (!text || text.length > KEY_FACT_MAX_LENGTH || ['No', 'None', '0'].includes(text)) continue;
-    const numeric = col.field && ['number', 'year', 'boolean'].includes(col.field.kind);
-    facts.push(numeric ? `${col.label} ${text === 'Yes' ? '' : text}`.trim() : text);
+    const wording = factWording(categoryId, col.key);
+    if (!wording) throw new Error(`Say how ${categoryId} ${col.key} reads in lib/fact-wording.ts`);
+    facts.push(wording(col.field?.kind === 'quantity' ? spacedUnits(text) : text));
   }
   return facts;
 }

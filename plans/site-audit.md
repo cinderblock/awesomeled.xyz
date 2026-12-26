@@ -269,6 +269,7 @@
 
 ### 30. Key facts are shown without labels, in search results and in Google
 
+- **Fixed:** 2026-12-26, with unit tests. Every fact says what it is ("LED 5 V · logic 5 V · 8-bit color", "8 outputs · up to 680 pixels per output") in search results, page descriptions, and link previews; `app/lib/fact-wording.ts` holds the words, and a test fails when a new default column has none. Descriptions read "INK1002 is an addressable LED by Greeled Electronic: …" and name no maker for "Unknown" or "Generic".
 - **Severity / effort:** low / S
 - **Seen:** search result subtitles read "RGB · 12V · 5V", "3.6-5.5V · 5V · 8", "Channels 3 · 8 · 1.2kHz". Entry meta descriptions, which are what a search engine shows, read "SK6822: RGB, 5V, 5V, 8.", "PEX Pipe: XLPE, tube, 4, 2.", "TC2811 by Unknown: Channels 3".
 - **Fix:** label each fact ("LED 12 V · logic 5 V · 8-bit") and write the description as a sentence; drop "by Unknown".

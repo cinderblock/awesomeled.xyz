@@ -16,29 +16,35 @@ import type { OgCard } from './og.server';
 import { absoluteUrl, SITE_NAME } from './site';
 import { CATEGORIES, type BaseEntry, type Category } from './types';
 
-// What one entry of each category is, for sentences
-const SINGULAR: Record<string, string> = {
-  controllers: 'pixel controller',
-  pixels: 'addressable LED',
-  'pixel-ics': 'LED driver IC',
+// What one entry of each category is: "… is a pixel controller by …"
+const WHAT_IT_IS: Record<string, string> = {
+  controllers: 'a pixel controller',
+  pixels: 'an addressable LED',
+  'pixel-ics': 'an LED driver IC',
   'pattern-drivers': 'pattern software',
-  connectors: 'connector',
-  'power-supplies': 'power supply',
-  fuses: 'fuse or fuse holder',
+  connectors: 'a connector',
+  'power-supplies': 'a power supply',
+  fuses: 'a fuse or fuse holder',
   wire: 'wire',
-  microboards: 'microcontroller board',
-  'level-converters': 'level converter',
-  adapters: 'adapter',
-  'drive-libraries': 'LED driver library',
-  'pixel-decoders': 'pixel decoder',
+  microboards: 'a microcontroller board',
+  'level-converters': 'a level converter',
+  adapters: 'an adapter',
+  'drive-libraries': 'an LED driver library',
+  'pixel-decoders': 'a pixel decoder',
   'diffusive-materials': 'diffuser material',
-  'commercial-systems': 'commercial pixel system',
+  'commercial-systems': 'a commercial pixel system',
 };
+
+// Creators that stand for "nobody in particular"
+const NO_MAKER = new Set(['unknown', 'generic']);
+
+function makerOf(entry: BaseEntry): string | null {
+  const maker = entityName(entry.creator);
+  return maker && maker !== entry.name && !NO_MAKER.has(maker.toLowerCase()) ? maker : null;
+}
 
 // Search results cut descriptions off around here
 const DESCRIPTION_LIMIT = 160;
-
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** "a, b, and c" (the house style keeps the Oxford comma). */
 function listOf(items: string[]): string {
@@ -109,27 +115,33 @@ function entryOffer(entry: BaseEntry, url: string): object | null {
   };
 }
 
-export function entrySeo(category: Category, entry: BaseEntry): PageSeo {
-  const path = `${category.path}/${entry.id}`;
-  const maker = entityName(entry.creator);
-  const facts = keyFacts(entry, factColumns(category.id), 4);
-  const what = SINGULAR[category.id] ?? category.name;
-
+/**
+ * "INK1002 is an addressable LED by Greeled Electronic: LED 3.5-7.5 V, logic
+ * 5 V, 8-bit color. Specs, links, and compatible parts."
+ */
+function entryDescription(category: Category, entry: BaseEntry): string {
+  const maker = makerOf(entry);
   const lead = [
     entry.name,
     entry.status === 'discontinued' ? ' (discontinued)' : '',
-    maker && maker !== entry.name ? ` by ${maker}` : '',
+    ` is ${WHAT_IT_IS[category.id] ?? `one of the ${category.name}`}`,
+    maker ? ` by ${maker}` : '',
   ].join('');
-  const tail = `${capitalize(what)} specs, links, and compatible parts.`;
-  // As many facts as fit in what a search result shows
-  let description = `${lead}. ${tail}`;
+  const tail = ' Specs, links, and compatible parts.';
+  // As many facts as fit in what a search result shows, then the closing words
+  const facts = keyFacts(category.id, entry, factColumns(category.id), 4);
   for (let n = facts.length; n > 0; n--) {
-    const candidate = `${lead}: ${facts.slice(0, n).join(', ')}. ${tail}`;
-    if (candidate.length <= DESCRIPTION_LIMIT) {
-      description = candidate;
-      break;
-    }
+    const sentence = `${lead}: ${facts.slice(0, n).join(', ')}.`;
+    for (const text of [sentence + tail, sentence])
+      if (text.length <= DESCRIPTION_LIMIT) return text;
   }
+  return `${lead}.${tail}`;
+}
+
+export function entrySeo(category: Category, entry: BaseEntry): PageSeo {
+  const path = `${category.path}/${entry.id}`;
+  const maker = makerOf(entry);
+  const description = entryDescription(category, entry);
 
   const jsonLd: object[] = [
     breadcrumbJsonLd([
@@ -161,13 +173,12 @@ export function entrySeo(category: Category, entry: BaseEntry): PageSeo {
 
 export function entryOgCard(category: Category, entry: BaseEntry): OgCard {
   const image = firstImageFile(entry);
-  const maker = entityName(entry.creator);
   return {
     eyebrow: category.name,
     hue: category.color.hue,
     title: entry.name,
-    subtitle: maker && maker !== entry.name ? maker : undefined,
-    facts: keyFacts(entry, factColumns(category.id), 4),
+    subtitle: makerOf(entry) ?? undefined,
+    facts: keyFacts(category.id, entry, factColumns(category.id), 4),
     image: image
       ? resolve(dirname(getDatabasePath()), 'public', 'database-images', category.id, image)
       : undefined,
