@@ -8,6 +8,7 @@ aliases:
 color:
   channel_bits: 8
   pwm_frequency: 4.687kHz
+  pwm_frequency_notes: Derived from the 1.2 MHz oscillator over 256 levels; Advatek lists 4.5 kHz
 data:
   protocol: p9813
   protocol_basis: datasheet
@@ -32,7 +33,8 @@ datasheet:
       notes: Electrokit, identical copy
 electrical:
   output_voltage: 12V
-  supply_voltage: 4.5V
+  supply_voltage: 5V
+  supply_voltage_notes: 4.5-7.5 V recommended, 9 V absolute maximum
   gpio:
     min: 3.5V
     max: 5V
@@ -44,6 +46,7 @@ physical:
   packages:
     - SOP-14
     - DIP-14
+    - SSOP-16
 sources:
   aliases:
     - url: https://files.seeedstudio.com/wiki/Grove-Chainable_RGB_LED/res/P9813_datasheet.pdf
@@ -68,3 +71,15 @@ sources:
     url: https://www.electrokit.com/upload/product/41011/41011147/P9813_datasheet.pdf
     retrieved: '2026-11-18'
     notes: DMS Microelectronics P9813 datasheet (English, distributor Electrokit-hosted), sections 二 Features and 五 'P9813 communication protocol'.
+  color.pwm_frequency:
+    url: https://files.seeedstudio.com/wiki/Grove-Chainable_RGB_LED/res/P9813_datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "p1: 'Built-in ring oscillator(1.2MHZ)' and '256 grade modulation output'"
+  electrical.supply_voltage:
+    url: https://files.seeedstudio.com/wiki/Grove-Chainable_RGB_LED/res/P9813_datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "p3: recommended supply voltage 4.5-7.5 V, absolute 4.5-9 V; p4: 5 V typical. p1: 'IC input voltage 5V-6.5V'"
+  physical.packages:
+    url: https://files.seeedstudio.com/wiki/Grove-Chainable_RGB_LED/res/P9813_datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "p1: SOP14 (P9813S14) and DIP14 (P9813DIP); the pin map also draws 'P9816-SSOP16 package'"
