@@ -1,10 +1,26 @@
 name: GS8202
+creator: Genesis Systech
 color:
   channel_bits: 8
   channel_bits_notes: 12-bit gamma correction per colour
-  pwm_frequency: 8kHz
+  pwm_frequency: 4kHz
 data:
   clocked: false
   channels: 3
+electrical:
+  supply_voltage: 5-24V
+  max_current: 18mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/gs8208
+physical:
+  packages:
+    - SOP-8
+sources:
+  creator:
+    url: https://web.archive.org/web/20220129043646/http://genesis-systech.com/page259
+    retrieved: '2026-12-25'
+    notes: "Listed in the product table on the maker's own site, 深圳君略科技 (Wayback capture of 2022-01-29)"
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20220129043646/http://genesis-systech.com/page259
+    retrieved: '2026-12-25'
+    notes: "GS8202 row: 'sop8, 3通道, 5-24V, 归零码, 12bits, 18mA, 内置GAMMA校正功能，PWM刷新频率4KHz，在无信号输入状态下自动显示多种内置花样'"
