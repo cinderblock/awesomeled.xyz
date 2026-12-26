@@ -1,10 +1,12 @@
 name: UCS8904
 creator: Lianxinke Microelectronics
 aliases:
+  - UCS8904B
   - UCS8904RGBW
 color:
   channel_bits: 16
-  pwm_frequency: 1kHz
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: UCS8904B; the older UCS8904A runs at 1kHz
 data:
   protocol: ws2811-16bit-rgbw
   protocol_basis: datasheet
@@ -14,21 +16,25 @@ data:
   bitrate: 800kHz
   pixel_size_bits: 64
 datasheet:
-  url: https://media.ledyi.com/ucs8904-datasheet_e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7.pdf # Document covers UCS8904A; LEDYi copy, maker (szucs.cn) hosts no PDFs
-  version: V1.0
-  language: en
-  date: '2010-02-20'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs8904-e73207d6.pdf
-    sha256: e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7
-    retrieved: '2026-11-28'
-    source: https://media.ledyi.com/ucs8904-datasheet_e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7.pdf
-  sources:
-    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8904-datasheet.pdf
+  url: https://datasheet4u.com/pdf/1513136/UCS8904B.pdf # UCS8904B (Chinese); datasheet4u mirror, maker (szucs.cn) hosts no PDFs. This copy leaves out the function description
+  version: V1.1
+  language: zh-CN
+  editions:
+    - url: https://media.ledyi.com/ucs8904b-datasheet_dbf76048a2ea95153b1887b7e3dab392f87445ad47ff9560bcd01cb8d66a062f.pdf
+      version: V2.0
+      language: en
       host: community
-      notes: Same LEDYi copy, older upload path
+      notes: English UCS8904B sheet with the data format, but older ratings (24V ports, 17mA); LEDYi copy
+    - url: https://media.ledyi.com/ucs8904-datasheet_e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7.pdf
+      version: V1.0
+      language: en
+      host: community
+      notes: English UCS8904A sheet; LEDYi copy
 electrical:
-  output_voltage: 24V
+  output_voltage: 28V
+  output_voltage_notes: Recommended maximum; 30V absolute maximum. The older English sheets say 24V and 28V
+  max_current: 18mA
+  max_current_notes: Preset constant current
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ucs8904
 physical:
@@ -51,10 +57,28 @@ sources:
       retrieved: '2026-12-11'
       notes: "The UCS8904 is the 4-channel R/G/B/W part the suffix describes: 'high gray scale display 4-channel LED constant current driver', outputs OUTR, OUTG, OUTB, OUTW, '64-bit data format ... The data is sent in the sequence of RGBW, and the MSB is sent first'"
   creator:
-    url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
-    retrieved: '2026-11-18'
-    notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+    url: http://szucs.cn/page140
+    retrieved: '2026-12-25'
+    notes: 'The product table of Shenzhen Lianxinke Microelectronics (深圳联芯科微电子, www.szucs.cn) lists the UCS8904B'
   data.protocol:
     url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8904B-datasheet.pdf
     retrieved: '2026-11-18'
     notes: UCS8904B datasheet ver2.2 (LEDYi-hosted; the UCS8904A copy at media.ledyi.com has the same frame text).
+  color.pwm_frequency:
+    - url: https://datasheet4u.com/pdf/1513136/UCS8904B.pdf
+      retrieved: '2026-12-25'
+      notes: "'端口扫描频率 4KHz / s'"
+    - url: http://szucs.cn/page140
+      retrieved: '2026-12-25'
+      notes: "Maker's table: '端口刷新率（KHZ）' 4"
+  electrical.output_voltage:
+    url: https://datasheet4u.com/pdf/1513136/UCS8904B.pdf
+    retrieved: '2026-12-25'
+    notes: "p1: '输出端口耐压 28V'; p3 recommended operating range: Vout 28 V; absolute maximum 30 V"
+  electrical.max_current:
+    - url: https://datasheet4u.com/pdf/1513136/UCS8904B.pdf
+      retrieved: '2026-12-25'
+      notes: "p1: '采用预置 18mA/通道恒流模式'"
+    - url: http://szucs.cn/page140
+      retrieved: '2026-12-25'
+      notes: "Maker's table: default and maximum 18 mA"
