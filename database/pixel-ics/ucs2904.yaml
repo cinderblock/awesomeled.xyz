@@ -100,9 +100,9 @@ sources:
     retrieved: '2026-11-18'
     notes: Footprint (DIP8, SOP8)
   creator:
-    url: https://shop.ledco.sk/sub/shop.ledco.sk/images/related_files/UCS1903_English.pdf
-    retrieved: '2026-11-18'
-    notes: 'datasheet imprint: 联芯科（深圳）微电子 (Lianxinke Microelectronics, www.szucs.cn)'
+    url: http://szucs.cn/page136
+    retrieved: '2026-12-25'
+    notes: 'The product table of Shenzhen Lianxinke Microelectronics (深圳联芯科微电子, www.szucs.cn) lists the UCS2904B'
   color.pwm_frequency:
     - url: https://superlightingled.com/PDF/UCS2904-Datasheet.pdf
       retrieved: '2026-11-18'
@@ -120,6 +120,13 @@ sources:
     url: https://superlightingled.com/PDF/UCS2904-Datasheet.pdf
     retrieved: '2026-11-18'
     notes: UCS2904B product sheet
+  technical_notes:
+    - url: https://www.superlightingled.com/PDF/UCS2904-Datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: "Feature 8: when powered on, the IC tests itself, then lights the LED on 'pin B port', in blue"
+    - url: https://www.gree-leds.com/web/userfiles/download/UCS2904EnDatasheet.pdf
+      retrieved: '2026-12-25'
+      notes: "Function characteristic 8: 'power on self test (white color)'"
 technical_notes:
-  - The blue output lights at power-on as a self-test
+  - One output lights at power-on as a self-test. It is blue in Superlighting LED's datasheet, and white in Greeled's 2021 one
   - Latches on a low level longer than 24µs
