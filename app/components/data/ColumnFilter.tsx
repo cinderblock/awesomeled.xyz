@@ -60,6 +60,8 @@ interface FilterEditorProps {
   /** Rows passing the search and every OTHER filter: what the counts count */
   rows: BaseEntry[];
   value: FilterValue | undefined;
+  /** Options to list before the rest (what the filter panel's finder matched) */
+  first?: string[];
   onChange: (value: FilterValue | undefined) => void;
 }
 
@@ -146,6 +148,7 @@ function SelectFilter({
   allRows,
   rows,
   value,
+  first,
   onChange,
 }: FilterEditorProps & { value: Extract<FilterValue, { selected: string[] }> | undefined }) {
   const [search, setSearch] = useState('');
@@ -167,8 +170,14 @@ function SelectFilter({
     for (const s of selected) {
       if (!known.has(facetKey(s))) all.push({ value: s, count: 0 });
     }
-    return all.sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
-  }, [column, rows, allRows, selected]);
+    const leading = new Set(first);
+    return all.sort(
+      (a, b) =>
+        Number(leading.has(b.value)) - Number(leading.has(a.value)) ||
+        b.count - a.count ||
+        a.value.localeCompare(b.value)
+    );
+  }, [column, rows, allRows, selected, first]);
 
   const isSelected = (opt: string) => selected.some((s) => facetKey(s) === facetKey(opt));
 

@@ -111,13 +111,32 @@ test.describe('Filtering', () => {
     expect(counts.map(Number).reduce((a, b) => a + b, 0)).toBe(wledRows);
   });
 
+  test('the filters panel finds a field by one of its values', async ({ page }) => {
+    await gotoReady(page, '/controllers');
+    await page.getByRole('button', { name: /^Filters/ }).click();
+    const drawer = page.getByRole('dialog', { name: 'Filters' });
+    const finder = drawer.getByPlaceholder('Find a field or a value…');
+    // Ethernet is a value of "Interfaces"; no field is called that
+    await finder.fill('ethernet');
+    const interfaces = drawer.locator('.filter-drawer-field', { hasText: /^Interfaces/ });
+    await expect(interfaces.locator('.filter-drawer-field-value')).toContainText('Ethernet');
+    // It is open already, with what was looked for at the top
+    const option = interfaces.locator('.filter-option').first();
+    await expect(option).toContainText('Ethernet');
+    await option.click();
+    await expect.poll(() => searchParams(page).get('f')).toMatch(/^inputs\.physical:Ethernet/);
+
+    await finder.fill('zzzzqqq');
+    await expect(drawer.getByText('No matching fields or values')).toBeVisible();
+  });
+
   test('the filters panel reaches fields that are not columns', async ({ page }) => {
     await gotoReady(page, '/controllers');
     const total = await rowCount(page);
 
     await page.getByRole('button', { name: /^Filters/ }).click();
     const drawer = page.getByRole('dialog', { name: 'Filters' });
-    await drawer.getByPlaceholder('Find a field to filter…').fill('standalone');
+    await drawer.getByPlaceholder('Find a field or a value…').fill('standalone');
     await drawer.getByRole('button', { name: 'Standalone' }).click();
     await drawer.getByRole('button', { name: /^Yes/ }).click();
 

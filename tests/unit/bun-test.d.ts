@@ -33,8 +33,9 @@ declare module 'bun:test' {
     toContain(expected: unknown): void;
     toHaveLength(expected: number): void;
     toMatch(expected: RegExp | string): void;
+    toStartWith(expected: string): void;
     toThrow(expected?: RegExp | string): void;
   }
 
-  export function expect(actual: unknown): Matchers;
+  export function expect(actual: unknown, message?: string): Matchers;
 }

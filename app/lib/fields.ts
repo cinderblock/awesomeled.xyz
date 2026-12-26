@@ -210,6 +210,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
   'outputs.auxiliary': 'Aux outputs',
   'outputs.driver.buffered': 'Buffered',
   'outputs.pixels.max_per_output': 'Max pixels per output',
+  'outputs.pixels.max_total': 'Max pixels in total',
   'core.IC': 'MCU',
   'core.family': 'MCU family',
   'case.waterproof': 'IP rating',
@@ -227,6 +228,11 @@ const LABEL_OVERRIDES: Record<string, string> = {
   'links.url': 'Website',
   'links.repo': 'Repository',
   'pricing.demo.available': 'Demo',
+  'electrical.current_programmable': 'Programmable current',
+  // Worked out from the links between entries (lib/relations.ts)
+  'linked.pixelsVia': 'Pixel ICs via firmware',
+  'linked.hardwareBy.controllers': 'Compatible controllers',
+  'linked.hardwareBy.adapters': 'Compatible adapters',
   diy_or_ots: 'DIY or off-the-shelf',
 };
 
@@ -252,6 +258,7 @@ const FIELD_LABELS: Record<string, string> = {
   'wiring.smallest_gauge': 'Thinnest wire (AWG)',
   'wiring.largest_gauge': 'Thickest wire (AWG)',
   'input.selector_switch': '115/230 V switch',
+  'power.ac': 'Mains powered',
   // Pixel protocols (database/protocols)
   'data.protocol_basis': 'Protocol known from',
   'timing.bitrate': 'Bit rate',

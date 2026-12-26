@@ -150,6 +150,7 @@
 
 ### 14. The filter drawer's finder matches field names only, and some names are garbled
 
+- **Fixed:** 2026-12-26, with unit and browser tests. The finder matches the values a field can be filtered on as well as its name, with the search's spellings ("wifi" finds "Wi-Fi"): the field shows which values matched, opens by itself when there are only a few, and lists them first. The four labels are now "Compatible controllers", "Compatible adapters", "Pixel ICs via firmware", and "Mains powered"; a check of all 15 categories also renamed "Pixels max total" to "Max pixels in total" and "Current programmable" to "Programmable current", and a unit test now looks for broken identifiers in every label.
 - **Severity / effort:** medium / S
 - **Seen:** on `/controllers`, Filters → typing "ethernet" gives "No matching fields"; the value lives under "Interfaces". The field list also has labels that read like broken identifiers: "HardwareBy controllers" and "HardwareBy adapters" on `/pixels`; "PixelsVia" and "Ac" on `/controllers`.
 - **Why it matters:** with 48 fields a visitor searches for the thing they want (Ethernet, RGBW), not for the column it is filed under.

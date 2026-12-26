@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { SlidersHorizontal, X } from 'lucide-react';
+import { fieldFinder } from '~/lib/field-finder';
 import type { BaseEntry } from '~/lib/types';
 import {
   getFilterDescription,
@@ -10,6 +11,10 @@ import {
 } from '~/lib/table-state';
 import { FilterEditor, formatBound } from './ColumnFilter';
 import type { TableColumn } from './table-columns';
+
+// A field found by one of its values opens by itself, unless there are more
+// of them than fit on a screen
+const MAX_OPENED = 3;
 
 interface FilterDrawerProps {
   /** Every column; only the filterable ones are listed */
@@ -57,14 +62,20 @@ export function FilterDrawer({
 
   const activeCount = columns.filter((c) => isFilterActive(filters[c.key])).length;
 
+  const filterable = useMemo(
+    () => columns.filter((c) => c.key !== 'links' && c.key !== 'name'),
+    [columns]
+  );
+  const find = useMemo(
+    () => (open ? fieldFinder(filterable, allRows) : null),
+    [open, filterable, allRows]
+  );
+  /** What the finder matches; null while nothing is typed */
+  const found = useMemo(() => (find && search.trim() ? find(search) : null), [find, search]);
+  const byValueOnly = [...(found?.values() ?? [])].filter((match) => !match.byName).length;
+
   const groups = useMemo(() => {
-    const filterable = columns.filter((c) => c.key !== 'links' && c.key !== 'name');
-    const needle = search.trim().toLowerCase();
-    const matches = (c: TableColumn) =>
-      !needle ||
-      c.label.toLowerCase().includes(needle) ||
-      c.sectionLabel.toLowerCase().includes(needle) ||
-      c.key.toLowerCase().includes(needle);
+    const matches = (c: TableColumn) => !found || found.has(c.key);
     const visible = new Set(visibleKeys);
     const out: { id: string; label: string; columns: TableColumn[] }[] = [];
     const shown = filterable.filter((c) => visible.has(c.key) && matches(c));
@@ -76,7 +87,7 @@ export function FilterDrawer({
       group.columns.push(col);
     }
     return out;
-  }, [columns, visibleKeys, search]);
+  }, [filterable, visibleKeys, found]);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -111,8 +122,8 @@ export function FilterDrawer({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Find a field to filter…"
-              aria-label="Find a field to filter"
+              placeholder="Find a field or a value…"
+              aria-label="Find a field or a value"
               className="filter-input"
             />
             {activeCount > 0 && (
@@ -130,7 +141,11 @@ export function FilterDrawer({
                 {group.columns.map((col) => {
                   const value = filters[col.key];
                   const active = isFilterActive(value);
-                  const isOpen = expanded[col.key] ?? active;
+                  const match = found?.get(col.key);
+                  const opened = !!match && !match.byName && byValueOnly <= MAX_OPENED;
+                  const isOpen = expanded[col.key] ?? (active || opened);
+                  const summary =
+                    active && value ? describeFilter(col, value) : match?.values.join(', ');
                   return (
                     <div
                       key={col.key}
@@ -143,11 +158,7 @@ export function FilterDrawer({
                         onClick={() => setExpanded((prev) => ({ ...prev, [col.key]: !isOpen }))}
                       >
                         <span className="filter-drawer-field-label">{col.label}</span>
-                        {active && value && (
-                          <span className="filter-drawer-field-value">
-                            {describeFilter(col, value)}
-                          </span>
-                        )}
+                        {summary && <span className="filter-drawer-field-value">{summary}</span>}
                         <span className="filter-drawer-chevron" aria-hidden="true">
                           {isOpen ? '−' : '+'}
                         </span>
@@ -162,6 +173,7 @@ export function FilterDrawer({
                             allRows={allRows}
                             rows={facetRows(col.key)}
                             value={value}
+                            first={match?.values}
                             onChange={(next) => onFilterChange(col.key, next)}
                           />
                           {active && (
@@ -181,7 +193,9 @@ export function FilterDrawer({
                 })}
               </section>
             ))}
-            {groups.length === 0 && <div className="filter-no-options">No matching fields</div>}
+            {groups.length === 0 && (
+              <div className="filter-no-options">No matching fields or values</div>
+            )}
           </div>
 
           <div className="drawer-footer">
