@@ -12,6 +12,7 @@ inputs:
     Bluetooth: true
     Audio: line-in
     Microphone: true
+  protocols: []
   standalone: true
 outputs:
   count: 1
@@ -38,6 +39,10 @@ price_source:
   url: https://www.superlightingled.com/dc524v-sp107e-wireless-bluetooth-spi-music-spectrum-controller-for-addressable-ws2812b-sk6812-led-strip-lights-p-1715.html
   vendor: SuperLightingLED
 sources:
+  inputs.protocols:
+    url: https://sperll.com/product/84
+    retrieved: '2026-12-25'
+    notes: 'Sperll lists it under Bluetooth Controller, apart from its Wi-Fi ones. It takes its app, an audio input, and a microphone; no network or DMX input is named'
   status:
     url: https://www.superlightingled.com/dc524v-sp107e-wireless-bluetooth-spi-music-spectrum-controller-for-addressable-ws2812b-sk6812-led-strip-lights-p-1715.html
     retrieved: '2026-11-18'
