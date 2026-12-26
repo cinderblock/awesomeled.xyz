@@ -9,7 +9,8 @@ data:
   protocol_basis: datasheet
   protocol_notes: RGB order; backup input; a 12µs gap after every pixel
   clocked: false
-  bitrate: 800kHz
+  bitrate: ~585kHz
+  pixel_size_bits: 24
   backup_line: true
 datasheet:
   url: http://addressable-led.com/UploadFile/upi/file/20170621/SK6822-LED-Chip.pdf # LED Color SK6822 spec rev 01 (2015)
@@ -50,3 +51,11 @@ sources:
     url: https://web.archive.org/web/20190221140257/http://newstar-ledstrip.com/product/20180411113844377.pdf
     retrieved: '2026-11-18'
     notes: SK6822 specification Rev. No. 01 (2015-10-10), Newstar-hosted (Wayback).
+  data.bitrate:
+    url: http://addressable-led.com/UploadFile/upi/file/20170621/SK6822-LED-Chip.pdf
+    retrieved: '2026-12-25'
+    notes: "Derived from Rev 01's timing: 0.35 + 1.36µs per bit ('TH+TL=1.7µs±600ns'). The same sheet's text says 800 Kbps, which that bit length rules out"
+  data.pixel_size_bits:
+    url: http://addressable-led.com/UploadFile/upi/file/20170621/SK6822-LED-Chip.pdf
+    retrieved: '2026-12-25'
+    notes: "Section 12, 'The data structure of 24bit': R7 to R0, G7 to G0, B7 to B0"
