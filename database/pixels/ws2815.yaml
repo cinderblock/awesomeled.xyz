@@ -35,6 +35,11 @@ datasheet:
       date: '2017-10-10'
       host: distributor
       notes: Original 2018 WS2815 datasheet (the 0.7*VDD VIH spec), Normand copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2815-a615cc30.pdf
+        sha256: a615cc30067de43a70df009ede979acc40cf0e135471aebd3d1f7a85c7c468e4
+        retrieved: '2026-12-26'
+        source: https://www.normandled.com/upload/201808/WS2815%20LED%20Datasheet.pdf
     - url: https://web.archive.org/web/20210226215913id_/http://www.newstar-ledstrip.com/product/20180125101420006.pdf
       version: V1.0
       language: en
