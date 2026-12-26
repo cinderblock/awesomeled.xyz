@@ -8,6 +8,7 @@ import {
   getPath,
   humanizeKey,
   priceText,
+  readField,
   type FieldMeta,
   type JsonSchema,
 } from '../../app/lib/fields';
@@ -269,6 +270,14 @@ describe('reading values', () => {
     expect(fieldValues(field('data.storage'), getPath(a, 'data.storage'))).toEqual(['uSD']);
     expect(fieldValues(field('notes'), a.notes)).toEqual([]);
     expect(fieldValues(field('status'), undefined)).toEqual([]);
+  });
+
+  test('an empty list of input protocols reads "None"; other empty lists read as missing', () => {
+    const none = { id: 'n', name: 'N', inputs: { protocols: [] }, vendors: [] };
+    expect(readField(none, 'inputs.protocols')).toEqual(['None']);
+    expect(readField(none, 'vendors')).toEqual([]);
+    expect(readField({ inputs: {} }, 'inputs.protocols')).toBeUndefined();
+    expect(readField(a, 'inputs.protocols')).toEqual(getPath(a, 'inputs.protocols'));
   });
 
   test('numbers normalize units and currencies', () => {

@@ -193,7 +193,10 @@ colour`). Keep facts in the field and context in the note.
   `Both` or `false` (checked and unsupported); leave the field out when
   unknown.
 - **Absent means unknown.** Write `false` only when a source says it has no
-  such thing.
+  such thing. On controllers and adapters, `inputs.protocols: []` says the same
+  of a list: a source was checked, and the hardware accepts no control protocol
+  (it plays from an SD card, or takes only its maker's own app). Pages show
+  "None", and the designer rules out pattern software that needs one.
 
 ### Prices
 

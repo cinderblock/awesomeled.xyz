@@ -441,7 +441,7 @@ export function GroupCard({
                     ? `${fmtInt(use.strings)} of ${fmtInt(controller.outputs * use.units)} outputs used`
                     : null,
                   sharedWith ? `shared with ${sharedWith.label}` : null,
-                  controller.inputProtocols.length
+                  controller.inputProtocols?.length
                     ? controller.inputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join(' / ')
                     : null,
                   controller.standalone ? 'plays standalone' : null,

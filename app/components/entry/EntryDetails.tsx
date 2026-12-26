@@ -17,7 +17,7 @@ import {
 import { ValueBadges } from '~/components/ui/FeatureBadges';
 import { LocalDate } from '~/components/ui/LocalDate';
 import { formatPriceText, parsePrice } from '~/lib/currency';
-import { fixedFieldLabel, humanizeKey } from '~/lib/fields';
+import { fixedFieldLabel, humanizeKey, statedValue } from '~/lib/fields';
 import { isPriceSource, type getPriceSource } from '~/lib/price-source';
 import { BASIS_LABELS } from '~/lib/protocols/types';
 import { escapeFilterValue, fieldNames, type InlineNameLinks } from '~/lib/relations';
@@ -188,6 +188,9 @@ function formatValue(
 ): React.ReactNode {
   const { categoryPath, filterableFields, connectorNames } = ctx;
   if (value === null || value === undefined) return <span className="data-table-null">-</span>;
+  // An empty list that records "checked, none"
+  const stated = statedValue(path, value);
+  if (stated !== value) return String(stated);
 
   // Protocols are ids in the data: show their names, each a link to its page
   if (path === 'data.protocol' && ctx.nameLinks[path]) {

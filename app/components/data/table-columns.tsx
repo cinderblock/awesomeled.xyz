@@ -16,9 +16,9 @@ import {
   fieldSortValue,
   fieldText,
   fieldValues,
-  getPath,
   isEmptyValue,
   plainText,
+  readField,
   sectionLabel,
   type FieldKind,
   type FieldMeta,
@@ -130,13 +130,13 @@ function fromCurated(categoryId: string, col: Column, field: FieldMeta | undefin
   const values = (item: BaseEntry): string[] => {
     if (pseudo) return [];
     if (override) return override(item);
-    const raw = getPath(item, key);
+    const raw = readField(item, key);
     if (labels) return labelled(raw);
     return facetField ? fieldValues(facetField, raw) : genericValues(raw);
   };
 
   const number = (item: BaseEntry): number | null => {
-    const raw = getPath(item, key);
+    const raw = readField(item, key);
     if (col.sortValue) {
       const v = col.sortValue(raw, item);
       return typeof v === 'number' ? v : null;
@@ -145,7 +145,7 @@ function fromCurated(categoryId: string, col: Column, field: FieldMeta | undefin
   };
 
   const sortKey = (item: BaseEntry): number | string | null => {
-    const raw = getPath(item, key);
+    const raw = readField(item, key);
     if (col.sortValue) return col.sortValue(raw, item);
     if (key === 'name') return String(raw ?? '').toLowerCase() || null;
     return field ? fieldSortValue(field, raw) : genericSortKey(raw);
@@ -154,7 +154,7 @@ function fromCurated(categoryId: string, col: Column, field: FieldMeta | undefin
   const text = (item: BaseEntry): string => {
     if (pseudo) return '';
     if (override) return override(item).join(', ');
-    const raw = getPath(item, key);
+    const raw = readField(item, key);
     if (labels) return labelled(raw).join(', ');
     return field ? fieldText(field, raw) : plainText(raw);
   };
@@ -177,16 +177,16 @@ function fromCurated(categoryId: string, col: Column, field: FieldMeta | undefin
     values,
     number,
     numbers:
-      field?.kind === 'price' ? (item) => fieldNumbers(field, getPath(item, key)) : undefined,
+      field?.kind === 'price' ? (item) => fieldNumbers(field, readField(item, key)) : undefined,
     sortKey,
     text,
-    hasValue: (item) => !pseudo && !isEmptyValue(getPath(item, key)),
+    hasValue: (item) => !pseudo && !isEmptyValue(readField(item, key)),
     date: (item) => {
-      const raw = getPath(item, key);
+      const raw = readField(item, key);
       return raw instanceof Date ? raw : null;
     },
     bool: (item) => {
-      const raw = getPath(item, key);
+      const raw = readField(item, key);
       return typeof raw === 'boolean' ? raw : null;
     },
   };
@@ -227,14 +227,14 @@ function fromField(field: FieldMeta): TableColumn {
     filterKind,
     filterConfig:
       field.kind === 'price' ? { type: 'numeric', unit: '$' } : filterConfigFor(filterKind),
-    values: (item) => fieldValues(field, getPath(item, key)),
-    number: (item) => fieldNumber(field, getPath(item, key)),
-    numbers: (item) => fieldNumbers(field, getPath(item, key)),
-    sortKey: (item) => fieldSortValue(field, getPath(item, key)),
-    text: (item) => fieldText(field, getPath(item, key)),
-    hasValue: (item) => !isEmptyValue(getPath(item, key)),
+    values: (item) => fieldValues(field, readField(item, key)),
+    number: (item) => fieldNumber(field, readField(item, key)),
+    numbers: (item) => fieldNumbers(field, readField(item, key)),
+    sortKey: (item) => fieldSortValue(field, readField(item, key)),
+    text: (item) => fieldText(field, readField(item, key)),
+    hasValue: (item) => !isEmptyValue(readField(item, key)),
     bool: (item) => {
-      const raw = getPath(item, key);
+      const raw = readField(item, key);
       return typeof raw === 'boolean' ? raw : null;
     },
   };

@@ -571,8 +571,13 @@ export interface ControllerOption {
   drives: string[];
   /** Ids of the protocols those names stand for (relations.ts namedProtocols) */
   driveProtocols: string[];
-  /** Normalized control-protocol tokens it accepts (artnet, sacn, …) */
-  inputProtocols: string[];
+  /**
+   * Normalized control-protocol tokens it accepts (artnet, sacn, …). Empty:
+   * checked, it accepts none. Null: not recorded, so it may accept any.
+   */
+  inputProtocols: string[] | null;
+  /** Pattern-source ids its maker says work with it (software.works_with) */
+  worksWithIds: string[];
   /** Physical inputs for display ("Ethernet", "Wi-Fi") */
   inputs: string[];
   /** Can play patterns without a live source */
@@ -678,13 +683,17 @@ export function buildControllerOption(
   else if (rawClocked === true || rawClocked === 'always') clockedSupport = 'clocked';
   else if (rawClocked === 'selectable' || rawClocked === 'both') clockedSupport = 'both';
 
-  const inputProtocols = [
+  const inputTokens = [
     ...new Set(
       strings(inputs.protocols)
         .map(protocolToken)
         .filter((t): t is string => t != null)
     ),
   ];
+  // `protocols: []` says none; a list with only names we have no token for
+  // (or no list at all) says nothing we can judge a pattern source by
+  const acceptsNone = Array.isArray(inputs.protocols) && inputs.protocols.length === 0;
+  const inputProtocols = inputTokens.length > 0 || acceptsNone ? inputTokens : null;
 
   let outputConnector: OutputConnector | null = null;
   const connector = outputs.connector;
@@ -742,6 +751,7 @@ export function buildControllerOption(
     drives: outgoingIds(graph, ref, 'drives', PIXEL_ID),
     driveProtocols: [],
     inputProtocols,
+    worksWithIds: outgoingIds(graph, ref, 'works-with', SOURCE_ID),
     inputs: Object.entries(dict(inputs.physical))
       .filter(([, v]) => v !== false && v != null)
       .map(([k]) => k),
@@ -866,7 +876,8 @@ export function buildBoardOption(entry: BaseEntry): ControllerOption | null {
     listedProtocols: [],
     drives: [],
     driveProtocols: [],
-    inputProtocols: [],
+    inputProtocols: null,
+    worksWithIds: [],
     inputs: [],
     standalone: false,
     differential: false,

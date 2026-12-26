@@ -664,6 +664,41 @@ describe('pattern sources', () => {
     expect(find(result.issues, 'source-unverified')?.severity).toBe('info');
   });
 
+  test('a controller that accepts no protocol rules out software that needs one', () => {
+    const closed: ControllerOption = {
+      ...controller('big16'),
+      name: 'Closed',
+      inputProtocols: [],
+      firmwareIds: [],
+      firmware: [],
+      standalone: false,
+    };
+    const result = evaluateSource(source('seq'), [closed]);
+    expect(result.ok).toBe(false);
+    expect(result.links).toEqual(['none']);
+    const issue = find(result.issues, 'source-protocol');
+    expect(issue?.message).toContain('accepts no control protocol');
+    expect(issue?.fix).toBeUndefined();
+    const player = evaluateSource(source('seq'), [{ ...closed, standalone: true }]);
+    expect(find(player.issues, 'source-protocol')?.fix).toContain('standalone');
+  });
+
+  test('software the controller maker names reaches it without a shared protocol', () => {
+    const named = (inputProtocols: string[] | null): ControllerOption => ({
+      ...controller('async4'),
+      inputProtocols,
+      worksWithIds: ['ddponly'],
+    });
+    for (const accepted of [[], ['sacn'], null]) {
+      const result = evaluateSource(source('ddponly'), [named(accepted)]);
+      expect(result.ok).toBe(true);
+      expect(result.links).toEqual(['works-with']);
+      expect(result.issues).toEqual([]);
+    }
+    // A protocol in common says more
+    expect(evaluateSource(source('ddponly'), [named(['ddp'])]).links).toEqual(['protocol']);
+  });
+
   test('unmaintained software is flagged', () => {
     const result = evaluateSource(source('player'), [controller('big16')]);
     expect(find(result.issues, 'retired')?.severity).toBe('warning');

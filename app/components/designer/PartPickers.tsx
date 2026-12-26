@@ -420,7 +420,7 @@ interface SourcePickerProps {
   onSelect: (id: string) => void;
 }
 
-const LINK_RANK = { onboard: 0, protocol: 1, unverified: 2, none: 3 } as const;
+const LINK_RANK = { onboard: 0, protocol: 1, 'works-with': 1, unverified: 2, none: 3 } as const;
 
 export function SourcePicker({ sources, controllers, selected, onSelect }: SourcePickerProps) {
   const [query, setQuery] = useState('');
@@ -453,7 +453,7 @@ export function SourcePicker({ sources, controllers, selected, onSelect }: Sourc
   const allStandalone = controllers.length > 0 && controllers.every((c) => c.standalone);
   // Controllers whose accepted protocols the database doesn't record
   const unverified = controllers.filter(
-    (c) => c.inputProtocols.length === 0 && fits.some((r) => r.fit.links.includes('unverified'))
+    (c) => c.inputProtocols == null && fits.some((r) => r.fit.links.includes('unverified'))
   );
 
   const row = ({ source: s, fit }: (typeof rows)[number], selectable: boolean) => {
@@ -485,6 +485,11 @@ export function SourcePicker({ sources, controllers, selected, onSelect }: Sourc
               {!onboard && fit.shared.length > 0 && (
                 <span className="designer-badge designer-badge--good">
                   via {fit.shared.map((p) => PROTOCOL_LABELS[p] ?? p).join(' / ')}
+                </span>
+              )}
+              {fit.links.includes('works-with') && (
+                <span className="designer-badge designer-badge--good">
+                  works with the controller
                 </span>
               )}
               {fit.ok && fit.links.includes('unverified') && (
@@ -524,9 +529,11 @@ export function SourcePicker({ sources, controllers, selected, onSelect }: Sourc
           : `Software that reaches ${controllers
               .map(
                 (c) =>
-                  `${c.name}${c.inputProtocols.length ? ` (${c.inputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join('/')})` : ''}`
+                  `${c.name}${c.inputProtocols?.length ? ` (${c.inputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join('/')})` : ''}`
               )
-              .join(', ')}: over a shared network protocol, or running on the controller itself.`}
+              .join(
+                ', '
+              )}: over a shared network protocol, listed by the controller’s maker, or running on the controller itself.`}
       </p>
       {unverified.length > 0 && (
         <p className="designer-picker-hint">

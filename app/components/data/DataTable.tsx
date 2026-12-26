@@ -14,7 +14,7 @@ import {
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Badge, getBadgeForValue, TextPill } from '~/components/ui/FeatureBadges';
-import { getPath, type FieldMeta } from '~/lib/fields';
+import { readField, type FieldMeta } from '~/lib/fields';
 import { WithMeasuredMark } from '~/components/data/Measured';
 import { COMPARE_MAX, entryRef, toggleCompare, useCompareItems } from '~/lib/compare';
 import { firstImageFile, imageUrl, thumbSources } from '~/lib/images';
@@ -965,7 +965,7 @@ function TableCell({
   categoryPath: string;
   thumbCategory?: string;
 }) {
-  const value = getPath(item, column.key);
+  const value = readField(item, column.key);
   const isName = column.key === 'name';
   // In the card layout empty cells are dropped; the links cell always stays
   const empty = column.key !== 'links' && !isName && !column.hasValue(item);

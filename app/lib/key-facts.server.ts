@@ -35,8 +35,8 @@ export function keyFacts(entry: BaseEntry, columns: TableColumn[], count = 3): s
   for (const col of columns) {
     if (facts.length >= count) break;
     const text = col.text(entry);
-    // "No" and zero counts are not what tells two entries apart
-    if (!text || text.length > KEY_FACT_MAX_LENGTH || text === 'No' || text === '0') continue;
+    // "No", "None" and zero counts are not what tells two entries apart
+    if (!text || text.length > KEY_FACT_MAX_LENGTH || ['No', 'None', '0'].includes(text)) continue;
     const numeric = col.field && ['number', 'year', 'boolean'].includes(col.field.kind);
     facts.push(numeric ? `${col.label} ${text === 'Yes' ? '' : text}`.trim() : text);
   }

@@ -435,7 +435,7 @@ interface PathStats {
 function collectStats(entries: BaseEntry[], leafPaths: Set<string>): Map<string, PathStats> {
   const stats = new Map<string, PathStats>();
   const record = (path: string, value: unknown) => {
-    if (isEmptyValue(value)) return;
+    if (isEmptyValue(statedValue(path, value))) return;
     let s = stats.get(path);
     if (!s) stats.set(path, (s = { filled: 0, values: [] }));
     s.filled++;
@@ -714,6 +714,23 @@ export function getPath(item: unknown, key: string): unknown {
     value = (value as Record<string, unknown>)[part];
   }
   return value;
+}
+
+// Lists whose explicit empty form is a finding, not a gap: `inputs.protocols: []`
+// says a source was checked and the hardware takes none of them
+const NONE_FIELDS = new Set(['inputs.protocols']);
+
+/**
+ * A field's value as the site reads it: a list recorded as empty, in a field
+ * where that means "checked, none", reads "None". Any other value is itself.
+ */
+export function statedValue(path: string, value: unknown): unknown {
+  return Array.isArray(value) && value.length === 0 && NONE_FIELDS.has(path) ? ['None'] : value;
+}
+
+/** `getPath`, read as the site shows it (see `statedValue`). */
+export function readField(item: unknown, key: string): unknown {
+  return statedValue(key, getPath(item, key));
 }
 
 export function isEmptyValue(v: unknown): boolean {

@@ -54,7 +54,7 @@
           "type": "array",
           "uniqueItems": true,
           "items": { "$ref": "common.json#/definitions/control_protocol" },
-          "description": "Control protocols accepted (Art-Net, sACN, DMX512, ...)"
+          "description": "Control protocols accepted (Art-Net, sACN, DMX512, ...). An explicit empty list records that a source was checked and it accepts none; leave the field out when unknown"
         }
       }
     },

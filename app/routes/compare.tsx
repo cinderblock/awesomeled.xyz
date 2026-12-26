@@ -31,7 +31,7 @@ import {
 } from '~/lib/compare';
 import { copyText } from '~/lib/download';
 import { matrixToMarkdown } from '~/lib/export';
-import { entityName, getPath, isPlainObject, keyDetails, SECTION_ORDER } from '~/lib/fields';
+import { entityName, isPlainObject, keyDetails, readField, SECTION_ORDER } from '~/lib/fields';
 import { firstImageFile, imageUrl } from '~/lib/images';
 import { pageMeta } from '~/lib/meta';
 import { openSearch } from '~/lib/search-client';
@@ -80,7 +80,7 @@ const SKIPPED_KEYS = new Set(['links', 'name', 'creator']);
 /** The versions a price column lists for an entry, if it lists any */
 function versionsOf(column: TableColumn | undefined, entry: BaseEntry | undefined) {
   if (!column || !entry || column.field?.kind !== 'price') return null;
-  return priceOptions(getPath(entry, column.key));
+  return priceOptions(readField(entry, column.key));
 }
 
 /** A cell as plain text: there is room here for every version of a price */
@@ -93,7 +93,7 @@ function cellText(column: TableColumn | undefined, entry: BaseEntry | undefined)
 /** What a field says about an entry, as a list whose order means nothing */
 function statements(column: TableColumn | undefined, entry: BaseEntry | undefined): string[] {
   if (!column || !entry) return [];
-  const raw = getPath(entry, column.key);
+  const raw = readField(entry, column.key);
   if (column.field?.kind === 'keys' && isPlainObject(raw)) {
     return keyDetails(raw).map(({ key, detail }) => `${key}: ${detail ?? ''}`);
   }
@@ -528,7 +528,7 @@ function CompareCell({ slot, columnKey }: { slot: Slot; columnKey: string }) {
   if (!slot.entry || !column || !column.hasValue(slot.entry)) {
     return <span className="data-table-null">-</span>;
   }
-  const value = getPath(slot.entry, columnKey);
+  const value = readField(slot.entry, columnKey);
   const versions = versionsOf(column, slot.entry);
   if (versions) {
     return (

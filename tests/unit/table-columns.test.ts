@@ -6,6 +6,21 @@ import type { BaseEntry } from '../../app/lib/types';
 const row = (kind?: unknown) =>
   ({ id: 'x', name: 'X', ...(kind === undefined ? {} : { kind }) }) as BaseEntry;
 
+describe('a list recorded as empty', () => {
+  const protocols = buildTableColumns('controllers', []).find((c) => c.key === 'inputs.protocols')!;
+  const controller = (inputs: object) => ({ ...row(), inputs }) as BaseEntry;
+
+  test('input protocols: checked and none is a value, unknown is not', () => {
+    const none = controller({ protocols: [] });
+    expect(protocols.hasValue(none)).toBe(true);
+    expect(protocols.values(none)).toEqual(['None']);
+    expect(protocols.text(none)).toBe('None');
+    expect(matchesFilter(protocols, none, { selected: ['None'], exclude: false })).toBe(true);
+    expect(protocols.hasValue(controller({}))).toBe(false);
+    expect(protocols.text(controller({}))).toBe('');
+  });
+});
+
 describe('labelled enum columns', () => {
   // pattern-driver.json `kind`: one value, or a list
   const kind = buildTableColumns('pattern-drivers', []).find((c) => c.key === 'kind')!;

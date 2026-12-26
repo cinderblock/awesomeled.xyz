@@ -68,7 +68,7 @@ function OptionRow({
   const meta = [
     c.outputs != null ? `${fmtInt(c.outputs)} output${c.outputs === 1 ? '' : 's'}` : 'outputs?',
     c.maxPerOutput != null ? `${fmtInt(c.maxPerOutput)} px/output` : null,
-    c.inputProtocols.length
+    c.inputProtocols?.length
       ? c.inputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join('/')
       : c.inputs.length
         ? c.inputs.join(', ')

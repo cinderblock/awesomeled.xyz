@@ -677,6 +677,8 @@ export type SourceLink =
   | 'onboard'
   /** Reaches it over a shared control protocol */
   | 'protocol'
+  /** The controller's maker names it: they connect some other way (an app, a file, a private bus) */
+  | 'works-with'
   /** The controller's inputs aren't recorded */
   | 'unverified'
   | 'none';
@@ -712,7 +714,18 @@ export function evaluateSource(source: SourceOption, controllers: ControllerOpti
       links.push('onboard');
       continue;
     }
-    if (controller.inputProtocols.length === 0) {
+    const accepted = controller.inputProtocols;
+    const common = source.outputProtocols.filter((p) => accepted?.includes(p));
+    if (common.length > 0) {
+      links.push('protocol');
+      shared = shared == null ? common : shared.filter((p) => common.includes(p));
+      continue;
+    }
+    if (controller.worksWithIds.includes(source.id)) {
+      links.push('works-with');
+      continue;
+    }
+    if (accepted == null) {
       links.push('unverified');
       issues.push({
         severity: 'info',
@@ -728,22 +741,22 @@ export function evaluateSource(source: SourceOption, controllers: ControllerOpti
       });
       continue;
     }
-    const common = source.outputProtocols.filter((p) => controller.inputProtocols.includes(p));
-    if (common.length === 0) {
-      links.push('none');
-      issues.push({
-        severity: 'error',
-        code: 'source-protocol',
-        slot: 'source',
-        message: `${source.name} can't reach ${controller.name}: it sends ${
-          source.outputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join(', ') ||
-          'no network protocol'
-        }; the controller accepts ${controller.inputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join(', ')}.`,
-      });
-      continue;
-    }
-    links.push('protocol');
-    shared = shared == null ? common : shared.filter((p) => common.includes(p));
+    links.push('none');
+    issues.push({
+      severity: 'error',
+      code: 'source-protocol',
+      slot: 'source',
+      message:
+        accepted.length === 0
+          ? `${source.name} can't reach ${controller.name}: the controller accepts no control protocol.`
+          : `${source.name} can't reach ${controller.name}: it sends ${
+              source.outputProtocols.map((p) => PROTOCOL_LABELS[p] ?? p).join(', ') ||
+              'no network protocol'
+            }; the controller accepts ${accepted.map((p) => PROTOCOL_LABELS[p] ?? p).join(', ')}.`,
+      ...(accepted.length === 0 && controller.standalone
+        ? { fix: 'Choose standalone playback: it plays patterns on its own.' }
+        : {}),
+    });
   }
 
   if (isRetired(source.status)) {

@@ -12,6 +12,7 @@ import {
   fieldValues,
   getPath,
   isEmptyValue,
+  readField,
   SECTION_ORDER,
   type FieldKind,
   type FieldMeta,
@@ -172,7 +173,7 @@ function categoryReference(category: Category): CategoryReference {
   let sample: BaseEntry | null = null;
   let most = -1;
   for (const entry of entries) {
-    const filled = fields.filter((f) => !isEmptyValue(getPath(entry, f.key))).length;
+    const filled = fields.filter((f) => !isEmptyValue(readField(entry, f.key))).length;
     if (filled > most) {
       most = filled;
       sample = entry;

@@ -215,6 +215,16 @@ describe('controller options', () => {
     expect(must(index.controllers, 'raw1').inputProtocols).toEqual(['dmx']);
   });
 
+  test('no recorded input protocols is unknown; an empty list is none', () => {
+    const inputs = (protocols?: string[]) =>
+      buildControllerOption(entry('x', { inputs: { protocols } })).inputProtocols;
+    expect(inputs()).toBeNull();
+    expect(inputs([])).toEqual([]);
+    // Names we have no token for don't make it a controller that takes none
+    expect(inputs(['Smoke signals'])).toBeNull();
+    expect(must(index.controllers, 'mb-esp').inputProtocols).toBeNull();
+  });
+
   test('physical inputs skip the ones marked false', () => {
     expect(must(index.controllers, 'big16').inputs).toEqual(['Ethernet', 'Wi-Fi']);
   });
