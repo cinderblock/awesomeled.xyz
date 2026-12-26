@@ -40,6 +40,11 @@ datasheet:
       date: '2020-09-01'
       host: manufacturer
       notes: Chinese edition of the same specification
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8822-790e3bae.pdf
+        sha256: 790e3bae640e644e63b36fd067058c5d51c5ff29c21671155801b83fe5611744
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8822.pdf
     - url: https://www.led-color.com/upload/202210/LC8822-2020-6%20EN.pdf
       version: A/20
       language: en
@@ -52,28 +57,53 @@ datasheet:
       date: '2020-09-01'
       host: manufacturer
       notes: Chinese edition of the LC8822-2020-6 specification
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8822-711183ee.pdf
+        sha256: 711183ee4bd82f7a39aed9b9f7f04592e7ce2b3672bf64d0f5596484b36b283c
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8822-2020-6.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20210520/LC8822-3535%20EN.pdf
       version: A/20
       language: en
       date: '2020-09-01'
       host: manufacturer
       notes: The LC8822-3535 specification (3535 package)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8822-f7163e82.pdf
+        sha256: f7163e82dd541da7def37767e8a745e21bb7b5dee80a6e26fb646223ff9f9324
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20210520/LC8822-3535%20EN.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20240312/LC8822-3535.pdf
       version: A00
       language: zh-CN
       date: '2022-11-20'
       host: manufacturer
       notes: Newer Chinese LC8822-3535 specification (LC8822-3535RGB-SPC-0002-A00)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8822-88772e49.pdf
+        sha256: 88772e4965ba5c4f403d01cc88d6022e018a89e8b44fc900bb26821a0bbcb4d5
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20240312/LC8822-3535.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20201013/LC8822%20LED.pdf
       version: Rev 02
       language: en
       date: '2018-07-09'
       host: manufacturer
       notes: "Older 'LC8822 LED Series' specification; has the grayscale and brightness tables and the application circuit"
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8822-13df5241.pdf
+        sha256: 13df524196bcf56135c19e709d5df86075389117fc739a46aeb7b3505b6cbf6f
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20201013/LC8822%20LED.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20191016/LC8822%202020.pdf
       language: en
       host: manufacturer
       notes: Older LC8822-2020 sheet in a different layout (bins, switching characteristics)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8822-3457764a.pdf
+        sha256: 3457764a75ff3454cf59b416f30e6141d1772b5ea09efa661e5b5efcd0f8e96b
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20191016/LC8822%202020.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

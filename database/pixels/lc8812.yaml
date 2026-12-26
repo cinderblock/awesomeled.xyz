@@ -41,6 +41,11 @@ datasheet:
       date: '2020-09-01'
       host: manufacturer
       notes: Chinese edition of the A/20 (2020-9-1) specification
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8812-312c7e07.pdf
+        sha256: 312c7e07c20a15695e53a98b09c4111726f9b57303736f197515d02d9a9dfab2
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V
