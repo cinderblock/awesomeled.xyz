@@ -1,15 +1,19 @@
 name: LC8823
 status: active
+creator: Shenzhen LED Color
 color:
+  order: BGR
   channel_bits: 8
   brightness_control:
     bits: 5
     scope: global
-  pwm_frequency: 27kHz
+  pwm_frequency: 2.7kHz
+  pwm_frequency_notes: The product page says 27 kHz
 data:
   protocol: apa102
   protocol_basis: datasheet
   clocked: true
+  pixel_size_bits: 32
   backup_line: false
 datasheet:
   url: http://addressable-led.com/UploadFile/upi/file/20190724/LC8823-LED.pdf
@@ -25,6 +29,7 @@ electrical:
   led_voltage: 3-7.5V
   supply_voltage: 5V
   channel_current: 17mA
+  quiescent_current: 1mA
 images:
   - file: lc8823.webp
     source: https://addressable-led.com/Products/Fast-LED-Chip-LC8823.html
@@ -44,3 +49,18 @@ sources:
     url: http://addressable-led.com/UploadFile/upi/file/20190724/LC8823-LED.pdf
     retrieved: '2026-11-18'
     notes: Shenzhen LED Color LC8823 specification, revision 02 (Andy Zhu, 2018-07-09), linked from https://www.addressable-led.com/Products/Fast-LED-Chip-LC8823.html.
+  creator:
+    url: http://addressable-led.com/UploadFile/upi/file/20190724/LC8823-LED.pdf
+    retrieved: '2026-12-25'
+    notes: "Every page is headed 'Shenzhen LED Color Opto Electronic Co.,ltd'"
+  color.order:
+    url: http://addressable-led.com/UploadFile/upi/file/20190724/LC8823-LED.pdf
+    retrieved: '2026-12-25'
+    notes: 'p4: the LED frame is drawn 111, Global, BLUE, GREEN, RED'
+  color.pwm_frequency:
+    - url: http://addressable-led.com/UploadFile/upi/file/20190724/LC8823-LED.pdf
+      retrieved: '2026-12-25'
+      notes: "p4: 'The frequency of PWM' FPWM 2.7 KHZ typical. p2: 'The maximum frequency of 27KHZ serial data input', too slow to be a clock rate"
+    - url: https://www.addressable-led.com/Products/Fast-LED-Chip-LC8823.html
+      retrieved: '2026-12-25'
+      notes: 'The product page says 27kHz'
