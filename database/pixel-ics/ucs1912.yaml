@@ -23,6 +23,11 @@ datasheet:
   version: V2.3
   language: zh-CN
   date: '2012-09-11'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs1912-b0382987.pdf
+    sha256: b038298734fb8292fb6ef0aa8eeb1d4626a3e940066799e7c9097c8dab23a9f3
+    retrieved: '2026-12-26'
+    source: https://datasheet4u.com/pdf/753096/UCS1912B.pdf
   editions:
     - url: https://datasheet4u.com/pdf/753097/UCS1912.pdf
       language: zh-CN

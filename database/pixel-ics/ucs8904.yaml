@@ -19,6 +19,11 @@ datasheet:
   url: https://datasheet4u.com/pdf/1513136/UCS8904B.pdf # UCS8904B (Chinese); datasheet4u mirror, maker (szucs.cn) hosts no PDFs. This copy leaves out the function description
   version: V1.1
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs8904-4684f31d.pdf
+    sha256: 4684f31d890f3210931046dcde60ead6fbfff1b0aede52227d5187daf4d0d213
+    retrieved: '2026-12-26'
+    source: https://datasheet4u.com/pdf/1513136/UCS8904B.pdf
   editions:
     - url: https://media.ledyi.com/ucs8904b-datasheet_dbf76048a2ea95153b1887b7e3dab392f87445ad47ff9560bcd01cb8d66a062f.pdf
       version: V2.0

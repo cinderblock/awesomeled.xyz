@@ -18,6 +18,11 @@ data:
 datasheet:
   url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf # Greeled 'GE1603R Mini IC'; Wayback copy, greeled.net now redirects to a parking page
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ge1603-84a4df4b.pdf
+    sha256: 84a4df4bdf7c7a6fabb0a27db53ca7fda05b04e96cfeb38ffb0fd1701c5b23f9
+    retrieved: '2026-12-26'
+    source: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
 electrical:
   output_voltage: 28V
   supply_voltage: 5V

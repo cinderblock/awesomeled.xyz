@@ -20,6 +20,11 @@ datasheet:
   url: https://datasheet.lcsc.com/datasheet/pdf/b3457266985477c4a79c75dd89d81ec9.pdf # Titan Micro TM1829B V1.0 (Chinese), LCSC's direct file for C52109855
   version: V1.0
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1829b-99e32a10.pdf
+    sha256: 99e32a10b0176e1180b398678efded5fab90720a12256e52584b81ab7c6453ab
+    retrieved: '2026-12-26'
+    source: https://datasheet.lcsc.com/datasheet/pdf/b3457266985477c4a79c75dd89d81ec9.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: Recommended maximum on the OUT ports; the feature list and the absolute maximum say 32V
