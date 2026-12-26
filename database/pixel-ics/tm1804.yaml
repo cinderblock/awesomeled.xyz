@@ -13,6 +13,7 @@ data:
   clocked: false
   channels: 3
   bitrate: 800kHz
+  bitrate_notes: Or 400kHz, chosen with the SET pin
   pixel_size_bits: 24
   backup_line: false
 datasheet:
@@ -89,3 +90,10 @@ sources:
     url: https://www.lcsc.com/datasheet/C20622206.pdf
     retrieved: '2026-11-18'
     notes: 'Titan Micro TM1804 datasheet V1.9 (LCSC C20622206), 功能特点 + 高速模式时间 table: one-wire RZ, 24-bit RGB MSB first'
+  data.bitrate:
+    - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1804_V1.9.pdf
+      retrieved: '2026-12-25'
+      notes: "V1.9 p3, switching characteristics: '低速模式 Fc1' 400 KHz, '高速模式 Fc2' 800 KHz"
+    - url: https://www.titanmec.com/upload/twdz_cn/20250602/20250602112122574.pdf
+      retrieved: '2026-12-25'
+      notes: "Titan's current V2.3 p1: '数据发送速度可为 400Kbps或 800Kbps两种模式' (the file is served only with a titanmec.com Referer)"
