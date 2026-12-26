@@ -313,6 +313,7 @@
 
 ### 37. Copy: a few inconsistent names
 
+- **Fixed:** 2026-12-26. The system overview says "Art-Net" and "Wi-Fi"; README and CONTRIBUTING name Bun only and leave the dev address to the server, which prints it; README says "Cloudflare". About's two were already right. Adding Contribute to the header is left out: it changes the navigation, so it is Cameron's call.
 - **Severity / effort:** low / S
 - **Seen:** `/system-overview` says "E1.31 / Artnet" and "WiFi" where the rest of the site says "Art-Net" and "Wi-Fi". About says "Google Sheets's" and "memory-less" (README: "Memoryless"). README says "CloudFlare", says Node 18 and npm work (CLAUDE.md says Bun only), and gives `http://localhost:5173` as the dev address. Contribute and the system overview are linked only from the footer.
 - **Fix:** one pass over these strings; add Contribute to the header.

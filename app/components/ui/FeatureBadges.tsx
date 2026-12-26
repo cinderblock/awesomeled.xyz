@@ -112,8 +112,8 @@ const BADGES: Record<string, BadgeConfig> = {
   },
   bluetooth: { icon: Bluetooth, label: 'Bluetooth', color: C.net, match: ['ble'] },
   // Note: "2.4 GHz" deliberately has no badge — in this database it only ever
-  // appears as a WiFi band qualifier (`Wi-Fi: 2.4GHz`), so a separate pill just
-  // doubles up the WiFi pill. Reintroduce only if a non-WiFi 2.4 GHz radio
+  // appears as a Wi-Fi band qualifier (`Wi-Fi: 2.4GHz`), so a separate pill just
+  // doubles up the Wi-Fi pill. Reintroduce only if a non-Wi-Fi 2.4 GHz radio
   // (nRF24, ESP-NOW, proprietary wireless DMX) shows up as its own field.
   lora: { icon: Radio, label: 'LoRa', color: C.rf },
   zigbee: { icon: Radio, label: 'Zigbee', color: C.rf },

@@ -83,12 +83,7 @@ Use the Oxford comma.
 
 ### Requirements
 
-One of the following tools is required to run the development server and build the project:
-
-| Tool    | Version       | Note      |
-| ------- | ------------- | --------- |
-| Bun     | 1.x           | Preferred |
-| Node.js | 18.x or later | with Npm  |
+[Bun](https://bun.sh/) 1.x installs the dependencies, runs the development server, and builds the site.
 
 ### Getting Started
 
@@ -96,19 +91,15 @@ Install dependencies:
 
 ```bash
 bun install
-# or
-npm install
 ```
 
 Start the development server:
 
 ```bash
-bun dev
-# or
-npm run dev
+bun run dev
 ```
 
-The app will print the local URL to the console, usually `http://localhost:5173`.
+The server prints its address when it is ready. To choose the port, add it: `bun run dev --port 8090`.
 
 ### Review Tool
 
@@ -211,11 +202,11 @@ To improve data integrity and allow for community contributions, the data was co
 
 ## Deployments
 
-CloudFlare Pages is used for hosting and continuous deployment.
+Cloudflare Pages is used for hosting and continuous deployment.
 It builds from git itself; its build settings live in the Cloudflare dashboard, not in this repo.
 
 All branches are deployed automatically, to their own subdomains.
-See CloudFlare Pages' [documentation](https://developers.cloudflare.com/pages/configuration/preview-deployments/) for more information about preview deployments.
+See Cloudflare Pages' [documentation](https://developers.cloudflare.com/pages/configuration/preview-deployments/) for more information about preview deployments.
 
 The GitHub Pages deploy in [`deploy.yml`](.github/workflows/deploy.yml) is only a backup copy, at <https://cinderblock.github.io/awesomeled.xyz/>.
 It lives in a folder there, so its build differs: `SITE_BASE=/awesomeled.xyz/ bun run build`, then `bun run test:backup` with the same variable.

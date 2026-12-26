@@ -320,10 +320,10 @@ export function LEDSystemDiagram({ counts, simpleMode = false }: LEDSystemDiagra
           Network
         </text>
         <text className="diagram-network-protocols" x={NETWORK_NODE.x} y={NETWORK_NODE.y + 4}>
-          E1.31 / Artnet
+          E1.31 / Art-Net
         </text>
         <text className="diagram-network-protocols" x={NETWORK_NODE.x} y={NETWORK_NODE.y + 18}>
-          WiFi / USB / DMX
+          Wi-Fi / USB / DMX
         </text>
       </g>
 

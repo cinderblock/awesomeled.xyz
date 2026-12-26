@@ -663,7 +663,7 @@ bun run lint
 ### Testing Your Changes
 
 1. **Start the dev server**: `bun run dev`
-2. **Navigate to your new entry**: `http://localhost:5173/category/entry-id`
+2. **Navigate to your new entry**: `/category/entry-id` at the address the server printed
 3. **Check the category page**: Verify it appears in the table
 4. **Test search**: Ensure searchable fields work
 5. **Run the test suite**: `bun run test:unit` and `bun run test:e2e`
@@ -680,7 +680,7 @@ bun run lint
    Add ESP32-S3 Controller to database
 
    - Added new controller entry with full specifications
-   - Includes WiFi and Ethernet interfaces
+   - Includes Wi-Fi and Ethernet interfaces
    - WLED compatible
    ```
 
