@@ -7,6 +7,7 @@ inputs:
   physical:
     buttons: 4
     Serial: A/B cascade sync in
+  protocols: []
   standalone: true # plays effects from SD card
 outputs:
   count: 1
@@ -70,6 +71,10 @@ software:
   works_with:
     - LEDEdit
 sources:
+  inputs.protocols:
+    url: https://www.nikom.biz/pdf/A404013.pdf
+    retrieved: '2026-12-25'
+    notes: "2012 T-1000S manual: 'Off-line(SD Card) control, play back content stored in the SD card'"
   status:
     url: https://www.superlightingled.com/dc524vmax-2048-pixelsoriginal-t1000s-series-programmable-pixel-module-full-color-controller-with-sd-card-for-programmable-ic-led-lighting-p-378.html
     retrieved: '2026-11-18'
