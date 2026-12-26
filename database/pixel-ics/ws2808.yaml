@@ -32,9 +32,12 @@ datasheet:
       date: '2026-07-16'
       host: manufacturer
       notes: "WorldSemi's Chinese V1.2 (2026-07-16, new logo and added application circuit; scanned, no text layer). Lists SOP8 and SOT23-8 packages, where V1.0/V1.1 say SOP8 and FSOP8"
-    - url: https://www.lcsc.com/datasheet/C22371539.pdf
+    - url: https://datasheet.lcsc.com/datasheet/pdf/9bdb899d7b2bb4530abe13559ef03ef5.pdf
+      version: V1.0
+      language: zh-CN
+      date: '2022-10-28'
       host: distributor
-      notes: LCSC copy of the Chinese V1.0 (2022-10-28)
+      notes: LCSC C22371539
     - url: https://atta.szlcsc.com/upload/public/pdf/source/20251204/DA4CE1D18ACFD372B14BFCC64B6F5187.pdf
       version: V1.2
       language: zh-CN

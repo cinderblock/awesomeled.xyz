@@ -36,6 +36,11 @@ datasheet:
         - url: https://www.world-semi.com/web/userfiles/productfile/WS2816B_2020_EN_V1.0.pdf
           host: manufacturer
           notes: WorldSemi's own file
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2816B_2020_EN_V1.0.pdf
+    checked: '2026-12-25'
+    notes: redirects to WorldSemi's product list
+    archive: https://web.archive.org/web/20260213043950/http://www.world-semi.com/web/userfiles/productfile/WS2816B_2020_EN_V1.0.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

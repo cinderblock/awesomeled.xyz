@@ -28,7 +28,7 @@ datasheet:
       host: community
       notes: Same LEDYi copy, older upload path
   editions:
-    - url: https://www.lcsc.com/datasheet/C5352786.pdf
+    - url: https://datasheet.lcsc.com/datasheet/pdf/179deb9c690eea27fc1738f19b0be997.pdf
       version: V1.3
       language: zh-CN
       host: distributor

@@ -46,9 +46,12 @@ datasheet:
       date: '2015-07-08'
       host: distributor
       notes: Opsco SK6812WWA rev 01 (2015-07), Adafruit copy
-    - url: https://www.lcsc.com/datasheet/C7423112.pdf
+    - url: https://datasheet.lcsc.com/datasheet/pdf/da311bc40b0f49c953cd4fed47b27c8e.pdf
+      version: Rev A/0
+      language: zh-CN
+      date: '2021-09-09'
       host: distributor
-      notes: SKC6812WWA rev A/0 (2021-09-09), Chinese
+      notes: SKC6812WWA; LCSC C7423112
 electrical:
   led_voltage: 5V
   led_voltage_notes: The 26V in rev 01 is what the outputs withstand (VDS max); the built-in LEDs share the 5V supply

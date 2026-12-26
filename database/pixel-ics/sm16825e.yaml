@@ -31,9 +31,11 @@ datasheet:
     retrieved: '2026-12-23'
     source: https://www.chinaasic.com/websiteManage/product/202504011628422564.pdf
   editions:
-    - url: https://www.lcsc.com/datasheet/C54300420.pdf
+    - url: https://datasheet.lcsc.com/datasheet/pdf/3937ab1e86ae3ecc359f507ec3bf4987.pdf
+      version: IBSSZIV1.1
+      language: en
       host: distributor
-      notes: Full 13-page Sunmoon SM16825E datasheet, English IBSSZIV1.1 (ratings, timing, frame format, gain table); LCSC C54300420, opens in LCSC's viewer
+      notes: Full 13-page datasheet (ratings, timing, frame format, gain table); LCSC C54300420
     - url: https://www.chinaasic.com/websiteManage/product/202504011628332564.pdf
       version: IBSSZIV1.1
       language: zh-CN

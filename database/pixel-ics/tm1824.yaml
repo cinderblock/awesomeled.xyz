@@ -25,7 +25,7 @@ datasheet:
     retrieved: '2026-12-23'
     source: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1824_V1.1.pdf
   editions:
-    - url: https://www.lcsc.com/datasheet/C19192204.pdf
+    - url: https://datasheet.lcsc.com/datasheet/pdf/79f55d5adf81dcd2255a2f21219065a3.pdf
       version: V1.2
       language: zh-CN
       host: distributor
