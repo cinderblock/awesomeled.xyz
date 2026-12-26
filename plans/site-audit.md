@@ -299,6 +299,7 @@
 
 ### 35. Unknown filter fields show up as a chip
 
+- **Fixed:** 2026-12-26, with unit and browser tests. Filters and sorts on fields the table doesn't have are dropped; the rest of the link still applies.
 - **Severity / effort:** low / S
 - **Seen:** `/controllers?f=nope:zzz&sort=bogus` shows a chip reading "nope:" and "Clear filters" over all 134 rows.
 - **Fix:** drop unknown fields when parsing the URL.

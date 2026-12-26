@@ -148,6 +148,13 @@ describe('filter grammar', () => {
     expect(getFilterDescription({ present: false })).toBe('no value');
   });
 
+  test('filters on columns the table does not have are dropped', () => {
+    const isKnown = (key: string) => key === 'price';
+    expect(parseFilters('nope:zzz|price:100-500|other:*', { kindOf, isKnown })).toEqual({
+      price: { min: 100, max: 500 },
+    });
+  });
+
   test('filter links escape the value', () => {
     expect(selectFilterHref('/controllers', 'inputs.protocols', 'Art-Net')).toBe(
       '/controllers?f=inputs.protocols:Art\\-Net'
@@ -174,6 +181,14 @@ describe('sort layers', () => {
     expect(parseSort('price*name', defaultDirFor, 'desc')).toEqual([
       { key: 'price', dir: 'desc' },
       { key: 'name', dir: 'asc' },
+    ]);
+  });
+
+  test('columns the table does not have are dropped', () => {
+    const isKnown = (key: string) => key !== 'bogus';
+    expect(parseSort('bogus', defaultDirFor, null, isKnown)).toEqual([]);
+    expect(parseSort('bogus*price', defaultDirFor, null, isKnown)).toEqual([
+      { key: 'price', dir: 'asc' },
     ]);
   });
 

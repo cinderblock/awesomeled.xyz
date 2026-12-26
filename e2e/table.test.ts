@@ -111,6 +111,22 @@ test.describe('Filtering', () => {
     expect(counts.map(Number).reduce((a, b) => a + b, 0)).toBe(wledRows);
   });
 
+  test('filters and sorts on fields that do not exist are ignored', async ({ page }) => {
+    await gotoReady(page, '/controllers');
+    const total = await rowCount(page);
+    await gotoReady(page, '/controllers?f=nope:zzz&sort=bogus');
+    expect(await rowCount(page)).toBe(total);
+    await expect(page.locator('.data-table-active-filters')).toHaveCount(0);
+    expect(
+      await page.evaluate(() => localStorage.getItem('awesomeledlist_filters_controllers'))
+    ).toBeNull();
+
+    // The parts that do exist still count
+    await gotoReady(page, '/controllers?f=nope:zzz|wled_compatible:yes&sort=bogus*price');
+    await expect(page.locator('.data-table-filter-tag')).toHaveText([/^WLED/, /Sorted by Price/]);
+    expect(await rowCount(page)).toBeLessThan(total);
+  });
+
   test('the filters panel finds a field by one of its values', async ({ page }) => {
     await gotoReady(page, '/controllers');
     await page.getByRole('button', { name: /^Filters/ }).click();

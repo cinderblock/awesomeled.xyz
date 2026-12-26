@@ -84,13 +84,9 @@ interface StoredFilters {
   f?: string;
 }
 
-function saveFiltersToStorage(categoryId: string, searchParams: URLSearchParams) {
+function saveFiltersToStorage(categoryId: string, state: StoredFilters) {
   try {
-    const stored: StoredFilters = {};
-    for (const key of ['q', 'sort', 'dir', 'f'] as const) {
-      const value = searchParams.get(key);
-      if (value) stored[key] = value;
-    }
+    const stored = Object.fromEntries(Object.entries(state).filter(([, value]) => value));
     if (Object.keys(stored).length > 0) {
       localStorage.setItem(FILTER_STORAGE_KEY + categoryId, JSON.stringify(stored));
     } else {
@@ -169,17 +165,18 @@ export function DataTable({ data, fields, category }: DataTableProps) {
     [columnMap]
   );
   const sortLayers = useMemo(
-    () => parseSort(sortParam, defaultDirFor, legacyDir),
-    [sortParam, defaultDirFor, legacyDir]
+    () => parseSort(sortParam, defaultDirFor, legacyDir, isKnown),
+    [sortParam, defaultDirFor, legacyDir, isKnown]
   );
 
   const filters = useMemo(
     () =>
       parseFilters(filterParam, {
+        isKnown,
         kindOf: (key) => columnMap.get(key)?.filterKind,
         parseNumber: (key, text) => parseNumberWithUnit(text, columnMap.get(key)?.quantity),
       }),
-    [filterParam, columnMap]
+    [filterParam, columnMap, isKnown]
   );
 
   // Bare visits resume where this device left off: the last filters / sort /
@@ -207,10 +204,27 @@ export function DataTable({ data, fields, category }: DataTableProps) {
     if (Object.keys(restore).length > 0) updateParams(restore, true);
   }, [urlReady, categoryId, searchParams, defaultKeys, isKnown, updateParams]);
 
-  // Remember filters / sort / search whenever they change
+  const filtersParam = useCallback(
+    (state: Record<string, FilterValue>) =>
+      serializeFilters(state, {
+        formatNumber: (key, n) => {
+          const quantity = columnMap.get(key)?.quantity;
+          return quantity ? formatQuantity(n, quantity, true) : String(n);
+        },
+      }),
+    [columnMap]
+  );
+
+  // Remember filters / sort / search whenever they change, as the table read
+  // them: what a link had wrong is not worth keeping
   useEffect(() => {
-    if (urlReady) saveFiltersToStorage(categoryId, searchParams);
-  }, [urlReady, categoryId, searchParams]);
+    if (!urlReady) return;
+    saveFiltersToStorage(categoryId, {
+      q: urlSearch,
+      sort: serializeSort(sortLayers, defaultDirFor) ?? undefined,
+      f: filtersParam(filters),
+    });
+  }, [urlReady, categoryId, urlSearch, sortLayers, defaultDirFor, filters, filtersParam]);
 
   // ---- Column layout -------------------------------------------------------
   const setColumns = useCallback(
@@ -259,16 +273,8 @@ export function DataTable({ data, fields, category }: DataTableProps) {
 
   // ---- Filters -------------------------------------------------------------
   const writeFilters = useCallback(
-    (next: Record<string, FilterValue>) => {
-      const serialized = serializeFilters(next, {
-        formatNumber: (key, n) => {
-          const quantity = columnMap.get(key)?.quantity;
-          return quantity ? formatQuantity(n, quantity, true) : String(n);
-        },
-      });
-      updateParams({ f: serialized || null });
-    },
-    [columnMap, updateParams]
+    (next: Record<string, FilterValue>) => updateParams({ f: filtersParam(next) || null }),
+    [filtersParam, updateParams]
   );
 
   const setColumnFilter = useCallback(
@@ -700,7 +706,7 @@ export function DataTable({ data, fields, category }: DataTableProps) {
               allColumns={columns}
               state={{
                 q: search || undefined,
-                sort: sortParam,
+                sort: serializeSort(sortLayers, defaultDirFor),
                 filters: activeFilters.map((f) => `${f.label}-${f.description}`),
               }}
             />

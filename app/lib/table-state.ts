@@ -212,6 +212,8 @@ export function serializeFilters(filters: FilterState, opts: SerializeOptions = 
 export interface ParseOptions {
   /** The column's filter kind, when known. Unknown columns fall back to guessing from the text. */
   kindOf?: (key: string) => FilterKind | undefined;
+  /** Whether the table has such a column; filters on any other are dropped */
+  isKnown?: (key: string) => boolean;
   /** Read a numeric bound from the URL (units allowed); default understands plain numbers and unit suffixes */
   parseNumber?: (key: string, text: string) => number | undefined;
 }
@@ -254,6 +256,7 @@ function parseOneFilter(part: string, opts: ParseOptions): [string, FilterValue]
   const key = part.slice(0, colonIdx);
   const raw = part.slice(colonIdx + 1);
   if (!key || raw === '') return null;
+  if (opts.isKnown && !opts.isKnown(key)) return null;
 
   // Presence is the same for every kind
   if (raw === '*') return [key, { present: true }];
@@ -293,7 +296,7 @@ function parseOneFilter(part: string, opts: ParseOptions): [string, FilterValue]
   return value ? [key, value] : null;
 }
 
-/** Parse an `f` param value. Malformed parts are dropped, never thrown. */
+/** Parse an `f` param value. Malformed parts and unknown columns are dropped, never thrown. */
 export function parseFilters(str: string | null | undefined, opts: ParseOptions = {}): FilterState {
   const filters: FilterState = {};
   if (!str) return filters;
@@ -347,13 +350,14 @@ export function getFilterDescription(value: FilterValue, opts: DescribeOptions =
 // ---------------------------------------------------------------------------
 
 /**
- * Sort layers from the `sort` param. Legacy `&dir=desc` links are honored for
- * the first layer.
+ * Sort layers from the `sort` param, without columns the table doesn't have.
+ * Legacy `&dir=desc` links are honored for the first layer.
  */
 export function parseSort(
   raw: string | null | undefined,
   defaultDirFor: (key: string) => SortDirection,
-  legacyDir?: string | null
+  legacyDir?: string | null,
+  isKnown: (key: string) => boolean = () => true
 ): SortLayer[] {
   if (!raw) return [];
   const seen = new Set<string>();
@@ -364,7 +368,7 @@ export function parseSort(
     .forEach((token, i) => {
       const reversed = token.endsWith('.');
       const key = reversed ? token.slice(0, -1) : token;
-      if (!key || seen.has(key)) return;
+      if (!key || seen.has(key) || !isKnown(key)) return;
       seen.add(key);
       const def = defaultDirFor(key);
       let dir: SortDirection = reversed ? (def === 'asc' ? 'desc' : 'asc') : def;
