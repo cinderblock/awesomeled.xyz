@@ -2,20 +2,15 @@ name: WS2816
 status: active
 release_year: 2021
 creator: WorldSemi
-notes: 16-bit per channel color depth; the WS2816A adds a 5-bit current gain per channel
+notes: 16-bit per channel color depth, with a backup data input
 color:
   order: GRB
   channel_bits: 16
-  brightness_control:
-    bits: 5
-    method: current
-    scope: per_channel
-    notes: 'WS2816A only: 5-bit current gain on each RGB channel. WS2816B and WS2816C have none (16-bit grayscale with 4-bit gamma correction).'
   pwm_frequency: 10kHz
 data:
   protocol: ws2811-16bit
   protocol_basis: datasheet
-  protocol_notes: GRB order; the WS2816A adds a current-gain word to every frame
+  protocol_notes: GRB order; backup input
   clocked: false
   bitrate: 800kHz
   pixel_size_bits: 48
@@ -74,6 +69,9 @@ price_source:
   retrieved: '2026-11-18'
   url: https://www.lcsc.com/product-detail/C4154877.html
   vendor: LCSC
+related:
+  - type: variant
+    ref: pixels/ws2816a
 sources:
   color.pwm_frequency:
     url: https://www.enttec.com/pixel-protocols/WS2816C
@@ -90,24 +88,21 @@ sources:
   variants:
     url: https://www.advateklighting.com/pixel-protocols/ws2816b
     retrieved: '2026-11-18'
-    notes: "'All three variants offer 16 bits of color resolution…'; A has 4-bit per-color current control"
-  color.brightness_control:
-    url: https://datasheet.lcsc.com/datasheet/pdf/6bd8afedb2468ec953fc8ec232561b98.pdf
-    retrieved: '2026-11-18'
-    notes: RGB通道各具有5bit电流增益功能
+    notes: "'All three variants offer 16 bits of color resolution…'"
   data.protocol:
     url: https://www.lcsc.com/datasheet/C4154877.pdf
     retrieved: '2026-11-18'
     notes: WorldSemi WS2816B-2020 V1.0 (2020-12-06).
+  data.bitrate:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d13b7b1c4e768be6f2e6240e4c475b91.pdf
+    retrieved: '2026-12-25'
+    notes: "Derived from the shortest bit allowed: WS2816B-2020 V1.0 p4 'Data Cycle: T0H+T0L≥1.25µs; T1H+T1L≥1.25µs'. The sheet prints no bit rate"
 technical_notes:
   - 48-bit pixel data for 16-bit per channel color depth
-  - 'WS2816A only: independent 5-bit current gain for each R, G, B channel'
+  - The WS2816A starts every frame with a current-gain word, so it has an entry of its own
   - Backup data line for fault tolerance
   - WS2816B (20mA) and WS2816C (10mA) current variants available
 variants:
-  - name: WS2816A
-    suffix: A
-    differences: 5-bit current gain on each RGB channel (keeps the 4-bit gamma correction)
   - name: WS2816B
     suffix: B
     differences: 20mA channel current
