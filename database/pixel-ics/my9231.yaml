@@ -16,8 +16,8 @@ data:
   clocked: true
   channels: 3
   bitrate: 20MHz
+  bitrate_notes: A 10 MHz clock, with a bit on each edge
   backup_line: false
-  max_per_string: 2010
 datasheet:
   url: http://www.my-semi.com/file/MY9231_BF_0.91.pdf
   version: V0.91
@@ -51,5 +51,9 @@ sources:
     url: http://www.my-semi.com/file/MY9231_BF_0.91.pdf
     retrieved: '2026-11-18'
     notes: MY-Semi MY9231 brief datasheet Ver. 0.91
+  data.bitrate:
+    url: http://www.my-semi.com/file/MY9231_BF_0.91.pdf
+    retrieved: '2026-12-25'
+    notes: "V0.91 p1: '20Mbps(max.) ~ 220Kbps(min.) data rate'"
 technical_notes:
   - Pixel data size is variable (it depends on the configured bit depth)
