@@ -7,6 +7,7 @@ import {
   useRef,
   type ReactNode,
 } from 'react';
+import { usePrefersReducedMotion } from '~/hooks/usePrefersReducedMotion';
 
 type RainbowScopeElement = HTMLElement | SVGElement;
 
@@ -26,8 +27,8 @@ const RainbowContext = createContext<RainbowContextType>({
 });
 
 export function RainbowProvider({ children }: { children: ReactNode }) {
-  const animationRef = useRef<number | null>(null);
-  const lastTimestamp = useRef<number | null>(null);
+  // Less motion asked for: the colors stay, but hold still
+  const reducedMotion = usePrefersReducedMotion();
   const lastMouseX = useRef<number | null>(null);
   const hueRef = useRef(0);
   const isMouseOnPageRef = useRef(false);
@@ -101,31 +102,27 @@ export function RainbowProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (reducedMotion) return;
+
     const RAINBOW_SPEED = 60; // degrees per second
+    let frame = 0;
+    let lastTimestamp: number | null = null;
 
     const animate = (timestamp: number) => {
-      if (lastTimestamp.current === null) {
-        lastTimestamp.current = timestamp;
-      }
-
-      const deltaTime = (timestamp - lastTimestamp.current) / 1000;
-      lastTimestamp.current = timestamp;
+      const deltaTime = lastTimestamp === null ? 0 : (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
 
       hueRef.current = (hueRef.current + RAINBOW_SPEED * deltaTime + 360) % 360;
       // Update CSS directly, no React state update!
       updateCssHue();
 
-      animationRef.current = requestAnimationFrame(animate);
+      frame = requestAnimationFrame(animate);
     };
 
-    animationRef.current = requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
 
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
-  }, []);
+    return () => cancelAnimationFrame(frame);
+  }, [reducedMotion]);
 
   // iOS gates deviceorientation behind a permission prompt that can only be
   // triggered from a user gesture (see the tilt listener above). Tapping any

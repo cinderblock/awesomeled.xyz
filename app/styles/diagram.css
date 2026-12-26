@@ -205,6 +205,16 @@
   }
 }
 
+/* The signals run forever: hold them still when less motion is asked for */
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-binary-scroll-left,
+  .rainbow-binary-scroll-right,
+  .square-wave-scroll,
+  .square-wave-scroll-slow {
+    animation: none;
+  }
+}
+
 /* Rainbow gradient stops - animated with title */
 .rainbow-gradient-stop-1 {
   stop-color: oklch(0.65 0.25 calc(var(--rainbow-hue, 0) + 0));

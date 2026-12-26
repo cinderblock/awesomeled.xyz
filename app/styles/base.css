@@ -296,3 +296,16 @@ img {
     transform: translateX(-40px);
   }
 }
+
+/* Less motion asked for: the next page simply replaces this one */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

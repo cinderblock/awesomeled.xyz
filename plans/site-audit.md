@@ -125,6 +125,7 @@
 
 ### 11. Motion never stops, even when the visitor asked for less
 
+- **Fixed:** 2026-12-26, with browser tests. With reduced motion the rainbow keeps its colors but stops turning, by itself or with the mouse, as soon as the setting changes; pages replace each other without a slide; and the signals running through the icons on `/system-overview`, the only other endless animation, hold still. The protocol figures already waited for the Play button.
 - **Severity / effort:** medium / S
 - **Seen:** the rainbow logo and headings are driven by a permanent `requestAnimationFrame` loop (`app/context/RainbowContext.tsx:103-128`, 60°/s) on every page, with no `prefers-reduced-motion` check. The view transitions in `app/styles/base.css:190-235` are not wrapped in a reduced-motion query either. Only six places in the app honour the setting.
 - **Why it matters:** WCAG 2.2.2 (Pause, Stop, Hide) for anything that moves longer than five seconds; some people get ill from it. The loop also costs main-thread time on every page (see #26).

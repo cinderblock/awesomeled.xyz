@@ -1,21 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-
-const REDUCED = '(prefers-reduced-motion: reduce)';
-
-function subscribeReduced(onChange: () => void) {
-  const query = window.matchMedia(REDUCED);
-  query.addEventListener('change', onChange);
-  return () => query.removeEventListener('change', onChange);
-}
-
-/** The reader asked their system for less motion (false while prerendering) */
-export function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribeReduced,
-    () => window.matchMedia(REDUCED).matches,
-    () => false
-  );
-}
+import { usePrefersReducedMotion } from '~/hooks/usePrefersReducedMotion';
 
 function subscribeVisibility(onChange: () => void) {
   document.addEventListener('visibilitychange', onChange);
