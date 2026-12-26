@@ -12,7 +12,8 @@ data:
   protocol_notes: A generic pixel type, not one chip
   clocked: false
   channels: 3
-  bitrate: 650kHz
+  bitrate: 750kHz
+  bitrate_notes: '250 kbit/s is standard DMX512; the DMX512P chip takes up to 750'
   pixel_size_bits: 33
   backup_line: false
 electrical:
@@ -39,3 +40,7 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/dmx512
     retrieved: '2026-11-18'
     notes: Advatek Lighting pixel-protocol page (third-party controller maker; read via the advatek.netlify.app deployment of the same site); Overview + 'DMX512 Chips' table.
+  data.bitrate:
+    url: https://www.advateklighting.com/pixel-protocols/dmx512
+    retrieved: '2026-12-25'
+    notes: "'DMX512 Chips' table: DMX512P, RGB, 250 - 750 kbps (the page gave 250 - 650 in 2023)"
