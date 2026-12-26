@@ -46,12 +46,22 @@ datasheet:
       date: '2019-05-14'
       host: distributor
       notes: SK9816-EC20, the 2.0x2.0x0.65mm package (Normand edition)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk9816-03db6534.pdf
+        sha256: 03db65346521932260052c3f8602a40dac4425a3cc1fbe5b06d122fd1a2c8d64
+        retrieved: '2026-12-26'
+        source: https://www.normandled.com/upload/202004/SK9816-EC20%20LED%20Datasheet.pdf
     - url: https://www.normandled.com/upload/201906/SK9816MICRO(SK9816-2427)%20LED%20Datasheet.pdf
       version: Rev 02
       language: en
       date: '2019-01-21'
       host: distributor
       notes: SK9816MICRO / SK9816-2427, the 2.4x2.7x1.1mm package (Normand edition)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk9816-327bf48b.pdf
+        sha256: 327bf48b91a40ad555f92009a58fd4f3588b36d6ebb384559b336026c069d631
+        retrieved: '2026-12-26'
+        source: https://www.normandled.com/upload/201906/SK9816MICRO(SK9816-2427)%20LED%20Datasheet.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 3.5-5.5V

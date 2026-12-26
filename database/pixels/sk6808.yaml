@@ -43,6 +43,11 @@ datasheet:
       date: '2021-05-31'
       host: distributor
       notes: SK6808D-EC3227, the 3.2x2.7x1.08mm package (Normand edition); 1kHz PWM, 0.65mA static current, reset 200us
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6808-0caa3c76.pdf
+        sha256: 0caa3c765254519873aef8327b264ed9cdd4bf9a32086490e026484c53352315
+        retrieved: '2026-12-26'
+        source: https://www.normandled.com/upload/202112/SK6808D-EC3227%20LED%20Datasheet.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 3.7-5.5V
