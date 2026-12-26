@@ -131,9 +131,9 @@ sources:
       retrieved: '2026-12-11'
       notes: "SK6812RGBP8: SPC / SK6812RGBP8 Rev. No. 04 (2019-01-18), Normand's edition: 'SK6812RGBP8 is a smart LED control circuit and light emitting circuit in one controlled LED source, which has the shape of a 5050 LED chip'; product naming 'SK 6812RGB P8': 'Refers to the 68 series IC 12MA current version', 'P8: 8 BIN pins'; pins VSS, DOUT, DIN, VDD, OUTG, OUTR, OUTB, NC; 24 bits G7...B0. LCSC C7423115 carries Opsco's own SK6812RGBP8-003 sheet (https://datasheet.lcsc.com/datasheet/pdf/7bedb3da9656aebc58131bacc96dc544.pdf)"
   data.protocol:
-    url: https://www.lcsc.com/datasheet/C5378720.pdf
-    retrieved: '2026-11-18'
-    notes: Opsco SK6812-012 specification Rev.
+    url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
+    retrieved: '2026-12-25'
+    notes: "Opsco SK6812-012 Rev. B/1 (2025-08-11): pulse widths on p7, and p8, '24bit data structure', G7 to G0, R7 to R0, B7 to B0, high bit first"
 variants:
   - name: SKC6812RV
     differences: "Opsco's 2020 revision of the 5050 RGB SK6812 (5.0x4.8x1.6mm): 4kHz PWM, 0.25mA quiescent current, reset 200µs"
