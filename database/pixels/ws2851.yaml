@@ -3,9 +3,9 @@ release_year: 2018
 creator: WorldSemi
 notes: 12V WS2812 with RGB + external LEDs
 color:
-  order: RGB
   channel_bits: 8
-  pwm_frequency: 2kHz
+  pwm_frequency: 400Hz
+  pwm_frequency_notes: Per Advatek; no datasheet exists online
 data:
   protocol: ws2811
   protocol_basis: claim
@@ -21,18 +21,12 @@ dead_links:
 electrical:
   led_voltage: 12V
   supply_voltage: 5V
-  gpio:
-    min: 3V
-    max: 5V
-  channel_current: 18.5mA
-  quiescent_current: 2.1mA
   supply_voltage_notes: Can use an external resistor to supply 5V Vdd from a higher system voltage
 other_links:
   - http://www.world-semi.com/Certifications/details-121-4.html
 physical:
   packages:
     - '5050'
-  pin_count: 8
 related:
   - type: variant
     ref: pixels/ws2812
@@ -47,3 +41,11 @@ sources:
     url: https://web.archive.org/web/20200920151054/http://www.world-semi.com/Certifications/details-121-4.html
     retrieved: '2026-11-18'
     notes: WorldSemi WS2851 product page (Wayback). Speaks the WS2811 protocol because it contains a WS2811; Advatek lists 800 kbps, 8 bits, RGB (https://www.advateklighting.com/pixel-protocols/ws2851).
+  color.pwm_frequency:
+    url: https://www.advateklighting.com/pixel-protocols/ws2851
+    retrieved: '2026-12-25'
+    notes: "'PWM Rate 400Hz'. A controller maker's page; WorldSemi's own product page gives no rate"
+  electrical.led_voltage:
+    url: https://web.archive.org/web/20200920151054/http://www.world-semi.com/Certifications/details-121-4.html
+    retrieved: '2026-12-25'
+    notes: "WorldSemi product page: '12V Voltage of Output port'; 'only one resistor is needed to make it work when voltage is below 24V'"
