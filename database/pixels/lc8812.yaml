@@ -35,6 +35,11 @@ datasheet:
       date: '2018-07-09'
       host: manufacturer
       notes: Older 'LC8812 LED Series Specification' rev 01 (2018-07-09), English; has the product naming table (LC8812 / LC8812B / -B)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/lc8812-c8a8ed8a.pdf
+        sha256: c8a8ed8a93c560c13c32220c8ca2da0ace9475eb63544f55b799354848162c89
+        retrieved: '2026-12-26'
+        source: https://www.szledcolor.com/download/LC8812%20LED.pdf
     - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812.pdf
       version: A/20
       language: zh-CN
