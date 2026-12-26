@@ -40,16 +40,16 @@ datasheet:
       notes: rev 02 (older)
 electrical:
   led_voltage: 5V
-  led_voltage_notes: Datasheet claims "26V Vds, Max" but LEDs are built-in and share power with 5V VDD
+  led_voltage_notes: The 26V in rev 02 is what the R/G/B outputs withstand (VDS max); the built-in LEDs share the 5V supply
   supply_voltage: 5.2V
   gpio:
     min: 3.4V
     min_notes: VIH 3.4V at VDD 5.0V (datasheet rev 02)
     max: 5V
-  channel_current: 20mA
+  channel_current: 12mA
   quiescent_current: 1mA
   wattage: 200mW
-  channel_current_notes: Datasheet states max 49mA, but the graph for the 5050 and 2040 packages shows R=19mA, G,B=22mA (W, WW not specified); likely lower in the 3537 mini
+  channel_current_notes: 10-14.5mA per color in the current sheet (rev B/1); rev 02 (2015) prints no LED current
 images:
   - file: sk6812.webp
     source: https://www.normandled.com/Product/view/id/795.html
@@ -100,6 +100,13 @@ sources:
     url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
     retrieved: 2026-11-18
     notes: 'Electrical parameters: VIH 3.4V min, VIL 1.6V max, at VDD=5.0V; R/G/B port VDS,MAX 26V'
+  electrical.channel_current:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
+      retrieved: '2026-12-25'
+      notes: "SK6812-012 rev B/1 p6: 'B/G/R output drive current IDOUT' 10 / 12 / 14.5 mA (min / typical / max) at VDD=5.0V; part number key: '68 series IC; 12mA current version'"
+    - url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
+      retrieved: '2026-12-25'
+      notes: "Rev 02 p4: the 49 mA there is 'DOUT drive capability', the data output's, not an LED current; its p7 graphs are generic LED curves"
   electrical.wattage:
     url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
     retrieved: '2026-11-18'
