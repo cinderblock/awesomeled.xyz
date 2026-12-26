@@ -6,11 +6,12 @@ vendors:
     page: http://www.newstar-ledstrip.com/productshow851.html
 notes: Higher PWM version of SK9822
 color:
+  order: GRB
   pwm_frequency: 27kHz
 data:
   protocol: apa102
   protocol_basis: datasheet
-  protocol_notes: Takes green, red, blue
+  protocol_notes: Takes green, red, blue, where the SK9822 takes blue, green, red
   clocked: true
   bitrate: 30MHz
   backup_line: false
@@ -72,3 +73,7 @@ sources:
     url: https://web.archive.org/web/20240527134816/https://www.rose-lighting.com/wp-content/uploads/sites/53/2020/05/SK9822-A-REV.01-EN-5050-RGB-27K-HZ-PWM-30M-bps-speed.pdf
     retrieved: '2026-11-18'
     notes: SK9822-A specification Rev. No. 01 (2019-12-26), hosted by Rose Lighting (Wayback).
+  color.order:
+    url: https://www.normandled.com/upload/202005/SK9822-A%20LED%20Datasheet.pdf
+    retrieved: '2026-12-25'
+    notes: "p6: the LED frame is drawn 111, brightness, Green, Red, Blue; 'Product structure: GRB order output light'"
