@@ -17,7 +17,7 @@ data:
   pixel_size_bits: 32
   backup_line: false
 datasheet:
-  url: https://www.chinaasic.com/websiteManage/product/20230523140052341.pdf # Sunmoon SM16824E product brief, English IBZOZZV1.4 (1 page; full datasheet not public)
+  url: https://www.chinaasic.com/websiteManage/product/20230523140052341.pdf # Sunmoon SM16824E product brief, English IBZOZZV1.4 (1 page; the full datasheet is under editions)
   version: IBZOZZV1.4
   language: en
   mirror:
@@ -26,6 +26,11 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.chinaasic.com/websiteManage/product/20230523140052341.pdf
   editions:
+    - url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041HP44W.pdf
+      version: IBZOZOV1.2
+      language: zh-CN
+      host: distributor
+      notes: Full SM16824E datasheet, with ratings, timing, and the frame
     - url: https://www.chinaasic.com/websiteManage/product/20201228163204065.pdf
       version: IBZOZOV1.2
       language: zh-CN
@@ -66,9 +71,9 @@ sources:
     retrieved: '2026-11-18'
     notes: "Advatek and the controller lists write SM16824 ('SM16824, designed by Sunmoon Microelectronics in China, is dedicated to RGBW ... SOP8 package'); Sunmoon's catalog has only the SM16824E"
   data.pixel_size_bits:
-    url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x4Features.h
-    retrieved: '2026-11-18'
-    notes: 4 bytes (RGBW) per pixel, plus one 16-bit gain word per frame
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041HP44W.pdf
+    retrieved: '2026-12-25'
+    notes: "'32bits 灰度数据结构：高位在前，按照 RGBW 的顺序发送' (32 bits, high bit first, in R, G, B, W order)"
   data.channels:
     url: https://www.chinaasic.com/websiteManage/product/20230523140052341.pdf
     retrieved: '2026-11-18'
@@ -86,15 +91,9 @@ sources:
     retrieved: '2026-11-18'
     notes: "Sunmoon's product table lists ESOP8 and the brief's pin diagram is labeled ESOP8; the brief's feature list says 'Package: SOP8', as does Advatek"
   data.protocol:
-    - url: https://www.chinaasic.com/websiteManage/product/20230523140052341.pdf
-      retrieved: '2026-11-18'
-      notes: "'Single-line RZ code SID data protocol', 'Signal transmission speed: 800Kbps', 'OUT R/G/B/W each 4bits current gain adjustment bit' - the same feature list as Sunmoon's SM16804 briefs, whose full datasheet gives the 4-channel SM16803 frame (32 bits per chip plus a 16-bit current-gain word). The SM16824E brief doesn't show the frame."
-    - url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x4Features.h
-      retrieved: '2026-11-18'
-      notes: 'NeoPixelBus drives the SM16804EB and SM16824E with one element class (NeoRgbwSm168x4Elements): 4 bytes R, G, B, W per pixel and a 2-byte settings word (4-bit gain each for R, G, B, W) at the end of the data stream'
-    - url: https://github.com/FastLED/FastLED/issues/1941
-      retrieved: '2026-11-18'
-      notes: FastLED's SM16824E timing, from the datasheet a user attached (https://de.scribd.com/document/757938003/SM16824E-zh-CN-en-1), is T0H 0.3 us, T0L 0.9 us, T1H 0.9 us, T1L 0.3 us, reset 200 us, like the SM16703
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041HP44W.pdf
+    retrieved: '2026-12-25'
+    notes: "SM16824E: 'Trst+第一颗芯片 32bits 数据+……+第 N 颗芯片 32bits 数据+16bits 电流增益+Trst'; the gain word is 4 bits each for R, G, B, W. The same frame as the SM16804"
 technical_notes:
   - Works with Sunmoon's SM17500P DMX512 transcoder in parallel-serial schemes
   - Over-temperature protection; outputs are off at power-on
