@@ -11,7 +11,7 @@ data:
   clocked: true
   channels: 6
   bitrate: 20MHz
-  pixel_size_bits: 32
+  pixel_size_bits: 24
   backup_line: false
   max_per_string: 2000
 datasheet:
@@ -59,6 +59,10 @@ sources:
     - url: https://cdn-shop.adafruit.com/datasheets/lpd8806+english.pdf
       retrieved: '2026-11-18'
       notes: '''LPD8803 and LPD8806 output 3 channel and 6 channel respectively''; "LPD8803 and LPD8806 output 3 channel and 6 channel respectively" (two RGB LEDs per chip)'
+  data.pixel_size_bits:
+    url: https://github.com/adafruit/LPD8806/blob/master/LPD8806.cpp
+    retrieved: '2026-12-25'
+    notes: "Third party (Adafruit's library): each LED takes separate G, R, B bytes, and 'All color data bytes have the high bit (128) set, with the remaining seven bits containing a brightness value (0-127)': 3 bytes per LED. There is no fourth byte; the zero bytes come once per 32 LEDs, after the pixel data. The datasheet doesn't print the frame"
   color.channel_bits:
     url: https://github.com/adafruit/LPD8806/blob/master/LPD8806.cpp
     retrieved: '2026-11-18'
