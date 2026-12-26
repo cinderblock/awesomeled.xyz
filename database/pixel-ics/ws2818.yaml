@@ -76,6 +76,13 @@ sources:
     url: https://www.superlightingled.com/PDF/WS2818.pdf
     retrieved: '2026-11-18'
     notes: "'Single-line Return-to-Zero communication protocol', 24 bits per chip, 'Send data at speeds of 800Kbps'; T0H 220-480ns, T1H 750ns-2us, reset 300us or more"
+  technical_notes:
+    - url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
+      retrieved: '2026-12-25'
+      notes: 'WS2818A V1.0: T0H 220-380ns, T1H 580ns-1.6us, reset over 280us'
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
+      retrieved: '2026-12-25'
+      notes: 'WS2818B V1.5: T0H 220-380ns; T1H, T0L, and T1L each 580ns-1us; reset over 280us'
 technical_notes:
-  - "Features: '12V/24V available'. The WS2818A/WS2818B datasheets that followed shortened the timing (T0H 220-380ns, T1H 580ns-1.6us) and the reset (over 280us)."
+  - "Features: '12V/24V available'. The datasheets that followed shortened the timing (T0H 220-380ns; T1H 580ns-1.6us on the WS2818A, 580ns-1us on the WS2818B since V1.5) and the reset (over 280us)."
   - When BIN is the first chip's input, the controller sends 24 more bits than on DIN, so both inputs drive the same number of pixels.
