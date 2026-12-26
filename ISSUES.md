@@ -200,30 +200,13 @@ Filling any of these makes its checks sharper with no code change:
 - `inputs.protocols` was missing on 24 controllers, which makes every pattern
   source "verify" for them. **2026-12-11:** checked all 24 against the
   makers' documents. Two filled (elite-2d-exmu, elite-4d-exmu, from GLEDOPTO's
-  WLED build). The other 22 stay without the field:
-  - 19 accept none of the protocols the field can name, so absent is right
-    as the schema stands: an SD card, the maker's own app, remote or
-    software, video, or a private serial / USB format (blink-tape-controller,
-    digiled-strip-dmx-wav-sd-micro-player, electromage-8x-driver,
-    electromage-pro-8x-driver, fadecandy, lightboard-mini, lightbox, luminaxa,
-    pixblasters-ms1, protopixel-1-channel-ethernet,
-    protopixel-8-channel-controller, replay, sp102e, sp105e, sp107e, sp108e,
-    sp608e, t1000s, thunderpack-wearable). The field has no way to say
-    "checked, takes none"; an empty list reads the same as a missing one.
-  - pixelblaze-v3: ElectroMage lists "Art-Net, E1.31 (sACN)" as control
-    protocols, but its DMX page says "Pixelblaze does not accept raw pixel
-    data over DMX": a console can only set dimmer, speed, playlist and
-    pattern controls. Recording them would make the designer offer it as a
-    pixel receiver, so the field stays absent. Needs a decision.
-  - fadecandy: the board takes only its own USB protocol; the project's
-    bundled fcserver is what speaks OPC. Needs a decision on whether a
-    maker's host program counts.
-  - luminaxa: the regular Luminxa's page names no protocol; the maker's Pro
-    page says the Pro "has all features of Regular Luminxa + E1.31 sACN".
-    The entry is the regular one.
-  - eth032f-pixel-breakout (go3d.fr is gone and its product page was never
-    archived) and pixpoe (EMP Designs' page names no protocol and links no
-    manual): no maker document found.
+  WLED build). **2026-12-25:** an empty list now records "checked, accepts
+  none", and eleven controllers have it; fadecandy lists OPC. Still without
+  the field, each with its reason in
+  [plans/data-doubts.md](plans/data-doubts.md) question 8: pixelblaze-v3,
+  pixblasters-ms1, blink-tape-controller, sp108e, the two ProtoPixel
+  controllers, thunderpack-wearable, luminaxa, eth032f-pixel-breakout, and
+  pixpoe.
 - Connectors: 34 of 45 families now carry a representative-SKU price
   (2026-11-18); binder-720, chogori, eventcon, hirschmann-ca, ld16-20-28,
   socapex, sp13, sp17, teeplug, wago-221 and wieland-rst still have none.
@@ -307,16 +290,12 @@ what no maker document settles (with what was searched). Plan and findings:
 - **Maker-first datasheet pass, 2026-11-27** (pass 3: values from the makers'
   own sheets that differ from the entries; spec fields not edited):
   - [pass3-vendor-cdn.md](plans/assets-research/pass3-vendor-cdn.md):
-    the LPD entries' `creator: Greeled Electronic` looks doubtful. **Open,
-    needs a decision:** no maker document names the designer of the LPD6803,
-    LPD8803 or LPD8806, so the entries are unchanged. What the documents do
-    show: Greeled's company profile says it "was established in 2010"; the
-    LPD6803 sheet on Adafruit's CDN was created 2008-11-15 and the Chinese
+    the LPD entries' `creator: Greeled Electronic`. **Fixed 2026-12-25:**
+    Greeled is their vendor, not their designer. It says it "was established
+    in 2010"; the LPD6803 sheet was created 2008-11-15 and the Chinese
     LPD880X original 2009-06-08 (PDF metadata), and neither names a company;
     the English LPD8806 sheet with Greeled's watermark is a 2012 re-typeset.
-    Qiancai is named only by third parties (Advatek). Recommendation: drop
-    `creator` on the three and list Greeled under `vendors`. lpd6803's is
-    also in [corrections.md](plans/pixel-protocols/corrections.md). No
+    No maker document names the designer (Qiancai is named only by Advatek). No
     creator was found for `pixels/apa106` either: nothing on APA
     Electronic's site or its archived product pages mentions an APA106 (its
     archived PDFs were not all opened).
@@ -561,22 +540,19 @@ Seen in the makers' sheets while checking other items
 ([plans/data-doubts.md](plans/data-doubts.md)); not changed, each needs a
 decision or is another thread's.
 
-- **`gpio.min: 3V` on `pixel-ics/ws2811` and `pixels/ws2812`** (ws2811's
-  note says "0.6\*VDD at 5V supply"). Every WorldSemi sheet read prints VIH
-  0.7 VDD, which is 3.5 V at 5 V: the original WS2811 and WS2812 sheets
-  (p3) and the current WS2811 V1.52 and WS2812S V1.4 (p3). `ws2813` and
-  `ws2818b` carry the same 3 V and were not re-read. Left alone because
-  3.5 V makes the designer ask for a level shifter between a 3.3 V
-  controller and the most common pixels: right by the datasheet, but a
-  visible change in advice that wants a yes first.
-- **Import notes that no linked sheet supports:** "Datasheet claims max
-  49mA", "graph for 5050 package shows R=19mA, G,B=22mA" and "26V Vds, Max"
-  (`pixels/ws2812`, `apa104`, `apa105`, `sk6812`, `sk6812-wwa`; "17V" on
-  `sk9822`; the "26V" note also on `apa102` and `apa102c`). Neither WS2812
-  sheet, neither APA sheet nor SK9822 rev 07 prints any of those figures.
-  The `channel_current` values and notes on ws2812, apa102 and apa102c were
-  replaced with the sheets' own; the remaining `led_voltage_notes`,
-  `datasheet.discrepancies` and `technical_notes` lines still repeat them.
+- **`gpio.min: 3V` on other WorldSemi-style parts is unchecked.** ws2811 and
+  ws2812 were corrected to 3.5 V (their sheets print VIH 0.7 VDD).
+  `ws2813`, `ws2818b`, `ns108`, and `ucs8903` still carry 3 V with no source
+  for it. It matters because the designer reads it to decide whether a 3.3 V
+  board needs a level shifter.
+- **`pixels/apa104` has a `channel_current` of 20 mA** that its linked sheet
+  does not print. The sheet's 49 mA is its data output's drive.
+- **`pixels/sk6812` mixes two revisions:** `gpio.min` is 3.4 V, from rev 02,
+  while the current sheet (rev B/1) prints 0.65 VDD.
+- **"UCS512B" on `controllers/din-pixie` and `controllers/octo-mk2`** links to
+  the maker's 4-channel part, while ENTTEC's own page for that name
+  (https://www.enttec.com/pixel-protocols/ucs512b) describes the 3-channel
+  UCS512B3. The entries' notes say so; the list keeps ENTTEC's spelling.
 
 ## Seen while reading datasheets for editions (2026-12-10, datasheet-editions thread)
 
@@ -660,11 +636,6 @@ the FHM holders are rated above 32 V.
 Noticed while reading maker documents for new entries
 ([plans/missing-parts.md](plans/missing-parts.md)); none was changed there.
 
-- **`pixel-ics/ucs512b` describes the UCS512B3.** It has 3 channels, SOP-8 and
-  a datasheet titled UCS512B3, while the maker's table (`szucs.cn/page159`)
-  lists UCS512B as a 4-channel SOP16 part of up to 60mA. `pixel-ics/ucs512b3`
-  now holds the 3-channel chip, so the two entries overlap until `ucs512b` is
-  rewritten as the 4-channel part or removed.
 - **`pixels/gs8208`** has an 8kHz PWM where the maker's product table (Genesis
   Systech, 深圳君略科技) has 6kHz. (`pixel-ics/gs8202` was fixed from the same
   table 2026-12-25.)

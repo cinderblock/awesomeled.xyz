@@ -150,13 +150,14 @@ What was searched for each, and what came back: [missing-parts-searches.md](miss
 
 **Cameron, 2026-12-25: "all recommended".** Every recommendation below is approved as written; don't re-ask.
 
-1. **SMART PXL sits in two categories**: `pixels/smart-pxl` (the dots, so "SPXL" in eight controllers' pixel lists resolves) and the older `commercial-systems/smartpxl` (the range as a system), linked by `related`. Controller pixel lists resolve only against `pixels/` and `pixel-ics/`. Recommendation: keep both; revisit when `data.protocol` lands, since "SPXL" is really a protocol name.
-2. **Wildcard names** ("WS28xx", "TM180x", "UCS19xx", "LPD880x", "P981x", bare "WS" / "SK" / "APA") can never resolve to one entry. Recommendation: leave them as plain text; if they should link, that is a resolver feature (pattern → family), not data.
+Settled 2026-12-25, now that the protocol entries exist:
 
-3. **`pixel-ics/ucs512b` describes the UCS512B3** (3 channels, SOP-8, a datasheet titled UCS512B3), while the maker's table lists UCS512B as a separate 4-channel SOP16 part. The new `pixel-ics/ucs512b3` is the sourced entry for the 3-channel chip. Recommendation: rewrite `ucs512b` as the 4-channel part from the maker's table (`szucs.cn/page159`) and move its datasheet to `ucs512b3`. Logged in ISSUES.md.
-4. **DMX512-D and UCS512 (six uses each)** are a protocol name and a series name. Recommendation: resolve them with protocol entries when `data.protocol` lands, as `pixel-ics/dmx512` does for the single-wire type; no chip entry should take them as aliases.
-5. **Brightek VF1212VGBCHN1 (four uses)** is described only by Advatek's protocol page. Recommendation: leave it until a Brightek document turns up; a third-party page alone should not back a part entry.
-6. **Inferred aliases** (listed under Findings) each say in their source note that no document states the identity. Recommendation: keep them; remove any that reads too thin.
+1. **SMART PXL sits in two categories**: `pixels/smart-pxl` (the dots) and `commercial-systems/smartpxl` (the range as a system), linked by `related`. **Recommendation: keep both, and add no SPXL protocol.** ENTTEC lists SPXL as UCS8903B / UCS8904B compatible, and `pixels/smart-pxl` already names those two protocols (`ws2811-16bit`, `ws2811-16bit-rgbw`), so "SPXL" in a controller's list leads to the dots and from there to the protocol. A third entry would describe the same frame again. The two existing entries answer different questions (what the pixel is, and what the product range costs and includes). Nothing was restructured.
+2. **Wildcard names** stay plain text.
+3. **`pixel-ics/ucs512b`** is now the maker's 4-channel part (`szucs.cn/page159`: 17 mA default, 60 mA maximum, SOP16), with no datasheet, since none was found. The file it linked was already an edition on `pixel-ics/ucs512b3`, which now records it as V1.2, 2020-04-11, and takes over the Advatek link. DIN PIXIE and OCTO MK2 list "UCS512B", and ENTTEC's own page for that name describes the 3-channel chip; the list keeps ENTTEC's word, and both entries' notes explain the two uses.
+4. **DMX512-D** resolves to the protocol `dmx512-d`, which answers to it as an alias. Both Advatek ("a differential, dual wire, DMX512 pixel chip") and ENTTEC ("the differential (RS-485) variant of the open DMX512 standard") describe it so. **UCS512 stays text**: the maker has no part of that name and makes both single-wire (UCS512B3, UCS512B) and differential (UCS512C, D, H) chips under it. Falcon's use is the single-wire kind (it is an alternative name of its DMX512P type, which already links through "DMX512"), but Deskontrol lists only "UCS512 Highspeed" and "UCS512 Lowspeed" and says nothing about the wiring.
+5. **Brightek VF1212VGBCHN1** stays unlisted until a Brightek document turns up.
+6. **Inferred aliases** stay.
 
 ## Things not to do
 

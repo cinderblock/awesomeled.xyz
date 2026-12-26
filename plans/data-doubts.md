@@ -119,30 +119,38 @@ written back into ISSUES.md.
 
 **Cameron, 2026-12-25: "all recommended".** Every recommendation below is approved as written; don't re-ask.
 
-1. **`gpio.min: 3V` on ws2811 / ws2812.** Their sheets give VIH as 0.7 VDD
-   (3.5 V at 5 V). Recommendation: change both to 3.5 V with the sheet
-   quote; it makes the designer ask for a level shifter from 3.3 V boards,
-   which is what the sheets say, so it wants an owner yes first.
-2. **HD108 / HD107S / NS107S idle current.** Removed as unsourced.
-   Recommendation: keep it absent until someone measures one.
-3. **NS8808 current and supply.** Recommendation: keep the product page's
-   17.5 mA and 9-15 V (it is the page about the bare IC); the LED sheet's
-   9 mA belongs to `pixels/hd8808`, which corrections.md owns.
-4. **LPD6803 / LPD8803 / LPD8806 `creator: Greeled Electronic`.**
-   Recommendation: drop `creator` and list Greeled under `vendors`; Greeled
-   says it was founded in 2010 and the sheets date from 2008 and 2009.
-5. **pixelblaze-v3 `inputs.protocols`.** Art-Net / sACN reach its controls
-   only ("Pixelblaze does not accept raw pixel data over DMX").
-   Recommendation: leave the field absent, and say so in the entry's notes.
-6. **fadecandy `inputs.protocols`.** The board speaks only its own USB
-   protocol; the project's fcserver speaks OPC. Recommendation: record
-   `OPC`, since fcserver is the maker's own and the only supported way in.
-7. **luminaxa.** sACN is the Pro's feature; the entry is the regular
-   Luminxa. Recommendation: leave absent, or add a Pro entry.
-8. **"Checked, accepts none" for `inputs.protocols`.** Recommendation: let
-   an explicit empty list mean that, and make the designer honor it.
-9. **Unsupported import notes** ("49mA", "26V Vds, Max", "17V"; listed in
-   ISSUES.md). Recommendation: delete them in a batch once confirmed.
+All nine are settled (2026-12-25):
+
+1. [x] **`gpio.min` on ws2811 / ws2812** is 3.5 V, with the sheets' "0.7 VDD"
+       quoted. The designer now warns when a 3.3 V board drives them directly and
+       asks for a level shifter; with one, or on a 5 V output, it says nothing.
+2. [x] **HD108 / HD107S / NS107S idle current** stays absent until someone
+       measures one.
+3. [x] **NS8808** keeps the product page's 17.5 mA and 9-15 V.
+4. [x] **LPD6803 / LPD8803 / LPD8806**: `creator` dropped, Greeled under
+       `vendors`. The designer stays unnamed; Advatek's "Qiancai" is quoted on
+       lpd8803.
+5. [x] **pixelblaze-v3** has no `inputs.protocols`; its notes say pattern
+       software cannot send it pixels, with ElectroMage's DMX page as the source.
+6. [x] **fadecandy** lists `OPC`, through the project's own fcserver.
+7. [x] **luminaxa** stays without the field; no Pro entry was added.
+8. [x] **An empty `inputs.protocols` list means "checked, accepts none".**
+       Pages, tables, exports, and the compare page show "None" (`statedValue` in
+       `app/lib/fields.ts`); in the designer `inputProtocols` is `[]` for none
+       and `null` for unknown, and none rules out software that needs a protocol.
+       Software in `software.works_with` still counts as reaching it. Eleven
+       controllers are recorded so, one commit each. Left absent: pixblasters-ms1
+       (it is a monitor to the computer, so any software reaches it),
+       blink-tape-controller (its maker's page could not be read again), sp108e
+       and the two ProtoPixel controllers (networked, protocol undocumented),
+       thunderpack-wearable (takes whatever firmware is flashed), luminaxa,
+       eth032f-pixel-breakout, and pixpoe.
+9. [x] **Import notes.** Removed from ws2812, apa102, apa102c, and apa105.
+       The claim that no linked sheet prints them was wrong for four others,
+       which were corrected instead: apa104's sheet prints 49 mA as its data
+       output's drive and 26 V as its port rating; the 26 V on sk6812 and
+       sk6812-wwa and the 17 V on sk9822 are older revisions' output ratings.
+       sk6812's `channel_current` became 12 mA, from its current sheet.
 
 ## Things not to do
 
