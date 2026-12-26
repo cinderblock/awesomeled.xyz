@@ -96,9 +96,12 @@ sources:
       retrieved: '2026-12-10'
       notes: "WorldSemi's Chinese V1.2 (revision log: V1.2 '更新logo；增加应用电路' 20260716) p1: '提供SOP8、SOT23-8封装' (SOP8 and SOT23-8 offered). The English V1.1 still says 'SOP8 and FSOP8 package types available'."
   data.protocol:
-    url: https://www.lcsc.com/datasheet/C22371539.pdf
-    retrieved: '2026-11-18'
-    notes: "'单线归零码' (single-wire return-to-zero), up to 800 Kbps; T0H 220-380 ns, T1H 580 ns-1 us, T0L/T1L 580 ns-1 us, reset 280 us or more; 24 bits per chip sent G R B, MSB first. Same framing and timing as the WS2812B."
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2808-v1.1.pdf
+      retrieved: '2026-12-25'
+      notes: "V1.1: 'IC use single NZR communication mode', 24 bits per chip, 'Data transmit in order of GRB, high bit data sent at first'; T0H 220-380ns, T1H 580-840ns, T0L 900-5000ns, T1L 600-5000ns, bit at least 1.25µs, reset over 280µs. The Chinese V1.2 on world-semi.com has the same table"
+    - url: https://www.lcsc.com/datasheet/C22371539.pdf
+      retrieved: '2026-11-18'
+      notes: "Chinese V1.0 (2022): '单线归零码' (single-wire return-to-zero), up to 800 Kbps, with the wider low times of the WS2812B (T0L and T1L 580ns-1µs)"
 technical_notes:
   - 'Pins: OUT1-OUT3, DOUT, DIN1 (main data input), GND, DIN2 (auxiliary data input), VDD'
   - Up to 2 m between two points without extra circuitry; at least 1024 points at 30 frames/s
