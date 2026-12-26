@@ -247,6 +247,7 @@
 
 ### 27. The theme toggle does not set `color-scheme`
 
+- **Fixed:** 2026-12-26, with browser tests: each theme sets its `color-scheme`, and paper is always light.
 - **Severity / effort:** low / S
 - **Seen:** `.dark` (`app/styles/base.css:79`) and `.light` set colours but not `color-scheme`; only the `prefers-color-scheme` block at `:102-123` does. With the site in dark and the OS in light, the default focus ring computes to `rgb(16, 16, 16)` on a dark page, and scrollbars and form controls follow the OS.
 - **Fix:** `color-scheme: dark` on `.dark`, `light` on `.light`.

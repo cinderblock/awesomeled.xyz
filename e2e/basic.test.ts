@@ -53,6 +53,23 @@ test.describe('Basic functionality', () => {
     await expect(page.locator('nav >> text=Home')).toBeVisible();
   });
 
+  for (const [theme, system] of [
+    ['dark', 'light'],
+    ['light', 'dark'],
+  ] as const) {
+    test(`the ${theme} theme reaches the browser's own controls on a ${system} system`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: system });
+      await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+      await gotoReady(page, '/about');
+      await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
+      // Paper is white whatever the screen shows
+      await page.emulateMedia({ colorScheme: system, media: 'print' });
+      await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
+    });
+  }
+
   test('about page loads', async ({ page }) => {
     await page.goto('/about');
     await expect(page).toHaveTitle(/About/);
