@@ -159,6 +159,7 @@
 
 ### 15. A saved filter silently changes what a clean link shows
 
+- **Fixed:** 2026-12-26 (Cameron's call), with a browser test. A plain link never brings an old filter, sort, or search back. An entry opened from a filtered list shows that list's filters, and pressing them leads back to it, in the same tab and visit only. The chosen columns are still remembered.
 - **Severity / effort:** medium / S (needs a decision)
 - **Seen:** after visiting `/controllers?f=linked.pixels:SK9822`, opening plain `/controllers` later came up as "3 of 134" with the filter put back from `localStorage` (`app/lib/table-state.ts:84`, `DataTable.tsx:78-108`). It is by design (`plans/browse-ux.md`), but it never expires.
 - **Why it matters:** someone who follows a link to "the controllers table" days later sees three rows and no hint why, and two people looking at the same URL see different tables.
@@ -244,7 +245,7 @@
 
 ### 25. A question that spans attributes or categories cannot be asked in one place
 
-- **Fixed:** in part, `2e706462`, 2026-12-26, with unit and browser tests. Pixels and pixel ICs have a "Color type" (RGB, RGBW, or RGBCCT), and the site search knows voltages and yes/no features: "rgbw 12v backup" finds the WS2815 RGBW. One list of both categories would be a new page and waits for Cameron's yes.
+- **Fixed:** in part, `2e706462`, 2026-12-26, with unit and browser tests. Pixels and pixel ICs have a "Color type" (RGB, RGBW, or RGBCCT), and the site search knows voltages and yes/no features: "rgbw 12v backup" finds the WS2815 RGBW. One list of both categories was turned down (Cameron, 2026-12-26: pixels and pixel ICs don't belong together).
 - **Severity / effort:** medium / L
 - **Seen** for "a 12 V RGBW pixel with a backup line": global search gives 2 results for "12V RGBW" and none for "rgbw 12v backup". On `/pixels` the filters exist (Backup Line: Yes 12), but RGBW needs two ticks, "GRBW" and "RGBW", under Color Order, and `?q=RGBW&f=data.backup_line:yes` gives 0. Bare driver ICs of the same kind are a separate table (Pixel ICs), so the question has to be asked twice.
 - **Why it matters:** this is the kind of question the site exists to answer; today it needs insider knowledge of how the data is filed.
@@ -331,7 +332,7 @@
 
 ### 37. Copy: a few inconsistent names
 
-- **Fixed:** 2026-12-26. The system overview says "Art-Net" and "Wi-Fi"; README and CONTRIBUTING name Bun only and leave the dev address to the server, which prints it; README says "Cloudflare". About's two were already right. Adding Contribute to the header is left out: it changes the navigation, so it is Cameron's call.
+- **Fixed:** 2026-12-26. The system overview says "Art-Net" and "Wi-Fi"; README and CONTRIBUTING name Bun only and leave the dev address to the server, which prints it; README says "Cloudflare". About's two were already right. Contribute is in the header since 2026-12-26 (Cameron's yes), on windows wider than 860 px, and in the footer everywhere.
 - **Severity / effort:** low / S
 - **Seen:** `/system-overview` says "E1.31 / Artnet" and "WiFi" where the rest of the site says "Art-Net" and "Wi-Fi". About says "Google Sheets's" and "memory-less" (README: "Memoryless"). README says "CloudFlare", says Node 18 and npm work (CLAUDE.md says Bun only), and gives `http://localhost:5173` as the dev address. Contribute and the system overview are linked only from the footer.
 - **Fix:** one pass over these strings; add Contribute to the header.
@@ -397,7 +398,6 @@
 
 - **"What's new" feed:** an Atom feed or changelog page of added and re-reviewed entries, built from the same git history as #1. S to M.
 - **Alias URLs:** `/pixels/ws2812b` redirecting to `/pixels/ws2812`, so the names people type in the address bar and paste in forums resolve. S.
-- **Pixels and pixel ICs in one view:** a combined, filterable list for questions like #25. M to L.
 - **Saved views with names:** "my shortlist" instead of the silent restore in #15. M.
 - **Share sheet on phones:** `navigator.share` behind "Share & export". S.
 - **XLSX export:** sidesteps the CSV encoding problem in #28 and keeps units as numbers. M.
