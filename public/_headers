@@ -1,4 +1,11 @@
 # Cloudflare Pages response headers.
+
+# Everything the site loads is its own, apart from Cloudflare's visit counter.
+# Scripts inside the page are allowed because React Router puts its page data
+# in them, and Pages can't give each one a one-time key.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+
 # Built files carry a hash of their content in their name, so a changed file is
 # a new address and a browser never has to ask about an old one again. Nothing
 # outside /assets/ is named that way: leave the rest at the default lifetime.

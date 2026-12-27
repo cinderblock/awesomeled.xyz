@@ -47,6 +47,14 @@ test.describe('addresses', () => {
   });
 });
 
+test('pages may load only what is ours', async ({ request }) => {
+  // That nothing on a page breaks this shows in prerendered.test.ts and the
+  // main suite: a blocked file is an error in the console.
+  const policy = (await request.get('/controllers')).headers()['content-security-policy'] ?? '';
+  expect(policy).toContain("default-src 'self'");
+  expect(policy).toContain("object-src 'none'");
+});
+
 test.describe('caching and compression', () => {
   test('only files named after their content are cached for good', async ({ request }) => {
     const assets = readdirSync(join(CLIENT, 'assets'));
