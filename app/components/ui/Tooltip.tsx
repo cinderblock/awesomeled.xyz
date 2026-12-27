@@ -1,5 +1,5 @@
 import * as RadixTooltip from '@radix-ui/react-tooltip';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 /**
  * One provider for every tooltip on the page (mounted by the layout). A
@@ -26,18 +26,25 @@ export function Tooltip({
   children: React.ReactElement;
 }) {
   const [open, setOpen] = useState(false);
+  // How the current press began. The click that ends it can't be asked: on an
+  // iPhone a tap's click says it came from a mouse.
+  const touched = useRef(false);
+  const wasOpen = useRef(false);
   if (content == null || content === '') return children;
   return (
     <RadixTooltip.Root open={open} onOpenChange={setOpen}>
       <RadixTooltip.Trigger
         asChild
+        onPointerDown={(event) => {
+          touched.current = event.pointerType === 'touch';
+          wasOpen.current = open;
+        }}
         onClick={(event) => {
-          const { pointerType } = event.nativeEvent as PointerEvent;
-          if (pointerType !== 'touch' || event.currentTarget.matches('a, button')) return;
+          if (!touched.current || event.currentTarget.matches('a, button')) return;
           // Radix closes a tooltip on every click unless told not to. The next
-          // tap, here or elsewhere, closes it like any tap outside.
+          // tap, here or elsewhere, closes it.
           event.preventDefault();
-          setOpen(true);
+          setOpen(!wasOpen.current);
         }}
       >
         {children}

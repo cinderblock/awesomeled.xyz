@@ -21,8 +21,8 @@ export function downloadText(filename: string, text: string, mime: string): void
  * refuses (no permission, insecure context).
  */
 export async function copyText(text: string, html?: string): Promise<boolean> {
-  try {
-    if (html && typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+  if (html && typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+    try {
       await navigator.clipboard.write([
         new ClipboardItem({
           'text/plain': new Blob([text], { type: 'text/plain' }),
@@ -30,7 +30,11 @@ export async function copyText(text: string, html?: string): Promise<boolean> {
         }),
       ]);
       return true;
+    } catch {
+      // Some browsers allow plain text only: better that than nothing
     }
+  }
+  try {
     await navigator.clipboard.writeText(text);
     return true;
   } catch {

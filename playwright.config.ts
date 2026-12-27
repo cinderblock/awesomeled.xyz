@@ -6,12 +6,18 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = Number(process.env.E2E_PORT) || 5173;
 const BASE_URL = `http://localhost:${PORT}`;
 
+// The dev server is what a run starts by itself: nothing to build first, and
+// an edit shows up at once. E2E_BUILT=1 runs the same tests on the built site
+// (`bun run build` first) instead. CI does, because it is what visitors get
+// and a page opens in a fraction of the time.
+const BUILT = !!process.env.E2E_BUILT;
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 3 : undefined,
   // `open: 'never'`: by default a failed local run opens the HTML report in a
   // browser window, on top of whatever the person at the machine is doing.
   // The report is still written (playwright-report/); `bunx playwright
@@ -28,6 +34,12 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+    },
+    // Every browser on an iPhone is WebKit, so the phone tests run there too.
+    {
+      name: 'iPhone',
+      testMatch: 'mobile.test.ts',
+      use: { ...devices['iPhone 15'] },
     },
     // Visual mode for debugging: headed with slowMo, so it opens windows on
     // the desktop. Opt-in only (`bun run test:e2e:visual`), never part of a
@@ -48,7 +60,8 @@ export default defineConfig({
       : []),
   ],
   webServer: {
-    command: `bun run dev --port ${PORT} --strictPort`,
+    command: BUILT ? 'bun scripts/serve-build.ts' : `bun run dev --port ${PORT} --strictPort`,
+    env: { PORT: String(PORT) },
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

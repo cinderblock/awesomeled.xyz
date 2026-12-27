@@ -294,10 +294,13 @@ test.describe('Tapping', () => {
     await gotoReady(page, '/controllers/falcon-f16v5');
     const tip = page.getByRole('tooltip');
     await expect(tip).toHaveCount(0);
-    await page.locator('.icon-badge', { hasText: 'Standalone' }).first().tap();
-    await expect(tip).toContainText('no computer needed');
-    await page.getByRole('heading', { level: 1 }).tap();
-    await expect(tip).toHaveCount(0);
+    const badge = page.locator('.icon-badge', { hasText: 'Standalone' }).first();
+    for (const next of [badge, page.getByRole('heading', { level: 1 })]) {
+      await badge.tap();
+      await expect(tip).toContainText('no computer needed');
+      await next.tap();
+      await expect(tip).toHaveCount(0);
+    }
   });
 
   test('a price in another currency says what it is in dollars', async ({ page }) => {
@@ -311,5 +314,34 @@ test.describe('Tapping', () => {
 
     await gotoReady(page, '/controllers/deskontrol-lite-16');
     await expect(page.locator('.price-converted')).toHaveText(/^About \$[\d,]+ USD \(rate as of /);
+  });
+
+  test('a menu closes when the page around it is tapped', async ({ page }) => {
+    await gotoReady(page, '/controllers');
+    await page.getByRole('button', { name: 'Sort', exact: true }).tap();
+    const menu = page.getByRole('menu');
+    await expect(menu).toBeVisible();
+    const box = (await menu.boundingBox())!;
+    // The strip of page beside the menu, whichever side has more room
+    const x = box.x > 390 - box.x - box.width ? box.x / 2 : (box.x + box.width + 390) / 2;
+    await page.touchscreen.tap(x, box.y + box.height / 2);
+    await expect(menu).toHaveCount(0);
+  });
+
+  test('copying a table falls back to plain text where a browser allows only that', async ({
+    page,
+  }) => {
+    await gotoReady(page, '/controllers?q=falcon');
+    await page.evaluate(() => {
+      navigator.clipboard.write = () => Promise.reject(new DOMException('', 'NotAllowedError'));
+      navigator.clipboard.writeText = (text) => {
+        document.documentElement.dataset.copied = text;
+        return Promise.resolve();
+      };
+    });
+    await page.getByRole('button', { name: 'Share & export' }).tap();
+    await page.getByRole('menuitem', { name: 'Copy for a spreadsheet' }).tap();
+    await expect(page.locator('.toast')).toContainText('for a spreadsheet');
+    await expect(html(page)).toHaveAttribute('data-copied', /^Name\t/);
   });
 });
