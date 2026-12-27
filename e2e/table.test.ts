@@ -253,6 +253,25 @@ test.describe('Search', () => {
     await expect.poll(() => rowCount(page)).toBe(total);
     await expect(search).toHaveValue('');
   });
+
+  test('a link opened right after typing still opens', async ({ page }) => {
+    await gotoReady(page, '/controllers');
+    // Pages arrive slowly enough for the search's delayed write to the URL to
+    // come due while the entry is on its way
+    await page.route(/\.data(\?|$)/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      await route.continue();
+    });
+    // In one go: Playwright's own steps can take longer than the delay
+    await page.evaluate(() => {
+      const box = document.querySelector<HTMLInputElement>('input[type="search"]')!;
+      const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+      setValue.call(box, 'falcon');
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+      document.querySelector<HTMLAnchorElement>('a.data-table-entry-link')!.click();
+    });
+    await expect(page).toHaveURL(/\/controllers\/[^/?]+$/);
+  });
 });
 
 test.describe('Columns', () => {

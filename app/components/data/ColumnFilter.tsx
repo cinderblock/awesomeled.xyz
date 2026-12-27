@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import type { BaseEntry } from '~/lib/types';
 import { countFacet, facetKey, numericRange } from '~/lib/table-model';
@@ -12,6 +12,7 @@ import {
   type FilterValue,
 } from '~/lib/table-state';
 import { formatQuantity, parseNumberWithUnit } from '~/lib/units';
+import { useDelayedWrite } from '~/hooks/useDelayedWrite';
 import { useNow } from '~/hooks/useNow';
 import type { TableColumn } from './table-columns';
 
@@ -275,7 +276,7 @@ function NumericFilter({
 
   const [minText, setMinText] = useState(() => show(value?.min));
   const [maxText, setMaxText] = useState(() => show(value?.max));
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const write = useDelayedWrite(350);
 
   // What the inputs currently mean; used to tell an outside change (a chip
   // removed, a link followed) from our own
@@ -293,13 +294,6 @@ function NumericFilter({
     if (read(maxText) !== value?.max) setMaxText(show(value?.max));
   }
 
-  useEffect(
-    () => () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    },
-    []
-  );
-
   const apply = (nextMin: string, nextMax: string, strict = value?.strict ?? false) => {
     const min = read(nextMin);
     const max = read(nextMax);
@@ -311,12 +305,11 @@ function NumericFilter({
   };
 
   const schedule = (nextMin: string, nextMax: string) => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => apply(nextMin, nextMax), 350);
+    write.schedule(() => apply(nextMin, nextMax));
   };
 
   const applyNow = () => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
+    write.cancel();
     apply(minText, maxText);
   };
 
@@ -444,7 +437,7 @@ function StringFilter({
   onChange,
 }: FilterEditorProps & { value: Extract<FilterValue, { fuzzy: boolean }> | undefined }) {
   const [text, setText] = useState(value?.value ?? '');
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const write = useDelayedWrite(250);
 
   // Re-seed when the applied value changes from outside (a chip removed)
   const [applied, setApplied] = useState(value?.value);
@@ -453,19 +446,9 @@ function StringFilter({
     if ((value?.value ?? '') !== text.trim()) setText(value?.value ?? '');
   }
 
-  useEffect(
-    () => () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    },
-    []
-  );
-
   const handleChange = (next: string) => {
     setText(next);
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => {
-      onChange(next.trim() ? { value: next.trim(), fuzzy: true } : undefined);
-    }, 250);
+    write.schedule(() => onChange(next.trim() ? { value: next.trim(), fuzzy: true } : undefined));
   };
 
   return (

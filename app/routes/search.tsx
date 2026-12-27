@@ -1,7 +1,8 @@
 import { Search as SearchIcon } from 'lucide-react';
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { PageWrapper } from '~/components/layout/PageWrapper';
+import { useDelayedWrite } from '~/hooks/useDelayedWrite';
 import { useHydrated } from '~/hooks/useHydrated';
 import { useUrlText } from '~/hooks/useUrlText';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
@@ -37,24 +38,16 @@ export default function SearchPage() {
   const hydrated = useHydrated();
   const urlQuery = hydrated ? (searchParams.get('q') ?? '') : '';
   const [text, setText, sent] = useUrlText(urlQuery);
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const write = useDelayedWrite(200);
   const { index, failed } = useSearchIndex(true);
-
-  useEffect(
-    () => () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    },
-    []
-  );
 
   const onChange = (value: string) => {
     setText(value);
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => {
+    write.schedule(() => {
       const q = value.trim();
       sent(q);
       setSearchParams(q ? { q } : {}, { replace: true });
-    }, 200);
+    });
   };
 
   const query = text.trim();
