@@ -1,7 +1,7 @@
 import { History } from 'lucide-react';
 import { useNow } from '~/hooks/useNow';
 import { PriceOptionList } from '~/components/data/PriceOptions';
-import { formatPriceText, parsePrice } from '~/lib/currency';
+import { formatPriceText, parsePrice, usdEquivalent } from '~/lib/currency';
 import { priceOptions } from '~/lib/price-options';
 import {
   type PriceSource,
@@ -129,7 +129,14 @@ export function PriceDetail({
       </>
     );
   } else {
-    body = <span className="tabular-nums">{priceText(value) ?? String(value)}</span>;
+    const parsed = parsePrice(value);
+    const inDollars = parsed && usdEquivalent(parsed);
+    body = (
+      <>
+        <span className="tabular-nums">{priceText(value) ?? String(value)}</span>
+        {inDollars && <span className="price-converted">{inDollars}</span>}
+      </>
+    );
   }
   return (
     <div className="price-detail">

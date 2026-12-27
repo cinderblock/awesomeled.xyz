@@ -286,3 +286,30 @@ test.describe('Card list', () => {
     expect(await sidewaysOverflow(page)).toBe(0);
   });
 });
+
+test.describe('Tapping', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test('a badge explains itself, and the next tap closes it', async ({ page }) => {
+    await gotoReady(page, '/controllers/falcon-f16v5');
+    const tip = page.getByRole('tooltip');
+    await expect(tip).toHaveCount(0);
+    await page.locator('.icon-badge', { hasText: 'Standalone' }).first().tap();
+    await expect(tip).toContainText('no computer needed');
+    await page.getByRole('heading', { level: 1 }).tap();
+    await expect(tip).toHaveCount(0);
+  });
+
+  test('a price in another currency says what it is in dollars', async ({ page }) => {
+    // In a table, on a tap; a card is one big link, so there the entry says it
+    await page.addInitScript(() =>
+      localStorage.setItem('awesomeledlist_table_view', JSON.stringify('table'))
+    );
+    await gotoReady(page, '/controllers?q=deskontrol+lite+16&cols=name,price');
+    await page.locator('td[data-col="price"] .tabular-nums').first().tap();
+    await expect(page.getByRole('tooltip')).toContainText(/^About \$[\d,]+ USD \(rate as of /);
+
+    await gotoReady(page, '/controllers/deskontrol-lite-16');
+    await expect(page.locator('.price-converted')).toHaveText(/^About \$[\d,]+ USD \(rate as of /);
+  });
+});

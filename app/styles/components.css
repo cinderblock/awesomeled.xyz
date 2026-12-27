@@ -895,6 +895,7 @@ a.entry-updated:hover {
 .price-range-summary {
   display: none;
 }
+.price-converted,
 .price-as-of {
   color: var(--muted-foreground);
   font-size: 0.75rem;

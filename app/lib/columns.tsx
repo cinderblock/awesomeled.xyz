@@ -15,6 +15,7 @@ import {
   fromUSD,
   formatPriceText,
   RATES_AS_OF,
+  usdEquivalent,
 } from './currency';
 import { TIER_LABELS, TIER_TIP, tierRank, type Tier } from './tiers';
 import { priceOptions } from './price-options';
@@ -287,7 +288,6 @@ function formatPrice(v: unknown, item?: Record<string, unknown>) {
     );
   }
 
-  const usd = toUSD(parsed);
   // Decimal-align: whole-dollar prices get invisible cents so the ones digits
   // line up with prices that show cents (column is right-aligned).
   const hasCents = parsed.amount % 1 !== 0;
@@ -301,16 +301,7 @@ function formatPrice(v: unknown, item?: Record<string, unknown>) {
       {plain && !hasCents && <span style={{ visibility: 'hidden' }}>.00</span>}
     </span>
   );
-  if (parsed.currency !== 'USD' && usd != null) {
-    return (
-      <Tooltip
-        content={`≈ $${Math.round(usd).toLocaleString('en-US')} USD (rates as of ${RATES_AS_OF})`}
-      >
-        {rendered}
-      </Tooltip>
-    );
-  }
-  return rendered;
+  return <Tooltip content={usdEquivalent(parsed)}>{rendered}</Tooltip>;
 }
 
 // Package column: physical.packages (canonical names, common.json

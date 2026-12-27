@@ -102,6 +102,23 @@ export function toUSD(p: ParsedPrice): number | null {
 }
 
 /**
+ * "About $1,360 USD (rate as of 2026-11-18)" for a price in another currency.
+ * Null for one in dollars, a free one, or a currency without a rate.
+ */
+export function usdEquivalent(p: ParsedPrice): string | null {
+  const low = toUSD(p);
+  if (p.currency === 'USD' || !low) return null;
+  const dollars = (amount: number) =>
+    `$${amount.toLocaleString('en-US', {
+      minimumFractionDigits: amount < 10 ? 2 : 0,
+      maximumFractionDigits: amount < 10 ? 2 : 0,
+    })}`;
+  const high = p.max == null ? null : toUSD({ ...p, amount: p.max });
+  const figure = high == null ? dollars(low) : `${dollars(low)}–${dollars(high)}`;
+  return `About ${figure} USD (rate as of ${RATES_AS_OF})`;
+}
+
+/**
  * Normalized USD value for sorting/filtering. Arrays (price tiers) compare by
  * their cheapest tier.
  */
