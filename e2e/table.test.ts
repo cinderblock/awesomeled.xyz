@@ -117,14 +117,36 @@ test.describe('Filtering', () => {
     await gotoReady(page, '/controllers?f=nope:zzz&sort=bogus');
     expect(await rowCount(page)).toBe(total);
     await expect(page.locator('.data-table-active-filters')).toHaveCount(0);
-    expect(
-      await page.evaluate(() => localStorage.getItem('awesomeledlist_filters_controllers'))
-    ).toBeNull();
 
     // The parts that do exist still count
     await gotoReady(page, '/controllers?f=nope:zzz|wled_compatible:yes&sort=bogus*price');
     await expect(page.locator('.data-table-filter-tag')).toHaveText([/^WLED/, /Sorted by Price/]);
     expect(await rowCount(page)).toBeLessThan(total);
+  });
+
+  test('a plain link shows every entry, whatever was filtered before', async ({ page }) => {
+    await gotoReady(page, '/controllers');
+    const total = await rowCount(page);
+    await gotoReady(page, '/controllers?q=falcon&f=status:active&sort=price');
+    const some = await rowCount(page);
+    expect(some).toBeGreaterThan(0);
+    expect(some).toBeLessThan(total);
+    const firstEntry = page.locator('tbody tr[data-row-id] a[href^="/controllers/"]').first();
+
+    // An entry opened from the list leads back to it...
+    await firstEntry.click();
+    await page.locator('.entry-filter-chips').click();
+    await expect(page.locator('.data-table-count')).toHaveText(`${some} of ${total} entries`);
+    expect(searchParams(page).get('q')).toBe('falcon');
+    expect(searchParams(page).get('sort')).toBe('price');
+
+    // ...and a link without a filter is just that
+    await firstEntry.click();
+    await page.locator('.breadcrumb').getByRole('link', { name: 'Controllers' }).click();
+    await expect.poll(() => rowCount(page)).toBe(total);
+    await gotoReady(page, '/controllers');
+    expect(await rowCount(page)).toBe(total);
+    expect(searchParams(page).has('f')).toBe(false);
   });
 
   test('the filters panel finds a field by one of its values', async ({ page }) => {

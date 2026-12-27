@@ -80,8 +80,29 @@ export type FilterState = Record<string, FilterValue>;
 /** How a column filters; mirrors `FilterConfig['type']` in columns.tsx. */
 export type FilterKind = 'numeric' | 'select' | 'boolean' | 'string' | 'date';
 
+/** sessionStorage key prefix; see `saveListView` */
+export const LIST_VIEW_KEY = 'list-view:';
+
+/**
+ * Keeps the list a visitor is looking at, as a query string, so that an entry
+ * opened from it can lead back there. For this tab and this visit only, and
+ * only the entry page reads it: a plain link to a table never brings an old
+ * filter back.
+ */
+export function saveListView(
+  categoryId: string,
+  view: Record<'q' | 'sort' | 'f', string | null | undefined>
+): void {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(view)) if (value) query.set(key, value);
+  try {
+    sessionStorage.setItem(LIST_VIEW_KEY + categoryId, query.toString());
+  } catch {
+    // best effort only
+  }
+}
+
 // localStorage key prefixes
-export const FILTER_STORAGE_KEY = 'awesomeledlist_filters_';
 export const COLUMNS_STORAGE_KEY = 'awesomeledlist_columns_';
 /** Pre-column-picker format: a list of hidden default columns */
 export const LEGACY_HIDDEN_COLUMNS_STORAGE_KEY = 'awesomeledlist_hidden_columns_';

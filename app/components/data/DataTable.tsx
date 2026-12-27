@@ -33,7 +33,6 @@ import {
 import {
   COLUMNS_STORAGE_KEY,
   cycleSort,
-  FILTER_STORAGE_KEY,
   isBooleanFilter,
   isFilterActive,
   isSelectFilter,
@@ -42,6 +41,7 @@ import {
   parseFilters,
   parseSort,
   resolveVisibleColumns,
+  saveListView,
   serializeCols,
   serializeFilters,
   serializeSort,
@@ -76,37 +76,6 @@ interface DataTableProps {
 export type Density = 'comfortable' | 'compact';
 
 const INACTIVE_STATUSES = ['discontinued', 'end-of-life'];
-
-// Table state kept per category in localStorage (same clean format as the URL)
-interface StoredFilters {
-  q?: string;
-  sort?: string;
-  dir?: string;
-  f?: string;
-}
-
-function saveFiltersToStorage(categoryId: string, state: StoredFilters) {
-  try {
-    const stored = Object.fromEntries(Object.entries(state).filter(([, value]) => value));
-    if (Object.keys(stored).length > 0) {
-      localStorage.setItem(FILTER_STORAGE_KEY + categoryId, JSON.stringify(stored));
-    } else {
-      localStorage.removeItem(FILTER_STORAGE_KEY + categoryId);
-    }
-  } catch {
-    // localStorage may not be available
-  }
-}
-
-function loadFiltersFromStorage(categoryId: string): StoredFilters | null {
-  try {
-    const stored = localStorage.getItem(FILTER_STORAGE_KEY + categoryId);
-    if (stored) return JSON.parse(stored) as StoredFilters;
-  } catch {
-    // localStorage may not be available or data may be corrupted
-  }
-  return null;
-}
 
 // Saved column layout, migrating the old "hidden columns" list on first read
 function loadSavedColumns(categoryId: string, defaults: string[]): string[] | null {
@@ -179,29 +148,20 @@ export function DataTable({ data, fields, facts, category }: DataTableProps) {
     [filterParam, columnMap, isKnown]
   );
 
-  // Bare visits resume where this device left off: the last filters / sort /
-  // search, and the saved column layout. A URL that already carries state wins.
+  // Which columns to show is this device's preference, so a bare visit gets the
+  // saved layout. Filters, sort, and search only ever come from the URL: the
+  // same link shows everyone the same rows.
   const hasRestoredRef = useRef(false);
   useEffect(() => {
     if (!urlReady || hasRestoredRef.current) return;
     hasRestoredRef.current = true;
 
-    const restore: Record<string, string> = {};
-    const hasUrlState = ['q', 'sort', 'dir', 'f'].some((key) => searchParams.has(key));
-    if (!hasUrlState) {
-      const saved = loadFiltersFromStorage(categoryId);
-      for (const key of ['q', 'sort', 'dir', 'f'] as const) {
-        if (saved?.[key]) restore[key] = saved[key]!;
-      }
-    }
-    if (!searchParams.has('cols')) {
-      const saved = loadSavedColumns(categoryId, defaultKeys);
-      const cols = saved
-        ? serializeCols(resolveVisibleColumns(saved, defaultKeys, isKnown), defaultKeys)
-        : null;
-      if (cols) restore.cols = cols;
-    }
-    if (Object.keys(restore).length > 0) updateParams(restore, true);
+    if (searchParams.has('cols')) return;
+    const saved = loadSavedColumns(categoryId, defaultKeys);
+    const cols = saved
+      ? serializeCols(resolveVisibleColumns(saved, defaultKeys, isKnown), defaultKeys)
+      : null;
+    if (cols) updateParams({ cols }, true);
   }, [urlReady, categoryId, searchParams, defaultKeys, isKnown, updateParams]);
 
   const filtersParam = useCallback(
@@ -215,13 +175,13 @@ export function DataTable({ data, fields, facts, category }: DataTableProps) {
     [columnMap]
   );
 
-  // Remember filters / sort / search whenever they change, as the table read
-  // them: what a link had wrong is not worth keeping
+  // An entry opened from here offers the way back to this list, as the table
+  // read it: what a link had wrong is not worth keeping
   useEffect(() => {
     if (!urlReady) return;
-    saveFiltersToStorage(categoryId, {
+    saveListView(categoryId, {
       q: urlSearch,
-      sort: serializeSort(sortLayers, defaultDirFor) ?? undefined,
+      sort: serializeSort(sortLayers, defaultDirFor),
       f: filtersParam(filters),
     });
   }, [urlReady, categoryId, urlSearch, sortLayers, defaultDirFor, filters, filtersParam]);

@@ -15,7 +15,7 @@ import {
   PencilRuler,
 } from 'lucide-react';
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { parseFilters, getFilterDescription, FILTER_STORAGE_KEY } from '~/lib/table-state';
+import { parseFilters, getFilterDescription, LIST_VIEW_KEY } from '~/lib/table-state';
 import { CompareButton } from '~/components/compare/CompareTray';
 import { designerHref } from '~/lib/designer/links';
 import { GithubIcon, YoutubeIcon } from '~/components/ui/BrandIcons';
@@ -440,12 +440,12 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
   const nextEntry =
     orderIndex >= 0 && orderIndex < order.length - 1 ? { id: order[orderIndex + 1] } : null;
 
-  // The category's saved filters (what the table restores when you go back)
-  const savedFiltersRaw = useSyncExternalStore(
+  // The filtered list this entry was opened from, if there was one
+  const listView = useSyncExternalStore(
     emptySubscribe,
     () => {
       try {
-        return localStorage.getItem(FILTER_STORAGE_KEY + category.id) ?? '';
+        return sessionStorage.getItem(LIST_VIEW_KEY + category.id) ?? '';
       } catch {
         return '';
       }
@@ -453,18 +453,16 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
     () => ''
   );
   const filterChips: { key: string; text: string }[] = [];
-  try {
-    const saved = JSON.parse(savedFiltersRaw || 'null') as { f?: string; q?: string } | null;
-    if (saved?.q) filterChips.push({ key: 'q', text: `search: "${saved.q}"` });
-    if (saved?.f) {
-      const columns = getColumnsForCategory(category.id);
-      for (const [key, value] of Object.entries(parseFilters(saved.f))) {
-        const label = columns.find((c) => c.key === key)?.label ?? key;
-        filterChips.push({ key, text: `${label}: ${getFilterDescription(value)}` });
-      }
+  const listParams = new URLSearchParams(listView);
+  const listSearch = listParams.get('q');
+  if (listSearch) filterChips.push({ key: 'q', text: `search: "${listSearch}"` });
+  const listFilters = listParams.get('f');
+  if (listFilters) {
+    const columns = getColumnsForCategory(category.id);
+    for (const [key, value] of Object.entries(parseFilters(listFilters))) {
+      const label = columns.find((c) => c.key === key)?.label ?? key;
+      filterChips.push({ key, text: `${label}: ${getFilterDescription(value)}` });
     }
-  } catch {
-    // no saved filters
   }
 
   // j/k: previous/next entry without going back up to the table.
@@ -557,8 +555,8 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
           categoryThemed
         />
         {filterChips.length > 0 && (
-          <Tooltip content="Filters active on the category table — click to go back to the filtered list">
-            <Link to={category.path} className="entry-filter-chips">
+          <Tooltip content="Back to the filtered list">
+            <Link to={`${category.path}?${listView}`} className="entry-filter-chips">
               {filterChips.map((chip) => (
                 <span key={chip.key} className="entry-filter-chip">
                   {chip.text}
