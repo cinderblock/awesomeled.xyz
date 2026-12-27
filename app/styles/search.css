@@ -140,6 +140,13 @@
   }
 }
 
+/* Up to tablets, the search box needs the room: Contribute is in the footer */
+@media (max-width: 860px) {
+  .site-nav a[href='/contribute'] {
+    display: none;
+  }
+}
+
 /* Phones: Protocols is in the footer (the header has room for two words) */
 @media (max-width: 520px) {
   .site-nav a[href='/protocols'] {
