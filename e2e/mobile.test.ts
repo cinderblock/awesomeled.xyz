@@ -371,8 +371,9 @@ test.describe('Tapping', () => {
     await page.locator('.combobox').first().getByRole('combobox').tap();
     const list = page.getByRole('listbox');
     await expect(list).toBeVisible();
-    const heading = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
-    await page.touchscreen.tap(heading.x + 20, heading.y + heading.height / 2);
+    // The list opens under the field, so what is just above it is plain page
+    const field = (await page.locator('.combobox').first().boundingBox())!;
+    await page.touchscreen.tap(field.x + 20, field.y - 30);
     await expect(list).toHaveCount(0);
   });
 
