@@ -299,7 +299,7 @@ function formatPrice(v: unknown, item?: Record<string, unknown>) {
       {item && <PriceStaleMark source={getPriceSource(item)} status={item.status} />}
       {prefix}
       {formatPriceText(parsed, hasCents)}
-      {plain && !hasCents && <span style={{ visibility: 'hidden' }}>.00</span>}
+      {plain && !hasCents && <span className="data-table-cents-pad">.00</span>}
     </span>
   );
   return <Tooltip content={usdEquivalent(parsed)}>{rendered}</Tooltip>;

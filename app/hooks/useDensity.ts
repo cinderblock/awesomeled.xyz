@@ -2,22 +2,24 @@ import { useCallback, useEffect } from 'react';
 import { useHydrated } from '~/hooks/useHydrated';
 import { useNarrowScreen } from '~/hooks/useNarrowScreen';
 import { DENSITY_PREF, usePref } from '~/lib/prefs';
+import type { TableLayout } from './useTableLayout';
 
 export type Density = 'comfortable' | 'compact';
 
 /**
- * How tall table rows are. Dense is the default, as in a spreadsheet; a
- * table on a phone (cards are the default there) starts roomy, where rows
- * are tapped. Either can be chosen explicitly and the choice is remembered
- * on this device.
+ * How tall table rows are, or how much a card says. A table is dense by
+ * default, as in a spreadsheet, and roomy on a phone, where rows are tapped.
+ * Cards are the other way around: short on a phone, where they stack up one
+ * by one, and full on a wide screen, where they were asked for. Either can be
+ * chosen explicitly and the choice is remembered on this device.
  *
  * The density is a `data-density` attribute on <html>, set before first
  * paint by the inline script in root.tsx.
  */
-export function useDensity(): [Density, () => void] {
+export function useDensity(layout: TableLayout): [Density, () => void] {
   const [pref, setPref] = usePref<Density>(DENSITY_PREF);
   const narrow = useNarrowScreen();
-  const automatic: Density = narrow ? 'comfortable' : 'compact';
+  const automatic: Density = narrow === (layout === 'cards') ? 'compact' : 'comfortable';
   const density: Density = pref === 'compact' || pref === 'comfortable' ? pref : automatic;
 
   // Neither the saved choice nor the screen width is known while hydrating:

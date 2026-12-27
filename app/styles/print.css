@@ -183,6 +183,7 @@
   }
 
   .data-table-thumb,
+  .data-table-cents-pad,
   .data-table-qty-pad {
     display: none !important;
   }

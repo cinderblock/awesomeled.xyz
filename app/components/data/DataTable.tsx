@@ -68,6 +68,8 @@ interface DataTableProps {
   data: BaseEntry[];
   /** The category's field catalog (see lib/fields) */
   fields: FieldMeta[];
+  /** A line of key facts per entry id, for short cards */
+  facts: Record<string, string>;
   category: { id: string; name: string; path: string };
 }
 
@@ -127,7 +129,7 @@ function loadSavedColumns(categoryId: string, defaults: string[]): string[] | nu
  *
  * Mount with `key={category.id}` so each category gets fresh state.
  */
-export function DataTable({ data, fields, category }: DataTableProps) {
+export function DataTable({ data, fields, facts, category }: DataTableProps) {
   const categoryId = category.id;
   const categoryPath = category.path;
   // URL state with writes that apply in the same frame (see useTableParams)
@@ -340,8 +342,17 @@ export function DataTable({ data, fields, category }: DataTableProps) {
     writeSort(next);
   };
 
-  // ---- Density -------------------------------------------------------------
-  const [density, toggleDensity] = useDensity();
+  // What a short card shows besides the usual: columns this visitor sorted by,
+  // filtered on, or added
+  const askedKeys = useMemo(
+    () =>
+      new Set([
+        ...sortLayers.map((layer) => layer.key),
+        ...Object.keys(filters),
+        ...visibleKeys.filter((key) => !defaultKeys.includes(key)),
+      ]),
+    [sortLayers, filters, visibleKeys, defaultKeys]
+  );
 
   // ---- Picking rows to compare ---------------------------------------------
   const compareItems = useCompareItems();
@@ -366,6 +377,8 @@ export function DataTable({ data, fields, category }: DataTableProps) {
 
   // ---- Layout: a table, or a card per entry (the default on phones) --------
   const [layout, toggleLayout] = useTableLayout();
+  const [density, toggleDensity] = useDensity(layout);
+  const dense = density === 'compact';
 
   // ---- Sticky header -------------------------------------------------------
   const {
@@ -668,16 +681,22 @@ export function DataTable({ data, fields, category }: DataTableProps) {
             <button
               type="button"
               className="btn btn--ghost btn--sm data-table-density"
-              aria-pressed={density === 'compact'}
+              aria-pressed={dense}
               aria-label={
-                density === 'compact'
-                  ? 'Dense rows are on. Switch to roomy rows'
-                  : 'Roomy rows are on. Switch to dense rows'
+                layout === 'cards'
+                  ? dense
+                    ? 'Short cards are on. Switch to full cards'
+                    : 'Full cards are on. Switch to short cards'
+                  : dense
+                    ? 'Dense rows are on. Switch to roomy rows'
+                    : 'Roomy rows are on. Switch to dense rows'
               }
               onClick={toggleDensity}
             >
-              {density === 'compact' ? <Rows4 size={16} /> : <Rows3 size={16} />}
-              <span className="btn-label">{density === 'compact' ? 'Dense' : 'Roomy'}</span>
+              {dense ? <Rows4 size={16} /> : <Rows3 size={16} />}
+              <span className="btn-label">
+                {layout === 'cards' ? (dense ? 'Short' : 'Full') : dense ? 'Dense' : 'Roomy'}
+              </span>
             </button>
             <button
               type="button"
@@ -866,6 +885,8 @@ export function DataTable({ data, fields, category }: DataTableProps) {
                       key={item.id}
                       item={item}
                       columns={visibleColumns}
+                      askedKeys={askedKeys}
+                      facts={facts[item.id]}
                       categoryPath={categoryPath}
                       thumbCategory={showThumbs ? categoryId : undefined}
                       picked={pickedIds.has(String(item.id))}
@@ -912,6 +933,8 @@ export function DataTable({ data, fields, category }: DataTableProps) {
 const TableRow = memo(function TableRow({
   item,
   columns,
+  askedKeys,
+  facts,
   categoryPath,
   thumbCategory,
   picked,
@@ -921,6 +944,8 @@ const TableRow = memo(function TableRow({
 }: {
   item: BaseEntry;
   columns: TableColumn[];
+  askedKeys: ReadonlySet<string>;
+  facts: string;
   categoryPath: string;
   /** Category id when names carry a product thumbnail */
   thumbCategory?: string;
@@ -954,10 +979,13 @@ const TableRow = memo(function TableRow({
           key={col.key}
           column={col}
           item={item}
+          asked={askedKeys.has(col.key)}
           categoryPath={categoryPath}
           thumbCategory={thumbCategory}
         />
       ))}
+      {/* Only short cards show it: the table and full cards have the columns */}
+      <td className="data-table-facts">{facts}</td>
     </tr>
   );
 });
@@ -965,11 +993,14 @@ const TableRow = memo(function TableRow({
 function TableCell({
   column,
   item,
+  asked,
   categoryPath,
   thumbCategory,
 }: {
   column: TableColumn;
   item: BaseEntry;
+  /** Sorted by, filtered on, or added: a short card shows it too */
+  asked: boolean;
   categoryPath: string;
   thumbCategory?: string;
 }) {
@@ -984,6 +1015,7 @@ function TableCell({
       data-col={column.key}
       data-label={column.label || undefined}
       data-empty={empty ? '' : undefined}
+      data-asked={asked ? '' : undefined}
       data-filterable={clickable ? '' : undefined}
     >
       <WithMeasuredMark

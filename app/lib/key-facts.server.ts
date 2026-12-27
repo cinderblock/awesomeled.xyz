@@ -61,3 +61,18 @@ export function keyFacts(
   }
   return facts;
 }
+
+// About what fits on one line of a card on a phone
+const CARD_LINE = 42;
+
+/** As many key facts as fit on a short card, which shows the price by itself. */
+export function cardFacts(categoryId: string, entry: BaseEntry): string {
+  const columns = factColumns(categoryId).filter((c) => c.key !== 'price');
+  let line = '';
+  for (const fact of keyFacts(categoryId, entry, columns, 4)) {
+    const longer = line ? `${line} · ${fact}` : fact;
+    if (line && longer.length > CARD_LINE) break;
+    line = longer;
+  }
+  return line;
+}

@@ -105,7 +105,7 @@ test.describe('Fields', () => {
   const FIELDS = [
     { path: '/', field: '#home-search-input' },
     { path: '/controllers', field: '.data-table-search-input' },
-    { path: '/protocols', field: '.proto-checker-field select' },
+    { path: '/protocols', field: '.combobox input' },
     { path: '/designer', field: '.designer-title-input' },
     { path: '/search', field: '.search-page-input input' },
   ];
@@ -180,6 +180,27 @@ test.describe('Card list', () => {
     expect(first.width).toBeGreaterThan(330);
     expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
 
+    // Short, so a screen holds several: who makes it, what it is, what it costs
+    expect(first.height).toBeLessThan(130);
+    const short = cards(page).filter({ has: page.getByText('Falcon F16V5', { exact: true }) });
+    await expect(short.locator('.data-table-facts')).toContainText('16 outputs');
+    await expect(short.locator('td[data-col="price"]')).toBeVisible();
+    await expect(short.locator('td[data-col="outputs.count"]')).toBeHidden();
+  });
+
+  test('a short card adds what the list is sorted by or filtered on', async ({ page }) => {
+    await gotoReady(page, '/controllers?sort=status&f=outputs.count:16-');
+    const card = cards(page).filter({ has: page.getByText('Falcon F16V5', { exact: true }) });
+    await expect(card.locator('td[data-col="status"]')).toBeVisible();
+    await expect(card.locator('td[data-col="outputs.count"]')).toBeVisible();
+    await expect(card.locator('td[data-col="updated"]')).toBeHidden();
+  });
+
+  test('full cards have every column, and the choice sticks', async ({ page }) => {
+    await gotoReady(page, '/controllers');
+    await page.getByRole('button', { name: /Switch to full cards/ }).click();
+    await expect(cards(page).first().locator('.data-table-facts')).toBeHidden();
+
     // Each value carries its column's name; what an entry doesn't record is left out
     const label = await cards(page)
       .first()
@@ -195,6 +216,10 @@ test.describe('Card list', () => {
         (cells) => cells.filter((cell) => cell.getClientRects().length > 0).length
       )
     ).toBe(0);
+
+    await gotoReady(page, '/pixels');
+    await expect(html(page)).toHaveAttribute('data-density', 'comfortable');
+    await expect(cards(page).first().locator('td[data-col="updated"]')).toBeVisible();
   });
 
   test("no category's cards scroll sideways", async ({ page }) => {
@@ -229,6 +254,7 @@ test.describe('Card list', () => {
     ).toContainText('Falcon F16V4');
 
     // A value pill filters by that value, as it does in the table
+    await page.getByRole('button', { name: /Switch to full cards/ }).click();
     await cards(page).first().locator('td[data-col="status"] .badge').click();
     await expect.poll(() => searchParams(page).get('f')).toMatch(/^status:/);
     await expect(page).toHaveURL(/\/controllers\?/);

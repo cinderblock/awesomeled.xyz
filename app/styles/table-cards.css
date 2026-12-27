@@ -116,6 +116,7 @@ html[data-table-layout='cards'] .data-table-qty {
   width: auto;
 }
 
+html[data-table-layout='cards'] .data-table-cents-pad,
 html[data-table-layout='cards'] .data-table-qty-pad {
   display: none;
 }
@@ -204,6 +205,128 @@ html[data-table-layout='cards'] .data-table tbody tr:nth-child(n) > td[data-col=
   color: var(--muted-foreground);
 }
 
+/* ---- Short cards: name, maker, a line of facts, and the price ------------- */
+.data-table .data-table-facts,
+html[data-table-layout='cards'] .data-table tbody tr:nth-child(n) > td.data-table-facts {
+  display: none;
+}
+
+html[data-table-layout='cards'][data-density='compact'] .data-table tbody tr:nth-child(n) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.125rem var(--space-3);
+  margin-bottom: var(--space-2);
+  padding: 0.625rem var(--space-3);
+}
+
+/* The picture stands beside all the lines instead of in the first */
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  tr:has(.data-table-thumb:not(:empty)):nth-child(n) {
+  min-height: 4rem;
+  padding-left: 4.75rem;
+}
+
+html[data-table-layout='cards'][data-density='compact'] .data-table-thumb {
+  position: absolute;
+  top: 0.75rem;
+  left: var(--space-3);
+  margin: 0;
+}
+
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  tr:nth-child(n)
+  > td:not([data-asked], [data-col='name'], [data-col='creator'], [data-col='price']):not(
+    .data-table-select,
+    .data-table-facts,
+    .data-table-empty
+  ) {
+  display: none;
+}
+
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  tr:nth-child(n)
+  > td:is([data-col='name'], [data-col='creator'], .data-table-facts) {
+  grid-column: 1;
+  order: 0;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  tr:nth-child(n)
+  > td[data-col='name'] {
+  grid-row: 1;
+}
+
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  td[data-col='name']
+  .data-table-entry-link {
+  font-size: 0.9375rem;
+}
+
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  tr:nth-child(n)
+  > td[data-col='creator'] {
+  grid-row: 2;
+  font-size: 0.8125rem;
+}
+
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  tr:nth-child(n)
+  > td.data-table-facts:not(:empty) {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  font-size: 0.8125rem;
+}
+
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  tr:nth-child(n)
+  > td[data-col='price'] {
+  grid-column: 2;
+  grid-row: 1;
+  align-items: flex-end;
+  max-width: 9rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  td[data-col='price']::before,
+html[data-table-layout='cards'][data-density='compact'] .data-table .price-range-summary {
+  display: none;
+}
+
+/* What was sorted by, filtered on, or added: a line each under the facts */
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  tr:nth-child(n)
+  > td[data-asked]:not([data-col='name'], [data-col='creator'], [data-col='price']) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.5rem;
+  font-size: 0.8125rem;
+}
+
 /* ---- Corner controls ------------------------------------------------------ */
 html[data-table-layout='cards'] .data-table tbody tr:nth-child(n) > td[data-col='__select'],
 html[data-table-layout='cards'] .data-table tbody tr:nth-child(n) > td[data-col='links'] {
@@ -230,6 +353,14 @@ html[data-table-layout='cards'] .data-table td.data-table-select input {
 
 html[data-table-layout='cards'] .data-table-link-icon {
   padding: 0.25rem;
+}
+
+html[data-table-layout='cards'][data-density='compact']
+  .data-table
+  tbody
+  tr:nth-child(n)
+  > td[data-col='__select'] {
+  top: 1.875rem;
 }
 
 /* ---- Empty result ---------------------------------------------------------- */
@@ -261,11 +392,6 @@ html[data-table-layout='cards'] .data-table-controls-inner {
   }
 }
 
-/* Row height is not a thing in cards */
-html[data-table-layout='cards'] .data-table-density {
-  display: none;
-}
-
 /* On phones this is one tap away in Filters → Status */
 @media (max-width: 640px) {
   .data-table-inactive-toggle {
@@ -292,6 +418,13 @@ html[data-table-layout='cards'] .data-table-density {
   .data-table-count {
     flex: 1 1 4rem;
     line-height: 1.25;
+  }
+}
+
+/* The smallest phones: narrower buttons keep the toolbar to two rows */
+@media (max-width: 350px) {
+  .data-table-tools .btn {
+    padding-inline: 0.375rem;
   }
 }
 

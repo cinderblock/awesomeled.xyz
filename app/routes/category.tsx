@@ -4,6 +4,7 @@ import { loadCategoryIntro } from '~/lib/category-intro.server';
 import { getCategoryById, loadCategoryTableData } from '~/lib/data';
 import { loadFieldCatalog } from '~/lib/fields.server';
 import { pageMeta, pageTitle } from '~/lib/meta';
+import { cardFacts } from '~/lib/key-facts.server';
 import { categorySeo } from '~/lib/seo.server';
 import { DataTable } from '~/components/data/DataTable';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
@@ -41,10 +42,15 @@ export async function loader({ params }: Route.LoaderArgs) {
   // Every field the category's entries carry: optional columns, filters, exports
   const fields = loadFieldCatalog(categoryId);
 
+  const facts = Object.fromEntries(
+    entries.map((entry) => [entry.id, cardFacts(categoryId, entry)])
+  );
+
   return {
     category,
     entries,
     fields,
+    facts,
     seo: categorySeo(category, entries.length),
     // What the category is and what to look for (description.md), as HTML
     intro: loadCategoryIntro(categoryId),
@@ -70,7 +76,7 @@ export async function clientLoader({ params, serverLoader }: Route.ClientLoaderA
 clientLoader.hydrate = true;
 
 export default function CategoryPage({ loaderData }: Route.ComponentProps) {
-  const { category, entries, fields, intro } = loaderData;
+  const { category, entries, fields, facts, intro } = loaderData;
 
   return (
     <PageWrapper category={category}>
@@ -89,7 +95,13 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
       </header>
 
       {/* Keyed so each category starts with its own table state */}
-      <DataTable key={category.id} data={entries} fields={fields} category={category} />
+      <DataTable
+        key={category.id}
+        data={entries}
+        fields={fields}
+        facts={facts}
+        category={category}
+      />
 
       <p className="category-contribute">
         Know of {category.name.toLowerCase()} that should be here, or see a value that is wrong?{' '}
