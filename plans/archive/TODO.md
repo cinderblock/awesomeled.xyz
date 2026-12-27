@@ -4,7 +4,7 @@
 
 - [ ] Complete database review and possible refactor — every category's
       schema reviewed and typed, ~230 facts re-checked at makers' docs
-      ([plans/database-review.md](plans/database-review.md)); open: the
+      ([plans/database-review.md](../database-review.md)); open: the
       owner questions listed there
 
 ## Done

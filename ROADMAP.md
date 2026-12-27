@@ -2,7 +2,7 @@
 
 Current work queue for Awesome LED. The original data/UX overhaul
 (per-category pages, rich datatypes, cross-links, images, pills, the System
-Designer) shipped to production 2026-07-02 — see OVERHAUL-PLAN.md for that
+Designer) shipped to production 2026-07-02 — see [plans/archive/OVERHAUL-PLAN.md](plans/archive/OVERHAUL-PLAN.md) for that
 history. This is what's next.
 
 ## In flight

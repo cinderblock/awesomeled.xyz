@@ -51,6 +51,16 @@ Findings from [site-audit.md](site-audit.md).
    - Now on React Router 8, Vite 8, TypeScript 6, ESLint 10, lucide-react 1, marked 18, textlint 16, cspell 10. The live and backup builds have the same files and the same text on every page as before.
    - TypeScript 7 waits for typescript-eslint, which allows versions below 6.1.
 
+## Fifth round (Cameron, 2026-12-26: "yes, keep going")
+
+The rest of [site-audit.md](site-audit.md).
+
+1. [ ] CI and the repo: #21 speed, #22 flaky tests, #23 WebKit, #41 spelling, #42 leftovers, #43 (`bun run check` instead of a hook, which would change every clone's git settings), #44 content policy (HSTS is a zone setting, Cameron's), #45 copy and menus on phones
+2. [ ] Entry pages: #18 card layout, #31 structured data and titles, #34 404s and alias addresses
+3. [ ] Phones and controls: #24 page length, #40 native controls
+4. [ ] #26 page speed
+5. [ ] #25 a filter for a white channel (pixels and pixel ICs in one list would be a new page: needs Cameron's yes)
+
 ## Open questions for the user
 
 1. Contributor names for the About page ([spreadsheet-parity.md](spreadsheet-parity.md)).
@@ -69,6 +79,8 @@ Freezing the Google Sheet is Cameron's to do (recommended; steps in [spreadsheet
 - Vite's `resolve.tsconfigPaths` doesn't cover imports inside MDX files, so `~/` stays an alias in `vite.config.ts`.
 - React Router renames the 404 fallback to `index.html` when the site is in a folder (the GitHub Pages build); `react-router.config.ts` puts the name back.
 - Playwright on the build host deletes browser versions other projects don't use from its shared cache. Set `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` there and run `bunx playwright install --only-shell chromium` if it is empty.
+- WebKit reports a tap's click as `pointerType: "mouse"`; its `pointerdown` says `touch`.
+- WebKit doesn't start on the build host (missing system libraries); `--project=iPhone` runs on the development machine and in CI.
 - The WS2816A V1-B and V2-B differ by one header bit, so strictly they are two protocols. They share one file with a warning in its notes; split it if a controller ever lists them apart.
 - Since stage 1, pages answer without a trailing slash (`/pixels`), and `/pixels/` redirects to it. The GitHub Pages backup answers both forms.
 - `.claude/skills/deploy/check-deploy.ts` has no `.env.local` on the development machine, so Cloudflare Pages build status can't be read here; deploys are confirmed by the GitHub Actions run and by probing https://awesomeled.xyz.

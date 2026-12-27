@@ -28,7 +28,8 @@ bun install
 # Start development server
 bun run dev
 
-# Run tests (unit, then end-to-end in headless Chromium)
+# Run tests (unit, then end-to-end in headless browsers;
+# `bunx playwright install chromium webkit` gets those, once)
 bun run test:unit
 bun run test:e2e
 ```
@@ -647,9 +648,10 @@ bun run dev
 bun run build
 
 # Serve the production build the way static hosting does
-bun scripts/serve-build.ts
+bun run start
 
-# Run tests (unit, then end-to-end in headless Chromium)
+# Run tests (unit, then end-to-end in headless browsers;
+# `bunx playwright install chromium webkit` gets those, once)
 bun run test:unit
 bun run test:e2e
 

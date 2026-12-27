@@ -16,18 +16,6 @@ import { useDelayedWrite } from '~/hooks/useDelayedWrite';
 import { useNow } from '~/hooks/useNow';
 import type { TableColumn } from './table-columns';
 
-// Filter value types live in lib/table-state; re-exported for existing imports
-export type {
-  BooleanFilterValue,
-  DateFilterValue,
-  FilterState,
-  FilterValue,
-  NumericFilterValue,
-  SelectFilterValue,
-  StringFilterValue,
-} from '~/lib/table-state';
-export { isFilterActive } from '~/lib/table-state';
-
 /**
  * Loose "since" text: a year (2024), year-month (2024-06), or a full date.
  * Returns a normalized ISO day, or null when it isn't date-ish.

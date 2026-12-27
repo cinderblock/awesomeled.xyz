@@ -64,9 +64,6 @@ import { useDensity } from '~/hooks/useDensity';
 import { useUrlText } from '~/hooks/useUrlText';
 import { useTableLayout } from '~/hooks/useTableLayout';
 
-// Re-exported for existing imports; these live in lib/table-state now
-export { FILTER_STORAGE_KEY, getFilterDescription, parseFilters } from '~/lib/table-state';
-
 interface DataTableProps {
   data: BaseEntry[];
   /** The category's field catalog (see lib/fields) */

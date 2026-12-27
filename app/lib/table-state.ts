@@ -466,8 +466,3 @@ export function resolveVisibleColumns(
 export function selectFilterHref(categoryPath: string, key: string, value: string): string {
   return `${categoryPath}?f=${key}:${escapeFilterValue(value)}`;
 }
-
-/** `?f=` link for a boolean column. */
-export function booleanFilterHref(categoryPath: string, key: string, value: boolean): string {
-  return `${categoryPath}?f=${key}:${value ? 'yes' : 'no'}`;
-}

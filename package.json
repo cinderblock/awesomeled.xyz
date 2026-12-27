@@ -5,7 +5,7 @@
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
-    "start": "react-router-serve ./build/server/index.js",
+    "start": "bun scripts/serve-build.ts",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -14,8 +14,9 @@
     "format:check": "prettier --check .",
     "spell": "cspell .",
     "spell:check": "cspell --no-progress .",
+    "check": "bun run validate && bun run format:check && bun run lint && bun run typecheck && bun run test:unit && bun run spell:check",
     "test:unit": "bun test tests/unit",
-    "test:e2e": "playwright test --project=chromium",
+    "test:e2e": "playwright test --project=chromium --project=iPhone",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:visual": "E2E_VISUAL=1 playwright test --project=visual --workers=1",
     "test:prod": "playwright test --config playwright.prod.config.ts",
@@ -69,14 +70,11 @@
     "prettier": "^3.10.3",
     "textlint": "^16",
     "textlint-filter-rule-allowlist": "^4.0.0",
-    "textlint-rule-doubled-spaces": "^1.0.3",
     "textlint-rule-no-dead-link": "^6.2.3",
-    "textlint-rule-no-todo": "^2.0.1",
     "textlint-rule-terminology": "^5.2.16",
     "typescript": "^6",
     "typescript-eslint": "^8.77.0",
     "vite": "^8.4.6",
-    "vite-plugin-devtools-json": "^1.1.2",
-    "yaml-eslint-parser": "^2.1.0"
+    "vite-plugin-devtools-json": "^1.1.2"
   }
 }

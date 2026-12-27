@@ -44,5 +44,10 @@ is dated "now", with a warning.
 
 ## Pushing
 
+Run `bun run check` first: it is everything CI's first job checks (database,
+formatting, lint, types, unit tests, spelling), in under a minute. A new name in
+an entry is known to the spell check by itself; other new terms go in
+`.cSpell/words.txt`. The site writes American English.
+
 Push `master` to origin without asking (Cameron, 2026-12-10). Watch the deploy
 afterwards (`deploy` skill). Force-pushes still need a yes each time.

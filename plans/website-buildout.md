@@ -14,7 +14,7 @@ compare, rich filtering, shareable URLs, exports).
 - Main checkout: `C:\Users\camer\git\Personal Projects\list.awesomeled.xyz`.
 - Each workstream runs in its own T3 thread and git worktree, branched from `origin/master`.
 - Bun only. Checks: `bun run validate`, `bun run lint`, `bun run format:check`, typecheck, tests (see `package.json`).
-- Existing planning docs: `ROADMAP.md` (current queue), `TODO.md`, `OVERHAUL-PLAN.md` (history), `database/issues.txt` (known data bugs).
+- Existing planning docs: `ROADMAP.md` (current queue), `plans/archive/TODO.md`, `plans/archive/OVERHAUL-PLAN.md` (history), `database/issues.txt` (known data bugs).
 
 ## Decisions already made (don't re-ask)
 

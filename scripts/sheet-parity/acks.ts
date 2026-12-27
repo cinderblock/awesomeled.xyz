@@ -34,7 +34,3 @@ export function findAck(key: string, value: string): Ack | undefined {
   const list = Array.isArray(a) ? a : [a];
   return list.find((x) => x.value === undefined || String(x.value).trim() === value.trim());
 }
-
-export function allAckKeys(): string[] {
-  return Object.keys(raw);
-}
