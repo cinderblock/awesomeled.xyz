@@ -120,7 +120,7 @@ export function importedEntries(categories: string[]): Map<string, string> {
   const out = new Map<string, string>();
   const paths: string[] = [];
   for (const cat of categories) {
-    let listing = '';
+    let listing: string;
     try {
       listing = execFileSync(
         'git',

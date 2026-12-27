@@ -263,7 +263,7 @@ function parseOneFilter(part: string, opts: ParseOptions): [string, FilterValue]
   if (raw === '!*') return [key, { present: false }];
 
   const kind = opts.kindOf?.(key);
-  let value: FilterValue | null = null;
+  let value: FilterValue | null;
 
   switch (kind) {
     case 'select':
