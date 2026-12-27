@@ -129,6 +129,23 @@
   background-color: var(--accent);
 }
 
+.compare-tray-kbd {
+  padding: 0 0.3rem;
+  font-family: inherit;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.75;
+}
+
+/* No keyboard, no key to press */
+@media (hover: none) {
+  .compare-tray-kbd {
+    display: none;
+  }
+}
+
 .compare-tray-hint {
   font-size: 0.8125rem;
   color: var(--muted-foreground);

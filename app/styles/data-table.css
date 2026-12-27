@@ -244,6 +244,13 @@
 }
 
 /* Alternating row colors */
+/* Scrolled to by the keyboard, a row stops clear of the bars stuck above it
+   (header, category tabs, toolbar, column names) and the compare tray below */
+.data-table tbody tr {
+  scroll-margin-top: var(--stuck-above-rows);
+  scroll-margin-bottom: 5rem;
+}
+
 .data-table tbody tr:nth-child(odd) {
   background-color: var(--background);
 }
@@ -494,21 +501,21 @@
   transform: scale(1.05);
 }
 
-/* Keyboard-active row (j/k navigation) */
-.data-table tbody tr.data-table-row--active > td {
+/* The row the keyboard is on (j/k, or Tab to its name) */
+.data-table tbody tr:has(.data-table-entry-link:focus-visible) > td {
   background: color-mix(in oklab, var(--category-primary, #2563eb) 10%, transparent);
 }
 /* The sticky name cell has opaque zebra backgrounds at higher specificity
    (tr:nth-child(...) td[data-col='name']); outrank them and keep the
    highlight opaque (so scrolled content stays covered), mixed over the
    matching stripe color so the row reads uniformly */
-.data-table tbody tr.data-table-row--active:nth-child(odd) td[data-col='name'] {
+.data-table tbody tr:has(.data-table-entry-link:focus-visible):nth-child(odd) td[data-col='name'] {
   background-color: color-mix(in oklab, var(--category-primary, #2563eb) 10%, var(--background));
 }
-.data-table tbody tr.data-table-row--active:nth-child(even) td[data-col='name'] {
+.data-table tbody tr:has(.data-table-entry-link:focus-visible):nth-child(even) td[data-col='name'] {
   background-color: color-mix(in oklab, var(--category-primary, #2563eb) 10%, var(--muted));
 }
-.data-table tbody tr.data-table-row--active > td:first-child {
+.data-table tbody tr:has(.data-table-entry-link:focus-visible) > td:first-child {
   box-shadow: inset 2px 0 0 var(--category-primary, #2563eb);
 }
 

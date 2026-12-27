@@ -180,6 +180,68 @@ test.describe('Keyboard', () => {
     });
   }
 
+  test('a new page gets the focus on its heading, wherever the link was', async ({ page }) => {
+    await gotoReady(page, '/about');
+    // The first page is left alone: the first Tab stop is the skip link
+    await expect(page.locator('body')).toBeFocused();
+
+    await page.getByRole('navigation', { name: 'Categories' }).getByText('Fuses').click();
+    const heading = page.getByRole('heading', { level: 1 });
+    await expect(heading).toHaveText('Fuses');
+    await expect(heading).toBeFocused();
+
+    // A changed query string is the same page: the search box keeps the focus
+    const search = page.getByRole('searchbox', { name: 'Search Fuses' });
+    await search.fill('holder');
+    await expect(page).toHaveURL(/q=holder/);
+    await expect(search).toBeFocused();
+    // Escape clears the box, as in any search box, and stays there
+    await search.press('Escape');
+    await expect(search).toHaveValue('');
+    await expect(search).toBeFocused();
+
+    // From entry to entry the heading is the same element with a new text
+    await page.locator('.data-table-entry-link').first().click();
+    await expect(page).toHaveURL(/\/fuses\/./);
+    await expect(heading).toBeFocused();
+    const first = await heading.innerText();
+    await page.keyboard.press('j');
+    await expect(heading).not.toHaveText(first);
+    await expect(heading).toBeFocused();
+  });
+
+  test('rows are walked, picked, and compared without a mouse', async ({ page }) => {
+    await gotoReady(page, '/controllers');
+    const names = page.locator('.data-table-container .data-table-entry-link');
+    const said = page.getByRole('status').filter({ hasText: /comparison/ });
+
+    await page.keyboard.press('/');
+    await page.keyboard.press('ArrowDown');
+    await expect(names.nth(0)).toBeFocused();
+    await page.keyboard.press('x');
+    await expect(said).toHaveText(/ added to comparison, 1 of 4\. Pick one more to compare\.$/);
+
+    // Far enough down that the page scrolls: the row stays clear of the bars
+    for (let i = 0; i < 30; i++) await page.keyboard.press('j');
+    await expect(names.nth(30)).toBeFocused();
+    for (let i = 0; i < 25; i++) await page.keyboard.press('k');
+    await expect(names.nth(5)).toBeFocused();
+    const covered = await names.nth(5).evaluate((link) => {
+      const { left, top, height } = link.getBoundingClientRect();
+      const hit = document.elementFromPoint(left + 5, top + height / 2);
+      return !link.contains(hit);
+    });
+    expect(covered, 'the focused row is under something').toBe(false);
+
+    await page.keyboard.press('x');
+    await expect(said).toHaveText(/2 of 4\. Press C to compare\.$/);
+    await expect(names.nth(5)).toBeFocused();
+
+    await page.keyboard.press('c');
+    await expect(page).toHaveURL(/\/compare\?e=/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+  });
+
   test("an entry's picture opens as a dialog and gives focus back", async ({ page }) => {
     await gotoReady(page, '/microboards/beaglebone-black');
     const thumb = page.getByRole('button', { name: /^Enlarge image of/ });

@@ -3,10 +3,12 @@ import { ArrowRight, CornerDownLeft, Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { withBase } from '~/lib/base';
+import { isOverlayOpen, isTyping } from '~/lib/keyboard';
 import { searchIndex, type SearchDoc } from '~/lib/search';
 import {
   closeSearch,
   openSearch,
+  returnFocusFromSearch,
   usePaletteState,
   useSearchIndex,
   type PalettePick,
@@ -42,6 +44,13 @@ interface Item {
   doc?: SearchDoc;
 }
 
+/** "12 results" for a screen reader, which cannot see the list change */
+function resultCount(count: number): string {
+  if (count === 0) return 'No results';
+  if (count === 1) return '1 result';
+  return count === HIT_LIMIT ? `${HIT_LIMIT} or more results` : `${count} results`;
+}
+
 // A plain destination row: a label, a line of explanation, an arrow
 function linkRow(label: string, hint: string) {
   return (
@@ -72,14 +81,9 @@ export function SearchPalette() {
         return;
       }
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || open) return;
-      const t = e.target as HTMLElement;
-      const typing =
-        t instanceof HTMLInputElement ||
-        t instanceof HTMLTextAreaElement ||
-        t instanceof HTMLSelectElement ||
-        t.isContentEditable;
+      if (isTyping(e.target) || isOverlayOpen()) return;
       // Category tables use "/" for their own search box
-      if (typing || document.querySelector('.data-table-search-input, [role="dialog"]')) return;
+      if (document.querySelector('.data-table-search-input')) return;
       e.preventDefault();
       openSearch();
     };
@@ -91,7 +95,16 @@ export function SearchPalette() {
     <Dialog.Root open={open} onOpenChange={(next) => (next ? openSearch() : closeSearch())}>
       <Dialog.Portal>
         <Dialog.Overlay className="drawer-overlay" />
-        <Dialog.Content className="search-palette" aria-describedby={undefined}>
+        <Dialog.Content
+          className="search-palette"
+          aria-describedby={undefined}
+          // Radix gives the focus back to a Dialog.Trigger, and this has none:
+          // buttons all over the site open it
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            returnFocusFromSearch();
+          }}
+        >
           <Dialog.Title className="sr-only">Search {SITE_NAME}</Dialog.Title>
           {/* Mounted fresh on every open, so it starts clean */}
           <PaletteBody initialQuery={query} pick={pick} />
@@ -235,6 +248,10 @@ function PaletteBody({ initialQuery, pick }: { initialQuery: string; pick?: Pale
         />
         <kbd>esc</kbd>
       </div>
+
+      <p className="sr-only" role="status">
+        {trimmed && index ? resultCount(hits.length) : ''}
+      </p>
 
       <div ref={listRef} id="search-palette-results" role="listbox" className="search-palette-list">
         {items.map((item, i) => (

@@ -1,5 +1,7 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { useLocation } from 'react-router';
 import { useHydrated } from '~/hooks/useHydrated';
+import { isTyping } from '~/lib/keyboard';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { CategoryNav } from './CategoryNav';
@@ -13,6 +15,33 @@ interface LayoutProps {
   children: ReactNode;
 }
 
+/**
+ * A click on a link swaps the page without loading one, so the browser neither
+ * moves the focus nor says that anything happened. Focusing the new page's
+ * heading does both: a screen reader reads it, and Tab goes on from there.
+ */
+function useFocusNewPage() {
+  const { pathname } = useLocation();
+  const shownRef = useRef(pathname);
+  useEffect(() => {
+    // The first page is the browser's business, and a changed query string
+    // (a filter, a design) is still the same page
+    if (shownRef.current === pathname) return;
+    shownRef.current = pathname;
+    const main = document.getElementById('main-content');
+    // The new page put the focus in a box of its own
+    if (main?.contains(document.activeElement) && isTyping(document.activeElement)) return;
+    const target = main?.querySelector<HTMLElement>('h1') ?? main;
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    // From entry to entry it is the same heading with a new text, and focusing
+    // what has the focus already says nothing
+    target.blur();
+    // Where to scroll is up to <ScrollRestoration>
+    target.focus({ preventScroll: true });
+  }, [pathname]);
+}
+
 export function Layout({ children }: LayoutProps) {
   // Add class to html element to hide native scrollbar
   useEffect(() => {
@@ -21,6 +50,8 @@ export function Layout({ children }: LayoutProps) {
       document.documentElement.classList.remove('has-pixel-scrollbar');
     };
   }, []);
+
+  useFocusNewPage();
 
   // The page is prerendered, so it looks ready before it is. Mark the moment
   // React has taken over AND applied what the prerender could not know (the

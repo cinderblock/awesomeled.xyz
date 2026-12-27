@@ -63,7 +63,10 @@ html[data-table-layout='cards'] .data-table tbody tr:nth-child(n) {
   box-shadow: var(--shadow-sm);
 }
 
-html[data-table-layout='cards'] .data-table tbody tr.data-table-row--active:nth-child(n),
+html[data-table-layout='cards']
+  .data-table
+  tbody
+  tr:has(.data-table-entry-link:focus-visible):nth-child(n),
 html[data-table-layout='cards'] .data-table tbody tr.data-table-row--picked:nth-child(n) {
   border-color: var(--category-primary, var(--primary));
   box-shadow: 0 0 0 1px var(--category-primary, var(--primary));

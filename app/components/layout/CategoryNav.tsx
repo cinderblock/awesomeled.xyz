@@ -89,11 +89,14 @@ export function CategoryNav() {
 
   return (
     <nav className={navClasses} aria-label="Categories">
-      {/* Left scroll arrow */}
+      {/* The arrows are for a mouse. The keyboard does not need them, because a
+          focused tab scrolls into view, and it must not land on one: an arrow
+          disappears at the end of the strip and would take the focus along. */}
       <button
         onClick={() => scroll('left')}
         className={`category-nav-arrow category-nav-arrow--left${showLeftArrow ? ' category-nav-arrow--shown' : ''}`}
         aria-label="Scroll left"
+        tabIndex={-1}
       >
         <ChevronLeft size={16} />
       </button>
@@ -126,11 +129,11 @@ export function CategoryNav() {
         </div>
       </div>
 
-      {/* Right scroll arrow */}
       <button
         onClick={() => scroll('right')}
         className={`category-nav-arrow category-nav-arrow--right${showRightArrow ? ' category-nav-arrow--shown' : ''}`}
         aria-label="Scroll right"
+        tabIndex={-1}
       >
         <ChevronRight size={16} />
       </button>

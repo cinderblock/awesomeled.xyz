@@ -36,6 +36,7 @@ import { entryImages, imageUrl, licenseUrl, thumbSize, type EntryImage } from '~
 import { CopyLinkButton, EntryContribute } from '~/components/entry/EntryActions';
 import { ImageViewer } from '~/components/entry/ImageViewer';
 import { pageMeta, pageTitle } from '~/lib/meta';
+import { isOverlayOpen, isTyping } from '~/lib/keyboard';
 import { entryHistoryUrl, SITE_NAME } from '~/lib/site';
 import { entrySeo } from '~/lib/seo.server';
 import { DatasheetEditions } from '~/components/entry/DatasheetEditions';
@@ -468,15 +469,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key !== 'j' && e.key !== 'k') return;
-      const t = e.target as HTMLElement;
-      if (
-        t instanceof HTMLInputElement ||
-        t instanceof HTMLTextAreaElement ||
-        t instanceof HTMLSelectElement ||
-        t.isContentEditable
-      ) {
-        return;
-      }
+      if (isTyping(e.target) || isOverlayOpen()) return;
       const target = e.key === 'j' ? nextEntry?.id : prevEntry?.id;
       if (target) {
         e.preventDefault();

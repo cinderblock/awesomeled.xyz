@@ -40,8 +40,14 @@ test.describe('Search everything', () => {
     await page.keyboard.press('ArrowUp');
     await expect(options.first()).toHaveAttribute('aria-selected', 'true');
 
+    // A screen reader is told how much there is to move through
+    await expect(dialog.getByRole('status')).toHaveText(/^\d+ (or more )?results$/);
+    await input.fill('zzzzqqq');
+    await expect(dialog.getByRole('status')).toHaveText('No results');
+
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Search everything' })).toBeFocused();
   });
 
   test('with nothing typed it lists the categories and pages', async ({ page }) => {

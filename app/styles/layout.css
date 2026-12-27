@@ -30,8 +30,10 @@
   outline-offset: 2px;
 }
 
-/* Focused by the skip link only; it is not a control, so no ring */
-.layout-main:focus {
+/* Focused by the skip link, and a page's heading after navigation (Layout.tsx).
+   Neither is a control, so no ring. */
+.layout-main:focus,
+.layout-main h1:focus {
   outline: none;
 }
 
@@ -237,7 +239,7 @@
   justify-content: center;
   z-index: 10;
   /* Shown only while there is more to scroll to on that side. Hidden with
-     `visibility` too, so the keyboard doesn't stop on a button nobody sees. */
+     `visibility` too, so a screen reader doesn't find a button nobody sees. */
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

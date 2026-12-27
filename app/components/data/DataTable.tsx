@@ -12,12 +12,13 @@ import {
   X,
 } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { Badge, getBadgeForValue, TextPill } from '~/components/ui/FeatureBadges';
 import { readField, type FieldMeta } from '~/lib/fields';
 import { WithMeasuredMark } from '~/components/data/Measured';
 import { COMPARE_MAX, entryRef, toggleCompare, useCompareItems } from '~/lib/compare';
 import { firstImageFile, imageUrl, thumbSources } from '~/lib/images';
+import { isOverlayOpen, isTyping } from '~/lib/keyboard';
 import { getPref, setPref, usePref } from '~/lib/prefs';
 import { queryTerms } from '~/lib/search-text';
 import { newIssueUrl } from '~/lib/site';
@@ -135,7 +136,6 @@ export function DataTable({ data, fields, category }: DataTableProps) {
   // `urlReady` is false while hydrating: the prerendered table has no query
   // string, so nothing here may act on the URL until it turns true
   const [searchParams, updateParams, urlReady] = useTableParams();
-  const navigate = useNavigate();
 
   // ---- Columns -------------------------------------------------------------
   const columns = useMemo(() => buildTableColumns(categoryId, fields), [categoryId, fields]);
@@ -377,54 +377,66 @@ export function DataTable({ data, fields, category }: DataTableProps) {
   // ---- Layout: a table, or a card per entry (the default on phones) --------
   const [layout, toggleLayout] = useTableLayout();
 
+  // ---- Sticky header -------------------------------------------------------
+  const {
+    scrollContainerRef,
+    tableRef,
+    controlsRef,
+    stickyHeaderScrollRef,
+    showStickyHeader,
+    columnWidths,
+    controlsHeight,
+    headerHeight,
+  } = useStickyHeader(sortedData, visibleKeys, density, layout);
+
   // ---- Keyboard navigation -------------------------------------------------
-  // "/" focuses search, j/k walk the (filtered, sorted) rows, Enter opens the
-  // active row, Esc clears.
+  // "/" focuses search, and Enter or the down arrow there goes on to the first
+  // row. j/k walk the (filtered, sorted) rows by moving the focus from name to
+  // name, so Enter opens the entry, and a screen reader reads it out. x picks
+  // the row for comparison.
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const [activeRow, setActiveRow] = useState(-1);
-  const clampedActive = Math.min(activeRow, sortedData.length - 1);
+  // Where j/k go on from when the focus has left the rows
+  const lastRowRef = useRef<string | null>(null);
+
+  const focusRow = useCallback(
+    (index: number) => {
+      const row = tableRef.current?.tBodies[0]?.rows[index];
+      const link = row?.querySelector<HTMLElement>('.data-table-entry-link');
+      if (!row || !link) return;
+      lastRowRef.current = row.dataset.rowId ?? null;
+      // The row's scroll margin clears the bars stuck above the table, which
+      // the browser's own scrolling to the link would not
+      link.focus({ preventScroll: true });
+      row.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    },
+    [tableRef]
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      const typing =
-        t instanceof HTMLInputElement ||
-        t instanceof HTMLTextAreaElement ||
-        t instanceof HTMLSelectElement ||
-        t.isContentEditable;
-      if (typing) {
-        if (e.key === 'Escape') t.blur();
-        return;
-      }
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      // Leave keys alone while a dialog or menu is open
-      if (document.querySelector('[role="dialog"], [role="menu"]')) return;
+      if (isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey || isOverlayOpen()) return;
 
       if (e.key === '/') {
         e.preventDefault();
         searchInputRef.current?.focus();
         searchInputRef.current?.select();
-      } else if (e.key === 'j' || e.key === 'k') {
-        e.preventDefault();
-        const delta = e.key === 'j' ? 1 : -1;
-        const base = clampedActive < 0 ? (delta > 0 ? -1 : 0) : clampedActive;
-        const next = Math.max(0, Math.min(sortedData.length - 1, base + delta));
-        setActiveRow(next);
-        document
-          .querySelector(`tr[data-row-id="${CSS.escape(String(sortedData[next].id))}"]`)
-          ?.scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'Enter' && clampedActive >= 0 && sortedData[clampedActive]) {
-        if (t instanceof HTMLButtonElement || t instanceof HTMLAnchorElement) return;
-        navigate(`${categoryPath}/${sortedData[clampedActive].id}`);
-      } else if (e.key === 'x' && clampedActive >= 0 && sortedData[clampedActive]) {
-        togglePick(sortedData[clampedActive]);
-      } else if (e.key === 'Escape') {
-        setActiveRow(-1);
+        return;
       }
+      if (e.key !== 'j' && e.key !== 'k' && e.key !== 'x') return;
+      const focused = document.activeElement?.closest<HTMLElement>('tr[data-row-id]');
+      const id = focused?.dataset.rowId ?? lastRowRef.current;
+      const current = sortedData.findIndex((item) => String(item.id) === id);
+      if (e.key === 'x') {
+        if (focused && current >= 0) togglePick(sortedData[current]);
+        return;
+      }
+      e.preventDefault();
+      const next = current < 0 ? 0 : current + (e.key === 'j' ? 1 : -1);
+      focusRow(Math.max(0, Math.min(sortedData.length - 1, next)));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [sortedData, clampedActive, categoryPath, navigate, togglePick]);
+  }, [sortedData, focusRow, togglePick]);
 
   // Hand the currently visible order to entry pages, so j/k there walks the
   // same filtered + sorted list the user was just looking at.
@@ -551,18 +563,6 @@ export function DataTable({ data, fields, category }: DataTableProps) {
 
   const sortableColumns = visibleColumns.filter((c) => c.sortable !== false && c.key !== 'links');
 
-  // ---- Sticky header -------------------------------------------------------
-  const {
-    scrollContainerRef,
-    tableRef,
-    controlsRef,
-    stickyHeaderScrollRef,
-    showStickyHeader,
-    columnWidths,
-    controlsHeight,
-    headerHeight,
-  } = useStickyHeader(sortedData, visibleKeys, density, layout);
-
   // Shared between the real header and its sticky clone
   const renderHeaderRow = () => (
     <tr>
@@ -612,7 +612,14 @@ export function DataTable({ data, fields, category }: DataTableProps) {
   );
 
   return (
-    <div className="data-table-wrapper">
+    <div
+      className="data-table-wrapper"
+      style={
+        {
+          '--stuck-above-rows': `${FIXED_HEADER_HEIGHT + controlsHeight + headerHeight}px`,
+        } as React.CSSProperties
+      }
+    >
       {/* Sticky controls bar - outside scroll wrapper, spans full width */}
       <div ref={controlsRef} className="data-table-controls">
         <div className="data-table-controls-inner">
@@ -626,6 +633,12 @@ export function DataTable({ data, fields, category }: DataTableProps) {
               aria-keyshortcuts="/"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
+                if (e.nativeEvent.isComposing) return;
+                e.preventDefault();
+                focusRow(0);
+              }}
               className="data-table-search-input"
             />
             <kbd className="data-table-search-kbd" aria-hidden="true">
@@ -858,14 +871,13 @@ export function DataTable({ data, fields, category }: DataTableProps) {
                     </td>
                   </tr>
                 ) : (
-                  sortedData.map((item, rowIndex) => (
+                  sortedData.map((item) => (
                     <TableRow
                       key={item.id}
                       item={item}
                       columns={visibleColumns}
                       categoryPath={categoryPath}
                       thumbCategory={showThumbs ? categoryId : undefined}
-                      active={rowIndex === clampedActive}
                       picked={pickedIds.has(String(item.id))}
                       onTogglePick={togglePick}
                       onEnter={handleRowEnter}
@@ -912,7 +924,6 @@ const TableRow = memo(function TableRow({
   columns,
   categoryPath,
   thumbCategory,
-  active,
   picked,
   onTogglePick,
   onEnter,
@@ -923,7 +934,6 @@ const TableRow = memo(function TableRow({
   categoryPath: string;
   /** Category id when names carry a product thumbnail */
   thumbCategory?: string;
-  active: boolean;
   /** Picked for comparison */
   picked: boolean;
   onTogglePick: (item: BaseEntry) => void;
@@ -931,13 +941,10 @@ const TableRow = memo(function TableRow({
   onLeave: (id: string) => void;
 }) {
   const id = String(item.id);
-  const classes = [active && 'data-table-row--active', picked && 'data-table-row--picked']
-    .filter(Boolean)
-    .join(' ');
   return (
     <tr
       data-row-id={id}
-      className={classes || undefined}
+      className={picked ? 'data-table-row--picked' : undefined}
       onMouseEnter={(e) => onEnter(id, e.currentTarget.getBoundingClientRect().top)}
       onMouseLeave={() => onLeave(id)}
     >

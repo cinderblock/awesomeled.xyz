@@ -82,8 +82,18 @@ function setPalette(next: PaletteState) {
   listeners.forEach((listener) => listener());
 }
 
+// What had the focus when the palette opened, to give it back on closing
+let opener: Element | null = null;
+
 export function openSearch(query = '', pick?: PalettePick): void {
+  if (!palette.open) opener = document.activeElement;
   setPalette({ open: true, query, pick });
+}
+
+/** Give the focus back to whatever opened the palette. */
+export function returnFocusFromSearch(): void {
+  if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+  opener = null;
 }
 
 export function closeSearch(): void {
