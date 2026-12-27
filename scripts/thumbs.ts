@@ -18,7 +18,7 @@ import { mkdir, readFile, writeFile } from 'fs/promises';
 import { join, parse as parsePath } from 'path';
 import sharp from 'sharp';
 import type { Plugin } from 'vite';
-import { THUMB_SIZES, type ThumbSize } from '../app/lib/images';
+import { THUMB_SIZES, type ThumbSize } from '../app/lib/images.ts';
 
 const SRC_DIR = join('public', 'database-images');
 const URL_PREFIX = '/database-thumbs/';

@@ -1,4 +1,4 @@
-import { withBase } from './base';
+import { withBase } from './base.ts';
 import type { BaseEntry } from './types';
 
 /**

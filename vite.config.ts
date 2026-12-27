@@ -3,10 +3,9 @@ import { reactRouter } from '@react-router/dev/vite';
 import rehypeExternalLinks from 'rehype-external-links';
 import { defineConfig, normalizePath, type Plugin } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import path from 'path';
-import { siteBase } from './scripts/site-base';
-import { databaseThumbs } from './scripts/thumbs';
+import { siteBase } from './scripts/site-base.ts';
+import { databaseThumbs } from './scripts/thumbs.ts';
 
 function relativeSourcemaps(): Plugin {
   const root = process.cwd();
@@ -66,7 +65,7 @@ function relativeSourcemaps(): Plugin {
  * compiler takes the config file's plugins but replaces its `server` block.
  */
 function quietWatcher(): Plugin {
-  const dir = (name: string) => `${normalizePath(path.resolve(__dirname, name))}/**`;
+  const dir = (name: string) => `${normalizePath(path.resolve(import.meta.dirname, name))}/**`;
   return {
     name: 'quiet-watcher',
     config(_config, { command }) {
@@ -88,23 +87,23 @@ export default defineConfig({
       rehypePlugins: [[rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }]],
     }),
     reactRouter(),
-    tsconfigPaths(),
     devtoolsJson(),
     relativeSourcemaps(),
     databaseThumbs(),
     quietWatcher(),
   ],
   resolve: {
+    // Not `tsconfigPaths`: Vite leaves MDX files out of that
     alias: {
-      '~': path.resolve(__dirname, './app'),
+      '~': path.resolve(import.meta.dirname, './app'),
     },
   },
-  css: {
-    devSourcemap: true,
+  dev: {
+    sourcemap: { css: true },
   },
   build: {
     sourcemap: true,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         sourcemapPathTransform: (relativeSourcePath, sourcemapPath) => {
           // Make paths relative to the repo root
