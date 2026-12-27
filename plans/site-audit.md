@@ -137,6 +137,7 @@
 - **Seen:** `bun audit` lists 173 advisories (2 critical, 76 high), mostly build-time. The one that matters here: Vite 7.3.1's dev-server file-read and `server.fs.deny` bypasses, fixed in 7.3.8; this project's dev server listens on the LAN. Also `yaml` below 2.8.3. There is no `.github/dependabot.yml`. Majors behind: React Router 7.13 → 8.5, Vite 7 → 8, TypeScript 5.9 → 7.0, ESLint 9 → 10, lucide-react 0.563 → 1.89, marked 17 → 18. `@playwright/test` is 1.58.1 against 1.66.0, the reason the test job is pinned to `ubuntu-24.04`. Workflow actions are behind too: `actions/checkout@v4` (latest v7), `upload-artifact@v4` (v7), `upload-pages-artifact@v3` (v5), `deploy-pages@v4` (v5), `configure-pages@v5` (v6).
 - **Why it matters:** a LAN-reachable dev server that can be made to read files is the one real exposure; the rest is drift that gets harder the longer it waits.
 - **Fix:** bump Vite and `yaml` within their majors now; add Dependabot (`package-ecosystem: bun`, plus `github-actions`); take the majors one at a time.
+- **Fixed:** 2026-12-26. 165 known vulnerabilities down to 3 moderate ones in the linters, every major version taken except TypeScript 7 (typescript-eslint doesn't allow it yet), the workflow actions current, and Dependabot on for both.
 
 ### 13. The designer's controller list leads with boards that need another board
 

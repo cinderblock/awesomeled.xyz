@@ -47,6 +47,9 @@ Findings from [site-audit.md](site-audit.md).
 2. [x] #19 print sheets for tables and entries
 3. [x] #32 tooltips on touch
 4. [ ] **(current)** #12 dependencies: updates within the current majors, Dependabot (`bun` and `github-actions`), then the majors one at a time
+   - `bun audit`: 165 known vulnerabilities to 3 moderate ones, all under textlint, ESLint, and typescript-eslint, which pin the old packages.
+   - Now on React Router 8, Vite 8, TypeScript 6, ESLint 10, lucide-react 1, marked 18, textlint 16, cspell 10. The live and backup builds have the same files and the same text on every page as before.
+   - TypeScript 7 waits for typescript-eslint, which allows versions below 6.1.
 
 ## Open questions for the user
 
@@ -61,7 +64,10 @@ Freezing the Google Sheet is Cameron's to do (recommended; steps in [spreadsheet
 
 - 2026-12-10 evening: all five streams stopped on the account's weekly usage limit (reset 2:00 AM PST); restarted 2:41 AM PST (10:41Z) in their own threads. Their subagents died without reports, so each was told to review half-done work first and push in small batches.
 
-- Browser tests on the Linux build host: Playwright 1.58 refuses its Ubuntu release ("does not support chromium-headless-shell on ubuntu26.04-x64"). Set `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`. Three dev servers with five workers each timed out 14 of 163 tests; the same 14 passed with one server and three workers.
+- Browser tests on the Linux build host: Playwright 1.66 supports its Ubuntu release, so `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE` is no longer needed. Three dev servers with five workers each timed out 14 of 163 tests; the same 14 passed with one server and three workers. Part of that was the dev server bug below.
+- A page that never hydrates on a fresh dev server: Vite found a package late, bundled again, and answered the open pages with "504 (Outdated Optimize Dep)". Any new package the browser loads belongs in `optimizeDeps.include` (`vite.config.ts`).
+- Vite's `resolve.tsconfigPaths` doesn't cover imports inside MDX files, so `~/` stays an alias in `vite.config.ts`.
+- React Router renames the 404 fallback to `index.html` when the site is in a folder (the GitHub Pages build); `react-router.config.ts` puts the name back.
 - Playwright on the build host deletes browser versions other projects don't use from its shared cache. Set `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` there and run `bunx playwright install --only-shell chromium` if it is empty.
 - The WS2816A V1-B and V2-B differ by one header bit, so strictly they are two protocols. They share one file with a warning in its notes; split it if a controller ever lists them apart.
 - Since stage 1, pages answer without a trailing slash (`/pixels`), and `/pixels/` redirects to it. The GitHub Pages backup answers both forms.
