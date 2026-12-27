@@ -12,6 +12,7 @@ import {
   checkPullRequest,
   GitHub,
   isSigning,
+  pullRequestOf,
   SIGN_PHRASE,
   type Signature,
 } from '../../scripts/cla';
@@ -43,6 +44,9 @@ function fakeGitHub(pull: { opener: Person; authors: (Person | null)[]; files: s
       const path = pathname.replace('/repos/owner/repo', '');
       const body = request.method === 'GET' ? null : await request.json();
       switch (`${request.method} ${path}`) {
+        case 'GET /pulls':
+          expect(new URL(request.url).searchParams.get('head')).toBe('ann:fix/a&b');
+          return Response.json([{ number: 7, head: { sha: 'abc' } }]);
         case 'GET /pulls/7':
           return Response.json({
             user: pull.opener,
@@ -98,6 +102,7 @@ function fakeGitHub(pull: { opener: Person; authors: (Person | null)[]; files: s
   });
   return {
     state,
+    github,
     check: () => checkPullRequest(github, 7, VERSIONS),
     say: (user: Person, body: string) => checkPullRequest(github, 7, VERSIONS, comment(user, body)),
   };
@@ -196,6 +201,14 @@ describe('a pull request', () => {
     const pr = fakeGitHub({ opener: OWNER, authors: [OWNER, null], files: ['app/root.tsx'] });
     expect(await pr.check()).toBe('pending');
     expect(pr.state.comments[0]!.body).toContain('`1111111`');
+  });
+
+  test('is found from its CI run, unless it has moved on', async () => {
+    const { github } = fakeGitHub({ opener: ANN, authors: [ANN], files: [] });
+    const run = { head_sha: 'abc', head_branch: 'fix/a&b', head_repository: { owner: ANN } };
+    expect(await pullRequestOf(github, run)).toBe(7);
+    expect(await pullRequestOf(github, { ...run, head_sha: 'old' })).toBeNull();
+    expect(await pullRequestOf(github, { ...run, head_repository: null })).toBeNull();
   });
 
   test('a signature survives another commit landing at the same moment', async () => {

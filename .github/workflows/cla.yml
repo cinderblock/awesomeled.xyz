@@ -7,18 +7,21 @@ on:
   issue_comment:
     types:
       - created
-  pull_request_target:
+  # CI has started or finished on a pull request. (GitHub blocks the direct way,
+  # pull_request_target, on public repositories unless a policy allows it.)
+  workflow_run:
+    workflows:
+      - Test, Build, and Deploy
     types:
-      - opened
-      - reopened
-      - synchronize
+      - requested
+      - completed
 
 permissions: {}
 
 jobs:
   check:
     if: >-
-      github.event_name == 'pull_request_target' ||
+      github.event.workflow_run.event == 'pull_request' ||
       (github.event.issue.pull_request &&
       (contains(github.event.comment.body, 'hereby sign the CLA') || github.event.comment.body == 'recheck'))
     runs-on: ubuntu-latest

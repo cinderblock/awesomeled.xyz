@@ -81,6 +81,7 @@ Freezing the Google Sheet is Cameron's to do (recommended; steps in [spreadsheet
 
 - Never style table rows with `tr:has(:focus-visible)`: the browser restyled every row five times per load. The row with the focus has a `data-focused` attribute instead.
 - Speed is compared on the built site with a 4× throttled phone, old and new build side by side on one machine; numbers from different days or machines do not compare.
+- Since 2026-12-02 GitHub blocks `pull_request_target` on public repositories unless an Actions policy allows it (`startup_failure`, with the reason only on the run's web page). `cla.yml` starts from `workflow_run` instead, so no policy is needed.
 - Browser tests on the Linux build host: Playwright 1.66 supports its Ubuntu release, so `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE` is no longer needed. Three dev servers with five workers each timed out 14 of 163 tests; the same 14 passed with one server and three workers. Part of that was the dev server bug below.
 - A page that never hydrates on a fresh dev server: Vite found a package late, bundled again, and answered the open pages with "504 (Outdated Optimize Dep)". Any new package the browser loads belongs in `optimizeDeps.include` (`vite.config.ts`).
 - Vite's `resolve.tsconfigPaths` doesn't cover imports inside MDX files, so `~/` stays an alias in `vite.config.ts`.

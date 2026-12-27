@@ -292,6 +292,23 @@ export async function checkPullRequest(
   return state;
 }
 
+/**
+ * The open pull request a CI run was for. The run's own list of pull requests
+ * is empty when the branch is in a fork, so look it up by branch.
+ */
+export async function pullRequestOf(
+  github: GitHub,
+  run: { head_sha: string; head_branch: string; head_repository: { owner: User } | null }
+): Promise<number | null> {
+  if (!run.head_repository) return null; // the fork is gone
+  const head = encodeURIComponent(`${run.head_repository.owner.login}:${run.head_branch}`);
+  const pulls = await github.request<{ number: number; head: { sha: string } }[]>(
+    'GET',
+    `/pulls?state=open&head=${head}`
+  );
+  return pulls.find((pull) => pull.head.sha === run.head_sha)?.number ?? null;
+}
+
 if (import.meta.main) {
   const env = (name: string) => {
     const value = process.env[name];
@@ -299,19 +316,26 @@ if (import.meta.main) {
     return value;
   };
   const event = JSON.parse(readFileSync(env('GITHUB_EVENT_PATH'), 'utf-8')) as {
-    pull_request?: { number: number };
+    workflow_run?: Parameters<typeof pullRequestOf>[1];
     issue?: { number: number };
     comment?: Comment;
   };
-  const number = event.pull_request?.number ?? event.issue?.number;
-  if (!number) throw new Error('The event names no pull request');
+  const github = new GitHub(env('GITHUB_TOKEN'), env('GITHUB_REPOSITORY'), env('GITHUB_API_URL'));
+  const number = event.workflow_run
+    ? await pullRequestOf(github, event.workflow_run)
+    : event.issue?.number;
+  if (number === undefined) throw new Error('The event names no pull request');
+  if (number === null) {
+    console.log('Closed, or has a newer commit with a run of its own: nothing to check');
+    process.exit(0);
+  }
 
   const versionOf = (agreement: Agreement) =>
     agreementVersion(
       readFileSync(new URL(`../${AGREEMENTS[agreement].file}`, import.meta.url), 'utf-8')
     );
   const state = await checkPullRequest(
-    new GitHub(env('GITHUB_TOKEN'), env('GITHUB_REPOSITORY'), env('GITHUB_API_URL')),
+    github,
     number,
     { data: versionOf('data'), code: versionOf('code') },
     event.comment
