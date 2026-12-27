@@ -55,6 +55,11 @@ test('pages may load only what is ours', async ({ request }) => {
   expect(policy).toContain("object-src 'none'");
 });
 
+test('browsers are told to stay on HTTPS', async ({ request }) => {
+  const headers = (await request.get('/controllers')).headers();
+  expect(headers['strict-transport-security']).toBe('max-age=31536000');
+});
+
 test.describe('caching and compression', () => {
   test('only files named after their content are cached for good', async ({ request }) => {
     const assets = readdirSync(join(CLIENT, 'assets'));
