@@ -132,17 +132,23 @@ outputs:
     - WS2822
     - WS2851
 datasheet:
-  url: https://web.archive.org/web/20240617044053id_/https://www.deskontrol.net/descargas/manuales/deskontroller-lite-datasheet.pdf
+  url: https://web.archive.org/web/20240617044053id_/https://www.deskontrol.net/descargas/manuales/deskontroller-lite-datasheet.pdf # the Wayback Machine now answers with the 2021 capture; our copy is the file this link served on 2026-11-23
   language: en
   mirror:
-    url: https://assets.awesomeled.xyz/datasheets/controllers/deskontrol-lite-16-3fd908fa.pdf
-    sha256: 3fd908fa36f5afb4fd434856dedbf4cc332939c878f202a517f7683a9c40430c
-    retrieved: '2026-11-28'
+    url: https://assets.awesomeled.xyz/datasheets/controllers/deskontrol-lite-16-0b81c1d0.pdf
+    sha256: 0b81c1d0a154bf7e46ebd9526b4409c22ebba6240804c24ac50a44da6c0d2d95
+    retrieved: '2026-11-23'
     source: https://web.archive.org/web/20240617044053id_/https://www.deskontrol.net/descargas/manuales/deskontroller-lite-datasheet.pdf
-  sources:
+  editions:
     - url: https://web.archive.org/web/20210416131156id_/https://www.deskontrol.net/descargas/manuales/deskontroller-lite-datasheet.pdf
+      language: en
       host: manufacturer
-      notes: Jan 2021 revision (Wayback capture)
+      notes: Earlier file from January 2021; same figures, names the case as anodized aluminum
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/controllers/deskontrol-lite-16-3fd908fa.pdf
+        sha256: 3fd908fa36f5afb4fd434856dedbf4cc332939c878f202a517f7683a9c40430c
+        retrieved: '2026-11-28'
+        source: https://web.archive.org/web/20210416131156id_/https://www.deskontrol.net/descargas/manuales/deskontroller-lite-datasheet.pdf
 dead_links:
   - url: https://www.deskontrol.net/en/art-net-led-controller/362-art-net-led-controller-deskontroller-lite-16-universes.html
     archive: https://web.archive.org/web/20210924031804/https://www.deskontrol.net/en/art-net-led-controller/362-art-net-led-controller-deskontroller-lite-16-universes.html
