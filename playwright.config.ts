@@ -17,6 +17,9 @@ export default defineConfig({
   // The report is still written (playwright-report/); `bunx playwright
   // show-report` opens it on purpose. `list` prints each test as it finishes.
   reporter: [['list'], ['html', { open: 'never' }]],
+  // The dev server compiles a page when it is first opened, which can take
+  // longer than the usual 5 seconds on a busy machine.
+  expect: { timeout: 15_000 },
   use: {
     baseURL: BASE_URL,
     trace: 'on-first-retry',
@@ -48,5 +51,6 @@ export default defineConfig({
     command: `bun run dev --port ${PORT} --strictPort`,
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
+    timeout: 180_000,
   },
 });

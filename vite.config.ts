@@ -101,6 +101,19 @@ export default defineConfig({
   dev: {
     sourcemap: { css: true },
   },
+  // The packages pages load in the browser. Without the list, a fresh dev server
+  // finds these after the first pages are out, bundles again, and any page
+  // opened in between never hydrates.
+  optimizeDeps: {
+    include: [
+      '@radix-ui/react-dialog',
+      '@radix-ui/react-dropdown-menu',
+      '@radix-ui/react-popover',
+      '@radix-ui/react-tooltip',
+      'lucide-react',
+      'yaml',
+    ],
+  },
   build: {
     sourcemap: true,
     rolldownOptions: {
