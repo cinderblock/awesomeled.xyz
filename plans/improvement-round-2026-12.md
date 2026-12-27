@@ -46,7 +46,7 @@ Findings from [site-audit.md](site-audit.md).
 1. [x] Keyboard and screen readers: #17 focus after Escape and after navigation, #20 compare and the row shortcuts
 2. [x] #19 print sheets for tables and entries
 3. [x] #32 tooltips on touch
-4. [ ] **(current)** #12 dependencies: updates within the current majors, Dependabot (`bun` and `github-actions`), then the majors one at a time
+4. [x] #12 dependencies: updates within the current majors, Dependabot (`bun` and `github-actions`), then the majors one at a time
    - `bun audit`: 165 known vulnerabilities to 3 moderate ones, all under textlint, ESLint, and typescript-eslint, which pin the old packages.
    - Now on React Router 8, Vite 8, TypeScript 6, ESLint 10, lucide-react 1, marked 18, textlint 16, cspell 10. The live and backup builds have the same files and the same text on every page as before.
    - TypeScript 7 waits for typescript-eslint, which allows versions below 6.1.
