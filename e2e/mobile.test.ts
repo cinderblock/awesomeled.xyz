@@ -354,6 +354,28 @@ test.describe('Tapping', () => {
     await expect(menu).toHaveCount(0);
   });
 
+  test('an explanation closes when plain text is tapped', async ({ page }) => {
+    await gotoReady(page, '/pixels/ws2815');
+    await page
+      .getByRole('button', { name: /: what it means$/ })
+      .first()
+      .tap();
+    const popover = page.getByRole('dialog');
+    await expect(popover).toBeVisible();
+    await page.getByRole('heading', { level: 1 }).tap();
+    await expect(popover).toHaveCount(0);
+  });
+
+  test('a part picker closes when the page around it is tapped', async ({ page }) => {
+    await gotoReady(page, '/protocols');
+    await page.locator('.combobox').first().getByRole('combobox').tap();
+    const list = page.getByRole('listbox');
+    await expect(list).toBeVisible();
+    const heading = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
+    await page.touchscreen.tap(heading.x + 20, heading.y + heading.height / 2);
+    await expect(list).toHaveCount(0);
+  });
+
   test('copying a table falls back to plain text where a browser allows only that', async ({
     page,
   }) => {

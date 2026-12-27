@@ -66,6 +66,15 @@ export function Layout({ children }: LayoutProps) {
     delete document.documentElement.dataset.urlState;
   }, [hydrated]);
 
+  // An iPhone sends no click for a tap on plain page unless something there
+  // listens for one, and Radix closes menus and popovers on that click
+  useEffect(() => {
+    const root = document.documentElement;
+    const noop = () => {};
+    root.addEventListener('click', noop);
+    return () => root.removeEventListener('click', noop);
+  }, []);
+
   return (
     <TooltipProvider>
       <div className="layout-wrapper">
