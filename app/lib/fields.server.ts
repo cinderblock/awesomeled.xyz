@@ -7,7 +7,9 @@
 import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import { getDatabasePath, loadCategoryData, loadProtocols } from './data';
-import { buildFieldCatalog, type FieldMeta, type JsonSchema } from './fields';
+import { getColumnsForCategory } from './columns';
+import type { FieldInfo } from './detail-rows';
+import { buildFieldCatalog, getPath, type FieldMeta, type JsonSchema } from './fields';
 import { BASIS_LABELS } from './protocols/types';
 
 // Category folder -> schema file (same mapping scripts/validate.ts uses)
@@ -64,4 +66,18 @@ export function loadFieldCatalog(categoryId: string): FieldMeta[] {
   }
   if (process.env.NODE_ENV === 'production') catalogCache.set(categoryId, catalog);
   return catalog;
+}
+
+/** Units and meanings of the fields one entry has, worded as in the category's table. */
+export function entryFieldInfo(
+  categoryId: string,
+  entry: Record<string, unknown>
+): Record<string, FieldInfo> {
+  const tips = new Map(getColumnsForCategory(categoryId).map((col) => [col.key, col.headerTip]));
+  const info: Record<string, FieldInfo> = {};
+  for (const { key, kind, quantity, description } of loadFieldCatalog(categoryId)) {
+    if (getPath(entry, key) == null) continue;
+    info[key] = { kind, quantity, description: tips.get(key) ?? description };
+  }
+  return info;
 }

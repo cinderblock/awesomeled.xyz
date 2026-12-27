@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { gotoReady } from './helpers';
 
 test.describe('Entry page', () => {
@@ -31,6 +31,62 @@ test.describe('Entry page', () => {
           message: `at ${width}px`,
         })
         .toBeLessThanOrEqual(0);
+    }
+  });
+});
+
+test.describe('Facts on an entry page', () => {
+  const row = (page: Page, card: string, label: string) =>
+    page
+      .locator('.detail-section', { has: page.getByRole('heading', { name: card, exact: true }) })
+      .locator('.detail-row', { has: page.locator('.detail-key', { hasText: label }) });
+
+  test('limits read as one range with its unit, and numbers stay whole', async ({ page }) => {
+    await gotoReady(page, '/controllers/falcon-f16v5');
+    await expect(row(page, 'Power', 'Voltage').locator('.detail-value')).toHaveText('5–13V');
+    const pixels = row(page, 'Outputs', 'Max pixels per output').locator('.detail-value');
+    await expect(pixels).toHaveText('1,024');
+    const lines = await pixels.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getClientRects().length;
+    });
+    expect(lines).toBe(1);
+    // The status is beside the name, once
+    const hero = page.locator('.entry-hero-main');
+    await expect(hero.getByText(/^active$/i)).toHaveCount(1);
+  });
+
+  test('a note stands with the value it explains, not in a row of its own', async ({ page }) => {
+    await gotoReady(page, '/pixels/ws2815');
+    const labels = await page.locator('.detail-key--label').allInnerTexts();
+    expect(labels.filter((label) => /notes$/i.test(label.trim()))).toEqual([]);
+    await expect(row(page, 'Electrical', 'Supply voltage')).toContainText(/5V.*regulator/);
+  });
+
+  test('a label says what it means when pressed', async ({ page }) => {
+    await gotoReady(page, '/pixels/ws2815');
+    await page.getByRole('button', { name: 'Bits per pixel: what it means' }).click();
+    await expect(page.getByRole('dialog', { name: 'More information' })).toContainText(/bits/i);
+  });
+
+  test('nothing sticks out of its card at any width', async ({ page }) => {
+    await gotoReady(page, '/pixels/ws2815');
+    for (const width of [360, 800, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const spills = () =>
+        page.locator('.detail-section').evaluateAll((cards) =>
+          cards
+            .filter((card) => {
+              const { left, right } = card.getBoundingClientRect();
+              return [...card.querySelectorAll('dd, dt, li')].some((el) => {
+                const box = el.getBoundingClientRect();
+                return box.width > 0 && (box.left < left - 1 || box.right > right + 1);
+              });
+            })
+            .map((card) => card.querySelector('h2')!.textContent)
+        );
+      await expect.poll(spills, { message: `at ${width}px` }).toEqual([]);
     }
   });
 });

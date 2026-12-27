@@ -30,6 +30,7 @@ import {
   Section,
   type FilterableFields,
 } from '~/components/entry/EntryDetails';
+import { entryFieldInfo } from '~/lib/fields.server';
 import { entryImageSizes } from '~/lib/image-size.server';
 import { entryImages, imageUrl, licenseUrl, thumbSize, type EntryImage } from '~/lib/images';
 import { CopyLinkButton, EntryContribute } from '~/components/entry/EntryActions';
@@ -113,6 +114,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     connectorNames,
     // Parts the System Designer can use get a link that starts a design with them
     designer: designerHref(params.category, entry, graph),
+    fields: entryFieldInfo(category.id, entry),
     imageSizes: await entryImageSizes(category.id, entry),
     // Description, preview image and structured data for the page's <head>
     seo: entrySeo(category, entry),
@@ -389,7 +391,7 @@ function isGroup(v: unknown): v is Record<string, unknown> {
 const emptySubscribe = () => () => {};
 
 export default function EntryPage({ loaderData }: Route.ComponentProps) {
-  const { category, entry, links: entryLinks, siblings, imageSizes } = loaderData;
+  const { category, entry, links: entryLinks, siblings, imageSizes, fields } = loaderData;
   const connectorNames = loaderData.connectorNames ?? {};
   const nameLinks = loaderData.nameLinks ?? {};
   // Per-field provenance (common.json#/definitions/sources)
@@ -699,6 +701,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
               sources={fieldSources}
               measurements={fieldMeasurements}
               status={status}
+              fields={fields}
             />
           </Section>
         )}
@@ -717,6 +720,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
                 sources={fieldSources}
                 measurements={fieldMeasurements}
                 pathPrefix={key}
+                fields={fields}
               />
             )}
           </Section>

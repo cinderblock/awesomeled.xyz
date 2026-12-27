@@ -294,12 +294,13 @@ a.entry-updated:hover {
 }
 
 .entry-sections {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
-  align-items: start;
+  /* Cards flow down columns, so a long one leaves no hole beside it */
+  columns: 23.5rem;
+  column-gap: 1rem;
 }
 .detail-section {
+  break-inside: avoid;
+  margin-bottom: 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--card);
@@ -307,7 +308,11 @@ a.entry-updated:hover {
   box-shadow: var(--shadow-sm);
 }
 .detail-section--wide {
-  grid-column: 1 / -1;
+  column-span: all;
+}
+/* The margin under the last card of a column is dropped at the column's end */
+.detail-section:not(.detail-section--wide) + .detail-section--wide {
+  margin-top: 1rem;
 }
 .detail-section-title {
   font-size: 0.75rem;
@@ -342,7 +347,36 @@ a.entry-updated:hover {
 .detail-value {
   font-size: 0.875rem;
   min-width: 0;
-  overflow-wrap: anywhere;
+  /* A number or a name wraps whole; only what is wider than a line is broken */
+  overflow-wrap: break-word;
+}
+/* A sentence or a list, under its label at the card's full width */
+.detail-value--long {
+  grid-column: 1 / -1;
+  margin: -0.25rem 0 0.25rem;
+}
+.detail-note {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.detail-value:not(.detail-value--long) > .detail-note {
+  display: block;
+}
+/* A label that says what it means when pressed */
+.more-info.detail-meaning {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+.more-info.detail-meaning:hover {
+  color: var(--foreground);
 }
 
 .detail-subgrid {

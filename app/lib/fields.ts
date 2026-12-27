@@ -236,6 +236,9 @@ const LABEL_OVERRIDES: Record<string, string> = {
   diy_or_ots: 'DIY or off-the-shelf',
 };
 
+/** Overrides that only make sense in a table, where the field's group isn't in sight */
+const TABLE_ONLY = new Set(['outputs.count']);
+
 /**
  * Labels that hold wherever the field is shown, entry pages included: plain
  * numbers whose unit is in the field's name or its meaning, and abbreviations
@@ -278,7 +281,7 @@ const FIELD_LABELS: Record<string, string> = {
 
 /** The label a field carries everywhere, when the generic humanizer wouldn't do (dotted path) */
 export function fixedFieldLabel(path: string): string | undefined {
-  return FIELD_LABELS[path];
+  return FIELD_LABELS[path] ?? (TABLE_ONLY.has(path) ? undefined : LABEL_OVERRIDES[path]);
 }
 
 // "power.voltage.max" (in section "power") → "Max voltage"

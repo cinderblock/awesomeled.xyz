@@ -5,6 +5,7 @@
  */
 
 import { Link } from 'react-router';
+import { Quantity } from '~/components/data/FieldValue';
 import { DatasheetLine, MeasurementLine } from '~/components/data/Measured';
 import { PriceAsOf, PriceDetail } from '~/components/data/PriceSource';
 import { LinkRecord, UrlText } from '~/components/entry/LinkRecord';
@@ -16,7 +17,16 @@ import {
 } from '~/components/ui/EntryLinks';
 import { ValueBadges } from '~/components/ui/FeatureBadges';
 import { LocalDate } from '~/components/ui/LocalDate';
+import { MoreInfo } from '~/components/ui/MoreInfo';
 import { formatPriceText, parsePrice } from '~/lib/currency';
+import {
+  asRange,
+  detailRows,
+  isLong,
+  type DetailRow,
+  type FieldInfo,
+  type Range,
+} from '~/lib/detail-rows';
 import { fixedFieldLabel, humanizeKey, statedValue } from '~/lib/fields';
 import { isPriceSource, type getPriceSource } from '~/lib/price-source';
 import { BASIS_LABELS } from '~/lib/protocols/types';
@@ -67,6 +77,7 @@ export function KeyValueGrid({
   measurements = {},
   pathPrefix,
   labels = {},
+  fields = {},
   status,
 }: {
   entries: [string, unknown][];
@@ -84,6 +95,8 @@ export function KeyValueGrid({
   pathPrefix?: string;
   /** Labels for this page only, by dotted path, over the usual ones */
   labels?: Record<string, string>;
+  /** Units and meanings of the entry's fields, by dotted path */
+  fields?: Record<string, FieldInfo>;
   status?: string | null;
 }) {
   const ctx: FormatContext = {
@@ -93,33 +106,66 @@ export function KeyValueGrid({
     nameLinks,
     sources,
     measurements,
+    fields,
   };
   return (
     <dl className="detail-grid">
-      {entries.map(([key, value]) => (
-        <div key={key} className="detail-row">
-          <dt className="detail-key detail-key--label">
-            {labels[pathPrefix ? `${pathPrefix}.${key}` : key] ??
-              fieldLabel(key, pathPrefix ? `${pathPrefix}.${key}` : key)}
-          </dt>
-          <dd className="detail-value">
-            {key === 'price' && priceSource !== undefined ? (
-              <>
-                <PriceDetail value={value} source={priceSource} status={status} />
-                <FieldSources sources={sources[key]} />
-              </>
-            ) : (
-              <FieldDetail
-                fieldKey={key}
-                value={value}
-                ctx={ctx}
-                path={pathPrefix ? `${pathPrefix}.${key}` : key}
-              />
-            )}
-          </dd>
-        </div>
+      {detailRows(entries, pathPrefix).map((row) => (
+        <Row key={row.path} row={row} label={labels[row.path]} ctx={ctx}>
+          {row.key === 'price' && priceSource !== undefined && (
+            <>
+              <PriceDetail value={row.value} source={priceSource} status={status} />
+              <FieldSources sources={sources[row.key]} />
+            </>
+          )}
+        </Row>
       ))}
     </dl>
+  );
+}
+
+/** One label with its value. A sentence or more goes under both, at full width. */
+function Row({
+  row: { key, path, value, note },
+  label = fieldLabel(key, path),
+  ctx,
+  children,
+}: {
+  row: DetailRow;
+  label?: string;
+  ctx: FormatContext;
+  /** Shown instead of the value as the field describes it */
+  children?: React.ReactNode;
+}) {
+  const meaning = ctx.fields[path]?.description;
+  const notes = [...(asRange(value)?.notes ?? []), ...(note ? [note] : [])];
+  return (
+    <div className="detail-row">
+      <dt className="detail-key detail-key--label">
+        {meaning ? (
+          <MoreInfo label={label} ariaLabel={`${label}: what it means`} className="detail-meaning">
+            <p className="more-info-text">{meaning}</p>
+          </MoreInfo>
+        ) : (
+          label
+        )}
+      </dt>
+      <dd className={`detail-value${isLong(value) ? ' detail-value--long' : ''}`}>
+        {children || <FieldDetail fieldKey={key} value={value} ctx={ctx} path={path} />}
+        {notes
+          .filter((text) => !isLong(text))
+          .map((text) => (
+            <span key={text} className="detail-note">
+              {text}
+            </span>
+          ))}
+      </dd>
+      {notes.filter(isLong).map((text) => (
+        <dd key={text} className="detail-value detail-value--long detail-note">
+          {text}
+        </dd>
+      ))}
+    </div>
   );
 }
 
@@ -130,6 +176,7 @@ interface FormatContext {
   nameLinks: InlineNameLinks;
   sources: Record<string, FieldSource | FieldSource[]>;
   measurements: Record<string, Measurement[]>;
+  fields: Record<string, FieldInfo>;
 }
 
 /**
@@ -151,7 +198,9 @@ function FieldDetail({
 }) {
   const measured = ctx.measurements[path] ?? [];
   const shown = formatValue(fieldKey, value, ctx, path);
-  const sources = <FieldSources sources={ctx.sources[path]} />;
+  // A range is one value, whichever of its ends a source is about
+  const paths = asRange(value) ? [path, `${path}.min`, `${path}.max`] : [path];
+  const sources = paths.map((p) => <FieldSources key={p} sources={ctx.sources[p]} />);
   if (measured.length === 0) {
     return (
       <>
@@ -259,6 +308,15 @@ function formatValue(
         </span>
       );
     }
+    if (isLong(value)) {
+      return (
+        <ul className="field-list">
+          {value.map((item, idx) => (
+            <li key={idx}>{item}</li>
+          ))}
+        </ul>
+      );
+    }
     return value.join(', ');
   }
 
@@ -295,20 +353,17 @@ function formatValue(
   const linkRecord = asLinkRecord(value);
   if (linkRecord) return <LinkRecord record={linkRecord} />;
 
-  // Nested sub-object (e.g. power.voltage {min,max}, protocols {...})
+  const range = asRange(value);
+  if (range) return <RangeText range={range} path={path} ctx={ctx} />;
+
+  // Nested sub-object (protocols {...}, physical {...})
   if (typeof value === 'object' && !(value instanceof Date)) {
-    const obj = value as Record<string, unknown>;
-    const keys = Object.keys(obj).filter((k) => obj[k] != null);
-    if (keys.length === 0) return <span className="data-table-null">-</span>;
+    const rows = detailRows(Object.entries(value), path);
+    if (rows.length === 0) return <span className="data-table-null">-</span>;
     return (
       <dl className="detail-subgrid">
-        {keys.map((k) => (
-          <div key={k} className="detail-row">
-            <dt className="detail-key detail-key--label">{fieldLabel(k, `${path}.${k}`)}</dt>
-            <dd>
-              <FieldDetail fieldKey={k} value={obj[k]} ctx={ctx} path={`${path}.${k}`} />
-            </dd>
-          </div>
+        {rows.map((row) => (
+          <Row key={row.path} row={row} ctx={ctx} />
         ))}
       </dl>
     );
@@ -362,5 +417,29 @@ function formatValue(
     );
   }
 
+  const field = ctx.fields[path];
+  if (field?.quantity) return <Quantity field={field} value={value} />;
+  if (typeof value === 'number' && field?.kind === 'number') return value.toLocaleString('en-US');
   return shown;
+}
+
+/** "5–13 V", "up to 5 V", "at least 3.5 V" */
+function RangeText({ range, path, ctx }: { range: Range; path: string; ctx: FormatContext }) {
+  const { min, max } = range;
+  const field = ctx.fields[`${path}.${min == null ? 'max' : 'min'}`] ?? {};
+  if (min == null) {
+    return (
+      <>
+        up to <Quantity field={field} value={max} />
+      </>
+    );
+  }
+  if (max == null) {
+    return (
+      <>
+        at least <Quantity field={field} value={min} />
+      </>
+    );
+  }
+  return <Quantity field={field} value={min} to={min === max ? undefined : max} />;
 }

@@ -38,24 +38,43 @@ function YesNo({ value }: { value: boolean }) {
   );
 }
 
-// "800kHz" → 800 + kHz; 24 (volts) → 24 + V. Free-form strings pass through.
-function Quantity({ field, value }: { field: FieldMeta; value: unknown }) {
-  let number: string;
-  let unit: string;
+// "800kHz" → 800 + kHz; 24 (volts) → 24 + V. Null for free-form strings.
+function quantityParts(field: Pick<FieldMeta, 'quantity'>, value: unknown) {
   if (typeof value === 'number' && field.quantity) {
     const q = splitQuantity(value, field.quantity);
-    number = q.value.toLocaleString('en-US');
-    unit = q.unit;
-  } else {
-    const m = String(value).match(/^(~?[\d.,]+(?:-[\d.]+)?)\s*([A-Za-zµ]+)$/);
-    if (!m) return <span>{String(value)}</span>;
-    number = m[1].replace('-', '–');
-    unit = m[2];
+    return { number: q.value.toLocaleString('en-US'), unit: q.unit };
   }
+  const m = String(value).match(/^(~?[\d.,]+(?:-[\d.]+)?)\s*([A-Za-zµ]+)$/);
+  return m && { number: m[1].replace('-', '–'), unit: m[2] };
+}
+
+/** A number with its unit, or two that share one when `to` ends a range. */
+export function Quantity({
+  field,
+  value,
+  to,
+}: {
+  field: Pick<FieldMeta, 'quantity'>;
+  value: unknown;
+  to?: unknown;
+}) {
+  const from = quantityParts(field, value);
+  const until = to == null ? null : quantityParts(field, to);
+  if (to != null && !(from && until && from.unit === until.unit)) {
+    return (
+      <>
+        <Quantity field={field} value={value} /> to <Quantity field={field} value={to} />
+      </>
+    );
+  }
+  if (!from) return <span>{String(value)}</span>;
   return (
     <span className="field-quantity">
-      <span className="tabular-nums">{number}</span>
-      <span className="field-unit">{unit}</span>
+      <span className="tabular-nums">
+        {from.number}
+        {until && `–${until.number}`}
+      </span>
+      <span className="field-unit">{from.unit}</span>
     </span>
   );
 }

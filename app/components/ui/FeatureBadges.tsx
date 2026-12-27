@@ -369,7 +369,8 @@ function findBadgesInValue(value: unknown, found: Set<string>): void {
 // Insertion order of BADGES drives display order so related pills stay grouped.
 function getBadgesForEntry(entry: Record<string, unknown>): BadgeConfig[] {
   const found = new Set<string>();
-  findBadgesInValue(entry, found);
+  // The status stands beside the name already
+  findBadgesInValue({ ...entry, status: undefined }, found);
   return Object.keys(BADGES)
     .filter((id) => found.has(id))
     .map((id) => BADGES[id]);
