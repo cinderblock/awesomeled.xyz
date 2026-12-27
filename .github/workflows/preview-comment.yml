@@ -12,6 +12,8 @@ permissions:
 jobs:
   comment:
     name: Post Preview Link
+    # Cloudflare builds no preview for a fork, and a fork's run may not comment
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Get branch name
