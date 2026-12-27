@@ -25,7 +25,7 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # No-op until the R2 secrets are configured (docs/datasheet-mirroring.md)
       - name: Check R2 configuration
@@ -79,7 +79,7 @@ jobs:
 
       - name: Open PR with mirror references
         if: steps.r2.outputs.configured == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: ci/mirror-datasheets
           title: 'data: mirror new datasheets to R2'

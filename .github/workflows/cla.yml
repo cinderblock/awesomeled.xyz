@@ -25,7 +25,7 @@ jobs:
       has-code-changes: ${{ steps.changes.outputs.code }}
       has-database-changes: ${{ steps.changes.outputs.database }}
     steps:
-      - uses: dorny/paths-filter@v3
+      - uses: dorny/paths-filter@v4
         id: changes
         with:
           filters: |

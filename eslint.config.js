@@ -66,6 +66,7 @@ export default tseslint.config(
             'exec',
             'working-directory',
             'dictionaries',
+            'package-ecosystem',
           ],
         },
       ],

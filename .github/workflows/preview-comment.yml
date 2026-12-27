@@ -16,14 +16,16 @@ jobs:
     steps:
       - name: Get branch name
         id: branch
+        env:
+          # Through the environment: a branch name written into the script could run as one
+          BRANCH: ${{ github.head_ref }}
         run: |
           # Cloudflare Pages sanitizes branch names: lowercase, alphanumeric + hyphens, max 28 chars
-          BRANCH="${{ github.head_ref }}"
           SANITIZED=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g' | cut -c1-28 | sed 's/-$//')
           echo "name=$SANITIZED" >> $GITHUB_OUTPUT
 
       - name: Find existing comment
-        uses: peter-evans/find-comment@v3
+        uses: peter-evans/find-comment@v4
         id: find
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -31,7 +33,7 @@ jobs:
           body-includes: '<!-- cloudflare-preview -->'
 
       - name: Create or update comment
-        uses: peter-evans/create-or-update-comment@v4
+        uses: peter-evans/create-or-update-comment@v5
         with:
           comment-id: ${{ steps.find.outputs.comment-id }}
           issue-number: ${{ github.event.pull_request.number }}
