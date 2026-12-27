@@ -361,6 +361,25 @@ test.describe('Data loading', () => {
     await expect(popover.locator('.spec-line', { hasText: 'Measured' })).toContainText('4.7');
   });
 
+  test('a value only a test can settle is marked as not confirmed', async ({ page }) => {
+    // HD108: its two makers' datasheets give different color orders
+    await page.goto('/pixels/hd108');
+    const notice = page.getByRole('complementary', { name: 'Color order not confirmed' });
+    await expect(notice).toContainText('Have one?');
+    await expect(notice.getByRole('link', { name: 'Report your result' })).toHaveAttribute(
+      'href',
+      /issues\/new\?template=1-correction\.yml.*hd108/
+    );
+    const order = page.locator('.detail-row', {
+      has: page.getByText('Color order', { exact: true }),
+    });
+    await expect(order.locator('.spec-tag--unconfirmed')).toHaveText('Not confirmed');
+
+    await gotoReady(page, '/pixels?cols=name,color.order');
+    await page.getByRole('button', { name: 'Color Order not confirmed' }).click();
+    await expect(page.locator('.more-info-popover')).toContainText('The makers disagree');
+  });
+
   test('footer is displayed', async ({ page }) => {
     await page.goto('/');
 

@@ -140,3 +140,7 @@ sources:
       notes: "Newstar SPC / NS108 Rev. 04 p7: 'Product output structure: GRB order to light'"
 technical_notes:
   - "No idle current is recorded: the makers' sheets print a static current of 0 (Rose Lighting: typical 0, maximum 1 uA; Newstar's NS108: typical 0 mA), which no driver IC with a running oscillator draws. It needs a measurement."
+unconfirmed:
+  color.order:
+    reason: "The makers disagree: Rose Lighting's HD108 datasheet says RGB (red first), while Newstar's datasheet for the NS108 chip inside the LED says GRB (green first). We list Rose Lighting's order because its datasheet is the only one titled HD108."
+    test: "Set your controller's color order to RGB and send pure red (#FF0000). If the LED lights red, the order is RGB. If it lights green, it is GRB."
