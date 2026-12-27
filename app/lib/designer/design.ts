@@ -28,7 +28,7 @@
  *   b   design brightness in percent (default 100)
  *   f   target refresh rate in fps (default 30)
  *   a   most amps one power feed should carry (default 4)
- *   w   feed wire length in metres, one way (default 2)
+ *   w   feed wire length in meters, one way (default 2)
  *   o   "1" = installed outdoors
  *   t   title
  */
@@ -78,7 +78,7 @@ export interface Design {
   targetFps: number;
   /** Most current one power feed should carry, in amps */
   feedAmps: number;
-  /** One-way length of a power feed wire, in metres */
+  /** One-way length of a power feed wire, in meters */
   wireMeters: number;
   outdoor: boolean;
 }

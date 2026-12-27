@@ -49,7 +49,7 @@ export interface WireRow {
 }
 
 /**
- * Copper wire by gauge: resistance per metre at 20 °C (exact, from the AWG
+ * Copper wire by gauge: resistance per meter at 20 °C (exact, from the AWG
  * definition) and a conservative continuous rating (flexible-cord ratings for
  * two loaded conductors from 18 AWG up; common hook-up-wire figures below).
  */
@@ -64,7 +64,7 @@ export const WIRE_GAUGES: WireRow[] = [
   { awg: 8, ohmsPerMeter: 0.002061, amps: 40 },
 ];
 
-/** Resistance of one metre of copper at a gauge, at 20 °C, from the AWG definition */
+/** Resistance of one meter of copper at a gauge, at 20 °C, from the AWG definition */
 export function copperOhmsPerMeter(awg: number): number {
   const diameterMm = 0.127 * 92 ** ((36 - awg) / 39);
   return 1.724e-8 / ((Math.PI / 4) * (diameterMm / 1000) ** 2);
@@ -80,7 +80,7 @@ export interface PowerSettings {
   brightness: number;
   /** Most current one power feed should carry */
   feedAmps: number;
-  /** One-way feed wire length in metres */
+  /** One-way feed wire length in meters */
   wireMeters: number;
   /** Fuse ratings on offer, ascending; the standard blade sizes when absent */
   fuseSizes?: number[];

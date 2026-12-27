@@ -253,7 +253,7 @@ const FIELD_LABELS: Record<string, string> = {
   'conductor.gauge': 'Gauge (AWG)',
   'conductor.area_mm2': 'Area (mm²)',
   'insulation.max_temperature': 'Max temperature (°C)',
-  'electrical.resistance': 'Resistance per metre',
+  'electrical.resistance': 'Resistance per meter',
   'wiring.lead_gauge': 'Lead gauge (AWG)',
   'wiring.smallest_gauge': 'Thinnest wire (AWG)',
   'wiring.largest_gauge': 'Thickest wire (AWG)',

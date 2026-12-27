@@ -81,7 +81,7 @@ export function fmtPackages(packages: string[]): string | null {
   return `surface-mount (${shown}${packages.length > 2 ? ', …' : ''})`;
 }
 
-/** Metres with a feet hint: "2 m (6.6 ft)" */
+/** Meters with a feet hint: "2 m (6.6 ft)" */
 export function fmtMeters(meters: number): string {
   return `${fmt(meters, 1)} m (${fmt(meters * 3.28084, 1)} ft)`;
 }

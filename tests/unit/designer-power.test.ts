@@ -235,7 +235,7 @@ describe('wire', () => {
     // maker's resistance, and the lower of the maker's rating and the plan's own
     expect(wireRow(wire('pair16')).ohmsPerMeter).toBeCloseTo(0.0135, 6);
     expect(wireRow(wire('pair16')).amps).toBe(10);
-    // copper-clad aluminium can't borrow the copper rating
+    // copper-clad aluminum can't borrow the copper rating
     expect(wireRated(wire('cca14'))).toBe(false);
     expect(wireRated(wire('pair14'))).toBe(true);
   });
@@ -252,7 +252,7 @@ describe('wire', () => {
     expect(unpriced.cost).toBeNull();
   });
 
-  test('a wire with no spool length is listed by the metre', () => {
+  test('a wire with no spool length is listed by the meter', () => {
     const list = analyze('p=rgb5&x=1&n=100&c=&wr=unpriced10');
     const bought = line(list, 'wire:unpriced10');
     expect(bought.unit).toBe('m');

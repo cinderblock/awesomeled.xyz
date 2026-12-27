@@ -615,12 +615,12 @@ export interface ControllerOption {
   /** Dev boards: lower-case tokens software platforms are matched against */
   platformTokens: string[];
   price: PriceInfo;
-  /** Price tiers sold by licence size ("4096 pixels") rather than by quantity */
+  /** Price tiers sold by license size ("4096 pixels") rather than by quantity */
   licenseTiers: LicenseTier[];
 }
 
 function buildLicenseTiers(raw: unknown): LicenseTier[] {
-  // Versions that say nothing about pixels (a bare board, a kit) aren't licences
+  // Versions that say nothing about pixels (a bare board, a kit) aren't licenses
   if (!Array.isArray(raw) || raw.every((item) => num(dict(item).pixels) == null)) return [];
   const tiers: LicenseTier[] = [];
   for (const item of raw) {
@@ -1139,7 +1139,7 @@ export interface SourceOption {
   /** The price as written when it isn't a figure ("Free 1 universe", "39/week +") */
   priceText: string | null;
   license: string | null;
-  /** Derived from the licence: true FOSS, false proprietary, null unknown */
+  /** Derived from the license: true FOSS, false proprietary, null unknown */
   foss: boolean | null;
 }
 
@@ -1337,7 +1337,7 @@ export interface WireOption {
   awg: number;
   /** Insulated conductors in the cable: 2 carries a feed and its return */
   conductors: number;
-  /** copper, tinned copper, copper-clad aluminium, aluminium */
+  /** copper, tinned copper, copper-clad aluminum, aluminum */
   material?: string;
   /** Resistance of one conductor as the maker states it; null = not recorded */
   ohmsPerMeter: number | null;
@@ -1376,7 +1376,7 @@ export function buildWireOption(entry: BaseEntry): WireOption | null {
   };
 }
 
-/** Copper all the way through: aluminium and copper-clad aluminium carry less at the same gauge */
+/** Copper all the way through: aluminum and copper-clad aluminum carry less at the same gauge */
 export function isCopper(wire: Pick<WireOption, 'material'>): boolean {
   return wire.material == null || wire.material === 'copper' || wire.material === 'tinned copper';
 }

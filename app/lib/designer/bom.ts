@@ -112,7 +112,7 @@ function money(p: ReturnType<typeof priced>) {
 }
 
 /**
- * What `units` of a controller cost. Controllers sold by licence size are
+ * What `units` of a controller cost. Controllers sold by license size are
  * priced at the cheapest tier that covers the pixels each unit drives.
  */
 export function controllerPrice(
@@ -124,7 +124,7 @@ export function controllerPrice(
     const p = priced(controller.price, units);
     return { ...p, priceNote: controller.price.versionNote };
   }
-  // Sold by licence size: the cheapest tier that covers the pixels per unit
+  // Sold by license size: the cheapest tier that covers the pixels per unit
   const tiers = controller.licenseTiers;
   const fits = tiers.find((t) => t.pixels == null || t.pixels >= pixelsPerUnit);
   const tier = fits ?? tiers[tiers.length - 1];
@@ -415,7 +415,7 @@ export function buildBom(input: BomInput): Bom {
         `${run}: ${n(purchase.meters, 1)} m` +
         (wire.conductors >= 2 ? '' : ' (single wire, out and back)') +
         (wire.spoolMeters != null ? `, sold by the ${n(wire.spoolMeters, 1)} m spool` : ''),
-      // No spool length on record: list the metres to buy
+      // No spool length on record: list the meters to buy
       qty: purchase.spools ?? Math.ceil(purchase.meters),
       unit: purchase.spools == null ? 'm' : purchase.spools === 1 ? 'spool' : 'spools',
       ...(p ? money(p) : { unitUSD: null, totalUSD: null }),

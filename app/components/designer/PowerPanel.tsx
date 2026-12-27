@@ -179,7 +179,7 @@ export function PowerPanel({
           <div className="designer-setting-control">
             <NumberField
               id="designer-wire"
-              label="Feed wire length in metres, one way"
+              label="Feed wire length in meters, one way"
               integer={false}
               value={design.wireMeters}
               min={LIMITS.wireMeters[0]}

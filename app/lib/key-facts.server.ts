@@ -1,5 +1,5 @@
 /**
- * The few facts that tell one entry from its neighbours: the first default
+ * The few facts that tell one entry from its neighbors: the first default
  * table columns it has a value for. Search results, page descriptions and
  * link-preview cards all show the same ones.
  */

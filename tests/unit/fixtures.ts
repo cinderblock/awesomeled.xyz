@@ -570,7 +570,7 @@ const wire = (
   id: string,
   awg: number,
   conductors: number,
-  spool: [metres: number, usd: number] | null,
+  spool: [meters: number, usd: number] | null,
   more: Record<string, unknown> = {}
 ) =>
   entry(id, {
@@ -590,7 +590,7 @@ export const WIRE: BaseEntry[] = [
   wire('single16', 16, 1, [30, 15]),
   wire('marine14', 14, 2, [30, 90], { outdoor: true }),
   wire('reel20', 20, 2, [300, 200]),
-  wire('cca14', 14, 2, [30, 20], { conductor: { gauge: 14, material: 'copper-clad aluminium' } }),
+  wire('cca14', 14, 2, [30, 20], { conductor: { gauge: 14, material: 'copper-clad aluminum' } }),
   wire('unpriced10', 10, 2, null),
   // No gauge: nothing to size it by
   entry('mystery', { name: 'Mystery wire' }),

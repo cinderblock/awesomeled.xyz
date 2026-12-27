@@ -75,7 +75,7 @@ test.describe('Wire', () => {
     const gauges = new Set((await columnTexts(page, 'conductor.gauge')).map(Number));
     for (const awg of [22, 20, 18, 16, 14, 12, 10, 8])
       expect(gauges.has(awg), `${awg} AWG`).toBe(true);
-    // Resistance per metre is small: it reads in milliohms
+    // Resistance per meter is small: it reads in milliohms
     expect((await columnTexts(page, 'electrical.resistance')).every((t) => /mΩ$/.test(t))).toBe(
       true
     );
@@ -83,7 +83,7 @@ test.describe('Wire', () => {
 
   test('an entry says what its resistance figure is', async ({ page }) => {
     await gotoReady(page, '/wire/belden-5300ue');
-    await expect(page.getByText('Resistance per metre', { exact: true })).toBeVisible();
+    await expect(page.getByText('Resistance per meter', { exact: true })).toBeVisible();
     await expect(page.getByText('Gauge (AWG)', { exact: true })).toBeVisible();
   });
 });

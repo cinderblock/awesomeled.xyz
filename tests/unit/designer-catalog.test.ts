@@ -278,7 +278,7 @@ describe('controller options', () => {
     expect(must(index.controllers, 'raw1').firmware).toEqual(['WLED']);
   });
 
-  test('prices keep their currency; licence tiers stay separate', () => {
+  test('prices keep their currency; license tiers stay separate', () => {
     const eur = must(index.controllers, 'raw1').price;
     expect(eur.currency).toBe('EUR');
     expect(eur.text).toBe('€20');
@@ -655,7 +655,7 @@ describe('power supplies, fuses and wire', () => {
     expect(isCopper({ material: 'tinned copper' })).toBe(true);
     expect(isCopper({ material: undefined })).toBe(true);
     expect(isCopper(must(power.wires, 'cca14'))).toBe(false);
-    expect(isCopper({ material: 'aluminium' })).toBe(false);
+    expect(isCopper({ material: 'aluminum' })).toBe(false);
   });
 
   test('a database without the three categories has empty lists', () => {
@@ -698,7 +698,7 @@ describe('prices', () => {
     expect(price.versionNote).toBe(
       'Price is for Bare board; Ready to run (power supply and enclosure) is $510'
     );
-    // Versions with no pixel counts are not licence sizes
+    // Versions with no pixel counts are not license sizes
     const controller = buildControllerOption(
       entry('c', {
         outputs: { count: 16 },
@@ -878,7 +878,7 @@ describe('the real database builds a sane catalog', () => {
     for (const wire of catalog.wires) {
       expect(wire.awg).toBeGreaterThanOrEqual(0);
       expect(wire.awg).toBeLessThanOrEqual(30);
-      // ohms per metre: 8 AWG is 2 mΩ, 22 AWG 53 mΩ
+      // ohms per meter: 8 AWG is 2 mΩ, 22 AWG 53 mΩ
       if (wire.ohmsPerMeter != null) {
         expect(wire.ohmsPerMeter).toBeGreaterThan(0.0005);
         expect(wire.ohmsPerMeter).toBeLessThan(0.2);

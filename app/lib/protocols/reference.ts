@@ -287,7 +287,7 @@ export const SOURCES = {
   },
   artnet4: {
     title: 'Art-Net 4, Specification for the Art-Net 4 Ethernet Communication Protocol',
-    publisher: 'Artistic Licence',
+    publisher: 'Artistic Licence', // cspell:disable-line
     url: 'https://artisticlicence.com/WebSiteMaster/User%20Guides/art-net.pdf',
     retrieved: '2026-11-20',
     revision: 'Release V1.4, document revision 1.4dp (23/10/2025)',

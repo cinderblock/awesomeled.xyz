@@ -1,6 +1,6 @@
 /**
  * The two brand marks the site uses. Lucide dropped brand icons in its version
- * 1; these are the outlines it had (ISC licence), drawn the same way as the rest.
+ * 1; these are the outlines it had (ISC license), drawn the same way as the rest.
  */
 
 import { createLucideIcon } from 'lucide-react';

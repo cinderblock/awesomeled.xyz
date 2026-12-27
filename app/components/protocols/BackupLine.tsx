@@ -72,7 +72,7 @@ export function BackupLine({ part, skipOnBackup }: { part: string; skipOnBackup:
             const k = i + 2;
             const tap = k === 2 ? 58 + 6 : px(k - 2) + 22 + 6;
             const active = pixels[k - 1].via === 'backup';
-            // Alternate heights so neighbouring backup runs don't overlap
+            // Alternate heights so neighboring backup runs don't overlap
             const y = MAIN_Y + (k % 2 ? 50 : 36);
             const d = `M ${tap} ${MAIN_Y} L ${tap} ${y} L ${px(k) - 8} ${y} L ${px(k) - 8} ${MAIN_Y + 22}`;
             return (

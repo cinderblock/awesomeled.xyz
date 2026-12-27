@@ -1408,8 +1408,8 @@ export const fuseColumns: Column[] = [
 const WIRE_MATERIAL_LABELS: Record<string, string> = {
   copper: 'Copper',
   'tinned copper': 'Tinned copper',
-  'copper-clad aluminium': 'CCA',
-  aluminium: 'Aluminium',
+  'copper-clad aluminum': 'CCA',
+  aluminum: 'Aluminum',
 };
 
 export const wireColumns: Column[] = [
@@ -1441,7 +1441,7 @@ export const wireColumns: Column[] = [
     'conductor.material',
     'Metal',
     WIRE_MATERIAL_LABELS,
-    'CCA is copper-clad aluminium: about 1.6 times the resistance of copper at the same gauge'
+    'CCA is copper-clad aluminum: about 1.6 times the resistance of copper at the same gauge'
   ),
   {
     key: 'electrical.resistance',
@@ -1449,7 +1449,7 @@ export const wireColumns: Column[] = [
     render: formatResistance,
     sortValue: sortResistance,
     className: 'data-table-cell--right',
-    headerTip: 'One conductor, per metre. Double it for a feed: out and back.',
+    headerTip: 'One conductor, per meter. Double it for a feed: out and back.',
   },
   {
     key: 'electrical.ampacity',
@@ -1494,27 +1494,4 @@ export function getColumnsForCategory(categoryId: string): Column[] {
 
   const columns = columnMap[categoryId] || [{ key: 'name', label: 'Name' }];
   return [...columns, updatedColumn];
-}
-
-// Search keys for each category
-export function getSearchKeysForCategory(categoryId: string): string[] {
-  const searchKeyMap: Record<string, string[]> = {
-    controllers: ['name', 'creator', 'notes'],
-    pixels: ['name', 'creator', 'notes'],
-    'pixel-ics': ['name', 'notes'],
-    'pattern-drivers': ['name', 'creator', 'notes'],
-    'power-supplies': ['name', 'creator', 'series', 'notes'],
-    fuses: ['name', 'creator', 'fuse_type', 'notes'],
-    wire: ['name', 'creator', 'series', 'notes'],
-    connectors: ['name', 'creator', 'notes'],
-    microboards: ['name', 'creator', 'compute.soc'],
-    'level-converters': ['name', 'creator', 'notes'],
-    adapters: ['name', 'creator', 'notes'],
-    'drive-libraries': ['name', 'creator', 'hardware'],
-    'pixel-decoders': ['name', 'creator', 'notes'],
-    'diffusive-materials': ['name', 'materials', 'notes'],
-    'commercial-systems': ['name', 'creator', 'notes'],
-  };
-
-  return searchKeyMap[categoryId] || ['name'];
 }

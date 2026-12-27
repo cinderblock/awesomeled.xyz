@@ -423,7 +423,7 @@ describe('choosing the host board', () => {
   });
 });
 
-describe('host boards and licence tiers in the BOM', () => {
+describe('host boards and license tiers in the BOM', () => {
   test('a cape brings its host board along', () => {
     const a = analyze('p=rgb12&x=4&n=100&c=cape');
     const host = line(a, 'host:cape');
@@ -471,7 +471,7 @@ describe('host boards and licence tiers in the BOM', () => {
     expect(codes(a)).not.toContain('source-protocol');
   });
 
-  test('licence tiers pick the cheapest one that covers the pixels', () => {
+  test('license tiers pick the cheapest one that covers the pixels', () => {
     expect(line(analyze('p=rgb5&x=4&n=200&c=licensed'), 'controller:licensed').totalUSD).toBe(299);
     const big = line(analyze('p=rgb5&x=8&n=400&c=licensed'), 'controller:licensed');
     expect(big.totalUSD).toBe(599);

@@ -82,7 +82,7 @@ export interface PowerDemand {
   maxFeedAmps: number;
   /** Power feeds across the design */
   feeds: number;
-  /** One-way length of a feed, in metres */
+  /** One-way length of a feed, in meters */
   wireMeters: number;
   outdoor: boolean;
 }
@@ -388,7 +388,7 @@ export function wireRated(wire: WireOption): boolean {
 }
 
 export interface WirePurchase {
-  /** Wire to buy, in metres: twice the run for single-conductor wire */
+  /** Wire to buy, in meters: twice the run for single-conductor wire */
   meters: number;
   /** Spools that covers; null when the spool length isn't recorded */
   spools: number | null;

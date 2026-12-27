@@ -46,7 +46,7 @@ export interface LinkRecordValue {
 }
 
 /**
- * Recognise records like a datasheet's alternate sources ({url, host, notes})
+ * Recognize records like a datasheet's alternate sources ({url, host, notes})
  * or a vendor ({name, page}). Shown key by key they become a nested grid three
  * levels deep with the URL broken down a 90px column; they read as one line.
  */
