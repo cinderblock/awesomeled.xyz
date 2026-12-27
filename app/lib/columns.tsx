@@ -2,8 +2,9 @@
  * Column configurations for each data category
  */
 
-import { ExternalLink, FileText, ShoppingCart, Youtube } from 'lucide-react';
+import { ExternalLink, FileText, ShoppingCart } from 'lucide-react';
 import type { BaseEntry } from './types';
+import { YoutubeIcon } from '~/components/ui/BrandIcons';
 import { Badge, getBadgeForValue, packageBadge, TextPill } from '~/components/ui/FeatureBadges';
 import { RelativeDate } from '~/components/ui/RelativeDate';
 import { Tooltip } from '~/components/ui/Tooltip';
@@ -188,7 +189,7 @@ const patternDriverLinks: LinkConfig[] = [
 const libraryLinks: LinkConfig[] = [
   { key: 'links.url', label: 'Website', icon: <ExternalLink size={16} /> },
   { key: 'links.repo', label: 'Repository', icon: <ExternalLink size={16} /> },
-  { key: 'links.youtube', label: 'YouTube', icon: <Youtube size={16} /> },
+  { key: 'links.youtube', label: 'YouTube', icon: <YoutubeIcon size={16} /> },
 ];
 
 // Render a creator that may be a string or { name, url, page } object

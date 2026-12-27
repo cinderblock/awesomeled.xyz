@@ -1,6 +1,7 @@
-import { Github, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
+import { GithubIcon } from '~/components/ui/BrandIcons';
 import { RainbowText } from '~/components/ui/RainbowText';
 import { ThemeToggle } from '~/components/ui/ThemeToggle';
 import { Tooltip } from '~/components/ui/Tooltip';
@@ -73,7 +74,7 @@ export function Header() {
                 className="btn btn--ghost btn--icon site-nav-link"
                 aria-label="View on GitHub"
               >
-                <Github size={20} />
+                <GithubIcon size={20} />
               </a>
             </Tooltip>
             <ThemeToggle />

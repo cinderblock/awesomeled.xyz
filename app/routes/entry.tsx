@@ -8,9 +8,7 @@ import { getPriceSource } from '~/lib/price-source';
 import {
   FileText,
   ShoppingCart,
-  Youtube,
   Globe,
-  Github,
   Archive,
   AlertTriangle,
   Link2,
@@ -20,6 +18,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { parseFilters, getFilterDescription, FILTER_STORAGE_KEY } from '~/lib/table-state';
 import { CompareButton } from '~/components/compare/CompareTray';
 import { designerHref } from '~/lib/designer/links';
+import { GithubIcon, YoutubeIcon } from '~/components/ui/BrandIcons';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { PageWrapper } from '~/components/layout/PageWrapper';
 import { FeatureBadges } from '~/components/ui/FeatureBadges';
@@ -212,8 +211,8 @@ function getEntryLinks(
   if (links && typeof links === 'object') {
     add(links.product, 'Product page', Globe);
     add(links.url, 'Website', Globe);
-    add(links.repo, 'Repository', Github);
-    add(links.youtube, 'YouTube', Youtube);
+    add(links.repo, 'Repository', GithubIcon);
+    add(links.youtube, 'YouTube', YoutubeIcon);
     add(links.digikey, 'DigiKey', ShoppingCart);
     add(links.mouser, 'Mouser', ShoppingCart);
     add(links.mirror, 'Mirror', Globe);
@@ -291,7 +290,7 @@ function getEntryLinks(
   // Legacy / flat fallbacks
   add(entry.url, 'Website', Globe);
   add(entry.datasheet_url, 'Datasheet', FileText);
-  add(entry.youtube_url, 'YouTube', Youtube);
+  add(entry.youtube_url, 'YouTube', YoutubeIcon);
   return out;
 }
 
