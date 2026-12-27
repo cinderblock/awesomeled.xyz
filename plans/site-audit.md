@@ -182,6 +182,7 @@
 
 ### 18. Entry pages squeeze facts into four narrow cards
 
+- **Fixed:** `65cedcd7`, 2026-12-26, with unit and browser tests. Facts flow in columns that fill the page, a limit is one range with its unit, a note stands under the value it explains, long text takes the card's full width, and a label with a description explains itself when pressed.
 - **Severity / effort:** medium / M
 - **Seen** at 1280 px on `/controllers/falcon-f16v5`: four cards about 300 px wide (`app/styles/components.css:299`); "1024" wraps as "102" / "4" (`.detail-value { overflow-wrap: anywhere }` at `:346`); the Features text runs down a 130 px column as one comma-joined sentence, while the compare page shows the same field as a bullet list; "Voltage Min 5 Max 13" has no unit; "Active" appears twice. On `/pixels/ws2815`, "Supply voltage 5V" sits next to "LED voltage 12V" with the explanation in a separate notes row, and labels such as "Pixel size bits" and "Pixel rate max 33.3 kpx/s" go unexplained. (`plans/browse-ux.md` lists the number wrap and the double "Active" as known before that work; both are still live.)
 - **Why it matters:** the entry page is where a search visitor lands, and its key numbers are the hardest thing on it to read.
@@ -211,6 +212,7 @@
 
 ### 21. CI takes 14 minutes, a third of it avoidable
 
+- **Fixed:** `362eb8d9`, 2026-12-26. About 5 minutes instead of 14: one build, tested side by side (desktop in three parts, iPhone, the built site, the backup copy). The link check left the push workflow; the monthly sweep covers it.
 - **Severity / effort:** medium / M
 - **Seen** over the last 60 `deploy.yml` runs (2026-11-19 to 2026-12-11): successful runs take a median 13 m 59 s (9 m 24 s to 31 m 51 s). The site is built twice per run (test job 1 m 09 s, build job 1 m 29 s). The Playwright browser install is not cached: median 1 m 03 s, worst 18 m 51 s. The link check (2 m 03 s, `continue-on-error`) runs on every push. The e2e suite runs with one worker (5 m 56 s).
 - **Why it matters:** the GitHub Pages copy and the green check arrive a quarter of an hour after a push, and one slow download doubles that.
@@ -218,6 +220,7 @@
 
 ### 22. Two e2e tests pass only on retry
 
+- **Fixed:** `41981e50`, 2026-12-26. The tests wait for the page and for the address to settle instead of for a quiet network.
 - **Severity / effort:** medium / M
 - **Seen** in 6 sampled green runs: `e2e/table.test.ts:24` ("one click on a header sorts, the next reverses, the third clears") was flaky in 4, and `e2e/a11y.test.ts:76` ("Accessibility, light theme › /controllers") in 2. CI's two retries hide both.
 - **Why it matters:** a test that fails two times in three stops telling you anything, and retries are part of #21's minutes.
@@ -225,6 +228,7 @@
 
 ### 23. The test suite never runs in WebKit
 
+- **Fixed:** `3bf18281` and `362eb8d9`, 2026-12-26. The `iPhone` project runs `e2e/mobile.test.ts` in WebKit on every push.
 - **Severity / effort:** medium / M
 - **Seen:** `playwright.config.ts` has a Chromium project only. Every phone finding here (#5, #10, #45) is WebKit behaviour.
 - **Why it matters:** the owner's phone, and every iPhone browser, is WebKit.
@@ -232,6 +236,7 @@
 
 ### 24. Phone pages are very long
 
+- **Fixed:** `80a6d9a5` and `2fcf16cd`, 2026-12-26, with browser tests. Phones get short cards (name, maker, a line of key facts, price, and whatever the list is sorted or filtered by), with a button for full ones: `/controllers` went from 40,369 px to about 15,500 px. The designer's part lists scroll by themselves under a pinned search box.
 - **Severity / effort:** medium / M
 - **Seen:** in card view a card is about 296 px tall, so `/controllers` is 40,534 px: roughly two cards per screen for 134 entries, each spending a row on "Reviewed today". The designer's pickers are inline lists 8,052 px (pixels) and 11,076 px (controllers) tall.
 - **Why it matters:** scanning and comparing, the point of a database, turns into a long thumb scroll.
@@ -239,6 +244,7 @@
 
 ### 25. A question that spans attributes or categories cannot be asked in one place
 
+- **Fixed:** in part, `2e706462`, 2026-12-26, with unit and browser tests. Pixels and pixel ICs have a "Color type" (RGB, RGBW, or RGBCCT), and the site search knows voltages and yes/no features: "rgbw 12v backup" finds the WS2815 RGBW. One list of both categories would be a new page and waits for Cameron's yes.
 - **Severity / effort:** medium / L
 - **Seen** for "a 12 V RGBW pixel with a backup line": global search gives 2 results for "12V RGBW" and none for "rgbw 12v backup". On `/pixels` the filters exist (Backup Line: Yes 12), but RGBW needs two ticks, "GRBW" and "RGBW", under Color Order, and `?q=RGBW&f=data.backup_line:yes` gives 0. Bare driver ICs of the same kind are a separate table (Pixel ICs), so the question has to be asked twice.
 - **Why it matters:** this is the kind of question the site exists to answer; today it needs insider knowledge of how the data is filed.
@@ -246,6 +252,7 @@
 
 ### 26. Pages are slow to become responsive
 
+- **Fixed:** `9a1ea413`, 2026-12-26. On a 4× throttled phone `/controllers` spends 413 ms on styles while loading instead of 1,255 ms and blocks for 728 ms instead of 1,032 ms; an idle page uses about 7% of the processor instead of 43%; pages load 12 to 18 script files instead of 39 to 51. The home page does less work in all (about 790 ms instead of 1,375 ms) but in one longer task, so its blocking time rose from about 130 ms to 350 ms.
 - **Severity / effort:** medium / L
 - **Seen** (Lighthouse mobile, 4× CPU throttle, busy machine): total blocking time is about 1.0 s on the home page (417 DOM nodes), 2.6 to 3.0 s on `/controllers` (7,024 nodes, all 134 rows rendered), and 2.0 to 3.6 s on entry pages. Mobile performance scores run 63 to 88. In traces `RainbowText` and the rainbow loop cost about 450 ms. Every page loads 30 to 40 JS chunks (about 230 kB gzipped, many of them sub-kilobyte icon chunks) and one 149 kB stylesheet for all routes. LCP is good everywhere (1.1 to 2.5 s) and CLS is 0 except on `/search` (#29).
 - **Why it matters:** on a mid-range phone, taps on filters and sort lag for the first seconds.
@@ -281,6 +288,7 @@
 
 ### 31. Structured data and titles are close but not eligible for much
 
+- **Fixed:** `968aff38`, 2026-12-26, with unit tests. Offers point at the page their price came from and name the seller; availability is given only for discontinued, end-of-life, and limited parts, since the site doesn't know a shop's stock. Long titles drop the category, then the site name.
 - **Severity / effort:** low / S
 - **Seen:** `Product` JSON-LD is on 221 priced entries; its `offers.url` points back at this site and it has no `availability`. `og:type` is `website` on every page. 46 titles are longer than 60 characters (longest 86), and two descriptions exceed 160 (`/designer` 238, `/protocols` 183). Everything else is in order: unique titles and descriptions, canonical, one `h1`, Open Graph image, and breadcrumbs on all 597 pages.
 - **Fix:** point `offers.url` at the vendor link and set `availability` from `status`; shorten the long titles.
@@ -302,6 +310,7 @@
 
 ### 34. 404 pages: case, aliases, and a duplicate landmark
 
+- **Fixed:** `b0cf9bd0`, 2026-12-26, with unit and browser tests. `/Pixels` goes to `/pixels` and `/pixels/ws2812b` to the WS2812; the two lists on the 404 page have names of their own.
 - **Severity / effort:** low / S
 - **Seen:** `/Pixels` and `/pixels/WS2812` are 404 with weak suggestions; alias slugs such as `/pixels/ws2812b` have no page (the 404 does suggest WS2812). axe's only violation anywhere on the site is `landmark-unique` on the 404 page, in both themes.
 - **Fix:** try the lower-cased path and alias slugs before showing the 404; name the two landmarks.
@@ -343,6 +352,7 @@
 
 ### 40. Native selects and checkboxes remain in two places
 
+- **Fixed:** `80a6d9a5`, 2026-12-26, with browser tests. Three buttons sort the controllers, the protocol page's parts are found by typing, and the designer's checkboxes are the site's own. The tables' checkboxes (compare, column filters, column picker) are still native.
 - **Severity / effort:** low / M
 - **Seen:** the designer's controller sort is a native `<select>` with three options and its two toggles are native checkboxes; `/protocols` has two native `<select>`s with 127 options each.
 - **Why it matters:** the owner's stated preference is no native selects for small sets; the rest of the site uses Radix controls.
@@ -350,30 +360,35 @@
 
 ### 41. The spell check always passes
 
+- **Fixed:** `4ed14c6d`, 2026-12-26. The check reads the names in the database, rejects British spellings, and can fail the build.
 - **Severity / effort:** low / M
 - **Seen:** the step is `continue-on-error` and reports 6,189 issues in 617 files, so a real typo cannot be told from part numbers.
 - **Fix:** a project dictionary generated from entry names and makers, then make the step blocking for prose files.
 
 ### 42. Leftovers in the repo
 
+- **Fixed:** `4f3a9ec8`, 2026-12-26. `bun run start` serves the build, finished plans are in `plans/archive`, dead exports and three unused packages are gone, and pull requests get a template.
 - **Severity / effort:** low / S
 - **Seen:** `package.json`'s `start` script runs `react-router-serve ./build/server/index.js`, which does not exist on an `ssr: false` site. knip reports `@radix-ui/react-select` as unused, plus `scripts/cross-link-stats.ts`, `gen-icons.ts`, `icon-art.ts`, `png.ts`, `serve-build.ts`, 13 one-off `scripts/migrations/*`, and 92 unused exports (leads, not checked one by one). `TODO.md`, `PLAN.md`, and `OVERHAUL-PLAN.md` at the top level are stale; ROADMAP has replaced them. There is no pull-request template.
 - **Fix:** delete or archive after a look at each.
 
 ### 43. `master` went red on formatting once this week
 
+- **Fixed:** `4f3a9ec8`, 2026-12-26. `bun run check` runs everything CI's first job does, in under a minute. No hook: it would change the git settings of every clone.
 - **Severity / effort:** low / S
 - **Seen:** run 48720719175 (`ac3840f0`) failed "Check formatting" on `plans/link-rot-walkthrough.md`; the next push fixed it. Four runs are `action_required` because the datasheet-mirror bot's pull requests wait for approval.
 - **Fix:** a pre-push hook that runs `format:check` on changed files.
 
 ### 44. No HSTS or Content-Security-Policy header
 
+- **Fixed:** in part, `7d67c268`, 2026-12-26: a content security policy. HSTS is a Cloudflare zone setting and waits for Cameron's yes.
 - **Severity / effort:** low / S
 - **Seen:** responses carry `x-content-type-options: nosniff` and a `referrer-policy`, but no `strict-transport-security` and no CSP. The site has no forms or accounts, so exposure is small.
 - **Fix:** a CSP can go in the same `_headers` file as #8; HSTS is a Cloudflare zone setting and the owner's call.
 
 ### 45. Two phone behaviours to confirm on a real iPhone
 
+- **Fixed:** `3bf18281`, 2026-12-26, with browser tests in WebKit. Copying falls back to plain text where a browser refuses the rich kind, and a menu closes when the page around it is tapped.
 - **Severity / effort:** low / S to check
 - **Seen** in headless WebKit only: "Copy for a spreadsheet" and "Copy as Markdown" showed "Could not copy — your browser blocked it" while "Copy link" worked (the `ClipboardItem` path in `app/lib/download.ts:23-39`), and the Sort dropdown did not close on an outside tap. Headless WebKit is strict about clipboard permission, so either may be fine on a device.
 - **Fix:** try both on an iPhone; if copying fails there, fall back to `writeText`.

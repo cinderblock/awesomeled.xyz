@@ -55,11 +55,13 @@ Findings from [site-audit.md](site-audit.md).
 
 The rest of [site-audit.md](site-audit.md).
 
-1. [ ] CI and the repo: #21 speed, #22 flaky tests, #23 WebKit, #41 spelling, #42 leftovers, #43 (`bun run check` instead of a hook, which would change every clone's git settings), #44 content policy (HSTS is a zone setting, Cameron's), #45 copy and menus on phones
-2. [ ] Entry pages: #18 card layout, #31 structured data and titles, #34 404s and alias addresses
-3. [ ] Phones and controls: #24 page length, #40 native controls
-4. [ ] #26 page speed
-5. [ ] #25 a filter for a white channel (pixels and pixel ICs in one list would be a new page: needs Cameron's yes)
+1. [x] CI and the repo: #21 speed, #22 flaky tests, #23 WebKit, #41 spelling, #42 leftovers, #43 (`bun run check` instead of a hook, which would change every clone's git settings), #44 content policy (HSTS is a zone setting, Cameron's), #45 copy and menus on phones
+2. [x] Entry pages: #18 card layout, #31 structured data and titles, #34 404s and alias addresses
+3. [x] Phones and controls: #24 page length, #40 native controls
+4. [x] #26 page speed
+5. [x] #25 a filter for a white channel (pixels and pixel ICs in one list would be a new page: needs Cameron's yes)
+
+What each stage changed is under "Fixed" in the audit.
 
 ## Open questions for the user
 
@@ -67,6 +69,11 @@ The rest of [site-audit.md](site-audit.md).
 2. Borderline image calls ([assets.md](assets.md), question 2).
 3. HD108 color order: Rose Lighting's sheet says RGB, Newstar's says GRB. The entry keeps RGB and notes the conflict; only a test on a real strip settles it.
 4. Delete the 83 stored datasheet files (57.6 MB) that no entry references? Recommendation: leave them; storage is 67% full.
+5. The CLA check (ISSUES.md): keep it with a maintained action, or remove it? Recommendation: remove it unless you want signatures.
+6. #15: should a plain link to a table ignore the saved filter?
+7. #37: a Contribute link in the header?
+8. #44: turn on HSTS for the zone in Cloudflare?
+9. #25: one page listing pixels and pixel ICs together?
 
 Freezing the Google Sheet is Cameron's to do (recommended; steps in [spreadsheet-parity.md](spreadsheet-parity.md)).
 
@@ -74,11 +81,15 @@ Freezing the Google Sheet is Cameron's to do (recommended; steps in [spreadsheet
 
 - 2026-12-10 evening: all five streams stopped on the account's weekly usage limit (reset 2:00 AM PST); restarted 2:41 AM PST (10:41Z) in their own threads. Their subagents died without reports, so each was told to review half-done work first and push in small batches.
 
+- Never style table rows with `tr:has(:focus-visible)`: the browser restyled every row five times per load. The row with the focus has a `data-focused` attribute instead.
+- Speed is compared on the built site with a 4× throttled phone, old and new build side by side on one machine; numbers from different days or machines do not compare.
 - Browser tests on the Linux build host: Playwright 1.66 supports its Ubuntu release, so `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE` is no longer needed. Three dev servers with five workers each timed out 14 of 163 tests; the same 14 passed with one server and three workers. Part of that was the dev server bug below.
 - A page that never hydrates on a fresh dev server: Vite found a package late, bundled again, and answered the open pages with "504 (Outdated Optimize Dep)". Any new package the browser loads belongs in `optimizeDeps.include` (`vite.config.ts`).
 - Vite's `resolve.tsconfigPaths` doesn't cover imports inside MDX files, so `~/` stays an alias in `vite.config.ts`.
 - React Router renames the 404 fallback to `index.html` when the site is in a folder (the GitHub Pages build); `react-router.config.ts` puts the name back.
 - Playwright on the build host deletes browser versions other projects don't use from its shared cache. Set `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` there and run `bunx playwright install --only-shell chromium` if it is empty.
+- Radix (dismissable-layer 1.3.1) closes a menu or popover on touch only after a `click`, and iOS sends none for a tap on plain page. `Layout.tsx` keeps an empty click listener on `<html>`, which makes iOS send it.
+- Run the iPhone tests on the built site (`bun run build`, then `E2E_BUILT=1`): WebKit times out loading many pages from the dev server.
 - WebKit reports a tap's click as `pointerType: "mouse"`; its `pointerdown` says `touch`.
 - WebKit doesn't start on the build host (missing system libraries); `--project=iPhone` runs on the development machine and in CI.
 - The WS2816A V1-B and V2-B differ by one header bit, so strictly they are two protocols. They share one file with a warning in its notes; split it if a controller ever lists them apart.

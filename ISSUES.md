@@ -644,15 +644,6 @@ Noticed while reading maker documents for new entries
 - **ENTTEC controller entries** cite `enttec.com/pixel-protocols/...` pages
   that now answer 404 (Wayback has them).
 
-## The sorting e2e test can fail in a full run
-
-2026-12-20: "one click on a header sorts, the next reverses, the third clears"
-(`e2e/table.test.ts`) failed once in a full run with 4 workers: `aria-sort`
-never appeared after the first click. Alone it passed 5 times out of 5. It
-matters because a full run then reads like a regression. Until 2026-12-26 a
-fresh dev server reloaded pages after it had served them, which may have been
-the cause.
-
 ## The CLA check has never passed on a pull request
 
 - **Seen:** its two runs on pull requests both failed. 2026-07-02 (PR #1): "Please add a personal access token as an environment variable for writing signatures"; the repository has no `CLA_TOKEN` secret, which `.github/workflows/cla.yml` passes on. 2026-12-26 (PR #12, Dependabot): `startup_failure` with no message from the API, though actionlint finds nothing wrong with the file. The action, `contributor-assistant/github-action`, is archived.
