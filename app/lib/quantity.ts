@@ -12,13 +12,7 @@
  */
 
 export type QuantityKind =
-  | 'frequency'
-  | 'current'
-  | 'power'
-  | 'voltage'
-  | 'memory'
-  | 'length'
-  | 'resistance';
+  'frequency' | 'current' | 'power' | 'voltage' | 'memory' | 'length' | 'resistance';
 
 // Multipliers to the SI base unit (Hz, A, W, V, B, m, Ω)
 const UNITS: Record<QuantityKind, Record<string, number>> = {

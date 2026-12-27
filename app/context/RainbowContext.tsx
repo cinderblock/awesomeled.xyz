@@ -134,8 +134,7 @@ export function RainbowProvider({ children }: { children: ReactNode }) {
     if (tiltRequestedRef.current) return;
     tiltRequestedRef.current = true;
     const doe = window.DeviceOrientationEvent as unknown as
-      | { requestPermission?: () => Promise<string> }
-      | undefined;
+      { requestPermission?: () => Promise<string> } | undefined;
     doe?.requestPermission?.().catch(() => {});
   }, []);
 

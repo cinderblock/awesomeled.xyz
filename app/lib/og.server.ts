@@ -12,7 +12,7 @@ import { createHash } from 'crypto';
 import { existsSync } from 'fs';
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import { dirname, join, resolve } from 'path';
-import sharp from 'sharp';
+import sharp, { type OverlayOptions } from 'sharp';
 import { getDatabasePath } from './data';
 import { SITE_NAME, SITE_ORIGIN } from './site';
 
@@ -222,7 +222,7 @@ export async function renderOgCard(card: OgCard): Promise<Buffer> {
     card.hue === undefined ? oklchToHex(0.8, 0.02, 270) : oklchToHex(0.8, 0.15, card.hue);
   const photoPath = card.image && existsSync(card.image) ? card.image : undefined;
   const textWidth = OG_WIDTH - 2 * MARGIN - (photoPath ? PHOTO + 48 : 0);
-  const layers: sharp.OverlayOptions[] = [];
+  const layers: OverlayOptions[] = [];
 
   const footerTop = OG_HEIGHT - MARGIN - FOOTER_SIZE;
   const address = `<span font_weight="400">${escapeMarkup(SITE_ORIGIN.replace(/^https?:\/\//, ''))}</span>`;

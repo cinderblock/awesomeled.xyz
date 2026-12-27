@@ -79,8 +79,7 @@ function citation(
   if (!spec) return undefined;
   if (spec.kind.type === 'price') {
     const ps = (data.price_source ?? (data.pricing as { source?: unknown } | undefined)?.source) as
-      | { retrieved?: string }
-      | undefined;
+      { retrieved?: string } | undefined;
     if (ps?.retrieved) return `re-priced at the source (retrieved ${ps.retrieved})`;
   }
   const field = (spec.cite ?? spec.paths)[0]?.replace(/(\[\]|@keys).*$/, '');
@@ -91,12 +90,7 @@ function citation(
 
 /** Where a difference came from (see history.ts) */
 export type Origin =
-  | 'sheet-edited'
-  | 'yaml-revised'
-  | 'migration-loss'
-  | 'conversion-loss'
-  | 'new-row'
-  | 'unknown';
+  'sheet-edited' | 'yaml-revised' | 'migration-loss' | 'conversion-loss' | 'new-row' | 'unknown';
 
 export interface CellResult {
   a1: string;

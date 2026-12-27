@@ -7,13 +7,7 @@
 import type { BaseEntry, SourceRecord } from '../types';
 
 export type SignalKind =
-  | 'single-wire'
-  | 'single-wire-inverted'
-  | 'packet'
-  | 'manchester'
-  | 'uart'
-  | 'clocked'
-  | 'dmx512';
+  'single-wire' | 'single-wire-inverted' | 'packet' | 'manchester' | 'uart' | 'clocked' | 'dmx512';
 
 /** Kinds of signal, in the order pages list them */
 export const SIGNAL_ORDER: SignalKind[] = [
