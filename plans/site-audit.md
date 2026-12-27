@@ -382,7 +382,7 @@
 
 ### 44. No HSTS or Content-Security-Policy header
 
-- **Fixed:** in part, `7d67c268`, 2026-12-26: a content security policy. HSTS is a Cloudflare zone setting and waits for Cameron's yes.
+- **Fixed:** `7d67c268`, 2026-12-26: a content security policy, and HSTS for a year, for this host only (Cameron's yes, same day), both in `public/_headers`.
 - **Severity / effort:** low / S
 - **Seen:** responses carry `x-content-type-options: nosniff` and a `referrer-policy`, but no `strict-transport-security` and no CSP. The site has no forms or accounts, so exposure is small.
 - **Fix:** a CSP can go in the same `_headers` file as #8; HSTS is a Cloudflare zone setting and the owner's call.

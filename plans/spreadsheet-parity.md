@@ -407,10 +407,8 @@ Cameron's side, in this order (the sheet is his; this stream never edits it):
    before the site existed. A follow-up naming the new domain went to him in
    chat. Questions about the sheet's history moved to a separate exploration
    thread (2026-11-20).
-3. **Credit contributors by name on the About page?** Cameron (2026-11-20):
-   that seems reasonable; he asked who. The candidates from the comments went
-   to him in chat (with no names in this public plan). Waiting on which
-   names to use.
+3. ~~Credit contributors by name on the About page?~~ Done 2026-12-26:
+   Cameron approved the 16 people suggested in chat.
 
 ## Things not to do
 

@@ -65,12 +65,11 @@ What each stage changed is under "Fixed" in the audit.
 
 ## Open questions for the user
 
-1. Contributor names for the About page ([spreadsheet-parity.md](spreadsheet-parity.md)).
-2. Borderline image calls ([assets.md](assets.md), question 2).
-3. HD108 color order: Rose Lighting's sheet says RGB, Newstar's says GRB. The entry keeps RGB and notes the conflict; only a test on a real strip settles it.
-4. Delete the 83 stored datasheet files (57.6 MB) that no entry references? Recommendation: leave them; storage is 67% full.
-5. The contributor agreement. Cameron (2026-12-26) leans toward having one; recommended: keep it, replace the archived action with a small workflow of our own that stores signatures in this repository, and decide whether the data agreement should allow other licenses too, as the code agreement does.
-6. #44 HSTS: Cameron asked what it is (2026-12-26). Proposed: `Strict-Transport-Security: max-age=31536000` under `/*` in `public/_headers`, for this host only, so nothing changes in Cloudflare. Waiting for a yes on that line.
+1. Borderline image calls ([assets.md](assets.md), question 2).
+2. HD108 color order: Rose Lighting's sheet says RGB, Newstar's says GRB. The entry keeps RGB and notes the conflict; only a test on a real strip settles it.
+3. Delete the 83 stored datasheet files (57.6 MB) that no entry references? Recommendation: leave them; storage is 67% full.
+
+Settled 2026-12-26 (Cameron's yes): HSTS for this host in `public/_headers`; our own contributor agreement check (`scripts/cla.ts`) instead of the archived action; the data agreement allows other licenses too; and 16 contributors are thanked by name on the About page.
 
 Settled 2026-12-26: plain links ignore saved filters (#15), Contribute is in the header (#37), and no combined list of pixels and pixel ICs (#25).
 
