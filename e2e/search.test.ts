@@ -249,6 +249,18 @@ test.describe('Missing pages', () => {
     await expect(page).toHaveURL(/\/controllers\/falcon-f16v\d$/);
   });
 
+  test('another name for an entry leads to it', async ({ page }) => {
+    await gotoReady(page, '/pixels/ws2812b');
+    await expect(page).toHaveURL(/\/pixels\/ws2812$/);
+    await expect(page.locator('h1')).toContainText('WS2812');
+  });
+
+  test('capitals in an address do not matter', async ({ page }) => {
+    await gotoReady(page, '/Pixels?q=ws2815');
+    await expect(page).toHaveURL(/\/pixels\?q=ws2815$/);
+    await expect(page.locator('h1')).toContainText('Pixels');
+  });
+
   test('the search button carries what the address asked for', async ({ page }) => {
     await gotoReady(page, '/somewhere/else/sk6812-rgbw');
     await page.getByRole('button', { name: 'Search the whole list' }).click();

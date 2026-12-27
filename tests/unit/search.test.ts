@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  entryAtAddress,
   listFilter,
   prepareIndex,
   queryFromPath,
@@ -263,5 +264,23 @@ describe('missing-page suggestions', () => {
     expect(queryFromPath('/old/page.html')).toBe('page');
     expect(queryFromPath('/')).toBe('');
     expect(queryFromPath('/a/%E0%A4%A')).toBe('%E0%A4%A');
+  });
+
+  test('an address that names one entry in another way finds it', () => {
+    const found = (path: string) => entryAtAddress(prepareIndex(docs), path)?.i;
+    expect(found('/pixels/ws2812b')).toBe('ws2812');
+    expect(found('/Pixels/WS-2812')).toBe('ws2812');
+    expect(found('/neopixel')).toBe('ws2812');
+    expect(found('/pixels/ws2811')).toBeUndefined(); // that one is an IC
+    expect(found('/pixels/ws28')).toBeUndefined();
+    expect(found('/')).toBeUndefined();
+  });
+
+  test('a name two entries share is nobody’s address', () => {
+    const twice = prepareIndex([
+      { c: 'pixels', i: 'a', n: 'A', a: ['Same'] },
+      { c: 'pixels', i: 'b', n: 'B', a: ['Same'] },
+    ]);
+    expect(entryAtAddress(twice, '/pixels/same')).toBeNull();
   });
 });

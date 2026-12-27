@@ -1,24 +1,70 @@
 import { Search } from 'lucide-react';
-import { useMemo } from 'react';
-import { Link, useLocation } from 'react-router';
-import { queryFromPath, searchIndex } from '~/lib/search';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { withBase } from '~/lib/base';
+import { entryAtAddress, queryFromPath, searchIndex } from '~/lib/search';
 import { openSearch, useSearchIndex } from '~/lib/search-client';
 import { CATEGORIES } from '~/lib/types';
 import { resultPath, SearchResult } from './SearchResult';
 
 /**
+ * Every address here is in lower case, and a static host takes "/Pixels" for
+ * another page. True until the lower-case address has turned out to be missing
+ * as well; where it exists, the visitor is taken there.
+ */
+function useLowerCaseAddress(): boolean {
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const lower = pathname.toLowerCase();
+  const [missing, setMissing] = useState<string | null>(null);
+  const trying = lower !== pathname && missing !== lower;
+  useEffect(() => {
+    if (!trying) return;
+    let left = false;
+    fetch(withBase(lower), { method: 'HEAD' })
+      .then((res) => res.ok)
+      .catch(() => false)
+      .then((exists) => {
+        if (left) return;
+        if (exists) navigate(lower + search + hash, { replace: true });
+        else setMissing(lower);
+      });
+    return () => {
+      left = true;
+    };
+  }, [trying, lower, search, hash, navigate]);
+  return trying;
+}
+
+/**
  * The page for a URL that leads nowhere. Entries get renamed and links get
- * mistyped, so instead of a dead end it searches for what the address seems
- * to be asking for and offers the closest entries.
+ * mistyped, so an address that names one entry in another way goes to it, and
+ * any other is searched for, to offer the closest entries.
  */
 export function NotFound() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const query = queryFromPath(pathname);
-  const { index } = useSearchIndex(query !== '');
+  const tryingLowerCase = useLowerCaseAddress();
+  const { index, failed } = useSearchIndex(query !== '' && !tryingLowerCase);
+  const meant = useMemo(() => index && entryAtAddress(index, pathname), [index, pathname]);
+  useEffect(() => {
+    if (meant && !tryingLowerCase) navigate(resultPath(meant), { replace: true });
+  }, [meant, tryingLowerCase, navigate]);
   const suggestions = useMemo(
     () => (index && query ? searchIndex(index, query, 6) : []),
     [index, query]
   );
+
+  if (tryingLowerCase || meant || (query && !index && !failed)) {
+    return (
+      <div className="container page-section">
+        <div className="not-found" role="status">
+          <h1 className="not-found-title">Looking for this page…</h1>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container page-section">
@@ -54,7 +100,7 @@ export function NotFound() {
           </Link>
         </div>
 
-        <nav className="not-found-categories" aria-label="Categories">
+        <nav className="not-found-categories" aria-label="Browse by category">
           {CATEGORIES.map((category) => (
             <Link
               key={category.id}

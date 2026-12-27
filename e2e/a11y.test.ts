@@ -32,6 +32,7 @@ const PAGES = [
   '/protocols/ws2811',
   '/protocols/apa102',
   '/designer',
+  '/nothing-is-here',
 ];
 
 // WCAG 2.0 / 2.1 / 2.2, levels A and AA, plus axe's best practices

@@ -249,6 +249,26 @@ export function listFilter<T>(
   };
 }
 
+/**
+ * The entry a missing page's address names in another way: by an alias, or
+ * with other punctuation ("/pixels/ws2812b", "/pixels/ws-2812"). Null unless it
+ * is the only one, within the category the address names if it names one.
+ */
+export function entryAtAddress(index: PreparedIndex, pathname: string): SearchDoc | null {
+  const wanted = squash(queryFromPath(pathname));
+  if (!wanted) return null;
+  const folder = pathname.split('/').filter(Boolean).at(-2)?.toLowerCase();
+  const docs = index.docs.filter(({ doc }) => !folder || doc.c === folder);
+  for (const names of [
+    (text: DocText) => [text.nameSquashed],
+    (text: DocText) => text.aliases.map((alias) => alias.squashed),
+  ]) {
+    const named = docs.filter(({ plain }) => names(plain).includes(wanted));
+    if (named.length > 0) return named.length === 1 ? named[0].doc : null;
+  }
+  return null;
+}
+
 /** Turn a missing page's path into a search query ("/pixels/ws2812b" → "ws2812b"). */
 export function queryFromPath(pathname: string): string {
   const segments = pathname.split('/').filter(Boolean);
