@@ -77,10 +77,7 @@ test.describe('Basic functionality', () => {
   });
 
   test('header has navigation links', async ({ page }) => {
-    await page.goto('/');
-
-    // Wait for hydration
-    await page.waitForLoadState('networkidle');
+    await gotoReady(page, '/');
 
     // The site header (pages have headers of their own too)
     const header = page.getByRole('banner');
@@ -102,76 +99,12 @@ test.describe('Basic functionality', () => {
   });
 });
 
-test.describe('Tab navigation performance', () => {
-  test('switching from Controllers to Pixels tab navigates and logs timing', async ({ page }) => {
-    // Start on Controllers page
-    await page.goto('/controllers');
-    await expect(page.locator('h1')).toContainText('Controllers');
-
-    // Wait for the page to be fully loaded
-    await page.waitForLoadState('networkidle');
-
-    // Find and click the Pixels tab
-    const pixelsTab = page.locator('.category-tab >> text=Pixels');
-    await expect(pixelsTab).toBeVisible();
-
-    // Capture network requests during navigation
-    const requests: { url: string; duration: number }[] = [];
-    page.on('requestfinished', async (request) => {
-      const timing = request.timing();
-      if (timing) {
-        requests.push({
-          url: request.url(),
-          duration: timing.responseEnd - timing.requestStart,
-        });
-      }
-    });
-
-    // Measure time to navigate to Pixels
-    const startTime = Date.now();
-    await pixelsTab.click();
-
-    // Wait for the Pixels page to load (h1 should change)
-    await expect(page.locator('h1')).toContainText('Pixels', { timeout: 10000 });
-    const endTime = Date.now();
-
-    const navigationTime = endTime - startTime;
-    // Logged as a metric only, not asserted: this runs against the Vite dev
-    // server (see playwright.config webServer), so the number reflects
-    // dev-build overhead rather than production tab-switch speed, and a hard
-    // threshold flakes on machine/CI load. The toContainText above is the real
-    // assertion (navigation completed).
-    console.log(`Tab navigation took ${navigationTime}ms`);
-    console.log(`Network requests during navigation:`, requests.length);
-  });
-
-  test('multiple tab switches navigate and log timing', async ({ page }) => {
-    // Start on Controllers page
-    await page.goto('/controllers');
-    await expect(page.locator('h1')).toContainText('Controllers');
-    await page.waitForLoadState('networkidle');
-
-    const tabSwitches = [
-      { tab: 'Pixels', expected: 'Pixels' },
-      { tab: 'Connectors', expected: 'Connectors' },
-      { tab: 'DIY MicroBoards', expected: 'DIY MicroBoards' },
-      { tab: 'Controllers', expected: 'Controllers' },
-    ];
-
-    for (const { tab, expected } of tabSwitches) {
-      const tabElement = page.locator(`.category-tab >> text=${tab}`);
-      await expect(tabElement).toBeVisible();
-
-      const startTime = Date.now();
-      await tabElement.click();
-      await expect(page.locator('h1')).toContainText(expected, { timeout: 10000 });
-      const endTime = Date.now();
-
-      const navigationTime = endTime - startTime;
-      // Logged as a metric only, not asserted (dev-server timing — see above).
-      console.log(`Switch to ${tab} took ${navigationTime}ms`);
-    }
-  });
+test('category tabs lead from one category to the next', async ({ page }) => {
+  await gotoReady(page, '/controllers');
+  for (const name of ['Pixels', 'Connectors', 'DIY MicroBoards', 'Controllers']) {
+    await page.locator('.category-tab', { hasText: name }).first().click();
+    await expect(page.locator('h1')).toContainText(name);
+  }
 });
 
 test.describe('Console errors', () => {
@@ -184,8 +117,7 @@ test.describe('Console errors', () => {
       }
     });
 
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
+    await gotoReady(page, '/');
 
     expect(consoleErrors).toEqual([]);
   });
@@ -199,8 +131,7 @@ test.describe('Console errors', () => {
       }
     });
 
-    await page.goto('/controllers');
-    await page.waitForLoadState('networkidle');
+    await gotoReady(page, '/controllers');
 
     expect(consoleErrors).toEqual([]);
   });
@@ -214,8 +145,7 @@ test.describe('Console errors', () => {
       }
     });
 
-    await page.goto('/controllers/falcon-f16v4');
-    await page.waitForLoadState('networkidle');
+    await gotoReady(page, '/controllers/falcon-f16v4');
 
     expect(consoleErrors).toEqual([]);
   });
@@ -230,23 +160,19 @@ test.describe('Console errors', () => {
     });
 
     // Navigate through multiple pages
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
+    await gotoReady(page, '/');
 
     await page.click('.category-card >> text=Controllers');
     await expect(page).toHaveURL(/\/controllers/);
-    await page.waitForLoadState('networkidle');
 
     await page.click('.category-tab >> text=Pixels');
     await expect(page).toHaveURL(/\/pixels/);
     // The URL changes before the new table renders: wait for the page itself
     await expect(page.locator('h1')).toContainText('Pixels');
-    await page.waitForLoadState('networkidle');
 
     const firstLink = page.locator('.data-table tbody tr:first-child a.data-table-entry-link');
     await firstLink.click();
     await expect(page).toHaveURL(/\/pixels\/[^/?]+$/);
-    await page.waitForLoadState('networkidle');
 
     expect(consoleErrors).toEqual([]);
   });
@@ -257,8 +183,7 @@ test.describe('Responsive layout', () => {
     // Set a wide viewport width
     await page.setViewportSize({ width: 1920, height: 1080 });
 
-    await page.goto('/controllers');
-    await page.waitForLoadState('networkidle');
+    await gotoReady(page, '/controllers');
 
     // Wait for table to be visible
     const tableWrapper = page.locator('.data-table-scroll');
@@ -303,8 +228,7 @@ test.describe('Responsive layout', () => {
     await page.setViewportSize({ width: 1920, height: 2500 });
 
     // Use a category with fewer entries so content fits in viewport
-    await page.goto('/level-converters');
-    await page.waitForLoadState('networkidle');
+    await gotoReady(page, '/level-converters');
 
     // Wait for table to be visible
     const tableWrapper = page.locator('.data-table-scroll');
@@ -327,8 +251,7 @@ test.describe('Responsive layout', () => {
   });
 
   test('should not use overflow clipping hacks on top-level elements', async ({ page }) => {
-    await page.goto('/controllers');
-    await page.waitForLoadState('networkidle');
+    await gotoReady(page, '/controllers');
 
     // Check that html and body don't use overflow clipping to hide scrollbar bugs
     // These are band-aid fixes that hide the real problem

@@ -571,7 +571,6 @@ test.describe('System Designer: links', () => {
   test('a deep link produces no console errors', async ({ page }) => {
     const errors = collectErrors(page);
     await open(page, `/designer?${DESIGN}&l=sn74ahct125n&k=pigtails&b=40&o=1&t=Test`);
-    await page.waitForLoadState('networkidle');
     await expect(page.getByTestId('total-pixels')).toHaveText('4,000');
     expect(errors).toEqual([]);
   });

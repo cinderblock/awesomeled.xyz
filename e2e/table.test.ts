@@ -28,20 +28,20 @@ test.describe('Sorting', () => {
 
     await sortButton.click();
     await expect(price).toHaveAttribute('aria-sort', 'ascending');
-    expect(searchParams(page).get('sort')).toBe('price');
+    await expect.poll(() => searchParams(page).get('sort')).toBe('price');
     let prices = (await columnTexts(page, 'price')).map(money).filter((n) => n !== null);
     expect(prices.length).toBeGreaterThan(10);
     expect(isSorted(prices, 'asc')).toBe(true);
 
     await sortButton.click();
     await expect(price).toHaveAttribute('aria-sort', 'descending');
-    expect(searchParams(page).get('sort')).toBe('price.');
+    await expect.poll(() => searchParams(page).get('sort')).toBe('price.');
     prices = (await columnTexts(page, 'price')).map(money).filter((n) => n !== null);
     expect(isSorted(prices, 'desc')).toBe(true);
 
     await sortButton.click();
     await expect(price).not.toHaveAttribute('aria-sort', /.+/);
-    expect(searchParams(page).has('sort')).toBe(false);
+    await expect.poll(() => searchParams(page).has('sort')).toBe(false);
   });
 
   test('shift-click adds a tie-break level and both are listed', async ({ page }) => {
