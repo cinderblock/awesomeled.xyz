@@ -225,7 +225,7 @@ pattern drivers.
 - A stale incremental `bun install` left a nested `ajv` under `ajv-formats` and broke `tsc` locally; a clean install fixed it.
 
 - **Bot PR regenerates from master each run** (peter-evans/create-pull-request): an entry mirrored by an earlier run drops out of the open bot PR if a later run fails to download it, although its object is still in R2. PR #3 went from 256 to 245 files this way (2026-11-27 run: `HTTP 415` from runners). Merging bot PRs promptly avoids it; a fuller fix would record the source URL as object metadata and reuse a stored object when the download fails.
-- **Unreferenced objects:** 49 (41.7 MB) after PR #3: the 11 dropped entries' copies plus old copies of the 22 datasheets switched to maker hosts in step 13. Harmless at this size; clean up only if it grows.
+- **Unreferenced objects:** 81 (54.7 MB) on 2026-12-27, listed from the mirror runs' logs, each compared with the copy its entry links. 62 are the same document fetched again: Hylec, Alpha Wire, Neutrik, REAN, TE, and Belden build or stamp the PDF on each download, so every run stored a new file until the bot PR merged. 8 are Mean Well sheets the maker has since reissued (certification lines, dates, and labels changed, no electrical figures). 10 are replaced copies: resellers' copies with their own watermark or footer, a cut-off NS108, the UCS512B3 sheet filed under UCS512B (linked from `ucs512b3`), and the nRF52840 chip specification (linked in `other_links`). 1 was the Deskontrol Lite 16's own newer file, now linked. None is a different edition worth listing. Recent runs add none. Harmless; clean up only if it grows.
 
 ## Progress log
 
