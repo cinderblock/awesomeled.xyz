@@ -133,6 +133,7 @@
     "measurements": {
       "$ref": "common.json#/definitions/measurements"
     },
+    "unconfirmed": { "$ref": "common.json#/definitions/unconfirmed" },
     "sources": {
       "$ref": "common.json#/definitions/sources"
     },

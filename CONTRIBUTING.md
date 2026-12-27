@@ -158,6 +158,7 @@ categories.
 | `technical_notes`       | Longer facts, one per item                                                  |
 | `sources`               | Where facts were verified; see [Sources](#sources)                          |
 | `measurements`          | Values measured on real parts; see [Measurements](#measurements)            |
+| `unconfirmed`           | Values only a test can settle; see [Unconfirmed](#unconfirmed-values)       |
 | `dead_links`            | Links that stopped working, with an archive copy when there is one          |
 
 ### Who made it: creator, manufacturers, vendors
@@ -341,6 +342,24 @@ the pair, tagged Datasheet and Measured; tables and the compare page keep
 the datasheet value and add a gauge mark that opens the measurements.
 `bun run validate` checks that every key names a field the entry has and
 that each value fits that field (a current is a current).
+
+### Unconfirmed values
+
+When datasheets disagree and only a test on a real part can settle a value,
+record the likelier value in the field, and add the reason and the test under
+`unconfirmed`, keyed by the field's dotted path:
+
+```yaml
+unconfirmed:
+  color.order:
+    reason: The maker's datasheet says RGB; the chip maker's says GRB.
+    test: "Set your controller's color order to RGB and send pure red (#FF0000). If the LED lights red, the order is RGB. If it lights green, it is GRB."
+```
+
+The entry page then opens with a notice asking anyone who owns the part to
+test it, and tables put a question mark after the value. Once someone
+has tested it, correct the field if needed, remove the `unconfirmed` entry, and
+record the result under [`measurements`](#measurements).
 
 ### Category fields
 
@@ -697,8 +716,8 @@ The database uses JSON Schema for validation. Schemas are located in `database/_
 Before submitting:
 
 - Run `bun run validate`: it checks every entry and every `_example.yaml`
-  against its schema, that each `sources` and `measurements` key names a
-  field the entry has, and that each `datasheet` block is consistent
+  against its schema, that each `sources`, `measurements`, and `unconfirmed` key
+  names a field the entry has, and that each `datasheet` block is consistent
 - Check that URLs are valid and accessible
 - Confirm the entry appears correctly on the site
 

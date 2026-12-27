@@ -12,7 +12,7 @@ import {
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { FieldValue } from '~/components/data/FieldValue';
-import { WithMeasuredMark } from '~/components/data/Measured';
+import { WithFieldMarks } from '~/components/data/Measured';
 import { PriceOptionList } from '~/components/data/PriceOptions';
 import { PriceStaleMark } from '~/components/data/PriceSource';
 import { buildTableColumns, type TableColumn } from '~/components/data/table-columns';
@@ -541,7 +541,7 @@ function CompareCell({ slot, columnKey }: { slot: Slot; columnKey: string }) {
     );
   }
   return (
-    <WithMeasuredMark
+    <WithFieldMarks
       item={slot.entry}
       columnKey={columnKey}
       field={column.field}
@@ -556,6 +556,6 @@ function CompareCell({ slot, columnKey }: { slot: Slot; columnKey: string }) {
       ) : (
         <span>{column.text(slot.entry)}</span>
       )}
-    </WithMeasuredMark>
+    </WithFieldMarks>
   );
 }

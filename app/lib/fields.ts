@@ -374,6 +374,7 @@ const SKIPPED_PATHS = [
   /^price_source(\.|$)/, // where the price was read: the "as of" line on entry pages
   /^sources$/, // per-field provenance, shown under each field on entry pages
   /^measurements$/, // measured values, shown beside the field they measure
+  /^unconfirmed$/, // doubts about a value, shown beside it and above the cards
   /^datasheet\.mirror(\.|$)/,
   /^datasheet\.sources$/,
   /^datasheet\.editions$/, // listed on entry pages (app/lib/datasheet.ts)

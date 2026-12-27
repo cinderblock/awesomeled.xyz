@@ -7,6 +7,7 @@
 import { Link } from 'react-router';
 import { Quantity } from '~/components/data/FieldValue';
 import { DatasheetLine, MeasurementLine } from '~/components/data/Measured';
+import { UnconfirmedTag } from '~/components/data/Unconfirmed';
 import { PriceAsOf, PriceDetail } from '~/components/data/PriceSource';
 import { LinkRecord, UrlText } from '~/components/entry/LinkRecord';
 import {
@@ -32,7 +33,7 @@ import { isPriceSource, type getPriceSource } from '~/lib/price-source';
 import { BASIS_LABELS } from '~/lib/protocols/types';
 import { escapeFilterValue, fieldNames, type InlineNameLinks } from '~/lib/relations';
 import { TIER_LABELS, tierRank, type Tier } from '~/lib/tiers';
-import type { Measurement } from '~/lib/types';
+import type { Measurement, Unconfirmed } from '~/lib/types';
 import { asLinkRecord } from '~/lib/url-label';
 
 /** Filterable field keys, each with the display labels its table column shows its values under. */
@@ -75,6 +76,7 @@ export function KeyValueGrid({
   nameLinks = {},
   sources = {},
   measurements = {},
+  unconfirmed = {},
   pathPrefix,
   labels = {},
   fields = {},
@@ -91,6 +93,8 @@ export function KeyValueGrid({
   sources?: Record<string, FieldSource | FieldSource[]>;
   /** The entry's `measurements` map (field path → measured values) */
   measurements?: Record<string, Measurement[]>;
+  /** The entry's `unconfirmed` map (field path → why it is in doubt) */
+  unconfirmed?: Record<string, Unconfirmed>;
   /** Dotted path of the group these entries sit in ("outputs"), for nameLinks/sources lookup */
   pathPrefix?: string;
   /** Labels for this page only, by dotted path, over the usual ones */
@@ -106,6 +110,7 @@ export function KeyValueGrid({
     nameLinks,
     sources,
     measurements,
+    unconfirmed,
     fields,
   };
   return (
@@ -176,6 +181,7 @@ interface FormatContext {
   nameLinks: InlineNameLinks;
   sources: Record<string, FieldSource | FieldSource[]>;
   measurements: Record<string, Measurement[]>;
+  unconfirmed: Record<string, Unconfirmed>;
   fields: Record<string, FieldInfo>;
 }
 
@@ -197,7 +203,14 @@ function FieldDetail({
   path: string;
 }) {
   const measured = ctx.measurements[path] ?? [];
-  const shown = formatValue(fieldKey, value, ctx, path);
+  const formatted = formatValue(fieldKey, value, ctx, path);
+  const shown = ctx.unconfirmed[path] ? (
+    <>
+      {formatted} <UnconfirmedTag />
+    </>
+  ) : (
+    formatted
+  );
   // A range is one value, whichever of its ends a source is about
   const paths = asRange(value) ? [path, `${path}.min`, `${path}.max`] : [path];
   const sources = paths.map((p) => <FieldSources key={p} sources={ctx.sources[p]} />);

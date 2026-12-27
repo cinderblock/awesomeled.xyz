@@ -56,22 +56,25 @@ const FOLDER_SCHEMAS: Record<string, string> = {
 const PROTOCOLS = 'protocols';
 
 /**
- * `sources` keys (common.json#/definitions/sources) must name a field the
+ * The keys of `sources` and `unconfirmed` (common.json) must name a field the
  * entry actually has: catches typos and provenance left behind when a field
  * is removed or renamed.
  */
-function checkSources(data: Record<string, unknown>): string[] {
-  const sources = data?.sources;
-  if (!sources || typeof sources !== 'object') return [];
+function checkFieldPaths(
+  data: Record<string, unknown>,
+  about: 'sources' | 'unconfirmed'
+): string[] {
+  const map = data?.[about];
+  if (!map || typeof map !== 'object') return [];
   const problems: string[] = [];
-  for (const path of Object.keys(sources)) {
+  for (const path of Object.keys(map)) {
     const value = path
       .split('.')
       .reduce<unknown>(
         (v, k) => (v && typeof v === 'object' ? (v as Record<string, unknown>)[k] : undefined),
         data
       );
-    if (value == null) problems.push(`sources "${path}": the entry has no such field`);
+    if (value == null) problems.push(`${about} "${path}": the entry has no such field`);
   }
   return problems;
 }
@@ -344,7 +347,8 @@ async function main() {
           ? ['no pixel or pixel IC names this protocol']
           : []),
         ...checkProtocol(data, protocolById),
-        ...checkSources(data as Record<string, unknown>),
+        ...checkFieldPaths(data as Record<string, unknown>, 'sources'),
+        ...checkFieldPaths(data as Record<string, unknown>, 'unconfirmed'),
         ...checkMeasurements(
           data as Record<string, unknown>,
           validate,

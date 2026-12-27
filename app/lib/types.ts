@@ -189,6 +189,19 @@ export function measurementsOf(entry: unknown, path: string): Measurement[] {
   return Array.isArray(list) ? (list as Measurement[]) : [];
 }
 
+// Why one value is in doubt, and the test that would settle it
+// (common.json#/definitions/unconfirmed)
+export interface Unconfirmed {
+  reason: string;
+  test: string;
+}
+
+/** An entry's values that only a test can settle, by dotted field path */
+export function unconfirmedOf(entry: unknown): Record<string, Unconfirmed> {
+  const all = (entry as { unconfirmed?: unknown } | null | undefined)?.unconfirmed;
+  return all && typeof all === 'object' ? (all as Record<string, Unconfirmed>) : {};
+}
+
 // An entry of any category: its YAML fields, typed by the category schema
 // (database/_schema) and read through the field catalog (app/lib/fields.ts)
 export interface BaseEntry {

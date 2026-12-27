@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { measurementsOf } from '../../app/lib/types';
+import { measurementsOf, unconfirmedOf } from '../../app/lib/types';
 
 describe('measurementsOf', () => {
   const entry = {
@@ -17,5 +17,17 @@ describe('measurementsOf', () => {
     expect(measurementsOf(entry, 'electrical.channel_current')).toEqual([]);
     expect(measurementsOf({}, 'color.pwm_frequency')).toEqual([]);
     expect(measurementsOf(null, 'color.pwm_frequency')).toEqual([]);
+  });
+});
+
+describe('unconfirmedOf', () => {
+  test('the doubts by dotted path, or none', () => {
+    const doubt = { reason: 'Two sheets disagree.', test: 'Light one LED red.' };
+    expect(unconfirmedOf({ unconfirmed: { 'color.order': doubt } })).toEqual({
+      'color.order': doubt,
+    });
+    expect(unconfirmedOf({ unconfirmed: null })).toEqual({});
+    expect(unconfirmedOf({})).toEqual({});
+    expect(unconfirmedOf(null)).toEqual({});
   });
 });

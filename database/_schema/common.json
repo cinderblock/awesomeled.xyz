@@ -897,6 +897,26 @@
         "items": { "$ref": "common.json#/definitions/measurement" }
       }
     },
+    "unconfirmed": {
+      "type": ["object", "null"],
+      "description": "Values the documents can't settle, only a test on a real part: dotted field path (\"color.order\") → why it is in doubt and how to test it. The field itself holds the likelier value. Entry pages open with a notice that asks owners to test it, and tables mark the cell. Remove the key once somebody has tested it, and record the result in `measurements`. scripts/validate.ts checks every key names a field the entry has.",
+      "propertyNames": { "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reason", "test"],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why the value is in doubt: who says what. Whole sentences"
+          },
+          "test": {
+            "type": "string",
+            "description": "What someone with the part can do to settle it, and what each result means. Whole sentences"
+          }
+        }
+      }
+    },
     "related": {
       "type": ["array", "null"],
       "description": "Curated links to other products. Family: `replacement` (successor of a discontinued product), `predecessor`, `variant`, `accessory`, `related`. Compatibility: `uses` (built around / contains it: a buffer IC, a pixel IC, a module), `host` (plugs into or runs on it: a shield's dev board, a cape's BeagleBone), `compatible` (protocol-, pin- or mating-compatible). Declare each relationship on one side only; detail pages derive the reverse direction automatically (app/lib/relations.ts). Put the source (datasheet/vendor page) in `notes` when the link isn't obvious from the two entries.",

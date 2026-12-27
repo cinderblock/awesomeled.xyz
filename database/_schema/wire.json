@@ -138,6 +138,7 @@
       "items": { "type": "string" }
     },
     "measurements": { "$ref": "common.json#/definitions/measurements" },
+    "unconfirmed": { "$ref": "common.json#/definitions/unconfirmed" },
     "sources": { "$ref": "common.json#/definitions/sources" },
     "dead_links": { "$ref": "common.json#/definitions/dead_links" },
     "price_source": { "$ref": "common.json#/definitions/price_source" },

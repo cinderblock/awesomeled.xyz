@@ -48,7 +48,8 @@ import {
   translations,
   type Datasheet,
 } from '~/lib/datasheet';
-import type { Measurement } from '~/lib/types';
+import { UnconfirmedNotice } from '~/components/data/Unconfirmed';
+import { unconfirmedOf, type Measurement } from '~/lib/types';
 
 // Get filterable fields for a category (fields with select or boolean filterConfig)
 function getFilterableFields(categoryId: string): FilterableFields {
@@ -373,6 +374,7 @@ const SKIP_KEYS = new Set([
   'price_source', // shown as the "as of" line under the price
   'sources', // shown under each field it documents
   'measurements', // shown beside the field each one measures
+  'unconfirmed', // the notices above the cards, and a tag on each value
   'linked', // derived compatibility summary, shown in Works with
 ]);
 
@@ -404,6 +406,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
   const fieldMeasurements = (
     entry.measurements && typeof entry.measurements === 'object' ? entry.measurements : {}
   ) as Record<string, Measurement[]>;
+  const unconfirmed = unconfirmedOf(entry);
   const filterableFields = getFilterableFields(category.id);
   const images = entryImages(entry);
   const [activeImage, setActiveImage] = useState(0);
@@ -688,6 +691,16 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
         </div>
       </header>
 
+      {Object.entries(unconfirmed).map(([field, doubt]) => (
+        <UnconfirmedNotice
+          key={field}
+          doubt={doubt}
+          label={fieldLabel(field.split('.').pop()!, field)}
+          name={entry.name}
+          path={`${category.path}/${entry.id}`}
+        />
+      ))}
+
       <div className="entry-sections">
         {overview.length > 0 && (
           <Section title="Overview">
@@ -700,6 +713,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
               nameLinks={nameLinks}
               sources={fieldSources}
               measurements={fieldMeasurements}
+              unconfirmed={unconfirmed}
               status={status}
               fields={fields}
             />
@@ -719,6 +733,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
                 nameLinks={nameLinks}
                 sources={fieldSources}
                 measurements={fieldMeasurements}
+                unconfirmed={unconfirmed}
                 pathPrefix={key}
                 fields={fields}
               />

@@ -3,8 +3,9 @@ import { Fragment } from 'react';
 import { MoreInfo } from '~/components/ui/MoreInfo';
 import { urlLabel } from '~/lib/url-label';
 import { FieldValue } from '~/components/data/FieldValue';
+import { UnconfirmedMark } from '~/components/data/Unconfirmed';
 import { getPath, type FieldMeta } from '~/lib/fields';
-import { measurementsOf, type Measurement } from '~/lib/types';
+import { measurementsOf, unconfirmedOf, type Measurement } from '~/lib/types';
 
 /**
  * Datasheet vs measured values (common.json#/definitions/measurements).
@@ -104,11 +105,12 @@ export function MeasuredMark({
 }
 
 /**
- * A table or compare cell, with the gauge mark after it when the entry has
- * measurements of the column's field. Values in the popover render like the
- * field's own (units styled), or as plain text for a column with no field.
+ * A table or compare cell with its marks after it: a gauge when the entry has
+ * measurements of the column's field, a question mark when the value is not
+ * confirmed. Values in the gauge's popover render like the field's own (units
+ * styled), or as plain text for a column with no field.
  */
-export function WithMeasuredMark({
+export function WithFieldMarks({
   item,
   columnKey,
   field,
@@ -122,7 +124,8 @@ export function WithMeasuredMark({
   children: React.ReactNode;
 }) {
   const measured = measurementsOf(item, columnKey);
-  if (measured.length === 0) return <>{children}</>;
+  const doubt = unconfirmedOf(item)[columnKey];
+  if (measured.length === 0 && !doubt) return <>{children}</>;
   const render = (v: unknown) => (field ? <FieldValue field={field} value={v} /> : String(v));
   return (
     <span className="field-with-note">
@@ -133,6 +136,7 @@ export function WithMeasuredMark({
         datasheet={render(getPath(item, columnKey))}
         renderValue={render}
       />
+      {doubt && <UnconfirmedMark doubt={doubt} label={label} />}
     </span>
   );
 }

@@ -506,6 +506,35 @@ a.entry-updated:hover {
   flex-shrink: 0;
 }
 
+/* A value only a test on a real part can settle (Unconfirmed.tsx) */
+.entry-unconfirmed {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid oklch(0.82 0.1 80);
+  border-radius: var(--radius-md);
+  background-color: oklch(0.98 0.025 85);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.dark .entry-unconfirmed {
+  border-color: oklch(0.45 0.08 75);
+  background-color: oklch(0.24 0.03 75);
+}
+.entry-unconfirmed > svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: oklch(0.55 0.13 65);
+}
+.dark .entry-unconfirmed > svg {
+  color: oklch(0.82 0.12 80);
+}
+.entry-unconfirmed p {
+  max-width: 48rem;
+  margin: 0 0 0.5rem;
+}
+
 .entry-related {
   display: flex;
   flex-wrap: wrap;
@@ -660,6 +689,16 @@ a.entry-updated:hover {
   background-color: oklch(0.3 0.06 200);
   border-color: oklch(0.42 0.08 200);
   color: oklch(0.85 0.09 200);
+}
+.spec-tag--unconfirmed {
+  background-color: oklch(0.95 0.06 80);
+  border-color: oklch(0.82 0.1 80);
+  color: oklch(0.42 0.1 65);
+}
+.dark .spec-tag--unconfirmed {
+  background-color: oklch(0.3 0.05 75);
+  border-color: oklch(0.45 0.08 75);
+  color: oklch(0.87 0.1 85);
 }
 .spec-line-meta {
   flex-basis: 100%;

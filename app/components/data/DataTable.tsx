@@ -15,7 +15,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Badge, getBadgeForValue, TextPill } from '~/components/ui/FeatureBadges';
 import { readField, type FieldMeta } from '~/lib/fields';
-import { WithMeasuredMark } from '~/components/data/Measured';
+import { WithFieldMarks } from '~/components/data/Measured';
 import { COMPARE_MAX, entryRef, toggleCompare, useCompareItems } from '~/lib/compare';
 import { firstImageFile, imageUrl, thumbSources } from '~/lib/images';
 import { isOverlayOpen, isTyping } from '~/lib/keyboard';
@@ -982,12 +982,7 @@ function TableCell({
       data-asked={asked ? '' : undefined}
       data-filterable={clickable ? '' : undefined}
     >
-      <WithMeasuredMark
-        item={item}
-        columnKey={column.key}
-        field={column.field}
-        label={column.label}
-      >
+      <WithFieldMarks item={item} columnKey={column.key} field={column.field} label={column.label}>
         {column.render ? (
           column.render(value, item)
         ) : isName ? (
@@ -998,7 +993,7 @@ function TableCell({
         ) : (
           <CellValue value={value} />
         )}
-      </WithMeasuredMark>
+      </WithFieldMarks>
     </td>
   );
 }
