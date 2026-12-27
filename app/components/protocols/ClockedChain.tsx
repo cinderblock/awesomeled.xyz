@@ -6,6 +6,7 @@ import {
   type ClockedGeometry,
   type ClockedOptions,
 } from '~/lib/protocols/clockedChain';
+import { Checkbox } from '~/components/ui/Checkbox';
 import { hsv, rgbCss, type Rgb } from '~/lib/protocols/signals';
 import { AnimatedFigure } from './Figure';
 import { chainLayout } from './chainLayout';
@@ -87,14 +88,13 @@ export function ClockedChain() {
               SK9822
             </button>
           </div>
-          <label className="proto-toggle">
-            <input
-              type="checkbox"
-              checked={opts.resetFrame}
-              onChange={(e) => toggle({ resetFrame: e.target.checked })}
-            />
+          <Checkbox
+            className="proto-toggle"
+            checked={opts.resetFrame}
+            onChange={(resetFrame) => toggle({ resetFrame })}
+          >
             Reset frame
-          </label>
+          </Checkbox>
         </>
       }
       caption={

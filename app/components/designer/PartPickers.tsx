@@ -25,6 +25,7 @@ import {
   type ShifterOption,
   type SourceOption,
 } from '~/lib/designer';
+import { Checkbox } from '~/components/ui/Checkbox';
 import { listFilter } from '~/lib/search';
 import { SeverityIcon, Thumb } from './parts';
 
@@ -554,14 +555,9 @@ export function SourcePicker({ sources, controllers, selected, onSelect }: Sourc
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
-        <label className="designer-check">
-          <input
-            type="checkbox"
-            checked={fossOnly}
-            onChange={(e) => setFossOnly(e.target.checked)}
-          />
+        <Checkbox checked={fossOnly} onChange={setFossOnly}>
           Open source only
-        </label>
+        </Checkbox>
       </div>
       <ul className="designer-options">
         {(allStandalone || selected === STANDALONE) && (

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '~/components/ui/Checkbox';
 import type { Bit, PulseTiming } from '~/lib/protocols/signals';
 
 const BITS: Bit[] = [1, 0, 0, 1, 0, 1, 1, 0];
@@ -140,10 +141,9 @@ export function TimingHiccup({
         </svg>
       </div>
       <div className="proto-controls">
-        <label className="proto-toggle">
-          <input type="checkbox" checked={stall} onChange={(e) => setStall(e.target.checked)} />
+        <Checkbox className="proto-toggle" checked={stall} onChange={setStall}>
           Sender stalls for {stallNs} ns during bit {HIT + 1}
-        </label>
+        </Checkbox>
       </div>
       <p className="proto-status" aria-live="polite">
         {stall

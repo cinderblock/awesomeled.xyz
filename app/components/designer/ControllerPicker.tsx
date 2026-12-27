@@ -18,6 +18,7 @@ import {
   type GroupAnalysis,
 } from '~/lib/designer';
 import { listFilter } from '~/lib/search';
+import { Checkbox } from '~/components/ui/Checkbox';
 import { SeverityIcon, Thumb } from './parts';
 
 interface ControllerPickerProps {
@@ -31,6 +32,12 @@ interface ControllerPickerProps {
 }
 
 type Sort = 'price' | 'outputs' | 'name';
+
+const SORTS: [Sort, string][] = [
+  ['price', 'Price'],
+  ['outputs', 'Fewest spare outputs'],
+  ['name', 'Name'],
+];
 
 interface Candidate {
   controller: ControllerOption;
@@ -236,32 +243,27 @@ export function ControllerPicker({
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
-        <label className="designer-select">
-          <span>Sort</span>
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-            <option value="price">Total price</option>
-            <option value="outputs">Fewest spare outputs</option>
-            <option value="name">Name</option>
-          </select>
-        </label>
       </div>
       <div className="designer-picker-filters">
-        <label className="designer-check">
-          <input
-            type="checkbox"
-            checked={showBoards}
-            onChange={(e) => setShowBoards(e.target.checked)}
-          />
+        <div className="designer-segmented" role="group" aria-label="Sort by">
+          {SORTS.map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={sort === value}
+              className={sort === value ? 'designer-segmented--on' : ''}
+              onClick={() => setSort(value)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <Checkbox checked={showBoards} onChange={setShowBoards}>
           Bare dev boards (ESP32, Teensy, Pi…)
-        </label>
-        <label className="designer-check">
-          <input
-            type="checkbox"
-            checked={showRetired}
-            onChange={(e) => setShowRetired(e.target.checked)}
-          />
+        </Checkbox>
+        <Checkbox checked={showRetired} onChange={setShowRetired}>
           Discontinued
-        </label>
+        </Checkbox>
       </div>
 
       {selected && (

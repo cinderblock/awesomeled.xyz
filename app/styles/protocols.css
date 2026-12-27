@@ -371,13 +371,10 @@
   border-radius: var(--radius-md);
   background: var(--background);
   font-size: 0.8125rem;
-  cursor: pointer;
 }
 
-.proto-toggle input {
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--pr-accent);
+.proto-toggle .checkbox-box {
+  --checkbox-color: var(--pr-accent);
 }
 
 .proto-window-0 {
@@ -1066,22 +1063,8 @@
   gap: var(--space-3);
 }
 
-.proto-checker-field {
-  display: grid;
-  gap: var(--space-1);
-  font-size: 0.8125rem;
-  font-weight: 600;
+.proto-checker-fields .combobox {
   flex: 1 1 14rem;
-}
-
-.proto-checker-field select {
-  min-height: 2.25rem;
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--background);
-  color: var(--foreground);
-  font-weight: 400;
 }
 
 .proto-checker-verdict {

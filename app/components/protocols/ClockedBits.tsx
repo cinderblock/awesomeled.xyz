@@ -6,6 +6,7 @@ import {
   type Bit,
   type Rgb,
 } from '~/lib/protocols/signals';
+import { Checkbox } from '~/components/ui/Checkbox';
 import { AnimatedFigure } from './Figure';
 import { useTimeline } from './useTimeline';
 
@@ -98,18 +99,17 @@ export function ClockedBits({ order, part }: { order: string; part: string }) {
       }}
       stepLabel="Next bit"
       extraControls={
-        <label className="proto-toggle">
-          <input
-            type="checkbox"
-            checked={irregular}
-            onChange={(e) => {
-              setIrregular(e.target.checked);
-              timeline.seek(0);
-              timeline.play();
-            }}
-          />
+        <Checkbox
+          className="proto-toggle"
+          checked={irregular}
+          onChange={(next) => {
+            setIrregular(next);
+            timeline.seek(0);
+            timeline.play();
+          }}
+        >
           Irregular clock
-        </label>
+        </Checkbox>
       }
       caption={
         <>

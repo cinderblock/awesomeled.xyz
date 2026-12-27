@@ -21,6 +21,7 @@ import {
   type Issue,
   type Slot,
 } from '~/lib/designer';
+import { Checkbox } from '~/components/ui/Checkbox';
 import { Cell, IssueList, labelIssues, NumberField } from './parts';
 import { FusePicker, HolderPicker, SupplyPicker, WirePicker } from './PowerPickers';
 import { SlotRow } from './SlotRow';
@@ -208,14 +209,9 @@ export function PowerPanel({
           <p className="designer-setting-hint">Strings too long to reach it are flagged.</p>
         </div>
         <div className="designer-setting">
-          <label className="designer-check">
-            <input
-              type="checkbox"
-              checked={design.outdoor}
-              onChange={(e) => onChange({ outdoor: e.target.checked })}
-            />
+          <Checkbox checked={design.outdoor} onChange={(outdoor) => onChange({ outdoor })}>
             Installed outdoors
-          </label>
+          </Checkbox>
           <p className="designer-setting-hint">
             Checks which parts are sealed or rated for outdoor use, and which need an enclosure.
           </p>

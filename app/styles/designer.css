@@ -503,7 +503,8 @@ p.designer-slot-facts {
   padding: 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: color-mix(in oklab, var(--muted) 55%, var(--card));
+  --picker-bg: color-mix(in oklab, var(--muted) 55%, var(--card));
+  background: var(--picker-bg);
 }
 
 .designer-voltage {
@@ -589,6 +590,27 @@ p.designer-slot-facts {
    Pickers
    -------------------------------------------------------------------------- */
 
+/* A picker scrolls by itself, so the rest of the build stays within reach; its
+   search stays on top. The padding keeps focus rings inside the clipped box. */
+.designer-picker {
+  max-height: min(70dvh, 44rem);
+  margin: -4px;
+  padding: 0 4px 4px;
+  overflow-y: auto;
+}
+.designer-picker > .designer-picker-tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -4px 0.6rem;
+  padding: 4px 4px 0.5rem;
+  background: var(--picker-bg);
+  border-bottom: 1px solid var(--border);
+}
+.designer-picker > :first-child:not(.designer-picker-tools) {
+  margin-top: 4px;
+}
+
 .designer-picker-tools,
 .designer-picker-filters {
   display: flex;
@@ -623,34 +645,6 @@ p.designer-slot-facts {
   color: var(--foreground);
   font-size: 1rem;
 }
-.designer-select {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8125rem;
-  color: var(--muted-foreground);
-}
-.designer-select select {
-  height: 2.5rem;
-  padding: 0 0.5rem;
-  border: 1px solid var(--input);
-  border-radius: var(--radius-md);
-  background: var(--background);
-  color: var(--foreground);
-}
-.designer-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2rem;
-  font-size: 0.8125rem;
-  cursor: pointer;
-}
-.designer-check input {
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--dz-accent);
-}
 .designer-segmented {
   display: inline-flex;
   border: 1px solid var(--border);
@@ -660,6 +654,7 @@ p.designer-slot-facts {
 .designer-segmented button {
   min-height: 2.25rem;
   padding: 0 0.7rem;
+  white-space: nowrap;
   background: var(--background);
   color: var(--foreground);
   font-size: 0.8125rem;
@@ -1153,7 +1148,7 @@ p.designer-slot-facts {
 .designer-setting--wide {
   grid-column: 1 / -1;
 }
-.designer-setting > label:not(.designer-check) {
+.designer-setting > label:not(.checkbox) {
   display: block;
   font-size: 0.8125rem;
   font-weight: 600;

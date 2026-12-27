@@ -1,5 +1,6 @@
-import { Fragment, useId, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { Combobox } from '~/components/ui/Combobox';
 import {
   SIGNAL_LABELS,
   SIGNAL_ORDER,
@@ -111,7 +112,6 @@ export function ProtocolTable({ protocols, parts }: ProtocolTableProps) {
 
 /** Pick two parts; say whether they are the same on the wire, and what differs */
 export function SameChecker({ protocols, parts }: ProtocolTableProps) {
-  const id = useId();
   const [a, setA] = useState('pixels/ws2812');
   const [b, setB] = useState('pixels/sk6812');
   const first = parts.find((p) => p.ref === a)!;
@@ -164,24 +164,13 @@ export function SameChecker({ protocols, parts }: ProtocolTableProps) {
   }
   const claims = [first, second].filter((p) => p.claim);
 
-  const select = (value: string, onChange: (v: string) => void, label: string, n: number) => (
-    <label className="proto-checker-field" htmlFor={`${id}-${n}`}>
-      <span>{label}</span>
-      <select id={`${id}-${n}`} value={value} onChange={(e) => onChange(e.target.value)}>
-        {parts.map((p) => (
-          <option key={p.ref} value={p.ref}>
-            {p.name}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
+  const options = useMemo(() => parts.map((p) => ({ value: p.ref, label: p.name })), [parts]);
 
   return (
     <div className="proto-checker">
       <div className="proto-checker-fields">
-        {select(a, setA, 'This part', 1)}
-        {select(b, setB, 'and this one', 2)}
+        <Combobox label="This part" options={options} value={a} onChange={setA} />
+        <Combobox label="and this one" options={options} value={b} onChange={setB} />
       </div>
       <p className="proto-checker-verdict" aria-live="polite">
         {verdict}

@@ -957,3 +957,96 @@ a.entry-updated:hover {
   vertical-align: -1px;
   margin-right: 0.3rem;
 }
+
+/* ==========================================================================
+   Checkbox, combobox
+   ========================================================================== */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.checkbox-box {
+  --checkbox-color: var(--primary);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0;
+  border: 1px solid var(--muted-foreground);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--background);
+}
+
+.checkbox-box[data-state='checked'] {
+  border-color: var(--checkbox-color);
+  background: var(--checkbox-color);
+}
+
+.checkbox-mark {
+  display: inline-flex;
+}
+
+.combobox {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.combobox label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.combobox-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 2.5rem;
+  padding-right: 0.65rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--muted-foreground);
+}
+
+.combobox-field:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.combobox-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 0 0 0.65rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground);
+  /* 16 px: anything smaller makes an iPhone zoom in on focus */
+  font-size: 1rem;
+}
+
+.combobox-field svg {
+  flex: none;
+  pointer-events: none;
+}
+
+.menu.combobox-list {
+  width: var(--radix-popover-trigger-width);
+  min-width: 12rem;
+  max-height: min(20rem, var(--radix-popover-content-available-height));
+}
+
+.combobox-empty {
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}

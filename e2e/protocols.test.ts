@@ -47,8 +47,25 @@ test.describe('One protocol', () => {
     await gotoReady(page, '/protocols');
     const verdict = page.locator('.proto-checker-verdict');
     await expect(verdict).toHaveText(/^The same on the wire/);
-    await page.getByLabel('and this one').selectOption('pixels/apa102');
+    // Any part, found by typing
+    const second = page.getByRole('combobox', { name: 'and this one' });
+    await second.click();
+    await expect(page.getByRole('option')).not.toHaveCount(1);
+    await second.fill('apa102');
+    await expect(page.getByRole('option').first()).toHaveText('APA102');
+    await second.press('Enter');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(second).toHaveValue('APA102');
     await expect(verdict).toHaveText(/^Different signals/);
+
+    // Leaving without choosing changes nothing
+    await second.fill('zzz');
+    await expect(page.getByText('Nothing matches “zzz”.')).toBeVisible();
+    await second.press('Escape');
+    await expect(second).toHaveValue('APA102');
+    await second.press('ArrowDown');
+    await page.getByRole('option', { name: 'SK9822', exact: true }).click();
+    await expect(second).toHaveValue('SK9822');
   });
 
   test('a protocol nobody has is a not-found page', async ({ page }) => {

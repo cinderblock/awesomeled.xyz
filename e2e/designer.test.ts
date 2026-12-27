@@ -678,6 +678,23 @@ test.describe('System Designer: checks', () => {
     await expect(sources.locator('.designer-picker-hint')).toContainText('firmware');
   });
 
+  test('a long picker scrolls by itself, with its search on top', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await slot(page, 'g0-controller').locator('.designer-slot-toggle').click();
+    const picker = page.locator('#slot-g0-controller-panel .designer-picker');
+    expect((await picker.boundingBox())!.height).toBeLessThan(844 * 0.75);
+    await picker.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    const field = picker.getByRole('searchbox', { name: 'Search controllers' });
+    await expect(field).toBeInViewport();
+
+    // Sorting is a choice of three, not a menu
+    const names = () => picker.locator('.designer-option-name').allInnerTexts();
+    const byPrice = await names();
+    await picker.getByRole('button', { name: 'Name', exact: true }).click();
+    await expect.poll(names).not.toEqual(byPrice);
+  });
+
   test('outdoors, connectors are checked for sealing', async ({ page }) => {
     await open(page, '/designer?p=ws2812&x=2&n=100&k=dupont');
     const connectorSlot = slot(page, 'g0-connector');
