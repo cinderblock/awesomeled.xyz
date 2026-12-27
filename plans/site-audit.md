@@ -173,6 +173,7 @@
 
 ### 17. Keyboard focus falls back to the page after Escape and after navigation
 
+- **Fixed:** 2026-12-26, with browser tests. Following a link moves the focus to the new page's heading; closing the search palette gives it back to whatever opened it; Escape in a table's search box clears the box and stays there. Also found: the category strip's scroll arrows could take the focus and then fade out with it, so they left the Tab order.
 - **Severity / effort:** medium / M
 - **Seen:** focus lands on `<body>` after Escape in the table search (which also clears the query), after closing the search palette with Escape (it should return to the button that opened it), and after every client-side route change (the title updates, but nothing moves focus or announces the new page).
 - **Why it matters:** keyboard users restart from the top of the page each time; screen-reader users are not told that the page changed.
@@ -189,6 +190,7 @@
 
 ### 19. Printed pages include the toolbar and lose the table's right side
 
+- **Fixed:** 2026-12-26, with browser tests. Tables print without controls, whole, with the column names on every sheet, the active filters, and dates instead of "15 days ago"; a list of cards prints as a table (17 fuses: one sheet instead of eight). Entries print upright in two columns, without buttons (Falcon F16V5: two sheets instead of four).
 - **Severity / effort:** medium / M
 - **Seen** with print media emulated: category pages hide the header but still print the search box, Filters, Columns, Dense, Cards, "Hide discontinued", "Share & export", and the compare checkboxes, and the table is cut off at the page's right edge. Entry pages print the Compare, "Use in the designer", and "Copy link" buttons and keep the four-card grid, so notes break mid-word ("Datas" / "heet"). The designer has its own print sheet (`plans/designer.md`) and was not re-checked.
 - **Why it matters:** a parts table or a datasheet-like entry page is exactly what people print or save as PDF for a build.
@@ -200,6 +202,7 @@
 
 ### 20. Compare and the row shortcuts are out of reach of a keyboard or screen reader
 
+- **Fixed:** 2026-12-26, with browser tests. `j` and `k` move the focus itself from name to name, and Enter or the down arrow goes from the search box to the first row; `x` picks the row, each pick is announced, and `c` opens the comparison from anywhere (the tray's button shows the key). The search palette announces its result count.
 - **Severity / effort:** medium / M
 - **Seen:** `/controllers` has 444 Tab stops. After ticking a compare checkbox, the tray's "Compare" button is 394 Tabs away, because the tray sits after the footer in the DOM. The `j`, `k`, and `x` row shortcuts only change how a row looks: focus stays on `<body>` and nothing (`aria-current`, selection) is exposed. The search palette does not announce its result count.
 - **Why it matters:** compare is a headline feature, and it works only with a mouse or a finger.
@@ -283,6 +286,7 @@
 
 ### 32. Tooltips do not open on touch
 
+- **Fixed:** 2026-12-26, with browser tests. A tap opens the tooltip of a badge or a price; links and buttons keep doing what they say. An entry's price in another currency is followed by its dollar equivalent.
 - **Severity / effort:** low / M
 - **Seen:** on phones the icon badges and the 31 price cells with a currency conversion show nothing on tap (a tap on a price follows the row link).
 - **Why it matters:** converted prices and badge meanings are unreachable on a phone.

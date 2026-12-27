@@ -39,6 +39,15 @@ One stage at a time, in this order: five at once used up the weekly limit on 202
 2. [x] Small audit findings that need no decision: #11 reduced motion, #13 controller order, #14 filter finder, #27 `color-scheme`, #28 exports, #29 empty search, #30 fact labels, #33 touch targets, #35 unknown filter fields, #37 names, #39 image sizes
 3. [x] The Gemini copy review of that work (fact wording, page descriptions, the downloads' README), and a line in the designer where the controllers that need a host board begin. Datasheet copies: PR #11 (9)
 
+## Fourth round (Cameron, 2026-12-26: "yes, keep going")
+
+Findings from [site-audit.md](site-audit.md).
+
+1. [x] Keyboard and screen readers: #17 focus after Escape and after navigation, #20 compare and the row shortcuts
+2. [x] #19 print sheets for tables and entries
+3. [x] #32 tooltips on touch
+4. [ ] **(current)** #12 dependencies: updates within the current majors, Dependabot (`bun` and `github-actions`), then the majors one at a time
+
 ## Open questions for the user
 
 1. Contributor names for the About page ([spreadsheet-parity.md](spreadsheet-parity.md)).
