@@ -337,7 +337,7 @@ const FOSS_LICENSES = new Set([
 ]);
 
 /**
- * "RGB", "RGBW" (a white channel), or "RGBWW" (two of them), however it is
+ * "RGB", "RGBW" (a white channel), or "RGBCCT" (a warm and a cool one), however it is
  * recorded: a pixel's channel order, a chip's number of outputs, or a protocol
  * with a white channel. Null when none of them says, and for chips with six or
  * more outputs, which drive several pixels.
@@ -347,7 +347,7 @@ export function colorType(entry: BaseEntry): string | null {
   const data = entry.data as { protocol?: unknown; channels?: unknown } | undefined;
   if (typeof color?.order === 'string') return /w/i.test(color.order) ? 'RGBW' : 'RGB';
   if (typeof data?.protocol === 'string' && data.protocol.endsWith('-rgbw')) return 'RGBW';
-  const byOutputs: Record<number, string> = { 3: 'RGB', 4: 'RGBW', 5: 'RGBWW' };
+  const byOutputs: Record<number, string> = { 3: 'RGB', 4: 'RGBW', 5: 'RGBCCT' };
   return byOutputs[Number(data?.channels)] ?? null;
 }
 

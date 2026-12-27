@@ -13,7 +13,7 @@ describe('colorType', () => {
   test('a chip with its outputs, unless it drives several pixels', () => {
     expect(type({ data: { channels: 3 } })).toBe('RGB');
     expect(type({ data: { channels: 4 } })).toBe('RGBW');
-    expect(type({ data: { channels: 5 } })).toBe('RGBWW');
+    expect(type({ data: { channels: 5 } })).toBe('RGBCCT');
     expect(type({ data: { channels: 12 } })).toBeNull();
   });
 

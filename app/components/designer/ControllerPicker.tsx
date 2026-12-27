@@ -259,10 +259,10 @@ export function ControllerPicker({
           ))}
         </div>
         <Checkbox checked={showBoards} onChange={setShowBoards}>
-          Bare dev boards (ESP32, Teensy, Pi…)
+          Include bare dev boards (ESP32, Teensy, Pi…)
         </Checkbox>
         <Checkbox checked={showRetired} onChange={setShowRetired}>
-          Discontinued
+          Include discontinued
         </Checkbox>
       </div>
 

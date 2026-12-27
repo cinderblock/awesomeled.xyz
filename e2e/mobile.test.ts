@@ -198,7 +198,7 @@ test.describe('Card list', () => {
 
   test('full cards have every column, and the choice sticks', async ({ page }) => {
     await gotoReady(page, '/controllers');
-    await page.getByRole('button', { name: /Switch to full cards/ }).click();
+    await page.getByRole('button', { name: 'Show full cards' }).click();
     await expect(cards(page).first().locator('.data-table-facts')).toBeHidden();
 
     // Each value carries its column's name; what an entry doesn't record is left out
@@ -254,7 +254,7 @@ test.describe('Card list', () => {
     ).toContainText('Falcon F16V4');
 
     // A value pill filters by that value, as it does in the table
-    await page.getByRole('button', { name: /Switch to full cards/ }).click();
+    await page.getByRole('button', { name: 'Show full cards' }).click();
     await cards(page).first().locator('td[data-col="status"] .badge').click();
     await expect.poll(() => searchParams(page).get('f')).toMatch(/^status:/);
     await expect(page).toHaveURL(/\/controllers\?/);

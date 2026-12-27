@@ -377,7 +377,7 @@ test.describe('Density', () => {
     await gotoReady(page, '/controllers');
     const dense = await rowHeight(page);
 
-    await page.getByRole('button', { name: 'Switch to roomy rows' }).click();
+    await page.getByRole('button', { name: 'Show roomy rows' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-density', 'comfortable');
     expect(dense).toBeLessThan((await rowHeight(page)) * 0.75);
 
@@ -387,7 +387,7 @@ test.describe('Density', () => {
 
     // Going back to dense goes back to the default rather than saving it
     await gotoReady(page, '/controllers');
-    await page.getByRole('button', { name: 'Switch to dense rows' }).click();
+    await page.getByRole('button', { name: 'Show dense rows' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-density', 'compact');
     expect(await page.evaluate(() => localStorage.getItem('awesomeledlist_density'))).toBeNull();
   });
@@ -397,7 +397,7 @@ test.describe('Density', () => {
     await gotoReady(page, '/controllers');
     await page.getByRole('button', { name: 'Show as a table' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-density', 'comfortable');
-    await expect(page.getByRole('button', { name: 'Switch to dense rows' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Show dense rows' })).toBeVisible();
   });
 });
 

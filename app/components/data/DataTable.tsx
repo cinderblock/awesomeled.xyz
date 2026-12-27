@@ -677,21 +677,16 @@ export function DataTable({ data, fields, facts, category }: DataTableProps) {
             <button
               type="button"
               className="btn btn--ghost btn--sm data-table-density"
-              aria-pressed={dense}
               aria-label={
                 layout === 'cards'
-                  ? dense
-                    ? 'Short cards are on. Switch to full cards'
-                    : 'Full cards are on. Switch to short cards'
-                  : dense
-                    ? 'Dense rows are on. Switch to roomy rows'
-                    : 'Roomy rows are on. Switch to dense rows'
+                  ? `Show ${dense ? 'full' : 'short'} cards`
+                  : `Show ${dense ? 'roomy' : 'dense'} rows`
               }
               onClick={toggleDensity}
             >
-              {dense ? <Rows4 size={16} /> : <Rows3 size={16} />}
+              {dense ? <Rows3 size={16} /> : <Rows4 size={16} />}
               <span className="btn-label">
-                {layout === 'cards' ? (dense ? 'Short' : 'Full') : dense ? 'Dense' : 'Roomy'}
+                {layout === 'cards' ? (dense ? 'Full' : 'Short') : dense ? 'Roomy' : 'Dense'}
               </span>
             </button>
             <button
