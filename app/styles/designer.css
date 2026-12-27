@@ -1413,10 +1413,6 @@ p.designer-slot-facts {
    -------------------------------------------------------------------------- */
 
 @media print {
-  .site-header,
-  .site-footer,
-  .category-nav,
-  .pixel-scrollbar,
   .designer-no-print,
   .designer-notices,
   .designer-slot-toggle,

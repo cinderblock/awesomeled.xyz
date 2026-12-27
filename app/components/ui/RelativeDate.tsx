@@ -30,7 +30,12 @@ export function RelativeDate({ date, className }: { date: Date; className?: stri
   }
   return (
     <Tooltip content={formatDateYMDLocal(date)}>
-      <time className={className} dateTime={date.toISOString()}>
+      {/* On paper the date itself is printed (print.css): "today" goes stale */}
+      <time
+        className={className}
+        dateTime={date.toISOString()}
+        data-print-date={formatDateYMDLocal(date)}
+      >
         {relativeLabel(date, now)}
       </time>
     </Tooltip>

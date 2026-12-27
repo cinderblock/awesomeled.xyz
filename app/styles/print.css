@@ -25,22 +25,17 @@
     color: black !important;
   }
 
-  /* Hide unnecessary UI elements */
-  .site-header nav,
+  /* What only works on a screen */
+  .skip-link,
+  .site-header,
+  .site-footer,
   .category-nav,
-  .category-nav--visible,
-  .category-nav--hidden,
-  .no-print {
+  .pixel-scrollbar,
+  .toaster {
     display: none !important;
   }
 
-  /* Show print summary */
-  .print-summary {
-    display: block !important;
-  }
-
   /* Remove sticky positioning */
-  .site-header,
   thead {
     position: static !important;
   }
@@ -92,5 +87,178 @@
   .category-grid > * {
     break-inside: avoid;
     margin-bottom: 0.5rem;
+  }
+
+  /* "15 days ago" is only true on the day it is printed */
+  time[data-print-date] {
+    font-size: 0 !important;
+  }
+
+  time[data-print-date]::after {
+    content: attr(data-print-date);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .data-table time[data-print-date]::after {
+    font-size: 7.5pt;
+  }
+
+  /* ---- Category tables ---------------------------------------------------- */
+  .data-table-search,
+  .data-table-tools,
+  .data-table-sticky-mask,
+  .data-table-sticky-header,
+  .data-table-img-preview,
+  .data-table-scrollbar-spacer,
+  .data-table .data-table-select,
+  .data-table [data-col='links'],
+  .data-table-active-filters button,
+  .data-table th svg,
+  .category-intro,
+  .category-contribute {
+    display: none !important;
+  }
+
+  /* What is left of the toolbar: how many entries, and what narrowed them */
+  .data-table-controls {
+    position: static !important;
+    transform: none !important;
+    padding: 0 0 0.5rem !important;
+  }
+
+  /* On a screen the table scrolls sideways; paper has to fit all of it */
+  .data-table-scroll,
+  .data-table-container {
+    overflow: visible !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .data-table-scroll-inner {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* The column names, on every sheet (hidden while their stuck copy shows) */
+  .data-table thead {
+    display: table-header-group;
+    visibility: visible !important;
+    /* Chrome repeats only a header that it may not split */
+    break-inside: avoid;
+  }
+
+  /* Chrome does not repeat a header with buttons in it: print their text only */
+  .data-table thead button {
+    display: contents !important;
+  }
+
+  .data-table tr {
+    break-inside: avoid;
+  }
+
+  .data-table {
+    font-size: 7.5pt !important;
+  }
+
+  .data-table th,
+  .data-table td {
+    position: static !important;
+    max-width: none !important;
+    padding: 2px 4px !important;
+    vertical-align: top;
+    white-space: normal !important;
+  }
+
+  .data-table .data-table-entry-link {
+    white-space: normal !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .data-table-thumb,
+  .data-table-qty-pad {
+    display: none !important;
+  }
+
+  /* A number stays with its unit */
+  .data-table .data-table-qty,
+  .data-table .tabular-nums {
+    width: auto !important;
+    white-space: nowrap !important;
+  }
+
+  .data-table .data-table-qty-unit {
+    width: auto !important;
+  }
+
+  .data-table-array {
+    flex-wrap: wrap !important;
+    gap: 1px 3px !important;
+  }
+
+  .data-table .field-clip {
+    max-width: none !important;
+  }
+
+  .data-table .field-clip-text {
+    white-space: normal !important;
+  }
+
+  html[data-density] .data-table [data-pill] {
+    padding: 0 3px !important;
+    font-size: 7pt !important;
+    white-space: normal !important;
+  }
+
+  /* ---- Entry pages -------------------------------------------------------- */
+  .entry-nav-hint,
+  .entry-filter-chips,
+  .entry-title-row .btn,
+  .entry-contribute {
+    display: none !important;
+  }
+
+  /* Two columns the cards flow through: rows of a grid would leave the paper
+     blank next to every long card */
+  .entry-sections {
+    display: block !important;
+    columns: 2;
+    column-gap: 0.75rem;
+  }
+
+  .detail-section {
+    margin-bottom: 0.75rem;
+    padding: 0.625rem 0.75rem !important;
+    break-inside: avoid;
+  }
+
+  .detail-section--wide {
+    margin-top: 0.75rem;
+    column-span: all;
+  }
+
+  /* Break a long word only when it does not fit a line of its own */
+  .detail-value {
+    overflow-wrap: break-word !important;
+  }
+}
+
+/* An entry is a sheet of facts, not a wide table. Set on the body: a page box
+   that changes halfway starts a new sheet. */
+@page upright {
+  size: portrait;
+  margin: 0.5in;
+}
+
+@media print {
+  body:has(.entry-sections) {
+    page: upright;
   }
 }

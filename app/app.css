@@ -28,8 +28,9 @@
 /* Table tools: toolbar, column picker, filter drawer, menus, density, toasts */
 @import './styles/table-tools.css';
 
-/* Card layout: the same table as one card per entry (phones) */
-@import './styles/table-cards.css';
+/* Card layout: the same table as one card per entry (phones). Not on paper,
+   where cards take four times the sheets and a table fits. */
+@import './styles/table-cards.css' screen;
 
 /* Search: header trigger, command palette, results, not-found page */
 @import './styles/search.css';
