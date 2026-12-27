@@ -337,6 +337,21 @@ const FOSS_LICENSES = new Set([
 ]);
 
 /**
+ * "RGB", "RGBW" (a white channel), or "RGBWW" (two of them), however it is
+ * recorded: a pixel's channel order, a chip's number of outputs, or a protocol
+ * with a white channel. Null when none of them says, and for chips with six or
+ * more outputs, which drive several pixels.
+ */
+export function colorType(entry: BaseEntry): string | null {
+  const color = entry.color as { order?: unknown } | undefined;
+  const data = entry.data as { protocol?: unknown; channels?: unknown } | undefined;
+  if (typeof color?.order === 'string') return /w/i.test(color.order) ? 'RGBW' : 'RGB';
+  if (typeof data?.protocol === 'string' && data.protocol.endsWith('-rgbw')) return 'RGBW';
+  const byOutputs: Record<number, string> = { 3: 'RGB', 4: 'RGBW', 5: 'RGBWW' };
+  return byOutputs[Number(data?.channels)] ?? null;
+}
+
+/**
  * Fields computed from stored data at load time. The schema rejects stored
  * copies (e.g. data.pixel_rate_max is an additionalProperties error), so the
  * database can never drift out of sync with the inputs.
@@ -350,6 +365,8 @@ function deriveFields(categoryId: string, entry: BaseEntry): void {
   }
 
   if (categoryId !== 'pixels' && categoryId !== 'pixel-ics') return;
+  const colors = colorType(entry);
+  if (colors) entry.color = { ...(entry.color as object | undefined), type: colors };
   const data = entry.data as Record<string, unknown> | undefined;
   if (!data || typeof data !== 'object') return;
   const bits = data.pixel_size_bits;

@@ -41,7 +41,8 @@ export function buildSearchIndex(): SearchDoc[] {
       const facts = keyFacts(category.id, entry, columns, KEY_FACT_COUNT);
       if (facts.length) doc.k = facts.join(' · ');
 
-      // Everything else worth matching: facet values and the start of prose.
+      // Everything else worth matching: facet values, voltages, what it can do,
+      // and the start of prose.
       // Derived link summaries (`linked.*`) stay out: they would make every
       // compatible controller match a pixel's name.
       const parts = new Set<string>();
@@ -53,6 +54,11 @@ export function buildSearchIndex(): SearchDoc[] {
           parts.add(fieldText(field, value).slice(0, PROSE_LIMIT));
         } else if (['enum', 'tags', 'keys', 'entity'].includes(field.kind)) {
           for (const v of fieldValues(field, value)) parts.add(v);
+        } else if (field.kind === 'boolean' && value === true) {
+          // "backup line", "WLED-compatible"
+          parts.add(field.label);
+        } else if (field.quantity === 'voltage') {
+          parts.add(fieldText(field, value));
         }
       }
       // What its protocol is also called ("WS281x"); the name is a field value

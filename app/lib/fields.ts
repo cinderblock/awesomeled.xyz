@@ -219,6 +219,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
   'data.pixel_rate_max': 'Max pixel rate',
   'data.max_per_string': 'Max pixels per string',
   'color.order': 'Color order',
+  'color.type': 'Color type',
   'datasheet.url': 'Datasheet',
   'datasheet.version': 'Datasheet version',
   'datasheet.language': 'Datasheet language',

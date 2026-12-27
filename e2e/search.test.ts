@@ -227,6 +227,22 @@ test.describe('Search page', () => {
     await expect(page.locator('.search-page-group').first()).toBeVisible();
   });
 
+  test('one question can name colors, a voltage, and a feature', async ({ page }) => {
+    await gotoReady(page, '/search?q=rgbw%2012v%20backup');
+    await expect(page.locator('.search-page-group').first()).toContainText('WS2815 RGBW');
+
+    // Pixels and chips with a white channel, by one filter
+    for (const [path, part] of [
+      ['/pixels', 'SK6812RGBW'],
+      ['/pixel-ics', 'WS2814'],
+    ]) {
+      await gotoReady(page, `${path}?f=color.type:RGBW`);
+      const names = page.locator('.data-table-container tbody td[data-col="name"]');
+      await expect(names.filter({ hasText: part }).first()).toBeVisible();
+      await expect(names.filter({ hasText: /^WS2812$/ })).toHaveCount(0);
+    }
+  });
+
   test('the index covers every category', async ({ request }) => {
     const docs: { c: string; i: string; n: string }[] = await (
       await request.get('/search-index.json')
