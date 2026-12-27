@@ -85,6 +85,6 @@ sources:
 technical_notes:
   - 'Addressing: up to 4096 channels. With automatic addressing switched on, no address programming is needed and a replaced fixture picks up its address by itself'
   - 'Field modes 1 to 6: how many DMX512 fields the chip reads for its six outputs'
-  - 'Ten stored parameters: field mode, grey-scale smoothing mode, automatic addressing, power-on anti-interference, reverse-polarity port delay, power-on colour, behaviour after 1.5 s without signal, port refresh rate, current step (1-64) and a PWM ceiling (in 128 steps, for use with external amplifiers or constant-current drivers)'
+  - 'Ten stored parameters: field mode, grey-scale smoothing mode, automatic addressing, power-on anti-interference, reverse-polarity port delay, power-on colour, behavior after 1.5 s without signal, port refresh rate, current step (1-64) and a PWM ceiling (in 128 steps, for use with external amplifiers or constant-current drivers)'
   - "Package: the maker's two listings disagree (规格 'Sop-16' on one, 'Esop16' on the UCS512G6/UCS512G6H one), so none is recorded"
   - "No maker datasheet PDF was found; values are from the maker's own made-in-china.com listings"

@@ -3,7 +3,7 @@ status: active
 creator:
   name: DMX Pro Sales
   page: https://dmxcore.com/
-notes: 'Standalone wall-mounted show controller with a 4.3" or 7" touchscreen: records a console''s output as cues, builds its own scenes, effects and timelines, and plays them on a schedule or trigger. Up to 800 universes at 40 Hz (600 at 60 Hz) with the Full licence; the Basic licence sends 8.'
+notes: 'Standalone wall-mounted show controller with a 4.3" or 7" touchscreen: records a console''s output as cues, builds its own scenes, effects and timelines, and plays them on a schedule or trigger. Up to 800 universes at 40 Hz (600 at 60 Hz) with the Full license; the Basic license sends 8.'
 inputs:
   audio: Input # music triggers from a mic or line input
   other:
@@ -38,7 +38,7 @@ platforms:
 pricing:
   price: 999
   source:
-    notes: DMX Core 100 4.3-inch Light Controller (includes the Full licence); the 4.3-inch External Remote Control (Q-SYS/Symetrix) variant is $799, the 7-inch $1,099
+    notes: DMX Core 100 4.3-inch Light Controller (includes the Full license); the 4.3-inch External Remote Control (Q-SYS/Symetrix) variant is $799, the 7-inch $1,099
     part: DMXCORE-100-LIGHT
     retrieved: '2026-11-18'
     url: https://dmxprosales.com/products/dmx-core-100-wall-controller
@@ -86,4 +86,4 @@ sources:
     retrieved: '2026-11-22'
     notes: '"8–28 VDC via the rear power connector", PoE on the RJ45 (class not specified), "Max 8 W"'
 technical_notes:
-  - Sends up to 800 Art-Net / sACN / KiNET universes at 40 Hz (600 at 60 Hz); Basic licence 8
+  - Sends up to 800 Art-Net / sACN / KiNET universes at 40 Hz (600 at 60 Hz); Basic license 8

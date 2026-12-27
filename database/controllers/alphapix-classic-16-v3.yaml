@@ -87,7 +87,7 @@ sources:
       notes: xLights controller definition (config upload supported) — xLights has one 'AlphaPix 16' model (no version split); DB entry is the V3 board
     - url: https://www.holidaycoro.com/AlphaPix-16-Pixel-Controller-V3-p/721-v3.htm
       retrieved: '2026-11-18'
-      notes: Product Features > General Information. The page names 'Light-o-Rama Advanced' (the LOR S3/S4 Advanced licence level, per the FAQ on the same page); value shortened to the software name.
+      notes: Product Features > General Information. The page names 'Light-o-Rama Advanced' (the LOR S3/S4 Advanced license level, per the FAQ on the same page); value shortened to the software name.
   outputs.protocols:
     url: https://www.holidaycoro.com/AlphaPix-16-Pixel-Controller-V3-p/721-v3.htm
     retrieved: '2026-11-18'

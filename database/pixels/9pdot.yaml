@@ -88,23 +88,23 @@ sources:
       notes: "9PDOT8: 'High resolution IP67 16mm opal dome square white RGB 5V pixel dots (100mm pitch)', 'powder coated aluminum body'"
 technical_notes:
   - "No maker datasheet PDF was found (the product pages linked '9PDOT1 datasheet' etc. on a CDN that no longer serves them); values are from ENTTEC's own archived product pages and its protocol table"
-  - Each dot is an IP67 fixture with its own aluminium or plastic body, 16mm to 44mm across, on a string of 50 at 100mm or 125mm pitch
+  - Each dot is an IP67 fixture with its own aluminum or plastic body, 16mm to 44mm across, on a string of 50 at 100mm or 125mm pitch
   - "ENTTEC: 'an on-board thermal fuse within each dot', 'weatherproof connectors at the end of the string', and a 'built-in data signal reshaping circuit'"
   - "ENTTEC's product pages name the Pixie driver, Pixelator Mini and Pixelator (revB only) as controllers, through its Plink injectors"
 variants:
   - name: 9PDOT1
-    differences: 35mm clear dot, aluminium body, 24V, 125mm pitch
+    differences: 35mm clear dot, aluminum body, 24V, 125mm pitch
   - name: 9PDOT2
     differences: 40mm clear dot, plastic body, 24V, 125mm pitch
   - name: 9PDOT3
-    differences: 44mm opal dome dot, aluminium body, 24V, 125mm pitch
+    differences: 44mm opal dome dot, aluminum body, 24V, 125mm pitch
   - name: 9PDOT4
     differences: 42mm square dot, plastic body, 24V, 125mm pitch
   - name: 9PDOT5
-    differences: 25mm clear dot, aluminium body, 12V, 100mm pitch
+    differences: 25mm clear dot, aluminum body, 12V, 100mm pitch
   - name: 9PDOT6
-    differences: 16mm clear square dot, aluminium body, 5V, 100mm pitch
+    differences: 16mm clear square dot, aluminum body, 5V, 100mm pitch
   - name: 9PDOT7
-    differences: 16mm clear square white dot, aluminium body, 5V, 100mm pitch
+    differences: 16mm clear square white dot, aluminum body, 5V, 100mm pitch
   - name: 9PDOT8
-    differences: 16mm opal dome square white dot, aluminium body, 5V, 100mm pitch
+    differences: 16mm opal dome square white dot, aluminum body, 5V, 100mm pitch

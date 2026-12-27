@@ -71,7 +71,7 @@ sources:
   electrical.resistance:
     url: https://catalog.belden.com/techdata/EN/5300UE_techdata.pdf
     retrieved: '2026-12-10'
-    notes: "Belden 5300UE technical data sheet (revision 0.512, 02-20-2026), Electrical Characteristics: 'Nom. Conductor DCR' 6.5 Ohm/1000ft. 6.5 Ω / 304.8 m = 21.33 mΩ per metre"
+    notes: "Belden 5300UE technical data sheet (revision 0.512, 02-20-2026), Electrical Characteristics: 'Nom. Conductor DCR' 6.5 Ohm/1000ft. 6.5 Ω / 304.8 m = 21.33 mΩ per meter"
   insulation.jacket:
     url: https://catalog.belden.com/techdata/EN/5300UE_techdata.pdf
     retrieved: '2026-12-10'

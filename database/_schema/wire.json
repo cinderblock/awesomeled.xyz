@@ -56,8 +56,8 @@
           "description": "Conductor cross-section in mm², as the maker states it"
         },
         "material": {
-          "enum": ["copper", "tinned copper", "copper-clad aluminium", "aluminium"],
-          "description": "Conductor metal. Copper-clad aluminium (CCA) has about 1.6 times the resistance of copper at the same gauge."
+          "enum": ["copper", "tinned copper", "copper-clad aluminum", "aluminum"],
+          "description": "Conductor metal. Copper-clad aluminum (CCA) has about 1.6 times the resistance of copper at the same gauge."
         },
         "stranding": {
           "type": "string",
@@ -70,7 +70,7 @@
       "additionalProperties": false,
       "properties": {
         "resistance": {
-          "description": "DC resistance of one conductor per metre, at 20 °C unless resistance_notes says otherwise. Ohms per kilometre and milliohms per metre are the same number: 21 Ω/km is '21mΩ'.",
+          "description": "DC resistance of one conductor per meter, at 20 °C unless resistance_notes says otherwise. Ohms per kilometer and milliohms per meter are the same number: 21 Ω/km is '21mΩ'.",
           "$ref": "common.json#/definitions/resistance"
         },
         "resistance_notes": { "type": ["string", "null"] },

@@ -85,6 +85,6 @@ sources:
 technical_notes:
   - 'Addressing: up to 4096 channels. With automatic addressing switched on, no address programming is needed and a replaced fixture picks up its address by itself'
   - 'Field modes 1, 2, 3 or 4; the UCS512G6 of the same series has six outputs and field modes 1 to 6'
-  - 'Ten stored parameters: field mode, grey-scale smoothing mode, automatic addressing, power-on anti-interference, reverse-polarity port delay, power-on colour, behaviour after 1.5 s without signal, port refresh rate, current step (1-64) and a PWM ceiling (20% and up in 128 steps, for use with external amplifiers or constant-current drivers)'
+  - 'Ten stored parameters: field mode, grey-scale smoothing mode, automatic addressing, power-on anti-interference, reverse-polarity port delay, power-on colour, behavior after 1.5 s without signal, port refresh rate, current step (1-64) and a PWM ceiling (20% and up in 128 steps, for use with external amplifiers or constant-current drivers)'
   - 'Power-on options include an address-line detection mode that shows which fixture has a broken address line, and built-in self-running programs for samples or simple installations'
   - "No maker datasheet PDF was found; values are from the maker's own made-in-china.com listings. Its UCS512H datasheet says that series' automatic addressing is compatible with the UCS512G series"

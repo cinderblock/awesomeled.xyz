@@ -1,7 +1,7 @@
 name: vvvv
 status: active
 creator: vvvv (Dießl & Gregor GbR)
-notes: Visual live-programming environment for .NET (vvvv gamma), used for interactive installations and custom media servers; DMX, Art-Net and sACN are among its built-in I/O options. Free without restrictions for non-commercial use; commercial use needs a per-developer licence.
+notes: Visual live-programming environment for .NET (vvvv gamma), used for interactive installations and custom media servers; DMX, Art-Net and sACN are among its built-in I/O options. Free without restrictions for non-commercial use; commercial use needs a per-developer license.
 inputs:
   other:
     - MIDI

@@ -46,7 +46,7 @@ power:
     max: 60
 case:
   dimensions: 103x69x58mm
-  material: Aluminium
+  material: Aluminum
   mounting: 35 mm DIN rail (4 modules)
   waterproof: IP20
 datasheet:

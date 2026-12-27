@@ -46,7 +46,7 @@ sources:
   electrical.resistance:
     url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3053
     retrieved: '2026-12-10'
-    notes: "Alpha Wire Customer Specification, part no. 3053, Electrical Properties: 'Conductor DCR: 11.4 Ω/1000ft @20°C, Nominal'. 11.4 Ω / 304.8 m = 37.4 mΩ per metre"
+    notes: "Alpha Wire Customer Specification, part no. 3053, Electrical Properties: 'Conductor DCR: 11.4 Ω/1000ft @20°C, Nominal'. 11.4 Ω / 304.8 m = 37.4 mΩ per meter"
   insulation.material:
     url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3053
     retrieved: '2026-12-10'

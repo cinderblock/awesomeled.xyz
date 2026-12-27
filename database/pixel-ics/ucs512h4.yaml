@@ -141,7 +141,7 @@ technical_notes:
   - 'Addressing: up to 4096 channels. With automatic addressing on, each chip passes the next address down the PI/PO line at power-up, so a replaced fixture picks up its address by itself; addresses assigned this way stop at 1501'
   - 'The first fixture gets its address from a UCS512H0L "prototype" placed ahead of it (the 0-field part of the series, which stores the start address), or is written by hand'
   - 'Field modes 4, 3, 2 or 1: four DMX512 fields map to R, G, B, W; three to R, G, B with W off; two to RG and BW; one drives all four outputs'
-  - 'Stored parameters: field mode, automatic addressing, grey-scale smoothing, power-on anti-interference, reverse-polarity port delay (0-1860 ns in 32 steps), power-on display (address-line detection mode or a custom grey level), behaviour after 1.5 s without signal, port refresh rate and current step (1-64)'
+  - 'Stored parameters: field mode, automatic addressing, grey-scale smoothing, power-on anti-interference, reverse-polarity port delay (0-1860 ns in 32 steps), power-on display (address-line detection mode or a custom grey level), behavior after 1.5 s without signal, port refresh rate and current step (1-64)'
   - 'The PWM pin tied to VDD reverses the output polarity, for external transistors or constant-current drivers. The address-line detection mode shows by colour which fixture has a broken address line'
   - 'DMX512 framing per the datasheet - break 88 us min, mark after break 8 us min, 11-bit fields (1 start, 8 data, 2 stop)'
   - 'The same datasheet covers the 10-pin UCS512H4L (fixed 18mA), UCS512H5L (fixed 26mA) and UCS512H0L (0-field prototype part), and the UCS512HL (10-pin, single-wire DMX512 input, REXT-set current)'

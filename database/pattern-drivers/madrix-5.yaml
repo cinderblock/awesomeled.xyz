@@ -78,7 +78,7 @@ sources:
       notes: Page title; the brand name is commonly used for the software.
     - url: https://help.madrix.com/m5/html/madrix/hidd_5x_update.html
       retrieved: '2026-11-18'
-      notes: "MADRIX 5 manual, 'Update From MADRIX 2 Or 3 To MADRIX 5': MADRIX 3 is the earlier version, licences update to MADRIX 5, and 'MADRIX 5 can automatically load MADRIX 3 Setup files.'"
+      notes: "MADRIX 5 manual, 'Update From MADRIX 2 Or 3 To MADRIX 5': MADRIX 3 is the earlier version, licenses update to MADRIX 5, and 'MADRIX 5 can automatically load MADRIX 3 Setup files.'"
   kind:
     url: https://www.madrix.com/products/software
     retrieved: '2026-11-22'

@@ -142,7 +142,7 @@ price:
   amount: 425
   currency: EUR
 price_source:
-  notes: 12-universe licence; 8U €345, 16U €495, 24U €623. "DiGidot List price" pricelist; VAT treatment not stated (read as a non-EU visitor)
+  notes: 12-universe license; 8U €345, 16U €495, 24U €623. "DiGidot List price" pricelist; VAT treatment not stated (read as a non-EU visitor)
   part: '20103'
   retrieved: '2026-11-18'
   url: https://www.digidot.eu/shop/digidot-c4-live-125?attribute_values=74

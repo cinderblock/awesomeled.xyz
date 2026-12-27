@@ -48,7 +48,7 @@ sources:
   license:
     url: https://github.com/jasoncoon/esp32-fastled-webserver/blob/main/LICENSE
     retrieved: '2026-11-18'
-    notes: GPL-3.0 (repository licence)
+    notes: GPL-3.0 (repository license)
   supported_ics:
     url: https://github.com/jasoncoon/esp32-fastled-webserver/blob/main/esp32-fastled-webserver/esp32-fastled-webserver.ino
     retrieved: '2026-11-18'

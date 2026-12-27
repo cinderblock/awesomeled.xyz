@@ -46,7 +46,7 @@ sources:
   creator:
     url: https://github.com/OpenLightingProject/ola/blob/master/LICENCE
     retrieved: '2026-11-18'
-    notes: Licence file signed 'Simon Newton 15/7/2005'; repository of the Open Lighting Project
+    notes: License file signed 'Simon Newton 15/7/2005'; repository of the Open Lighting Project
   notes:
     url: https://github.com/OpenLightingProject/ola/blob/master/README.md
     retrieved: '2026-11-18'

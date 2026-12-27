@@ -111,5 +111,5 @@ technical_notes:
   - 'Channel select 1, 2, 3 or 4; a stored power-on display; after 2 s without signal it shows the power-on display or holds the last frame'
   - 'Address-line self-test lights red on a chip whose address line is open (or that is first in the run); the output turn-on width can be lengthened in levels 0 to 6, about 260 ns per level'
   - 'SPWM pin to ground reverses the output polarity, for external MOSFETs or high-power drivers'
-  - 'DMX512(1990) framing per the datasheet - break 88 us min, mark after break 8 us min; the outputs update after the next frame has been recognised, so at least two frames are needed'
+  - 'DMX512(1990) framing per the datasheet - break 88 us min, mark after break 8 us min; the outputs update after the next frame has been recognized, so at least two frames are needed'
   - "Sunmoon's current catalogue lists the SM18512PS instead: an SSOP10 part with 18mA outputs (no REXT or SPWM pin), 40V outputs and the same 5-36V supply, 200-750 kbps differential input, 4kHz PWM and 5-bit current gain"

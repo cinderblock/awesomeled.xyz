@@ -71,7 +71,7 @@ sources:
   electrical.resistance:
     url: https://catalog.belden.com/techdata/EN/5000UE_techdata.pdf
     retrieved: '2026-12-10'
-    notes: "Belden 5000UE technical data sheet (revision 0.520, 02-20-2026), Electrical Characteristics: 'Nom. Conductor DCR' 1.6 Ohm/1000ft. 1.6 Ω / 304.8 m = 5.249 mΩ per metre"
+    notes: "Belden 5000UE technical data sheet (revision 0.520, 02-20-2026), Electrical Characteristics: 'Nom. Conductor DCR' 1.6 Ohm/1000ft. 1.6 Ω / 304.8 m = 5.249 mΩ per meter"
   insulation.jacket:
     url: https://catalog.belden.com/techdata/EN/5000UE_techdata.pdf
     retrieved: '2026-12-10'

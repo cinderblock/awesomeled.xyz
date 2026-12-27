@@ -195,4 +195,4 @@ variants:
   - name: SMART PXL100x25 Dot
     differences: 100 x 25mm rectangular dot (SKU 73030), 24V or 48V, 12 LEDs, RGB or RGBW
   - name: Metal SMART PXL40 Dot
-    differences: 41.5mm dot in an anodised aluminium housing (SKU 73010), 24V, RGB only, 1.6W per dot
+    differences: 41.5mm dot in an anodized aluminum housing (SKU 73010), 24V, RGB only, 1.6W per dot

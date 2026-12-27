@@ -1,7 +1,7 @@
 name: Poet Creator
 status: active
 creator: Skandal Technologies
-notes: Real-time visual content and control system for architecture and fixed installations (introduced as the POET platform in 2018). Generative content engines driven by cameras, microphones, sensors and live data (crowds, sports scores, weather) feed LED pixels and lights over Art-Net/sACN, plus screens, projections and sound. Free download with watermarked outputs; project licences come on a USB dongle.
+notes: Real-time visual content and control system for architecture and fixed installations (introduced as the POET platform in 2018). Generative content engines driven by cameras, microphones, sensors and live data (crowds, sports scores, weather) feed LED pixels and lights over Art-Net/sACN, plus screens, projections and sound. Free download with watermarked outputs; project licenses come on a USB dongle.
 inputs:
   video: Input
   other:
@@ -58,7 +58,7 @@ sources:
   notes:
     - url: https://poet.software/
       retrieved: '2026-11-18'
-      notes: "'Poet Creator Software is the first real-time visual content & control system developed specifically for responsive environments.' Licensing per https://poet.software/faqs/ : free download, 'the outputs will include watermarks', licence 'provided via a USB security dongle'"
+      notes: "'Poet Creator Software is the first real-time visual content & control system developed specifically for responsive environments.' Licensing per https://poet.software/faqs/ : free download, 'the outputs will include watermarks', license 'provided via a USB security dongle'"
     - url: https://lucept.com/2018/04/17/skandal-technologies-update/
       retrieved: '2026-11-18'
       notes: "Trade blog, 17 Apr 2018: 'their new “Poet” system for controlling ambient information in architectural environments'"

@@ -23,7 +23,7 @@ links:
 platforms:
   hardware:
     - Raspberry Pi
-  notes: Sold as boxes (S-100 outdoor IP67, I-100 indoor, D-100 with DMX outputs; 12 V DC, adapter included) or as a licence for your own Raspberry Pi 3B, 3B+, 4 or CM4; SD card storage
+  notes: Sold as boxes (S-100 outdoor IP67, I-100 indoor, D-100 with DMX outputs; 12 V DC, adapter included) or as a license for your own Raspberry Pi 3B, 3B+, 4 or CM4; SD card storage
 pricing:
   price: €344
   source:
@@ -41,7 +41,7 @@ pricing:
     - tier: S-100 Outdoor (IP67), 64 universes
       price: €1,197
       features: Recorder box with 64 universes
-    - tier: Software-only licence
+    - tier: Software-only license
       price: from €104
       features: For your own Raspberry Pi
 sources:

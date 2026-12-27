@@ -132,5 +132,5 @@ technical_notes:
   - 'Protocol: packet = prefix (a time-out with CKI low, one CKI pulse, another time-out; at least 21 µs each), a 48-bit header, then the data for each IC, last IC first, MSB first. Header: 8-bit command, 14-bit wait counter (all 0), 14 bits holding the number of ICs minus 1 (10 bits used), 8 configuration bits, 4 reserved bits'
   - "Commands: 8'b11110011 gray scale without current gain (192 bits per IC, OUTC3 first down to OUTA0), 8'b11010101 gray scale with current gain (24 bits of gain for OUTC, OUTB, OUTA, then the 192 bits), 8'b11000001 software reset"
   - This header differs from the MBI6023 / MBI6024 one (6-bit commands), so a controller set for those parts does not drive it
-  - Phase-inverted clock output (CKO) to stop pulse-width distortion accumulating along the chain; there is no latch signal, a recognised packet restarts the PWM cycle with the new data
+  - Phase-inverted clock output (CKO) to stop pulse-width distortion accumulating along the chain; there is no latch signal, a recognized packet restarts the PWM cycle with the new data
   - 'Configuration bits select the gray scale clock (internal oscillator divided by 1 to 256) and switch all outputs on or off'

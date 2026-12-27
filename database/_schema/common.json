@@ -288,7 +288,7 @@
     "led_package": {
       "type": "string",
       "pattern": "^([0-9]{4}|[0-9]+mm)$",
-      "description": "LED package: SMD footprint code in tenths of a millimetre ('5050' = 5.0 x 5.0 mm, '3535', '2020', '1515'), or a through-hole round LED's diameter ('5mm', '8mm')."
+      "description": "LED package: SMD footprint code in tenths of a millimeter ('5050' = 5.0 x 5.0 mm, '3535', '2020', '1515'), or a through-hole round LED's diameter ('5mm', '8mm')."
     },
     "clocked_support": {
       "enum": [false, "selectable", "always"],

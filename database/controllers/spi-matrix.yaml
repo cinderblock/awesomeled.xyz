@@ -112,14 +112,14 @@ price:
       currency: EUR
     pixels: 4096
 price_source:
-  notes: Excl. VAT. Tiers differ only by pixel/universe licence; each includes a 1-year LED Strip Studio software licence
+  notes: Excl. VAT. Tiers differ only by pixel/universe license; each includes a 1-year LED Strip Studio software license
   retrieved: '2026-11-18'
   url: https://www.ledstripstudio.com/shop/product/spi-matrix-pixel-led-decoder-for-art-net/
   vendor: LED Strip Studio
 related:
   - type: variant
     ref: controllers/led-ethernet-controller-3
-    notes: Same hardware as the LEC 3, sold without the bundled lifetime LED Strip Studio licence; upgradable to LEC 3
+    notes: Same hardware as the LEC 3, sold without the bundled lifetime LED Strip Studio license; upgradable to LEC 3
     source:
       url: https://www.ledstripstudio.com/download/LEC3HardwareManual.pdf
       retrieved: '2026-11-18'

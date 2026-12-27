@@ -1,7 +1,7 @@
 name: WATCHOUT
 status: active
 creator: Dataton
-notes: Dataton's multi-display show software. A Producer computer edits the timeline; Display computers play the media to projectors, monitors and LED walls, frame-synchronised over the network. ArtNet fixture cues on the timeline send Art-Net DMX at 44 frames per second, and incoming Art-Net can drive show variables.
+notes: Dataton's multi-display show software. A Producer computer edits the timeline; Display computers play the media to projectors, monitors and LED walls, frame-synchronized over the network. ArtNet fixture cues on the timeline send Art-Net DMX at 44 frames per second, and incoming Art-Net can drive show variables.
 inputs:
   other:
     - Art-Net

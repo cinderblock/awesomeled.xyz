@@ -13,7 +13,7 @@ inputs:
     - Art-Net
     - sACN # E1.31
     - DDP
-  standalone: true # no Pi or FPP licence required; FPP API control built in
+  standalone: true # no Pi or FPP license required; FPP API control built in
 outputs:
   count: 17
   connector:

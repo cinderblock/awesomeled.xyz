@@ -25,7 +25,7 @@ outputs:
   driver:
     buffered: true
   pixels:
-    max_per_output: 1365 # the licence's 4096 channels / 3, on one port or across all four
+    max_per_output: 1365 # the license's 4096 channels / 3, on one port or across all four
     max_total: 1365
   clocked: selectable # single-wire and clocked protocols
   auxiliary:
@@ -150,7 +150,7 @@ price:
   amount: 645
   currency: EUR
 price_source:
-  notes: 8-universe licence; 2U €420, 4U €495, 12U €795. "DiGidot List price" pricelist; VAT treatment not stated (read as a non-EU visitor)
+  notes: 8-universe license; 2U €420, 4U €495, 12U €795. "DiGidot List price" pricelist; VAT treatment not stated (read as a non-EU visitor)
   part: '20204'
   retrieved: '2026-11-18'
   url: https://www.digidot.eu/shop/digidot-c4-extended-127?attribute_values=77

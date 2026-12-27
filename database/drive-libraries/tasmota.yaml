@@ -38,7 +38,7 @@ sources:
   license:
     url: https://github.com/arendst/Tasmota
     retrieved: '2026-11-18'
-    notes: GPL-3.0 (repository licence)
+    notes: GPL-3.0 (repository license)
   platforms:
     url: https://tasmota.github.io/docs/About/
     retrieved: '2026-11-18'
