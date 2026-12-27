@@ -109,6 +109,5 @@ safety:
   class: I
   output_class_2: true # UL Class 2 / limited power source
 
-
 # disable URL checks on this file
 # textlint-disable

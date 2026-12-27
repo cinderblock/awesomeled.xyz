@@ -324,6 +324,5 @@ power:
   current:
     max: 40 # what the built-in supply delivers
 
-
 # disable URL checks on this file
 # textlint-disable
