@@ -65,7 +65,7 @@ What each stage changed is under "Fixed" in the audit.
 
 ## Open questions for the user
 
-1. Borderline image calls ([assets.md](assets.md), question 2).
+1. ~~Borderline image calls~~: keep all seven (Cameron, 2026-12-27; [assets.md](assets.md), question 2).
 2. HD108 color order: Rose Lighting's sheet says RGB, Newstar's says GRB. The entry keeps RGB. Its page is marked "Color order not confirmed" and asks owners to test it (Cameron, 2026-12-26; the `unconfirmed` field, CONTRIBUTING "Unconfirmed values"). When a result comes in, remove the key and record it under `measurements`.
 3. ~~Delete the stored datasheet files no entry references?~~ Done 2026-12-27 (Cameron): 71 deleted, 9 kept ([assets.md](assets.md), "Unreferenced objects").
 

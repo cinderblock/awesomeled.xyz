@@ -76,7 +76,7 @@ so the entry page shows them (see Plan step 4).
     - [x] 2 failures: pixeldin (yarilo.pro times out from runners → byte-identical Wayback copy added as `datasheet.sources`); ns8808 (datasheet.url is an HTML page, stream 2's b4dc7499 → ISSUES.md)
     - [x] Second run (push of b364d575, 9:18 PM PST, 05:18Z Nov 23) mirrored pixeldin via the plain URL this time and updated PR #3 (256 files). Storage 263 PDFs, 434.0 MB; 7 objects (1.0 MB) unreferenced: likely PDFs whose bytes changed between the two runs (content-addressed keys). Watch whether that recurs on later runs before adding any cleanup.
     - [x] PR #3 rebase-merged 2026-11-27 ~5:55 PM PST (01:55Z Nov 28) as 1006d242 (trailer kept), on Cameron's go-ahead after review: 245 mirror blocks, additions only, each `source` = the entry's `url`, hash in the key; validate 609/609 at its head. Post-merge CI, deploy and mirror run green; production entry pages link `assets.awesomeled.xyz` copies. Follow-up bot PR https://github.com/cinderblock/list.awesomeled.xyz/pull/4 (1 more).
-    - [ ] 11 entries not mirrored: their hosts (sandevices.com, dmxking.com/.tv, lumikit.com.br, smartshow.lighting) now answer GitHub runners with HTTP 415, though runs 1–2 fetched them and they still download fine from here; teeplug (hylec-apl.com) timed out. See Findings. Watch the next run; if it persists, add Wayback `id_` copies as `sources` (as for pixeldin). ← current
+    - [x] (Mirrored since; on 2026-12-27 only 14 fuse sheets and one Farnell edition are left, whose hosts refuse the runner.) 11 entries not mirrored: their hosts (sandevices.com, dmxking.com/.tv, lumikit.com.br, smartshow.lighting) now answer GitHub runners with HTTP 415, though runs 1–2 fetched them and they still download fine from here; teeplug (hylec-apl.com) timed out. See Findings. Watch the next run; if it persists, add Wayback `id_` copies as `sources` (as for pixeldin). ← current
     - [x] docs/datasheet-mirroring.md setup rewritten for the ops-managed bucket and domain
 12. [x] Second sourcing pass for entries added by other streams after step 5 (~85 without images, 18 without datasheets; 40 of the image gaps are pixel ICs, usually skipped for want of a real chip photo).
     - [x] pixel ICs + pixels (f4c3620): 3 images, 1 datasheet added, 2 LCSC viewer URLs replaced by direct PDFs; 47 image skips and 12 parts with no published datasheet, reasons in `plans/assets-research/pass2-pixels-ics.md`.
@@ -237,14 +237,14 @@ pattern drivers.
 - [x] Pattern-driver screenshots (ea8f9ac); controller/adapter datasheets (9ef42f2).
 - [x] Storage guard + report, mirror links on entry pages (2eab8e6); ops R2 change staged (not committed).
 - [x] R2 mirror switched on (Cameron, 2026-11-22).
-- [ ] Second sourcing pass for new entries (step 12).
+- [x] Second sourcing pass for new entries (step 12).
 
 ## Open questions for the user
 
-Questions 4 to 7 were approved as recommended (Cameron, 2026-12-25) and are done: see step 15. Question 2 is still open.
+Questions 4 to 7 were approved as recommended (Cameron, 2026-12-25) and are done: see step 15. All are answered.
 
 1. ~~R2 mirror setup~~: answered 2026-11-22 ("go for it", as staged); see step 11.
-2. **Borderline image calls** worth a glance (details in `plans/assets-research/`): neopixelbooster recorded as CC BY-NC-SA 4.0 (README) though its LICENCE file says CC BY-SA 4.0; LED-strip sellers (LEDYi, Superlighting) as `community` datasheet hosts for Titan/UCS ICs whose makers publish none; a few retailer photos for generic diffusers (Screwfix, eplastics).
+2. ~~Borderline image calls~~: keep all seven (Cameron, 2026-12-27). Reseller copies of datasheets stay too: linked as alternates where they differ from the maker's. The question was: borderline calls worth a glance (details in `plans/assets-research/`): neopixelbooster recorded as CC BY-NC-SA 4.0 (README) though its LICENCE file says CC BY-SA 4.0; LED-strip sellers (LEDYi, Superlighting) as `community` datasheet hosts for Titan/UCS ICs whose makers publish none; a few retailer photos for generic diffusers (Screwfix, eplastics).
 3. ~~Keep both editions, with version metadata~~: answered 2026-12-10 (yes, as proposed); built in step 14. (Cameron, 2026-11-27: "can we keep both? having translations (and the modern version) are both valuable. we could even mark things like version number"). The proposal was: `version`, `language`, `date` on `datasheet`; a new `datasheet.editions[]` (`{url, version, language, date, host, notes}`) for other revisions and translations, listed under the datasheet link on entry pages; `sources` stays "the same file on another host" (the mirror's fallback), so the Titan English copies, ws2811's original Adafruit sheet and similar move from `sources` to `editions`. Editions not mirrored at first. Primary stays the maker's newest.
 4. ~~Mirror the editions to R2 too?~~: yes, built in step 15. They are links to other hosts today, so an old revision disappears when its host does. Recommendation: yes, as a follow-up; 99 documents, well inside the 1 GB budget.
 5. ~~One edition on several hosts~~: folded in step 15. It shows as several rows. Recommendation: give an edition its own `sources`, as the primary has, when that follow-up happens; leave as is until then.
