@@ -49,13 +49,9 @@ jobs:
       - name: Unit tests
         run: bun run test:unit
 
+      # What it knows, and where to add a word: cspell.config.mjs
       - name: Spell check
-        continue-on-error: true # ok to fail, for now. We will fix issues over time.
         run: bun run spell:check
-
-      - name: Link check
-        continue-on-error: true # ok to fail, links break over time
-        run: bun run lint:links
 
       # PR-only checks: fail if changed files have issues
       - name: Get changed files
@@ -63,19 +59,10 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
-          echo "all<<EOF" >> $GITHUB_OUTPUT
-          echo "$CHANGED" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
           YAML_FILES=$(echo "$CHANGED" | grep -E '\.ya?ml$' || true)
           echo "yaml<<EOF" >> $GITHUB_OUTPUT
           echo "$YAML_FILES" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
-
-      - name: Spell check changed files (PR)
-        if: github.event_name == 'pull_request' && steps.changed-files.outputs.all != ''
-        env:
-          FILES: ${{ steps.changed-files.outputs.all }}
-        run: echo "$FILES" | xargs -r bunx cspell --no-progress
 
       - name: Link check changed files (PR)
         if: github.event_name == 'pull_request' && steps.changed-files.outputs.yaml != ''
@@ -83,10 +70,10 @@ jobs:
           FILES: ${{ steps.changed-files.outputs.yaml }}
         run: echo "$FILES" | xargs -r bunx textlint
 
-  test:
-    name: Run Tests
+  # The same build Cloudflare Pages makes for awesomeled.xyz
+  build:
+    name: Build
     runs-on: ubuntu-latest
-    needs: lint
     steps:
       # Full history: "Reviewed" dates are each entry's last reviewing commit
       - name: Checkout
@@ -100,42 +87,120 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Install Playwright browsers
-        run: bunx playwright install --with-deps
+      # Derived images are named after what they were made from, so an old set
+      # is never wrong, only incomplete
+      - name: Cache derived images
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/database-thumbs
+          key: thumbs-${{ hashFiles('public/database-images/**', 'scripts/thumbs.ts') }}
+          restore-keys: thumbs-
 
-      - name: Run Playwright tests
-        run: bun run test:e2e
-
-      # The suite above runs against the dev server, which is not prerendered.
-      # Hydration errors only exist in the static build, so test that too. This
-      # is the same build Cloudflare Pages makes for awesomeled.xyz.
       - name: Build for production
         run: bun run build
 
-      - name: Test the production build
-        run: bun run test:prod
+      - name: Share the build with the browser tests
+        uses: actions/upload-artifact@v7
+        with:
+          name: production-build
+          path: build/client
+          retention-days: 1
 
-      # GitHub Pages serves the repository's site from a folder, so the backup
-      # copy needs a build that knows it. It replaces the one above in build/.
-      - name: Build for the GitHub Pages backup
-        env:
-          SITE_BASE: /${{ github.event.repository.name }}/
-        run: bun run build
+  test:
+    name: Browser tests (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: built site
+            browser: chromium
+            command: bun run test:prod
+          - name: desktop, 1 of 3
+            browser: chromium
+            command: bunx playwright test --project=chromium --shard=1/3
+          - name: desktop, 2 of 3
+            browser: chromium
+            command: bunx playwright test --project=chromium --shard=2/3
+          - name: desktop, 3 of 3
+            browser: chromium
+            command: bunx playwright test --project=chromium --shard=3/3
+          - name: iPhone
+            browser: webkit
+            command: bunx playwright test --project=iPhone
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Test the backup build
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install the browser
+        run: bunx playwright install --with-deps --only-shell ${{ matrix.browser }}
+
+      - name: Get the production build
+        uses: actions/download-artifact@v8
+        with:
+          name: production-build
+          path: build/client
+
+      - name: Run the tests
         env:
-          SITE_BASE: /${{ github.event.repository.name }}/
-        run: bun run test:backup
+          E2E_BUILT: 1
+        run: ${{ matrix.command }}
 
       - name: Upload test results
         uses: actions/upload-artifact@v7
-        if: always()
+        if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ strategy.job-index }}
           path: playwright-report/
+          if-no-files-found: ignore
           retention-days: 30
 
-      - name: Upload the backup
+  # GitHub Pages serves the repository's site from a folder, so the backup copy
+  # needs a build that knows it
+  backup:
+    name: Backup copy
+    runs-on: ubuntu-latest
+    env:
+      SITE_BASE: /${{ github.event.repository.name }}/
+    steps:
+      # Full history: "Reviewed" dates are each entry's last reviewing commit
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Derived images are named after what they were made from, so an old set
+      # is never wrong, only incomplete
+      - name: Cache derived images
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/database-thumbs
+          key: thumbs-${{ hashFiles('public/database-images/**', 'scripts/thumbs.ts') }}
+          restore-keys: thumbs-
+
+      - name: Install the browser
+        run: bunx playwright install --with-deps --only-shell chromium
+
+      - name: Build for GitHub Pages
+        run: bun run build
+
+      - name: Test it
+        run: bun run test:backup
+
+      - name: Upload it
         uses: actions/upload-pages-artifact@v5
         with:
           path: build/client
@@ -143,7 +208,10 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
-    needs: test
+    needs:
+      - lint
+      - test
+      - backup
     if: github.ref == 'refs/heads/master' && github.event_name == 'push'
     environment:
       name: github-pages

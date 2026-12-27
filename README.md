@@ -142,7 +142,7 @@ We use code to enforce consistent formatting as much as possible.
   - Custom rules, many derived from textlint rules, enforce consistent terminology in comments and documentation.
 - [textlint](https://textlint.org/) is used for checking for dead links.
   We kept this check separate from ESLint for performance reasons.
-- [cSpell](https://github.com/streetsidesoftware/cspell) is used for spell checking.
+- [cSpell](https://github.com/streetsidesoftware/cspell) is used for spell checking, in American English. It knows the names in the database; other new terms go in `.cSpell/words.txt`.
 
 We recommend using an editor with built-in support for these tools, such as VSCode with the relevant extensions.
 VSCode should automatically prompt you to install the recommended extensions when you open the project.
@@ -165,8 +165,10 @@ If you find these rules too strict or have suggestions, please open an issue or 
 
 ```bash
 bun run test:unit # Unit tests (bun test, tests/unit)
+bunx playwright install chromium webkit # Once: the browsers the tests use
 bun run test:e2e  # Browser tests against the dev server (Playwright, e2e/)
-bun run build && bun run test:prod # Browser tests against the built site (e2e-prod/)
+bun run build && bun run test:prod # Tests of the built site itself (e2e-prod/)
+E2E_BUILT=1 bun run test:e2e # The browser tests on the built site, as CI runs them
 ```
 
 The site ships as prerendered HTML that React then takes over. A page whose
