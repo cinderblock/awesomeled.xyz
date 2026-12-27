@@ -12,6 +12,7 @@ declare module 'bun' {
 
   export class S3Client {
     constructor(options: S3ClientOptions);
+    delete(path: string): Promise<void>;
     write(
       path: string,
       data: Uint8Array | ArrayBuffer | string,

@@ -54,8 +54,11 @@ pixels, pixel ICs, level converters, connectors, microboards and pixel decoders.
 Changing a `url` later re-mirrors automatically (the `source` field no longer
 matches). When the primary and an edition swap places, move each `mirror` block
 with its document: it still matches, so nothing is downloaded again. Objects are
-content-addressed (`-<sha8>` suffix), so nothing is overwritten; stale objects
-can be cleaned up in R2 at leisure.
+content-addressed (`-<sha8>` suffix), so nothing is overwritten. Stale objects
+stay until someone deletes them: Actions → _Mirror datasheets to R2_ → _Run
+workflow_, with their keys (`datasheets/<category>/<id>-<sha8>.pdf`) in the
+`delete` field. The run deletes nothing if an entry references any of them, or
+while a bot PR is open. The keys are in the logs of the runs that uploaded them.
 
 PRs opened by the workflow's default `GITHUB_TOKEN` don't trigger other
 workflows, so the bot PR shows no CI checks; the mirror job already ran

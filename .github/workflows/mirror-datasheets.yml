@@ -12,6 +12,11 @@ on:
     paths:
       - 'database/**.yaml'
   workflow_dispatch:
+    inputs:
+      delete:
+        description: 'Instead of mirroring, delete these stored copies (keys separated by spaces). Refused if an entry references any of them.'
+        type: string
+        default: ''
 
 concurrency:
   group: mirror-datasheets
@@ -22,7 +27,47 @@ permissions:
   pull-requests: write
 
 jobs:
+  delete:
+    if: github.event_name == 'workflow_dispatch' && inputs.delete != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      # Its references are not on master yet, so their files would look unused
+      - name: Refuse while a mirror PR is open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh pr list --repo "$GITHUB_REPOSITORY" --head ci/mirror-datasheets --json number --jq length)
+          if [ "$open" != 0 ]; then
+            echo "::error::Merge or close the open mirror PR first."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install --frozen-lockfile
+
+      - name: Delete stored copies
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+          MIRROR_BUDGET_MB: ${{ vars.MIRROR_BUDGET_MB }}
+          KEYS: ${{ inputs.delete }}
+        run: bun run mirror-datasheets --delete "$KEYS"
+
   mirror:
+    if: github.event_name == 'push' || inputs.delete == ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -17,6 +17,7 @@ import {
   findCandidates,
   insertMirrorBlock,
   isPdf,
+  keysToDelete,
   referencedKeys,
   type Mirror,
 } from '../../scripts/mirror-datasheets';
@@ -250,6 +251,7 @@ async function withFixture(
     pixels: string;
     base: string;
     puts: { path: string; bytes: number; type: string | null }[];
+    stored: Map<string, number>;
     run: Run;
   }) => Promise<void>
 ) {
@@ -297,6 +299,10 @@ async function withFixture(
           { headers: { 'Content-Type': 'application/xml' } }
         );
       }
+      if (req.method === 'DELETE') {
+        stored.delete(url.pathname.replace(/^\/bucket\//, ''));
+        return new Response(null, { status: 204 });
+      }
       return new Response('', { status: 200 });
     },
   });
@@ -340,7 +346,7 @@ async function withFixture(
       const out = await new Response(proc.stdout).text();
       return { code: await proc.exited, out };
     };
-    await body({ dir, pixels, base, puts, run });
+    await body({ dir, pixels, base, puts, stored, run });
   } finally {
     host.stop(true);
     s3.stop(true);
@@ -512,7 +518,46 @@ describe('mirror-datasheets and other editions', () => {
   });
 });
 
+describe('keysToDelete', () => {
+  const objects = new Map([
+    ['datasheets/a-1.pdf', 1],
+    ['datasheets/a-2.pdf', 1],
+  ]);
+  const referenced = new Set(['datasheets/a-2.pdf']);
+
+  test('takes unreferenced stored keys, once each', () => {
+    expect(keysToDelete('datasheets/a-1.pdf\n datasheets/a-1.pdf ', objects, referenced)).toEqual([
+      'datasheets/a-1.pdf',
+    ]);
+  });
+
+  test('one wrong key stops all of it', () => {
+    const ask = (keys: string) => () => keysToDelete(keys, objects, referenced);
+    expect(ask('datasheets/a-1.pdf datasheets/a-2.pdf')).toThrow('an entry references it');
+    expect(ask('datasheets/a-1.pdf datasheets/b.pdf')).toThrow('not in the bucket');
+    expect(ask('  ')).toThrow('no keys given');
+  });
+});
+
 describe('mirror-datasheets CLI (mock R2)', () => {
+  test('--delete removes what no entry references, and nothing else', async () => {
+    const old = 'datasheets/pixels/old-deadbeef.pdf';
+    const seed = { [key('good')]: PDF.byteLength, [old]: 1000 };
+    await withFixture(seed, async ({ puts, stored, run }) => {
+      expect((await run({}, '--only', 'pixels/good')).code).toBe(0);
+      const refused = await run({}, '--delete', `${old} ${key('good')}`);
+      expect(refused.code).toBe(1);
+      expect([...stored.keys()].sort()).toEqual([key('good'), old].sort());
+
+      const res = await run({}, '--delete', old);
+      expect(res.code).toBe(0);
+      expect(res.out).toContain(`deleted ${old}`);
+      expect(res.out).toContain('1 deleted. Storage: 1 PDFs');
+      expect([...stored.keys()]).toEqual([key('good')]);
+      expect(puts).toEqual([]);
+    });
+  });
+
   test('uploads, falls back to sources, skips stored objects, reports storage', async () => {
     // `good` is already in the bucket (same bytes, same key); `old` is a stale
     // version that no entry references any more.

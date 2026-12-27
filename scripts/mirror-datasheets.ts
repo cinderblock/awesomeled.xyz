@@ -17,6 +17,7 @@
  *   bun run mirror-datasheets --check      # download + PDF-check every datasheet, no upload/writes
  *   bun run mirror-datasheets --only pixels        # one category (or pixels/apa102 for one entry)
  *   bun run mirror-datasheets --limit 5    # only process the first 5
+ *   bun run mirror-datasheets --delete "<key> <key>"  # delete stored copies no entry references
  *
  * When `datasheet.url` fails (bot-blocked, dead, HTML interstitial), the
  * entry's `datasheet.sources` are tried in order; the copy that worked is
@@ -170,6 +171,27 @@ async function listObjects(s3: S3Client): Promise<Map<string, number>> {
     continuationToken = page.isTruncated ? page.nextContinuationToken : undefined;
   } while (continuationToken);
   return objects;
+}
+
+/**
+ * The keys in `requested` (separated by spaces or line breaks), once each,
+ * if every one of them may be deleted: it is a stored PDF of ours and no entry
+ * references it. Throws otherwise, so one wrong key stops the whole deletion.
+ */
+export function keysToDelete(
+  requested: string,
+  objects: Map<string, number>,
+  referenced: Set<string>
+): string[] {
+  const keys = [...new Set(requested.split(/\s+/).filter(Boolean))];
+  const problems = keys.flatMap((key) => {
+    if (referenced.has(key)) return [`${key}: an entry references it`];
+    if (!objects.has(key)) return [`${key}: not in the bucket`];
+    return [];
+  });
+  if (!keys.length) problems.push('no keys given');
+  if (problems.length) throw new Error(`Nothing deleted.\n${problems.join('\n')}`);
+  return keys;
 }
 
 const mb = (bytes: number) => (bytes / MB).toFixed(1);
@@ -455,11 +477,27 @@ function parseArgs(argv: string[]) {
     check: argv.includes('--check'),
     only: val('--only'),
     limit: val('--limit') ? Number(val('--limit')) : Infinity,
+    delete: argv.includes('--delete') ? (val('--delete') ?? '') : undefined,
   };
 }
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
+
+  if (opts.delete !== undefined) {
+    const { s3, publicBase } = makeS3();
+    const objects = await listObjects(s3);
+    const referenced = referencedKeys(publicBase);
+    const keys = keysToDelete(opts.delete, objects, referenced);
+    for (const key of keys) {
+      await s3.delete(key);
+      console.log(`deleted ${key}`);
+    }
+    const report = storageReport(await listObjects(s3), referenced, budgetBytes());
+    console.log(`\n${keys.length} deleted. ${report.replace(/\*\*/g, '')}`);
+    return;
+  }
+
   const matchesOnly = (c: Candidate) =>
     !opts.only || opts.only === c.category || opts.only === `${c.category}/${c.id}`;
   const candidates = findCandidates(DB_DIR, opts.check).filter(matchesOnly).slice(0, opts.limit);
