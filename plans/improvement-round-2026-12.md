@@ -67,7 +67,7 @@ What each stage changed is under "Fixed" in the audit.
 
 1. Borderline image calls ([assets.md](assets.md), question 2).
 2. HD108 color order: Rose Lighting's sheet says RGB, Newstar's says GRB. The entry keeps RGB. Its page is marked "Color order not confirmed" and asks owners to test it (Cameron, 2026-12-26; the `unconfirmed` field, CONTRIBUTING "Unconfirmed values"). When a result comes in, remove the key and record it under `measurements`.
-3. Delete the 83 stored datasheet files (57.6 MB) that no entry references? Recommendation: leave them; storage is 67% full.
+3. ~~Delete the stored datasheet files no entry references?~~ Done 2026-12-27 (Cameron): 71 deleted, 9 kept ([assets.md](assets.md), "Unreferenced objects").
 
 Settled 2026-12-26 (Cameron's yes): HSTS for this host in `public/_headers`; our own contributor agreement check (`scripts/cla.ts`) instead of the archived action; the data agreement allows other licenses too; and 16 contributors are thanked by name on the About page.
 
