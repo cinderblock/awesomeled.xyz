@@ -29,7 +29,13 @@ test.describe('What a shared link and a search engine see', () => {
     expect(description.length).toBeLessThanOrEqual(160);
     expect(await meta(page, 'meta[property="og:description"]')).toBe(description);
 
+    expect(await meta(page, 'meta[property="og:type"]')).toBe('article');
+
     const docs = await jsonLd(page);
+    // The price is the shop's, not ours
+    const product = docs.find((doc) => doc['@type'] === 'Product');
+    expect(product.offers.url).toMatch(/^https:/);
+    expect(product.offers.url).not.toContain(ORIGIN);
     const crumbs = docs.find((doc) => doc['@type'] === 'BreadcrumbList');
     expect(crumbs.itemListElement.map((item: { name: string }) => item.name)).toEqual([
       'Awesome LED',

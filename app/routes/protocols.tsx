@@ -22,7 +22,7 @@ export function meta(_args: Route.MetaArgs) {
   return pageMeta({
     title: 'Pixel Protocols',
     description:
-      'What addressable LEDs actually receive on the wire: single-wire pulse timing, clocked two-wire data, backup data lines, and DMX512, animated, with which part names are the same signal.',
+      'What addressable LEDs receive on the wire, animated: single-wire timing, clocked data, backup lines, and DMX512, and which part names mean the same signal.',
     path: '/protocols',
   });
 }

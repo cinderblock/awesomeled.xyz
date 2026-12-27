@@ -14,8 +14,10 @@ export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
 export interface PageMeta {
-  /** The page's own name ("Falcon F16V4 - Controllers"); the site name is appended */
+  /** The page's own name ("Falcon F16V4"); the site name is appended */
   title?: string;
+  /** What the page is one of ("Controllers"), added to its title */
+  section?: string;
   /** The whole <title>, for the pages that word it themselves (the home page) */
   fullTitle?: string;
   description: string;
@@ -29,21 +31,33 @@ export interface PageMeta {
   image?: string;
   /** What the preview image shows */
   imageAlt?: string;
-  type?: 'website' | 'article' | 'product';
+  type?: 'website' | 'article';
   /** Views that are not content of their own (search results, comparisons) */
   noindex?: boolean;
   /** schema.org documents for this page */
   jsonLd?: object[];
 }
 
-export function pageTitle(title?: string): string {
-  return title ? `${title} - ${SITE_NAME}` : SITE_NAME;
+// Search results cut titles off around here
+const TITLE_LIMIT = 60;
+
+/**
+ * "Falcon F16V4 - Controllers - Awesome LED". Where that is too long the
+ * section goes first and the site name next: the page's own name is what a
+ * search result has to show.
+ */
+export function pageTitle(title?: string, section?: string): string {
+  if (!title) return SITE_NAME;
+  const wordings = [[title, section, SITE_NAME], [title, SITE_NAME], [title]].map((parts) =>
+    parts.filter(Boolean).join(' - ')
+  );
+  return wordings.find((wording) => wording.length <= TITLE_LIMIT) ?? title;
 }
 
 export function pageMeta(page: PageMeta): MetaDescriptor[] {
-  const title = page.fullTitle ?? pageTitle(page.title);
+  const title = page.fullTitle ?? pageTitle(page.title, page.section);
   // Link previews show the site name on its own line: no need to repeat it
-  const shareTitle = page.title ?? SITE_NAME;
+  const shareTitle = [page.title ?? SITE_NAME, page.section].filter(Boolean).join(' - ');
   const url = absoluteUrl(page.path);
   const image = absoluteUrl(page.image ?? DEFAULT_OG_IMAGE);
   const imageAlt = page.imageAlt ?? shareTitle;

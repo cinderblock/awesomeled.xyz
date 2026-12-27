@@ -7,6 +7,7 @@
 import { dirname, resolve } from 'path';
 import { parsePrice, type ParsedPrice } from './currency';
 import { priceOptions } from './price-options';
+import { getPriceSource, isNoLongerSold } from './price-source';
 import { getDatabasePath, loadCategoryData } from './data';
 import { entityName } from './fields';
 import { firstImageFile, imagePath } from './images';
@@ -113,11 +114,26 @@ function optionsOffer(value: unknown): object | null {
   };
 }
 
-function entryOffer(entry: BaseEntry, url: string): object | null {
-  const availability =
-    entry.status === 'discontinued' ? { availability: 'https://schema.org/Discontinued' } : {};
+/**
+ * What the status says about buying it. "Active" says it is still made, not
+ * that a shop has it today, so nothing is claimed for those.
+ */
+function offerAvailability(entry: BaseEntry): object {
+  if (isNoLongerSold(entry.status)) return { availability: 'https://schema.org/Discontinued' };
+  if (entry.status === 'limited') return { availability: 'https://schema.org/LimitedAvailability' };
+  return {};
+}
+
+/** The price, whose it is, and the page it was read from (ours without one). */
+function entryOffer(entry: BaseEntry, page: string): object | null {
+  const source = getPriceSource(entry);
+  const terms = {
+    url: source?.url ?? page,
+    ...(source?.vendor ? { seller: { '@type': 'Organization', name: source.vendor } } : {}),
+    ...offerAvailability(entry),
+  };
   const versions = optionsOffer(entry.price);
-  if (versions) return { ...versions, url, ...availability };
+  if (versions) return { ...versions, ...terms };
   // Quantity tiers and free-text prices have no single figure to state
   const price = Array.isArray(entry.price) ? null : parsePrice(entry.price);
   if (!price || price.from) return null;
@@ -127,16 +143,14 @@ function entryOffer(entry: BaseEntry, url: string): object | null {
       lowPrice: price.amount,
       highPrice: price.max,
       priceCurrency: price.currency,
-      url,
-      ...availability,
+      ...terms,
     };
   }
   return {
     '@type': 'Offer',
     price: price.amount,
     priceCurrency: price.currency,
-    url,
-    ...availability,
+    ...terms,
   };
 }
 

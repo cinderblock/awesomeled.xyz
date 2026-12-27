@@ -9,7 +9,8 @@ const find = (tags: Tag[], key: string, value: string) =>
 
 describe('pageMeta', () => {
   const tags = pageMeta({
-    title: 'Falcon F16V4 - Controllers',
+    title: 'Falcon F16V4',
+    section: 'Controllers',
     description: 'A pixel controller.',
     path: '/controllers/falcon-f16v4',
     image: '/og/controllers/falcon-f16v4.jpg',
@@ -63,6 +64,14 @@ describe('pageMeta', () => {
   test('a page without an image of its own gets the site card', () => {
     const plain = pageMeta({ title: 'About', description: 'x', path: '/about' }) as Tag[];
     expect(find(plain, 'property', 'og:image')?.content).toBe('https://awesomeled.xyz/og/site.jpg');
+  });
+
+  test('a long title gives up its section, then the site name, never its own', () => {
+    expect(pageTitle('Belden 5000UE Security & Sound Cable 12 AWG', 'Wire')).toBe(
+      'Belden 5000UE Security & Sound Cable 12 AWG - Awesome LED'
+    );
+    const long = 'Blue Sea Systems ST Blade Fuse Block 5028 (6 Circuits with Cover)';
+    expect(pageTitle(long, 'Fuses')).toBe(long);
   });
 
   test('a page may word its whole title', () => {

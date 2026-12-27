@@ -40,7 +40,9 @@ export function meta({ loaderData }: Route.MetaArgs) {
   const { protocol } = loaderData;
   const path = `/protocols/${protocol.id}`;
   return pageMeta({
-    title: `${protocol.name} - Pixel Protocols`,
+    title: protocol.name,
+    section: 'Pixel Protocols',
+    type: 'article',
     description: `${protocol.name} pixel protocol: ${protocol.summary}`,
     path,
     jsonLd: [

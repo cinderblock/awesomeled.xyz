@@ -10,7 +10,7 @@ export function meta(_args: Route.MetaArgs) {
   return pageMeta({
     title: 'System Designer',
     description:
-      'Design an addressable LED system: pick pixels, a controller, level shifters and connectors, with live compatibility checks, a power plan with injection and fusing guidance, a priced parts list, a shareable link and a downloadable diagram.',
+      'Design an addressable LED system: pick the parts, see what fits together, and get a power plan, a priced parts list, a diagram, and a link to share.',
     path: '/designer',
   });
 }

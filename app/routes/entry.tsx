@@ -71,7 +71,9 @@ export function meta({ loaderData }: Route.MetaArgs) {
   }
   const { category, entry, seo } = loaderData;
   return pageMeta({
-    title: `${entry.name} - ${category.name}`,
+    title: entry.name,
+    section: category.name,
+    type: 'article',
     description: seo.description,
     path: `${category.path}/${entry.id}`,
     image: seo.image,
