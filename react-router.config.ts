@@ -45,7 +45,12 @@ export default {
   async buildEnd({ reactRouterConfig }) {
     const client = join(reactRouterConfig.buildDirectory, 'client');
     const base = siteBase();
-    if (base !== '/') await liftOutOfFolder(client, join(client, base));
+    if (base !== '/') {
+      // With every page in the folder, React Router finds no index.html at the
+      // top, takes the site for a single page and names the fallback that.
+      await rename(join(client, 'index.html'), join(client, '__spa-fallback.html'));
+      await liftOutOfFolder(client, join(client, base));
+    }
     await copyFile(join(client, '__spa-fallback.html'), join(client, '404.html'));
 
     // Every prerendered path also gets a `.data` file, which the app fetches

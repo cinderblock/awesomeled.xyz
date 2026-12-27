@@ -35,7 +35,7 @@ function timingLabels({ signal, timing }: Protocol): Record<string, string> {
   return {};
 }
 
-export function meta({ data: loaderData }: Route.MetaArgs) {
+export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData) return [{ title: pageTitle('Not Found') }];
   const { protocol } = loaderData;
   const path = `/protocols/${protocol.id}`;

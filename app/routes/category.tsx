@@ -14,7 +14,7 @@ type LoaderData = Awaited<ReturnType<typeof loader>>;
 // Client-side cache for category data to make return visits instant
 const categoryCache = new Map<string, LoaderData>();
 
-export function meta({ data: loaderData }: Route.MetaArgs) {
+export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData) {
     return [{ title: pageTitle('Not Found') }];
   }

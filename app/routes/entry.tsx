@@ -64,7 +64,7 @@ function getFilterableFields(categoryId: string): FilterableFields {
   return filterable;
 }
 
-export function meta({ data: loaderData }: Route.MetaArgs) {
+export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData) {
     return [{ title: pageTitle('Not Found') }];
   }
