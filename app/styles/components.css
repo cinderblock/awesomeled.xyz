@@ -996,6 +996,8 @@ a.entry-updated:hover {
 
 .combobox {
   display: grid;
+  /* as narrow as it is given: an input asks for 20 characters */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
 }
 

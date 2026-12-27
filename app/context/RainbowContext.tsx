@@ -12,16 +12,12 @@ import { usePrefersReducedMotion } from '~/hooks/usePrefersReducedMotion';
 type RainbowScopeElement = HTMLElement | SVGElement;
 
 interface RainbowContextType {
-  getHue: () => number;
-  getIsMouseOnPage: () => boolean;
   registerScope: (el: RainbowScopeElement) => () => void;
   /** Ask iOS for motion access (must be called from a user gesture); no-op elsewhere */
   requestTilt: () => void;
 }
 
 const RainbowContext = createContext<RainbowContextType>({
-  getHue: () => 0,
-  getIsMouseOnPage: () => false,
   registerScope: () => () => {},
   requestTilt: () => {},
 });
@@ -31,15 +27,16 @@ export function RainbowProvider({ children }: { children: ReactNode }) {
   const reducedMotion = usePrefersReducedMotion();
   const lastMouseX = useRef<number | null>(null);
   const hueRef = useRef(0);
-  const isMouseOnPageRef = useRef(false);
-  // Per-frame writes go only to registered consumer elements. Setting the
-  // variable on :root instead would invalidate inherited styles for the whole
-  // document every frame, which crawls on large pages.
-  const scopesRef = useRef(new Set<RainbowScopeElement>());
+  // Writes go only to registered consumer elements, and of those only to the
+  // ones on screen. Setting the variable on :root instead would invalidate
+  // inherited styles for the whole document each time, which crawls on large
+  // pages.
+  const visibleRef = useRef(new Set<RainbowScopeElement>());
+  const observerRef = useRef<IntersectionObserver | null>(null);
 
   const updateCssHue = () => {
     const hue = String(hueRef.current);
-    for (const el of scopesRef.current) {
+    for (const el of visibleRef.current) {
       el.style.setProperty('--rainbow-hue', hue);
     }
   };
@@ -53,17 +50,14 @@ export function RainbowProvider({ children }: { children: ReactNode }) {
         hueRef.current = (hueRef.current + deltaX * MOUSE_SENSITIVITY + 360) % 360;
       }
       lastMouseX.current = e.clientX;
-      isMouseOnPageRef.current = true;
     };
 
     const handleMouseEnter = (e: MouseEvent) => {
       lastMouseX.current = e.clientX;
-      isMouseOnPageRef.current = true;
     };
 
     const handleMouseLeave = () => {
       lastMouseX.current = null;
-      isMouseOnPageRef.current = false;
     };
 
     document.addEventListener('mousemove', handleMouseMove);
@@ -105,23 +99,28 @@ export function RainbowProvider({ children }: { children: ReactNode }) {
     if (reducedMotion) return;
 
     const RAINBOW_SPEED = 60; // degrees per second
+    // Three degrees at a time: the eye sees no steps, and a phone is not kept
+    // busy recoloring letters 60 or 120 times a second
+    const STEP_MS = 50;
     let frame = 0;
-    let lastTimestamp: number | null = null;
+    let timer = 0;
+    let last = performance.now();
 
-    const animate = (timestamp: number) => {
-      const deltaTime = lastTimestamp === null ? 0 : (timestamp - lastTimestamp) / 1000;
-      lastTimestamp = timestamp;
-
-      hueRef.current = (hueRef.current + RAINBOW_SPEED * deltaTime + 360) % 360;
+    // The timer keeps the steps apart; the frame holds them while the tab is
+    // in the background
+    const step = (now: number) => {
+      hueRef.current = (hueRef.current + (RAINBOW_SPEED * (now - last)) / 1000) % 360;
+      last = now;
       // Update CSS directly, no React state update!
       updateCssHue();
-
-      frame = requestAnimationFrame(animate);
+      timer = window.setTimeout(() => (frame = requestAnimationFrame(step)), STEP_MS);
     };
+    frame = requestAnimationFrame(step);
 
-    frame = requestAnimationFrame(animate);
-
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
   }, [reducedMotion]);
 
   // iOS gates deviceorientation behind a permission prompt that can only be
@@ -140,13 +139,19 @@ export function RainbowProvider({ children }: { children: ReactNode }) {
 
   const contextValue = useMemo(
     () => ({
-      getHue: () => hueRef.current,
-      getIsMouseOnPage: () => isMouseOnPageRef.current,
       registerScope: (el: RainbowScopeElement) => {
-        scopesRef.current.add(el);
+        const visible = visibleRef.current;
+        const observer = (observerRef.current ??= new IntersectionObserver((entries) => {
+          for (const { target, isIntersecting } of entries) {
+            if (isIntersecting) visible.add(target as RainbowScopeElement);
+            else visible.delete(target as RainbowScopeElement);
+          }
+        }));
         el.style.setProperty('--rainbow-hue', String(hueRef.current));
+        observer.observe(el);
         return () => {
-          scopesRef.current.delete(el);
+          observer.unobserve(el);
+          visible.delete(el);
         };
       },
       requestTilt,

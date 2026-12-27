@@ -239,6 +239,15 @@ export function buildSearchText(item: BaseEntry): SearchableText {
   return searchable(parts.join('\n'));
 }
 
+const searchTexts = new WeakMap<BaseEntry, SearchableText>();
+
+/** The same, worked out once per entry, the first time someone searches. */
+export function searchTextOf(item: BaseEntry): SearchableText {
+  let text = searchTexts.get(item);
+  if (!text) searchTexts.set(item, (text = buildSearchText(item)));
+  return text;
+}
+
 /** Every term must match, in any spelling site search knows (search-text.ts). */
 export function matchesSearch(text: SearchableText, terms: QueryTerm[]): boolean {
   return terms.every((term) => matchesTerm(text, term));

@@ -24,10 +24,10 @@ import { queryTerms } from '~/lib/search-text';
 import { newIssueUrl } from '~/lib/site';
 import {
   applyFilters,
-  buildSearchText,
   facetKey,
   matchesSearch,
   searchScore,
+  searchTextOf,
   sortRows,
 } from '~/lib/table-model';
 import {
@@ -287,16 +287,12 @@ export function DataTable({ data, fields, facts, category }: DataTableProps) {
   }, [searchWrite, setSearchLocal, updateParams]);
 
   // ---- Rows ----------------------------------------------------------------
-  const searchTexts = useMemo(
-    () => new Map(data.map((item) => [item.id, buildSearchText(item)])),
-    [data]
-  );
   const terms = useMemo(() => queryTerms(search), [search]);
 
   const searchRows = useMemo(() => {
     if (terms.length === 0) return data;
-    return data.filter((item) => matchesSearch(searchTexts.get(item.id)!, terms));
-  }, [data, searchTexts, terms]);
+    return data.filter((item) => matchesSearch(searchTextOf(item), terms));
+  }, [data, terms]);
 
   const filteredRows = useMemo(
     () => applyFilters(searchRows, columnMap, filters),
@@ -842,7 +838,7 @@ export function DataTable({ data, fields, facts, category }: DataTableProps) {
               <thead style={{ visibility: showStickyHeader ? 'hidden' : 'visible' }}>
                 {renderHeaderRow()}
               </thead>
-              <tbody onClick={handleCellClick}>
+              <tbody onClick={handleCellClick} onFocus={markFocusedRow} onBlur={unmarkFocusedRow}>
                 {sortedData.length === 0 ? (
                   <tr>
                     <td colSpan={visibleColumns.length + 1} className="data-table-empty">
@@ -928,6 +924,18 @@ export function DataTable({ data, fields, facts, category }: DataTableProps) {
   );
 }
 
+// The row whose name has the keyboard's focus is highlighted. An attribute, not
+// `tr:has(:focus-visible)`: with that rule the browser restyled every row each
+// time anything on the page changed, five times over while it loaded.
+function markFocusedRow({ target }: React.FocusEvent) {
+  if (target.matches('.data-table-entry-link:focus-visible')) {
+    target.closest('tr')?.setAttribute('data-focused', '');
+  }
+}
+function unmarkFocusedRow({ target }: React.FocusEvent) {
+  target.closest('tr')?.removeAttribute('data-focused');
+}
+
 // Memoized: sorting only moves rows, and filtering only adds or removes
 // them, so the rows that stay keep their rendered cells.
 const TableRow = memo(function TableRow({
@@ -959,6 +967,7 @@ const TableRow = memo(function TableRow({
   return (
     <tr
       data-row-id={id}
+      data-pictured={thumbCategory && firstImageFile(item) ? '' : undefined}
       className={picked ? 'data-table-row--picked' : undefined}
       onMouseEnter={(e) => onEnter(id, e.currentTarget.getBoundingClientRect().top)}
       onMouseLeave={() => onLeave(id)}

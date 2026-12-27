@@ -130,7 +130,8 @@ export function PixelScrollbar({
 
     window.addEventListener('resize', handleResize, { passive: true });
 
-    // Use ResizeObserver for track element
+    // Its first call, once the page is laid out, does the initial calculation:
+    // measuring here instead would lay the page out early
     const resizeObserver = new ResizeObserver(handleResize);
     if (trackRef.current) {
       resizeObserver.observe(trackRef.current);
@@ -146,9 +147,6 @@ export function PixelScrollbar({
     if (!targetRef) {
       resizeObserver.observe(document.body);
     }
-
-    // Initial calculation
-    updatePixelCount();
 
     return () => {
       window.removeEventListener('resize', handleResize);

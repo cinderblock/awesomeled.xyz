@@ -118,6 +118,22 @@ export default defineConfig({
     sourcemap: true,
     rolldownOptions: {
       output: {
+        // One request for the icons and one for the menus and tooltips, not one
+        // for each icon that two pages share
+        codeSplitting: {
+          groups: [
+            { name: 'icons', test: /node_modules[\\/]lucide-react/ },
+            {
+              name: 'ui',
+              test: /node_modules[\\/](@radix-ui|@floating-ui|aria-hidden|react-remove)/,
+            },
+            {
+              name: 'shared',
+              test: /[\\/]app[\\/](components|context|hooks|lib)[\\/]/,
+              minShareCount: 4,
+            },
+          ],
+        },
         sourcemapPathTransform: (relativeSourcePath, sourcemapPath) => {
           // Make paths relative to the repo root
           const absolutePath = path.resolve(path.dirname(sourcemapPath), relativeSourcePath);
