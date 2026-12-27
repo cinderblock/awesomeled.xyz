@@ -644,12 +644,6 @@ Noticed while reading maker documents for new entries
 - **ENTTEC controller entries** cite `enttec.com/pixel-protocols/...` pages
   that now answer 404 (Wayback has them).
 
-## The CLA check has never passed on a pull request
-
-- **Seen:** its two runs on pull requests both failed. 2026-07-02 (PR #1): "Please add a personal access token as an environment variable for writing signatures"; the repository has no `CLA_TOKEN` secret, which `.github/workflows/cla.yml` passes on. 2026-12-26 (PR #12, Dependabot): `startup_failure` with no message from the API, though actionlint finds nothing wrong with the file. The action, `contributor-assistant/github-action`, is archived.
-- **Reproduce:** open a pull request and look at "CLA Assistant" in the Actions tab.
-- **Why it matters:** an outside contributor can't sign the agreement, and sees a failed check on a first pull request.
-
 ## Commercial systems' exports carry placeholder text for prices
 
 - **Seen (2026-12-26):** in `/commercial-systems.csv` the "Per Pixel" column reads "Examples: ; Tier: pro-kit" or "Tier: full-experience", and the "From" column is empty for every row. The table on the page shows prices in both.

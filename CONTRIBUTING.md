@@ -688,7 +688,7 @@ bun run lint
 
 6. **Push and create a PR**
 
-The first time you open a pull request, a bot asks you to agree to the contributor agreement ([data](CLA-DATABASE.md), [code](CLA-CODE.md)) by posting a comment.
+The first time you open a pull request, a bot asks you to sign the contributor agreement ([data](CLA-DATABASE.md), [code](CLA-CODE.md)) by posting a comment. It lets us publish your change under the project's open licenses and under other licenses, including commercial ones. Signatures are kept in [`.github/cla-signatures.json`](.github/cla-signatures.json); the check itself is [`scripts/cla.ts`](scripts/cla.ts). When you change what an agreement says, change its "Version" line too: everyone is then asked to sign again.
 
 ### Validation
 

@@ -119,8 +119,7 @@ export default function Contribute({ loaderData }: Route.ComponentProps) {
             schema, and names that should link to other entries are resolved.
           </li>
           <li>
-            The first time, a bot asks you to agree to the contributor agreement by posting a
-            comment (
+            The first time, a bot asks you to sign the contributor agreement (
             <a href={repoFileUrl('CLA-DATABASE.md')} {...external}>
               for data
             </a>
@@ -128,7 +127,8 @@ export default function Contribute({ loaderData }: Route.ComponentProps) {
             <a href={repoFileUrl('CLA-CODE.md')} {...external}>
               for code
             </a>
-            ). It keeps the database under one open license.
+            ) by posting a comment. It lets us publish your change under the project’s open licenses
+            and under other licenses, including commercial ones.
           </li>
           <li>A maintainer reads it, and may ask where a number came from.</li>
           <li>Once merged, the site rebuilds itself and the change is live within minutes.</li>

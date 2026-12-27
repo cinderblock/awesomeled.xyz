@@ -39,6 +39,7 @@ export default {
     'playwright-report/**',
     'bun.lock',
     '**/LICENSE',
+    '.github/cla-signatures.json',
     // Working notes that quote sources, sheets, and shops, typos and all
     'plans/**',
     'ISSUES.md',

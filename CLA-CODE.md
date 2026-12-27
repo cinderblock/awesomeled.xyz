@@ -1,6 +1,8 @@
 # Contributor License Agreement (Code)
 
-This agreement applies to contributions to the **code** of this project (everything outside the `database/` directory).
+Version: 2026-12-26
+
+This agreement applies to contributions to the **code** of this project (everything outside the `database/` and `public/database-images/` directories).
 
 By signing this CLA, you agree to the following terms:
 
