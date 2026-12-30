@@ -29,7 +29,7 @@ import type { FilterKind } from '~/lib/table-state';
 import type { BaseEntry } from '~/lib/types';
 import { FieldValue } from './FieldValue';
 
-export interface TableColumn extends Column, ModelColumn {
+export interface TableColumn extends Omit<Column, 'text'>, ModelColumn {
   /** Catalog metadata, when the column maps to a database field */
   field?: FieldMeta;
   section: string;
@@ -155,6 +155,7 @@ function fromCurated(categoryId: string, col: Column, field: FieldMeta | undefin
     if (pseudo) return '';
     if (override) return override(item).join(', ');
     const raw = readField(item, key);
+    if (col.text) return col.text(raw);
     if (labels) return labelled(raw).join(', ');
     return field ? fieldText(field, raw) : plainText(raw);
   };

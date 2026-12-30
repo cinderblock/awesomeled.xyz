@@ -92,6 +92,9 @@ export interface Column {
   // Display labels for enum values (raw value -> label). Filter options,
   // URL filters and copied text use the label too, so they match the cells.
   valueLabels?: Record<string, string>;
+  // What copies and exports say, for a cell that shows something worked out
+  // from its field (the cheapest of a list of prices) and not the field itself.
+  text?: (value: unknown) => string;
 }
 
 // Link configuration for external URLs
@@ -1035,6 +1038,18 @@ export const diffusiveMaterialColumns: Column[] = [
   },
 ];
 
+// Commercial systems' two price columns, worked out from the published examples
+function fromText(examples: unknown): string {
+  const from = fromUSD({ examples });
+  if (from == null) return 'Quote only';
+  return `$${from.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+}
+
+function perPixelText(pricing: unknown): string {
+  const per = perPixelUSD(pricing);
+  return per == null ? '' : `$${per.toLocaleString('en-US', { maximumSignificantDigits: 3 })}`;
+}
+
 export const commercialSystemColumns: Column[] = [
   {
     key: 'links',
@@ -1094,15 +1109,12 @@ export const commercialSystemColumns: Column[] = [
     key: 'pricing.examples',
     label: 'From',
     filterable: false,
-    render: (v) => {
-      const from = fromUSD({ examples: v });
-      if (from == null) return <span className="data-table-null">Quote only</span>;
-      return (
-        <span className="tabular-nums">
-          ${from.toLocaleString('en-US', { maximumFractionDigits: 0 })}
-        </span>
-      );
-    },
+    render: (v) => (
+      <span className={fromUSD({ examples: v }) == null ? 'data-table-null' : 'tabular-nums'}>
+        {fromText(v)}
+      </span>
+    ),
+    text: fromText,
     sortValue: (v) => fromUSD({ examples: v }),
     className: 'data-table-cell--right',
     headerTip: `The cheapest published price point (a kit, string or lamp), in USD (rates as of ${RATES_AS_OF}). Quote only: no public price.`,
@@ -1113,14 +1125,11 @@ export const commercialSystemColumns: Column[] = [
     filterable: false,
     // Cheapest published price point ÷ the pixels it buys, in USD
     render: (v) => {
-      const per = perPixelUSD(v);
-      if (per == null) return <span className="data-table-null">-</span>;
-      return (
-        <span className="tabular-nums">
-          ${per.toLocaleString('en-US', { maximumSignificantDigits: 3 })}
-        </span>
-      );
+      const per = perPixelText(v);
+      if (!per) return <span className="data-table-null">-</span>;
+      return <span className="tabular-nums">{per}</span>;
     },
+    text: perPixelText,
     sortValue: (v) => perPixelUSD(v),
     className: 'data-table-cell--right',
     headerTip: `Cheapest published price point divided by the pixels it buys, in USD (rates as of ${RATES_AS_OF})`,

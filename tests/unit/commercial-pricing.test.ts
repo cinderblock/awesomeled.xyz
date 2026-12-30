@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
+import { buildTableColumns } from '../../app/components/data/table-columns';
 import { fromUSD, perPixelUSD, USD_PER } from '../../app/lib/currency';
 import { TIERS, TIER_LABELS, tierRank } from '../../app/lib/tiers';
+import type { BaseEntry } from '../../app/lib/types';
 
 describe('fromUSD', () => {
   test('the cheapest price point, whatever it buys', () => {
@@ -25,6 +27,28 @@ describe('fromUSD', () => {
     expect(fromUSD({ tier: 'full-experience' })).toBeNull();
     expect(fromUSD({ examples: [{ price: 'contact' }] })).toBeNull();
     expect(fromUSD(null)).toBeNull();
+  });
+});
+
+describe('copies and exports', () => {
+  const columns = buildTableColumns('commercial-systems', []);
+  const text = (label: string, pricing: object) =>
+    columns
+      .find((c) => c.label === label)!
+      .text({ id: 'x', name: 'X', pricing } as unknown as BaseEntry);
+
+  test('carry the prices the table shows', () => {
+    const pricing = {
+      tier: 'pro-kit',
+      examples: [{ item: '50-dot string', pixels: 50, price: 1055 }],
+    };
+    expect(text('From', pricing)).toBe('$1,055');
+    expect(text('Per Pixel', pricing)).toBe('$21.1');
+  });
+
+  test('a system without a public price says so, and has no price per pixel', () => {
+    expect(text('From', { tier: 'pro-kit' })).toBe('Quote only');
+    expect(text('Per Pixel', { tier: 'pro-kit' })).toBe('');
   });
 });
 
