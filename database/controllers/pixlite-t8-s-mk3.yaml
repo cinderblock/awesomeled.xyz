@@ -19,7 +19,8 @@ inputs:
 outputs:
   count: 32
   connector:
-    ref: mtsb-combicon
+    ref: rj45
+    notes: 8 ports, to PixLite receivers
   clocked: selectable
   driver:
     buffered: true
@@ -128,8 +129,7 @@ outputs:
     - WS2818B
     - WS2851
 power:
-  voltage:
-    max: 24
+  connector: Mains socket (100-240 V AC), for the transmitter's own electronics only
 data:
   storage:
     - type: microSD
@@ -180,5 +180,13 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols
     retrieved: '2026-11-18'
     notes: "Every row of Advatek's glossary table is ticked in the 'PixLite Mk3' column (97 rows)"
+  outputs.connector:
+    url: https://www.advateklighting.com/products/t8-s-mk3
+    retrieved: '2026-12-30'
+    notes: "'Data output x8 x RJ45'"
+  power.connector:
+    url: https://www.advateklighting.com/products/t8-s-mk3
+    retrieved: '2026-12-30'
+    notes: "'Input power 100V-240V AC', 'AC Fuse 1A M205'"
 technical_notes:
   - Standalone playback via Advatek's SHOWTime
