@@ -72,7 +72,7 @@ physical:
   packages:
     - '5050'
     - '3535'
-    - '2040'
+    - '4020'
   pin_count: 4
 price:
   - qty: 5
@@ -154,6 +154,10 @@ sources:
     url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
     retrieved: '2026-11-28'
     notes: "Rev B/1 p6: 'Static power consumption IDD' 0.6 mA (typical), VDD=4.5V, outputs off"
+  physical.packages:
+    url: https://atta.szlcsc.com/upload/public/pdf/source/20230330/F1A167741926C16B6569128F16D7FD80.pdf
+    retrieved: '2026-12-30'
+    notes: "Opsco SK6812SIDE-A-S specification (A/1, 2021-01-09), the side-emitting part: '4.0x2.0x1.6毫米 0.2W 智能外控表面贴装SMD型侧面发光LED'"
 variants:
   - name: SKC6812RV
     differences: "Opsco's 2020 revision of the 5050 RGB SK6812 (5.0x4.8x1.6mm): 4kHz PWM, 0.25mA quiescent current, reset 200µs"
