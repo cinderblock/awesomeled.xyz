@@ -1,0 +1,64 @@
+name: COMBICON MC 1,5 (3.5 mm)
+creator:
+  name: Phoenix Contact
+  url: https://www.phoenixcontact.com/
+notes:
+  'Small pluggable screw terminal: the header is soldered to the board, and the wires go in a plug
+  that pulls off. The usual pixel output on show controllers such as the Falcon F16V3 and Kulp boards,
+  with 3 or 4 pins. Many makers sell compatible plugs. The 3.81 mm size looks the same but does not
+  fit.'
+aliases:
+  - MC 1,5/..-ST-3,5
+datasheet:
+  url: https://www.farnell.com/datasheets/3630631.pdf
+  language: en
+images:
+  - file: mc-1-5-3-5mm.webp
+    source: https://www.farnell.com/datasheets/3630631.pdf
+    credit: Phoenix Contact
+mechanical:
+  outline: Rectangular
+  contact_type: Pins
+  pitch: 3.5mm
+  rows: 1
+  gendered: true
+  locking: Friction
+  wire_to_wire: false
+ratings:
+  max_current: 8A
+  max_voltage: 160V
+  ip_rating: false
+related:
+  - type: related
+    ref: connectors/mc-1-5-3-81mm
+    notes: The 3.81 mm size, which does not fit this one
+  - type: related
+    ref: connectors/mtsb-combicon
+    notes: The bigger 5.08 mm size, for power inputs
+sources:
+  mechanical.pitch:
+    url: https://www.farnell.com/datasheets/3630631.pdf
+    retrieved: '2026-12-30'
+    notes: "MC 1,5/ 3-ST-3,5 (1840379): 'pitch: 3.5 mm'; 'Number of rows: 1'"
+  mechanical.locking:
+    url: https://www.farnell.com/datasheets/3630631.pdf
+    retrieved: '2026-12-30'
+    notes: "'Locking: without': only friction holds the plug"
+  ratings:
+    url: https://www.farnell.com/datasheets/3630631.pdf
+    retrieved: '2026-12-30'
+    notes: "'nominal current: 8 A'; 'Nom. voltage' 160 V"
+  termination:
+    url: https://www.farnell.com/datasheets/3630631.pdf
+    retrieved: '2026-12-30'
+    notes: "'Screw connection with tension sleeve'; 'Conductor cross section AWG / kcmil' 28 ...
+      16"
+  notes:
+    url: https://computergeek1507.github.io/PB_16/BBB_16_SMD
+    retrieved: '2026-12-30'
+    notes: "'Most other controllers (Falcon, Kulps) use 3.50mm Phoenix Connectors and the plugs are
+      not compatible.'"
+termination:
+  screw_terminal: true
+  smallest_gauge: 28
+  largest_gauge: 16

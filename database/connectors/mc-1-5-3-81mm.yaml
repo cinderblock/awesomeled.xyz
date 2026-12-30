@@ -1,0 +1,81 @@
+name: COMBICON MC 1,5 (3.81 mm)
+creator:
+  name: Phoenix Contact
+  url: https://www.phoenixcontact.com/
+notes:
+  'Small pluggable screw terminal: the header is soldered to the board, and the wires go in a plug
+  that pulls off. Some pixel controllers use it for their outputs, such as the Light-O-Rama Aurora Core.
+  Many makers sell compatible plugs. The 3.5 mm size, more common on show controllers, looks the same
+  but does not fit.'
+aliases:
+  - MC 1,5/..-ST-3,81
+datasheet:
+  url: https://www.farnell.com/datasheets/3959496.pdf
+  language: en
+images:
+  - file: mc-1-5-3-81mm.webp
+    source: https://www.lcsc.com/product-detail/C480511.html
+    credit: LCSC
+links:
+  product: https://www.phoenixcontact.com/us/products/1803581
+mechanical:
+  outline: Rectangular
+  contact_type: Pins
+  pitch: 3.81mm
+  rows: 1
+  gendered: true
+  locking: Friction
+  wire_to_wire: false
+price:
+  - qty: 1
+    price: 1.3236
+    sku: '1803581'
+  - qty: 10
+    price: 1.1142
+    sku: '1803581'
+  - qty: 250
+    price: 0.8159
+    sku: '1803581'
+price_source:
+  vendor: LCSC
+  url: https://www.lcsc.com/product-detail/C480511.html
+  part: C480511
+  retrieved: '2026-12-30'
+  notes: One Phoenix Contact 3-pin plug; the board header is sold separately
+ratings:
+  max_current: 8A
+  max_voltage: 160V
+  ip_rating: false
+related:
+  - type: related
+    ref: connectors/mc-1-5-3-5mm
+    notes: The 3.5 mm size, which does not fit this one
+  - type: related
+    ref: connectors/mtsb-combicon
+    notes: The bigger 5.08 mm size, for power inputs
+sources:
+  mechanical.pitch:
+    url: https://www.farnell.com/datasheets/3959496.pdf
+    retrieved: '2026-12-30'
+    notes: "MC 1,5/ 3-ST-3,81 (1803581): 'Pitch' 3.81 mm; 'Number of rows' 1"
+  mechanical.locking:
+    url: https://www.farnell.com/datasheets/3959496.pdf
+    retrieved: '2026-12-30'
+    notes: "'Locking type' without: only friction holds the plug"
+  ratings:
+    url: https://www.farnell.com/datasheets/3959496.pdf
+    retrieved: '2026-12-30'
+    notes: "'Nominal current' 8 A; 'Nominal voltage' 160 V"
+  termination:
+    url: https://www.farnell.com/datasheets/3959496.pdf
+    retrieved: '2026-12-30'
+    notes: "'Screw connection with tension sleeve'; 'Conductor cross section AWG' 28 ... 16"
+  notes:
+    url: https://computergeek1507.github.io/PB_16/BBB_16_SMD
+    retrieved: '2026-12-30'
+    notes: "'Most other controllers (Falcon, Kulps) use 3.50mm Phoenix Connectors and the plugs are
+      not compatible.'"
+termination:
+  screw_terminal: true
+  smallest_gauge: 28
+  largest_gauge: 16

@@ -1,0 +1,97 @@
+name: IN-PI554FCH
+status: active
+creator:
+  name: Inolux
+  url: https://www.inolux-corp.com
+notes:
+  5050 RGB LED with its driver chip inside, sold by SparkFun and the large electronics distributors.
+  Takes the same data as a WS2812B, with the timing the SK6812 uses. Reversed power does not damage
+  the chip.
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 1.2kHz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order; reset is a low of 80µs or more
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+  version: '2.2'
+  language: en
+  date: '2016-10-31'
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: The sheet gives 5.2 V as typical
+  gpio:
+    min: 3.4V
+    min_notes: at a 5 V supply
+  channel_current: 12mA
+  quiescent_current: 1mA
+images:
+  - file: in-pi554fch.webp
+    source: https://www.sparkfun.com/smd-addressable-rgb-led-in-pi554fch-5050-cut-tape.html
+    credit: SparkFun
+physical:
+  packages:
+    - '5050'
+  pin_count: 4
+price: 0.75
+price_source:
+  vendor: SparkFun
+  url: https://www.sparkfun.com/smd-addressable-rgb-led-in-pi554fch-5050-cut-tape.html
+  part: COM-26982
+  retrieved: '2026-12-30'
+related:
+  - type: related
+    ref: pixels/sk6812
+    notes: Same timing, color order, and current
+sources:
+  status:
+    url: https://www.sparkfun.com/smd-addressable-rgb-led-in-pi554fch-5050-cut-tape.html
+    retrieved: '2026-12-30'
+    notes: In stock on this date
+  color.pwm_frequency:
+    url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+    retrieved: '2026-12-30'
+    notes: "p7: 'The frequency of PWM' 1.2 kHz typical"
+  color.order:
+    url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+    retrieved: '2026-12-30'
+    notes: "p12: 'The data is sent in the sequence of GRB, and the MSB is sent first.'"
+  data.protocol:
+    url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+    retrieved: '2026-12-30'
+    notes:
+      'p11: 0 code 0.3 µs high and 0.9 µs low, 1 code 0.6 µs high and 0.6 µs low, each ±0.15 µs;
+      reset 80 µs'
+  electrical.supply_voltage:
+    url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+    retrieved: '2026-12-30'
+    notes: "p7: 'Supply voltage' 5.2 V typical"
+  electrical.gpio.min:
+    url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+    retrieved: '2026-12-30'
+    notes: "p7: 'High level input voltage' 3.4 V, VDD=5.0V"
+  electrical.channel_current:
+    url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+    retrieved: '2026-12-30'
+    notes: "p7: 'Working current' 12 mA for red, green, and blue"
+  electrical.quiescent_current:
+    url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+    retrieved: '2026-12-30'
+    notes: "p7: 'Static power consumption' 1 mA typical"
+  physical.pin_count:
+    url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+    retrieved: '2026-12-30'
+    notes: 'p9: pins VSS, DIN, VDD, DO'
+  notes:
+    url: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Built-in power supply reverse connect protection module, reversed power input will
+      not damage the IC.'"
