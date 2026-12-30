@@ -17,7 +17,7 @@ inputs:
   standalone: false
 outputs:
   count: 8
-  connector: Solder/3 pin servo
+  connector: Solder pads; screw terminals and pin headers included
   driver:
     buffered: true
   clocked: selectable # supports WS2812 (async) and APA102 (clocked)
@@ -98,3 +98,7 @@ sources:
     url: https://electromage.com/docs/output-expander
     retrieved: '2026-11-18'
     notes: The board can deliver up to 3 A total.
+  outputs.connector:
+    url: https://electromage.com/docs/output-expander
+    retrieved: '2026-12-30'
+    notes: '''In this kit you get the driver board, 5mm screw terminals, and 0.1" pin headers. It''s sold as a kit, and some easy soldering is involved to attach the optional screw terminals and headers'''
