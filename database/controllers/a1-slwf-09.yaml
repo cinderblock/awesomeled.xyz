@@ -1,0 +1,160 @@
+name: A1-SLWF-09
+status: active
+release_year: 2025
+creator:
+  name: SMLIGHT
+  url: https://smlight.tech
+  page: https://smlight.tech/products/slwf-09
+vendors:
+  - name: Domadoo
+    url: https://www.domadoo.fr
+    page: https://www.domadoo.fr/en/search?s=SLWF-09
+notes: A 2-output ESP32 WLED controller that grows by plug-in modules. Wired Ethernet, power over Ethernet, and a microphone are separate parts that click onto the board. A USB-C charger, a DC plug, or wires can power it.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Bluetooth: true
+    Ethernet: true # optional LAN8720 module
+    PoE: 802.3af, optional module
+    USB: USB-C # firmware flashing, and USB-PD power input
+    Microphone: true # optional ICS-43434 module
+    buttons: 2
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 2 # more over GPIO
+  connector: Fast-connect wire terminal
+  driver:
+    buffered: true # 3.3 V to 5 V level shifting
+  clocked: selectable
+  protocols:
+    - WS2812B
+    - SK6812
+    - APA102
+power:
+  connector: Fast-connect wire terminal, DC barrel jack or USB-C (USB-PD, 5 V or 12 V)
+  voltage:
+    min: 5
+    max: 12
+  current:
+    max: 20 # through the wire terminals; 5 A from USB-C, 3 A from the DC plug
+aliases:
+  - SLWF-09
+case:
+  color: White
+  dimensions: 57x30x23mm
+core:
+  IC: ESP32-D0WD-V3
+  family: ESP32
+  clock: 240000000
+  flash: 16777216
+features:
+  - Plug-in modules for Ethernet, power over Ethernet, and a microphone
+  - Electronic relay for the strip power, with a terminal that goes around it
+images:
+  - file: a1-slwf-09.webp
+    source: https://smlight.tech/products/slwf-09
+    credit: SMLIGHT
+price:
+  amount: 20.99
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Domadoo
+  part: A1-SLWF-09U
+  url: https://www.domadoo.fr/en/search?s=SLWF-09
+  notes: Base controller, no modules. The LAN8720 Ethernet module was €8.99
+related:
+  - type: related
+    ref: controllers/a1-slwf-03
+    notes: The same maker's controller with a built-in microphone, up to 24 V
+software:
+  firmware:
+    - WLED
+    - ESPHome
+sources:
+  status:
+    url: https://smlight.tech/products/slwf-09
+    retrieved: '2026-12-30'
+    notes: "In the maker's current range; in stock at Domadoo on 2026-12-30"
+  release_year:
+    url: https://github.com/wled/WLED-Docs/commit/8806a7d7
+    retrieved: '2026-12-30'
+    notes: "Added to WLED's list of controllers on 2025-10-02. The product photos on the maker's site are from August 2025"
+  inputs.physical:
+    - url: https://smlight.tech/support/manuals/books/slwf-09/page/hardware-overview
+      retrieved: '2026-12-30'
+      notes: 'USB-C with UART auto-flash, two buttons, and the optional Ethernet (LAN8720), PoE (IEEE 802.3af), and microphone modules'
+    - url: https://smlight.tech/products/slwf-09
+      retrieved: '2026-12-30'
+      notes: "'Wi-Fi 2.4 GHz 802.11 b/g/n · Bluetooth / BLE'"
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: 'WLED receives E1.31 (sACN) and Art-Net'
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: 'WLED also takes TPM2.net over UDP'
+  outputs.count:
+    url: https://smlight.tech/products/slwf-09
+    retrieved: '2026-12-30'
+    notes: "'2 by default · up to 6 via GPIO'. The manual's specification table says up to 4"
+  outputs.connector:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/wiring-and-installation
+    retrieved: '2026-12-30'
+    notes: "'Wire fast-connect terminal'"
+  outputs.driver.buffered:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/technical-specifications
+    retrieved: '2026-12-30'
+    notes: "'Data Level Shifting: On-board 3.3V → 5V'"
+  outputs.clocked:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/technical-specifications
+    retrieved: '2026-12-30'
+    notes: "'3-wire or 4-wire addressable LEDs'"
+  outputs.protocols:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/technical-specifications
+    retrieved: '2026-12-30'
+    notes: "'WS2812B, SK6812, APA102, and other 3-wire or 4-wire addressable LEDs'"
+  power.connector:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/wiring-and-installation
+    retrieved: '2026-12-30'
+  power.voltage:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/technical-specifications
+    retrieved: '2026-12-30'
+    notes: "'Max LED Voltage: 12V'; DC plug and wire terminal 5V-12V"
+  power.current.max:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/technical-specifications
+    retrieved: '2026-12-30'
+    notes: "'With an external PSU (current passes through the controller terminals) - up to 20A'; USB-C up to 5 A, DC plug up to 3 A, PoE up to 800 mA"
+  case.dimensions:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/technical-specifications
+    retrieved: '2026-12-30'
+  core:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/technical-specifications
+    retrieved: '2026-12-30'
+    notes: "'ESP32-D0WD-V3, dual-core 240 MHz', 16 MB flash"
+  features:
+    url: https://smlight.tech/support/manuals/books/slwf-09/page/wiring-and-installation
+    retrieved: '2026-12-30'
+    notes: '''DC "+" goes to LED strips through the onboard MOSFET (relay) switch or to VCC directly bypassing MOSFET (relay)'''
+  software.firmware:
+    url: https://smlight.tech/products/slwf-09
+    retrieved: '2026-12-30'
+    notes: "'WLED (pre-flashed) · ESPHome · Bluetooth proxy'"
+  wled_compatible:
+    url: https://github.com/wled/WLED-Docs/blob/main/docs/basics/compatible-controllers.md
+    retrieved: '2026-12-30'
+    notes: "Section 'Controllers with WLED pre-installed'"
+technical_notes:
+  - The product page gives 5 V to 24 V for the DC plug, but the manual gives 5 V to 12 V for every input and 12 V as the highest strip voltage. We record the manual's value.
+  - On power over Ethernet it has 5 V and 800 mA for the strip, so only a short 5 V strip works.
+  - Operating temperature -10 to 60 °C
+wled_compatible: true
