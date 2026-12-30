@@ -13,7 +13,7 @@ datasheet:
     source: https://datasheets.kyocera-avx.com/StandardCardEdge_00-9159.pdf
 images:
   - file: '9159.webp'
-    source: https://www.kyocera-avx.com/products/connectors/board-to-board/standard-card-edge-00-9159/
+    source: https://www.kyocera-avx.com/product/9159-000-series/
     credit: KYOCERA AVX
 links:
   product: https://www.kyocera-avx.com/product/9159-000-series/
@@ -57,7 +57,7 @@ sources:
     retrieved: '2026-11-18'
     notes: Datasheet title; ordering code prefix is '00 9159 00X'
   creator:
-    url: https://www.kyocera-avx.com/products/connectors/board-to-board/standard-card-edge-00-9159/
+    url: https://www.kyocera-avx.com/product/9159-000-series/
     retrieved: '2026-11-18'
     notes: ©2026 KYOCERA AVX Components Corporation. All Rights Reserved
   mechanical.pitch:

@@ -85,7 +85,7 @@ sources:
     - url: https://www.enttec.com/?s=pixelator&post_type=product
       retrieved: '2026-11-18'
       notes: gone from ENTTEC's catalog; product search lists only Pixelator Mini and Mini Mk2
-    - url: https://www.enttec.com/sku/70060
+    - url: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
       retrieved: '2026-11-18'
       notes: the 70060 SKU link now redirects to the Pixelator Mini page; ENTTEC's comparison lists only DIN PIXIE, OCTO and Pixelator Mini models
   outputs.protocols:

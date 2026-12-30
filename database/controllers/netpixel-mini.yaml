@@ -42,11 +42,11 @@ software:
     - Jinx
 sources:
   outputs.protocols:
-    url: https://smartshow.lighting/support-page/netpixel-mini/
+    url: https://smartshow.lighting/wp-content/uploads/2023/10/NetPixel-Mini.pdf
     retrieved: '2026-11-18'
     notes: NetPixel-Mini User Guide (PDF served at this URL, linked from https://smartshow.lighting/archive/ 'Archived User Guides'), page 2.
   software.works_with:
-    url: https://smartshow.lighting/support-page/netpixel-mini/
+    url: https://smartshow.lighting/wp-content/uploads/2023/10/NetPixel-Mini.pdf
     retrieved: '2026-11-18'
     notes: "'Software Compatibility' and the 'Lets Animate !' Jinx walkthrough."
   status:

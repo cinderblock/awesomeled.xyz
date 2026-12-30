@@ -68,7 +68,7 @@ sources:
       retrieved: '2026-11-18'
       notes: Genius User Manual (linked as 'Genius User Manual' on the product page), sections 'What Genius is Not' and 'Genius Long Range Controller (7) Micro SD card slot'.
   outputs.protocols:
-    url: https://experiencelights.com/long-range-genius-pixel-controller/
+    url: https://store.experiencelights.com/long-range-genius-pixel-controller/
     retrieved: '2026-11-18'
     notes: Description > Features. Maker names only the WS281X family
   inputs.physical:
@@ -76,11 +76,11 @@ sources:
     retrieved: '2026-11-18'
     notes: 'Genius manual: powered from a 5 V DC supply, not PoE'
   outputs.auxiliary.DMX512:
-    url: https://experiencelights.com/long-range-genius-pixel-controller/
+    url: https://store.experiencelights.com/long-range-genius-pixel-controller/
     retrieved: '2026-11-18'
     notes: "'2 x RJ45 ports for DMX output'"
   outputs.pixels:
-    url: https://experiencelights.com/long-range-genius-pixel-controller/
+    url: https://store.experiencelights.com/long-range-genius-pixel-controller/
     retrieved: '2026-11-18'
     notes: "'No banks or groups'; ~20,000 pixels via DDP"
   power.voltage:

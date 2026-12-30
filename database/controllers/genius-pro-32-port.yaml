@@ -3,7 +3,7 @@ status: active
 release_year: 2023
 creator:
   name: Experience Lights
-  url: https://experiencelights.com
+  url: https://store.experiencelights.com/
   page: https://store.experiencelights.com/genius-pro-32-port-controller/
 notes: On-board PSU mounting, per-port current monitoring and fault finding; the 2024 edition has per-port eFuses, which the 2025 edition replaces with Power Banks (on/off power for groups of outputs)
 inputs:
@@ -88,15 +88,15 @@ sources:
       retrieved: '2026-11-18'
       notes: "Genius User Manual, 'What Genius is Not' and '32 Output Genius PRO Controller (11) Micro SD card slot'. Product page: 'SD card slot for standalone operation or to operate as FPP remote.'"
   outputs.protocols:
-    url: https://experiencelights.com/genius-pro-32-port-controller/
+    url: https://store.experiencelights.com/genius-pro-32-port-controller/
     retrieved: '2026-11-18'
     notes: Description > Features. No longer list in the maker's docs; xLights' experience.xcontroller lists ws2811 only.
   outputs.connector:
-    url: https://experiencelights.com/genius-pro-32-port-controller/
+    url: https://store.experiencelights.com/genius-pro-32-port-controller/
     retrieved: '2026-11-18'
     notes: "'32 x 3-pin, extra large, color coded Clever Lock' connectors"
   inputs.standalone:
-    - url: https://experiencelights.com/genius-pro-32-port-controller/
+    - url: https://store.experiencelights.com/genius-pro-32-port-controller/
       retrieved: '2026-11-18'
       notes: "'SD card slot for standalone operation or to operate as FPP remote'"
     - url: https://store.experiencelights.com/genius-pro-32-port-controller/
@@ -117,7 +117,7 @@ sources:
       retrieved: '2026-11-18'
       notes: '"SD card slot for standalone operation or to operate as FPP remote"'
   outputs.pixels:
-    - url: https://experiencelights.com/genius-pro-32-port-controller/
+    - url: https://store.experiencelights.com/genius-pro-32-port-controller/
       retrieved: '2026-11-18'
       notes: "'No banks or groups. Pixels can be distributed however you'd like on any output'"
     - url: https://store.experiencelights.com/genius-pro-32-port-controller/

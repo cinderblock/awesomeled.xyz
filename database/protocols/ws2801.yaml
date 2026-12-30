@@ -1,4 +1,9 @@
 name: WS2801
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf
+    archive: https://web.archive.org/web/20260316144716/https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
 frame:
   pixel_bits: 24
   channels: 3

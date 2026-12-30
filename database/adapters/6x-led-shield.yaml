@@ -34,19 +34,19 @@ related:
     ref: microboards/wemos-d1-mini
     notes: Shield for the Wemos D1 Mini
     source:
-      url: https://www.tindie.com/products/16255/
+      url: https://www.tindie.com/products/jasoncoon/6-output-wemos-d1-mini-wi-fi-led-controller/
       retrieved: '2026-11-18'
   - type: host
     ref: microboards/wemos-d1-mini-pro
     notes: Also fits the D1 Mini Pro
     source:
-      url: https://www.tindie.com/products/16255/
+      url: https://www.tindie.com/products/jasoncoon/6-output-wemos-d1-mini-wi-fi-led-controller/
       retrieved: '2026-11-18'
   - type: uses
     ref: level-converters/sn74hct245
     notes: 74HCT245 level shifter
     source:
-      url: https://www.tindie.com/products/16255/
+      url: https://www.tindie.com/products/jasoncoon/6-output-wemos-d1-mini-wi-fi-led-controller/
       retrieved: '2026-11-18'
       notes: "'The shield includes a 74HCT245 level shifter'"
 software:
@@ -67,5 +67,5 @@ sources:
     url: https://www.evilgeniuslabs.org/hex-wemos-d1-mini-wifi-led-controller
     retrieved: '2026-11-18'
   parent:
-    url: https://www.tindie.com/products/16255/
+    url: https://www.tindie.com/products/jasoncoon/6-output-wemos-d1-mini-wi-fi-led-controller/
     retrieved: '2026-11-18'

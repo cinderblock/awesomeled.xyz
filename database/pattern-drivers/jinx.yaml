@@ -96,7 +96,7 @@ sources:
     - url: https://live-leds.de/important-invalid-certificates-for-jinx-v2-2-and-v2-3/
       retrieved: '2026-11-18'
   kind:
-    url: https://live-leds.de/?p=20
+    url: https://live-leds.de/features/
     retrieved: '2026-11-22'
     notes: '"22 effect generators"; "touchscreen friendly show mode for playing scenes and chases"; remote control via DMX, Art-Net, sACN'
 technical_notes:

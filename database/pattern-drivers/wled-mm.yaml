@@ -43,7 +43,7 @@ related:
     ref: pattern-drivers/wled
     notes: Fork of WLED, based on version 0.14
     source:
-      url: https://github.com/MoonModules/WLED-MM/blob/mdev/README.md
+      url: https://github.com/MoonModules/WLED-MM/blob/mdev/readme.md
       retrieved: '2026-12-30'
       notes: "'MoonModules/WLED is a fork of wled/WLED which contains latest merge of v0.14 of WLED with additional features'"
   - type: related

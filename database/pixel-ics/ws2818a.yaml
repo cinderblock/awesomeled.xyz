@@ -28,6 +28,10 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
 dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
+    archive: https://web.archive.org/web/20250808102517/https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
   - url: http://www.world-semi.com/technology/details-105-4.html
     archive: https://web.archive.org/web/20171214195803/http://www.world-semi.com:80/technology/details-105-4.html
     checked: '2026-11-18'

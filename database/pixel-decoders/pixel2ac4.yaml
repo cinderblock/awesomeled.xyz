@@ -12,6 +12,11 @@ outputs:
   count: 4
   types:
     - pwm
+dead_links:
+  - url: https://store.experiencelights.com/pixel2ac3-ready-to-run/
+    archive: https://web.archive.org/web/20260515195909/https://store.experiencelights.com/pixel2ac3-ready-to-run/
+    checked: '2026-12-30'
+    notes: Now leads to the Pixel2AC4
 diy_or_ots: OTS
 images:
   - file: pixel2ac4.webp

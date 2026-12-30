@@ -26,6 +26,6 @@ price_source:
   vendor: Wasatch Pixels (Tindie)
 sources:
   inputs.protocols:
-    url: https://www.tindie.com/products/k7bbr/led-controller-multiplexer/
+    url: https://www.tindie.com/products/k7bbr/wasatch-pixels-led-controller-multiplexer/
     retrieved: '2026-11-18'
     notes: Tindie listing 'Wasatch Pixels LED Controller Multiplexer'; it passes data through rather than decoding it

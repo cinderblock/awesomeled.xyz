@@ -37,6 +37,11 @@ datasheet:
         sha256: 581c6631b3a9fbce704760b5d69bde7e0684902c99fda61c3ac597ad86de9c6c
         retrieved: '2026-12-26'
         source: https://cdn-shop.adafruit.com/datasheets/WS2801.pdf
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf
+    archive: https://web.archive.org/web/20260316144716/https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
 electrical:
   output_voltage: 5.5V
   output_voltage_notes: 6 V absolute maximum

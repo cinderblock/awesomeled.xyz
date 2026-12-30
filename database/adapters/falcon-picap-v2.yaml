@@ -19,6 +19,10 @@ power:
   voltage:
     min: 5
     max: 13
+dead_links:
+  - url: https://pixelcontroller.com/store/pixel-controllers/47-falcon-picap.html
+    archive: https://web.archive.org/web/20240911200037/https://pixelcontroller.com/store/pixel-controllers/47-falcon-picap.html
+    checked: '2026-12-30'
 diy_or_ots: OTS
 images:
   - file: falcon-picap-v2.webp

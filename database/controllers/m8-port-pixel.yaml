@@ -7,7 +7,7 @@ creator:
   page: https://www.microcyb.com/index.html#!/M8-PI-Raspberry-Pi-8-Port-Pixel-controller/p/471859299/category=0
 vendors:
   - name: EspartStick
-    page: https://espartstick.ecwid.com/M8-PI-Raspberry-Pi-8-Port-Pixel-controller-p471859299
+    page: https://espartstick.company.site/M8-PI-Raspberry-Pi-8-Port-Pixel-controller-p471859299
 notes: Raspberry Pi 3B+ or above HAT running FPP (Falcon Player) 6 or later, which needs an FPP license key (sold separately). Also works on a Pi Zero / Zero 2 with fewer pixels. A built-in buck converter powers the Pi from the 12 V pixel supply; OLED with joystick navigation. Sold as M8-PI; listed as "M8 Port Pixel" in the original spreadsheet.
 inputs:
   physical:

@@ -12,6 +12,10 @@ capabilities:
   designer: true
   visualizer: 2D
   programmatic: Input
+dead_links:
+  - url: https://www.bekonix.com/downloads-platform
+    archive: https://web.archive.org/web/20250619114008/https://www.bekonix.com/downloads-platform
+    checked: '2026-12-30'
 images:
   - file: bekonix.webp
     source: https://www.bekonix.com/downloads-platform
@@ -37,7 +41,7 @@ sources:
     retrieved: '2026-11-18'
     notes: 'Bekonix Designer listed free in the Microsoft Store by Bekonix, Inc. (last updated 2026-04-02); bekonix.com now pitches the platform to enterprises, no public downloads or plans'
   creator:
-    url: https://apps.apple.com/us/app/id1513072328
+    url: https://apps.apple.com/us/app/bekonix-mobile/id1513072328
     retrieved: '2026-11-18'
     notes: Bekonix, Inc.
   kind:

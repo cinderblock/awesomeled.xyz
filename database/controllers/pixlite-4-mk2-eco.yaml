@@ -92,7 +92,7 @@ related:
     notes: Cost-reduced Eco version
 sources:
   status:
-    url: https://www.advateklighting.com/products/shop/pixlite-4-mk2
+    url: https://www.advateklighting.com/products/pixlite-4
     retrieved: '2026-11-18'
     notes: "no ECO listing anywhere on Advatek's site; the base PixLite 4 Mk2 itself is flagged discontinued"
   outputs.protocols:

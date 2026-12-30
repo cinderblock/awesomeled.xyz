@@ -8,7 +8,7 @@ creator:
 vendors:
   - name: LED-Trading (gledopto.eu)
     url: https://www.gledopto.eu
-    page: https://www.gledopto.eu/gledopto-gl-c-618wl-wled-controller-en
+    page: https://www.gledopto.eu/shop/wled-controller-elite-4d-exmu-4-channel-ethernet-gl-c-618wl-301
 notes: GLEDOPTO GL-C-618WL, a 4-output ESP32 WLED controller with Wi-Fi and Ethernet, a built-in microphone and a relay that cuts strip power when the lights are off. 4-output sibling of the Elite 2D-EXMU (GL-C-616WL).
 inputs:
   physical:
@@ -74,7 +74,7 @@ price:
 price_source:
   retrieved: '2026-11-18'
   vendor: LED-Trading (gledopto.eu)
-  url: https://www.gledopto.eu/gledopto-gl-c-618wl-wled-controller-en
+  url: https://www.gledopto.eu/shop/wled-controller-elite-4d-exmu-4-channel-ethernet-gl-c-618wl-301
   notes: incl. 19% VAT
 software:
   firmware:
@@ -92,7 +92,7 @@ sources:
     retrieved: '2026-11-18'
     notes: Wiring Terminal Instructions, up to four digital LED strips
   outputs.current.max:
-    url: https://www.gledopto.eu/mediafiles/anleitungen/7020-gl-c-618wl-de.pdf
+    url: https://www.gledopto.eu/anleitung/7020/415
     retrieved: '2026-11-18'
     notes: Produktparameter, 10 A max per channel, 15 A max total
   outputs.clocked:

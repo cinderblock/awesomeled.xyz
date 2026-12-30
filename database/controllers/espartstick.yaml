@@ -7,7 +7,7 @@ creator:
   page: https://www.microcyb.com/index.html#!/WLED-5v-12V-SD-Card-WiFi-EspArtStick-pixel-controller/p/170368862/category=0
 vendors:
   - name: EspartStick
-    page: https://espartstick.ecwid.com/WLED-5v-12V-SD-Card-WiFi-EspArtStick-pixel-controller-p170368862
+    page: https://espartstick.company.site/WLED-5v-12V-SD-Card-WiFi-EspArtStick-pixel-controller-p170368862
 notes: Wemos D1 Mini (ESP8266) shield sold assembled, with WLED pre-installed from 2021. One single-wire output; a microSD slot plays xLights FSEQ files standalone (up to 512 pixels, with the custom EspArtStick SD firmware rather than WLED). The 2022 revision added an IR receiver and a fixed screw terminal. Also sold as a Pro Edition (D1 Mini Pro, external antenna) and a USB-powered Costume Edition.
 inputs:
   physical:

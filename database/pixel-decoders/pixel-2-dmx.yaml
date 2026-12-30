@@ -16,7 +16,7 @@ outputs:
 diy_or_ots: OTS
 images:
   - file: pixel-2-dmx.webp
-    source: https://store.experiencelights.com/pixel2dmx---realtime-dmx-bridge/
+    source: https://store.experiencelights.com/pixel2dmx-realtime-dmx-bridge/
     credit: Experience Lights
 links:
   product: https://store.experiencelights.com/pixel2dmx-realtime-dmx-bridge/
@@ -32,7 +32,7 @@ related:
     ref: connectors/xlr-3
     notes: DMX output on a female 3-pin XLR (input is a male xConnect pigtail)
     source:
-      url: https://store.experiencelights.com/pixel2dmx---realtime-dmx-bridge/
+      url: https://store.experiencelights.com/pixel2dmx-realtime-dmx-bridge/
       retrieved: '2026-11-18'
   - type: related
     ref: pixel-decoders/pixel-2-things-relay
@@ -44,11 +44,11 @@ related:
     ref: connectors/xconnect
     notes: Pixel-data input is a male xConnect pigtail
     source:
-      url: https://store.experiencelights.com/pixel2dmx---realtime-dmx-bridge/
+      url: https://store.experiencelights.com/pixel2dmx-realtime-dmx-bridge/
       retrieved: '2026-11-18'
       notes: "'This board features 1 Male xConnect Pigtail on one side, and a Female 3-Pin XLR Connector on the other side.'"
 sources:
   inputs.protocols:
-    url: https://store.experiencelights.com/pixel2dmx---realtime-dmx-bridge/
+    url: https://store.experiencelights.com/pixel2dmx-realtime-dmx-bridge/
     retrieved: '2026-11-18'
     notes: Experience Lights product page; also 'Works with any 12V WS281X pixels.'

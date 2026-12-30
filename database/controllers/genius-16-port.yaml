@@ -2,7 +2,7 @@ name: Genius 16 Port
 status: active
 creator:
   name: Experience Lights
-  url: https://experiencelights.com
+  url: https://store.experiencelights.com/
   page: https://store.experiencelights.com/16-output-pixel-genius-controller/
 notes: 16-output network controller for holiday displays. It has push-in connectors in place of screw terminals and self-resetting fuses, and it measures the current of every output to count pixels and find faults. The Genius Pro models add mounting for the power supply.
 inputs:

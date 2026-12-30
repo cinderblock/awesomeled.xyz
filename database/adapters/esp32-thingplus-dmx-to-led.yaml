@@ -16,7 +16,7 @@ power:
 diy_or_ots: OTS
 images:
   - file: esp32-thingplus-dmx-to-led.webp
-    source: https://www.sparkfun.com/products/15110
+    source: https://www.sparkfun.com/sparkfun-esp32-thing-plus-dmx-to-led-shield.html
     credit: SparkFun Electronics
     license: CC BY-NC-SA 3.0
 links:
@@ -33,7 +33,7 @@ related:
     ref: connectors/xlr-3
     notes: One male and one female XLR-3 for DMX in/out
     source:
-      url: https://www.sparkfun.com/products/15110
+      url: https://www.sparkfun.com/sparkfun-esp32-thing-plus-dmx-to-led-shield.html
       retrieved: '2026-11-18'
   - type: uses
     ref: level-converters/txb0104
@@ -78,7 +78,7 @@ sources:
     retrieved: '2026-11-18'
     notes: "Hookup guide 'Software Setup'; the product page lists 'Arduino Libraries: SparkFun DMX Arduino Library, ArtnetWifi Arduino Library, ESP32 Servo Library'."
   parent:
-    url: https://www.sparkfun.com/products/15110
+    url: https://www.sparkfun.com/sparkfun-esp32-thing-plus-dmx-to-led-shield.html
     retrieved: '2026-11-18'
   creator:
     url: https://www.sparkfun.com/sparkfun-esp32-thing-plus-dmx-to-led-shield.html

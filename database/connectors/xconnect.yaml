@@ -16,7 +16,7 @@ images:
     source: https://www.holidaycoro.com/3-Conductor-Waterproof-Pigtail-EasyPlug3-xConnect-p/723.htm
     credit: HolidayCoro
 links:
-  product: https://holidaycoro.com/3-Conductor-Waterproof-Extension-Pigtail-10ft-p/727.htm
+  product: https://www.holidaycoro.com/3-Wire-Extension-Pigtail-10ft-EasyPlug3-xConnect-p/727.htm
 mechanical:
   outline: Circular
   contact_type: Pins
@@ -39,11 +39,11 @@ sources:
     retrieved: '2026-11-18'
     notes: HolidayCoro's own name for the plug; its 4-conductor counterpart is EasyPlug 4
   mechanical.locking:
-    url: https://holidaycoro.com/3-Conductor-Waterproof-Extension-Pigtail-10ft-p/727.htm
+    url: https://www.holidaycoro.com/3-Wire-Extension-Pigtail-10ft-EasyPlug3-xConnect-p/727.htm
     retrieved: '2026-11-18'
     notes: "'xConnect / 3 Conductor / 10ft / Screw Together Extension / Waterproof Male + Female (18 AWG)'; the male side has a silicone o-ring gasket and a plastic connector nut"
   ratings.ip_rating:
-    url: https://holidaycoro.com/3-Conductor-Waterproof-Extension-Pigtail-10ft-p/727.htm
+    url: https://www.holidaycoro.com/3-Wire-Extension-Pigtail-10ft-EasyPlug3-xConnect-p/727.htm
     retrieved: '2026-11-18'
     notes: "'Waterproof Level: 67'"
   wiring.pinout:

@@ -145,7 +145,7 @@ sources:
     retrieved: '2026-11-18'
     notes: 'in stock, from EUR 650 excl. VAT'
   software.works_with:
-    - url: https://www.ledstripstudio.com/addressable-led-pixel-mapping-software/
+    - url: https://www.ledstripstudio.com/products/lss4/
       retrieved: '2026-11-18'
       notes: LED Strip Studio Software docs name this hardware — abbreviation match, see field notes
     - url: https://ledstripstudio.com/shop/product/led-ethernet-controller-3/

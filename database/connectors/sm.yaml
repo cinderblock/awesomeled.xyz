@@ -60,15 +60,15 @@ sources:
     retrieved: '2026-11-18'
     notes: Adafruit (authorized) product page the entry's image comes from. 'JST-SM' normalizes to the same key.
   mechanical.pitch:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=238
+    url: https://www.jst-mfg.com/product/index.php?series=238&lang=2
     retrieved: '2026-11-18'
     notes: "'The SM series are 2.5 mm pitch, wire-to-wire connectors'"
   mechanical.max_pins:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=238
+    url: https://www.jst-mfg.com/product/index.php?series=238&lang=2
     retrieved: '2026-11-18'
     notes: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 18
   mechanical.rows:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=238
+    url: https://www.jst-mfg.com/product/index.php?series=238&lang=2
     retrieved: '2026-11-18'
     notes: 'Array: "Single-row, Dual-row"'
 technical_notes:

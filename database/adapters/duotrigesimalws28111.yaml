@@ -40,7 +40,7 @@ related:
     ref: adapters/octows2811-adaptor
     notes: 32-output adaptation of PJRC's 8-output OctoWS2811 adaptor (same library, RJ45 4-strings-per-jack scheme)
     source:
-      url: https://www.tindie.com/products/25767/
+      url: https://www.tindie.com/products/amoscomputing/teensy-41-pixel-pusher/
       retrieved: '2026-11-18'
   - type: uses
     ref: level-converters/sn74hct245

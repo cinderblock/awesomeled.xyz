@@ -65,7 +65,7 @@ related:
     ref: controllers/e682
     notes: Compact 4-output version of the E682 (same E68x firmware); the manual calls the E680/E681/E682 its predecessors
     source:
-      url: http://sandevices.com/product/e6804-assembled-tested/
+      url: https://sandevices.com/product/e6804-pixel-controller-assembled-tested/
       retrieved: '2026-11-18'
 software:
   works_with:
@@ -90,6 +90,6 @@ sources:
     retrieved: '2026-11-18'
     notes: E6804 Operating Manual (V4 firmware) 'Supported Pixel Types', plus the V5 firmware documentation (https://sandevices.com/wp-content/uploads/2022/10/SanDevices-Version-5-Firmware-Documentation-thru-version-5.050-beta.pdf) which adds APA102…
   outputs.pixels.max_per_output:
-    url: http://sandevices.com/product/e6804-assembled-tested/
+    url: https://sandevices.com/product/e6804-pixel-controller-assembled-tested/
     retrieved: '2026-11-18'
     notes: "'Any output can drive any number of pixels … up to the full capacity of the controller … 2,040 individual pixels'"

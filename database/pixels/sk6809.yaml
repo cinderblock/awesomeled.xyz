@@ -73,7 +73,7 @@ related:
       notes: "p3, product naming: 'Refers to the 68 series IC; 9mA current version'"
 sources:
   status:
-    url: https://www.opscoled.com/en/download.html?page=3
+    url: https://www.opscoled.com/page3/en/download.html
     retrieved: '2026-12-30'
     notes: Opsco's download list offers 'SK6809D-EC20-000 REV.A5 CN EN', revised this month
   release_year:

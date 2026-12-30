@@ -50,6 +50,10 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.ledstripstudio.com/download/tech-specs/POWERED_LEC_tech_specs.pdf
 dead_links:
+  - url: https://www.ledstripstudio.com/shop/product/led-ethernet-controller-powered/
+    archive: https://web.archive.org/web/20231202085638/https://www.ledstripstudio.com/shop/product/led-ethernet-controller-powered/
+    checked: '2026-12-30'
+    notes: Now leads to the LED Ethernet Controller 3
   - url: https://ledstripstudio.com/shop/product/led-ethernet-controller-powered/
     archive: https://web.archive.org/web/20231202085638/https://www.ledstripstudio.com/shop/product/led-ethernet-controller-powered/
     checked: '2026-11-18'

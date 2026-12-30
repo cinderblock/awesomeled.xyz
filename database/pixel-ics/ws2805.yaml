@@ -39,6 +39,11 @@ datasheet:
         sha256: 7e4052e17c76be2a3a9e17b49d86a9e30fd244666f821d4110545aa031a778c2
         retrieved: '2026-12-26'
         source: https://www.superlightingled.com/PDF/WS2805-IC-Specification.pdf
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+    archive: https://web.archive.org/web/20260610123314/https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
 electrical:
   gpio:
     min: 3.5V

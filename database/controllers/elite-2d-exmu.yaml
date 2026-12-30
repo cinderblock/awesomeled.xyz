@@ -7,7 +7,7 @@ creator:
 vendors:
   - name: LED-Trading (gledopto.eu)
     url: https://www.gledopto.eu
-    page: https://www.gledopto.eu/gledopto-wled-controller-esp32-digital_5
+    page: https://www.gledopto.eu/shop/esp32-wled-controller-digital-led-strips-elite-2d-ethernet-279
 notes: GLEDOPTO GL-C-616WL, a 2-output ESP32 WLED controller with Wi-Fi and Ethernet, a built-in microphone and a relay that cuts strip power when the lights are off. The Wi-Fi-only GL-C-615WL (Elite 2D-MU) is the same controller without Ethernet.
 inputs:
   physical:
@@ -73,7 +73,7 @@ price:
 price_source:
   retrieved: '2026-11-18'
   vendor: LED-Trading (gledopto.eu)
-  url: https://www.gledopto.eu/gledopto-wled-controller-esp32-digital_5
+  url: https://www.gledopto.eu/shop/esp32-wled-controller-digital-led-strips-elite-2d-ethernet-279
   notes: incl. 19% VAT; "with Ethernet" variant (GL-C-616WL); the Wi-Fi-only GL-C-615WL is EUR 29.99
 software:
   firmware:
@@ -119,7 +119,7 @@ sources:
     retrieved: '2026-11-18'
     notes: spec table says 129x50x23 mm, the size drawing 127 x 50 x 23 mm
   core.family:
-    url: https://www.gledopto.eu/gledopto-wled-controller-esp32-digital_5
+    url: https://www.gledopto.eu/shop/esp32-wled-controller-digital-led-strips-elite-2d-ethernet-279
     retrieved: '2026-11-18'
   inputs.protocols:
     url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md

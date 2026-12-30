@@ -3,7 +3,7 @@ status: end-of-life
 creator:
   name: Advatek
   url: https://www.advateklighting.com
-  page: https://www.advateklighting.com/products/shop/pixlite-16-mk2
+  page: https://www.advateklighting.com/products/pixlite-16-mk2
 notes: new firmware has a pixel counting test pattern, great for mapping
 inputs:
   physical:
@@ -83,7 +83,7 @@ datasheet:
     source: https://cdn.sanity.io/files/3y31615s/production/44ad43dea655d336f6fc2d115181d28d76a92053.pdf
 images:
   - file: pixlite-16-mk2-control-board.webp
-    source: https://www.advateklighting.com/products/shop/pixlite-16-mk2
+    source: https://www.advateklighting.com/products/pixlite-16-mk2
     credit: Advatek
 price:
   amount: 1175
@@ -92,14 +92,14 @@ price_source:
   notes: Advatek AU store price from the product page's schema.org offer (availability Discontinued; GST treatment not stated). No USD price; US visitors see only "Limited stock available - contact us".
   part: PIX16MKII
   retrieved: '2026-11-18'
-  url: https://www.advateklighting.com/products/shop/pixlite-16-mk2
+  url: https://www.advateklighting.com/products/pixlite-16-mk2
   vendor: Advatek
 software:
   works_with:
     - xLights
 sources:
   status:
-    url: https://www.advateklighting.com/products/shop/pixlite-16-mk2
+    url: https://www.advateklighting.com/products/pixlite-16-mk2
     retrieved: '2026-11-18'
     notes: 'flagged discontinued, "Limited stock available - contact us"'
   software.works_with:

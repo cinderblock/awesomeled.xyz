@@ -50,7 +50,7 @@ physical:
   pin_count: 4
 sources:
   status:
-    url: https://www.opscoled.com/en/download.html?page=2
+    url: https://www.opscoled.com/page2/en/download.html
     retrieved: '2026-12-30'
     notes: Opsco's download list offers 'SK9829GBR-EC15-H-000 REV.A2', revised this month
   release_year:

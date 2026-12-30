@@ -4,7 +4,7 @@ release_year: 2022
 creator:
   name: Advatek
   url: https://www.advateklighting.com
-  page: https://www.advateklighting.com/products/t8-s-mk3
+  page: https://www.advateklighting.com/products/t8-s
 notes: 2 types of receivers available, dithering and gamma on 8-bit/color pixels, "hundreds of FPS"
 inputs:
   physical:
@@ -144,7 +144,7 @@ datasheet:
     source: https://cdn.sanity.io/files/3y31615s/production/97662dddc82a6b09df556a62f5f60b76147418ef.pdf
 images:
   - file: pixlite-t8-s-mk3.webp
-    source: https://www.advateklighting.com/products/t8-s-mk3
+    source: https://www.advateklighting.com/products/t8-s
     credit: Advatek
 other_links:
   - https://www.advateklighting.com/software/showtime
@@ -152,21 +152,21 @@ price: 1150
 price_source:
   notes: RRP, USD ex tax, transmitter only (no power cable, uncoated); receivers sold separately
   retrieved: '2026-11-18'
-  url: https://www.advateklighting.com/products/t8-s-mk3
+  url: https://www.advateklighting.com/products/t8-s
   vendor: Advatek
 related:
   - type: related
     ref: controllers/pixlite-16-long-range-mk2
     notes: Mk3 long-range counterpart Advatek lists for the PixLite 16 Long Range Mk2
     source:
-      url: https://www.advateklighting.com/products/shop/pixlite-16-long-range-mk2
+      url: https://www.advateklighting.com/products/t16-long-range
       retrieved: '2026-11-18'
 software:
   works_with:
     - xLights
 sources:
   status:
-    url: https://www.advateklighting.com/products/t8-s-mk3
+    url: https://www.advateklighting.com/products/t8-s
     retrieved: '2026-11-18'
     notes: 'listed, $1150 RRP USD ex tax'
   software.works_with:
@@ -181,11 +181,11 @@ sources:
     retrieved: '2026-11-18'
     notes: "Every row of Advatek's glossary table is ticked in the 'PixLite Mk3' column (97 rows)"
   outputs.connector:
-    url: https://www.advateklighting.com/products/t8-s-mk3
+    url: https://www.advateklighting.com/products/t8-s
     retrieved: '2026-12-30'
     notes: "'Data output x8 x RJ45'"
   power.connector:
-    url: https://www.advateklighting.com/products/t8-s-mk3
+    url: https://www.advateklighting.com/products/t8-s
     retrieved: '2026-12-30'
     notes: "'Input power 100V-240V AC', 'AC Fuse 1A M205'"
 technical_notes:

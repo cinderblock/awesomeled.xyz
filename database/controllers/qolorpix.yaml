@@ -48,6 +48,9 @@ datasheet:
     sha256: cea4921abbe92e6c1b5b23f0a71499223fe29bc950c44d2870522db51254d677
     retrieved: '2026-11-28'
     source: https://www.citytheatrical.com/docs/default-source/cut-sheets/5850-qolorpix-tape-controller.pdf
+dead_links:
+  - url: https://proadv.com/city-theatrical-8-output-qolorpix-tape-controller/
+    checked: '2026-12-30'
 features:
   - Integrated power supply (no external PSU)
   - Multiverse wireless DMX receiver

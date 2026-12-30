@@ -60,23 +60,23 @@ sources:
     retrieved: '2026-11-18'
     notes: 4-pin JST SH is the Qwiic / STEMMA QT connector; those names aren't added as aliases.
   mechanical.rows:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=231
+    url: https://www.jst-mfg.com/product/index.php?series=231&lang=2
     retrieved: '2026-11-18'
     notes: Single-row
   mechanical.wire_to_wire:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=231
+    url: https://www.jst-mfg.com/product/index.php?series=231&lang=2
     retrieved: '2026-11-18'
     notes: It features a compact, low profile design in a wire-to-board configuration.
   mechanical.max_pins:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=231
+    url: https://www.jst-mfg.com/product/index.php?series=231&lang=2
     retrieved: '2026-11-18'
     notes: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20
   termination.smallest_gauge:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=231
+    url: https://www.jst-mfg.com/product/index.php?series=231&lang=2
     retrieved: '2026-11-18'
     notes: 'AWG # 32 , # 30 , # 28'
   mechanical.locking:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=231
+    url: https://www.jst-mfg.com/product/index.php?series=231&lang=2
     retrieved: '2026-11-18'
     notes: Friction lock
 termination:

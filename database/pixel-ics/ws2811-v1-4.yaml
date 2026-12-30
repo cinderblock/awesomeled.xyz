@@ -20,6 +20,11 @@ datasheet:
     sha256: 90244afcee8b2232a230783da6ad31b9ee95fa83d0dc4e4c307b787c2b788279
     retrieved: '2026-11-28'
     source: https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf
+    archive: https://web.archive.org/web/20260519235817/https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
 electrical:
   gpio:
     min: 3.5V

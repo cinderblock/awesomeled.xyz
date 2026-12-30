@@ -38,11 +38,11 @@ software:
     - Jinx
 sources:
   outputs.protocols:
-    url: https://smartshow.lighting/support-page/netpixel-one/
+    url: https://smartshow.lighting/wp-content/uploads/2023/10/NetPixel-ONE.pdf
     retrieved: '2026-11-18'
     notes: NetPixel-ONE Installation & Use guide (PDF served at this URL, linked from https://smartshow.lighting/archive/), page 2.
   software.works_with:
-    url: https://smartshow.lighting/support-page/netpixel-one/
+    url: https://smartshow.lighting/wp-content/uploads/2023/10/NetPixel-ONE.pdf
     retrieved: '2026-11-18'
     notes: "'Software Compatibility' and the 'Lets Animate !' Jinx walkthrough."
   status:

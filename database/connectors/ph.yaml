@@ -62,19 +62,19 @@ sources:
     retrieved: '2026-11-18'
     notes: Adafruit names 3- and 4-pin JST PH 'STEMMA' connectors.
   notes:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=199
+    url: https://www.jst-mfg.com/product/index.php?series=199&lang=2
     retrieved: '2026-11-18'
     notes: this low-profile wire-to board connector features a pitch of 2.0 mm
   termination.smallest_gauge:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=199
+    url: https://www.jst-mfg.com/product/index.php?series=199&lang=2
     retrieved: '2026-11-18'
     notes: 'AWG # 32 , # 30 , # 28 , # 26 , # 24'
   mechanical.locking:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=199
+    url: https://www.jst-mfg.com/product/index.php?series=199&lang=2
     retrieved: '2026-11-18'
     notes: Friction lock
   mechanical.max_pins:
-    url: https://www.jst-mfg.com/product/detail_e.php?series=199
+    url: https://www.jst-mfg.com/product/index.php?series=199&lang=2
     retrieved: '2026-11-18'
     notes: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
 termination:

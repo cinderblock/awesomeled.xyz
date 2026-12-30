@@ -64,7 +64,7 @@ related:
     ref: pattern-drivers/jinx
     notes: Jinx! can output the Glediator serial protocol, so it drives the same Glediator-protocol receivers
     source:
-      url: https://live-leds.de/?p=20
+      url: https://live-leds.de/features/
       retrieved: '2026-11-18'
       notes: "Jinx! features page: output options 'supporting Art-Net, sACN (E1.31), tpm2.net, tpm2, Glediator protocol and MiniDMX'"
 sources:

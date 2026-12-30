@@ -165,7 +165,7 @@ related:
     ref: controllers/deskontrol-lite-16
     notes: Earlier generation of the deskontroller LITE line (16 universes, 16 outputs)
     source:
-      url: https://www.deskontrol.net/descargas/manuales/deskontroller-lite-user-manual.pdf
+      url: https://deskontroller.com/download/deskontroller-lite-V3-user-manual.pdf
       retrieved: '2026-11-18'
   - type: variant
     ref: controllers/deskontroller-lite-v3-32

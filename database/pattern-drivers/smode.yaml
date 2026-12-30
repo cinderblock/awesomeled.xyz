@@ -30,7 +30,7 @@ capabilities:
   programmatic: Both
 images:
   - file: smode.webp
-    source: https://www.smode.io/en/products/smode-compose-in-real-time-creative-software
+    source: https://www.smode.io/en/product/smode-compose-in-real-time-creative-software
     credit: Smode Tech
 kind: live
 links:

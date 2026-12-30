@@ -3,13 +3,13 @@ status: active
 creator:
   name: Zotefoams
   url: https://www.zotefoams.com
-  page: https://www.zotefoams.com/product/azote/plastazote/
+  page: https://www.zotefoams.com/our-materials/azote/plastazote/
 notes: 'Cross-linked closed-cell polyethylene foam, as sheet and in pool-noodle form. Flexible: a good diffuser for wearables and costumes (cosplay suppliers sell it as "LED foam", 2-8 mm sheets up to 40 x 80 in; search Etsy).'
 form:
   - foam
 images:
   - file: ld45-plaztazote.webp
-    source: https://www.zotefoams.com/product/azote/plastazote/
+    source: https://www.zotefoams.com/our-materials/azote/plastazote/
     credit: Zotefoams
 links:
   product: https://www.zotefoams.com/our-materials/azote/plastazote/

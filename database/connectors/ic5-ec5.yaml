@@ -43,7 +43,7 @@ sources:
   aliases:
     url: https://www.horizonhobby.com/product/connector-ec5-battery-2/EFLAEC502.html
     retrieved: '2026-11-18'
-    notes: "IC5: Spektrum Smart battery page https://assets.horizonhobby.com/product/14.8v-5000mah-4s-30c-smart-lipo-battery-ic5/SPMX50004S30.html ('The IC connector series is entirely backward compatible with existing connectors')."
+    notes: "IC5: Spektrum Smart battery page https://assets.horizonhobby.com/product/spektrum-14.8v-5000mah-4s-30c-smart-lipo-battery-ic5/SPMX50004S30.html ('The IC connector series is entirely backward compatible with existing connectors')."
   creator:
     url: https://www.horizonhobby.com/product/connector-ec5-battery-2/EFLAEC502.html
     retrieved: '2026-11-18'

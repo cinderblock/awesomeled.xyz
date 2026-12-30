@@ -49,11 +49,11 @@ ratings:
   ip_rating_notes: IP65 with SpecPak shells and boots
 sources:
   aliases:
-    url: https://www.andersonpower.com/?p=301
+    url: https://www.andersonpower.com/product/powerpole-15-45-silver-plated-power-contacts-16-12-awg-bk/
     retrieved: '2026-11-18'
     notes: Same page calls the housings the 'PP15-45 series'.
   termination.largest_gauge:
-    url: https://www.andersonpower.com/?p=301
+    url: https://www.andersonpower.com/product/powerpole-15-45-silver-plated-power-contacts-16-12-awg-bk/
     retrieved: '2026-11-18'
     notes: 20 to 10 AWG (0.75 to 6mm2)
 termination:

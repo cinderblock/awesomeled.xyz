@@ -100,7 +100,7 @@ sources:
     retrieved: '2026-11-18'
     notes: "'each channel with 16bit gray scale, 4bit gamma correction inside'"
   variants:
-    url: https://www.advateklighting.com/pixel-protocols/ws2816b
+    url: https://www.advateklighting.com/pixel-protocols/ws2816bc
     retrieved: '2026-11-18'
     notes: "'All three variants offer 16 bits of color resolution…'"
   data.protocol:

@@ -45,7 +45,7 @@ platforms:
 price: contact
 sources:
   status:
-    url: https://poet.software/download/
+    url: https://poet.software/book-a-demo/
     retrieved: '2026-11-18'
     notes: Download offered for Windows; site '©2026 Skandal Technologies'
   creator:
@@ -76,7 +76,7 @@ sources:
     retrieved: '2026-11-18'
     notes: Feature list 'Real-time 3D preview'
   platforms.os:
-    url: https://poet.software/download/
+    url: https://poet.software/book-a-demo/
     retrieved: '2026-11-18'
     notes: "Minimum requirements: 'OS Windows 10/11 64-bit'"
   kind:
@@ -84,7 +84,7 @@ sources:
     retrieved: '2026-11-22'
     notes: '"a suite of customizable visual content engines" whose parameters respond to live tracking, sensor and data inputs; smart scheduling for installs.'
   trial:
-    url: https://poet.software/download/
+    url: https://poet.software/book-a-demo/
     retrieved: '2026-12-30'
     notes: '"We offer the Free Edition of Poet Creator Software, a free trial version with watermarked outputs, to registered professional teams and users"'
 trial: true

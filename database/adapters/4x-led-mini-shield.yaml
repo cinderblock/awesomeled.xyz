@@ -60,7 +60,7 @@ sources:
     retrieved: '2026-11-18'
     notes: "creator's Buy section: order the PCB directly from OSH Park (Tindie listing retired)"
   software.works_with:
-    url: https://www.tindie.com/products/9723/
+    url: https://www.tindie.com/products/jasoncoon/wemos-d1-mini-esp8266-level-shifter-mini-shield/
     retrieved: '2026-11-18'
     notes: Tindie description (same sentence on the maker docs page https://www.evilgeniuslabs.org/mini-wifi-led-controller)
   parent:

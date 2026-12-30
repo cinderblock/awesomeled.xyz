@@ -51,6 +51,10 @@ datasheet:
         sha256: 312c7e07c20a15695e53a98b09c4111726f9b57303736f197515d02d9a9dfab2
         retrieved: '2026-12-26'
         source: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812.pdf
+dead_links:
+  - url: https://www.color-led.com/News/view/aid/358.html
+    archive: https://web.archive.org/web/20260720034422/https://www.color-led.com/News/view/aid/358.html
+    checked: '2026-12-30'
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

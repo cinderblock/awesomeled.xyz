@@ -62,7 +62,7 @@ sources:
     retrieved: '2026-11-18'
     notes: Product Specifications tab ('RC4 CodeLoader firmware updatable to add new string types').
   creator:
-    url: https://rc4wireless.com/shop
+    url: https://rc4wireless.com/store/
     retrieved: '2026-11-18'
     notes: RC4 Wireless's own shop and documentation
   inputs.physical:

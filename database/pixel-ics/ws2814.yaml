@@ -32,6 +32,11 @@ datasheet:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/WS2814-datasheet.pdf
       host: community
       notes: LEDYi copy, older URL
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2814A_V1.4_EN.pdf
+    archive: https://web.archive.org/web/20260420032002/https://www.world-semi.com/web/userfiles/productfile/WS2814A_V1.4_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
 electrical:
   gpio:
     min: 3.5V

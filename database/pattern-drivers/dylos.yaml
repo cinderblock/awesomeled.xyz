@@ -24,7 +24,7 @@ dead_links:
     checked: '2026-11-18'
 images:
   - file: dylos.webp
-    source: https://obsidiancontrol.com/dylos
+    source: https://www.obsidiancontrol.com/pages/dylos
     credit: Obsidian Control Systems
 integrations: Obsidian Onyx
 kind: live

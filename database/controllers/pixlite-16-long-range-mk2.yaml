@@ -3,7 +3,7 @@ status: end-of-life
 creator:
   name: Advatek
   url: https://www.advateklighting.com
-  page: https://www.advateklighting.com/products/shop/pixlite-16-long-range-mk2
+  page: https://www.advateklighting.com/products/t16-long-range
 inputs:
   physical:
     Ethernet: true
@@ -83,7 +83,7 @@ datasheet:
     source: https://cdn.sanity.io/files/3y31615s/production/b5aa5a891c6f9aa1e4aeb76c233354ae96385dd6.pdf
 images:
   - file: pixlite-16-long-range-mk2.webp
-    source: https://www.advateklighting.com/products/shop/pixlite-16-long-range-mk2
+    source: https://www.advateklighting.com/products/t16-long-range
     credit: Advatek
 price:
   amount: 1175
@@ -92,7 +92,7 @@ price_source:
   notes: Advatek AU store price from the product page's schema.org offer (availability Discontinued; GST treatment not stated). No USD price; US visitors see only "Limited stock available - contact us".
   part: PIX16LRMKII
   retrieved: '2026-11-18'
-  url: https://www.advateklighting.com/products/shop/pixlite-16-long-range-mk2
+  url: https://www.advateklighting.com/products/t16-long-range
   vendor: Advatek
 related:
   - type: variant
@@ -103,7 +103,7 @@ software:
     - xLights
 sources:
   status:
-    url: https://www.advateklighting.com/products/shop/pixlite-16-long-range-mk2
+    url: https://www.advateklighting.com/products/t16-long-range
     retrieved: '2026-11-18'
     notes: 'flagged discontinued, "Limited stock available - contact us"'
   software.works_with:

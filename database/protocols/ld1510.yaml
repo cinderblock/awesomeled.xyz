@@ -12,11 +12,11 @@ frame:
 signal: clocked
 sources:
   frame:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-20'
     notes: 24 clocks per chip with MOD low, 36 with MOD high
   timing:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-20'
     notes: 'LD1510 Ver. 3.0: CLKI 0.5 to 10MHz, strobe at least 10µs after the last clock'
 summary: >-

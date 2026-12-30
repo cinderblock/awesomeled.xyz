@@ -33,6 +33,11 @@ outputs:
 power:
   voltage:
     max: 12
+dead_links:
+  - url: https://www.tindie.com/products/k7bbr/wasatch-pixels-mini-eight-port-led-controller/
+    archive: https://web.archive.org/web/20221117024544/https://www.tindie.com/products/k7bbr/wasatch-pixels-mini-eight-port-led-controller/
+    checked: '2026-12-30'
+    notes: Now leads to the Basic Eight Port page
 images:
   - file: mini-8-port-controller.webp
     source: https://web.archive.org/web/20221117024544/https://www.tindie.com/products/k7bbr/wasatch-pixels-mini-eight-port-led-controller/

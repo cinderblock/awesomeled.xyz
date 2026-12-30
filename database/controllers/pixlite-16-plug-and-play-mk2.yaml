@@ -3,7 +3,7 @@ status: end-of-life
 creator:
   name: Advatek
   url: https://www.advateklighting.com
-  page: https://www.advateklighting.com/products/shop/pixlite-16-plug-and-play-mk2
+  page: https://www.advateklighting.com/products/t16-plug-and-play
 notes: 5V or 12V available. Multiple power plug versions available. PixLite 16 Mk2 controller in a rainproof, conformal-coated enclosure with a built-in 300-320 W supply (88-260 V AC in); pixels plug straight into 16 fused 4-pin outputs.
 inputs:
   physical:
@@ -91,7 +91,7 @@ features:
   - Rainproof, UV-resistant polycarbonate enclosure; conformal-coated board; fan cooled
 images:
   - file: pixlite-16-plug-and-play-mk2.webp
-    source: https://www.advateklighting.com/products/shop/pixlite-16-plug-and-play-mk2
+    source: https://www.advateklighting.com/products/t16-plug-and-play
     credit: Advatek
 price: 500
 related:
@@ -100,23 +100,23 @@ related:
     notes: Assembled plug-and-play version of the control board
 sources:
   status:
-    - url: https://www.advateklighting.com/products/shop/pixlite-16-plug-and-play-mk2
+    - url: https://www.advateklighting.com/products/t16-plug-and-play
       retrieved: '2026-11-18'
       notes: flagged discontinued, "Limited stock available - contact us"; product page offer marked schema.org/Discontinued with no price (as are the other PixLite Mk2 pages); Advatek points buyers to the Mk3 range
   outputs.count:
-    url: https://www.advateklighting.com/products/shop/pixlite-16-plug-and-play-mk2
+    url: https://www.advateklighting.com/products/t16-plug-and-play
     retrieved: '2026-11-18'
     notes: 'Standard Outputs 16, Expanded Outputs 32, Fused Pixel Outputs 16'
   outputs.pixels.max_per_output:
-    url: https://www.advateklighting.com/products/shop/pixlite-16-plug-and-play-mk2
+    url: https://www.advateklighting.com/products/t16-plug-and-play
     retrieved: '2026-11-18'
     notes: RGB Pixels/Output 1020; RGBW Pixels/Output 768
   outputs.pixels.max_total:
-    url: https://www.advateklighting.com/products/shop/pixlite-16-plug-and-play-mk2
+    url: https://www.advateklighting.com/products/t16-plug-and-play
     retrieved: '2026-11-18'
     notes: 96 sACN or Art-Net universes (16,320 RGB pixels)
   inputs.physical:
-    url: https://www.advateklighting.com/products/shop/pixlite-16-plug-and-play-mk2
+    url: https://www.advateklighting.com/products/t16-plug-and-play
     retrieved: '2026-11-18'
     notes: 'Ethernet Inputs: 1 - no USB'
   outputs.protocols:

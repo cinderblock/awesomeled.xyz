@@ -13,6 +13,10 @@ outputs:
 capabilities:
   live: true
   designer: false
+dead_links:
+  - url: https://github.com/LedFx/LedFx-Frontend-v2
+    archive: https://web.archive.org/web/20230513211022/https://github.com/LedFx/LedFx-Frontend-v2
+    checked: '2026-12-30'
 images:
   - file: ledfx.webp
     source: https://github.com/LedFx/LedFx-Frontend-v2

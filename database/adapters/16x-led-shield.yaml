@@ -59,6 +59,6 @@ sources:
     retrieved: '2026-11-18'
     notes: Code section; the maker's own open-source example firmware (also linked as 'Source Code' on the Tindie listing)
   software.works_with:
-    url: https://www.tindie.com/products/15247/
+    url: https://www.tindie.com/products/jasoncoon/16-output-nodemcu-esp32-wifi-ble-led-controller/
     retrieved: '2026-11-18'
     notes: Tindie description

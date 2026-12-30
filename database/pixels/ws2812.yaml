@@ -60,6 +60,19 @@ datasheet:
         sha256: 66279391569b79a0958c0ef94eb746a3d9cc02f89d2f04279d8fc59fa366b3bd
         retrieved: '2026-12-26'
         source: https://cdn-shop.adafruit.com/datasheets/WS2812.pdf
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf
+    archive: https://web.archive.org/web/20260610122358/https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2812B_V5WDatasheet_V6.1_EN.pdf
+    archive: https://web.archive.org/web/20260304114538/https://www.world-semi.com/web/userfiles/productfile/WS2812B_V5WDatasheet_V6.1_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2812B_Mini_V3J_V1.2_EN.pdf
+    archive: https://web.archive.org/web/20260610131103/https://www.world-semi.com/web/userfiles/productfile/WS2812B_Mini_V3J_V1.2_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

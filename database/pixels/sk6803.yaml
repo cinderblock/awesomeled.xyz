@@ -164,7 +164,7 @@ sources:
     - url: https://www.opscoled.com/products/opsco-sk6803-ec-series-built-in-ic-1010-rgb-true-color-full-color-led-light-chip.html
       retrieved: '2026-12-30'
       notes: Opsco's product page for the 'SK6803 EC Series', '5V@3mA (OUT GRB)'
-    - url: https://www.opscoled.com/en/download.html?page=6
+    - url: https://www.opscoled.com/page6/en/download.html
       retrieved: '2026-12-30'
       notes: Opsco's download list offers 'SK6803MINI-EA-002 ... REV. A4', revised this month
   release_year:

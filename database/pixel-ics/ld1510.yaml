@@ -17,7 +17,7 @@ data:
   pixel_size_bits: 36
   backup_line: false
 datasheet:
-  url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf # LDT LD1510 datasheet Ver 3.0 (2009-02-17); DatasheetBank copy
+  url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf # LDT LD1510 datasheet Ver 3.0 (2009-02-17); DatasheetBank copy
   version: V3.0
   language: en
   date: '2009-02'
@@ -25,7 +25,7 @@ datasheet:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ld1510-c178c81a.pdf
     sha256: c178c81a41aea2df719ba68940e6f763263cd3b14e81165fe9ee1be942c792d8
     retrieved: '2026-11-28'
-    source: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    source: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
 electrical:
   output_voltage: 17V
   output_voltage_notes: Maximum sinking output voltage (absolute maximum 20V)
@@ -46,39 +46,39 @@ physical:
     - SSOP-16
 sources:
   release_year:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: Revision history, first version 2008.10.21
   creator:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: "'LDT Inc. does NOT assume any responsibility for use of circuits described'"
   data.pixel_size_bits:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: "12-bit mode: 'strobe signal shall be applied after N x 36ea of clock input'; 8-bit mode: N x 24"
   data.bitrate:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: "'Maximum serial input frequency : 10MHz' (revision 3.0 changed it from 20MHz)"
   color.channel_bits:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: "'8/12bit grayscale PWM control'; MOD pin 'L: 8bit luminance data transfer. H: 12bit luminance data transfer'"
   electrical.max_current:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: "'Output current : set-up at 5mA to 100mA', 'IOUT[A] = {1.16/(30+REXT)} * 50'"
   electrical.supply_voltage:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: DC characteristics, VCC supply voltage 4.5-18V; VDD regulator voltage or external supply 4.5-5.5V
   electrical.quiescent_current:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: ICC1 1.0mA typical (2.0mA max) with REXT open and outputs off
   physical.packages:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: Ordering information, LD1510-SP (16 SOP) and LD1510-SS (16 SSOP)
   status:
@@ -86,7 +86,7 @@ sources:
     retrieved: '2026-12-11'
     notes: "LDT's LED Driver IC page, Decorative-Lighting table: 'LD1510 | VCC Supply 17V, 3-channels, Max. 100mA, 8/12 bit PWM, 2-wire Interface | 16SOP, 16SSOP | Mass Production'"
   data.protocol:
-    url: https://datasheetbank.com/pdf-view/LD1510-LDT.pdf
+    url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
     notes: DI/CLKI in, DO/CLKO out; 24 (MOD low) or 36 (MOD high) clocks per chip, R then G then B, MSB first; data latches on a 'strobe' (DI toggled five times while CLKI is low) at least 10 us after the last clock.
 technical_notes:

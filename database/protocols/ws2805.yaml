@@ -1,4 +1,9 @@
 name: WS2805
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+    archive: https://web.archive.org/web/20260610123314/https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
 frame:
   pixel_bits: 40
   channels: 5

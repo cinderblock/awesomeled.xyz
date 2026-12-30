@@ -45,7 +45,7 @@ sources:
     retrieved: '2026-11-18'
     notes: "Maker's product page (Electron-Design): 'Supported LEDs: TM1814, WS2811, WS2812, SM16703, SK6812'; the page's own title adds WS2813 and WS2801; WS2815 and SM16704 from the maker's eBay listing"
   software.works_with:
-    url: https://www.electrondigit.com/products/art-net-controllers/product/download/file_id-30
+    url: https://www.electrondigit.com/an6uspi_0/an6spi0b_4_0_00.pdf
     retrieved: '2026-11-18'
     notes: Maker user manual 'AN6USPI0 BLUE firmware (6/12 4.0.00)', 01.02.24, last page 'Links:' list. Named only as links, without a further compatibility statement.
   name:
@@ -57,6 +57,6 @@ sources:
     retrieved: '2026-11-18'
     notes: in the maker's shop, $85
   outputs.pixels.max_per_output:
-    url: https://www.electrondigit.com/products/art-net-controllers/product/download/file_id-30
+    url: https://www.electrondigit.com/an6uspi_0/an6spi0b_4_0_00.pdf
     retrieved: '2026-11-18'
     notes: There are two universes available per port.

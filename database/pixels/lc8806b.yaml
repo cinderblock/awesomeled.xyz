@@ -29,6 +29,13 @@ datasheet:
     source: https://www.color-led.com/upload/202109/LC8806B-EN.pdf
   discrepancies:
     - "The electrical table gives 'High level input voltage VIH' 0.7 V minimum and 'Low level input voltage VIL' 0.3 V maximum, where LED Color's other A/20 sheets give 0.7×VDD and 0.3×VDD"
+dead_links:
+  - url: https://www.color-led.com/upload/202109/LC8806B-EN.pdf
+    archive: https://web.archive.org/web/20250521210645/https://www.color-led.com/upload/202109/LC8806B-EN.pdf
+    checked: '2026-12-30'
+  - url: https://www.color-led.com/Product/view/id/1180.html
+    archive: https://web.archive.org/web/20260215231624/https://www.color-led.com/Product/view/id/1180.html
+    checked: '2026-12-30'
 electrical:
   led_voltage: 12V
   led_voltage_notes: 12V on the product pages; the datasheet gives application notes for 12V and 24V supplies

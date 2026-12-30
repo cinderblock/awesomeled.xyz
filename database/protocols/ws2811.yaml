@@ -7,6 +7,11 @@ notes: >-
 aliases:
   - WS281x
   - NeoPixel
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf
+    archive: https://web.archive.org/web/20260519235817/https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
 frame:
   pixel_bits: 24
   channels: 3

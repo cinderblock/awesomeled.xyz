@@ -56,7 +56,7 @@ ratings:
   ip_rating: false
 sources:
   aliases:
-    url: https://www.te.com/usa-en/products/brands/mate-n-lok.html?tab=pgp-story
+    url: https://www.te.com/en/products/brands/mate-n-lok.html?tab=pgp-story
     retrieved: '2026-11-18'
     notes: TE family table (centerline, max current, voltage, AWG, positions). Sub-family names, all covered by this entry.
   mechanical.pitch:

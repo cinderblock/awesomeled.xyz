@@ -7,7 +7,7 @@ creator:
   page: https://www.microcyb.com/index.html#!/M4-PI-Raspberry-Pi-4-Port-Pixel-controller/p/468426786/category=0
 vendors:
   - name: EspartStick
-    page: https://espartstick.ecwid.com/M4-PI-Raspberry-Pi-4-Port-Pixel-controller-p468426786
+    page: https://espartstick.company.site/M4-PI-Raspberry-Pi-4-Port-Pixel-controller-p468426786
 notes: Raspberry Pi HAT (Pi 3B/4, Zero/Zero 2) running FPP 6+ with a separately sold FPP license key. OLED display and joystick; powers the Pi from the 12 V pixel supply. Listed as "M4 Port Pixel" in the original spreadsheet.
 inputs:
   physical:

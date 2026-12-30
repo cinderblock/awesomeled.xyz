@@ -167,7 +167,7 @@ related:
     ref: controllers/pixlite-4-mk2
     notes: Mk3 counterpart (budget E-series) Advatek lists for the PixLite 4 Mk2
     source:
-      url: https://www.advateklighting.com/products/shop/pixlite-4-mk2
+      url: https://www.advateklighting.com/products/pixlite-4
       retrieved: '2026-11-18'
 software:
   works_with:

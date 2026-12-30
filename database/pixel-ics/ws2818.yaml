@@ -31,6 +31,11 @@ datasheet:
       notes: LEDYi copy, same text
   discrepancies:
     - "The 24-bit data table is drawn R7-R0, G7-G0, B7-B0, but the note under it says 'Data transmit in order of GRB'"
+dead_links:
+  - url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
+    archive: https://web.archive.org/web/20250808102517/https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
+    checked: '2026-12-30'
+    notes: Now leads to a newer edition or the product list
 electrical:
   supply_voltage: 5V
   supply_voltage_notes: Built-in regulator; VDD is fed through one resistor from the 12V or 24V supply. Electrical characteristics are given at VDD 4.5-5.5V

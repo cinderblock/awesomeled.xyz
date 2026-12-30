@@ -14,7 +14,7 @@ images:
     source: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
     credit: Evil Genius Labs
 links:
-  product: https://www.tindie.com/products/19174/
+  product: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
 parent: Wemos D1 Mini / D1 Mini Pro (ESP8266)
 price: 16
 price_source:
@@ -27,31 +27,31 @@ related:
     ref: adapters/6x-led-shield
     notes: Smaller, assembled SMD version of the through-hole 6-output Wemos D1 Mini shield (omits its 1000uF capacitor)
     source:
-      url: https://www.tindie.com/products/19174/
+      url: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
       retrieved: '2026-11-18'
   - type: uses
     ref: connectors/sm
     notes: Maker lists pre-wired JST SM connectors as the LED connection (soldered to the output pads)
     source:
-      url: https://www.tindie.com/products/19174/
+      url: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
       retrieved: '2026-11-18'
   - type: host
     ref: microboards/wemos-d1-mini
     notes: Shield for the Wemos D1 Mini
     source:
-      url: https://www.tindie.com/products/19174/
+      url: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
       retrieved: '2026-11-18'
   - type: host
     ref: microboards/wemos-d1-mini-pro
     notes: Also fits the D1 Mini Pro
     source:
-      url: https://www.tindie.com/products/19174/
+      url: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
       retrieved: '2026-11-18'
   - type: uses
     ref: level-converters/sn74hct245
     notes: Surface-mount 74HCT245 level shifter
     source:
-      url: https://www.tindie.com/products/19174/
+      url: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
       retrieved: '2026-11-18'
       notes: "'The shield includes a surface mounted 74HCT245 level shifter'"
 software:
@@ -65,12 +65,12 @@ sources:
     retrieved: '2026-11-18'
     notes: 'Tindie "Product Retired", sold out since 2021-07-25; the creator now only offers the bare PCB via OSH Park'
   software.firmware:
-    url: https://www.tindie.com/products/19174/
+    url: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
     retrieved: '2026-11-18'
     notes: "'Specs and Docs' > Source Code link (maker's own example firmware, 'parallel' branch)"
   software.works_with:
-    url: https://www.tindie.com/products/19174/
+    url: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
     retrieved: '2026-11-18'
   parent:
-    url: https://www.tindie.com/products/19174/
+    url: https://www.tindie.com/products/jasoncoon/smd-6-output-wemos-d1-mini-wi-fi-led-controller/
     retrieved: '2026-11-18'

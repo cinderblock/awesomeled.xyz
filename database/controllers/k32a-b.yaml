@@ -90,7 +90,7 @@ sources:
     - url: https://kulplights.com/manuals/boards/k32a-b/
       retrieved: '2026-11-18'
       notes: '"The K32A-B is no longer sold"; successors K32, K32-Pro and K32-Max'
-    - url: https://www.wiredwatts.com/klk32b
+    - url: https://www.wiredwatts.com/klk32a-b
       retrieved: '2026-11-18'
       notes: 'Wired Watts: "This product has been discontinued"'
   inputs.physical:
@@ -105,7 +105,7 @@ sources:
     - url: https://kulplights.com/manuals/hardware/pixel-outputs/
       retrieved: '2026-11-18'
       notes: FPP drives up to 800 pixels per port at 40 fps, on local ports and each differential string
-    - url: https://www.wiredwatts.com/klk32b
+    - url: https://www.wiredwatts.com/klk32a-b
       retrieved: '2026-11-18'
       notes: '"up to 800 pixels at 40 frames per second or up to 1,500 pixels at 20 frames per second"'
   software.works_with:
