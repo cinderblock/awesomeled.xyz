@@ -31,6 +31,9 @@ electrical:
   supply_voltage_notes: 3.3 V minimum; 6 V absolute maximum
   max_current: 60mA
   quiescent_current: 0.8mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/sm16716
 physical:
@@ -67,3 +70,7 @@ sources:
     url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf
     retrieved: '2026-12-25'
     notes: "V1.1 p1: '3-channel open-drain output, maximal current: 60mA'"
+  electrical.gpio.min:
+    url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'Input voltage of high level VIH' 0.7 × VDD minimum"

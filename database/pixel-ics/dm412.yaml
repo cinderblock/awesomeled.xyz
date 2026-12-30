@@ -55,6 +55,7 @@ electrical:
   max_current_notes: Each channel set by its own external resistor (RREXT, GREXT, BREXT); the datasheet recommends TSSOP16 for 100-200 mA
   current_programmable: true
   current_range: 5-200mA
+  quiescent_current: 1.3mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/dm412
   - https://www.enttec.com/pixel-protocols/DM412
@@ -93,6 +94,10 @@ sources:
     url: https://datasheet4u.com/pdf/664190/DM412.pdf
     retrieved: '2026-11-18'
     notes: "'Input Data Format': R[15:0], G[15:0], B[15:0], MSB shifted in first, sampled on the rising edge of CKI; DAI/CKI in, DAO/CKO/STO buffered out for cascading; strobe on STI or internal ('Selectable auto/manual strobe'). Advatek and ENTTEC list DM412 as its own clocked protocol."
+  electrical.quiescent_current:
+    url: https://web.archive.org/web/20250504080907id_/http://www.siti.com.tw/product/spec/LED/SP-DM412-A.004.pdf
+    retrieved: '2026-11-28'
+    notes: 'p7: IDD(off) 1.3 (typical), all outputs off, Rext = 120Ω; 1.4 with all pins open'
 technical_notes:
   - LED open detection writes a status bit into each channel's LSB, read back from DAO
   - The POL pin selects LED-driver mode (high) or PWM-generator mode for driving external high-power stages (low)

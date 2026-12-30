@@ -20,6 +20,11 @@ datasheet:
     sha256: 1430d3d9ce4bdc1e4c29893ea7faae1da27a53b8243d3d40071bd81a13dbffed
     retrieved: '2026-11-28'
     source: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
+electrical:
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 1.2mA
 images:
   - file: sk6818.webp
     source: https://www.normandled.com/Product/view/id/930.html
@@ -37,3 +42,11 @@ sources:
     url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
     retrieved: '2026-11-20'
     notes: 'Provisional specification of the SK6818 LED (Normand), page 9: 32-bit data structure G7..G0 R7..R0 B7..B0 W7..W0; page 8: T0H 0.2 / 0.3 / 0.4 us, T1H 0.7 / 0.9 / 1.0 us, reset over 200 us'
+  electrical.gpio.min:
+    url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p7: 'Signal input flip threshold VIH' 0.7 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p7: 'Static power consumption IDD' 1.2 mA (typical), VDD = 4.5V, outputs off"

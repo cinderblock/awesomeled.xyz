@@ -46,6 +46,9 @@ electrical:
   max_current_notes: 19mA default with REXT open; an external REXT resistor sets 19-60mA
   current_programmable: true
   current_range: 19-60mA
+  gpio:
+    min: 3V
+  quiescent_current: 3mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/dmx512
 physical:
@@ -84,6 +87,14 @@ sources:
     - url: https://www.advateklighting.com/pixel-protocols/dmx512
       retrieved: '2026-11-18'
       notes: Advatek's single-wire DMX512 chip table lists WS2821 (RGB, 250-750 kbps); differential parts are on its separate DMX512-D page
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20160309153400id_/http://www.world-semi.com:80/uploads/soft/140612/1-140612111R7.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'DAI port reversal voltage VIH' 3 V, VCC=5V; VIL 1.7 V"
+  electrical.quiescent_current:
+    url: https://web.archive.org/web/20160309153400id_/http://www.world-semi.com:80/uploads/soft/140612/1-140612111R7.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'Quiescent current ICC' 3 mA, VCC=5V, REXT not connected (4.5 at 2K, 6 at 500R)"
 technical_notes:
   - Each chip stores its own address; addresses are written in one pass along the ADRI/ADRO chain (an independent write-code line), so one failed chip doesn't affect the others
   - SPWM pin low reverses the output polarity of all three channels

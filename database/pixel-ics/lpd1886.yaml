@@ -30,6 +30,9 @@ electrical:
   max_current: 17mA
   max_current_notes: Fixed constant current, 17 mA on OUT1 (red) and 15.5 mA on OUT2 and OUT3
   current_programmable: false
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 physical:
   packages:
     - DIP-8
@@ -59,6 +62,10 @@ sources:
     url: https://github.com/FastLED/FastLED/blob/master/src/chipsets.h
     retrieved: '2026-12-25'
     notes: 'LPD1886Controller1250Khz and LPD1886Controller1250Khz_8bit are the same clockless controller with the same timing; neither packs 12-bit values'
+  electrical.gpio.min:
+    url: https://www.dmx4all.de/download/manuals_english/datasheet_lpd1886_english.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'input voltage in high level VIH' 0.7 × VDD minimum"
 technical_notes:
   - 'GM pin floating: 256 levels (8-bit); tied low: 4096 levels (12-bit)'
   - Each frame latches automatically 10 us after the last bit; a low of more than 24 us marks the start of a new frame

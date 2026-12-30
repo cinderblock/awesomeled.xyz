@@ -39,6 +39,8 @@ datasheet:
 electrical:
   output_voltage: 24V
   output_voltage_notes: OUT port rating; absolute maximum 30V
+  gpio:
+    min: 3.8V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1803
 physical:
@@ -89,3 +91,7 @@ sources:
     url: https://web.archive.org/web/20190220135348id_/http://www.titanmec.com:80/index.php/product/download/id/223.html
     retrieved: '2026-12-25'
     notes: "V1.5 timing section 1: '24bit的数据结构', sent in R, G, B order"
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20190220135348id_/http://www.titanmec.com:80/index.php/product/download/id/223.html
+    retrieved: '2026-11-28'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 3.8 V minimum to VDD; Vil GND to 1.5 V"

@@ -50,6 +50,10 @@ electrical:
   max_current_notes: Constant current 3-45mA; three external resistors (R-EXTA/B/C) each set one output group
   current_programmable: true
   current_range: 3-45mA
+  gpio:
+    min: 3.65V
+    notes: 0.73 × VDD, at a 5V supply
+  quiescent_current: 7.5mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/mbi6023
 physical:
@@ -105,6 +109,14 @@ sources:
     url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
     retrieved: '2026-11-18'
     notes: Two-wire CKI/SDI interface; packet = prefix (CKI and SDI low for more than 172 CKI cycles), 48-bit header (16-bit mode) or 30-bit header (10-bit mode) holding the command and N-1 (N = number of ICs), then 12 words per IC, last IC first. Same packet format as the MBI6020, but each IC takes 12 words instead of 3, so the header's IC count differs for the same pixel count.
+  electrical.gpio.min:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
+    retrieved: '2026-11-28'
+    notes: "p8: Input voltage 'H' level VIH 0.73 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
+    retrieved: '2026-11-28'
+    notes: "p8: Supply current 'Off' IDD(off) 7.5 mA (typical), outputs off, Rext=3.6kΩ"
 technical_notes:
   - POL pin selects output polarity, so the chip can drive external regulators or MOSFETs as a PWM controller; with POL low it accepts only 10-bit data.
   - Phase-inverted clock output (CKO) to stop pulse-width distortion accumulating along the chain.

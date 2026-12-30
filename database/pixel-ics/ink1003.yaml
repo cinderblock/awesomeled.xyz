@@ -31,6 +31,9 @@ electrical:
   max_current: 18mA
   max_current_notes: Constant-current sinks, 17-19mA (18.6mA in the description); +/-1% between channels, +/-3% between chips
   quiescent_current: 1mA
+  gpio:
+    min: 4V
+    notes: 0.8 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ink1003
 physical:
@@ -66,6 +69,10 @@ sources:
     url: https://monitor.espec.ws/download.php?id=205360
     retrieved: '2026-11-18'
     notes: One-line return-to-zero code, 24 bits per chip, R then G then B, MSB first; T0H 0.25us, T1H 1.0us, T0L 1.0us, T1L 0.25us (+/-75ns); RESET is a low signal of more than 24us
+  electrical.gpio.min:
+    url: https://monitor.espec.ws/download.php?id=205360
+    retrieved: '2026-11-28'
+    notes: "p2: 'Input voltage level VIH' 0.8 × VDD minimum"
 technical_notes:
   - POL pin (pin 7) inverts the outputs so the chip can drive external transistors or constant-current drivers for high-power LEDs
   - "'When 800KHz, it can achieve 1024Pixels cascade connection'"

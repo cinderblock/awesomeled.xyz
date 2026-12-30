@@ -46,6 +46,7 @@ electrical:
   max_current_notes: Per channel, 3-45mA (3-30mA on a 3.3V supply); one external resistor sets all outputs and the 7-bit current gains scale each colour group
   current_programmable: true
   current_range: 3-45mA
+  quiescent_current: 3mA
 physical:
   packages:
     - SSOP-24
@@ -128,6 +129,10 @@ sources:
     url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
     retrieved: '2026-12-10'
     notes: "'192-bit gray scale data ... 16-bit x 12 channels'; 'Each driver 4x3x16 bits' (48 bits per RGB group), plus 24 bits of current gain per driver in current gain mode and one 48-bit header per packet"
+  electrical.quiescent_current:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-23'
+    notes: "p8: Supply current 'Off' IDD(off) 3.0 mA (typical), all channels off, REXT open"
 technical_notes:
   - 'Protocol: packet = prefix (a time-out with CKI low, one CKI pulse, another time-out; at least 21 µs each), a 48-bit header, then the data for each IC, last IC first, MSB first. Header: 8-bit command, 14-bit wait counter (all 0), 14 bits holding the number of ICs minus 1 (10 bits used), 8 configuration bits, 4 reserved bits'
   - "Commands: 8'b11110011 gray scale without current gain (192 bits per IC, OUTC3 first down to OUTA0), 8'b11010101 gray scale with current gain (24 bits of gain for OUTC, OUTB, OUTA, then the 192 bits), 8'b11000001 software reset"

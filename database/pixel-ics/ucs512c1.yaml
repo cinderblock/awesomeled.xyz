@@ -57,6 +57,9 @@ electrical:
   current_programmable: true
   current_range: 2.4-20.4mA
   quiescent_current: 3mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/dmx512-d
 physical:
@@ -120,6 +123,10 @@ sources:
     url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
     retrieved: '2026-12-11'
     notes: "'Control mode: UCS512C1/C1L/C2/C2L are differential parallel connection'; the data pins are AI ('Differential signal, positive') and BI ('Differential signal, negative'): asynchronous DMX512 on an RS-485 pair, no clock"
+  electrical.gpio.min:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-23'
+    notes: "p4: 'High level input voltage VIH' 0.7 × VDD minimum"
 technical_notes:
   - 'Addressing: up to 4096 channels. Address and parameters are written either chip by chip along a PI/PO line chained between chips (cascaded writing) or as one value to every chip on the bus (parallel writing, which works even with a broken PI/PO line)'
   - 'Field modes 4, 3, 2 or 1: four DMX512 fields map to R, G, B, W; three to R, G, B with W off; two to RG and BW; one drives all four outputs (for paralleling outputs)'

@@ -41,6 +41,7 @@ electrical:
   supply_voltage: 4.5-5.5V
   supply_voltage_notes: 'VDD 5V; 6-40V supplies feed VDD through a series resistor (100 ohm at 6V, 1K-3K at 12V, 3K-10K at 24V) with a decoupling capacitor to ground'
   gpio:
+    min: 3.5V
     notes: 'VIH 0.7 x VDD, VIL 0.3 x VDD'
   max_current: 17mA
   max_current_notes: Fixed constant current per output (absolute maximum 20mA); the output needs more than 1.4V across it to regulate
@@ -119,6 +120,10 @@ sources:
     url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
     retrieved: '2026-12-10'
     notes: "'单线传输模式，数据速率可变，最高数据速率1.25MHz'; 开关参数: 数据速率 TDAT 0.1~1.25 MHz"
+  electrical.gpio.min:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-23'
+    notes: 'p4: VIH 0.7 × VDD minimum'
 technical_notes:
   - 'Single-wire return-to-zero code: recommended 0 code 200ns high + 600ns low, 1 code 600ns high + 200ns low (T0H 150-340ns, T1H 450-9000ns, each bit at least 800ns)'
   - 'Each chip takes 96 bits (R1 G1 B1 ... R4 G4 B4, 8 bits each) and then forwards the rest on SDO; the datasheet says each byte is sent low bit first'

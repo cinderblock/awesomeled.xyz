@@ -49,6 +49,11 @@ datasheet:
         sha256: c3662b04d9535ac2fc617d337fc3bf8d927606e8ed23af48a3694184d0379749
         retrieved: '2026-12-26'
         source: https://www.chinaasic.com/websiteManage/product/20201228150516065.pdf
+electrical:
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 0.7mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/sm16703
 physical:
@@ -90,3 +95,11 @@ sources:
     url: https://suntechlite.com/wp-content/uploads/2024/08/SM16703P-Specification-Sheet.pdf
     retrieved: '2026-12-25'
     notes: "IBZGZIV1.3 p1: 'Signal transmission speed: 800Kbps'"
+  electrical.gpio.min:
+    url: https://suntechlite.com/wp-content/uploads/2024/08/SM16703P-Specification-Sheet.pdf
+    retrieved: '2026-12-26'
+    notes: "p4: 'Input signal threshold voltage' VIH 0.7 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://suntechlite.com/wp-content/uploads/2024/08/SM16703P-Specification-Sheet.pdf
+    retrieved: '2026-12-26'
+    notes: "p4: 'Quiescent Current' 0.7 mA (typical), VDD = 4.5V, outputs off"

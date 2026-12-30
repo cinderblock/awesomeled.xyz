@@ -36,6 +36,9 @@ datasheet:
 electrical:
   supply_voltage: 5V
   quiescent_current: 1mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/sk6812
 price:
@@ -66,3 +69,7 @@ sources:
     url: https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf
     retrieved: '2026-11-18'
     notes: 'SK6812 Technical Data Sheet Rev. No. 01 (LED Color / szledcolor.com, Adafruit-hosted). Product overview + timing: 24 bits GRB per pixel, T0H 0.3 us / T1H 0.6 us, reset 80 us (frame diagram says >=50 us).'
+  electrical.gpio.min:
+    url: https://www.normandled.com/upload/201805/SK6812%205050%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p6: 'The signal input flip threshold VIH' 0.7 × VDD minimum"

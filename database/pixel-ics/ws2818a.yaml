@@ -37,6 +37,9 @@ electrical:
   supply_voltage: 5V
   max_current: 16.5mA
   max_current_notes: Constant-current outputs, 15.5-17.5mA (IOL)
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ws2818a
   - http://www.world-semi.com/technology/details-105-4.html
@@ -103,3 +106,7 @@ sources:
     url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
     retrieved: '2026-12-25'
     notes: "V1.0: 'Data transmit in order of RGB, high bit data is first'"
+  electrical.gpio.min:
+    url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'High-level Input VIH' 0.7 × VDD minimum"

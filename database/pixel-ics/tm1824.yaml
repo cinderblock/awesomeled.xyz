@@ -44,6 +44,8 @@ electrical:
   max_current_notes: Fixed constant current per output; shorting outputs together adds 18 mA each (72 mA with all four)
   current_programmable: false
   quiescent_current: 2.8mA
+  gpio:
+    min: 3.5V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1824
   - https://www.enttec.com/pixel-protocols/TM1824
@@ -74,5 +76,9 @@ sources:
     url: https://www.lcsc.com/datasheet/C19192204.pdf
     retrieved: '2026-12-25'
     notes: 'V1.2: unipolar RZ single wire, T0h 360 ns, T1h 720 ns, 1.25 us bit, reset >=200 us, 32 bits, high bit first. The channels go out as R, G, B, W, where the SK6812 RGBW sends G, R, B, W'
+  electrical.gpio.min:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1824_V1.1.pdf
+    retrieved: '2026-12-23'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 3.5 V minimum, VDD=5.0V; Vil 0 to 1.5 V"
 technical_notes:
   - Powers up with all outputs off

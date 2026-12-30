@@ -31,6 +31,9 @@ electrical:
   current_programmable: true
   current_range: 0.5-25mA
   quiescent_current: 2.7mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/icnd2110
   - https://www.enttec.com/pixel-protocols/ICND2110
@@ -86,6 +89,10 @@ sources:
     url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
     retrieved: '2026-12-25'
     notes: 'V1.1 p4: 2.7 mA typical with the outputs off and Rext open; 4.8 mA with Rext at 1.24 kΩ'
+  electrical.gpio.min:
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2026-12-26'
+    notes: "p5: 'High level logic input voltage VIH' 0.7 × VDD minimum"
 technical_notes:
   - Twelve outputs, so four RGB LEDs per chip. Advatek says three
   - One resistor sets the current of all twelve outputs

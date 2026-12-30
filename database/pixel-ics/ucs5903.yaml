@@ -34,6 +34,9 @@ electrical:
   max_current: 45mA
   max_current_notes: Per channel. With the FB pins floating the built-in feedback resistors give 17.5mA on OUT1 and OUT2 and 17mA on OUT3; an external resistor on each FB pin raises it (39 ohm for 36mA). 60mA absolute maximum
   current_programmable: true
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 physical:
   packages:
     - DIP-14
@@ -95,6 +98,10 @@ sources:
     url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
     retrieved: '2026-12-11'
     notes: "通讯协议和时序 (figure: '32位起始帧数据', '第1点的16位灰度数据', '第2点的16位灰度数据'): '前32 位“0”为起始帧，后移入的数据为数据帧，起始帧和数据帧都是高位先移入，在CIN 上升沿时打入'; '距离输入最近的LED 灯是第一个数据帧，其格式包含起始位“1”和RGB 三组5 位的灰度值'; '在数据依次移入各点以后，再发对应点数的附加脉冲，新数据开始生效'. That is the LPD6803 frame."
+  electrical.gpio.min:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-23'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"
 technical_notes:
   - 'Pins: DIN, CIN, DOUT, COUT, OUT1-OUT3 (red, blue, green) with one feedback pin each (FB1-FB3), MODE, VCC, VOUT (4.5V rail, 0.1 uF to ground) and GND; data and clock are regenerated for the next chip'
   - 'Frame: 32 zero bits, then 16 bits per point (start bit 1 + 5-bit R, G, B), MSB first on the rising clock edge; after the last point, one extra clock pulse per point makes the new data take effect'

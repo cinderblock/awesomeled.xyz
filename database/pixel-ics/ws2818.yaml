@@ -36,6 +36,9 @@ electrical:
   supply_voltage_notes: Built-in regulator; VDD is fed through one resistor from the 12V or 24V supply. Electrical characteristics are given at VDD 4.5-5.5V
   max_current: 18.5mA
   max_current_notes: Constant-current outputs, 17.5-19.5mA (IOL)
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ws2818
 physical:
@@ -83,6 +86,10 @@ sources:
     - url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
       retrieved: '2026-12-25'
       notes: 'WS2818B V1.5: T0H 220-380ns; T1H, T0L, and T1L each 580ns-1us; reset over 280us'
+  electrical.gpio.min:
+    url: https://www.superlightingled.com/PDF/WS2818.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'High-level Input VIH' 0.7 × VDD minimum"
 technical_notes:
   - "Features: '12V/24V available'. The datasheets that followed shortened the timing (T0H 220-380ns; T1H 580ns-1.6us on the WS2818A, 580ns-1us on the WS2818B since V1.5) and the reset (over 280us)."
   - When BIN is the first chip's input, the controller sends 24 more bits than on DIN, so both inputs drive the same number of pixels.

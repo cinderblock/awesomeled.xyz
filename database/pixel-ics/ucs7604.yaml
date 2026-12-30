@@ -47,6 +47,9 @@ electrical:
   max_current_notes: Set by the REXT resistor (IO = 256 / R_REXT), then scaled per channel in 16 software steps
   current_programmable: true
   current_range: 0-60mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ucs7604
   - https://www.enttec.com/pixel-protocols/UCS7604
@@ -82,6 +85,10 @@ sources:
     url: https://www.led-stuebchen.de/download/UCS7604.pdf
     retrieved: '2026-12-25'
     notes: "VER1.1: the pin map is headed 'SOP10', and the package drawing is SOP10"
+  electrical.gpio.min:
+    url: https://www.led-stuebchen.de/download/UCS7604.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: 'High level input current Vih' (the row is the voltage) 0.7 × VDD minimum"
 technical_notes:
   - 'Data depth is selectable: 8-bit (gamma 2.2 expanded to 16-bit), 12, 14 or 16 bits per channel; bits per chip on the wire follow the depth and field mode'
   - 'Field mode sets how many values each chip takes: 1 (one value for all four outputs), 2 (RG and BW pairs), 3 (RGB, W off) or 4 (RGBW)'

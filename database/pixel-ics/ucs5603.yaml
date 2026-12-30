@@ -39,6 +39,9 @@ electrical:
   max_current_notes: UCS5603B; the UCS5603A tops out at 24 mA
   current_programmable: true
   current_range: 1.5-24mA (UCS5603A) or 3-48mA (UCS5603B), 16 steps per channel
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ucs5603
   - https://www.enttec.com/pixel-protocols/UCS5603
@@ -82,6 +85,10 @@ sources:
     url: https://media.ledyi.com/ucs5603-datasheet_10a5b0d33bbbd52dad636818f8d527eeaf666755cb5d483bc36ff1f6ea804c5f.pdf
     retrieved: '2026-11-18'
     notes: "12-bit RGB with a dual-input bad-point resume. Datasheet: 4096 gray, 800K/s, DIN + FDIN. Falcon's PixelTypes table files UCS5603 under its 'SJ1221' type (3 ch x 12 bit)."
+  electrical.gpio.min:
+    url: https://media.ledyi.com/ucs5603-datasheet_10a5b0d33bbbd52dad636818f8d527eeaf666755cb5d483bc36ff1f6ea804c5f.pdf
+    retrieved: '2026-11-28'
+    notes: "p4: 'High level input voltage VIH' 0.7 × VDD minimum"
 technical_notes:
   - 'Per-channel current is set in software in 16 steps: UCS5603A 1.5-24 mA (power-on 18 mA), UCS5603B 3-48 mA (power-on 36 mA)'
   - DIN and FDIN are decoded in parallel and the chip switches to the healthy input; the controller's FDO port feeds the first chip's FDIN

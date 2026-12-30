@@ -17,6 +17,10 @@ datasheet:
     sha256: 13af73ced46500760f142e6be23c34d4d4f11bcacb9a128a203f5d0df46615e2
     retrieved: '2026-11-28'
     source: https://www.superlightingled.com/PDF/UCS1903%20datasheet.pdf
+electrical:
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ucs1903
 physical:
@@ -31,3 +35,7 @@ sources:
     url: https://www.superlightingled.com/PDF/UCS1903%20datasheet.pdf
     retrieved: '2026-11-18'
     notes: UCS1903 datasheet V. 1.0 (English; reseller superlightingled.com copy), Functional Description + timing table.
+  electrical.gpio.min:
+    url: https://www.superlightingled.com/PDF/UCS1903%20datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p2: 'High level input voltage VIH' 0.7 × VDD minimum"

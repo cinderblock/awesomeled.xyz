@@ -37,6 +37,9 @@ electrical:
   output_voltage_notes: Voltage endurance of the LED outputs
   max_current: 17.5mA
   max_current_notes: Default constant-current output; the minimum is 11 mA
+  gpio:
+    min: 4V
+  quiescent_current: 2mA
 other_links:
   - http://newstar-ledstrip.com/productshow855.html
 physical:
@@ -62,3 +65,11 @@ sources:
     - url: http://newstar-ledstrip.com/productshow855.html
       retrieved: '2026-12-25'
       notes: '"Use e-RZ code, serial data frequency 800kHz"; two-signal data input for redundancy'
+  electrical.gpio.min:
+    url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf
+    retrieved: '2026-12-23'
+    notes: "p4: 'The Signal Input flip threshold VIH' 4 V minimum, VDD=5.0V"
+  electrical.quiescent_current:
+    url: https://www.ledstrip-newstar.com/wp-content/uploads/sites/59/2020/06/NS8808-LED.pdf
+    retrieved: '2026-12-23'
+    notes: "p4: 'Static power consumption' IDD 2 mA (typical)"

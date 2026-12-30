@@ -27,6 +27,10 @@ datasheet:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8206-datasheet.pdf
       host: community
       notes: Same LEDYi copy, older URL
+electrical:
+  gpio:
+    min: 2V
+  quiescent_current: 1.8mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/gs8206
 physical:
@@ -49,3 +53,11 @@ sources:
     url: https://media.ledyi.com/gs8206-datasheet_5483119271b646243fa0f79c2eefc9b872194634f0b78c3d92ea852fc432c34e.pdf
     retrieved: '2026-12-25'
     notes: 'V0.2 pin table and block diagram: a second series data input, SDI2, beside SDI'
+  electrical.gpio.min:
+    url: https://media.ledyi.com/gs8206-datasheet_5483119271b646243fa0f79c2eefc9b872194634f0b78c3d92ea852fc432c34e.pdf
+    retrieved: '2026-11-28'
+    notes: "p4: 'High Input Logic Voltage VIH' 2 V minimum; VIL 1 V maximum"
+  electrical.quiescent_current:
+    url: https://media.ledyi.com/gs8206-datasheet_5483119271b646243fa0f79c2eefc9b872194634f0b78c3d92ea852fc432c34e.pdf
+    retrieved: '2026-11-28'
+    notes: "p4: 'Static current Ichip' 1.8 mA"

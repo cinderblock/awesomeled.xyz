@@ -49,6 +49,8 @@ electrical:
   max_current_notes: Fixed constant current; the older V1.0 says 15 mA (14-16 mA)
   current_programmable: false
   quiescent_current: 1.2mA
+  gpio:
+    min: 3.5V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1934
   - https://www.enttec.com/pixel-protocols/TM1934
@@ -86,5 +88,9 @@ sources:
     - url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
       retrieved: '2026-12-25'
       notes: 'V1.0 (English): 14 / 15 / 16 mA'
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20200224201035id_/http://www.titanmec.com:80/index.php/project/download/id/680.html
+    retrieved: '2026-11-28'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 3.5 V minimum, VDD=5.0V; Vil 0 to 1.5 V"
 technical_notes:
   - 'Test modes: the chip can be locked to DI-only or FDI-only input to check wiring during aging and installation (datasheet, Functions of different operating modes)'

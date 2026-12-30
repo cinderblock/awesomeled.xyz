@@ -45,6 +45,7 @@ electrical:
   supply_voltage: 3.8-30V
   supply_voltage_notes: VDH pin; DC characteristics are tabulated at 24, 5, 4.3 and 3.8 V, and the top channel current falls with the supply (24.6mA at 24 V, 21.4mA at 5 V, 11.9mA at 3.8 V)
   gpio:
+    min: 3.5V
     notes: 'VIH 0.7 x VDD, VIL 0.3 x VDD; VDD is the internal supply, 5.0 V when VDH is 5.5 V or more'
   max_current: 24.6mA
   current_programmable: true
@@ -125,6 +126,10 @@ sources:
     url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
     retrieved: '2026-12-10'
     notes: "'Extended protocol of return-to-zero (RZ) code', page 13: after a reset, 8 bits per channel (Ch00b7 ... Ch00b0), three channels per chip, each chip shaping and forwarding the rest; 'A single code uses a duty cycle of 1:3, with a standard transmission speed of 800 kHz' (code 0 high for 1/4 T, code 1 high for 3/4 T, T = 1/800kHz), reset >300us. 'The extended return-to-zero code is compatible with the ordinary return-to-zero code, so it is suitable for most return-to-zero code controls on the market.'"
+  electrical.gpio.min:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-23'
+    notes: "p6: 'Logic high-level input voltage VIH' 0.7*VDD minimum; internal supply VDD 5.0 V"
 technical_notes:
   - Outputs stay off at power-on until valid data arrives, and hold the last frame when data stops
   - "A channel anomaly detection mode, switched on in software, lights the pixel's own LEDs to flag a faulty input: red for a main channel (SDI) fault, red + blue for an auxiliary channel (SDI2) fault, and for faults on both, red + green + blue (cold joint or open circuit) or green (reversed or shorted)"

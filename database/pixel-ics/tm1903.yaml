@@ -59,6 +59,8 @@ electrical:
   max_current_notes: Fixed constant current, 13.3-14.7 mA
   current_programmable: false
   quiescent_current: 1.2mA
+  gpio:
+    min: 3.5V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1903
   - https://www.enttec.com/pixel-protocols/TM1903
@@ -91,3 +93,7 @@ sources:
     url: https://www.lcsc.com/datasheet/C5352786.pdf
     retrieved: '2026-12-25'
     notes: 'V1.3 timing and function sections: T0H 360 ns (max 410), T1H 720 ns (min 650), 1.25 us bit, 24 bits R G B, high bit first. The WS2811 frame, with one difference: the reset is 200-20000 us, so it has an upper limit too'
+  electrical.gpio.min:
+    url: https://media.ledyi.com/tm1903-datasheet_102d51ddfa211a8055eed209fab8fb5a4145d05f6a27dbc5880a3b8e7a2a3417.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'High level input voltage Vih' 3.5 V minimum, VDD=5.0V"

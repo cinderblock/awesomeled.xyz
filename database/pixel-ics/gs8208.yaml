@@ -45,6 +45,10 @@ datasheet:
         retrieved: '2026-12-26'
         source: https://www.artleds.com/images/Specs/gs8208-datasheet.pdf
   third_party_testing: https://www.advateklighting.com/pixel-protocols/gs8208
+electrical:
+  gpio:
+    min: 4V
+  quiescent_current: 2.5mA
 physical:
   packages:
     - SOP-8
@@ -74,3 +78,11 @@ sources:
     url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
     retrieved: '2026-12-25'
     notes: 'V0.7 p1, Device Information: SOP8, DFN8, SOT23-8, and an LED5050 package (the pixels entry)'
+  electrical.gpio.min:
+    url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+    retrieved: '2026-12-26'
+    notes: "p6: 'Logical high-level input voltage VIH' 4 V minimum; VIL 1 V maximum"
+  electrical.quiescent_current:
+    url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+    retrieved: '2026-12-26'
+    notes: "p6: 'Static current ICHIP' 2.5 mA at VDH=12V (3 at 15 V, 4 at 24 V)"

@@ -43,6 +43,9 @@ electrical:
   output_voltage_notes: Recommended maximum; 30V absolute maximum
   supply_voltage: 5V
   supply_voltage_notes: Built-in 5V regulator, so 6-24V supplies feed VDD through a series resistor (1.2-1.5K at 12V, 3.8-4.2K at 24V)
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - http://szucs.cn/page136
 physical:
@@ -84,6 +87,10 @@ sources:
     - url: http://szucs.cn/page136
       retrieved: '2026-12-25'
       notes: "Maker's table: 30 V for the UCS1909BS"
+  electrical.gpio.min:
+    url: https://datasheet4u.com/pdf/905176/UCS1909B.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"
 technical_notes:
   - 'UCS1909BS outputs are constant-voltage (no current regulation; LED resistors set the current), 50 mA max per output (maker table); the constant-current sibling is the UCS2909'
   - "Falcon's pixel-type table lists UCS1909 as an alternative of its WS2811 type (https://pixelcontroller.com/store/PixelTypes.html)"

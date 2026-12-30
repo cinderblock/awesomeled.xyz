@@ -45,6 +45,9 @@ electrical:
   supply_voltage_notes: VDD has a built-in 5 V regulator; 12 or 24 V supplies feed it through a series resistor (1K at 12 V, 3K at 24 V)
   max_current: 50mA
   max_current_notes: UCS1912BS outputs are constant-voltage (no current regulation; LED resistors set the current)
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - http://szucs.cn/page165?article_id=19
   - http://szucs.cn/page136
@@ -83,6 +86,10 @@ sources:
     url: https://datasheet4u.com/pdf/753096/UCS1912B.pdf
     retrieved: '2026-11-20'
     notes: 'UCS1912B ver2.3, page 6: T0H 0.4 us, T1H 0.8 us, reset over 24 us; 96 bits per chip, R G B, high bit first'
+  electrical.gpio.min:
+    url: https://datasheet4u.com/pdf/753096/UCS1912B.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"
 technical_notes:
   - Power-on self-test lights the LEDs blue (maker note)
   - 'Put at least 120 ohms in series with DIN and DOUT at 24 V, 68 ohms at 12 V (maker note)'

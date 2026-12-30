@@ -30,6 +30,7 @@ electrical:
   supply_voltage: 4.5-7.5V
   supply_voltage_notes: Built-in LDO with a 4.5 V regulator output (Vout pin)
   gpio:
+    min: 3.5V
     notes: 'VIH 0.7 x VDD, VIL 0.3 x VDD'
   max_current: 45mA
   max_current_notes: 'Per channel; 18-20 mA from the built-in resistor when FB floats, higher with an external FB resistor (absolute maximum 60 mA)'
@@ -77,6 +78,10 @@ sources:
     url: https://web.archive.org/web/20120312160731/http://www.leds.ru/pdf/D705_en.pdf
     retrieved: '2026-11-18'
     notes: "'Communication protocol and timing': 32 bits of 0 as the start frame, then per chip one start bit '1' and three 5-bit RGB gray values, MSB first on the rising edge of Cin; a further clock pulse per chip makes the new data take effect. That is the LPD6803 frame."
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20120312160731id_/http://www.leds.ru/pdf/D705_en.pdf
+    retrieved: '2026-11-28'
+    notes: "p5: 'High level input voltage VIH' 0.7 × VDD minimum"
 technical_notes:
   - Built-in 1.2 MHz ring oscillator keeps the outputs modulating (free-run) without a running clock, so a static image holds
   - 'MODE pin: high (default) for constant-current outputs, low to drive external transistors in constant-voltage mode'

@@ -56,6 +56,9 @@ electrical:
   max_current_notes: Per channel; the full-scale current is fixed (the 10-pin package has no REXT pin) and each channel is scaled down in 64 software steps
   current_programmable: true
   quiescent_current: 3mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/dmx512-d
 physical:
@@ -121,6 +124,10 @@ sources:
     url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
     retrieved: '2026-12-11'
     notes: "'Control mode: differential parallel connection, supports up to 4096 channels'; pin table 'UCS512H4L/UCS512H5L/UCS512H0L', pins 8 'A: Differential signal, positive' and 9 'B: Differential signal, negative': asynchronous DMX512 on an RS-485 pair, no clock"
+  electrical.gpio.min:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-23'
+    notes: "p5: 'High level input voltage VIH' 0.7 × VDD minimum"
 technical_notes:
   - 'Addressing: up to 4096 channels. With automatic addressing on (the factory default), each chip passes the next address down the PI/PO line at power-up, so a replaced fixture picks up its address by itself; addresses assigned this way stop at 1501'
   - 'Field modes 4, 3, 2 or 1: four DMX512 fields map to R, G, B, W; three to R, G, B with W off; two to RG and BW; one drives all four outputs'

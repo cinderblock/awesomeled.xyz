@@ -49,6 +49,10 @@ datasheet:
         sha256: c295b449bdb2bdffd120cf7a59ac47a5fa9faae9194ca8dbbe2fb632e2f0b13f
         retrieved: '2026-12-26'
         source: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1914-TitanMicro.pdf
+electrical:
+  gpio:
+    min: 3.5V
+  quiescent_current: 1.2mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1914
 physical:
@@ -96,5 +100,13 @@ sources:
     url: https://web.archive.org/web/20200224201024id_/http://www.titanmec.com:80/index.php/project/download/id/678.html
     retrieved: '2026-12-25'
     notes: "V1.2 features: '数据传输速率800KHz'"
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20200224201024id_/http://www.titanmec.com:80/index.php/project/download/id/678.html
+    retrieved: '2026-11-28'
+    notes: "p4: '高电平输入电压 Vih' (high-level input voltage) 3.5 V minimum, VDD=5.0V; Vil 0 to 1.5 V"
+  electrical.quiescent_current:
+    url: https://web.archive.org/web/20200224201024id_/http://www.titanmec.com:80/index.php/project/download/id/678.html
+    retrieved: '2026-11-28'
+    notes: "p4: '静态电流 IDD' (static current) 0.5 / 1.2 / 1.5 mA (min / typical / max), VDD=4.0V"
 technical_notes:
   - TM1914A is the SOP-8 version; the listed prices are for TM1914A.

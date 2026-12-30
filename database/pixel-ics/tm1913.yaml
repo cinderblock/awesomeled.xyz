@@ -32,6 +32,9 @@ electrical:
   max_current_notes: Fixed constant current, 17.1-18.9mA; +/-3% between channels, +/-5% between chips
   current_programmable: false
   quiescent_current: 1.65mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 physical:
   packages:
     - SOP-8
@@ -69,6 +72,10 @@ sources:
     url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
     retrieved: '2026-12-25'
     notes: "V1.3 p4: '外控切换至内控时间 Tos, DIN 无脉冲输入' 600 ms minimum; built-in patterns section: '突然丢失300ms左右后，芯片进入内控模式'; data section: '高电平时间不应大于20000μs，否则芯片有可能切换至内控模式'"
+  electrical.gpio.min:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1913_V1.3.pdf
+    retrieved: '2026-12-23'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"
 technical_notes:
   - 'Internal-control mode: with no pulses on DIN the chip plays fixed seven-color patterns in sync and sends its own data downstream (500 kHz, up to 2048 points), so chips after a failed one keep running and strips can run without a controller. The datasheet gives two figures for how long the signal must be gone: 600 ms at least (switching table) and about 300 ms (built-in patterns section)'
   - 'Hold the reset level between 200 us and 20 ms: any longer and the chip may switch to internal control'

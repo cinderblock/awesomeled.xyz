@@ -26,6 +26,9 @@ datasheet:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1829-datasheet.pdf
       host: community
       notes: Same LEDYi copy, older URL
+electrical:
+  gpio:
+    min: 3.5V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1829
 physical:
@@ -43,3 +46,7 @@ sources:
     url: https://www.lcsc.com/datasheet/C5174518.pdf
     retrieved: '2026-11-18'
     notes: Titan Micro TM1829 datasheet V1.5, English
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20221129143749id_/http://titanmec.com/index.php/en/project/download/id/664.html
+    retrieved: '2026-11-28'
+    notes: "p4: 'High level input voltage' VIH 3.5 V minimum, VDD=5.0V"

@@ -34,6 +34,9 @@ electrical:
   current_programmable: true
   current_range: 3-60mA
   quiescent_current: 3mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://cn.made-in-china.com/gongying/szucs1-yBNJUnIHCgWX.html
   - http://szucs.cn/page148
@@ -106,6 +109,10 @@ sources:
     url: https://www.artleds.com/images/Specs/ucs512c4.pdf
     retrieved: '2026-12-10'
     notes: "'控制方式：差分并联'; the only data pins are A (差分信号，正) and B (差分信号，负): asynchronous DMX512 on an RS-485 pair, no clock"
+  electrical.gpio.min:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-23'
+    notes: "p4: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"
 technical_notes:
   - 'Addressing: up to 4096 channels; address and parameters are written over the A/B lines (the programmer needs only A, B and GND), with a PI/PO line chained between chips'
   - 'Field modes 4, 2 or 1: four DMX512 fields map to R, G, B, W; two map to RG and BW; one drives all four outputs (for paralleling outputs)'

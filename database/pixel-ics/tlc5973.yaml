@@ -34,6 +34,7 @@ electrical:
   supply_voltage: 3-6V
   supply_voltage_notes: 3.0-5.5V supplied directly; with the internal shunt regulator (5.9V typ) VCC is fed from a higher LED supply through a series resistor
   gpio:
+    min: 3.5V
     notes: 'VIH 0.7 x VCC, VIL 0.3 x VCC; SDI has a 1 MΩ pull-down'
   max_current: 50mA
   max_current_notes: Per channel, 2-50mA above 4.0V VCC and 2-35mA at or below 4.0V; one resistor on IREF sets all three outputs
@@ -107,6 +108,10 @@ sources:
     url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
     retrieved: '2026-12-10'
     notes: "'The 12-bit write command and 36-bit grayscale (GS) data for OUT0 to OUT2 (for a total of 48 bits of data) must be written to the device.'"
+  electrical.gpio.min:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-23'
+    notes: "p4: 'High-level input voltage SDI' 0.7 × VCC minimum"
 technical_notes:
   - 'Protocol (EasySet): each chip takes a 48-bit packet, MSB first: a 12-bit write command 3AAh, then 12-bit grayscale for OUT0, OUT1 and OUT2. The first two bits of the command are 0 and their rising edges set the bit period tCYCLE'
   - 'Bits are pulse-count coded: one rising edge per tCYCLE is a 0, a second rising edge within half of tCYCLE makes it a 1'

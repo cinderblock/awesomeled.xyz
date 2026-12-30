@@ -38,6 +38,10 @@ datasheet:
 electrical:
   supply_voltage: 5V
   max_current: 5mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 1mA
 images:
   - file: sk6805.webp
     source: https://www.adafruit.com/product/3484
@@ -79,3 +83,11 @@ sources:
     url: https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf
     retrieved: '2026-11-18'
     notes: 'SK6805-2427 specification Rev. 01 (2016-08-08), Adafruit-hosted . Product overview + timing table: one-wire, 24 bits (GRB) per pixel, T0H 0.3 us / T1H 0.6 us (+/-0.15 us), reset 80 us low.'
+  electrical.gpio.min:
+    url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p5: 'The signal input flip threshold VIH' 0.7 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p5: 'Static power consumption IDD' 1 mA (typical)"

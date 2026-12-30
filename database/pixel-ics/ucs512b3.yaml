@@ -58,6 +58,9 @@ electrical:
   max_current_notes: "Preset per channel; the 8-pin package has no current-setting pin. The maker's product table gives 17mA as both the default and the maximum"
   current_programmable: false
   quiescent_current: 1.5mA
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
   - http://szucs.cn/page159
@@ -151,6 +154,10 @@ sources:
     - url: https://www.advateklighting.com/pixel-protocols/dmx512
       retrieved: '2026-12-11'
       notes: Advatek's single-wire DMX512 chip table lists UCS512B3 (RGB, 250 - 750 kbps); differential parts are on its separate DMX512-D page
+  electrical.gpio.min:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-23'
+    notes: "p4: 'high level input voltage Vih' 0.7 × VDD minimum"
 technical_notes:
   - 'Addressing: up to 4096 channels. Addresses are written in one pass along a separate PI/PO line chained from chip to chip (the maker gives 1024 chips per pass), so fixtures can be installed first and addressed afterwards; the address is stored twice in EEPROM'
   - 'Power-on self-test lights white; blue after an address has been written and verified. A new address takes effect without cycling power'

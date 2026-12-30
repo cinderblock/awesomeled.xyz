@@ -39,6 +39,11 @@ datasheet:
         sha256: 7e4052e17c76be2a3a9e17b49d86a9e30fd244666f821d4110545aa031a778c2
         retrieved: '2026-12-26'
         source: https://www.superlightingled.com/PDF/WS2805-IC-Specification.pdf
+electrical:
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 0.6mA
 price:
   - qty: 5
     price: 0.1592
@@ -71,3 +76,11 @@ sources:
     url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
     retrieved: '2026-12-25'
     notes: "V1.6 p1: 'Data transmission speed can reach up to 800 Kbps'"
+  electrical.gpio.min:
+    url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'Input voltage level VIH' 0.7 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'Quiescent current Io' 0.6 mA (typical)"

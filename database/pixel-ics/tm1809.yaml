@@ -43,6 +43,9 @@ datasheet:
 electrical:
   output_voltage: 24V
   output_voltage_notes: Recommended maximum on the OUT ports; the feature list and the absolute maximum say 30V
+  gpio:
+    min: 3.8V
+  quiescent_current: 3mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1809
 physical:
@@ -94,3 +97,11 @@ sources:
     url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html
     retrieved: '2026-12-25'
     notes: "V1.6 switching characteristics: 'fosc1 低速模式' 400 KHz, 'fosc2 高速模式' 800 KHz; pin table: SET '接VDD：低速模式；悬空：高速模式' (to VDD: low speed; floating: high speed)"
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html
+    retrieved: '2026-11-28'
+    notes: "p4: '高电平输入电压 Vih' (high-level input voltage) 3.8 V minimum to VDD; VIL GND to 1.5 V"
+  electrical.quiescent_current:
+    url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html
+    retrieved: '2026-11-28'
+    notes: "p4: 'VDD 电流' (VDD current) 1 / 3 / 5 mA (min / typical / max), outputs open, VDD=5.0V"

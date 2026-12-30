@@ -19,6 +19,10 @@ datasheet:
     sha256: 90244afcee8b2232a230783da6ad31b9ee95fa83d0dc4e4c307b787c2b788279
     retrieved: '2026-11-28'
     source: https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf
+electrical:
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ws2811-v1-4
 physical:
@@ -32,3 +36,7 @@ sources:
     url: https://www.lcsc.com/datasheet/C114581.pdf
     retrieved: '2026-11-18'
     notes: "WorldSemi WS2811 datasheet V2.2 (LCSC C114581), 开关特性 table + revision log: 'V1.4' is the 2018-09-10 datasheet revision that changed T1L and the logic-input spec."
+  electrical.gpio.min:
+    url: https://www.world-semi.com/web/userfiles/productfile/WS2811_V1.5_EN.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'Input voltage level VIH' 0.7 × VDD minimum"

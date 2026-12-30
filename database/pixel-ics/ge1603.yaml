@@ -29,6 +29,10 @@ electrical:
   supply_voltage_notes: 7V recommended maximum
   max_current: 16.5mA
   max_current_notes: Default per output
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 1uA
 images:
   - file: ge1603.webp
     source: https://www.gree-leds.com/web/index.php?topclassid=16&classid=130&id=286&lanstr=en&wap=1
@@ -74,5 +78,13 @@ sources:
     url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
     retrieved: '2026-12-25'
     notes: "p1: 'default current 16.5mA/CH'"
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
+    retrieved: '2026-12-26'
+    notes: "p4: 'High level input voltage VIH' 0.7 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://web.archive.org/web/20230923234801id_/https://www.greeled.net/uploadfile/03/20803/attach/ge1603r-mini-ic-datasheet.pdf
+    retrieved: '2026-12-26'
+    notes: "p4: 'Static current IDD' 1 uA (typical)"
 technical_notes:
   - "Greeled's strip listing: 8 mm 24V tape with 120 SMD3535 LEDs/m driven as 20 pixels/m (6 LEDs per pixel) by GE1603R ICs measuring 3.8 x 1.8 mm"

@@ -50,6 +50,9 @@ electrical:
   output_voltage_notes: Recommended maximum; 30V absolute maximum. The older English sheets say 24V and 28V
   max_current: 18mA
   max_current_notes: Preset constant current
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ucs8904
 physical:
@@ -97,3 +100,7 @@ sources:
     - url: http://szucs.cn/page140
       retrieved: '2026-12-25'
       notes: "Maker's table: default and maximum 18 mA"
+  electrical.gpio.min:
+    url: https://datasheet4u.com/pdf/1513136/UCS8904B.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"

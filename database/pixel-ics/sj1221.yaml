@@ -37,6 +37,7 @@ electrical:
   supply_voltage: 3-6V
   supply_voltage_notes: Logic supply VDD, 5.5 V nominal, from a built-in 5 V regulator; the application diagrams cover 5 V and 12 V supplies
   gpio:
+    min: 3.5V
     notes: 'VIH 0.7 x VDD, VIL 0.3 x VDD'
   max_current: 48mA
   max_current_notes: SJ1221B; the SJ1221A tops out at 24mA
@@ -113,6 +114,10 @@ sources:
     url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
     retrieved: '2026-12-10'
     notes: "Frame: reset (>250 us low), a work code of four 12-bit all-ones words, '000000000001', a low 'W time' of one 12-bit slot and the 4-bit currents R3-R0 G3-G0 B3-B0, then 36 bits per pixel 'R11 ... R0 G11 ... G0 B11 ... B0', high bit first. T0H 0.35 us, T1H 0.7 us, period 1.25 us. The document's own current table is headed UCS5603A / UCS5603B."
+  electrical.gpio.min:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-23'
+    notes: "p4: 'High frequency input voltage Vih' (the high level) 0.7 × VDD minimum"
 technical_notes:
   - Powers up with R, G and B at 50% gray (18mA on the SJ1221A, 36mA on the SJ1221B)
   - 'Every frame starts with a work code that carries the three 4-bit current settings; a controller feeding the backup input (FDIN) of the first chip sends one extra 36-bit word between the work code and the pixel data'

@@ -53,6 +53,10 @@ electrical:
   max_current: 50mA
   current_programmable: true
   current_range: 5-50mA
+  gpio:
+    min: 3.65V
+    notes: 0.73 × VDD, at a 5V supply
+  quiescent_current: 2mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/mbi6020
 physical:
@@ -84,3 +88,11 @@ sources:
     url: https://www.mblock.com.tw/upload/Datasheet/RGB/MBI6020/MBI6020%20Datasheet%20VA%2000_EN.pdf
     retrieved: '2026-12-25'
     notes: "VA.00 p1: 'GP: SSOP16L-150-0.64', 'GFN: QFN16L-3*3-0.5'"
+  electrical.gpio.min:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Preliminary%20Datasheet%20V2.00-EN.pdf
+    retrieved: '2026-12-26'
+    notes: "p8: Input voltage 'H' level VIH 0.73 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.neumueller.com/datenblatt/macroblock/MBI6020%20Preliminary%20Datasheet%20V2.00-EN.pdf
+    retrieved: '2026-12-26'
+    notes: "p8: Supply current 'Off' IDD(off) 2.0 mA (typical), outputs off, Rext=10Ω"

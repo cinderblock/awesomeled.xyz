@@ -44,6 +44,10 @@ datasheet:
         - url: https://www.superlightingled.com/PDF/TM1814-TitanMicro.pdf
           host: community
           notes: with its own page footer
+electrical:
+  gpio:
+    min: 3.5V
+  quiescent_current: 2.8mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1814
 physical:
@@ -85,3 +89,11 @@ sources:
     url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html
     retrieved: '2026-12-25'
     notes: "V1.1 features: '外控模式数据传输速率800KHz'; periods up to 2.5µs (400 kHz) also work"
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html
+    retrieved: '2026-11-28'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 3.5 V minimum, VDD=5.0V; Vil 0 to 1.5 V"
+  electrical.quiescent_current:
+    url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html
+    retrieved: '2026-11-28'
+    notes: "p3: '静态电流 IDD' (static current) 0.5 / 2.8 / 3.5 mA (min / typical / max), VDD=4.0V"

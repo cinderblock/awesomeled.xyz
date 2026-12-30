@@ -22,6 +22,9 @@ datasheet:
 electrical:
   output_voltage: 24V
   output_voltage_notes: Recommended maximum; 30V absolute maximum
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ucs1904
 physical:
@@ -48,3 +51,7 @@ sources:
     url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
     retrieved: '2026-12-25'
     notes: "Recommended operating range: '输出端口耐压 Vout' 24 V; absolute maximum 30 V"
+  electrical.gpio.min:
+    url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"

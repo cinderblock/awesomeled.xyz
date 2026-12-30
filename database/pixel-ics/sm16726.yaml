@@ -30,6 +30,10 @@ electrical:
   supply_voltage_notes: Built-in 5 V regulator; external supply 5-24 V
   current_programmable: true
   current_range: 10-33mA
+  gpio:
+    min: 3.3V
+    notes: The input flips somewhere between 2.9V and 3.3V, at a 5V supply
+  quiescent_current: 2.8mA
 other_links:
   - https://www.chinaasic.com/chipDetails/detail_118.html
 physical:
@@ -80,6 +84,14 @@ sources:
     - url: https://www.chinaasic.com/images/technology/%E6%98%8E%E5%BE%AE%E7%94%B5%E5%AD%90%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%972023%20Q1-V1.1.pdf
       retrieved: '2026-12-25'
       notes: '2023 Q1 guide: SM16726P, 18-60 mA'
+  electrical.gpio.min:
+    url: https://datasheet4u.com/pdf/796033/SM16726.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: '信号输入端翻转阈值 VIH' (input threshold) 2.9 / 3.1 / 3.3 V (min / typical / max), VDD = 5.0V"
+  electrical.quiescent_current:
+    url: https://datasheet4u.com/pdf/796033/SM16726.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: '静态电流 IDD1' 2.8 mA (typical), outputs off"
 technical_notes:
   - R, G and B LED current can be adjusted online for white balance; constant-current error under ±5% (Sunmoon product page)
   - Reverse-polarity protection against swapped power and ground; HBM ESD above 8 kV (Sunmoon product page)
