@@ -1,0 +1,167 @@
+name: QuinLED Dig-Next-2
+status: active
+release_year: 2026
+creator:
+  name: Quindor / Intermittent Technology
+  page: https://quinled.info/dig-next-2/
+vendors:
+  - name: ALLNET China
+    url: https://shop.allnetchina.cn
+    page: https://shop.allnetchina.cn/products/quinled-dig-next-2
+notes: A cased 2-output ESP32 WLED controller for 5 V to 48 V strips, with three separately fused and switched power outputs. For someone who wants a finished QuinLED unit, without choosing a board, an ESP32 module, and a case.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz # external antenna
+    Bluetooth: true
+    USB: USB-C # also a second 5 V power input
+    Microphone: true
+    buttons: 2 # on a 4-pin pluggable terminal, for external buttons
+    GPIO: 4 # QEXP expansion port
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 2
+  connector:
+    ref: pcb-screw-terminal-block
+    notes: 5.08 mm pitch; data and power on separate terminals
+  fuse: 5 A on two power outputs, 10 A on the third; replaceable
+  driver:
+    buffered: true # one level shifter per data output
+  pixels:
+    max_per_output: 600
+    max_total: 1200
+power:
+  connector: Screw terminal, 6.35 mm pitch
+  voltage:
+    min: 5
+    max: 48
+  current:
+    max: 20
+case:
+  dimensions: 93x55.5x32mm
+core:
+  family: ESP32
+  clock: 240000000
+  flash: 8388608
+features:
+  - Each power output is switched on its positive side by an electronic relay
+  - Data outputs survive a short to 48 V and are protected against static discharge
+  - External relay port and I2C (Stemma QT) port
+images:
+  - file: quinled-dig-next-2.webp
+    source: https://shop.allnetchina.cn/products/quinled-dig-next-2
+    credit: ALLNET China
+price:
+  - name: Desktop case
+    price: 34.99
+    form: enclosed
+    sku: QLD-NXT2
+  - name: DIN rail kit
+    price: 37.49
+    form: enclosed
+    sku: QLD-NXT2-D
+price_source:
+  retrieved: '2026-12-30'
+  vendor: ALLNET China
+  url: https://shop.allnetchina.cn/products/quinled-dig-next-2
+related:
+  - type: related
+    ref: controllers/quinled-dig2go
+    notes: The smaller cased QuinLED controller, with one output
+  - type: related
+    ref: controllers/quinled-dig-quad
+    notes: The open QuinLED board with 4 outputs
+software:
+  firmware:
+    - WLED
+    - ESPHome
+    - Moonlight
+sources:
+  status:
+    url: https://shop.allnetchina.cn/products/quinled-dig-next-2
+    retrieved: '2026-12-30'
+    notes: 'Both versions in stock on 2026-12-30'
+  release_year:
+    url: https://quinled.info/dig-next-2-revision-history/
+    retrieved: '2026-12-30'
+    notes: "'2026-01-23 Initial controller release, Board version v1r3b'"
+  inputs.physical:
+    - url: https://quinled.info/dig-next-2-specifications/
+      retrieved: '2026-12-30'
+      notes: "Lists the external antenna, USB-C, built-in microphone, '2x debounced button input', and the QEXP port with 4 GPIO"
+    - url: https://quinled.shop/product/dig-next-2/
+      retrieved: '2026-12-30'
+      notes: "'Wireless Wi-Fi + BT'"
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: 'WLED receives E1.31 (sACN) and Art-Net'
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: 'WLED also takes TPM2.net over UDP'
+  outputs.count:
+    url: https://quinled.shop/product/dig-next-2/
+    retrieved: '2026-12-30'
+    notes: "'2 data + 3 power outputs'"
+  outputs.connector:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: "'2x Green 5.08mm Data output terminals', '3x Red & Black 5.08mm Power output terminals'"
+  outputs.fuse:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: "'Individually fused per output channel', 'User replaceable fuses 2x 5A channel, 1x 10A channel'"
+  outputs.driver.buffered:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: "'2x Individual level-shifters'"
+  outputs.pixels.max_per_output:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: "'For WLED a total of ~1200 LEDs divided over the 2 output ports (600 per port) is suggested'"
+  outputs.pixels.max_total:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: 'A suggestion, not a hard limit'
+  power.connector:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: "'1x Orange 6.35mm Power input terminal'"
+  power.voltage:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: "'Auto and True 5V-48V support'"
+  power.current.max:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: "'Suggest max power is 15A but the board can easily handle the max 20A current possible with the default fuse set'"
+  case.dimensions:
+    url: https://shop.allnetchina.cn/products/quinled-dig-next-2
+    retrieved: '2026-12-30'
+  core:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: 'ESP32, dual core, 240 MHz, 8 MB flash, 2 MB PSRAM'
+  features:
+    url: https://quinled.info/dig-next-2-specifications/
+    retrieved: '2026-12-30'
+    notes: "'Turned off on the + side so when off nothing can short!'; 'A continuous direct short to the data terminal with up to 48V will not kill the hardware'"
+  software.firmware:
+    - url: https://quinled.info/dig-next-2-specifications/
+      retrieved: '2026-12-30'
+      notes: "'100% compatible with WLED, ESPhome, FastLED, Moonlight'"
+    - url: https://quinled.shop/product/dig-next-2/
+      retrieved: '2026-12-30'
+      notes: "'ships with WLED and can be reflashed with ESPHome'"
+technical_notes:
+  - The maker suggests 15 A in total. 20 A is what the standard fuses allow.
+  - The USB-C port can keep the controller running on 5 V while the strip supply is off.
+wled_compatible: true
