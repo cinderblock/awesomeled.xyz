@@ -9,6 +9,8 @@ vendors:
   - name: Plastic Supplier
     page: https://example.com/shop/opal-acrylic
 notes: Opal acrylic tuned for LED hot-spot hiding; sold cut to size.
+datasheet:
+  url: https://example.com/opal-acrylic.pdf
 form: # sheet, film, foam, tube, fiber, fabric, liquid, moldable, resin, loose
   - sheet
 links:
@@ -19,6 +21,8 @@ optical:
   color_rendition: 4 # ratings: 1 (poor) to 5 (excellent)
   light_transmission: 3-4 # a range when it varies by grade or thickness
   diffusivity: 5
+  light_passed: 60-78% # the maker's figure, over the grades sold
+  diffusion_angle: 40-110° # full angle at half brightness (FWHM)
   tints: # tinted (white/opal/coloured) and/or clear
     - tinted
   properties: # diffusive, backlight, edge-lit, transmissive, transparent
@@ -29,6 +33,12 @@ physical:
   fire_retardant: true
   sample_thickness: 3mm # always with a unit: mm, in, um
   sizes_available: up to 1220x2440mm
+price: 13.87 # one piece; its size goes in price_source.notes
+price_source:
+  notes: 12 x 12 in, 1/8 in thick
+  retrieved: '2026-12-30'
+  url: https://example.com/shop/opal-acrylic
+  vendor: Plastic Supplier
 pricing:
   price_range: $$$ # $ to $$$$$$
 purpose_made: true

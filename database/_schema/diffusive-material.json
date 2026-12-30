@@ -81,6 +81,16 @@
         "color_rendition": { "$ref": "#/definitions/rating" },
         "light_transmission": { "$ref": "#/definitions/rating" },
         "diffusivity": { "$ref": "#/definitions/rating" },
+        "light_passed": {
+          "type": "string",
+          "pattern": "^[<>]?\\d+(\\.\\d+)?(-\\d+(\\.\\d+)?)?%$",
+          "description": "Share of the light that gets through (total luminous transmittance), as the maker publishes it: '25%', '>85%', or a range over the grades and thicknesses sold ('45-87%')"
+        },
+        "diffusion_angle": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?(-\\d+(\\.\\d+)?)?°$",
+          "description": "How far a narrow beam is spread: the full angle between the two directions where it is half as bright (FWHM). Double a half-power angle measured from the axis, and say so in sources. A range over the grades sold ('20-116°')."
+        },
         "tints": {
           "type": "array",
           "minItems": 1,
@@ -126,6 +136,12 @@
         "price_range": { "$ref": "common.json#/definitions/price_range" }
       }
     },
+    "price": {
+      "$ref": "common.json#/definitions/price",
+      "description": "What one piece costs at the shop in price_source, whose notes give the piece's size. Pieces differ, so tables compare price_range instead."
+    },
+    "price_source": { "$ref": "common.json#/definitions/price_source" },
+    "datasheet": { "$ref": "common.json#/definitions/datasheet" },
     "links": {
       "type": ["object", "null"],
       "additionalProperties": false,
