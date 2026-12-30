@@ -37,6 +37,7 @@ SSOP
 SOIC
 QFN
 SOT
+tinyurl
 TSSOP
 SOP
 PDIP
@@ -280,6 +281,7 @@ valueonly
 Vari
 voron
 Wayback
+youtu
 zener
 zigbee
 

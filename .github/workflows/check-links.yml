@@ -57,7 +57,7 @@ jobs:
             // The BLOCKED section runs from its header to the next ===== rule.
             const blocked = full.match(/^={10,}\nBLOCKED \((\d+)\)[^\n]*\n([\s\S]*?)(?=^={10,}$)/m);
             const report = blocked ? full.replace(blocked[0], () => '') : full;
-            const summary = (log.match(/^ok \d+ \| dead \d+ \| check \d+( \| blocked \d+)?( \| back \d+)?$/m) ?? ['(no summary — checker crashed?)'])[0];
+            const summary = (log.match(/^ok \d+ \| dead \d+ \| check \d+( \| blocked \d+)?( \| back \d+)?( \| moved \d+)?$/m) ?? ['(no summary — checker crashed?)'])[0];
             const prices = (log.match(/^prices: \d+ dated \| \d+ stale \| \d+ undated$/m) ?? [''])[0];
             // check-prices has the same layout; its last section is the unread ones.
             const shopLog = fs.existsSync('check-prices.log') ? fs.readFileSync('check-prices.log', 'utf8') : '';
@@ -96,7 +96,7 @@ jobs:
               '',
               `**${shops}**`,
               '',
-              'DEAD urls need a `dead_links` entry (stubs below); CHECK urls are erroring and need a human look. BLOCKED urls are on sites that refuse scripts, so they are unverified. Stale prices need re-checking at their source (bump `price_source.retrieved`). Under Prices, CHANGED ones no longer match the page at the shop: correct the price, or say in `price_source.notes` why the page differs. The pull request from `ci/check-prices` holds the confirmed ones. See the workflow run for the full log.',
+              'DEAD urls need a `dead_links` entry (stubs below); CHECK urls are erroring and need a human look. BLOCKED urls are on sites that refuse scripts, so they are unverified. MOVED ones answer at another address: point the entry there, or note that the product is gone. Stale prices need re-checking at their source (bump `price_source.retrieved`). Under Prices, CHANGED ones no longer match the page at the shop: correct the price, or say in `price_source.notes` why the page differs. The pull request from `ci/check-prices` holds the confirmed ones. See the workflow run for the full log.',
               '',
               '```',
               clip(report, 35000),

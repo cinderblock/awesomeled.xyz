@@ -11,6 +11,8 @@
  *   - BLOCKED: HTTP 403 from a site known to refuse scripts
  *              (BLOCKING_DOMAINS); listed apart, since the link is unverified
  *              but looking at it every month finds nothing
+ *   - MOVED:   answers, but at another address: point the entry there, or say
+ *              the product is gone when it now leads to a list or a successor
  *   - ok:      reachable (2xx/3xx and other 4xx)
  *
  * For DEAD urls it also queries the Wayback Machine availability API and
@@ -39,6 +41,7 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'fs';
 import { join } from 'path';
+import { pathToFileURL } from 'url';
 import { parse } from 'yaml';
 
 const DB_DIR = 'database';
@@ -142,6 +145,37 @@ function redirectedHome(from: string, to: string): boolean {
     const b = new URL(to);
     const deep = a.pathname.replace(/\/$/, '') !== '' || a.search !== '';
     return deep && (b.pathname === '/' || b.pathname === '') && b.search === '';
+  } catch {
+    return false;
+  }
+}
+
+/** Addresses whose job is to lead somewhere else. */
+const SHORT_LINKS = ['bit.ly', 'doi.org', 'g.co', 'goo.gl', 'youtu.be', 'amzn.to', 'tinyurl.com'];
+
+/**
+ * The page answers at a really different address. Not when only the scheme,
+ * `www`, a language, letter case, an ending, or the query changed.
+ */
+export function hasMoved(from: string, to: string): boolean {
+  if (SHORT_LINKS.includes(hostOf(from).replace(/^www\./, ''))) return false;
+  const plain = (url: string) => {
+    const { hostname, pathname } = new URL(url);
+    let path = pathname.toLowerCase();
+    try {
+      path = decodeURIComponent(path);
+    } catch {
+      // Keep a stray % as it is
+    }
+    const parts = path
+      .replace(/\/(?:index|default)\.\w+$/, '')
+      .replace(/\.(?:html?|php|aspx?)$/, '')
+      .split('/')
+      .filter((part) => part && !/^[a-z]{2}(?:[-_][a-z]{2})?$/.test(part));
+    return [hostname.replace(/^www\d*\./, ''), ...parts].join('/');
+  };
+  try {
+    return plain(from) !== plain(to);
   } catch {
     return false;
   }
@@ -373,6 +407,9 @@ function printLinkReport(all: Result[], deadOnly: boolean): string {
   const check = results
     .filter((r) => r.verdict === 'check')
     .sort((a, b) => a.entry.localeCompare(b.entry));
+  const moved = results
+    .filter((r) => r.verdict === 'ok' && r.final && hasMoved(r.url, r.final))
+    .sort((a, b) => a.entry.localeCompare(b.entry));
   const blocked = results
     .filter((r) => r.verdict === 'blocked')
     .sort((a, b) => a.entry.localeCompare(b.entry));
@@ -409,6 +446,13 @@ function printLinkReport(all: Result[], deadOnly: boolean): string {
     for (const r of back) console.log(`  ${r.entry}: ${r.url} (${r.detail})`);
   }
 
+  if (!deadOnly && moved.length > 0) {
+    console.log(
+      `\n${'='.repeat(60)}\nMOVED (${moved.length}) — point the entry at the new address, or note that the product is gone:\n`
+    );
+    for (const r of moved) console.log(`  ${r.entry}: ${r.url}\n    -> ${r.final}`);
+  }
+
   // The workflow folds this section away; keep the header in step with it.
   if (!deadOnly && blocked.length > 0) {
     console.log(
@@ -418,7 +462,7 @@ function printLinkReport(all: Result[], deadOnly: boolean): string {
   }
 
   const okCount = results.length - dead.length - check.length - blocked.length;
-  return `ok ${okCount} | dead ${dead.length} | check ${check.length} | blocked ${blocked.length} | back ${back.length}`;
+  return `ok ${okCount} | dead ${dead.length} | check ${check.length} | blocked ${blocked.length} | back ${back.length} | moved ${moved.length}`;
 }
 
 // --- Prices -----------------------------------------------------------------
@@ -523,7 +567,9 @@ async function main() {
   if (linkSummary) console.log(linkSummary);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}
