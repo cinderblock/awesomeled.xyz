@@ -1,0 +1,278 @@
+name: Mean Well ELG-150-12
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=ELG-150
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-elg-150-12
+notes: 'Sealed IP67 LED driver with a 12 V output: 120 W (10 A) on 200-305 V AC, but only 84 W (7 A) on 100-180 V AC (including US outlets). It works in constant-voltage or constant-current mode, with fixed voltage and current.'
+cooling: conduction
+cooling_notes: Fanless sealed metal case, rated by case temperature (up to 90 °C) in free air
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+  language: en
+  date: '2026-07-06'
+efficiency: 88.5
+efficiency_notes: Typical, at 230 V AC input and rated current
+environment:
+  min_temperature: -40
+  max_temperature: 70
+  full_load_temperature: 55
+  derating_notes:
+    Full load up to 55 °C ambient, then linear down to 60% at 70 °C. Below -25 °C it is
+    rated on 230 V AC input only. The case (Tcase) has to stay at or below 90 °C. Below 200 V AC the
+    load derates, to 70% (84 W) from 180 V AC down to 100 V AC.
+form: sealed
+images:
+  - file: mean-well-elg-150-12.webp
+    source: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 100-305V
+  voltage_notes: 100-305 V AC, or 142-431 V DC
+  selector_switch: false
+  current: 1.7A
+  current_notes: At 115 V AC; 0.9 A at 230 V AC, 0.7 A at 277 V AC
+  inrush_current: 65A
+  inrush_current_notes: Typical cold start at 230 V AC, 550 µs wide at half the peak
+  pfc: true
+  connection: flying leads
+ip_rating: IP67
+output:
+  voltage: 12V
+  current: 10A
+  current_notes: 7 A on 100-180 V AC mains
+  power: 120W
+  ripple: 150mV
+  connection: flying leads
+  connection_notes: 300 mm SJOW 17AWG / 05RN-F 1.0 mm² 2-core cable, red Vo+ and black Vo-
+  power_notes: 'The 12 V model of the 150 W series: 120 W on 200-305 V AC, 84 W on 100-180 V AC'
+  power_120v: 84W
+physical:
+  length: 219mm
+  width: 63mm
+  height: 35.5mm
+  weight_g: 950
+price:
+  - qty: 1
+    price: 54.07
+    sku: ELG-150-12
+  - qty: 5
+    price: 51.51
+    sku: ELG-150-12
+  - qty: 10
+    price: 49.2
+    sku: ELG-150-12
+  - qty: 20
+    price: 47.79
+    sku: ELG-150-12
+price_source:
+  retrieved: '2026-12-30'
+  vendor: TRC Electronics
+  part: ELG-150-12
+  url: https://www.trcelectronics.com/products/mean-well-elg-150-12
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 8750
+    - CSA C22.2 No. 250.13-12
+    - EN 61347-1
+    - EN 61347-2-13
+    - AS/NZS 61347-1
+    - AS/NZS 61347-2-13
+    - EN 62384
+    - IS 15885
+    - EAC TP TC 004
+    - GB/T 19510.1
+    - GB/T 19510.213
+    - KC 61347-1
+    - KC 61347-2-13
+series: ELG-150
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-30'
+      notes: Standard Product Series, 'ELG Series' lists ELG-150 among its C.V.+C.C. models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=ELG-150
+      retrieved: '2026-12-30'
+      notes: ELG-150 product page lists ELG-150-12 among its models
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-30'
+      notes:
+        Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx)
+        names ELG-150-12 (they name a constant-current type and two D2 types of the series)
+  form:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, Features: 'Metal housing design with functional Ground',
+      'IP67 / IP65 rating for indoor or outdoor installations'; Mechanical Specification (CASE NO.:
+      237A) shows a closed case with captive input and output cables"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-30'
+    notes: "'ELG Series', model ELG-150"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, INPUT, VOLTAGE RANGE: '100 ~ 305VAC
+      142 ~ 431VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, INPUT, VOLTAGE RANGE: one continuous
+      range, '100 ~ 305VAC'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, INPUT, AC CURRENT: '1.7A / 115VAC 0.9A
+      / 230VAC 0.7A/277VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, INPUT, INRUSH CURRENT(Typ.): 'COLD
+      START 65A(twidth=550μs measured at 50% Ipeak) at 230VAC; Per NEMA 410'"
+  input.pfc:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, Features: 'Built-in active PFC function'; POWER FACTOR:
+      'PF≧0.97/115VAC, PF≧0.95/230VAC, PF≧0.92/277VAC@full load'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, Mechanical Specification, Blank-Type: 300±20 mm input
+      cable, 'SJOW 17AWGx2C' and 'H05RN-F 1.0mm²', AC/N (Blue), AC/L (Brown)"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, column ELG-150-12, DC VOLTAGE: '12V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, column ELG-150-12, RATED CURRENT: '10A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, column ELG-150-12, RATED POWER, '200VAC
+      ~ 305VAC': '120W'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, column ELG-150-12, RIPPLE & NOISE (max.):
+      '150mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, Mechanical Specification, Blank-Type: 300±20 mm output
+      cable, 'SJOW 17AWGx2C' and '05RN-F 1.0mm²', Vo+ (Red), Vo- (Black)"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, column ELG-150-12, EFFICIENCY (Typ.):
+      '88.5%'; Note 1: measured at 230VAC input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, Description: 'with the fanless design, the entire
+      series is able to operate for -40℃ ~ +90℃ case temperature under free air convection'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: 'Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, PROTECTION rows: OVER CURRENT, SHORT
+      CIRCUIT, OVER VOLTAGE, OVER TEMPERATURE'
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, Model Encoding table: Blank type, IP Level 'IP67'
+      (A and AB are IP65; B and DA are IP67)"
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, OUTPUT LOAD vs TEMPERATURE: the ambient chart starts
+      at -40 °C, with -40 to -25 °C on 230 VAC input only; WORKING TEMP.: 'Tcase=-40 ~ +90℃'"
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: 'Datasheet ELG-150-C-SPEC 2026-07-06, OUTPUT LOAD vs TEMPERATURE: the ambient chart ends
+      at 70 °C, at 60% load'
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: 'Datasheet ELG-150-C-SPEC 2026-07-06, OUTPUT LOAD vs TEMPERATURE: flat at 100% to 55 °C,
+      then down to 60% at 70 °C. STATIC CHARACTERISTIC: 70% from 100 to 180 VAC, 100% from 200 to 305
+      VAC'
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, OTHERS, DIMENSION: '219*63*35.5mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, OTHERS, DIMENSION: '219*63*35.5mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, OTHERS, DIMENSION: '219*63*35.5mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, OTHERS, PACKING: '0.95Kg ; 16pcs/16.0kg/0.77CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      'Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, SAFETY STANDARDS: ''UL8750(type"HL"),
+      CSA C22.2 No. 250.13-12;IEC/BS EN/EN/AS/NZS 61347-1,IEC/BS EN/EN/AS/NZS 61347-2-13 independent,BS
+      EN/EN62384'', BIS IS15885 (12 is on its list of models), ''EAC TP TC 004,GB/T19510.1,GB/T19510.213;
+      IP65 or IP67; KC61347-1,KC61347-2-13 approved'''
+  warranty_years:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet ELG-150-C-SPEC 2026-07-06, Features: '5 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION (OUTPUT, PROTECTION, INPUT rows and the
+      NOTE list), Model Encoding table, DRIVING METHODS OF LED MODULE, Mechanical Specification
+  output.power_120v:
+    url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet ELG-150-C-SPEC 2026-07-06, SPECIFICATION, column ELG-150-12, RATED POWER, '100VAC
+      ~ 180VAC': '84W'; STATIC CHARACTERISTIC: 70% load from 100 to 180 VAC, 100% from 200 VAC"
+technical_notes:
+  - 'On US mains, plan for 84 W: the full 120 W needs at least 200 V AC. The XLG-150-12-A keeps its full
+    rating down to 100 V AC.'
+  - 'CV + CC LED driver: it holds 12 V until the load reaches the current limit, then holds the current
+    while the voltage falls, down to 6 V (constant-current region 6-12 V). The datasheet describes constant-voltage
+    use (usually with a further DC/DC driver at the load) or direct constant-current drive of LEDs.'
+  - 'Suffixes: none (this entry) is IP67 with fixed voltage and current; A is IP65 with potentiometers
+    for both; B is IP67 with 3-in-1 dimming (0-10 V DC, 10 V PWM, or resistance); AB is IP65 with both;
+    DA is IP67 with DALI control. A 3Y at the end means a 3-wire input.'
+  - 'Protection: over-current at 95-108% of rated current (constant current limiting, recovers automatically);
+    short circuit (hiccup mode, recovers automatically); over-voltage at 14-18 V and over-temperature
+    (output shuts down until re-powered).'
+  - 'Input: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 2-core cable (brown L, blue N), no earth wire. Mean Well
+    tests it to 6 kV surges line to earth, 4 kV line to line.'
+  - Mean Well allows 3 units on a 16 A type B breaker, or 6 on a type C breaker, at 230 V AC. Leakage
+    current below 0.75 mA at 277 V AC; no-load draw below 0.5 W.
+  - To meet the EU ErP lighting rules it has to sit behind a switch rather than be permanently connected
+    to the mains.
+warranty_years: 5

@@ -1,0 +1,266 @@
+name: Mean Well LPV-60-24
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=LPV-60
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-lpv-60-24
+notes:
+  60 W sealed supply with a 24 V, 2.5 A output, in a potted plastic case (IP67) for damp and outdoor
+  places. Its output is a Class 2 limited-power source.
+cooling: convection
+cooling_notes: Fanless and fully encapsulated; the datasheet shows it mounted flat on a surface
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+  language: en
+  date: '2026-09-07'
+efficiency: 86
+efficiency_notes: Typical, at 230 V AC input and rated load
+environment:
+  min_temperature: -30
+  max_temperature: 70
+  full_load_temperature: 45
+  derating_notes: 'At 230 V AC: full load up to 50 °C ambient, then linear down to 60% at 70 °C. At
+    115 V AC full load only up to about 45 °C. Below 100 V AC the load derates, to 80% at 90 V AC.'
+form: sealed
+images:
+  - file: mean-well-lpv-60-24.webp
+    source: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-264V
+  voltage_notes: 90-264 V AC, or 127-370 V DC
+  selector_switch: false
+  current: 1.2A
+  current_notes: Typical, at 115 V AC; 1 A at 230 V AC
+  inrush_current: 60A
+  inrush_current_notes: Typical cold start at 230 V AC, 525 µs wide at half the peak
+  pfc: false
+  connection: flying leads
+ip_rating: IP67
+output:
+  voltage: 24V
+  current: 2.5A
+  power: 60W
+  ripple: 150mV
+  connection: flying leads
+  connection_notes: Two 600 mm UL1007 16AWG wires, red +V and black -V
+physical:
+  length: 162.5mm
+  width: 42.5mm
+  height: 32mm
+  weight_g: 400
+price:
+  - qty: 1
+    price: 16.05
+    sku: LPV-60-24
+  - qty: 5
+    price: 15.29
+    sku: LPV-60-24
+  - qty: 10
+    price: 14.64
+    sku: LPV-60-24
+  - qty: 20
+    price: 14.21
+    sku: LPV-60-24
+price_source:
+  retrieved: '2026-12-30'
+  vendor: TRC Electronics
+  part: LPV-60-24
+  url: https://www.trcelectronics.com/products/mean-well-lpv-60-24
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+safety:
+  standards:
+    - UL 879
+    - UL 1310
+    - CSA C22.2 No. 207-M89
+    - CSA C22.2 No. 223-M91
+    - IEC 62368-1
+    - EN 62368-1
+    - EAC TP TC 004
+    - IS 15885
+  class: II
+  output_class_2: true
+series: LPV-60
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-30'
+      notes: Standard Product Series, 'LPV Series' lists LPV-60 among its C.V. models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=LPV-60
+      retrieved: '2026-12-30'
+      notes: LPV-60 product page lists LPV-60-24 among its models
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-30'
+      notes:
+        Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx)
+        names any LPV model
+  form:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet LPV-60-SPEC 2026-09-07, Features: 'Fully encapsulated with IP67 level' and 'Fully
+      isolated plastic case'; Mechanical Specification (Case No. 976A) shows a closed case with captive
+      leads"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-30'
+    notes: "'LPV Series', model LPV-60"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 264VAC 127
+      ~ 370VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, INPUT, VOLTAGE RANGE: one continuous range,
+      '90 ~ 264VAC 127 ~ 370VDC'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, INPUT, AC CURRENT: '1.2A/115VAC 1A/230VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, INPUT, INRUSH CURRENT(Typ.): 'COLD START
+      60A(twidth=525μs measured at 50% Ipeak) at 230VAC'"
+  input.pfc:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      Datasheet LPV-60-SPEC 2026-09-07, Block Diagram goes from 'EMI FILTER & RECTIFIERS' straight
+      to 'POWER SWITCHING', with no PFC stage, and the specification gives no power factor
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, Mechanical Specification: input wires 'UL1015 18AWG',
+      600±30 mm, AC/N (Blue), AC/L (Brown)"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, column LPV-60-24, DC VOLTAGE: '24V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, column LPV-60-24, RATED CURRENT: '2.5A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, column LPV-60-24, RATED POWER: '60W'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, column LPV-60-24, RIPPLE & NOISE (max.):
+      '150mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, Mechanical Specification: output wires 'UL1007 16AWG',
+      600±30 mm, +V (Red), -V (Black)"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, column LPV-60-24, EFFICIENCY (Typ.): '86%';
+      Note 1: measured at 230VAC input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, Features: 'Cooling by free air convection'; Recommend
+      Mounting Direction shows it flat on a surface"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet LPV-60-SPEC 2026-09-07, Features: 'Protections: Short circuit / Over load / Over
+      voltage'"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet LPV-60-SPEC 2026-09-07, Features: 'Fully encapsulated with IP67 level (Note.7)';
+      SAFETY STANDARDS lists IP67 as approved"
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      'Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating
+      Curve")'''
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      'Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating
+      Curve")'''
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, Derating Curve: '230VAC' line flat at 100% to 50 °C,
+      '115VAC' line flat to about 45 °C (read from the chart), both down to 60% at 70 °C. Static Characteristics:
+      80% at 90 VAC, 100% from 100 VAC"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, OTHERS, DIMENSION: '162.5*42.5*32mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, OTHERS, DIMENSION: '162.5*42.5*32mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, OTHERS, DIMENSION: '162.5*42.5*32mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, OTHERS, PACKING: '0.4Kg; 32pcs/13.8Kg/0.66CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION, SAFETY STANDARDS: 'UL879(except for LPV-60-5),
+      UL1310(except for LPV-60-5), CSA C22.2 No. 207-M89(except for LPV-60-5, LPV-60-48), CAN/CSA C22.2
+      No. 223-M91(except for LPV-60-5,LPV-60-48), BIS IS15885(Note 12), EAC TP TC 004, IP67, IEC62368-1,
+      BS EN/EN62368-1 approved'"
+  safety.class:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, Features: 'Class II power unit, no FG'"
+  safety.output_class_2:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, Features: 'Class 2 power unit' and 'Pass LPS'; the
+      LPS mark reads '(except for 5V)'"
+  warranty_years:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet LPV-60-SPEC 2026-09-07, Features: '2 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      Datasheet LPV-60-SPEC 2026-09-07, SPECIFICATION (OUTPUT, PROTECTION, and INPUT rows and the
+      NOTE list), Mechanical Specification
+technical_notes:
+  - The output voltage is fixed at 24 V ±5% and can't be trimmed; that includes a change of up to ±2%
+    with load.
+  - 'Protection: overload at 110-150% of rated power (hiccup mode, recovers automatically); over-voltage
+    at 27.6-32.4 V (output shuts down until re-powered).'
+  - 'Input: 600 mm UL1015 18AWG wires (brown L, blue N), no earth wire. Mean Well allows 3 units on a
+    16 A type B breaker, or 6 on a type C breaker, at 230 V AC. Leakage current: 0.25 mA at 240 V AC.'
+  - Suitable for outdoor use without direct sunlight; Mean Well says not to leave it under water for more
+    than 30 minutes.
+  - Mean Well says the series is not intended for lighting luminaires in the EU and China, and recommends
+    its LPF, NPF, XLG, XLC, and XLN series there.
+warranty_years: 2

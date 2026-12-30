@@ -1,0 +1,288 @@
+name: Mean Well HLG-480H-48A
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-480H
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-hlg-480h-48a
+notes:
+  480 W sealed LED driver with a 48 V, 10 A output that works in constant-voltage or constant-current
+  mode, in a metal case for outdoor runs. The A type is IP65 and has potentiometers for output voltage
+  and current limit.
+cooling: conduction
+cooling_notes: Fanless sealed metal case, rated by case temperature (up to 90 °C) in free air
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+  language: en
+  date: '2026-02-04'
+efficiency: 94.5
+efficiency_notes: Typical, at 230 V AC input and rated current; 95% at 277 V AC
+environment:
+  min_temperature: -40
+  max_temperature: 65
+  full_load_temperature: 60
+  derating_notes:
+    'At 230 V AC: full load up to 60 °C ambient, then down to 60% at 65 °C. At 110 V AC
+    full load only up to 50 °C. The case (Tcase) has to stay at or below 90 °C. Below 110 V AC the load
+    derates, to 80% at 90 V AC.'
+form: sealed
+images:
+  - file: mean-well-hlg-480h-48a.webp
+    source: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-305V
+  voltage_notes: 90-305 V AC, or 127-431 V DC
+  selector_switch: false
+  current: 5A
+  current_notes: Typical, at 115 V AC; 2.45 A at 230 V AC, 2 A at 277 V AC
+  inrush_current: 35A
+  inrush_current_notes: Typical cold start at 230 V AC, 1800 µs wide at half the peak
+  pfc: true
+  connection: flying leads
+ip_rating: IP65
+output:
+  voltage: 48V
+  current: 10A
+  current_notes: Constant-current level adjustable over 5-10 A by potentiometer
+  power: 480W
+  voltage_adjust: 40.8-50.4V
+  ripple: 250mV
+  connection: flying leads
+  connection_notes: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 2-core cable, red +V and black -V
+physical:
+  length: 262mm
+  width: 125mm
+  height: 43.8mm
+  weight_g: 2800
+price:
+  - qty: 1
+    price: 158.46
+    sku: HLG-480H-48A
+  - qty: 5
+    price: 151.04
+    sku: HLG-480H-48A
+  - qty: 10
+    price: 144.27
+    sku: HLG-480H-48A
+  - qty: 20
+    price: 140.18
+    sku: HLG-480H-48A
+price_source:
+  retrieved: '2026-12-30'
+  vendor: TRC Electronics
+  part: HLG-480H-48A
+  url: https://www.trcelectronics.com/products/mean-well-hlg-480h-48a
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 8750
+    - CSA C22.2 No. 250.13-12
+    - EN 61347-1
+    - EN 61347-2-13
+    - EN 62384
+    - GB/T 19510.1
+    - GB/T 19510.213
+    - EAC TP TC 004
+    - AS/NZS 61347-1
+    - AS/NZS 61347-2-13
+    - KC 61347-1
+    - KC 61347-2-13
+    - J61347-1
+    - J61347-2-13
+  class: I
+series: HLG-480H
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-30'
+      notes: Standard Product Series, 'HLG Series' lists HLG-480H among its C.V.+C.C. models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-480H
+      retrieved: '2026-12-30'
+      notes:
+        HLG-480H product page lists HLG-480H-48 among its models (the page lists voltages, not type
+        suffixes)
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-30'
+      notes:
+        Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx)
+        names HLG-480H-48
+  form:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, Features: 'Metal housing with class I design', 'IP67
+      / IP65 design for indoor or outdoor installations'; MECHANICAL SPECIFICATION (Case No. 251) shows
+      a closed case with captive input and output cables"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-30'
+    notes: "'HLG Series', model HLG-480H"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 305VAC 127
+      ~ 431VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, INPUT, VOLTAGE RANGE: one continuous
+      range, '90 ~ 305VAC'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, INPUT, AC CURRENT (Typ.): '5A / 115VAC
+      2.45A / 230VAC 2A / 277VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, INPUT, INRUSH CURRENT(Typ.): 'COLD START
+      35A(twidth=1800μs measured at 50% Ipeak) at 230VAC; Per NEMA 410'"
+  input.pfc:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, Features: 'Built-in active PFC function'; POWER FACTOR
+      (Typ.): 'PF≧0.98/115VAC, PF≧0.97/230VAC, PF≧0.95/277VAC @ full load'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, MECHANICAL SPECIFICATION, A-Type: 300±20 mm input cable
+      'SJOW 17AWG×3C & H05RN-F 3×1.0mm²' with FG (Green/Yellow), AC/L (Brown), AC/N (Blue)"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, column HLG-480H-48□ (the box stands for
+      the type suffix), DC VOLTAGE: '48V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, column HLG-480H-48, RATED CURRENT: '10A';
+      CURRENT ADJ. RANGE: '5 ~ 10A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, column HLG-480H-48, RATED POWER: '480W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, column HLG-480H-48, VOLTAGE ADJ. RANGE,
+      'Adjustable for A/AB-Type only (via built-in potentiometer)': '40.8 ~ 50.4V'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, column HLG-480H-48□ (the box stands for
+      the type suffix), RIPPLE & NOISE (max.): '250mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, MECHANICAL SPECIFICATION, A-Type for 48 V: one 300±20
+      mm output cable 'SJOW 17AWG×2C & 05RN-F 2×1.0mm²', Vo+ (Red), Vo- (Black)"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, column HLG-480H-48, EFFICIENCY (Typ.):
+      '94.5%' at 230VAC, '95%' at 277VAC"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, Description: 'with the fanless design, the entire series
+      is able to operate for -40℃ ~ +90℃ case temperature under free air convection'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: 'Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, PROTECTION rows: OVER CURRENT, SHORT
+      CIRCUIT, OVER VOLTAGE, OVER TEMPERATURE'
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet HLG-480H-SPEC 2026-02-04, Model Encoding table: type A, IP Level 'IP65' (Blank,
+      B, and D are IP67; AB is IP65; C has none)"
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: the ambient chart starts
+      at -40 °C; SPECIFICATION, WORKING TEMP.: 'Tcase= -40 ~ +90℃'"
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      'Datasheet HLG-480H-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: both ambient lines end at
+      65 °C, at 60% load'
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: 'Above 230VAC' line flat
+      at 100% to 60 °C, '110VAC' line flat to 50 °C, both down to 60% at 65 °C. STATIC CHARACTERISTICS:
+      80% at 90 VAC, 100% from 110 VAC"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '262*125*43.8mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '262*125*43.8mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '262*125*43.8mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, OTHERS, PACKING: '2.8Kg;4pcs/12.2Kg/0.55CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: 'Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION, SAFETY STANDARDS: ''UL8750(type"HL"),
+      CSA C22.2 No. 250.13-12; ENEC BS EN/EN61347-1, BS EN/EN61347-2-13 independent, BS EN/EN62384;
+      GB/T19510.1,GB/T19510.213;IP65 or IP67, EAC TP TC 004,AS/NZS IEC 61347.2.13:2013,AS/NZS 61347.1:2016;KC61347-1,
+      KC61347-2-13(except for AB,Dx type), J61347-1(H29), J61347-2-13(H29)(except for Dx type)approved'''
+  safety.class:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, Features: 'Metal housing with class I design'"
+  warranty_years:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-480H-SPEC 2026-02-04, Features: '7 years warranty (Note.9)'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: Datasheet HLG-480H-SPEC 2026-02-04, SPECIFICATION (OUTPUT, PROTECTION, INPUT rows and the
+      NOTE list), Model Encoding table, DRIVING METHODS OF LED MODULE, MECHANICAL SPECIFICATION
+technical_notes:
+  - 'CV + CC LED driver: it holds 48 V until the load reaches the current limit, then holds the current
+    and lets the voltage fall (constant-current region 24-48 V). The datasheet describes constant-voltage
+    use (usually with a further DC/DC driver at the load) or direct constant-current drive of LEDs.'
+  - 'The A type has two potentiometers: output voltage 40.8-50.4 V, constant-current level 5-10 A.'
+  - 'Suffixes: none is IP67 with fixed voltage and current; A (this entry) is IP65 with the two potentiometers;
+    B is IP67 with 3-in-1 dimming (0-10 V DC, 10 V PWM, or resistance); AB is IP65 with both; Dx is IP67
+    with timer dimming, by request.'
+  - 'Protection: over-current at 95-108% of rated current and short circuit (constant current limiting,
+    recovers automatically); over-voltage at 53-63 V and over-temperature (output shuts down until re-powered).'
+  - 'Input: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 3-core cable (brown L, blue N, green/yellow earth).'
+  - Mean Well allows 2 units on a 16 A type B breaker, or 3 on a type C breaker, at 230 V AC. Leakage
+    current below 0.75 mA at 277 V AC.
+  - To meet the EU ErP lighting rules it has to sit behind a switch rather than be permanently connected
+    to the mains.
+warranty_years: 7

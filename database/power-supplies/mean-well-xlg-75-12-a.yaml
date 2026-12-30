@@ -1,0 +1,306 @@
+name: Mean Well XLG-75-12-A
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=XLG-75
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-xlg-75-12-a
+notes:
+  60 W sealed IP67 LED driver with a 12 V, 5 A output that works in constant-voltage or constant-current
+  mode, on 100-305 V AC. The A type has a potentiometer for the current limit; the output voltage is
+  fixed.
+cooling: conduction
+cooling_notes: Fanless sealed metal case, rated by case temperature (up to 90 °C) in free air
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+  language: en
+  date: '2026-02-04'
+efficiency: 89
+efficiency_notes: Typical, at 230 V AC input and rated current
+environment:
+  min_temperature: -40
+  max_temperature: 70
+  full_load_temperature: 60
+  derating_notes: 'At 230 V AC: full load up to 60 °C ambient, then linear down to 60% at 70 °C. At
+    100 V AC: full load up to 50 °C, down to 60% at 60 °C. Below -30 °C it is rated on 230 V AC input
+    only. The case (Tcase) has to stay at or below 90 °C. No derating for low mains down to 100 V AC.'
+form: sealed
+images:
+  - file: mean-well-xlg-75-12-a.webp
+    source: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 100-305V
+  voltage_notes: 100-305 V AC, or 142-431 V DC
+  selector_switch: false
+  current: 1A
+  current_notes: At 115 V AC; 0.45 A at 230 V AC, 0.38 A at 277 V AC
+  inrush_current: 50A
+  inrush_current_notes: Typical cold start at 230 V AC, 300 µs wide at half the peak
+  pfc: true
+  connection: flying leads
+ip_rating: IP67
+output:
+  voltage: 12V
+  current: 5A
+  current_notes: Default setting; the constant-current level is adjustable over 2.5-5 A by potentiometer
+  power: 60W
+  ripple: 150mV
+  connection: flying leads
+  connection_notes: 300 mm SJOW 17AWG / 05RN-F 1.0 mm² 2-core cable, red V+ and black V-
+  power_notes: The 12 V model of the 75 W series is rated 60 W
+physical:
+  length: 140mm
+  width: 63mm
+  height: 32mm
+  weight_g: 580
+price:
+  - qty: 1
+    price: 27.43
+    sku: XLG-75-12-A
+  - qty: 5
+    price: 26.13
+    sku: XLG-75-12-A
+  - qty: 10
+    price: 24.94
+    sku: XLG-75-12-A
+  - qty: 20
+    price: 24.18
+    sku: XLG-75-12-A
+price_source:
+  retrieved: '2026-12-30'
+  vendor: TRC Electronics
+  part: XLG-75-12-A
+  url: https://www.trcelectronics.com/products/mean-well-xlg-75-12-a
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 8750
+    - UL 879
+    - CSA C22.2 No. 250.13-12
+    - EN 61347-1
+    - EN 61347-2-13
+    - EN 62384
+    - EN 60335-1
+    - GB/T 19510.1
+    - GB/T 19510.213
+    - EAC TP TC 004
+    - J61347-1
+    - J61347-2-13
+    - KC 61347-1
+    - KC 61347-2-13
+    - NOM-058-SCFI-2017
+  class: I
+  output_class_2: true
+series: XLG-75
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-30'
+      notes: Standard Product Series, 'XLG Series' (20W~320W) lists XLG-75 among its 3-in-1 Dimming models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=XLG-75
+      retrieved: '2026-12-30'
+      notes: XLG-75 product page lists XLG-75-12 among its models (the page lists voltages, not type suffixes)
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-30'
+      notes:
+        Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx)
+        names any XLG-75 model
+  form:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, Features: 'Metal case with IP67, suitable for outdoor
+      application'; MECHANICAL SPECIFICATION (Case No.: 275A) shows a closed case with captive input
+      and output cables"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-30'
+    notes: "'XLG Series', model XLG-75"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, INPUT, VOLTAGE RANGE: '100 ~ 305VAC 142
+      ~ 431VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, INPUT, VOLTAGE RANGE: one continuous range,
+      '100 ~ 305VAC'; Features: 'Wide input range 100~305V AC'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, INPUT, AC CURRENT: '1.0A / 115VAC 0.45A
+      / 230VAC 0.38A/277VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, INPUT, INRUSH CURRENT(Typ.): 'COLD START
+      50A(twidth=300μs measured at 50% Ipeak) at 230VAC; Per NEMA 410'"
+  input.pfc:
+    - url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+      retrieved: '2026-12-30'
+      notes:
+        "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, POWER FACTOR: 'PF≧0.97/115VAC, PF≧0.95/230VAC,
+        PF≧0.92/277VAC@full load'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-30'
+      notes: "XLG Series, Features: 'Built-in active PFC function and Efficiency up to 90%'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, MECHANICAL SPECIFICATION, A-Type: 300±20 mm input cable
+      'SJOW 17AWGx3C & H05RN-F 3x1.0mm²' with AC/N (Blue), AC/L (Brown), FG (Green/Yellow)"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, column XLG-75□-12-□ (the boxes stand for
+      the India marker and the type suffix), DC VOLTAGE: '12V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, column XLG-75□-12-□ (the boxes stand for
+      the India marker and the type suffix), RATED CURRENT (Default): '5A'; CURRENT ADJ RANGE: '2.5A~5A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, column XLG-75□-12-□ (the boxes stand for
+      the India marker and the type suffix), RATED POWER: '60W'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, column XLG-75□-12-□ (the boxes stand for
+      the India marker and the type suffix), RIPPLE & NOISE (max.): '150mVp-p', measured at 20 MHz
+      bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, MECHANICAL SPECIFICATION, A-Type: 300±20 mm output cable
+      'SJOW 17AWGx2C &05RN-F 2x1.0mm²', V+ (Red), V- (Black)"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, column XLG-75□-12-□ (the boxes stand for
+      the India marker and the type suffix), EFFICIENCY (Typ.): '89%'; Note 1: measured at 230VAC
+      input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, Description: 'with the fanless design, the entire series
+      is able to operate for -40℃~+90℃ case temperature under free air convection'; Features: 'Metal
+      case with IP67'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, Features: 'Protection functions: OVP/SCP/OCP/OTP'; SPECIFICATION,
+      PROTECTION rows: OVER CURRENT, SHORT CIRCUIT, OVER VOLTAGE, INPUT OVER VOLTAGE, OVER TEMPERATURE"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, Features: 'Metal case with IP67, suitable for outdoor
+      application'; SAFETY STANDARDS: 'IP67 approved'"
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      "Datasheet XLG-75-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: the ambient chart starts at
+      -40 °C, with -40 to -30 °C marked '230VAC Input only'; SPECIFICATION, WORKING TEMP.: 'Tcase=-40
+      ~ +90℃'"
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: the '230VAC' ambient line
+      ends at 70 °C, at 60% load (the '100VAC' line ends at 60 °C)"
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: '230VAC' line flat at 100%
+      to 60 °C, '100VAC' line flat to 50 °C; note 'If XLG-75 operates in Constant Current mode with
+      the rated current the maximum workable Ta is 60℃ (Typ. 230VAC) or 50℃ (Typ.100VAC)'"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '140*63*32mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '140*63*32mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '140*63*32mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, OTHERS, PACKING: '0.58Kg;24pcs /15Kg /0.85CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      'Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION, SAFETY STANDARDS (Note.7): ''UL8750(type"HL"),
+      UL879, CSA C22.2 No. 250.13-12;ENEC BS EN/EN61347-1, BS EN/EN61347-2-13 independent, BS EN/EN62384,EN
+      60335-1 compliant to EN 60335-2-89 Annex BB, EN 60335-2-24 Annex CC;GB/T19510.1,GB/T19510.213;
+      EAC TP TC 004;J61347-1(H29), J61347-2-13(H29),KC61347-1,KC61347-2-13,IS15885(Part2/Sec13)(for
+      XLG-75I type only)'' (IS 15885 left out: India version only), then NOM-058-SCFI-2017 except for
+      the Blank type. Page 1 marks UL879 ''for 12,24 only'''
+  safety.class:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, Features: 'Wide input range 100~305V AC( Class I)'"
+  warranty_years:
+    - url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+      retrieved: '2026-12-30'
+      notes: "Datasheet XLG-75-SPEC 2026-02-04, Features: 'Life time >50,000 hrs. and 5 years warranty'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-30'
+      notes: "XLG Series, Features: '5 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes:
+      Datasheet XLG-75-SPEC 2026-02-04, SPECIFICATION (OUTPUT, PROTECTION, INPUT rows and the NOTE
+      list), Features, Model Encoding table, DRIVING METHODS OF LED MODULE (XLG-75-12,24 / XLG-200-12,24
+      figure), MECHANICAL SPECIFICATION
+  safety.output_class_2:
+    url: https://www.meanwell.com/upload/pdf/XLG-75/XLG-75-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet XLG-75-SPEC 2026-02-04, Features: 'Class 2 power unit(except for L type)'"
+technical_notes:
+  - 'CV + CC LED driver: it holds 12 V until the load reaches the current limit, then holds the current
+    while the voltage falls, down to 70% of the rated voltage (constant-current region 8.4-12 V); the
+    datasheet marks the area below that as not for operation. The constant-power operating area in the
+    series name applies to the L, M and H models.'
+  - The A type potentiometer sets the constant-current level over 2.5-5 A. There is no output voltage
+    adjustment.
+  - 'Suffixes: none has fixed voltage and current (by request); A (this entry) has the current potentiometer;
+    AB adds 3-in-1 dimming but is not offered on the 12 V and 24 V models; CV is a constant-voltage-only
+    version of the 12 V and 24 V models (by request). An I after the wattage marks the India version with
+    input over-voltage protection.'
+  - 'Protection: over-current at 95-108% of rated current and short circuit (hiccup or constant current
+    limiting, recovers automatically); over-voltage at 13-19 V and over-temperature (output shuts down
+    until re-powered); input over-voltage at 320-370 V AC (output shuts down, recovers automatically).'
+  - 'Input: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 3-core cable (brown L, blue N, green/yellow earth). Surge
+    protection 6 kV line to earth, 4 kV line to line.'
+  - Mean Well allows 9 units on a 16 A type B breaker, or 14 on a type C breaker, at 230 V AC. Leakage
+    current below 0.75 mA at 277 V AC; no-load draw below 0.5 W.
+  - To meet the EU ErP lighting rules it has to sit behind a switch rather than be permanently connected
+    to the mains.
+warranty_years: 5
