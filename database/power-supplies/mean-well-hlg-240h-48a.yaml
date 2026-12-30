@@ -1,0 +1,237 @@
+name: Mean Well HLG-240H-48A
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-240H
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-hlg-240h-48a
+notes: 240 W sealed LED driver with a 48 V, 5 A output that works in constant-voltage or constant-current mode, in a metal case for outdoor runs. The A type is IP65 and has potentiometers for output voltage and current limit.
+cooling: conduction
+cooling_notes: Fanless sealed metal case, rated by case temperature (up to 90 °C) in free air
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+  language: en
+  date: '2026-02-04'
+efficiency: 93
+efficiency_notes: Typical, at 230 V AC input and rated current
+environment:
+  min_temperature: -40
+  max_temperature: 70
+  full_load_temperature: 60
+  derating_notes: 'At 230 V AC: full load up to 60 °C ambient, then linear down to 60% at 70 °C. At 100 V AC full load only up to 50 °C. The case (Tcase) has to stay at or below 90 °C. Below 100 V AC the load derates, to 80% at 90 V AC.'
+form: sealed
+images:
+  - file: mean-well-hlg-240h-48a.webp
+    source: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-305V
+  voltage_notes: 90-305 V AC, or 127-431 V DC
+  selector_switch: false
+  current: 4A
+  current_notes: Typical, at 115 V AC; 2 A at 230 V AC, 1.2 A at 277 V AC
+  inrush_current: 75A
+  inrush_current_notes: Typical cold start at 230 V AC, 570 µs wide at half the peak
+  pfc: true
+  connection: flying leads
+ip_rating: IP65
+output:
+  voltage: 48V
+  current: 5A
+  current_notes: Constant-current level adjustable over 2.5-5 A by potentiometer
+  power: 240W
+  voltage_adjust: 44.8-51.2V
+  ripple: 250mV
+  connection: flying leads
+  connection_notes: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 2-core cable, red +V and black -V
+physical:
+  length: 244.2mm
+  width: 68mm
+  height: 38.8mm
+  weight_g: 1300
+price:
+  - qty: 1
+    price: 78.8
+    sku: HLG-240H-48A
+  - qty: 5
+    price: 75.14
+    sku: HLG-240H-48A
+  - qty: 10
+    price: 71.81
+    sku: HLG-240H-48A
+  - qty: 20
+    price: 69.66
+    sku: HLG-240H-48A
+price_source:
+  retrieved: '2026-12-30'
+  vendor: TRC Electronics
+  part: HLG-240H-48A
+  url: https://www.trcelectronics.com/products/mean-well-hlg-240h-48a
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 1012
+    - CSA C22.2 No. 107.1-01
+    - UL 8750
+    - CSA C22.2 No. 250.0-08
+    - EN 61347-1
+    - EN 61347-2-13
+    - AS/NZS 61347-1
+    - AS/NZS 61347-2-13
+    - IEC 62368-1
+    - UL 62368-1
+    - EN 62368-1
+    - GB/T 19510.1
+    - GB/T 19510.213
+    - J61347-1
+    - J61347-2-13
+    - IS 15885 (Part 2/Sec 13)
+    - EAC TP TC 004
+    - KC 61347-1
+    - KC 61347-2-13
+  class: I
+series: HLG-240H
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-30'
+      notes: Standard Product Series, 'HLG Series' lists HLG-240H among its C.V.+C.C. models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-240H
+      retrieved: '2026-12-30'
+      notes: HLG-240H product page lists HLG-240H-48 among its models (the page lists voltages, not type suffixes)
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-30'
+      notes: Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx) names HLG-240H-48
+  form:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, Features: 'Metal housing with class I design', 'IP67 / IP65 rating for indoor or outdoor installations'; MECHANICAL SPECIFICATION (Case No.994C) shows a closed case with captive input and output cables"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-30'
+    notes: "'HLG Series', model HLG-240H"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 305VAC 127 ~ 431VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, INPUT, VOLTAGE RANGE: one continuous range, '90 ~ 305VAC'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, INPUT, AC CURRENT (Typ.): '4A / 115VAC 2A / 230VAC 1.2A / 277VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): 'COLD START 75A(twidth=570µs measured at 50% Ipeak) at 230VAC; Per NEMA 410'"
+  input.pfc:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, BLOCK DIAGRAM shows a 'PFC CIRCUIT' and 'PFC CONTROL' stage; SPECIFICATION, POWER FACTOR (Typ.): 'PF≧0.98/115VAC, PF≧0.95/230VAC @ full load'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, MECHANICAL SPECIFICATION, A-Type: 300±20 mm input cable 'SJOW 17AWG&H05RN-F 1.0mm²*3C' with FG (Green/Yellow), AC/L (Brown), AC/N (Blue)"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, column HLG-240H-48□ (the box stands for the type suffix), DC VOLTAGE: '48V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, column HLG-240H-48□ (the box stands for the type suffix), RATED CURRENT: '5A'; CURRENT ADJ. RANGE: '2.5 ~ 5A', 'Adjustable for A/AB/C-Type only (via built-in potentiometer)'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, column HLG-240H-48□ (the box stands for the type suffix), RATED POWER: '240W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, column HLG-240H-48□ (the box stands for the type suffix), VOLTAGE ADJ. RANGE: '44.8 ~ 51.2V', 'Adjustable for A/AB/C-Type only (via built-in potentiometer)'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, column HLG-240H-48□ (the box stands for the type suffix), RIPPLE & NOISE (max.): '250mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, MECHANICAL SPECIFICATION, A-Type: 300±20 mm output cable 'SJOW 17AWG&05RN-F 1.0mm²*2C (SJOW 14AWG*2C for 12V~20V)', -V (Black), +V (Red)"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, column HLG-240H-48□ (the box stands for the type suffix), EFFICIENCY (Typ.): '93%'; Note 1: measured at 230VAC input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, Description: 'with the fanless design, the entire series is able to operate for -40℃ ~ +90℃ case temperature under free air convection'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: 'Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, PROTECTION rows: OVER CURRENT, SHORT CIRCUIT, OVER VOLTAGE, OVER TEMPERATURE'
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, Model Encoding table: type A, IP Level 'IP65' (Blank, B, and D are IP67; AB is IP65; C has none)"
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: the ambient chart starts at -40 °C; SPECIFICATION, WORKING TEMP.: 'Tcase= -40 ~ +90℃'"
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: 'Datasheet HLG-240H-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: the ambient chart ends at 70 °C, at 60% load'
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: '230VAC' line flat at 100% to 60 °C, '100VAC' line flat to 50 °C, both down to 60% at 70 °C; Tcase chart 100% to 90 °C. STATIC CHARACTERISTICS: 80% at 90 VAC, 100% from 100 VAC"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '244.2*68*38.8mm (L*W*H)(HLG-240H-Blank/A/B)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '244.2*68*38.8mm (L*W*H)(HLG-240H-Blank/A/B)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '244.2*68*38.8mm (L*W*H)(HLG-240H-Blank/A/B)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, OTHERS, PACKING: '1.3Kg; 12pcs/16.6Kg/0.84CUFT(HLG-240-Blank/A/B)'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: 'Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION, SAFETY STANDARDS: ''UL1012, CAN/CSA-C22.2 No. 107.1-01, UL8750(type"HL"), CSA C22.2 No. 250.0-08; BS EN/EN/AS/NZS 61347-1, BS EN/EN/AS/NZS 61347-2-13 independent (except for HLG-240H C type); IEC/UL/BS EN/EN 62368-1(except for AB,D type), UL8750;GB/T19510.1,GB/T19510.213(except for C-type);IP65 or IP67;J61347-1,J61347-2-13(except for C,D-type), BIS IS15885( for 48V only), EAC TP TC 004,KC61347-1,KC61347-2-13(except for AB,C,D-type) approved'''
+  safety.class:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, Features: 'Metal housing with class I design'"
+  warranty_years:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: "Datasheet HLG-240H-SPEC 2026-02-04, Features: '7 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
+    retrieved: '2026-12-30'
+    notes: Datasheet HLG-240H-SPEC 2026-02-04, SPECIFICATION (OUTPUT, PROTECTION, INPUT rows and the NOTE list), Model Encoding table, DRIVING METHODS OF LED MODULE, MECHANICAL SPECIFICATION
+technical_notes:
+  - 'CV + CC LED driver: it holds 48 V until the load reaches the current limit, then holds the current and lets the voltage fall (constant-current region 24-48 V). The datasheet describes constant-voltage use (usually with a further DC/DC driver at the load) or direct constant-current drive of LEDs.'
+  - 'The A type has two potentiometers: output voltage 44.8-51.2 V, constant-current level 2.5-5 A.'
+  - 'Suffixes: none is IP67 with fixed voltage and current; A (this entry) is IP65 with the two potentiometers; B is IP67 with 3-in-1 dimming (1-10 V DC, 10 V PWM, or resistance); AB is IP65 with both; C has a terminal block and no IP rating, by request; D is IP67 with timer dimming, by request.'
+  - 'Protection: over-current at 95-108% of rated current (constant current limiting, recovers automatically); short circuit (hiccup mode, recovers automatically); over-voltage at 55-63 V (shuts down and latches off until re-powered); over-temperature (shuts down, recovers when it cools).'
+  - 'Input: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 3-core cable (brown L, blue N, green/yellow earth).'
+  - Mean Well allows 2 units on a 16 A type B breaker, or 4 on a type C breaker, at 230 V AC. Leakage current below 0.75 mA at 277 V AC.
+  - To meet the EU ErP lighting rules it has to sit behind a switch rather than be permanently connected to the mains.
+warranty_years: 7
