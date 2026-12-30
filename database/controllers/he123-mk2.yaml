@@ -37,6 +37,11 @@ power:
 datasheet:
   url: https://www.hansonelectronics.com.au/wp-content/uploads/2023/12/HE123-User-Manual-V1.5-early-draft.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/he123-mk2-ffabddda.pdf
+    sha256: ffabdddac47b04891dd2a54fdbd1d3d884731af9be6a9eaf7cb44da148c4cc71
+    retrieved: '2026-12-30'
+    source: https://www.hansonelectronics.com.au/wp-content/uploads/2023/12/HE123-User-Manual-V1.5-early-draft.pdf
 features:
   - Status display and menu keys
   - Real-time clock

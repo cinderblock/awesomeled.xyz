@@ -59,6 +59,11 @@ core:
 datasheet:
   url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/dom-wle-306dm-e957cd79.pdf
+    sha256: e957cd7987de1449cb6b36a4bc3d85dcdccddfe117adf79c143075990702f10f
+    retrieved: '2026-12-30'
+    source: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
 features:
   - 15 A pluggable mini blade fuse
   - Reverse-polarity protection on the input

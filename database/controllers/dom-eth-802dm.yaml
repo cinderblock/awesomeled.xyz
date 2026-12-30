@@ -60,6 +60,11 @@ core:
 datasheet:
   url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/dom-eth-802dm-c58b2cfb.pdf
+    sha256: c58b2cfb5e676e920fb457cad40aba40bc50a5430d33bfd46f5eb91f872efc52
+    retrieved: '2026-12-30'
+    source: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
 features:
   - Relay on GPIO12, which has to be set up in WLED first
   - 20 A pluggable mini blade fuse

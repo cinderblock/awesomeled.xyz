@@ -48,6 +48,11 @@ core:
 datasheet:
   url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/gl-dr-010wl-46c34396.pdf
+    sha256: 46c34396abca6f070b9e060beb5da5cee04acc4bb6be70edf0de2aa6cfd35c1c
+    retrieved: '2026-12-30'
+    source: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
 images:
   - file: gl-dr-010wl.webp
     source: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312

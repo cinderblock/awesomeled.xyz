@@ -50,6 +50,11 @@ aliases:
 datasheet:
   url: https://www1.lightorama.com/PDF/Pixie16.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/lor-pixie16-5acc236e.pdf
+    sha256: 5acc236eff182fbb4794cd83f1aaf50f671b2443061e6f0df1235772f96821bf
+    retrieved: '2026-12-30'
+    source: https://www1.lightorama.com/PDF/Pixie16.pdf
 images:
   - file: lor-pixie16.webp
     source: https://store.lightorama.com/products/pixie16-controller-assembled-12v

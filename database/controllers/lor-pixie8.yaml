@@ -48,6 +48,11 @@ aliases:
 datasheet:
   url: https://www1.lightorama.com/PDF/Pixie8.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/lor-pixie8-9d2c05b0.pdf
+    sha256: 9d2c05b0d71f9db49e9cc2c3e064d25e870963fc66cde234be3ee76213667ff8
+    retrieved: '2026-12-30'
+    source: https://www1.lightorama.com/PDF/Pixie8.pdf
 images:
   - file: lor-pixie8.webp
     source: https://store.lightorama.com/products/pismpico1

@@ -59,6 +59,11 @@ core:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg34SsyAYosIT6qwc.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/gl-c-016wl-d-94a4f97b.pdf
+    sha256: 94a4f97b95fec89e8a4e6399d975daedfbcde4e7f6a872f43f35a76f69562e70
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg34SsyAYosIT6qwc.pdf
 features:
   - Relay (GPIO18) cuts power to the strips when the lights are switched off
   - Header with spare GPIO, 5 V, and 3.3 V (200 mA) for sensors

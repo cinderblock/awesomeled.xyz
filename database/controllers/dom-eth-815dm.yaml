@@ -61,6 +61,11 @@ core:
 datasheet:
   url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAg0JKU2QYoldzMIg.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/dom-eth-815dm-c6f84f7a.pdf
+    sha256: c6f84f7a8f941d625f3d192a2bc2a39f7d6f87e3dcc243e9d375251f43285b47
+    retrieved: '2026-12-30'
+    source: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAg0JKU2QYoldzMIg.pdf
 features:
   - Relay cuts strip power
   - 20 A pluggable mini blade fuse

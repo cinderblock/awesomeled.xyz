@@ -42,6 +42,11 @@ power:
 datasheet:
   url: https://www.hansonelectronics.com.au/wp-content/uploads/rPi-mfc-user-manual-1.1.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/rpi-mfc-2a87ef0a.pdf
+    sha256: 2a87ef0a2ede0e0d0981335fa932683006e8a5d27ab73730222c92f0972f1a1e
+    retrieved: '2026-12-30'
+    source: https://www.hansonelectronics.com.au/wp-content/uploads/rPi-mfc-user-manual-1.1.pdf
 features:
   - Status display
   - Real-time clock

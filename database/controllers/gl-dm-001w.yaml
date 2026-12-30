@@ -48,6 +48,11 @@ core:
 datasheet:
   url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/gl-dm-001w-1c2a8d02.pdf
+    sha256: 1c2a8d023daf57d7e7ec8102677a864bca5b5f8e69f547f2b55b36fc8ddc2c48
+    retrieved: '2026-12-30'
+    source: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
 features:
   - Relay for up to 16 A, which works only with USB-C power connected
   - 20 A fuse

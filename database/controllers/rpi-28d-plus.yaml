@@ -42,6 +42,11 @@ power:
 datasheet:
   url: https://www.hansonelectronics.com.au/wp-content/uploads/2020/11/rPi-28D-plus-user-manual-V1.1-prelim.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/rpi-28d-plus-e252cb6f.pdf
+    sha256: e252cb6f0072b7e75a1cd9deb4d67eb5f44953c46c84b9f50a4699d09aba8602
+    retrieved: '2026-12-30'
+    source: https://www.hansonelectronics.com.au/wp-content/uploads/2020/11/rPi-28D-plus-user-manual-V1.1-prelim.pdf
 features:
   - Real-time clock
 images:

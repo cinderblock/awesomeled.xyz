@@ -53,6 +53,11 @@ core:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5I6syAYo6KyGHg.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/gl-mc-001wl-7eb1956e.pdf
+    sha256: 7eb1956e201b4e4f70d91150aa21ca411a6fb0dbf02a7da120ee5c5d3c903e49
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5I6syAYo6KyGHg.pdf
 images:
   - file: gl-mc-001wl.webp
     source: https://www.gledopto.com/GL-MC-001WL.html
