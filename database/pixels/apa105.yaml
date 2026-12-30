@@ -17,18 +17,11 @@ data:
 electrical:
   led_voltage: 5V
   supply_voltage: 5V
-  gpio:
-    min: 3.4V
-    max: 5.5V
-  channel_current: 20mA
-  quiescent_current: 1mA
 other_links:
   - http://www.newstar-ledstrip.com/productshow819.html
 physical:
   packages:
     - '5050'
-    - '3535'
-    - '2020'
   pin_count: 4
 related:
   - type: related
@@ -45,3 +38,15 @@ sources:
     - url: https://www.enttec.com/pixel-protocols/APA105
       retrieved: '2026-12-25'
       notes: "'Manufacturer: APA Electronic (Shiji Optoelectronics)'"
+  physical.packages:
+    url: https://www.advateklighting.com/pixel-protocols/apa105
+    retrieved: '2026-12-30'
+    notes: "Specifications table: 'SMD5050 with integrated LEDs'"
+  color.pwm_frequency:
+    url: https://www.advateklighting.com/pixel-protocols/apa105
+    retrieved: '2026-12-30'
+    notes: "Specifications table: 'PWM Rate 1200Hz'; no datasheet was found to check it against"
+  electrical.led_voltage:
+    url: https://www.advateklighting.com/pixel-protocols/apa105
+    retrieved: '2026-12-30'
+    notes: "Specifications table: 'Input Voltage 5V'; its 'Output Pixel Voltage 5 - 24V' would be a string's supply"
