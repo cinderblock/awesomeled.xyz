@@ -88,15 +88,6 @@ price_source:
   retrieved: '2022-01-18'
   url: http://web.archive.org/web/20220118132830/https://www.led-genial.de/LED-Player-M-fuer-Stripes-und-Panels-bis-2048-LEDs
   vendor: LED-Genial
-related:
-  - type: replacement
-    source:
-      url: https://www.diamex-shop.de/LED-Player-ME-fuer-Stripes-und-Panels-bis-2048-RGB-LEDs
-      retrieved: '2026-11-18'
-      notes: '"LED-Player-ME [2048], der Nachfolger des erfolgreichen LED-Player-M"'
-    name: LED-Player-ME [2048]
-    url: https://www.diamex-shop.de/LED-Player-ME-fuer-Stripes-und-Panels-bis-2048-RGB-LEDs
-    notes: Diamex calls it the successor of the LED-Player-M; EUR 59.90 incl. VAT, in stock (2026-11-18)
 software:
   works_with:
     - JINX!

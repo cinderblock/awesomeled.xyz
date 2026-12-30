@@ -3,6 +3,8 @@ status: active
 creator: WorldSemi
 aliases:
   - WS2814F
+  - WS2814A
+  - WS2814B
 color:
   channel_bits: 8
   pwm_frequency: 2kHz

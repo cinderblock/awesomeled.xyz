@@ -70,13 +70,6 @@ price_source:
   url: https://pixelcontroller.com/store/discontinued-products/52-f16v2-beta-board.html
   vendor: PixelController, LLC
 related:
-  - type: replacement
-    source:
-      url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
-      retrieved: '2026-11-18'
-      notes: 'current F48 generation, In Stock at USD $270.00 (F48V4 also discontinued)'
-    name: Falcon F48V5 Differential Controller
-    url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
   - type: related
     ref: controllers/falcon-f16v4
     notes: Falcon family sibling; all-differential outputs
