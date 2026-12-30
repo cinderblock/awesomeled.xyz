@@ -7,6 +7,7 @@
  */
 
 import { describe, expect, test } from 'bun:test';
+import { spawnSync } from 'child_process';
 import { createHash } from 'crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
@@ -599,6 +600,37 @@ describe('mirror-datasheets CLI (mock R2)', () => {
       const dry = await run({}, '--dry-run');
       expect(dry.out).toContain('1 datasheet(s) to mirror');
       expect(dry.out).toContain('pixels/broken');
+    });
+  });
+
+  test('--carry keeps what an unmerged run made, for the same URL only', async () => {
+    await withFixture({}, async ({ dir, pixels, base, puts, run }) => {
+      const good = join(pixels, 'good.yaml');
+      const fallback = join(pixels, 'fallback.yaml');
+      const before = readFileSync(good, 'utf-8');
+      const git = (...args: string[]) => {
+        const id = ['-c', 'user.name=Test', '-c', 'user.email=test@example.com'];
+        const r = spawnSync('git', [...id, ...args], { cwd: dir, encoding: 'utf8' });
+        if (r.status !== 0) throw new Error(r.stderr);
+      };
+      expect((await run()).code).toBe(0);
+      const mirrored = readFileSync(good, 'utf-8');
+      git('init', '-q');
+      git('add', 'database');
+      git('commit', '-q', '-m', 'mirrors nobody merged');
+
+      // Back to master's YAML, where one entry has moved on to another document
+      writeFileSync(good, before);
+      writeFileSync(fallback, `name: Fallback\ndatasheet:\n  url: ${base}/gone.pdf\n`);
+      const uploads = puts.length;
+      const res = await run({}, '--carry', 'HEAD');
+      expect(res.code).toBe(0);
+      expect(res.out).toContain('1 already mirrored on HEAD');
+      expect(readFileSync(good, 'utf-8')).toBe(mirrored);
+      expect(readFileSync(fallback, 'utf-8')).not.toContain('mirror:');
+      expect(puts).toHaveLength(uploads);
+      const summary = readFileSync(join(dir, 'summary.md'), 'utf-8');
+      expect(summary).toContain('`pixels/good` (from an earlier run)');
     });
   });
 

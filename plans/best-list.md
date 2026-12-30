@@ -73,7 +73,7 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 ### 5. It stays true by itself
 
 - [ ] Read a year of the monthly report and list what a person did by hand
-- [ ] The datasheet robot's pull request closes itself when one host is down
+- [x] The datasheet robot's pull request closed itself when one host was down: each run now starts from the mirrors the last unmerged run made
 - [ ] Prices with a machine-readable source are checked by the monthly run
 
 ### 6. Speed and feel on a phone

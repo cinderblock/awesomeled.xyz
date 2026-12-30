@@ -104,7 +104,12 @@ jobs:
           # Optional cap on the bucket (MB); the script defaults to 1024.
           MIRROR_BUDGET_MB: ${{ vars.MIRROR_BUDGET_MB }}
           MIRROR_SUMMARY_FILE: ${{ runner.temp }}/mirror-summary.md
-        run: bun run mirror-datasheets
+        # The pull request is rebuilt from master each time. Start from what an
+        # open one already holds, so that a host being down can't close it.
+        run: |
+          carry=()
+          if git fetch --depth=1 origin ci/mirror-datasheets; then carry=(--carry FETCH_HEAD); fi
+          bun run mirror-datasheets "${carry[@]}"
 
       - name: Format and validate the rewritten YAML
         if: steps.r2.outputs.configured == 'true'

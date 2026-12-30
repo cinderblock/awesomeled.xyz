@@ -2,12 +2,6 @@
 
 What is wrong or missing and not yet fixed, found while working on something else. Each entry says what was seen, how to see it again, and why it matters. Claim an entry (`in progress — <thread or branch>`) before working on it, and delete it once it is fixed: git keeps the history. Entries closed before 2026-12-30 are in this file's history, with their evidence in [plans/](plans/).
 
-## The datasheet robot's pull request closes when one host is down
-
-The "Mirror datasheets to R2" workflow rebuilds `ci/mirror-datasheets` from master on every run, so its pull request holds only what that run could download. On 2026-12-25 6:56 PM PST (2026-12-26 02:56Z) led-stuebchen.de timed out, nothing else was new, and PR #6, with three finished mirrors, was closed along with its branch. The files stay in R2.
-
-To reproduce: leave the robot's pull request open, and push a database change while one of its hosts is down. It matters because an unmerged pull request can disappear, and each push downloads everything in it again.
-
 ## Pattern drivers' prices are free text
 
 `pricing.price` holds "Expensive", "39/week +", "330+", and "Free - $399" beside plain numbers and "€53"; `pricing.demo.available` mixes booleans with "Free", "Open Source", "Watermarked demo", and "€15 Donation requested"; `pricing.license_type` is a sentence on several rows. To see it: `grep -rhE "^    available:|^  license_type:|^  price:" database/pattern-drivers | sort | uniq -c`.

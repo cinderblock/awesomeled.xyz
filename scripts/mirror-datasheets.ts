@@ -17,6 +17,7 @@
  *   bun run mirror-datasheets --check      # download + PDF-check every datasheet, no upload/writes
  *   bun run mirror-datasheets --only pixels        # one category (or pixels/apa102 for one entry)
  *   bun run mirror-datasheets --limit 5    # only process the first 5
+ *   bun run mirror-datasheets --carry <git ref>  # first take over the mirrors that ref's YAML already has
  *   bun run mirror-datasheets --delete "<key> <key>"  # delete stored copies no entry references
  *
  * When `datasheet.url` fails (bot-blocked, dead, HTML interstitial), the
@@ -28,6 +29,10 @@
  * primary, nor the primary for it: each is fetched from its own `url` and then
  * its own `sources`. Primaries go first, so that a nearly full bucket runs out
  * on an older revision and not on a part's main datasheet.
+ *
+ * CI rebuilds its pull request from master on every push. `--carry` with that
+ * pull request's branch keeps the mirrors it already holds: nothing is
+ * downloaded twice, and one host being down can't empty (and so close) it.
  *
  * Storage stays bounded and visible:
  * - Keys are content-addressed, so an object already in the bucket is never
@@ -347,6 +352,38 @@ async function fetchCandidate(
   return { failures };
 }
 
+/**
+ * The mirrors an earlier, unmerged run already made for these candidates.
+ * `readEarlier` returns that run's text of a database file, or null. A mirror
+ * counts only for the same document URL and while its object is `stored`.
+ */
+export function carriedMirrors(
+  candidates: Candidate[],
+  readEarlier: (file: string) => string | null,
+  stored: (url: string) => boolean
+): Map<Candidate, Mirror> {
+  const carried = new Map<Candidate, Mirror>();
+  for (const c of candidates) {
+    const text = readEarlier(c.file);
+    const ds = text === null ? null : parse(text)?.datasheet;
+    if (!ds) continue;
+    const documents = [ds, ...(Array.isArray(ds.editions) ? ds.editions : [])];
+    const mirror = documents.find((d) => d?.url === c.url && d?.mirror?.source === c.url)?.mirror;
+    if (mirror && stored(mirror.url)) carried.set(c, mirror);
+  }
+  return carried;
+}
+
+/** A file's text at a git ref; null when the ref doesn't have it. */
+function readAtRef(ref: string, file: string): string | null {
+  const r = spawnSync('git', ['show', `${ref}:${file.replaceAll('\\', '/')}`], {
+    encoding: 'utf-8',
+    maxBuffer: MAX_BYTES,
+  });
+  if (r.error) throw r.error;
+  return r.status === 0 ? r.stdout : null;
+}
+
 /** The `mirror:` block's lines, its key indented by `indent`. */
 function mirrorLines(mirror: Mirror, indent: string): string[] {
   return [
@@ -478,6 +515,7 @@ function parseArgs(argv: string[]) {
     only: val('--only'),
     limit: val('--limit') ? Number(val('--limit')) : Infinity,
     delete: argv.includes('--delete') ? (val('--delete') ?? '') : undefined,
+    carry: val('--carry'),
   };
 }
 
@@ -538,8 +576,24 @@ async function main() {
   let failures = 0;
   let overBudget = 0;
 
+  const { carry } = opts;
+  const carried = carry
+    ? carriedMirrors(
+        candidates,
+        (file) => readAtRef(carry, file),
+        (url) => objects.has(url.slice(ctx.publicBase.length + 1))
+      )
+    : new Map<Candidate, Mirror>();
+  if (carry) console.log(`${carried.size} already mirrored on ${carry}`);
+
   for (const c of candidates) {
     console.log(`- ${c.label}: ${c.url}`);
+    const kept = carried.get(c);
+    if (kept) {
+      writeFileSync(c.file, insertMirrorBlock(readFileSync(c.file, 'utf-8'), kept, c.edition));
+      summary.push(`- \`${c.label}\` (from an earlier run) <- ${kept.fetched_from ?? kept.source}`);
+      continue;
+    }
     const r = await fetchCandidate(c);
     if (!('bytes' in r)) {
       failures++;
