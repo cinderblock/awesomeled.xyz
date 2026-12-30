@@ -54,7 +54,7 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 - [x] Pattern drivers: 7 added, one ambient-light program waits (see Open questions)
 - [x] Pixels and pixel ICs: 21 added (WorldSemi, Fuwei, Opsco, Titan, and TI), with three new protocols
 - [ ] Newer datasheets than the ones linked (ISSUES.md)
-- [ ] Connectors, adapters, level converters, decoders, diffusers, and commercial systems
+- [x] Connectors, adapters, level converters, decoders, power supplies, fuses, diffusers, and commercial systems: 44 added
 
 ### 3. Every entry is worth opening
 
@@ -65,8 +65,9 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 
 ### 4. The designer can finish more designs
 
-- [ ] A sealed 5 V supply, and a fuse holder for rails above 32 V
-- [ ] Adapters without output counts or a host board (16 of 38)
+- [x] A sealed 5 V supply (Mean Well LPV-60-5 and LPV-100-5; 60 W is the most Mean Well seals at 5 V), and fuses with holders above 32 V (Littelfuse 58 V MINI in the FHM holders, Schurter SHT in the Bussmann S-8301-6 or Schurter FXP). An outdoor 5 V design and a 48 V design now fill every power slot with real parts
+- [x] Supplies that run on only one kind of mains (LPV-150, LPVL-150) say so and rank behind those that run on both
+- [x] Adapters without output counts or a host board: the ones still made that sit on a board are linked (the two Evil Genius shields, SparkFun's DMX shield, and the two ArtGateOne boards), and the boards they need were added (HUZZAH32, ESP32 Feather V2, Feather M4 Express, and SparkFun Thing Plus). What is left can't be: four amplifiers and receivers that take a data line, not a board; Plasma 2040, which is a controller by itself; a memory-card adapter; two eBay boards whose listings refuse to load; and discontinued boards
 - [ ] ISSUES.md "Designer facts that depend on unrecorded data"
 
 ### 5. It stays true by itself
@@ -96,6 +97,10 @@ One line per source: what it lists, the date, and what was left out and why. All
 - **Software.** GitHub projects by stars with a commit since 2025-06-01, for ws2812, neopixel, ws281x, apa102, sk6812, and ambilight. Left out: apa102-pi (one chip, one board), and Syncronorm's Depence, which runs fountains and stages and doesn't name pixels. Not looked into: Diffuse and fppconnect.
 - **Show controllers.** The stores of PixelController, Kulp Lights, Advatek, ENTTEC, HolidayCoro, Diamex, SMLIGHT, Baldrick, and Experience Lights, and xLights' `resources/controllers/*.xcontroller`. Left for later: Kulp K8-Pi, K2-Pi-Servo, K8-B-Scroller, and OctoPlus; ENTTEC Pixelator Mini 70067; Diamex S3, F, F2, FE, T, and MATRIX-Player; and the boards of Baldrick (Scene, Switchy, Input, DMX Pro, and Audio), Wasatch, YPS, ScottNation, LOR, Mattos, Minleon, Hanson, PowerDMX, and EasyLights. Sold out: Falcon F48V4. No category fits receivers sold on their own (Falcon, Advatek, Kulp, Genius, and ENTTEC's PLink Injectors). hinkspix.com and mattosdesigns.com couldn't be read.
 - **Pixels and pixel ICs.** WorldSemi's site map, Fuwei's product list, Opsco's products and downloads, Titan's single-line drivers, Genesis, UCS, Normand, and Sunmoon's 2023 guide, plus the chips named by WLED, FastLED, and NeoPixelBus. Sheet available, left for later: TM1814B, TM1923, TM1935, TM1906, TM1990, SK5705, and LB1934A. No sheet on the maker's site: SK6840, SK9815, and everything from Genesis and UCS that is missing here (such as UCS2903B, UCS8903B, and UCS512E and F). Not opened: eight Titan and thirteen Sunmoon parts. LC-tech has no working site.
+- **Level converters, adapters, connectors, and decoders.** Adafruit's product API, and the stores of PixelController, Kulp Lights, QuinLED, Wired Watts, HolidayCoro, Experience Lights, and Electromage. Left for later: PocketScroller V3, Kulp K2-Pi-Servo, QuinLED Diff-Solo, Diff-Adv, and Data-Booster, Pixel2P10, Pimoroni's Yukon LED module, and Seeed's COB LED driver. Datasheets read but no entry made yet: AM26C31, AM26C32, AM26LS31, SN65HVD75, SN74LVC1T45, SN74AHCT14, SN74AHCT1G04, and JST EH, ZH, GH, YL, and RCY. Maker's page wouldn't load: Molex SL and Micro-Fit 3.0, and WAGO 243. Not looked into: other strip clips, HT3.96, KF2EDG, Phoenix pluggable, Ideal, Amphenol LTW, Higo, M5Stack, SparkFun, and PJRC.
+- **Power supplies and fuses.** Mean Well's product and end-of-life lists, Bussmann catalog 1007 (June 2017), and Schurter's site. Left for later: LPV-35-5, LPV-60-24, HLG-240H-24A, HLG-480H-48A, XLG-75-12-A, and ELG-150-12. Fuse sizes with no example yet: MRBF, MIDI, MEGA, and 10x38 mm.
+- **Commercial systems.** The US stores of Govee, Nanoleaf, and Twinkly, and three makers of film lights (Astera, Aputure, and one more). Left for later: Twinkly Permanent Lights, other Govee and Nanoleaf kits, Philips Hue, Nanlite, Astera Helios, and the third film-light maker's tubes. Sold by installers, not looked into: Jellyfish, EverLights, Gemstone, Trimlight, and Oelo.
+- **Diffusers.** ACRYLITE, Wired4Signs, and Muzata. Left out for lack of a sheet with measured figures: Muzata, Klus, silicone neon, Chemcast, and TAP. Not looked into: Rosco and Lee gels.
 
 ## Open questions
 
@@ -107,7 +112,7 @@ One ambient-light program is waiting for an answer Cameron was asked for in the 
 - Scanned sheets with no text layer, so not read for thresholds: APA106, PL9823, WS2815-RGBW, APA101, UCS2904 (second edition), WS2808 (first edition), WS2811 V1.52.
 - Fuwei Electronics (fuweidianzi.cn, plain HTTP) publishes datasheets for its FW parts. ENTTEC's pixel-protocol pages, 404 on 2026-12-11, answer again.
 - Browser tests: `rbuild` on the build host runs three e2e files in 2 minutes with 3 workers. `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` has to be set.
-- `eslint --fix` also rewrites words inside source quotes ("WiFi" becomes "Wi-Fi").
+- `eslint --fix` used to rewrite words inside quotation marks and break `''` escapes. Fixed 2026-12-30, so a source's words now stay as written. Older quotes may still say "Wi-Fi" where the page says "WiFi".
 - The build host is taken on 2026-12-30 from 2:15 to 7:00 AM PST (10:15–15:00Z).
 
 ## Things not to do

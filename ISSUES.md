@@ -28,9 +28,7 @@ Where the designer says "verify" because the list is silent. Filling one makes i
 
 - **`outputs.driver.buffered` on controllers.** No maker's statement was found for these (searched 2026-12-11: product pages, manuals, datasheets, schematics, and the Wayback Machine): alphapix-flex-with-expansion, hinkspix-pro-v3, deskontroller-lite-v3-32, -96, and -192, digiled-strip-dmx-wav-sd-micro-player, dmx-to-led-strip, k16000s, led-player-dmx, led-player-s, madrix-nebula, pixie, pixpoe, sp102e, sp105e, sp107e, sp108e, sp608e, sp801e, t1000s, wb1616, and uli-led-control.
 - **`inputs.protocols` on controllers.** Still missing on pixelblaze-v3, pixblasters-ms1, blink-tape-controller, sp108e, the two ProtoPixel controllers, thunderpack-wearable, luminaxa, eth032f-pixel-breakout, and pixpoe, each with its reason in [plans/data-doubts.md](plans/data-doubts.md), question 8.
-- **Adapters without an output count or a host board.** The designer offers an adapter only when it has both.
 - **`electrical.wattage` on ws2815-rgbw and ws2851.** Without it the designer budgets them as parallel channels, which is two to three times too high if their colors are wired in series.
-- **A fuse block above 32 V.** Only Littelfuse's low-profile MINI series and the FHM holders are rated for a 48 V rail.
 
 ## Products the list names but doesn't have
 
