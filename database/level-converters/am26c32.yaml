@@ -1,0 +1,91 @@
+name: AM26C32
+status: active
+creator: Texas Instruments
+notes:
+  Four RS-422 line receivers on a 5 V supply. At the pixel end of a long twisted-pair cable, each
+  turns one differential pair back into a single data line. An unconnected input reads as high.
+aliases:
+  - AM26C32IDR
+  - AM26C32INSR
+  - AM26C32IPWR
+  - AM26C32IN
+  - AM26C32IDBR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/am26c32.pdf
+  version: Rev M
+  language: en
+  date: 2023-10
+electrical:
+  supply_voltage: 4.5-5.5V
+  output_current: 6mA
+images:
+  - file: am26c32.webp
+    source: https://www.ti.com/product/AM26C32
+    credit: Texas Instruments
+io:
+  channels: 4
+  direction: fixed
+  differential: true
+links:
+  product: https://www.ti.com/product/AM26C32
+physical:
+  packages:
+    - DIP-16
+    - SOP-16
+    - SOIC-16
+    - SSOP-16
+    - TSSOP-16
+price:
+  - qty: 1
+    price: 2.532
+    sku: AM26C32IN
+  - qty: 1000
+    price: 1.025
+    sku: AM26C32IN
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/AM26C32
+  vendor: TI
+related:
+  - type: compatible
+    ref: level-converters/am26ls31
+    notes: A driver for the controller end of the cable, for the same RS-422 standard
+    source:
+      url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+      retrieved: '2026-12-30'
+      notes: "'Meets or exceeds the requirements of ANSI TIA/EIA-422-B and ITU'"
+sources:
+  status:
+    url: https://www.ti.com/product/AM26C32
+    retrieved: '2026-12-30'
+    notes: TI product page status ACTIVE
+  aliases:
+    url: https://www.ti.com/product/AM26C32
+    retrieved: '2026-12-30'
+    notes: Orderable part numbers on the product page
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/am26c32.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SLLS104M, first page: 'PDIP (N, 16)', 'SO (NS, 16)', 'SOIC (D, 16)',
+      'SSOP (DB, 16)', 'TSSOP (PW, 16)'"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/am26c32.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS104M, Recommended Operating Conditions: VCC 4.5 V to 5.5 V'
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/am26c32.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS104M, Recommended Operating Conditions: IOH -6 mA, IOL 6 mA'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/am26c32.pdf
+    retrieved: '2026-12-30'
+    notes: "'AM26C32 Quadruple Differential Line Receiver'"
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/am26c32.pdf
+    retrieved: '2026-12-30'
+    notes: "'a quadruple differential line receiver for balanced or unbalanced digital data transmission'"
+  io.differential:
+    url: https://www.ti.com/lit/ds/symlink/am26c32.pdf
+    retrieved: '2026-12-30'
+    notes: "'Meets or exceeds the requirements of ANSI TIA/EIA-422-B, TIA/EIA-423-B'"

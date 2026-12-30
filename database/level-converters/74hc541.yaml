@@ -1,0 +1,105 @@
+name: 74HC541
+status: active
+creator: Texas Instruments
+notes: 'Eight buffers, all in one direction. On a 5 V supply its inputs need 3.5 V to read as high,
+  more than a 3.3 V controller gives: use the SN74HCT541 or SN74AHCT541 there, which have the same pinout.
+  The LED Player L has two of these in sockets as its output drivers.'
+aliases:
+  - SN74HC541
+  - SN74HC541N
+  - SN74HC541DWR
+  - SN74HC541PWR
+  - SN74HC541DBR
+  - SN74HC541NSR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
+  version: Rev E
+  language: en
+  date: 2022-05
+electrical:
+  supply_voltage: 2-6V
+  output_current: 6mA
+  output_current_notes: at 5 V
+  input_high_voltage: 3.5V
+  input_high_voltage_notes:
+    '0.7 × VCC: 3.15 V at VCC = 4.5 V and 4.2 V at 6 V, so 3.5 V on a 5 V supply.
+    A 3.3 V output is below it.'
+images:
+  - file: '74hc541.webp'
+    source: https://www.ti.com/product/SN74HC541
+    credit: Texas Instruments
+io:
+  channels: 8
+  direction: fixed
+  buffered: true
+links:
+  product: https://www.ti.com/product/SN74HC541
+physical:
+  packages:
+    - DIP-20
+    - SOIC-20
+    - SOP-20
+    - SSOP-20
+    - TSSOP-20
+price:
+  - qty: 1
+    price: 1.82
+    sku: SN74HC541N
+  - qty: 1000
+    price: 0.737
+    sku: SN74HC541N
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN74HC541
+  vendor: TI
+sources:
+  status:
+    url: https://www.ti.com/product/SN74HC541
+    retrieved: '2026-12-30'
+    notes: TI product page status ACTIVE
+  aliases:
+    url: https://www.ti.com/product/SN74HC541
+    retrieved: '2026-12-30'
+    notes: Orderable part numbers on the product page
+  physical.packages:
+    url: https://www.ti.com/product/SN74HC541
+    retrieved: '2026-12-30'
+    notes: 'Active orderable parts: PDIP (N), SOIC (DW), SOP (NS), SSOP (DB), and TSSOP (PW), 20 pins'
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
+    retrieved: '2026-12-30'
+    notes: "'Wide Operating Voltage Range of 2 V to 6 V'"
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
+    retrieved: '2026-12-30'
+    notes: "'±6-mA Output Drive at 5 V'"
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
+    retrieved: '2026-12-30'
+    notes:
+      'TI datasheet SCLS305E, Recommended Operating Conditions: VIH min 1.5 V at VCC = 2 V, 3.15
+      V at 4.5 V, 4.2 V at 6 V'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
+    retrieved: '2026-12-30'
+    notes: "'octal buffers and line drivers'"
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
+    retrieved: '2026-12-30'
+    notes: "'Data Flow-Through Pinout (All Inputs on Opposite Side From Outputs)'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
+    retrieved: '2026-12-30'
+    notes: "'High-Current 3-State Outputs Drive Bus Lines Directly or Up to 15 LSTTL Loads'"
+  notes:
+    - url: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
+      retrieved: '2026-12-30'
+      notes:
+        "'Data Flow-Through Pinout (All Inputs on Opposite Side From Outputs)'; same 20-pin pinout
+        in SCLS269Q (SNx4AHCT541) and SCLS306E (SNx4HCT541)"
+    - url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-L_Anleitung.pdf
+      retrieved: '2026-12-30'
+      notes:
+        "Manual page 10: 'Die beiden großen ICs im DIL-Format sind vom Typ 74HC541' (the two large
+        DIL ICs are 74HC541s)"

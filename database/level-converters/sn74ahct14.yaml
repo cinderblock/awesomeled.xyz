@@ -1,0 +1,100 @@
+name: SN74AHCT14
+status: active
+creator: Texas Instruments
+notes: Six inverters with Schmitt-trigger inputs, on a 5 V supply. Any input of 2.1 V or more reads
+  as high, so 3.3 V logic drives it. Each gate inverts, so a pixel data line needs two gates in a row,
+  or a controller that inverts its output.
+aliases:
+  - 74AHCT14
+  - SN74AHCT14N
+  - SN74AHCT14DR
+  - SN74AHCT14PWR
+  - SN74AHCT14DBR
+  - SN74AHCT14BQAR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn74ahct14.pdf
+  version: Rev T
+  language: en
+  date: 2023-10
+electrical:
+  supply_voltage: 4.5-5.5V
+  output_current: 8mA
+  input_high_voltage: 1.9V
+  input_high_voltage_notes:
+    'Schmitt trigger: highest positive-going threshold (VT+ max) at VCC = 4.5
+    V; 2.1 V at VCC = 5.5 V'
+images:
+  - file: sn74ahct14.webp
+    source: https://www.ti.com/product/SN74AHCT14
+    credit: Texas Instruments
+io:
+  channels: 6
+  direction: fixed
+  buffered: true
+links:
+  product: https://www.ti.com/product/SN74AHCT14
+physical:
+  packages:
+    - DIP-14
+    - SOIC-14
+    - SSOP-14
+    - TSSOP-14
+    - WQFN-14
+price:
+  - qty: 1
+    price: 1.317
+    sku: SN74AHCT14N
+  - qty: 1000
+    price: 0.459
+    sku: SN74AHCT14N
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN74AHCT14
+  vendor: TI
+related:
+  - type: variant
+    ref: level-converters/sn74hct14
+    notes: The same six inverters in the HCT family
+    source:
+      url: https://www.ti.com/lit/ds/symlink/sn74hct14.pdf
+      retrieved: '2026-12-30'
+      notes: "'SNx4HCT14 Hex Schmitt-Trigger Inverters'"
+sources:
+  status:
+    url: https://www.ti.com/product/SN74AHCT14
+    retrieved: '2026-12-30'
+    notes: TI product page status ACTIVE
+  aliases:
+    url: https://www.ti.com/product/SN74AHCT14
+    retrieved: '2026-12-30'
+    notes: Orderable part numbers on the product page
+  physical.packages:
+    url: https://www.ti.com/product/SN74AHCT14
+    retrieved: '2026-12-30'
+    notes: 'Active orderable parts: PDIP (N), SOIC (D), SSOP (DB), TSSOP (PW), and WQFN (BQA), 14 pins'
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct14.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS246T, Recommended Operating Conditions: VCC 4.5 V to 5.5 V'
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct14.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS246T, Recommended Operating Conditions: IOH -8 mA, IOL 8 mA'
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct14.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS246T, Electrical Characteristics: VT+ (positive-going input threshold)
+      max 1.9 V at VCC = 4.5 V, 2.1 V at 5.5 V'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct14.pdf
+    retrieved: '2026-12-30'
+    notes: "'contain six independent inverters'"
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct14.pdf
+    retrieved: '2026-12-30'
+    notes: "'These devices perform the Boolean function Y = A', with the A barred: each gate inverts"
+  io.buffered:
+    url: https://www.ti.com/product/SN74AHCT14
+    retrieved: '2026-12-30'
+    notes: Output type Push-Pull; IOL (max) 8 mA, IOH (max) -8 mA

@@ -1,0 +1,105 @@
+name: AM26LS31
+status: active
+creator: Texas Instruments
+notes:
+  Four RS-422 line drivers on a 5 V supply. Each turns one data line into a differential pair for
+  a long twisted-pair cable. The inputs read 3.3 V logic as high. The AM26C31 is its low-power replacement.
+aliases:
+  - AM26LS31CDR
+  - AM26LS31CN
+  - AM26LS31CNSR
+  - AM26LS31CDBR
+  - AM26LS31INSR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+  version: Rev N
+  language: en
+  date: 2026-06
+electrical:
+  supply_voltage: 4.75-5.25V
+  supply_voltage_notes: 4.5 V to 5.5 V for the AM26LS31I
+  output_current: 20mA
+  input_high_voltage: 2V
+images:
+  - file: am26ls31.webp
+    source: https://www.ti.com/product/AM26LS31
+    credit: Texas Instruments
+io:
+  channels: 4
+  direction: fixed
+  buffered: true
+  differential: true
+links:
+  product: https://www.ti.com/product/AM26LS31
+physical:
+  packages:
+    - DIP-16
+    - SOP-16
+    - SOIC-16
+    - SSOP-16
+price:
+  - qty: 1
+    price: 1.953
+    sku: AM26LS31CN
+  - qty: 1000
+    price: 0.872
+    sku: AM26LS31CN
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/AM26LS31
+  vendor: TI
+related:
+  - type: variant
+    ref: level-converters/am26c31
+    notes: The same four drivers on less power
+    source:
+      url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+      retrieved: '2026-12-30'
+      notes: "'Improved replacement for AM26LS31 device'"
+sources:
+  status:
+    url: https://www.ti.com/product/AM26LS31
+    retrieved: '2026-12-30'
+    notes: TI product page status ACTIVE
+  aliases:
+    url: https://www.ti.com/product/AM26LS31
+    retrieved: '2026-12-30'
+    notes: Orderable part numbers on the product page
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SLLS114N, first page: 'AM26LS31CN-E PDIP (16)', 'AM26LS31xNS SO (16)',
+      'AM26LS31CD SOIC (16)', 'AM26LS31CDB SSOP (16)'"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+    retrieved: '2026-12-30'
+    notes:
+      'TI datasheet SLLS114N, Recommended Operating Conditions: VCC 4.75 V to 5.25 V for the AM26LS31C,
+      4.5 V to 5.5 V for the I and M versions'
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS114N, Recommended Operating Conditions: IOH -20 mA, IOL 20 mA'
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS114N, Recommended Operating Conditions: VIH min 2 V'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+    retrieved: '2026-12-30'
+    notes: "'AM26LS31 Quadruple Differential Line Driver'"
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+    retrieved: '2026-12-30'
+    notes: "'a quadruple complementary-output line driver'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'The 3-state outputs have high-current capability for driving balanced lines such as twisted-pair
+      or parallel-wire transmission lines'"
+  io.differential:
+    url: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
+    retrieved: '2026-12-30'
+    notes: "'designed to meet the requirements of ANSI TIA/EIA-422B'"

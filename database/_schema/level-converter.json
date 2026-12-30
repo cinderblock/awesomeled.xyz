@@ -63,7 +63,7 @@
         },
         "differential": {
           "type": ["boolean", "null"],
-          "description": "Differential signalling (RS-485-style pairs) on the input side: a line receiver, not a logic-level buffer"
+          "description": "Whether one side is a differential pair (RS-422, RS-485) for a long cable: line drivers, line receivers, and transceivers. They work in twos, one at each end of the cable, so they are not logic-level buffers."
         }
       }
     },

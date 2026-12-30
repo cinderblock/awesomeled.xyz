@@ -1,0 +1,105 @@
+name: AM26C31
+status: active
+creator: Texas Instruments
+notes:
+  Four RS-422 line drivers on a 5 V supply. Each turns one data line into a differential pair for
+  a long twisted-pair cable; a receiver such as the AM26C32 turns it back into a single line at the
+  pixels. The inputs read 3.3 V logic as high.
+aliases:
+  - AM26C31IDR
+  - AM26C31INSR
+  - AM26C31IPWR
+  - AM26C31IN
+  - AM26C31IDBR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+  version: Rev P
+  language: en
+  date: 2024-03
+electrical:
+  supply_voltage: 4.5-5.5V
+  output_current: 20mA
+  input_high_voltage: 2V
+  input_high_voltage_notes: VCC = 4.5 V to 5.5 V
+images:
+  - file: am26c31.webp
+    source: https://www.ti.com/product/AM26C31
+    credit: Texas Instruments
+io:
+  channels: 4
+  direction: fixed
+  buffered: true
+  differential: true
+links:
+  product: https://www.ti.com/product/AM26C31
+physical:
+  packages:
+    - DIP-16
+    - SOP-16
+    - SOIC-16
+    - SSOP-16
+    - TSSOP-16
+price:
+  - qty: 1
+    price: 2.341
+    sku: AM26C31IN
+  - qty: 1000
+    price: 1.045
+    sku: AM26C31IN
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/AM26C31
+  vendor: TI
+related:
+  - type: compatible
+    ref: level-converters/am26c32
+    notes: The receiver for the other end of the cable, for the same RS-422 standard
+    source:
+      url: https://www.ti.com/lit/ds/symlink/am26c32.pdf
+      retrieved: '2026-12-30'
+      notes: "'Meets or exceeds the requirements of ANSI TIA/EIA-422-B'"
+sources:
+  status:
+    url: https://www.ti.com/product/AM26C31
+    retrieved: '2026-12-30'
+    notes: TI product page status ACTIVE
+  aliases:
+    url: https://www.ti.com/product/AM26C31
+    retrieved: '2026-12-30'
+    notes: Orderable part numbers on the product page
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SLLS103P, first page: 'PDIP (N, 16)', 'SO (NS, 16)', 'SOIC (D, 16)',
+      'SSOP (DB, 16)', 'TSSOP (PW, 16)'"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS103P, Recommended Operating Conditions: VCC 4.5 V to 5.5 V'
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS103P, Recommended Operating Conditions: IOH -20 mA, IOL 20 mA'
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS103P, Recommended Operating Conditions: VIH min 2 V (VCC 4.5 V to 5.5 V)'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+    retrieved: '2026-12-30'
+    notes: "'AM26C31 Quadruple Differential Line Driver'"
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+    retrieved: '2026-12-30'
+    notes: "'a differential line driver with complementary outputs'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'The 3-state outputs have high-current capability for driving balanced lines, such as twisted-pair
+      or parallel-wire transmission lines'"
+  io.differential:
+    url: https://www.ti.com/lit/ds/symlink/am26c31.pdf
+    retrieved: '2026-12-30'
+    notes: "'designed to meet the requirements of TIA/EIA-422-B'"

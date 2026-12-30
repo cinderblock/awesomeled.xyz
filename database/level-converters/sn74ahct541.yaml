@@ -1,0 +1,103 @@
+name: SN74AHCT541
+status: active
+creator: Texas Instruments
+notes:
+  Eight buffers on a 5 V supply, all in one direction, with inputs that read 3.3 V logic as high.
+  The inputs are along one side of the package and the outputs along the other, which keeps the wiring
+  simple. Both output-enable pins must be low.
+aliases:
+  - 74AHCT541
+  - SN74AHCT541N
+  - SN74AHCT541DWR
+  - SN74AHCT541PWR
+  - SN74AHCT541DBR
+  - SN74AHCT541DGSR
+  - SN74AHCT541RKSR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn74ahct541.pdf
+  version: Rev Q
+  language: en
+  date: 2024-08
+electrical:
+  supply_voltage: 4.5-5.5V
+  output_current: 8mA
+  input_high_voltage: 2V
+  input_high_voltage_notes: VCC = 4.5 V to 5.5 V
+images:
+  - file: sn74ahct541.webp
+    source: https://www.ti.com/product/SN74AHCT541
+    credit: Texas Instruments
+io:
+  channels: 8
+  direction: fixed
+  buffered: true
+links:
+  product: https://www.ti.com/product/SN74AHCT541
+physical:
+  packages:
+    - DIP-20
+    - SOIC-20
+    - SSOP-20
+    - TSSOP-20
+    - VQFN-20
+    - VSSOP-20
+price:
+  - qty: 1
+    price: 1.363
+    sku: SN74AHCT541N
+  - qty: 1000
+    price: 0.552
+    sku: SN74AHCT541N
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN74AHCT541
+  vendor: TI
+related:
+  - type: variant
+    ref: level-converters/sn74hct541
+    notes: The same eight buffers and pinout in the HCT family
+    source:
+      url: https://www.ti.com/lit/ds/symlink/sn74hct541.pdf
+      retrieved: '2026-12-30'
+      notes: "'SNx4HCT541 Octal Buffers and Line Drivers With 3-State Outputs'"
+sources:
+  status:
+    url: https://www.ti.com/product/SN74AHCT541
+    retrieved: '2026-12-30'
+    notes: TI product page status ACTIVE
+  aliases:
+    url: https://www.ti.com/product/SN74AHCT541
+    retrieved: '2026-12-30'
+    notes: Orderable part numbers on the product page
+  physical.packages:
+    url: https://www.ti.com/product/SN74AHCT541
+    retrieved: '2026-12-30'
+    notes:
+      'Active orderable parts: PDIP (N), SOIC (DW), SSOP (DB), TSSOP (PW), VQFN (RKS), and VSSOP
+      (DGS), 20 pins'
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct541.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS269Q, Recommended Operating Conditions: VCC 4.5 V to 5.5 V'
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct541.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS269Q, Recommended Operating Conditions: IOH -8 mA, IOL 8 mA'
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct541.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS269Q, Recommended Operating Conditions: VIH min 2 V'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct541.pdf
+    retrieved: '2026-12-30'
+    notes: "'octal buffers/drivers'"
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct541.pdf
+    retrieved: '2026-12-30'
+    notes: "'octal buffers/drivers are ideal for driving bus lines'; pins A1 to A8 are inputs and
+      Y1 to Y8 are outputs"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct541.pdf
+    retrieved: '2026-12-30'
+    notes: "'SNx4AHCT541 Octal Buffers/Drivers With 3-State Outputs'"

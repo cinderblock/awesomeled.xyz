@@ -1,0 +1,100 @@
+name: SN74HCT541
+status: active
+creator: Texas Instruments
+notes:
+  Eight buffers on a 5 V supply, all in one direction, with inputs that read 3.3 V logic as high.
+  The inputs are along one side of the package and the outputs along the other. Both output-enable pins
+  must be low.
+aliases:
+  - 74HCT541
+  - SN74HCT541N
+  - SN74HCT541DWR
+  - SN74HCT541PWR
+  - SN74HCT541NSR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn74hct541.pdf
+  version: Rev E
+  language: en
+  date: 2022-05
+electrical:
+  supply_voltage: 4.5-5.5V
+  output_current: 6mA
+  input_high_voltage: 2V
+  input_high_voltage_notes: VCC = 4.5 V to 5.5 V
+images:
+  - file: sn74hct541.webp
+    source: https://www.ti.com/product/SN74HCT541
+    credit: Texas Instruments
+io:
+  channels: 8
+  direction: fixed
+  buffered: true
+links:
+  product: https://www.ti.com/product/SN74HCT541
+physical:
+  packages:
+    - DIP-20
+    - SOIC-20
+    - SOP-20
+    - TSSOP-20
+price:
+  - qty: 1
+    price: 1.028
+    sku: SN74HCT541N
+  - qty: 1000
+    price: 0.416
+    sku: SN74HCT541N
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN74HCT541
+  vendor: TI
+related:
+  - type: variant
+    ref: level-converters/74hc541
+    notes: The same pinout in the HC family, whose inputs need more than 3.3 V on a 5 V supply
+    source:
+      url: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
+      retrieved: '2026-12-30'
+      notes: "'SNx4HC541 Octal Buffers and Line Drivers With 3-State Outputs'; VIH min 3.15 V at VCC
+        = 4.5 V"
+sources:
+  status:
+    url: https://www.ti.com/product/SN74HCT541
+    retrieved: '2026-12-30'
+    notes: TI product page status ACTIVE
+  aliases:
+    url: https://www.ti.com/product/SN74HCT541
+    retrieved: '2026-12-30'
+    notes: Orderable part numbers on the product page
+  physical.packages:
+    url: https://www.ti.com/product/SN74HCT541
+    retrieved: '2026-12-30'
+    notes: 'Active orderable parts: PDIP (N), SOIC (DW), SOP (NS), and TSSOP (PW), 20 pins'
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74hct541.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS306E, Recommended Operating Conditions: VCC 4.5 V to 5.5 V'
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/sn74hct541.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SCLS306E, Features: '±6-mA output drive at 5 V'"
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74hct541.pdf
+    retrieved: '2026-12-30'
+    notes:
+      'TI datasheet SCLS306E, Recommended Operating Conditions: VIH min 2 V at VCC = 4.5 V to 5.5
+      V'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/sn74hct541.pdf
+    retrieved: '2026-12-30'
+    notes: "'octal buffers and line drivers'"
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/sn74hct541.pdf
+    retrieved: '2026-12-30'
+    notes: "'Data flow-through pinout (all inputs on opposite side from outputs)'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/sn74hct541.pdf
+    retrieved: '2026-12-30'
+    notes: "'High-current 3-state outputs interface directly with system bus or can drive up to 15
+      LSTTL loads'"

@@ -1,0 +1,83 @@
+name: SN65HVD75
+status: active
+creator: Texas Instruments
+notes:
+  3.3 V half-duplex RS-485 transceiver at up to 20 Mbps, with bus pins protected against static.
+  One at each end of a twisted pair carries a data line over a long cable. Its datasheet also covers
+  the SN65HVD72 (250 kbps, slower than the 800 kbps of a WS2812) and the SN65HVD78 (50 Mbps).
+aliases:
+  - SN65HVD75D
+  - SN65HVD75DR
+  - SN65HVD75DGKR
+  - SN65HVD75DRBR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf
+  version: Rev H
+  language: en
+  date: 2019-03
+electrical:
+  supply_voltage: 3-3.6V
+  input_high_voltage: 2V
+  input_high_voltage_notes: VCC = 3 V to 3.6 V
+images:
+  - file: sn65hvd75.webp
+    source: https://www.ti.com/product/SN65HVD75
+    credit: Texas Instruments
+io:
+  channels: 1
+  buffered: true
+  differential: true
+links:
+  product: https://www.ti.com/product/SN65HVD75
+physical:
+  packages:
+    - SOIC-8
+    - VSSOP-8
+    - VSON-8
+price:
+  - qty: 1
+    price: 3.257
+    sku: SN65HVD75D
+  - qty: 1000
+    price: 1.454
+    sku: SN65HVD75D
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN65HVD75
+  vendor: TI
+sources:
+  status:
+    url: https://www.ti.com/product/SN65HVD75
+    retrieved: '2026-12-30'
+    notes: TI product page status ACTIVE
+  aliases:
+    url: https://www.ti.com/product/SN65HVD75
+    retrieved: '2026-12-30'
+    notes: Orderable part numbers on the product page
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SLLSE11H, first page: 'SOIC (8)', 'VSSOP (8)', 'VSON (8)'"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLSE11H, Recommended Operating Conditions: VCC 3 V to 3.6 V'
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf
+    retrieved: '2026-12-30'
+    notes:
+      'TI datasheet SLLSE11H, Recommended Operating Conditions: VIH min 2 V (driver, driver enable,
+      and receiver enable inputs)'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf
+    retrieved: '2026-12-30'
+    notes: "'Each of these devices combines a differential driver and a differential receiver'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf
+    retrieved: '2026-12-30'
+    notes: "'suitable for multi-point applications over long cable runs'"
+  io.differential:
+    url: https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf
+    retrieved: '2026-12-30'
+    notes: "'SN65HVD7x 3.3-V Supply RS-485 With IEC ESD protection'"

@@ -1,0 +1,106 @@
+name: SN74LVC1T45
+status: active
+creator: Texas Instruments
+notes: One data line between two supplies, each from 1.65 V to 5.5 V, in a 6-pin package. With 3.3 V
+  on one side and 5 V on the other, it raises a controller's output to 5 V.
+aliases:
+  - SN74LVC1T45DBVR
+  - SN74LVC1T45DBVT
+  - SN74LVC1T45DCKR
+  - SN74LVC1T45DRLR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf
+  version: Rev N
+  language: en
+  date: 2024-06
+electrical:
+  supply_voltage: 1.65-5.5V
+  supply_voltage_notes: Each port (VCCA, VCCB) on its own supply
+  output_current: 24mA
+  output_current_notes: at 3.3 V
+  input_high_voltage: 2V
+  input_high_voltage_notes:
+    'Dual supply: with the input side on 3 V to 3.6 V. On a 4.5 V to 5.5 V input
+    side it is 0.7 × that supply.'
+images:
+  - file: sn74lvc1t45.webp
+    source: https://www.ti.com/product/SN74LVC1T45
+    credit: Texas Instruments
+io:
+  channels: 1
+  direction: dir-pin
+  buffered: true
+links:
+  product: https://www.ti.com/product/SN74LVC1T45
+physical:
+  packages:
+    - SOT-23-6
+    - SC-70-6
+    - USON-6
+    - DSBGA-6
+price:
+  - qty: 1
+    price: 0.59
+    sku: SN74LVC1T45DBVR
+  - qty: 1000
+    price: 0.239
+    sku: SN74LVC1T45DBVR
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN74LVC1T45
+  vendor: TI
+related:
+  - type: variant
+    ref: level-converters/sn74lvc2t45
+    notes: Two lines in one 8-pin part
+    source:
+      url: https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf
+      retrieved: '2026-12-30'
+      notes:
+        "'Dual-Bit Dual-Supply Bus Transceiver With Configurable Voltage Translation and 3-State
+        Outputs'"
+sources:
+  status:
+    url: https://www.ti.com/product/SN74LVC1T45
+    retrieved: '2026-12-30'
+    notes: TI product page status ACTIVE
+  aliases:
+    url: https://www.ti.com/product/SN74LVC1T45
+    retrieved: '2026-12-30'
+    notes: Orderable part numbers on the product page
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SCES515N, first page: 'DBV (SOT-23, 6)', 'DCK (SC70, 6)', 'DPK (USON,
+      6)', 'YZP (DSBGA, 6)', and 'DRL (SOT, 6)'"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf
+    retrieved: '2026-12-30'
+    notes: "'VCCA accepts any supply voltage from 1.65V to 5.5V'; 'VCCB accepts any supply voltage
+      from 1.65V to 5.5V'"
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf
+    retrieved: '2026-12-30'
+    notes: "'±24mA output drive at 3.3V'"
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCES515N, Recommended Operating Conditions: VIH data inputs min 2 V at VCCI
+      = 3 V to 3.6 V; VCCI × 0.7 at 4.5 V to 5.5 V'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf
+    retrieved: '2026-12-30'
+    notes: "'SN74LVC1T45 Single-Bit Dual-Supply Bus Transceiver'"
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'The logic levels of the direction-control (DIR) input activate either the B-port outputs
+      or the A-port outputs'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'Single-Bit Dual-Supply Bus Transceiver With Configurable Voltage Translation and 3-State
+      Outputs'; '±24mA output drive at 3.3V'"
