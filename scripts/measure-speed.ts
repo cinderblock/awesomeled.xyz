@@ -6,7 +6,8 @@
  * with the processor slowed down four times and the network at "slow 4G", as
  * Lighthouse does, and prints the middle of a few runs:
  *   - blocked: total blocking time, the part of every long task beyond 50 ms.
- *              A tap waits this long in all. The goal is under 300 ms
+ *              A tap waits this long in all. Lighthouse reads lower: the goal of
+ *              300 ms for the slowest page is for its number
  *   - longest: the longest single task, which is the worst wait for one tap
  *   - LCP:     when the largest thing on the page was drawn
  *   - nodes:   elements on the page

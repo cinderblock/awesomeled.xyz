@@ -255,6 +255,7 @@
 
 - **Fixed:** `9a1ea413`, 2026-12-26. On a 4× throttled phone `/controllers` spends 413 ms on styles while loading instead of 1,255 ms and blocks for 728 ms instead of 1,032 ms; an idle page uses about 7% of the processor instead of 43%; pages load 12 to 18 script files instead of 39 to 51. The home page does less work in all (about 790 ms instead of 1,375 ms) but in one longer task, so its blocking time rose from about 130 ms to 350 ms.
 - **Severity / effort:** medium / L
+- **Fixed:** 2026-12-30. Lighthouse mobile on the live site reads 95 to 100 on twelve pages, with 24 to 290 ms blocked. What changed is in [best-list.md](best-list.md), milestone 6.
 - **Seen** (Lighthouse mobile, 4× CPU throttle, busy machine): total blocking time is about 1.0 s on the home page (417 DOM nodes), 2.6 to 3.0 s on `/controllers` (7,024 nodes, all 134 rows rendered), and 2.0 to 3.6 s on entry pages. Mobile performance scores run 63 to 88. In traces `RainbowText` and the rainbow loop cost about 450 ms. Every page loads 30 to 40 JS chunks (about 230 kB gzipped, many of them sub-kilobyte icon chunks) and one 149 kB stylesheet for all routes. LCP is good everywhere (1.1 to 2.5 s) and CLS is 0 except on `/search` (#29).
 - **Why it matters:** on a mid-range phone, taps on filters and sort lag for the first seconds.
 - **Fix:** drive the rainbow with a CSS animation instead of a React context, use `content-visibility: auto` (or virtual rows) for long tables, and group icon imports into one chunk.
@@ -421,6 +422,8 @@
 - **Repo checks at `ac3840f0`:** validate (609 files), lint, typecheck, and 438 unit tests pass.
 
 ## Lighthouse numbers
+
+Before the work of 2026-12-30. Since then: home 100 / 81 ms blocked, controllers 97 / 132 ms, pixels 99 / 110 ms, WS2812 98 / 24 ms, protocols 100 / 54 ms, designer 96 / 185 ms, system overview 100 / 49 ms.
 
 Mobile (performance score / LCP / total blocking time / CLS), one run each:
 

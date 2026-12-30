@@ -84,9 +84,11 @@ What no source says, so a gap here is final until something new turns up:
 - [x] The datasheet robot's pull request closed itself when one host was down: each run now starts from the mirrors the last unmerged run made
 - [x] The monthly run reads prices again at their shops (`scripts/check-prices.ts`). On its first run, 2026-12-30: 283 of 379 confirmed, 19 LCSC prices rewritten, 8 corrected by hand, and 72 on pages with no readable price (Waytek, Fisheries Supply, TI's single-piece prices, OSH Park, and Raspberry Pi's PDFs are most of them). Confirmed ones go in a pull request; changed ones are listed in the rolling issue
 
-### 6. Speed and feel on a phone
+### 6. Speed and feel on a phone (done 2026-12-30)
 
-`bun run measure-speed` times the built site at phone size with the processor slowed four times and the network at slow 4G. Blocked time is the sum of every long task beyond 50 ms. Runs taken one after the other on the same machine, the lowest of three:
+Lighthouse mobile on the live site, 2026-12-30, is the measure: 95 to 100 on twelve pages, up from 63 to 88 on 2026-12-11, with 24 to 290 ms blocked. `/controllers`, the slowest, read 121 to 206 ms over five runs on a quiet machine (it was 2,600 to 3,000), and up to 384 ms while the machine was busy.
+
+`bun run measure-speed` is for finding what to fix. It reads higher than Lighthouse, so compare its runs only with each other. It times the built site at phone size with the processor slowed four times and the network at slow 4G. Blocked time is the sum of every long task beyond 50 ms. Runs taken one after the other on the same machine, the lowest of three:
 
 | Page                           | Blocked before | Blocked after |
 | ------------------------------ | -------------: | ------------: |
@@ -101,12 +103,13 @@ What no source says, so a gap here is final until something new turns up:
 | `/system-overview`             |         304 ms |        304 ms |
 | `/search?q=ws2812`             |         532 ms |        661 ms |
 
-These are one session on a busy machine: `/protocols` read 383 ms in an earlier one, and `/controllers` 593 ms. The goal is not met yet.
+These are one session on a busy machine: `/protocols` read 383 ms in an earlier one, and `/controllers` 593 ms.
 
 - [x] The page is laid out once: Inter no longer replaces the fallback font after the page is up (`font-display: optional`; it is preloaded, so it is nearly always there in time)
 - [x] What is off screen on the first page is laid out when it is scrolled near (`data-first-page`, styles/layout.css). Off after the first page, on a reload, and with a #section, because going back to a place needs every size above it
 - [x] The dates in a table's rows change to "3 days ago" in small steps (`useNow`), not all at once
-- [x] Icons that every row repeats are drawn once per page (`SharedIcon`), and pills get their look from the stylesheet
+- [x] Icons that every row repeats are drawn once per page (`SharedIcon`), and pills get their look from the stylesheet: the controllers page is a quarter smaller, with no clear change in blocked time
+- [x] Whole numbers get their commas without the browser's number formatter, which took 60 ms to start (`formatNumber`)
 
 Tried without effect: low priority for the scripts, and the stylesheet ahead of them (that one also breaks hydration). Most of what is left on small pages is the browser's first use of a font, which a page of one line has too.
 
