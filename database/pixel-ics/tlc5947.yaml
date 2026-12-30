@@ -1,0 +1,100 @@
+name: TLC5947
+status: active
+release_year: 2008
+creator:
+  name: Texas Instruments
+  url: https://www.ti.com
+  page: https://www.ti.com/product/TLC5947
+notes: 24-channel (eight RGB groups), 12-bit constant-current driver on a clock and data line plus a latch wire, for LED displays and signs; one resistor sets the current of all outputs
+color:
+  channel_bits: 12
+data:
+  clocked: true
+  channels: 24
+  bitrate: 15MHz
+  bitrate_notes: For chained chips; 30MHz for a single one
+  pixel_size_bits: 36
+  backup_line: false
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+  version: Rev B
+  language: en
+  date: '2015-01'
+electrical:
+  output_voltage: 30V
+  supply_voltage: 3-5.5V
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VCC, at a 5V supply
+  max_current: 30mA
+  max_current_notes: Per channel; one resistor on IREF sets it for all outputs
+  current_programmable: true
+  current_range: 2-30mA
+physical:
+  packages:
+    - HTSSOP-32
+    - VQFN-32
+related:
+  - type: related
+    ref: pixel-ics/tlc59711
+    notes: A 12-channel, 16-bit driver from the same maker that needs no latch wire
+    source:
+      url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+      retrieved: '2026-12-30'
+      notes: 'p1, application circuit: DATA, SCLK, XLAT, and BLANK run from the controller to the first chip'
+sources:
+  status:
+    url: https://www.ti.com/product/TLC5947
+    retrieved: '2026-12-30'
+    notes: "'TLC5947 ACTIVE', with the TLC5947DAPR and TLC5947RHBR in stock"
+  release_year:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "Page header: 'SBVS114B – JULY 2008 – REVISED JANUARY 2015'"
+  color.channel_bits:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '12-Bit (4096 Steps) PWM Grayscale Control'"
+  data.clocked:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p4: SCLK 'Serial data shift clock', SIN 'Serial input for grayscale data'"
+  data.channels:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '24 Channels, Constant-Current Sink Output'"
+  data.bitrate:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: data shift clock frequency, 30 MHz 'Standalone operation', 15 MHz 'Duty 50%, cascade operation'"
+  data.pixel_size_bits:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: 'p1: 12-bit gray data for each of 24 channels, so three channels take 36 bits'
+  electrical.output_voltage:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'LED Power-Supply Voltage Up to 30 V'; p5: 'Voltage applied to output' 30 V maximum"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: 'Supply voltage' 3.0 to 5.5 V"
+  electrical.gpio.min:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: 'High-level input voltage' 0.7 × VCC minimum"
+  electrical.max_current:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: 'Constant output sink current OUT0 to OUT23' 2 to 30 mA"
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p1, Device Information: 'HTSSOP (32)', 'VQFN (32)'"
+  technical_notes:
+    url: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
+    retrieved: '2026-12-30'
+    notes: "p4: XLAT 'The data in the grayscale shift register are moved to the grayscale data latch with a low-to-high transition on this pin'; p1: 'Auto Display Repeat', '4-MHz Internal Oscillator'"
+technical_notes:
+  - New data shows only after a pulse on the XLAT wire, which goes to every chip; a plain clock-and-data pixel output does not have it
+  - The chip runs its own 4MHz PWM clock and repeats the last frame until new data is latched

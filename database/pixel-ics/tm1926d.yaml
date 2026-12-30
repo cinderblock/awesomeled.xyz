@@ -1,0 +1,120 @@
+name: TM1926D
+status: active
+creator:
+  name: Titan Micro Electronics
+  url: https://www.titanmec.com
+  page: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/20220825193.html
+notes: 12-channel fixed 17mA driver for four RGB pixels; the WS2811-style version of the TM1926, and the one Titan still sells
+color:
+  channel_bits: 8
+  pwm_frequency: 3.8kHz
+  pwm_frequency_notes: 3.0-4.5kHz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; four RGB pixels per chip
+  clocked: false
+  channels: 12
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+  version: V1.0
+  language: zh-CN
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: With the output off; absolute maximum 30V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 4.5-5.5V; built-in 5V regulator, so 6-24V supplies feed VDD through a series resistor
+  gpio:
+    min: 3.5V
+    notes: VIH 3.5V to VDD, VIL up to 1.35V, at VDD 5V
+  max_current: 17mA
+  max_current_notes: Fixed, 16-18mA; tying three outputs together gives about 51mA
+  current_programmable: false
+  quiescent_current: 3mA
+physical:
+  packages:
+    - SOP-16
+    - DIP-16
+price:
+  - qty: 5
+    price: 0.174
+  - qty: 500
+    price: 0.0981
+  - qty: 5000
+    price: 0.0842
+price_source:
+  vendor: LCSC
+  part: C5174539
+  url: https://www.lcsc.com/product-detail/C5174539.html
+  retrieved: '2026-12-30'
+related:
+  - type: related
+    ref: pixel-ics/tm1926
+    notes: The 20mA TM1926 takes Titan's idle-high code instead, so the two need different controller settings
+    source:
+      url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+      retrieved: '2026-12-30'
+      notes: "功能说明: '采用归零码的方式发送信号' (signals are sent as return-to-zero code)"
+sources:
+  status:
+    url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
+    retrieved: '2026-12-30'
+    notes: "Titan's single-line series list: 'TM1926D 归0 12 17mA 24V SOP16/DIP16 256', with a V1.2 datasheet"
+  color.channel_bits:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "功能特点: '辉度调节电路，256级辉度可调' (256 brightness levels)"
+  color.pwm_frequency:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "Table 5: 'OUT PWM 输出频率' 3.0 / 3.8 / 4.5 KHz"
+  data.protocol:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: 'Table 6: T0H 250 / 350 / 450ns, T1H 620 / 750 / 900ns, period 1200ns, reset low for at least 24µs (500µs typical); 24-bit packets, R7-R0, G7-G0, B7-B0'
+  data.channels:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "特性描述: 'TM1926D是十二通道LED固定恒流驱动控制专用电路' (12 channels); '设置一片TM1926D要4组同样格式的数据包'"
+  data.bitrate:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "功能特点: '数据传输速率可达800Kbps'"
+  data.backup_line:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: '管脚功能: one data input (DIN) and one data output (DO)'
+  electrical.output_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "功能特点: 'OUT输出端口耐压24V'; Table 3: VOUT 24.0 V maximum; Table 2: -0.4 to +30.0 V"
+  electrical.supply_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "Table 3: VDD 4.5 / 5.0 / 5.5 V; 'VDD内置5V稳压管，串接电阻后电压支持6～24V'"
+  electrical.gpio.min:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: 'Table 4: VIH 3.5 V minimum, at VDD=5.0V'
+  electrical.max_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "Table 4: '恒定输出电流范围' 16 / 17 / 18 mA; '三路短接后最高可恒流51mA左右'"
+  electrical.quiescent_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "Table 4: '逻辑电源电流' 1.2 / 3.0 / 4.2 mA with the pins open"
+  physical.packages:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "功能特点: '封装形式：SOP16、DIP16'"
+  technical_notes:
+    url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
+    retrieved: '2026-12-30'
+    notes: "功能特点: '内置上电复位电路,上电亮蓝光（占空比25%）'"
+technical_notes:
+  - At power-on the blue outputs light at 25% until data arrives
+  - Titan's current sheet is V1.2 with the same numbers, but its site serves the file only to visitors who come from titanmec.com
