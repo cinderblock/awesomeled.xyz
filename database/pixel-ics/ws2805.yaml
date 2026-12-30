@@ -4,6 +4,7 @@ creator: WorldSemi
 notes: RGB+CCT with data backup line
 color:
   channel_bits: 8
+  pwm_frequency: 4kHz
 data:
   protocol: ws2805
   protocol_basis: datasheet
@@ -14,20 +15,26 @@ data:
   pixel_size_bits: 40
   backup_line: true
 datasheet:
-  url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf # Worldsemi V1.3
-  version: V1.3
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
+  version: V1.6
   language: en
-  date: '2024-09-04'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2805-faac8690.pdf
-    sha256: faac86908e11dfe39e3eedd69cdad406ce6096d2456a4e8638383472707e5d25
-    retrieved: '2026-11-28'
-    source: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+  date: '2026-07-14'
   sources:
     - url: https://www.lcsc.com/datasheet/lcsc_datasheet_2306301035_Worldsemi-WS2805_C5446697.pdf
       host: distributor
       notes: LCSC copy
   editions:
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+      version: V1.3
+      language: en
+      date: '2024-09-04'
+      host: manufacturer
+      notes: The last one before the input threshold changed
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2805-faac8690.pdf
+        sha256: faac86908e11dfe39e3eedd69cdad406ce6096d2456a4e8638383472707e5d25
+        retrieved: '2026-11-28'
+        source: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
     - url: https://www.superlightingled.com/PDF/WS2805-IC-Specification.pdf
       version: V0.3
       language: en
@@ -46,9 +53,14 @@ dead_links:
     notes: Now leads to a newer edition or the product list
 electrical:
   gpio:
-    min: 3.5V
-    notes: 0.7 × VDD, at a 5V supply
+    min: 2.75V
+    notes: 0.55 × VDD, at a 5V supply. Sheets before V1.5 (August 2025) said 0.7 × VDD (3.5V)
+  max_current: 16mA
+  max_current_notes: Fixed constant current, 14.5-17.5mA per channel
+  output_voltage: 20V
   quiescent_current: 0.6mA
+  supply_voltage: 5V
+  supply_voltage_notes: A resistor in series with VDD lets it run from up to 24V
 price:
   - qty: 5
     price: 0.1592
@@ -81,11 +93,30 @@ sources:
     url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
     retrieved: '2026-12-25'
     notes: "V1.6 p1: 'Data transmission speed can reach up to 800 Kbps'"
+  color.pwm_frequency:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.6 p1: 'supports 256-level adjustment with a scanning frequency of 4 kHz'"
   electrical.gpio.min:
-    url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
-    retrieved: '2026-11-28'
-    notes: "p3: 'Input voltage level VIH' 0.7 × VDD minimum"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
+      retrieved: '2026-12-30'
+      notes: "V1.6 p3: 'High voltage input VIH' 0.55VDD minimum, at DIN; p8 changelog: 'V1.5', 'High-level input', 20250806"
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
+      retrieved: '2026-11-28'
+      notes: "V1.3 p3: 'Input voltage level VIH' 0.7 × VDD minimum"
+  electrical.max_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.6 p3: 'Low voltage output current IOL' 14.5 minimum, 16 typical, 17.5 mA maximum, at DIN FFH"
+  electrical.output_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.6 p1: 'ports withstand a voltage of 20V'"
+  electrical.supply_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.6 p1: 'for power supplies below 24V, simply connect a resistor in series to the VDD pin'; p3: parameters at VDD 4.5-5.5 V"
   electrical.quiescent_current:
-    url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
-    retrieved: '2026-11-28'
-    notes: "p3: 'Quiescent current Io' 0.6 mA (typical)"
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.6 p3: 'Static current Io' 0.6 mA typical, at 5 V"

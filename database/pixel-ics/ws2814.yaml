@@ -32,6 +32,25 @@ datasheet:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/WS2814-datasheet.pdf
       host: community
       notes: LEDYi copy, older URL
+  editions:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814a-2.1.pdf
+      version: V2.1
+      language: en
+      date: '2026-07-14'
+      host: manufacturer
+      notes: WS2814A, the SOP-8 part
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814b-1.3.pdf
+      version: V1.3
+      language: en
+      date: '2026-07-14'
+      host: manufacturer
+      notes: WS2814B, the SOP-10 part with a backup data input
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814f-2.1.pdf
+      version: V2.1
+      language: en
+      date: '2026-07-14'
+      host: manufacturer
+      notes: WS2814F, the FSOP-8 part
 dead_links:
   - url: https://www.world-semi.com/web/userfiles/productfile/WS2814A_V1.4_EN.pdf
     archive: https://web.archive.org/web/20260420032002/https://www.world-semi.com/web/userfiles/productfile/WS2814A_V1.4_EN.pdf
@@ -40,7 +59,9 @@ dead_links:
 electrical:
   gpio:
     min: 3.5V
-    notes: 0.7 × VDD, at a 5V supply
+    notes: 0.7 × VDD, at a 5V supply. The WS2814B takes 0.55 × VDD (2.75V)
+  quiescent_current: 0.6mA
+  quiescent_current_notes: WS2814A and WS2814F; the WS2814B draws 0.4mA. The SOP-12 sheet gives none
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ws2814
 physical:
@@ -100,9 +121,22 @@ sources:
       retrieved: '2026-12-25'
       notes: "SOP-12 WS2814 V1.4: 'Data transmit in order of RGBW, high bit data at first'"
   electrical.gpio.min:
-    url: https://www.superlightingled.com/PDF/SPEC/WS2814-RGBW-Datasheet.pdf
-    retrieved: '2026-11-28'
-    notes: "p3: 'Input voltage level VIH' 0.7 × VDD minimum"
+    - url: https://www.superlightingled.com/PDF/SPEC/WS2814-RGBW-Datasheet.pdf
+      retrieved: '2026-11-28'
+      notes: "p3: 'Input voltage level VIH' 0.7 × VDD minimum"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814f-2.1.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2814F V2.1 p3: 'High-level input VIH' 0.7VDD minimum (WS2814A V2.1 p3 likewise)"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814b-1.3.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2814B V1.3 p3: 'High-level input VIH' 0.55VDD minimum"
+  electrical.quiescent_current:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814f-2.1.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2814F V2.1 p3: 'Quiescent current Io' 0.6 mA typical, at 5 V (WS2814A V2.1 p3 likewise)"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814b-1.3.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2814B V1.3 p3: 'Quiescent current Io' 0.4 mA typical, at 5 V"
 technical_notes:
   - 'Variants: WS2814A (SOP-8; its FSOP-8 version became WS2814F in 2023), WS2814B (SOP-10, adds a BIN backup data input), WS2814C (SOP-8), WS2814F (FSOP-8); the listed prices are for WS2814F.'
   - 'Channel order depends on the package: the SOP-12 WS2814 takes R, G, B, W; the WS2814A, WS2814B, and WS2814F take W, R, G, B.'

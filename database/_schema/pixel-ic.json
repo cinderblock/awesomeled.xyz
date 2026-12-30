@@ -160,6 +160,9 @@
         },
         "quiescent_current": {
           "$ref": "common.json#/definitions/current"
+        },
+        "quiescent_current_notes": {
+          "type": ["string", "null"]
         }
       }
     },
