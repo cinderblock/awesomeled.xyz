@@ -30,6 +30,7 @@ jobs:
   delete:
     if: github.event_name == 'workflow_dispatch' && inputs.delete != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: read
       pull-requests: read
@@ -69,6 +70,7 @@ jobs:
   mirror:
     if: github.event_name == 'push' || inputs.delete == ''
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
 

@@ -18,10 +18,13 @@ concurrency:
   group: 'pages'
   cancel-in-progress: false
 
+# Every job takes about 3 minutes at most. Without a limit, one hung download
+# (2026-12-30) holds the next deploy back for up to 6 hours.
 jobs:
   lint:
     name: Lint & Type Check
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -74,6 +77,7 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       # Full history: "Reviewed" dates are each entry's last reviewing commit
       - name: Checkout
@@ -109,6 +113,7 @@ jobs:
   test:
     name: Browser tests (${{ matrix.name }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: build
     strategy:
       fail-fast: false
@@ -167,6 +172,7 @@ jobs:
   backup:
     name: Backup copy
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       SITE_BASE: /${{ github.event.repository.name }}/
     steps:
@@ -208,6 +214,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs:
       - lint
       - test
