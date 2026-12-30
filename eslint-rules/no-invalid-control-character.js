@@ -5,6 +5,7 @@
  */
 
 import { INVALID_CONTROL_CHARACTERS } from '@textlint-rule/textlint-rule-no-invalid-control-character/lib/CONTROL_CHARACTERS.js';
+import { scalarText } from './scalar.js';
 
 export const noInvalidControlCharacter = {
   meta: {
@@ -45,15 +46,7 @@ export const noInvalidControlCharacter = {
               ? (fixer) => {
                   // Remove the control character
                   const fixedValue = value.replace(pattern, '');
-                  let newText;
-                  if (node.style === 'double-quoted') {
-                    newText = `"${fixedValue}"`;
-                  } else if (node.style === 'single-quoted') {
-                    newText = `'${fixedValue}'`;
-                  } else {
-                    newText = fixedValue;
-                  }
-                  return fixer.replaceText(node, newText);
+                  return fixer.replaceText(node, scalarText(node, fixedValue));
                 }
               : undefined,
           });

@@ -10,9 +10,13 @@ import {
   getMultipleWordRegExp,
   getReplacement,
 } from 'textlint-rule-terminology';
+import { scalarText } from './scalar.js';
 
 // Load default terms from textlint-rule-terminology
 const defaultTerms = getTerms(true, [], []);
+
+// Someone else's words in quotation marks. An apostrophe inside a word is not one.
+const quotationRegExp = /(?<!\w)(?:'.+?'|".+?"|“.+?”)(?!\w)/gs;
 
 const sentenceStartRegExp = /\w+[!.?]\)? $/;
 
@@ -116,11 +120,12 @@ export const terminology = {
 
         // Never "fix" terms inside URLs: a slug like ".../SD-Card-WiFi-..."
         // must stay byte-exact, or the link (and its Wayback lookup) breaks.
-        const urlSpans = [...text.matchAll(/(?:https?:\/\/|www\.)\S+/gi)].map((m) => [
-          m.index,
-          m.index + m[0].length,
-        ]);
-        const inUrl = (start, end) => urlSpans.some(([s, e]) => start < e && end > s);
+        // Nor inside quotation marks: a source's words stay as it wrote them.
+        const verbatim = [
+          ...text.matchAll(/(?:https?:\/\/|www\.)\S+/gi),
+          ...text.matchAll(quotationRegExp),
+        ].map((m) => [m.index, m.index + m[0].length]);
+        const isVerbatim = (start, end) => verbatim.some(([s, e]) => start < e && end > s);
 
         for (const [pattern, replacements] of rules) {
           const regExp = new RegExp(
@@ -132,7 +137,7 @@ export const terminology = {
           while ((match = regExp.exec(text))) {
             const index = match.index;
             const matched = match[0];
-            if (inUrl(index, index + matched.length)) continue;
+            if (isVerbatim(index, index + matched.length)) continue;
             let replacement = getReplacement(pattern, replacements, matched);
 
             if (replacement === undefined) continue;
@@ -159,15 +164,7 @@ export const terminology = {
                 ? (fixer) => {
                     const fixedValue =
                       text.slice(0, index) + replacement + text.slice(index + matched.length);
-                    let newText;
-                    if (node.style === 'double-quoted') {
-                      newText = `"${fixedValue}"`;
-                    } else if (node.style === 'single-quoted') {
-                      newText = `'${fixedValue}'`;
-                    } else {
-                      newText = fixedValue;
-                    }
-                    return fixer.replaceText(node, newText);
+                    return fixer.replaceText(node, scalarText(node, fixedValue));
                   }
                 : undefined,
             });

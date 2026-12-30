@@ -1,3 +1,5 @@
+import { scalarText } from './scalar.js';
+
 /** @type {import('eslint').Rule.RuleModule} */
 export const noDoubledSpaces = {
   meta: {
@@ -28,15 +30,7 @@ export const noDoubledSpaces = {
             fix: canAutoFix
               ? (fixer) => {
                   const fixed = value.replace(/(?<=\S)  +/g, ' ');
-                  let replacement;
-                  if (node.style === 'double-quoted') {
-                    replacement = `"${fixed}"`;
-                  } else if (node.style === 'single-quoted') {
-                    replacement = `'${fixed}'`;
-                  } else {
-                    replacement = fixed;
-                  }
-                  return fixer.replaceText(node, replacement);
+                  return fixer.replaceText(node, scalarText(node, fixed));
                 }
               : undefined,
           });
