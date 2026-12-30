@@ -1,0 +1,177 @@
+name: Falcon F48V5
+status: active
+creator:
+  name: PixelController, LLC
+  url: https://pixelcontroller.com
+  page: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+notes: Long-range controller for large holiday displays. It sends data for 48 strings over network cable to SmartReceiver boards near the props. It has only 4 pixel outputs of its own, which take the place of ports 1 to 4.
+inputs:
+  physical:
+    Ethernet: 2
+    Wi-Fi:
+      # through the ESP-07 module
+      - 2.4GHz
+    buttons: 5
+    triggers: 4
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true # plays sequences from microSD in sync with an FPP master
+outputs:
+  count: 48 # 12 receiver ports of 4 strings; ports 1-4 can come from the onboard receiver instead
+  connector:
+    notes: to SmartReceiver boards; the 4 onboard outputs are 3-pin 3.5 mm pluggable screw terminals
+    ref: rj45
+  fuse: eFuse on each of the 4 onboard outputs
+  differential: true
+  pixels:
+    max_per_output: 1024 # in 32-port mode; 704 in 48-port mode
+    max_total: 32768
+  clocked: false
+  auxiliary:
+    DMX512: 1 # RS-485 on RJ45 (DMX / Renard)
+  protocols:
+    - APA104
+    - APA106
+    - APA107
+    - CS8812
+    - GS8202
+    - GS8206
+    - GS8208
+    - INK1002
+    - INK1003
+    - LB1908
+    - LPD1882
+    - LX1203
+    - P9883
+    - SK6812 (RGB)
+    - SK6813
+    - SK6822
+    - SM16703
+    - SM16711
+    - SM16712
+    - TM1803
+    - TM1804
+    - TM1809
+    - TM1812
+    - TM1914
+    - UCS1903
+    - UCS1904
+    - UCS1909
+    - UCS1912
+    - UCS2903
+    - UCS2909
+    - UCS2912
+    - UCS9812
+    - WS2811
+    - WS2812
+    - WS2813
+    - WS2815
+    - WS2818
+    - WS2805
+    - APA109
+    - SK6812 (RGBW)
+    - SK6818
+    - SM16704
+    - SM16804
+    - UCS2904
+    - WS2814
+    - DMX512
+    - UCS512
+    - WS2822
+    - UCS512C4
+    - TM1814
+    - TM1829
+    - UCS8903
+    - UCS8904
+    - SM16825
+power:
+  connector: Screw terminal
+  voltage:
+    min: 5 # 5 V, or 7 to 13 V; a switch selects which
+    max: 13
+data:
+  storage:
+    - type: microSD
+features:
+  - OLED status display
+  - 2-port Ethernet switch for daisy-chaining
+  - Version 5 receivers report voltage, port current, and pixel counts, and take firmware updates over the wire
+images:
+  - file: falcon-f48v5.webp
+    source: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+    credit: PixelController, LLC
+price: 270
+price_source:
+  notes: Board only. Includes a $20 tariff charge
+  retrieved: '2026-12-30'
+  url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+  vendor: PixelController, LLC
+related:
+  - type: predecessor
+    ref: controllers/falcon-f48
+    notes: The F48V4 came between the two
+  - type: related
+    ref: controllers/falcon-f16v5
+    notes: The same generation with 16 local outputs and 4 receiver ports
+software:
+  works_with:
+    - xLights
+    - FPP
+sources:
+  status:
+    url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+    retrieved: '2026-12-30'
+    notes: "'In Stock', USD $270.00"
+  inputs.physical:
+    - url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+      retrieved: '2026-12-30'
+      notes: "'2-Port Switch', 'Wireless ESP-07 Module', '5 - Push buttons to control display'"
+    - url: https://docs.google.com/document/d/1hSjYeAZQ0QmQ1-6scbW5tUXNXN9L9wC-FUPuQVoQVEg
+      retrieved: '2026-12-30'
+      notes: "F48V4 manual, which the F48V5 page links as its documentation: 'There are 4 Input Connectors on the upper right side of the board'. The F48V5 photo shows the same 4 connectors"
+  inputs.protocols:
+    url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+    retrieved: '2026-12-30'
+    notes: "'192 Universes of E131, Artnet or DDP'"
+  inputs.standalone:
+    url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+    retrieved: '2026-12-30'
+    notes: "'The controller can store sequences on micro SD card and play in sync with FPP master'"
+  outputs.count:
+    url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+    retrieved: '2026-12-30'
+    notes: "'48 Ports'; 'Can connect up to 12 Falcon Differential SmartReceiver Chains'; 'Ports 1-4A are the local SmartReceiver Ports'"
+  outputs.fuse:
+    url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+    retrieved: '2026-12-30'
+    notes: "'Embedded local SRx1 v5 SmartReceiver with E-Fuses'"
+  outputs.pixels:
+    url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+    retrieved: '2026-12-30'
+    notes: "'1024 maximum per port when in 32 port mode. 704 maximum per port when in 48 port mode'; 'Can drive up to 32768 pixels'"
+  outputs.clocked:
+    url: https://docs.google.com/document/d/1hSjYeAZQ0QmQ1-6scbW5tUXNXN9L9wC-FUPuQVoQVEg
+    retrieved: '2026-12-30'
+    notes: "F48V4 manual: '4 wire pixel types (those with a Clock wire) are NOT supported on the F48v4 or Differential Smart Receivers connected to it'"
+  outputs.protocols:
+    url: https://pixelcontroller.com/store/PixelTypes.html
+    retrieved: '2026-12-30'
+    notes: "The 'Supported Pixel Types' page linked from the F48V5 page. Listed here are the types without a clock wire that it marks as supported on remotes"
+  outputs.auxiliary.DMX512:
+    url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+    retrieved: '2026-12-30'
+    notes: "'1 - Dedicated RS-485 output. 1 RJ-45 connector'"
+  power.voltage:
+    url: https://pixelcontroller.com/store/diy-controllers/96-f48v5.html
+    retrieved: '2026-12-30'
+    notes: "'Board can be powered from 5 or 7 - 13V, 3 amp minimum power supply'"
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/falcon.xcontroller
+    retrieved: '2026-12-30'
+    notes: Lists the F48V5 by name
+technical_notes:
+  - 192 universes (98,304 channels) of E1.31, Art-Net, or DDP
+  - 40 frames per second needs 704 pixels or fewer per port; longer strings run at 20 frames per second (F48V4 manual)
+  - DMX pixels (DMX512, UCS512, and WS2822) need custom wiring at the receiver

@@ -1,0 +1,150 @@
+name: Falcon F-Prop
+status: active
+release_year: 2024
+creator:
+  name: PixelController, LLC
+  url: https://pixelcontroller.com
+  page: https://pixelcontroller.com/store/main/92-F-Prop.html
+notes: Small standalone player for one prop. It plays light sequences and sound from its own memory and can change what it plays when a sensor, a button, or a timer triggers it. It has no network, so it does not work as part of a larger show.
+inputs:
+  physical:
+    triggers: 6 # besides the onboard vibration sensor
+  protocols: [] # plays files and built-in patterns only
+  standalone: true
+outputs:
+  count: 2
+  connector: Pluggable screw terminal, 3-pin
+  fuse: 5 A per output
+  current:
+    max: 5
+  pixels:
+    max_per_output: 1024 # 768 for RGBW; about 700 at 40 fps
+  clocked: false
+  auxiliary:
+    DMX512: 1 # uses both pixel outputs, so it is DMX or pixels
+  protocols:
+    - APA104
+    - APA106
+    - CS8812
+    - GS8202
+    - GS8206
+    - GS8208
+    - INK1002
+    - INK1003
+    - LPD1882
+    - LX1203
+    - P9883
+    - SK6812 (RGB)
+    - SK6813
+    - SK6822
+    - SM16703
+    - SM16711
+    - SM16712
+    - TM1803
+    - TM1804
+    - TM1809
+    - TM1812
+    - TM1914
+    - UCS1903
+    - UCS1904
+    - UCS1909
+    - UCS1912
+    - UCS2903
+    - UCS2909
+    - UCS2912
+    - UCS9812
+    - WS2811
+    - WS2812
+    - WS2813
+    - WS2815
+    - WS2818
+    - APA109
+    - SK6812 (RGBW)
+    - SK6818
+    - SM16704
+    - UCS2904
+    - WS2814
+power:
+  connector: Screw terminal
+  voltage:
+    min: 5 # 5 V, or 7 to 12 V
+    max: 12
+data:
+  storage:
+    - type: flash
+      features:
+        - About 15 MB for light and sound data
+    - type: microSD
+datasheet:
+  url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+  language: en
+  date: '2026-02'
+features:
+  - Sound output on a 3.5 mm jack, from WAV files
+  - Onboard vibration sensor and 16 timers as triggers
+  - Can switch up to 6 digital signals, for relays and the like, in place of the trigger inputs
+images:
+  - file: falcon-f-prop.webp
+    source: https://pixelcontroller.com/store/main/92-F-Prop.html
+    credit: PixelController, LLC
+price: 48
+price_source:
+  retrieved: '2026-12-30'
+  url: https://pixelcontroller.com/store/main/92-F-Prop.html
+  vendor: PixelController, LLC
+software:
+  works_with:
+    - xLights
+    - Vixen
+sources:
+  status:
+    url: https://pixelcontroller.com/store/main/92-F-Prop.html
+    retrieved: '2026-12-30'
+    notes: "'In stock', USD $48.00"
+  release_year:
+    url: https://github.com/Pixelcontroller/f-prop_issues/commits/main/
+    retrieved: '2026-12-30'
+    notes: 'The maker published the first manual and firmware on 2024-04-07'
+  inputs.physical:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: "Sensors 1 to 6, listed as '6 input/output pins'"
+  inputs.protocols:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: "'It is not designed to be integrated with other props or controllers.' 'Pixel data can either come from some of the inbuilt patterns or from FSEQ files'"
+  outputs.count:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: "'2 fused pixel ports supporting 1024 3 channel pixels each (or 768 4 channel pixels)'"
+  outputs.current.max:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: "'The onboard pixel outputs can provide both power and data to the pixels as long as the current draw remains under 5A'"
+  outputs.pixels.max_per_output:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: "At 40 frames per second 'you should limit the pixels on each port to ~700'"
+  outputs.auxiliary.DMX512:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: "'Alternatively these ports can be used as a single DMX port supporting up to 512 channels'"
+  outputs.protocols:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: 'Pixel Outputs section'
+  power.voltage:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: "'5V or 7-12V power'"
+  data.storage:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: "'15MB of onboard flash memory' and a 'Micro SD card slot'"
+  software.works_with:
+    url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
+    retrieved: '2026-12-30'
+    notes: "'FSEQ files created by xLights or Vixen software'"
+technical_notes:
+  - The first pixel can be at most 6 feet (1.8 m) from the board without a signal booster
+  - The DMX signal swings only between ground and 5 V, so the maker warns that some fixtures may not accept it
