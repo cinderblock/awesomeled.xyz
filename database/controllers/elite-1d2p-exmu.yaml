@@ -1,0 +1,150 @@
+name: Elite 1D2P-EXMU
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/gl-c-620wl.html
+notes: GLEDOPTO GL-C-620WL, an ESP32 WLED controller for a room with both kinds of light. It has one
+  output for addressable LEDs and two dimmed outputs for plain warm and cool white strip. It has Wi-Fi,
+  Ethernet, a microphone, and a relay.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Ethernet: true
+    USB: USB-C
+    Microphone: true
+    buttons: 1
+    GPIO: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 1
+  connector: Lever-operated spring terminals (0.34-4 mm², 22-12 AWG)
+  current:
+    max: 10
+  clocked: false
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - WS2815
+    - SK6812
+    - SM16703
+    - FL19038
+    - FW1935
+    - UCS2903B
+  auxiliary:
+    PWM: 2
+power:
+  connector: Lever terminal (15 A max), DC barrel jack or USB-C (5 V, 3 A max)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 15
+aliases:
+  - GL-C-620WL
+case:
+  color: White
+  dimensions: 129x50x23mm
+  material: Flame-retardant PC
+  waterproof: IP20
+core:
+  family: ESP32
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgnPCt0gYosti5hgY.pdf
+  language: en
+features:
+  - Relay (GPIO18) cuts power to the strips when the lights are switched off
+  - 20 A pluggable mini blade fuse (spare 5 A fuse included)
+images:
+  - file: elite-1d2p-exmu.webp
+    source: https://www.gledopto.com/gl-c-620wl.html
+    credit: GLEDOPTO
+related:
+  - type: variant
+    ref: controllers/elite-2d-exmu
+    notes: 2 addressable outputs instead of 1 addressable and 2 dimmed
+  - type: variant
+    ref: controllers/elite-4d-exmu
+    notes: 4 addressable outputs
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/gl-c-620wl.html
+    retrieved: '2026-12-30'
+    notes: In GLEDOPTO's current range
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes:
+      "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional
+      lighting control'"
+  power.voltage:
+    url: https://www.gledopto.com/gl-c-620wl.html
+    retrieved: '2026-12-30'
+  case:
+    url: https://www.gledopto.com/gl-c-620wl.html
+    retrieved: '2026-12-30'
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgnPCt0gYosti5hgY.pdf
+    retrieved: '2026-12-30'
+    notes: The supported chips are all single-wire ICs
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgnPCt0gYosti5hgY.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgnPCt0gYosti5hgY.pdf
+    retrieved: '2026-12-30'
+    notes: Ethernet Interface Configuration; 'Type-C UART'; microphone settings; the function button
+      on GPIO17; 'IO13 is an extended GPIO signal port for DIY use'
+  outputs.count:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgnPCt0gYosti5hgY.pdf
+    retrieved: '2026-12-30'
+    notes: "'This WLED controller can connect to 1 digital LED strip and 1 CCT PWM LED strip.'"
+  outputs.connector:
+    url: https://www.gledopto.com/gl-c-620wl.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  outputs.auxiliary:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgnPCt0gYosti5hgY.pdf
+    retrieved: '2026-12-30'
+    notes: The terminals V+, GPIO4, and GPIO2 go to the V+, C, and W of a plain strip
+  outputs.current.max:
+    url: https://www.gledopto.com/gl-c-620wl.html
+    retrieved: '2026-12-30'
+    notes: "'Output Current/Channel：10A Max'"
+  power.connector:
+    - url: https://www.gledopto.com/gl-c-620wl.html
+      retrieved: '2026-12-30'
+      notes: "'Type-C Current：3A Max'"
+    - url: https://www.gledopto.com/gl-c-620wl.html
+      retrieved: '2026-12-30'
+      notes: 'Product pictures: 15 A on the terminal, and a DC socket'
+  power.current.max:
+    url: https://www.gledopto.com/gl-c-620wl.html
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current：15A Max'"
+  core.family:
+    url: https://www.gledopto.com/gl-c-620wl.html
+    retrieved: '2026-12-30'
+    notes: "Product pictures: 'Elite ESP32 WLED'"
+  features:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgnPCt0gYosti5hgY.pdf
+    retrieved: '2026-12-30'
+    notes: "'Configure Relay GPIO as 18'; 'The controller is factory-equipped with a 20A fuse, and
+      a spare 5A fuse is also included'"
+technical_notes:
+  - 'Manual: "Recommended 1600 IC Max"'
+  - The USB-C port takes 5 V / 3 A from a wall adapter, not a PC USB port
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

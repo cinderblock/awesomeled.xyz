@@ -1,0 +1,139 @@
+name: GL-DM-001W
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
+notes: GLEDOPTO's bare ESP32 board for people who build their own. It has one addressable output, 5
+  dimmed outputs for plain strip, a 16 A relay, an infrared receiver, a microphone, and pins for more.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C
+    IR: true
+    Microphone: true
+    buttons: 2
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 1
+  connector: Lever-operated spring terminals
+  current:
+    max: 6
+  auxiliary:
+    PWM: 5
+power:
+  connector: Lever terminal (10 A max), DC barrel jack (3 A max) or USB-C (5 V)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 10
+aliases:
+  - GL-DM-I-001W
+case:
+  dimensions: 107x61x20mm
+core:
+  IC: ESP32-WROOM-32E
+  family: ESP32
+  flash: 4194304
+datasheet:
+  url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
+  language: en
+features:
+  - Relay for up to 16 A, which works only with USB-C power connected
+  - 20 A fuse
+  - Pin headers at 2.54 mm pitch for spare GPIO
+images:
+  - file: gl-dm-001w.webp
+    source: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
+    credit: GLEDOPTO
+price:
+  amount: 34.99
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
+  notes: incl. VAT
+related:
+  - type: related
+    ref: controllers/elite-1d2p-exmu
+    notes: GLEDOPTO's finished controller for addressable and plain strip
+software:
+  firmware:
+    - WLED
+    - Tasmota
+sources:
+  status:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
+    retrieved: '2026-12-30'
+    notes: On sale at GLEDOPTO's European distributor on 2026-12-30
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes:
+      "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional
+      lighting control'"
+  power.voltage:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
+    retrieved: '2026-12-30'
+    notes: "'Terminal connection: 5–24 V, max. 10 A'"
+  case:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
+    retrieved: '2026-12-30'
+    notes: 107 mm long, 61 mm wide, 20 mm high
+  inputs.physical:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
+    retrieved: '2026-12-30'
+    notes: "'USB-C port: DC 5 V, at least 1 A'; 'Infrared receiver signal connection – GPIO13';
+      'Microphone, type: I2S PDM'; two buttons, on IO0 and IO27"
+  outputs.count:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
+    retrieved: '2026-12-30'
+    notes: "One digital output: 'Digital LED strip Current: max. 6 A'"
+  outputs.connector:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  outputs.current.max:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
+    retrieved: '2026-12-30'
+    notes: "'Digital LED strip Current: max. 6 A'"
+  outputs.auxiliary:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
+    retrieved: '2026-12-30'
+    notes: A product picture is titled "5 Kanal PWM Ausgang" (5-channel PWM output)
+  power.connector:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
+    retrieved: '2026-12-30'
+    notes: "'DC socket: 5–24 V, max. 3 A'; 'Terminal connection: 5–24 V, max. 10 A'"
+  power.current.max:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
+    retrieved: '2026-12-30'
+    notes: "'Maximum total input current: 10 A'"
+  core:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
+    retrieved: '2026-12-30'
+    notes: "'Module no.: ESP32-WROOM-32E', 'Flash memory: 4 MB'"
+  features:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
+    retrieved: '2026-12-30'
+    notes: "'Relay switch: max. load 16 A'; '20 A fuse'; 'Pin header, 2.54 mm pitch; GPIO pins
+      for DIY applications.'"
+  software.firmware:
+    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
+    retrieved: '2026-12-30'
+    notes: "'The board is designed for WLED, Tasmota and IoT DIY projects.'"
+technical_notes:
+  - The dimmed outputs take up to 6 A each and 10 A in all.
+  - A product picture shows a 15 A fuse, where the manual says 20 A.
+wled_compatible: true

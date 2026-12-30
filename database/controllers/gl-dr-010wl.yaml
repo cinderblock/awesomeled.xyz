@@ -1,0 +1,137 @@
+name: GL-DR-010WL
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+notes:
+  A 2-output ESP32 WLED controller that clips on a DIN rail, next to the power supply in an electrical
+  cabinet.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 2
+  connector: Screw terminals (0.5-2.5 mm²)
+  clocked: false
+  protocols:
+    - WS2811
+    - WS2812
+    - WS2812B
+    - SK6812
+    - SM16703
+    - FL19038
+power:
+  connector: Screw terminals (0.5-2.5 mm²)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 10
+case:
+  color: White
+  dimensions: 59x24x92mm
+  material: Fireproof PC
+core:
+  family: ESP32
+datasheet:
+  url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
+  language: en
+images:
+  - file: gl-dr-010wl.webp
+    source: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+    credit: GLEDOPTO
+price:
+  amount: 22.9
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+  notes: incl. VAT
+related:
+  - type: related
+    ref: controllers/gl-c-015wl
+    notes: GLEDOPTO's 2-output controller for a wall or shelf
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+    retrieved: '2026-12-30'
+    notes: On sale at GLEDOPTO's European distributor on 2026-12-30
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes:
+      "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional
+      lighting control'"
+  power.voltage:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
+    retrieved: '2026-12-30'
+    notes: "'Input voltage: DC 5-12-24V'"
+  case:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
+    retrieved: '2026-12-30'
+    notes: "'Material: Fireproof PC'"
+  outputs.clocked:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
+    retrieved: '2026-12-30'
+    notes: The supported chips are all single-wire ICs
+  outputs.protocols:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+    retrieved: '2026-12-30'
+    notes: "'With the OPT button you can switch the lighting on and off and change the color.'"
+  outputs.count:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+    retrieved: '2026-12-30'
+    notes: "'The controller has the two data outputs GPIO16 and GPIO2.'"
+  outputs.connector:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
+    retrieved: '2026-12-30'
+    notes: "'Wire terminal diameter range: 0.5-2.5mm²'"
+  power.connector:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
+    retrieved: '2026-12-30'
+    notes: "'Wire terminal diameter range: 0.5-2.5mm²'"
+  power.current.max:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312/document/479
+    retrieved: '2026-12-30'
+    notes: "'Input current: 10A Max'"
+  case.color:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  case.dimensions:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+    retrieved: '2026-12-30'
+    notes: "'The housing measures 59 × 24 × 92 mm.'"
+  core.family:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+    retrieved: '2026-12-30'
+    notes: "'ESP32-based WLED controller for digital LED strips'"
+  notes:
+    url: https://www.gledopto.eu/shop/gledopto-gl-dr-010wl-wled-din-rail-controller-esp32-312
+    retrieved: '2026-12-30'
+    notes: "'DIN rail mounting for a structured installation'"
+technical_notes:
+  - The second output, GPIO2, has to be set up in WLED before it works.
+  - The manual also covers the GL-DR-009WL.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

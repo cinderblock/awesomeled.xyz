@@ -1,0 +1,144 @@
+name: GL-C-014WL
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/GL-C-014WL.html
+notes: A 2-output WLED controller for up to 15 A, with the older ESP8266 chip, lever terminals, and
+  a relay. The GL-C-015WL is the same size with an ESP32.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    buttons: 2
+    GPIO: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 2
+  connector: Lever-operated spring terminals (0.34-4 mm², 22-12 AWG)
+  current:
+    max: 10
+  pixels:
+    max_total: 800
+  clocked: false
+  protocols:
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - SK6812
+    - SM16703
+    - FL19038
+    - FW1935
+power:
+  connector: Lever terminal or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 15
+case:
+  color: White or black
+  dimensions: 108x45x18mm
+  material: Flame-retardant PC
+  waterproof: IP20
+core:
+  family: ESP8266
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAggu6PzAYo4pzshQM.pdf
+  language: en
+features:
+  - Relay (GPIO12) cuts power to the strips when the lights are switched off
+images:
+  - file: gl-c-014wl.webp
+    source: https://www.gledopto.com/GL-C-014WL.html
+    credit: GLEDOPTO
+related:
+  - type: variant
+    ref: controllers/gl-c-015wl
+    notes: The same case with an ESP32
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+    notes: In GLEDOPTO's current range
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: WLED receives E1.31 (sACN) and Art-Net
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: WLED also takes TPM2.net over UDP
+  power.voltage:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+  case:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAggu6PzAYo4pzshQM.pdf
+    retrieved: '2026-12-30'
+    notes: The supported chips are all single-wire ICs
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAggu6PzAYo4pzshQM.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    - url: https://www.gledopto.com/GL-C-014WL.html
+      retrieved: '2026-12-30'
+      notes: 'Label in the product pictures: Restart and Opt buttons'
+    - url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAggu6PzAYo4pzshQM.pdf
+      retrieved: '2026-12-30'
+      notes: "'IO14 is an extended GPIO signal port that can be customized for use.'"
+  outputs.count:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+    notes: 'Label in the product pictures: two sets of terminals, GPIO1 and GPIO2'
+  outputs.connector:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+    notes: 'Label in the product pictures: 0.34-4mm² (22-12AWG)'
+  outputs.current.max:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+    notes: "'Output Current/Channel：10A Max'"
+  outputs.pixels.max_total:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+    notes: 'Label in the product pictures: IC Quantity: 800 Max'
+  power.connector:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  power.current.max:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current：15A Max'"
+  case.color:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  core.family:
+    url: https://www.gledopto.com/GL-C-014WL.html
+    retrieved: '2026-12-30'
+    notes: "'ESP8266 WLED Digital LED Controller'"
+  features:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAggu6PzAYo4pzshQM.pdf
+    retrieved: '2026-12-30'
+    notes: "'Configure Relay GPIO as 12, uncheck Invert'"
+technical_notes:
+  - The manual says it "can support a total of three output channels", but the case has two, on GPIO1
+    and GPIO2.
+  - The second output, GPIO1, has to be set up in WLED before it works.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

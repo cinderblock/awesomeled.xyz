@@ -1,0 +1,133 @@
+name: GL-MC-001WL
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/GL-MC-001WL.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/esp32-wled-mini-controller-microphone-digital-led-strips-209
+notes: A tiny in-line ESP32 WLED controller with plugs at both ends and a microphone, for one short
+  strip. The GL-MC-001WL has a USB plug for 5 V strips. The GL-MC-002WL has a DC socket for 12 V and
+  24 V strips. Get the one that matches your strip.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Microphone: true
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 1
+  clocked: false
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - SK6812
+    - SM16703
+    - FL19038
+    - FW1935
+power:
+  connector: USB-A plug (5 V version) or DC barrel jack (12-24 V version)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 3
+aliases:
+  - GL-MC-002WL
+case:
+  color: White
+  dimensions: 63x24x12mm
+  material: PC
+core:
+  family: ESP32
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5I6syAYo6KyGHg.pdf
+  language: en
+images:
+  - file: gl-mc-001wl.webp
+    source: https://www.gledopto.com/GL-MC-001WL.html
+    credit: GLEDOPTO
+price:
+  amount: 19.49
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/esp32-wled-mini-controller-microphone-digital-led-strips-209
+  notes: incl. VAT, the same for both versions
+related:
+  - type: related
+    ref: controllers/gl-c-310wl
+    notes: GLEDOPTO's small controller with terminals and 2 outputs
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/GL-MC-001WL.html
+    retrieved: '2026-12-30'
+    notes: In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes:
+      "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional
+      lighting control'"
+  power.voltage:
+    url: https://www.gledopto.eu/shop/esp32-wled-mini-controller-microphone-digital-led-strips-209
+    retrieved: '2026-12-30'
+    notes: "'model numbers GL-MC-001WL (5 V) and GL-MC-002WL (12–24 V)'"
+  case:
+    url: https://www.gledopto.com/GL-MC-001WL.html
+    retrieved: '2026-12-30'
+    notes: "'Color：white', 'Material：PC'"
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5I6syAYo6KyGHg.pdf
+    retrieved: '2026-12-30'
+    notes: The supported chips are all single-wire ICs
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5I6syAYo6KyGHg.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    - url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5I6syAYo6KyGHg.pdf
+      retrieved: '2026-12-30'
+      notes: '''Long press the "Function" button for 10 seconds.'''
+    - url: https://www.gledopto.eu/shop/esp32-wled-mini-controller-microphone-digital-led-strips-209
+      retrieved: '2026-12-30'
+      notes: "'The mini controller is equipped with a microphone.'"
+  outputs.count:
+    url: https://www.gledopto.com/GL-MC-001WL.html
+    retrieved: '2026-12-30'
+    notes: 'Product pictures: one lead with a plug for the strip'
+  power.connector:
+    url: https://www.gledopto.com/GL-MC-001WL.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  power.current.max:
+    url: https://www.gledopto.eu/shop/esp32-wled-mini-controller-microphone-digital-led-strips-209
+    retrieved: '2026-12-30'
+    notes: "'The total load is up to 3 A for both versions.'"
+  case.dimensions:
+    url: https://www.gledopto.eu/shop/esp32-wled-mini-controller-microphone-digital-led-strips-209
+    retrieved: '2026-12-30'
+    notes: "'Only 63 × 24 × 12 mm'"
+  core.family:
+    url: https://www.gledopto.com/GL-MC-001WL.html
+    retrieved: '2026-12-30'
+    notes: "Product pictures: 'GL-MC-001WL (5V)/ESP32'"
+technical_notes:
+  - 'Neither version takes both ranges: 5 V only, or 12-24 V only.'
+  - The maker's page also shows GL-MC-003WL (5 V) and GL-MC-004WL (12-24 V), the same with an ESP8266.
+  - The leads are 13 cm on the power side and 14.7 cm on the strip side.
+wled_compatible: true

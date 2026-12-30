@@ -1,0 +1,167 @@
+name: GL-C-015WL
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/GL-C-015WL-D.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/esp32-wled-controller-digital-analog-led-strips-207
+notes: 'A 2-output ESP32 WLED controller with a relay and a plug-in fuse, in three versions: plain,
+  with a microphone (015WL-M), and with a microphone and a USB-C port for firmware (015WL-D).'
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C, -D version only, inside the case
+    Microphone: true
+    buttons: 2
+    GPIO: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 2
+  connector: Lever-operated spring terminals (0.34-4 mm², 22-12 AWG)
+  current:
+    max: 10
+  pixels:
+    max_total: 800
+  clocked: false
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - SK6812
+    - SM16703
+    - FL19038
+    - FW1935
+power:
+  connector: Lever terminal or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 15
+aliases:
+  - GL-C-015WL-M
+  - GL-C-015WL-D
+case:
+  color: White
+  dimensions: 108x45x18mm
+  material: Flame-retardant PC
+  waterproof: IP20
+core:
+  family: ESP32
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg8oGsyAYomNyD2wQ.pdf
+  language: en
+features:
+  - Relay (GPIO18) cuts power to the strips when the lights are switched off
+  - 20 A replaceable fuse (spare 5 A fuse included)
+images:
+  - file: gl-c-015wl.webp
+    source: https://www.gledopto.com/GL-C-015WL-D.html
+    credit: GLEDOPTO
+price:
+  - name: WLED
+    price:
+      amount: 24.99
+      currency: EUR
+  - name: With microphone
+    price:
+      amount: 28.99
+      currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/esp32-wled-controller-digital-analog-led-strips-207
+  notes: incl. VAT. The page shows €24.99, and "+ 4.00 €" for the version with a microphone
+related:
+  - type: variant
+    ref: controllers/gl-c-014wl
+    notes: The same case with the older ESP8266 chip
+  - type: related
+    ref: controllers/gl-c-016wl-d
+    notes: 2 outputs, with a header of spare pins
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/GL-C-015WL-D.html
+    retrieved: '2026-12-30'
+    notes: In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes:
+      "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional
+      lighting control'"
+  power.voltage:
+    url: https://www.gledopto.com/GL-C-015WL-D.html
+    retrieved: '2026-12-30'
+  case:
+    url: https://www.gledopto.com/GL-C-015WL-D.html
+    retrieved: '2026-12-30'
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg8oGsyAYomNyD2wQ.pdf
+    retrieved: '2026-12-30'
+    notes: The supported chips are all single-wire ICs
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg8oGsyAYomNyD2wQ.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    - url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg8oGsyAYomNyD2wQ.pdf
+      retrieved: '2026-12-30'
+      notes: "'Open the controller case.' 'Insert the Type-C data cable'; Restart and Opt (GPIO17)
+        buttons; 'pin IO13 serves as an extended GPIO signal port'"
+    - url: https://www.gledopto.com/GL-C-015WL-D.html
+      retrieved: '2026-12-30'
+      notes: "'ESP32 WLED Digital LED Controller with Mic / UART'"
+  outputs.count:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg8oGsyAYomNyD2wQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'The WLED controller supports a total of 2 output channels.'"
+  outputs.connector:
+    url: https://www.gledopto.com/GL-C-015WL-D.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  outputs.current.max:
+    url: https://www.gledopto.com/GL-C-015WL-D.html
+    retrieved: '2026-12-30'
+    notes: "'Output Current/Channel：10A Max'"
+  outputs.pixels.max_total:
+    url: https://www.gledopto.eu/shop/esp32-wled-controller-digital-analog-led-strips-207
+    retrieved: '2026-12-30'
+    notes: "Distributor: 'The digital versions drive up to 800 ICs'"
+  power.connector:
+    url: https://www.gledopto.com/GL-C-015WL-D.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  power.current.max:
+    url: https://www.gledopto.com/GL-C-015WL-D.html
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current：15A Max'"
+  case.waterproof:
+    url: https://www.gledopto.com/GL-C-015WL-D.html
+    retrieved: '2026-12-30'
+    notes: IP20 on the label in the product pictures
+  core.family:
+    url: https://www.gledopto.com/GL-C-015WL-D.html
+    retrieved: '2026-12-30'
+    notes: "'ESP32 WLED Digital LED Controller'"
+  features:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg8oGsyAYomNyD2wQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'Configure Relay GPIO as 18'; 'The controller is factory-equipped with a 20A fuse, and
+      a spare 5A fuse is also included'"
+technical_notes:
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

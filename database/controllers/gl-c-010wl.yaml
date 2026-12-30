@@ -1,0 +1,139 @@
+name: GL-C-010WL
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/GL-C-010WL.html
+notes:
+  A 2-output ESP32 WLED controller with a microphone and a relay, for up to 10 A. The -D version
+  adds a port for loading firmware, and the GL-C-009WL has neither microphone nor port.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: -D version only, for firmware
+    Microphone: true
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 2
+  connector: Screw terminals
+  pixels:
+    max_total: 800
+  clocked: false
+  protocols:
+    - WS2811
+    - WS2812
+    - WS2813
+    - SK6812
+    - SM16703
+    - GS8208
+    - TM1814
+    - FL19038
+power:
+  connector: Screw terminals or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 10
+aliases:
+  - GL-C-009WL
+  - GL-C-010WL-D
+case:
+  color: White
+  dimensions: 89x48x23.5mm
+  waterproof: IP20
+core:
+  family: ESP32
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5KrWyAYo4JfmjQI.pdf
+  language: en
+features:
+  - Relay (GPIO18) cuts power to the strips when the lights are switched off
+images:
+  - file: gl-c-010wl.webp
+    source: https://www.gledopto.com/GL-C-010WL.html
+    credit: GLEDOPTO
+related:
+  - type: variant
+    ref: controllers/gl-c-008wl
+    notes: The same case with the older ESP8266 chip
+  - type: related
+    ref: controllers/gl-c-015wl
+    notes: 2 outputs with lever terminals, for up to 15 A
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/GL-C-010WL.html
+    retrieved: '2026-12-30'
+    notes: In GLEDOPTO's current range
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes:
+      "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional
+      lighting control'"
+  power.voltage:
+    url: https://www.gledopto.com/GL-C-010WL.html
+    retrieved: '2026-12-30'
+  case:
+    url: https://www.gledopto.com/GL-C-010WL.html
+    retrieved: '2026-12-30'
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5KrWyAYo4JfmjQI.pdf
+    retrieved: '2026-12-30'
+    notes: The supported chips are all single-wire ICs
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5KrWyAYo4JfmjQI.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5KrWyAYo4JfmjQI.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'ESP32 WLED Digital LED Controller with Mic'; 'with UART Download port' on the GL-C-010WL-D;
+      'OPT button( GPIO17)'"
+  outputs.count:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5KrWyAYo4JfmjQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'The WLED controller can support two output channels.'"
+  outputs.connector:
+    url: https://www.gledopto.com/GL-C-010WL.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  outputs.pixels.max_total:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5KrWyAYo4JfmjQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'IC Quantity: 800 Max.'"
+  power.connector:
+    url: https://www.gledopto.com/GL-C-010WL.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  power.current.max:
+    url: https://www.gledopto.com/GL-C-010WL.html
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current：10A Max'"
+  core.family:
+    url: https://www.gledopto.com/GL-C-010WL.html
+    retrieved: '2026-12-30'
+    notes: "'With Mic ESP32 WLED Digital LED Controller'"
+  features:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5KrWyAYo4JfmjQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Configure Relay GPIO as 18'"
+  notes:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg5KrWyAYo4JfmjQI.pdf
+    retrieved: '2026-12-30'
+    notes: Lists GL-C-009WL, GL-C-010WL, and GL-C-010WL-D side by side
+technical_notes:
+  - The manual prints TM1814 as "TMI814".
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

@@ -1,0 +1,160 @@
+name: GL-C-310WL
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/GL-C-310WL.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/gledopto-wled-flush-mount-controller-digital-led-strips-278
+notes: A small 2-output ESP32 WLED controller that fits in a wall box. It has a built-in microphone
+  and a relay. The GL-C-309WL is the same without the microphone.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Microphone: true
+    buttons: 2
+    GPIO: 2
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 2
+  connector: Push-in terminals (0.5-1.5 mm², 24-16 AWG)
+  current:
+    max: 6
+  clocked: false
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - WS2815
+    - SK6812
+    - SM16703
+    - FL19038
+    - FW1935
+    - UCS2903B
+power:
+  connector: Push-in terminals (0.5-1.5 mm², 24-16 AWG)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 10
+aliases:
+  - GL-C-309WL
+case:
+  color: White
+  dimensions: 42x38x17mm
+  material: Fireproof PC
+  waterproof: IP20
+core:
+  family: ESP32
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+  language: en
+features:
+  - Relay (GPIO18) cuts power to the strips when the lights are switched off
+images:
+  - file: gl-c-310wl.webp
+    source: https://www.gledopto.eu/shop/gledopto-wled-flush-mount-controller-digital-led-strips-278
+    credit: GLEDOPTO
+price:
+  - name: GL-C-309WL, without microphone
+    price:
+      amount: 24.99
+      currency: EUR
+  - name: GL-C-310WL, with microphone
+    price:
+      amount: 26.99
+      currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/gledopto-wled-flush-mount-controller-digital-led-strips-278
+  notes: incl. VAT. The page shows €24.99, and "+ 2.00 €" for the version with a microphone
+related:
+  - type: related
+    ref: controllers/gl-mc-001wl
+    notes: GLEDOPTO's in-line controller with plugs
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/GL-C-310WL.html
+    retrieved: '2026-12-30'
+    notes: In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes:
+      "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional
+      lighting control'"
+  power.voltage:
+    url: https://www.gledopto.com/GL-C-310WL.html
+    retrieved: '2026-12-30'
+  case:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+    retrieved: '2026-12-30'
+    notes: "'Material: Fireproof PC', 'IP Rate: IP20', 'Size: 42x38x17mm'"
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+    retrieved: '2026-12-30'
+    notes: The supported chips are all single-wire ICs
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    - url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+      retrieved: '2026-12-30'
+      notes: Restart and Function (GPIO17) buttons; 'IO12 and IO33 is an extended GPIO signal port'
+    - url: https://www.gledopto.eu/shop/gledopto-wled-flush-mount-controller-digital-led-strips-278
+      retrieved: '2026-12-30'
+      notes: "Distributor: 'The WLED+MIC version (GL-C-310WL) has a built-in microphone'"
+  outputs.count:
+    url: https://www.gledopto.com/GL-C-310WL.html
+    retrieved: '2026-12-30'
+    notes: 'Label in the product pictures: two sets of terminals, IO16 and IO2'
+  outputs.connector:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+    retrieved: '2026-12-30'
+    notes: "'0.5-1.5mm² (24-16AWG)'"
+  outputs.current.max:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+    retrieved: '2026-12-30'
+    notes: "'Output Current/Channel: 6A Max'"
+  power.connector:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+    retrieved: '2026-12-30'
+    notes: The same row of terminals has V+ and V-
+  power.current.max:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current: 10A Max'"
+  core.family:
+    url: https://www.gledopto.com/GL-C-310WL.html
+    retrieved: '2026-12-30'
+    notes: "'ESP32 WLED Digital LED Mini Controller'"
+  notes:
+    url: https://www.gledopto.eu/shop/gledopto-wled-flush-mount-controller-digital-led-strips-278
+    retrieved: '2026-12-30'
+    notes: "Distributor: 'Compact 38 × 42 × 17 mm for flush-mounted boxes, IP20'"
+  features:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
+    retrieved: '2026-12-30'
+    notes: "'Configure Relay GPIO as 18'"
+technical_notes:
+  - The manual says it "can support a total of three output channels", but its wiring picture and the
+    case show two, on GPIO16 and GPIO2.
+  - The distributor's pictures label the last spare pin IO23, where the manual and the maker's pictures
+    have IO33.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

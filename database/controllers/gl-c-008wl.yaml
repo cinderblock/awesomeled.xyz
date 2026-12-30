@@ -1,0 +1,128 @@
+name: GL-C-008WL
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/GL-C-008WL.html
+notes:
+  A 2-output WLED controller for up to 10 A, with the older ESP8266 chip and a relay. The GL-C-010WL
+  is the same size with an ESP32 and a microphone.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 2
+  connector: Screw terminals
+  pixels:
+    max_total: 800
+  clocked: false
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - SK6812
+    - SM16703
+    - FL19038
+    - FW1935
+power:
+  connector: Screw terminals or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 10
+case:
+  color: White
+  dimensions: 89x48x23.5mm
+  waterproof: IP20
+core:
+  family: ESP8266
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgh4CsyAYo6qPh7wI.pdf
+  language: en
+features:
+  - Relay (GPIO12) cuts power to the strips when the lights are switched off
+images:
+  - file: gl-c-008wl.webp
+    source: https://www.gledopto.com/GL-C-008WL.html
+    credit: GLEDOPTO
+related:
+  - type: variant
+    ref: controllers/gl-c-010wl
+    notes: The same case with an ESP32 and a microphone
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/GL-C-008WL.html
+    retrieved: '2026-12-30'
+    notes: In GLEDOPTO's current range
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: WLED receives E1.31 (sACN) and Art-Net
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: WLED also takes TPM2.net over UDP
+  power.voltage:
+    url: https://www.gledopto.com/GL-C-008WL.html
+    retrieved: '2026-12-30'
+  case:
+    url: https://www.gledopto.com/GL-C-008WL.html
+    retrieved: '2026-12-30'
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgh4CsyAYo6qPh7wI.pdf
+    retrieved: '2026-12-30'
+    notes: The supported chips are all single-wire ICs
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgh4CsyAYo6qPh7wI.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgh4CsyAYo6qPh7wI.pdf
+    retrieved: '2026-12-30'
+    notes: "'OPT button (GPIO0)'"
+  outputs.count:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgh4CsyAYo6qPh7wI.pdf
+    retrieved: '2026-12-30'
+    notes: "'The WLED controller supports two output channels.' Data on GPIO1 and GPIO2"
+  outputs.connector:
+    url: https://www.gledopto.com/GL-C-008WL.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  outputs.pixels.max_total:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgh4CsyAYo6qPh7wI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Pixels: 800Max.'"
+  power.connector:
+    url: https://www.gledopto.com/GL-C-008WL.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  power.current.max:
+    url: https://www.gledopto.com/GL-C-008WL.html
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current：10A Max'"
+  core.family:
+    url: https://www.gledopto.com/GL-C-008WL.html
+    retrieved: '2026-12-30'
+    notes: "'ESP8266 WLED Digital Strip Controller'"
+  features:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgh4CsyAYo6qPh7wI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Configure Relay GPIO as 12'"
+technical_notes:
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

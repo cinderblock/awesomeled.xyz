@@ -1,0 +1,129 @@
+name: GL-C-012WL
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/GL-C-012WL.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/gledopto-wled-controller-ip65-gl-c-012wl-296
+notes: "GLEDOPTO's ESP32 WLED controller for outdoors: one output in a sealed IP65 box, with 300 mm
+  wires for power and for the strip."
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 1
+  connector: Bare wires (300 mm)
+  clocked: false
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - SK6812
+    - SM16703
+    - FL19038
+    - FW1935
+power:
+  connector: Bare wires (300 mm)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 10
+case:
+  color: Black
+  dimensions: 109x52x36mm
+  waterproof: IP65
+core:
+  family: ESP32
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
+  language: en
+images:
+  - file: gl-c-012wl.webp
+    source: https://www.gledopto.com/GL-C-012WL.html
+    credit: GLEDOPTO
+price:
+  amount: 29.99
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/gledopto-wled-controller-ip65-gl-c-012wl-296
+  notes: incl. VAT
+related:
+  - type: related
+    ref: controllers/elite-2d-exmu
+    notes: GLEDOPTO's indoor 2-output controller with Ethernet
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/GL-C-012WL.html
+    retrieved: '2026-12-30'
+    notes: In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes:
+      "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional
+      lighting control'"
+  power.voltage:
+    url: https://www.gledopto.com/GL-C-012WL.html
+    retrieved: '2026-12-30'
+  case:
+    url: https://www.gledopto.com/GL-C-012WL.html
+    retrieved: '2026-12-30'
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
+    retrieved: '2026-12-30'
+    notes: The supported chips are all single-wire ICs
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
+    retrieved: '2026-12-30'
+    notes: "'Function button(GPIO17)'"
+  outputs.count:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
+    retrieved: '2026-12-30'
+    notes: 'One set of output wires: V+, DATA, GND'
+  outputs.connector:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
+    retrieved: '2026-12-30'
+    notes: "'Wire Size: 300mm'"
+  power.connector:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
+    retrieved: '2026-12-30'
+    notes: "'Wire Size: 300mm'"
+  power.current.max:
+    url: https://www.gledopto.com/GL-C-012WL.html
+    retrieved: '2026-12-30'
+    notes: "'Input Current：10A Max'"
+  case.waterproof:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
+    retrieved: '2026-12-30'
+    notes: "'Waterproof Rating: IP65'"
+  core.family:
+    url: https://www.gledopto.com/GL-C-012WL.html
+    retrieved: '2026-12-30'
+    notes: "'ESP32 WLED Waterproof LED Controller'"
+technical_notes:
+  - The manual gives another size, 16x38x151 mm. The product page's fits the pictures.
+  - 'Not for use under water: one of the distributor''s pictures says "Do not soak in water."'
+  - Operating temperature -20 to 45 °C
+wled_compatible: true
