@@ -159,6 +159,7 @@ export const IGNORED_COMMITS = new Set([
   '655aa54b709c6a7a91657990d74fe28ab7fa14c9', // wording of 22 new entries' notes
   'f6861f9f49fb9d9be19d88ca027ae2ea4a22879f', // pattern-driver pricing -> price, payment, trial (53)
   '46cf83824482f7d13ce7f6c921efa93aac992416', // links updated and dead ones archived, 2026-12-30 link check
+  'ac41efa0855fdd2fba0aa2e5943013bf9aa5cd9d', // 3.5 and 3.81 mm plugs linked to their own connector entries, from the entries' own notes
 ]);
 
 /**
