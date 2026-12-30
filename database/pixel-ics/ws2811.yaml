@@ -7,7 +7,6 @@ aliases:
   - WS281x
   - WS2811S
   - WS2811M
-  - WS2811F
 color:
   channel_bits: 8
   pwm_frequency: 4kHz
@@ -100,12 +99,6 @@ sources:
     - url: https://www.lcsc.com/product-detail/C3034986.html
       retrieved: '2026-12-11'
       notes: "WS2811M: LCSC lists 'Worldsemi WS2811M', 'LED Driver IC 3 Output PWM Dimming 16.5mA MSOP-8', and attaches WorldSemi's Chinese WS2811 datasheet V1.4 (headed 'WS2811', SOP8 and MSOP8 package drawings): WS2811M is the order code of the MSOP-8 WS2811"
-    - url: https://www.world-semi.com/downloads/datasheets/en/ws2811f-2.5.pdf
-      retrieved: '2026-12-11'
-      notes: "WS2811F: WS2811F datasheet V2.5 (scanned, read from page renders), headed 'WS2811F Single wire, 256 grayscale, 3 Channels Constant Current LED Drive IC'. Its revision log is the WS2811's ('V1.0 New-built 20170524' ... 'V2.0 LED Driver IC upgrade 2022-10-10', 'V2.1 Add FSOP8 packaging 2022-11-11'); the Chinese WS2811 datasheet V2.2 with the same log (https://www.lcsc.com/datasheet/C114581.pdf) is headed 'WS2811' and says '提供SOP8、MSOP8、FSOP8封装'. This V2.5 sheet rates OUTR/G/B at 40V, DIN and DOUT at 24V, and gives a 4 kHz scan frequency and a RESET above 350μs"
-    - url: https://www.world-semi.com/products-led-driver-ic.html
-      retrieved: '2026-12-11'
-      notes: "WS2811F: WorldSemi's current catalog (page data in /assets/modules/data/products.js) lists WS2811 'Single-Wire RZ Protocol', '5-48V · 16mA per RGB channel · SOP8 package' and WS2811F 'Single-Wire RZ Protocol', '5-48V · 16mA per RGB channel · FSOP8(23-8) package'"
   physical.packages:
     url: https://cdn-shop.adafruit.com/datasheets/WS2811.pdf
     retrieved: 2026-11-18
