@@ -158,6 +158,11 @@ interface EntryLink {
   note?: string;
 }
 
+/** "Datasheet (archived)", and "Datasheet (Chinese, archived)" */
+function archivedLabel(label: string): string {
+  return label.endsWith(')') ? `${label.slice(0, -1)}, archived)` : `${label} (archived)`;
+}
+
 // Collect external links from the rich nested schema (links.*, creator.page,
 // datasheet.url) plus any legacy top-level url / *_url fields. Links listed in
 // `dead_links` are swapped for their archived copies.
@@ -171,7 +176,7 @@ function getEntryLinks(entry: Record<string, unknown>, deadLinks: DeadLinks): En
     if (archived) {
       out.push({
         url: archived,
-        label: `${label} (archived)`,
+        label: archivedLabel(label),
         icon: Archive,
         deadOriginal: url,
         note,
@@ -218,7 +223,7 @@ function getEntryLinks(entry: Record<string, unknown>, deadLinks: DeadLinks): En
       seen.add(mirror);
       out.push({
         url: mirror,
-        label: `${primaryLabel} (archived)`,
+        label: archivedLabel(primaryLabel),
         icon: Archive,
         deadOriginal: dead.url,
         note: mirrorNote,

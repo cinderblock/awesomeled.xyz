@@ -299,7 +299,7 @@ export function evaluateController(controller: ControllerOption, input: FitInput
       `${n(units)} × ${name} needed: ${why}.`,
       // Any pin can carry data; the output count is what the chip sends at once
       isBoard && (limit == null || input.totalPixels <= limit)
-        ? 'Or drive extra strings from other pins of the same board, one after another, at a lower frame rate.'
+        ? 'Or use one board and drive the extra strings from other pins, one after another, at a lower frame rate.'
         : undefined
     );
   }
@@ -330,8 +330,8 @@ export function evaluateController(controller: ControllerOption, input: FitInput
     add(
       'error',
       'per-output',
-      `${name} ${isBoard ? 'has memory for' : 'drives'} at most ${n(limit)} ${pixel && pixel.channels > 3 ? `${pixel.channels}-channel ` : ''}pixels in total; ${layout.lengths ? 'the longest string is' : 'strings are'} ${n(layout.perString)}.`,
-      `Split into strings of ${n(limit)} or fewer.`
+      `${name} ${isBoard ? 'has memory for' : 'drives'} at most ${n(limit)} ${pixel && pixel.channels > 3 ? `${pixel.channels}-channel ` : ''}pixels in total; ${layout.lengths ? 'the longest string has' : layout.strings > 1 ? 'each string has' : 'the string has'} ${n(layout.perString)}.`,
+      `Split into strings of ${n(limit)} or fewer on separate ${isBoard ? 'boards, or choose a board with more memory' : 'controllers'}.`
     );
   } else if (!isBoard && limit == null) {
     add(

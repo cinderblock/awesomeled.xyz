@@ -264,8 +264,8 @@ const FIELD_LABELS: Record<string, string> = {
   'wiring.largest_gauge': 'Thickest wire (AWG)',
   'input.selector_switch': '115/230 V switch',
   'power.ac': 'Mains powered',
-  'optical.light_passed': 'Light passed (maker)',
-  'optical.diffusion_angle': 'Diffusion angle (maker)',
+  'optical.light_passed': 'Light transmission (spec)',
+  'optical.diffusion_angle': 'Diffusion angle (spec)',
   // Pixel protocols (database/protocols)
   'data.protocol_basis': 'Protocol known from',
   'timing.bitrate': 'Bit rate',
