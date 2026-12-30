@@ -54,7 +54,7 @@ electrical:
     max: 5V
   channel_current: 16mA
   channel_current_notes: Also has a 5mA version available
-  quiescent_current: 1uA
+  quiescent_current: 0.7mA
 images:
   - file: ws2813.webp
     source: https://www.world-semi.com/products-rgbic-led.html
@@ -116,9 +116,9 @@ sources:
     retrieved: '2026-11-28'
     notes: 'WS2813B-V6 V1.1 p4: LED characteristics measured at 16mA per color'
   electrical.quiescent_current:
-    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-v6-1.0.pdf
-    retrieved: '2026-11-28'
-    notes: "WS2813B-V6 V1.1 p3: 'Quiescent current Io' 1 uA maximum, 'No signal transmission, RGB Channel is turned off'"
+    url: https://signliteled.com/wp-content/uploads/2024/08/WS2813-Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "WorldSemi WS2813 V1.4 p3: 'Quiescent Current' 0.7mA for the WS2813A and WS2813B. The current WS2813B-V6 sheet prints 1 uA at most for 'No signal transmission'"
 spec_update_year: 2018
 technical_notes:
   - Backup/failover data line allows signal to continue if a pixel fails
