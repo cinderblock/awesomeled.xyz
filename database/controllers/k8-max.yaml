@@ -20,7 +20,10 @@ inputs:
   requires_host: PocketBeagle 2
 outputs:
   count: 24 # 8 local + 16 differential (4 RJ45, 4 strings each)
-  connector: 3.5 mm pluggable screw terminal, 3-pin (local); RJ45 (differential)
+  connector:
+    ref: mc-1-5-3-5mm
+    pins: 3
+    notes: Local outputs; the differential ones are on RJ45
   fuse: eFuse per port, about 6 A, latching
   driver:
     buffered: true

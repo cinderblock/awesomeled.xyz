@@ -19,7 +19,7 @@ outputs:
   connector:
     notes: 3.81 mm pitch
     pins: 4
-    ref: mtsb-combicon
+    ref: mc-1-5-3-81mm
   driver:
     buffered: true
   clocked: selectable

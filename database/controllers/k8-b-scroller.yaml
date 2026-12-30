@@ -22,7 +22,7 @@ inputs:
 outputs:
   count: 12
   connector:
-    ref: mtsb-combicon
+    ref: mc-1-5-3-5mm
     pins: 3
     notes: 8 local ports, 3.5 mm pitch pluggable, plugs included; 4 strings on RJ45
   differential: true

@@ -22,7 +22,7 @@ outputs:
     max_per_output: 1600 # sheet value (6400 / 4); Kulp quotes 800+ at 40 fps
   clocked: false
   connector:
-    ref: mtsb-combicon
+    ref: mc-1-5-3-5mm
     pins: 3
     notes: 3.5 mm pitch pluggable, plugs included
   driver:

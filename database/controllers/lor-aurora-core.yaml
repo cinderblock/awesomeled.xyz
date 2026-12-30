@@ -19,7 +19,7 @@ inputs:
 outputs:
   count: 16
   connector:
-    ref: mtsb-combicon
+    ref: mc-1-5-3-81mm
     pins: 3
     notes: 3.81 mm pitch pluggable, for 18-22 AWG wire
   fuse: 4 A mini-blade fuse per port

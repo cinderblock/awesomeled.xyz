@@ -22,7 +22,7 @@ inputs:
 outputs:
   count: 2
   connector:
-    ref: mtsb-combicon
+    ref: mc-1-5-3-5mm
     pins: 3
     notes: 3.5 mm pitch pluggable, plugs included
   clocked: false

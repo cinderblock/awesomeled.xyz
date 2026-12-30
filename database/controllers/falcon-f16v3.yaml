@@ -21,7 +21,7 @@ inputs:
 outputs:
   count: 16 # 32 or 48 with one or two expansion boards
   connector:
-    ref: mtsb-combicon
+    ref: mc-1-5-3-5mm
     pins: 4
     notes: 3.5 mm pitch pluggable screw terminal
   fuse: Mini-ATO blade, 5 A per output
