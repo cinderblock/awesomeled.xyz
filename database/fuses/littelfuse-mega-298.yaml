@@ -1,0 +1,91 @@
+name: Littelfuse MEGA Bolt-Down Fuse
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-0298100-zxeh-riveted-mega-fuse
+notes:
+  Large bolt-down fuse for the main feed from a battery or a very large supply, in 15 ratings from
+  40 A to 500 A. It fits M8 studs 51 mm apart. The 300 A and larger ones protect only against a short
+  circuit. Also sold as AMG.
+aliases:
+  - MEGA
+  - AMG
+  - Series 298
+current_ratings:
+  - 40
+  - 60
+  - 80
+  - 100
+  - 125
+  - 150
+  - 175
+  - 200
+  - 225
+  - 250
+  - 300
+  - 350
+  - 400
+  - 450
+  - 500
+datasheet:
+  url: https://assets-fe147638ed.cdn.insitecloud.net/ff0a6a064bbe5c1/Littelfuse_MEGA_Datasheet.pdf
+  language: en
+  version: REV07272021
+  date: '2021-07-27'
+electrical:
+  max_voltage: 32V
+  interrupting_rating: 2000A
+  interrupting_rating_notes: At 32 V DC
+  response: slow
+fuse_type: MEGA
+images:
+  - file: littelfuse-mega-298.webp
+    source: https://www.waytekwire.com/product/littelfuse-0298100-zxeh-riveted-mega-fuse
+    credit: Waytek
+kind: fuse
+price: 3.87
+price_source:
+  vendor: Waytek
+  url: https://www.waytekwire.com/product/littelfuse-0298100-zxeh-riveted-mega-fuse
+  part: 0298100.ZXEH
+  retrieved: '2026-12-30'
+  notes: The 100 A fuse (Waytek stock number 47042)
+sources:
+  status:
+    url: https://www.waytekwire.com/product/littelfuse-0298100-zxeh-riveted-mega-fuse
+    retrieved: '2026-12-30'
+    notes: Sold by Waytek, and not marked discontinued
+  current_ratings:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/ff0a6a064bbe5c1/Littelfuse_MEGA_Datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: 'Ratings table: 0298040 to 0298500, 15 ratings'
+  electrical.max_voltage:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/ff0a6a064bbe5c1/Littelfuse_MEGA_Datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'Voltage Rating: 32 VDC'"
+  electrical.interrupting_rating:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/ff0a6a064bbe5c1/Littelfuse_MEGA_Datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'Interrupting Rating: 2000A @ 32 VDC'"
+  electrical.response:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/ff0a6a064bbe5c1/Littelfuse_MEGA_Datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'The MEGA® Fuse also provides time delay characteristics.'"
+  notes:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/ff0a6a064bbe5c1/Littelfuse_MEGA_Datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'ideal for battery and alternator protection application'; footnote 2 on the 300 A to
+      500 A rows: 'Short Circuit Protector only'; dimension drawing: 50.8 mm between holes"
+  standards:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/ff0a6a064bbe5c1/Littelfuse_MEGA_Datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'Complies with: ISO 8820-5'"
+standards:
+  - ISO 8820-5
+technical_notes:
+  - 'Recommended environmental temperature: -40 to +125 °C.'
+  - Copper terminals. Mounting torque 12-18 N·m for M8.

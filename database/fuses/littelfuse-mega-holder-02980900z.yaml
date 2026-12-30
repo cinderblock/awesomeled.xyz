@@ -1,0 +1,61 @@
+name: Littelfuse MEGA Fuse Holder (02980900Z)
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-02980900z-mega-fuse-bolt-down
+notes:
+  Panel-mount holder for one MEGA or AMG fuse up to 500 A, with a cover. Ring terminals bolt down
+  with the fuse on its two studs. Several holders lock together side by side to make a block.
+aliases:
+  - 02980900Z
+  - MEGA-298
+circuits: 1
+electrical:
+  max_voltage: 32V
+  max_current: 500A
+features:
+  cover: true
+fuse_type: MEGA
+images:
+  - file: littelfuse-mega-holder-02980900z.webp
+    source: https://www.waytekwire.com/product/littelfuse-02980900z-mega-fuse-bolt-down
+    credit: Waytek
+kind: holder
+price: 19.15
+price_source:
+  vendor: Waytek
+  url: https://www.waytekwire.com/product/littelfuse-02980900z-mega-fuse-bolt-down
+  part: 02980900Z
+  retrieved: '2026-12-30'
+  notes: Fuse not included. Waytek stock number 45987
+sources:
+  status:
+    url: https://www.waytekwire.com/product/littelfuse-02980900z-mega-fuse-bolt-down
+    retrieved: '2026-12-30'
+    notes: Sold by Waytek, and not marked discontinued
+  fuse_type:
+    url: https://www.waytekwire.com/product/littelfuse-02980900z-mega-fuse-bolt-down
+    retrieved: '2026-12-30'
+    notes: "'Fuse Type: MEGA / AMG'"
+  electrical:
+    - url: https://assets-fe147638ed.cdn.insitecloud.net/ce3d6ef36124127/Fuse%20Holder%20Brochure2022.pdf
+      retrieved: '2026-12-30'
+      notes: "Page 6, MEGA-298-Bolt-Down, 02980900Z: '500A', '32V DC'"
+    - url: https://www.waytekwire.com/product/littelfuse-02980900z-mega-fuse-bolt-down
+      retrieved: '2026-12-30'
+      notes: "'Use with MEGA® fuses up to 500A.'"
+  features.cover:
+    url: https://www.waytekwire.com/product/littelfuse-02980900z-mega-fuse-bolt-down
+    retrieved: '2026-12-30'
+    notes: "'Includes protective cover & M8 threaded studs and hex nuts with lock washers.'"
+  wiring.termination:
+    url: https://www.waytekwire.com/product/littelfuse-02980900z-mega-fuse-bolt-down
+    retrieved: '2026-12-30'
+    notes: "'Includes protective cover & M8 threaded studs and hex nuts with lock washers.'"
+wiring:
+  termination: screw terminals
+  termination_notes: M8 studs, for ring terminals

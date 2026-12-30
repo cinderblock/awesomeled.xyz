@@ -1,0 +1,88 @@
+name: Eaton Bussmann MRBF Marine Battery Fuse
+status: active
+creator:
+  name: Eaton Bussmann
+  url: https://www.eaton.com
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-100-marine
+notes: Square ceramic fuse that slides over a single stud, so it needs very little room at a battery
+  or bus bar. Rated 58 V DC, which makes it one of the few large fuses for 48 V systems. 15 ratings
+  from 30 A to 300 A.
+aliases:
+  - MRBF
+  - Marine Rated Battery Fuse
+  - CF fuse
+current_ratings:
+  - 30
+  - 40
+  - 50
+  - 60
+  - 75
+  - 80
+  - 90
+  - 100
+  - 125
+  - 150
+  - 175
+  - 200
+  - 225
+  - 250
+  - 300
+datasheet:
+  url: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
+  language: en
+electrical:
+  max_voltage: 58V
+  interrupting_rating: 2000A
+  interrupting_rating_notes: At 58 V DC. 5000 A at 32 V DC, and 10,000 A at 14 V DC
+fuse_type: MRBF
+images:
+  - file: eaton-bussmann-mrbf.webp
+    source: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-100-marine
+    credit: Waytek
+ip_rating: IP66
+kind: fuse
+price: 10.55
+price_source:
+  vendor: Waytek
+  url: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-100-marine
+  part: MRBF-100
+  retrieved: '2026-12-30'
+  notes: The 100 A fuse (Waytek stock number 45559)
+sources:
+  status:
+    url: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-100-marine
+    retrieved: '2026-12-30'
+    notes: Sold by Waytek, and not marked discontinued
+  current_ratings:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
+    retrieved: '2026-12-30'
+    notes: 'Part numbering table: MRBF-030 to MRBF-300, 15 ratings'
+  electrical.max_voltage:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
+    retrieved: '2026-12-30'
+    notes: "'Voltage Rating: 58Vdc Maximum'"
+  electrical.interrupting_rating:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
+    retrieved: '2026-12-30'
+    notes: "'10000 AMP @ 14Vdc'; '5000 AMP @ 32Vdc'; '2000 AMP @ 58Vdc'"
+  ip_rating:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
+    retrieved: '2026-12-30'
+    notes: "'Ingress Protection: IP66'"
+  notes:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
+    retrieved: '2026-12-30'
+    notes: "'provide high current protection for the tightest space constraints'; 'Body - Ceramic'"
+  standards:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
+    retrieved: '2026-12-30'
+    notes: "'Compliances: ISO 8820-6'; 'Ignition Protected: Per SAEJ1117'"
+standards:
+  - ISO 8820-6
+  - SAE J1117
+technical_notes:
+  - Ignition protected, so it may be used where fuel vapor can collect.
+  - 'Tightening torque: at most 12 N·m.'

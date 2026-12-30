@@ -1,0 +1,59 @@
+name: Littelfuse MIDI Fuse Holder (04980900ZXT)
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-04980900zxt-midi-ami-fuse-holder
+notes: Panel-mount holder for one MIDI or AMI fuse, with a cover. Ring terminals bolt down with the
+  fuse on its two studs. Several holders lock together side by side to make a block.
+aliases:
+  - 04980900ZXT
+  - MIDI-498
+circuits: 1
+electrical:
+  max_voltage: 32V
+  max_current: 200A
+features:
+  cover: true
+fuse_type: MIDI
+images:
+  - file: littelfuse-midi-holder-04980900zxt.webp
+    source: https://www.waytekwire.com/product/littelfuse-04980900zxt-midi-ami-fuse-holder
+    credit: Waytek
+kind: holder
+price: 8.92
+price_source:
+  vendor: Waytek
+  url: https://www.waytekwire.com/product/littelfuse-04980900zxt-midi-ami-fuse-holder
+  part: 04980900ZXT
+  retrieved: '2026-12-30'
+  notes: Fuse not included. Waytek stock number 46008
+sources:
+  status:
+    url: https://www.waytekwire.com/product/littelfuse-04980900zxt-midi-ami-fuse-holder
+    retrieved: '2026-12-30'
+    notes: Sold by Waytek, and not marked discontinued
+  fuse_type:
+    url: https://www.waytekwire.com/product/littelfuse-04980900zxt-midi-ami-fuse-holder
+    retrieved: '2026-12-30'
+    notes: "'Fuse Type: MIDI / AMI'"
+  electrical:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/ce3d6ef36124127/Fuse%20Holder%20Brochure2022.pdf
+    retrieved: '2026-12-30'
+    notes: "Page 12, MIDI-498: '200A', '32V DC'"
+  features.cover:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/cd0c8b3f79dce38/46008_a.PDF
+    retrieved: '2026-12-30'
+    notes: 'Maker drawing of the MIDI fuse holders: base, cover, studs, and nuts'
+  wiring.termination:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/ce3d6ef36124127/Fuse%20Holder%20Brochure2022.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "Page 12: 'the MIDI® 498 fuse holder with M5 threaded studs can be used to install a single
+      MIDI® fuse or combined with additional fuse holders to create a fuse block'"
+wiring:
+  termination: screw terminals
+  termination_notes: M5 studs, for ring terminals

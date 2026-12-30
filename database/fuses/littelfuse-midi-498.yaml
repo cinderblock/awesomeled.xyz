@@ -1,0 +1,93 @@
+name: Littelfuse MIDI Bolt-Down Fuse
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-0498060-mxt-clear-midi-bolt-down
+notes:
+  Small bolt-down fuse for one heavy feed, such as the cable from a large supply to a fuse block,
+  in 11 ratings from 30 A to 200 A. It fits M5 studs 30 mm apart. For 150 A and up, the maker gives
+  no opening time below twice the rating, so do not count on those for a mild overload. Also sold as
+  AMI.
+aliases:
+  - MIDI
+  - AMI
+  - Series 498
+current_ratings:
+  - 30
+  - 40
+  - 50
+  - 60
+  - 70
+  - 80
+  - 100
+  - 125
+  - 150
+  - 175
+  - 200
+datasheet:
+  url: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
+  language: en
+electrical:
+  max_voltage: 32V
+  interrupting_rating: 1000A
+  interrupting_rating_notes: At 32 V DC
+  response: slow
+fuse_type: MIDI
+images:
+  - file: littelfuse-midi-498.webp
+    source: https://www.waytekwire.com/product/littelfuse-0498060-mxt-clear-midi-bolt-down
+    credit: Waytek
+kind: fuse
+price:
+  - qty: 10
+    price: 1.8049
+    sku: 0498060.MXT
+price_source:
+  vendor: Waytek
+  url: https://www.waytekwire.com/product/littelfuse-0498060-mxt-clear-midi-bolt-down
+  part: 0498060.MXT
+  retrieved: '2026-12-30'
+  notes: The 60 A fuse (Waytek stock number 45967). Sold from 10 up
+sources:
+  status:
+    url: https://www.waytekwire.com/product/littelfuse-0498060-mxt-clear-midi-bolt-down
+    retrieved: '2026-12-30'
+    notes: Sold by Waytek, and not marked discontinued
+  current_ratings:
+    - url: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
+      retrieved: '2026-12-30'
+      notes: 'Ordering table: 0498 030 to 0498 200, 10 ratings'
+    - url: https://www.waytekwire.com/product/littelfuse-0498175-mxt-clear-midi-bolt-down
+      retrieved: '2026-12-30'
+      notes: The 175 A fuse, which the older sheet does not list
+  electrical.max_voltage:
+    url: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
+    retrieved: '2026-12-30'
+    notes: "'VOLTAGE RATINGS: 32 VDC'"
+  electrical.interrupting_rating:
+    url: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
+    retrieved: '2026-12-30'
+    notes: "'INTERRUPTING RATINGS: 1000 amperes at 32 VDC'"
+  electrical.response:
+    url: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
+    retrieved: '2026-12-30'
+    notes: "'provides time delay characteristics with “Diffusion Pill Technology”'"
+  notes:
+    url: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
+    retrieved: '2026-12-30'
+    notes: 'Dimension drawing: 30 mm hole spacing, 5.5 mm holes. Opening-time table: the 100%, 110%,
+      and 150% rows cover 30-125A only, and 150-200A starts at 200%'
+  standards:
+    url: https://www.waytekwire.com/product/littelfuse-0498060-mxt-clear-midi-bolt-down
+    retrieved: '2026-12-30'
+    notes: "'Complies with: ISO 8820-5:2003, UL 248 Special Purpose Fuses'"
+standards:
+  - ISO 8820-5:2003
+  - UL 248
+technical_notes:
+  - 'Ambient temperature: -40 to +125 °C.'
+  - Tin-plated copper terminals, 41 mm long, 12 mm wide.

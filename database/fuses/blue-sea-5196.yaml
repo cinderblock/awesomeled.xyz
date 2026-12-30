@@ -1,0 +1,65 @@
+name: Blue Sea Systems MRBF Fuse Block 5196 (3 Circuits)
+status: active
+creator:
+  name: Blue Sea Systems
+  url: https://www.bluesea.com
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/blue-sea-systems-5196-mrbf-surface-mount
+notes:
+  Covered block for three MRBF fuses fed from one stud, rated for 58 V DC, so it suits a 48 V system.
+  Up to 240 A per circuit and 300 A in total.
+aliases:
+  - '5196'
+circuits: 3
+electrical:
+  max_voltage: 58V
+  max_current: 240A
+  max_total_current: 300A
+features:
+  cover: true
+fuse_type: MRBF
+images:
+  - file: blue-sea-5196.webp
+    source: https://www.waytekwire.com/product/blue-sea-systems-5196-mrbf-surface-mount
+    credit: Waytek
+kind: block
+price: 64.46
+price_source:
+  vendor: Waytek
+  url: https://www.waytekwire.com/product/blue-sea-systems-5196-mrbf-surface-mount
+  part: '5196'
+  retrieved: '2026-12-30'
+  notes: Fuses not included. Waytek stock number 78261
+sources:
+  status:
+    url: https://www.waytekwire.com/product/blue-sea-systems-5196-mrbf-surface-mount
+    retrieved: '2026-12-30'
+    notes: Sold by Waytek, and not marked discontinued
+  circuits:
+    url: https://www.waytekwire.com/product/blue-sea-systems-5196-mrbf-surface-mount
+    retrieved: '2026-12-30'
+    notes: "'Safely holds three MRBF fuses supplied from a single power source'"
+  electrical:
+    url: https://www.waytekwire.com/product/blue-sea-systems-5196-mrbf-surface-mount
+    retrieved: '2026-12-30'
+    notes: "'Maximum Amperage: 300A per block, 240A per circuit'; 'Voltage Rating: 58VDC'"
+  features.cover:
+    url: https://www.waytekwire.com/product/blue-sea-systems-5196-mrbf-surface-mount
+    retrieved: '2026-12-30'
+    notes: "'Meets J1171 ignition protection requirements when cover is securely latched'"
+  wiring.termination:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/db0ee7f0aae28b5/78261_techsheet_2026.pdf
+    retrieved: '2026-12-30'
+    notes: 'Maker drawing: ''5/16"-18 STUDS x 4'''
+  technical_notes:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/db0ee7f0aae28b5/78261_techsheet_2026.pdf
+    retrieved: '2026-12-30'
+    notes: 'Maker drawing: 189.4 mm long, 61.1 mm wide, four #10 or 5 mm mounting screws'
+technical_notes:
+  - Ignition protected while the cover is latched.
+  - 189 mm long and 61 mm wide. Mounts with four M5 screws.
+wiring:
+  termination: screw terminals
+  termination_notes: 5/16"-18 studs, for ring terminals

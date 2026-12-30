@@ -1,0 +1,64 @@
+name: Eaton Bussmann MRBF Mounting Bar (CFBAR1-250SP)
+status: active
+creator:
+  name: Eaton Bussmann
+  url: https://www.eaton.com
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-mounting-bar-3-8-single
+notes: 'Copper bar that puts one MRBF fuse right at a battery post or bus bar: it bolts on through a
+  3/8 in hole, and the fuse and the ring terminal go on its 1/4 in stud. Not rated for 48 V, although
+  the fuse is. Covers are sold separately.'
+aliases:
+  - CFBAR1-250SP
+  - CFBAR
+circuits: 1
+electrical:
+  max_current: 300A
+  max_voltage: 42V
+features:
+  cover: false
+fuse_type: MRBF
+images:
+  - file: eaton-bussmann-cfbar1-250sp.webp
+    source: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-mounting-bar-3-8-single
+    credit: Waytek
+kind: holder
+other_links:
+  - https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
+price: 10.81
+price_source:
+  vendor: Waytek
+  url: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-mounting-bar-3-8-single
+  part: CFBAR1-250SP
+  retrieved: '2026-12-30'
+  notes: Fuse not included. Waytek stock number 45567
+sources:
+  status:
+    url: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-mounting-bar-3-8-single
+    retrieved: '2026-12-30'
+    notes: Sold by Waytek, and not marked discontinued
+  fuse_type:
+    url: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-mounting-bar-3-8-single
+    retrieved: '2026-12-30'
+    notes: "'Fuse Type: MRBF'"
+  electrical.max_current:
+    url: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-mounting-bar-3-8-single
+    retrieved: '2026-12-30'
+    notes: "Product photo: the bar is stamped '300 AMP MAX'"
+  electrical.max_voltage:
+    url: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-mounting-bar-3-8-single
+    retrieved: '2026-12-30'
+    notes: "'Voltage Rating: 12-42VDC'"
+  wiring.termination:
+    url: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
+    retrieved: '2026-12-30'
+    notes: "Part number table: '250 - 1/4-20 stud', 'S - 3/8” Mounting Hole'"
+  features.cover:
+    url: https://www.waytekwire.com/product/eaton-s-bussmann-series-mrbf-mounting-bar-3-8-single
+    retrieved: '2026-12-30'
+    notes: "'Black MRBF Cover and Red MRBF Cover also available'"
+wiring:
+  termination: screw terminals
+  termination_notes: 1/4"-20 stud, for a ring terminal
