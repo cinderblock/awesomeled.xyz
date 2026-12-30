@@ -1195,10 +1195,12 @@ export interface SupplyOption {
   form?: string;
   /** Nominal DC output */
   voltage: number;
-  /** Rated continuous output current */
+  /** Rated continuous output current; on 120 V mains, when it gives less there */
   amps: number;
-  /** Rated continuous output power */
+  /** Rated continuous output power; on 120 V mains, when it gives less there */
   watts: number;
+  /** Rated power on 230 V mains, for a supply that gives less on 120 V; null = the same on both */
+  watts230: number | null;
   /** Best IP code as a number (IP67 -> 67); null = none recorded */
   ip: number | null;
   ipText?: string;
@@ -1227,9 +1229,14 @@ export function buildSupplyOption(entry: BaseEntry): SupplyOption | null {
   const ratedAmps = looseCurrent(output.current);
   const ratedWatts = parseQuantity(output.power, 'power')?.value ?? null;
   if (voltage == null || voltage <= 0) return null;
-  const watts = ratedWatts ?? (ratedAmps != null ? ratedAmps * voltage : null);
-  const amps = ratedAmps ?? (ratedWatts != null ? ratedWatts / voltage : null);
-  if (watts == null || amps == null || watts <= 0) return null;
+  const fullWatts = ratedWatts ?? (ratedAmps != null ? ratedAmps * voltage : null);
+  const fullAmps = ratedAmps ?? (ratedWatts != null ? ratedWatts / voltage : null);
+  if (fullWatts == null || fullAmps == null || fullWatts <= 0) return null;
+  // The design doesn't say which mains it has, so it counts on the lower rating
+  const lowWatts = parseQuantity(output.power_120v, 'power')?.value ?? null;
+  const reduced = lowWatts != null && lowWatts > 0 && lowWatts < fullWatts;
+  const watts = reduced ? lowWatts : fullWatts;
+  const amps = reduced ? (fullAmps * lowWatts) / fullWatts : fullAmps;
   const ipText = str(entry.ip_rating);
   return {
     id: String(entry.id),
@@ -1241,6 +1248,7 @@ export function buildSupplyOption(entry: BaseEntry): SupplyOption | null {
     voltage,
     amps,
     watts,
+    watts230: reduced ? fullWatts : null,
     ip: parseIp(ipText),
     ipText,
     fan: entry.cooling === 'fan',

@@ -219,6 +219,9 @@ export function SupplyPicker({
                       {s.mainsOnly} V AC input only.
                     </Note>
                   )}
+                  {s.watts230 != null && (
+                    <Note severity="info">{fmtWatts(s.watts230)} on 230 V AC.</Note>
+                  )}
                   {!suitsSite && (
                     <Note severity="info">Not sealed: outdoors it needs a rated enclosure.</Note>
                   )}

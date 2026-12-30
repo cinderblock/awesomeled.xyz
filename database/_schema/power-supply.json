@@ -90,6 +90,10 @@
           "$ref": "common.json#/definitions/power"
         },
         "power_notes": { "type": ["string", "null"] },
+        "power_120v": {
+          "description": "Rated output power on 100-127 V mains, only when it is lower than `power`; the designer plans with it",
+          "$ref": "common.json#/definitions/power"
+        },
         "voltage_adjust": {
           "description": "Range the output can be trimmed over ('10.2-13.8V'); leave out when it is fixed",
           "$ref": "common.json#/definitions/voltage"

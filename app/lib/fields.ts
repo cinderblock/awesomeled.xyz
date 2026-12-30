@@ -255,6 +255,7 @@ const FIELD_LABELS: Record<string, string> = {
   'environment.full_load_temperature': 'Full load up to (°C)',
   'physical.weight_g': 'Weight (g)',
   'input.pfc': 'Power factor correction',
+  'output.power_120v': 'Power on 120 V AC',
   'conductor.gauge': 'Gauge (AWG)',
   'conductor.area_mm2': 'Area (mm²)',
   'insulation.max_temperature': 'Max temperature (°C)',

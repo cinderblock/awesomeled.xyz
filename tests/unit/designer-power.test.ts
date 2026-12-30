@@ -441,6 +441,23 @@ describe('parts the builder chose', () => {
     expect(codes(analyze('p=rgb5&x=1&n=100&c=&s=box5-300'))).not.toContain('supply-mains');
   });
 
+  test('a supply that gives less on 120 V mains says which rating counts', () => {
+    const base = index.supplies;
+    const supplies = new Map(base).set('low5', {
+      ...must(base, 'box5-300'),
+      id: 'low5',
+      name: 'LOW5',
+      watts230: 430,
+    });
+    const design = parseDesign(new URLSearchParams('p=rgb5&x=1&n=100&c=&s=low5'));
+    expect(issue(analyzeDesign(design, { ...index, supplies }), 'supply-mains')).toMatchObject({
+      severity: 'info',
+      rail: 5,
+      message:
+        'LOW5 outputs 300 W on 120 V AC and 430 W on 230 V AC. The designer uses the 300 W rating.',
+    });
+  });
+
   test('a supply for a voltage the design doesn’t use is reported, not dropped', () => {
     const a = analyze('p=rgb5&x=1&n=100&c=&s=box12-150');
     expect(a.powerParts.supplies[0].chosen).toBe(false);

@@ -595,6 +595,18 @@ describe('power supplies, fuses and wire', () => {
     expect(mains(undefined)).toBeNull();
   });
 
+  test('a supply that gives less on 120 V mains counts for its lower rating', () => {
+    const output = { voltage: '12V', current: '10A', power: '120W' };
+    expect(
+      buildSupplyOption(entry('low', { output: { ...output, power_120v: '84W' } }))
+    ).toMatchObject({ watts: 84, amps: 7, watts230: 120 });
+    expect(buildSupplyOption(entry('same', { output }))).toMatchObject({
+      watts: 120,
+      amps: 10,
+      watts230: null,
+    });
+  });
+
   test('desktop and wall-plug adapters need no mains wiring', () => {
     expect(isPlugIn(must(power.supplies, 'brick5'))).toBe(true);
     expect(isPlugIn({ form: 'wall-plug' })).toBe(true);

@@ -749,6 +749,15 @@ export function powerPartIssues(
         fix: `Do not use it on ${supply.mainsOnly === 120 ? '220–240' : '100–127'} V outlets: choose another supply there.`,
       });
     }
+    if (supply.watts230 != null) {
+      issues.push({
+        severity: 'info',
+        code: 'supply-mains',
+        slot: 'supply',
+        rail: rail.voltage,
+        message: `${supply.name} outputs ${n(supply.watts)} W on 120 V AC and ${n(supply.watts230)} W on 230 V AC. The designer uses the ${n(supply.watts)} W rating.`,
+      });
+    }
     if (demand.outdoor && !sealed(supply.ip)) {
       issues.push({
         severity: 'info',
