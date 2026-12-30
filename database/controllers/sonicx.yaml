@@ -1,0 +1,146 @@
+name: SonicX
+status: active
+release_year: 2026
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/gl-c-118wl-rf.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-sonicx-wled-digital-led-controller-music-581
+notes: GLEDOPTO GL-C-118WL (Wi-Fi) and GL-C-118WL-RF (Wi-Fi and 2.4 GHz radio remote), a 2-output ESP32 WLED controller for lights that follow music. It takes sound from a 3.5 mm audio cable or the built-in microphone. Each output has its own 10 A fuse and relay.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C # 5 V / 3 A power input and firmware flashing
+    RF remote: 2.4 GHz, on the GL-C-118WL-RF only
+    Microphone: true # PDM
+    Audio: 3.5 mm line-in # plus a 3.5 mm audio output
+    buttons: 2 # Restart and Function (GPIO17)
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 2 # data on GPIO2 and GPIO16
+  connector: Lever-operated spring terminals (0.34-4 mm², 22-12 AWG)
+  fuse: 10 A pluggable mini blade per output
+  current:
+    max: 10
+  pixels:
+    max_per_output: 800
+power:
+  connector: Lever terminal (20 A max), 5.5 x 2.1 mm DC socket (5 A max) or USB-C (5 V, 3 A max)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 20
+aliases:
+  - GL-C-118WL-RF
+  - GL-C-118WL
+case:
+  color: Black
+  dimensions: 113x47x19mm
+  material: Flame-retardant PC
+  waterproof: IP20
+core:
+  family: ESP32
+datasheet:
+  url: https://www.gledopto.com/118wl-rf-manual-en.pdf
+  language: en
+features:
+  - 3.5 mm audio input for sound-reactive effects without room noise; a 1 m cable is included
+  - 3.5 mm audio output for earphones or speakers
+  - A relay for each output (GPIO21 and GPIO19) cuts strip power when the lights are off
+images:
+  - file: sonicx.webp
+    source: https://www.gledopto.com/gl-c-118wl-rf.html
+    credit: GLEDOPTO
+price:
+  - name: Wi-Fi (GL-C-118WL)
+    price:
+      amount: 39.9
+      currency: EUR
+    form: enclosed
+  - name: Wi-Fi and 2.4 GHz RF (GL-C-118WL-RF)
+    price:
+      amount: 44.9
+      currency: EUR
+    form: enclosed
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-sonicx-wled-digital-led-controller-music-581
+  notes: incl. VAT
+related:
+  - type: variant
+    ref: controllers/aex2gis
+    notes: The same two fused and switched outputs, without the audio jacks
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/gl-c-118wl-rf.html
+    retrieved: '2026-12-30'
+    notes: "In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30"
+  release_year:
+    url: https://github.com/GLEDOPTO/WLED/releases
+    retrieved: '2026-12-30'
+    notes: 'v16.0.1-gledopto, published 2026-07-09, is the first release with a GL-C-118WL build'
+  inputs.physical:
+    - url: https://www.gledopto.com/118wl-rf-manual-en.pdf
+      retrieved: '2026-12-30'
+      notes: "'Audio Port: 3.5mm Audio Jack'; control protocol 'Wi-Fi' (GL-C-118WL) or 'WiFi+2.4G RF' (GL-C-118WL-RF)"
+    - url: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-sonicx-wled-digital-led-controller-music-581
+      retrieved: '2026-12-30'
+      notes: "'The built-in digital microphone and the external 3.5 mm audio jack enable sound reactive LED effects'"
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes: "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional lighting control'"
+  outputs.count:
+    url: https://www.gledopto.com/118wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'WLED controller supports connecting up to two digital LED strips'"
+  outputs.connector:
+    url: https://www.gledopto.com/gl-c-118wl-rf.html
+    retrieved: '2026-12-30'
+    notes: 'Printed on the case: 0.34-4 mm² (22-12 AWG)'
+  outputs.fuse:
+    url: https://www.gledopto.com/gl-c-118wl-rf.html
+    retrieved: '2026-12-30'
+    notes: "'2 × 10A pluggable Mini blade fuses'"
+  outputs.current.max:
+    url: https://www.gledopto.com/118wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Output Current/Channel: 10A Max'"
+  outputs.pixels.max_per_output:
+    url: https://www.gledopto.com/118wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Recommended IC quantity 800x2 Max'"
+  power.voltage:
+    url: https://www.gledopto.com/118wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage: DC 5-12-24V'"
+  power.current.max:
+    url: https://www.gledopto.com/118wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current: 20A Max'"
+  case:
+    url: https://www.gledopto.com/118wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Size: 113x47x19mm', 'IP Rating: IP20', 'Material: Flame-retardant PC'"
+  core.family:
+    url: https://github.com/GLEDOPTO/WLED/releases
+    retrieved: '2026-12-30'
+    notes: 'The firmware file is GL-C-118WL_16.1.0_ESP32.bin'
+technical_notes:
+  - Power injected into the strip from a separate supply is not switched by the relays.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

@@ -1,0 +1,149 @@
+name: AquaX WL1
+status: active
+release_year: 2026
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/gl-c-812wl.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-gl-c-812wl-wled-controller-ip67-dual-channel-en-311
+notes: GLEDOPTO GL-C-812WL, a sealed (IP67) 2-output WLED controller for outdoor strips up to 48 V. It comes with cables already attached, so nothing has to be wired inside the case.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Microphone: true # PDM
+    buttons: 2 # Restart and Function (GPIO17)
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 2 # data on GPIO16 and GPIO2
+  connector: Bare wire leads, 3 x 1.0 mm², 30 cm
+  fuse: 10 A blade per output
+  current:
+    max: 10
+  clocked: false # the manual lists single-wire chips only
+  pixels:
+    max_total: 1600
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - WS2815
+    - SK6812
+    - SM16703
+    - FL19038
+    - FW1935
+    - UCS2903B
+power:
+  connector: Bare wire lead, 2 x 2.5 mm², 25 cm
+  voltage:
+    min: 5
+    max: 48
+  current:
+    max: 15
+aliases:
+  - GL-C-812WL
+case:
+  color: Black
+  material: Flame-retardant PC
+  waterproof: IP67
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+  language: en
+features:
+  - Relay (GPIO18) cuts power to the strips when the lights are switched off
+  - Works with WLED's ESP-NOW remotes
+images:
+  - file: aquax-wl1.webp
+    source: https://www.gledopto.com/gl-c-812wl.html
+    credit: GLEDOPTO
+price:
+  amount: 39.99
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-gl-c-812wl-wled-controller-ip67-dual-channel-en-311
+  notes: incl. VAT
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/gl-c-812wl.html
+    retrieved: '2026-12-30'
+    notes: "In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30"
+  release_year:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+    retrieved: '2026-12-30'
+    notes: 'English manual PDF created 2026-06-10'
+  inputs.physical:
+    - url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+      retrieved: '2026-12-30'
+      notes: "Wi-Fi setup, Restart button, and 'Function (GPIO17)'"
+    - url: https://www.gledopto.com/gl-c-812wl.html
+      retrieved: '2026-12-30'
+      notes: 'PDM microphone'
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes: "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional lighting control'"
+  outputs.count:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+    retrieved: '2026-12-30'
+    notes: "'The output terminals labeled V+, GPIO16, GND; V+, GPIO2, GND'"
+  outputs.connector:
+    url: https://www.gledopto.com/gl-c-812wl.html
+    retrieved: '2026-12-30'
+    notes: 'Output wire 3x1.0mm², 30 cm'
+  outputs.fuse:
+    url: https://www.gledopto.com/gl-c-812wl.html
+    retrieved: '2026-12-30'
+    notes: "'Dual Channel Fuse Design: Each output with individual fuse', 10 A each"
+  outputs.current.max:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+    retrieved: '2026-12-30'
+    notes: "'Output Current/Channel: 10A Max'"
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Chips lists only single-wire ICs'
+  outputs.pixels.max_total:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+    retrieved: '2026-12-30'
+    notes: "'Recommended 1600 ICs Max'"
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Chips'
+  power.connector:
+    url: https://www.gledopto.com/gl-c-812wl.html
+    retrieved: '2026-12-30'
+    notes: 'Input wire 2x2.5mm², 25 cm'
+  power.voltage:
+    url: https://www.gledopto.com/gl-c-812wl.html
+    retrieved: '2026-12-30'
+    notes: '5-12-24-36-48V'
+  power.current.max:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current: 15A Max'"
+  case:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
+    retrieved: '2026-12-30'
+    notes: "'Material: Flame retardant PC', 'Waterproof Rating: IP67'"
+technical_notes:
+  - The maker says it is not suitable for staying under water for a long time.
+  - The limit of 1600 ICs is a recommendation. The manual does not say whether it is per output or in total. We record it as the total, the safer reading.
+  - The product page shows two 10 A fuses, one per output. The manual text instead names one 20 A fuse and a spare 5 A fuse, the same words as in the manuals of other GLEDOPTO models.
+  - The manual also lists the chips WS2811F and SM16703SP3.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

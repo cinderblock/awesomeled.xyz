@@ -1,0 +1,149 @@
+name: GL-C-017WL-D
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/gl-c-017wl-d.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-wled-esp32-uart-controller-4-outputs-299
+notes: GLEDOPTO's 4-output ESP32 WLED controller with Wi-Fi only. The simpler choice next to the Elite 4D-EXMU when Ethernet is not needed. It has a built-in microphone and a relay that cuts strip power when the lights are off.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C # firmware flashing
+    Microphone: true # PDM
+    buttons: 2 # Restart and Function (GPIO17)
+    GPIO: 1 # IO13
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 4 # data on GPIO16, 12, 4 and 2
+  connector: Lever-operated spring terminals (0.34-4 mm², 22-12 AWG)
+  current:
+    max: 10
+  driver:
+    buffered: true # TI level shifter
+  clocked: false # the manual lists single-wire chips only
+  pixels:
+    max_total: 800
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - WS2815
+    - SK6812
+    - SM16703
+    - FL19038
+    - FW1935
+    - UCS2903B
+power:
+  connector: Lever terminal or 5.5 x 2.1 mm DC socket
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 15
+case:
+  color: Black
+  dimensions: 108x45x18mm
+  waterproof: IP20
+core:
+  family: ESP32
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg9YWsyAYoufKf6QM.pdf
+  language: en
+features:
+  - Relay (GPIO18) cuts power to the strips when the lights are switched off
+  - Input fuse
+images:
+  - file: gl-c-017wl-d.webp
+    source: https://www.gledopto.com/gl-c-017wl-d.html
+    credit: GLEDOPTO
+price:
+  amount: 34.99
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-wled-esp32-uart-controller-4-outputs-299
+  notes: incl. VAT
+related:
+  - type: related
+    ref: controllers/elite-4d-exmu
+    notes: GLEDOPTO's 4-output controller with Ethernet
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/gl-c-017wl-d.html
+    retrieved: '2026-12-30'
+    notes: "In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30"
+  inputs.physical:
+    - url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg9YWsyAYoufKf6QM.pdf
+      retrieved: '2026-12-30'
+      notes: "'Protocol: Wi-Fi'; 'IO13 is an extended GPIO signal port for custom use'; Restart and Function (GPIO17) buttons"
+    - url: https://www.gledopto.com/gl-c-017wl-d.html
+      retrieved: '2026-12-30'
+      notes: 'Product pictures: PDM microphone and Type-C UART'
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes: "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional lighting control'"
+  outputs.count:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg9YWsyAYoufKf6QM.pdf
+    retrieved: '2026-12-30'
+    notes: "Output terminals 'V GND GPIO16 GPIO12 GPIO4 GPIO2'"
+  outputs.connector:
+    url: https://www.gledopto.com/gl-c-017wl-d.html
+    retrieved: '2026-12-30'
+    notes: 'Product pictures: quick connect ports, 0.34-4 mm²'
+  outputs.current.max:
+    url: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-wled-esp32-uart-controller-4-outputs-299
+    retrieved: '2026-12-30'
+    notes: 'Distributor: 10 A per channel, 15 A in total'
+  outputs.driver.buffered:
+    url: https://www.gledopto.com/gl-c-017wl-d.html
+    retrieved: '2026-12-30'
+    notes: "Product picture: 'TI level shifter IC'"
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg9YWsyAYoufKf6QM.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Chips lists only single-wire ICs'
+  outputs.pixels.max_total:
+    url: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-wled-esp32-uart-controller-4-outputs-299
+    retrieved: '2026-12-30'
+    notes: "Distributor: 'up to 800 ICs'"
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg9YWsyAYoufKf6QM.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Chips'
+  power.voltage:
+    url: https://www.gledopto.com/gl-c-017wl-d.html
+    retrieved: '2026-12-30'
+    notes: '5-12-24V'
+  power.current.max:
+    url: https://www.gledopto.com/gl-c-017wl-d.html
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current: 15A Max'"
+  case:
+    url: https://www.gledopto.com/gl-c-017wl-d.html
+    retrieved: '2026-12-30'
+    notes: "'Color: black', 'IP Rate: IP20', 'Size: 108x45x18mm'"
+  core.family:
+    url: https://www.gledopto.com/gl-c-017wl-d.html
+    retrieved: '2026-12-30'
+    notes: "'With 4 Outputs ESP32 WLED Digital LED Controller'"
+technical_notes:
+  - The case in some product pictures is an older version with the outputs on GPIO16, 4, 2 and 1. Check the label before you set the pins in WLED.
+  - The label shows a 15 A fuse; another picture on the same page shows 20 A.
+  - The product pictures also name the chips WS2813, GS8208 and TM1814.
+wled_compatible: true

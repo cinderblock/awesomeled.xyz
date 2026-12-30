@@ -1,0 +1,150 @@
+name: Elite 6D-EXMU
+status: active
+release_year: 2026
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/gl-c-619wl.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-gl-c-619wl-wled-controller-6-channel-ethernet-309
+notes: GLEDOPTO GL-C-619WL, a 6-output ESP32 WLED controller with Wi-Fi and Ethernet for strips up to 48 V. It has a built-in microphone and a relay that cuts strip power when the lights are off. The six data outputs share one power terminal.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Ethernet: true
+    USB: USB-C # 5 V / 3 A power input and firmware flashing
+    Microphone: true # PDM (SD GPIO32, WS GPIO15)
+    buttons: 1 # function button on GPIO17
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 6 # data on GPIO16, 14, 13, 12, 4 and 2
+  connector: Wago lever-operated spring terminals (0.34-4 mm², 22-12 AWG)
+  clocked: false # the manual lists single-wire chips only
+  pixels:
+    max_total: 1600
+  protocols:
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - WS2815
+    - SK6812
+    - SM16703
+    - FL19038
+    - UCS2903B
+power:
+  connector: Lever terminal (15 A max), 5.5 x 2.1 mm DC socket (3 A max) or USB-C
+  voltage:
+    min: 5
+    max: 48
+  current:
+    max: 15
+aliases:
+  - GL-C-619WL
+case:
+  color: White
+  dimensions: 129x50x23mm
+  material: Flame-retardant PC
+  waterproof: IP20
+core:
+  family: ESP32
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
+  language: en
+features:
+  - Built-in PDM microphone for WLED AudioReactive effects
+  - Relay (GPIO18) cuts power to the strips when the lights are switched off
+  - 20 A pluggable mini blade fuse (spare 5 A fuse included)
+images:
+  - file: elite-6d-exmu.webp
+    source: https://www.gledopto.com/gl-c-619wl.html
+    credit: GLEDOPTO
+price:
+  amount: 44.9
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-gl-c-619wl-wled-controller-6-channel-ethernet-309
+  notes: incl. VAT
+related:
+  - type: variant
+    ref: controllers/elite-4d-exmu
+    notes: The 4-output model of the same series, for 5 V to 24 V
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/gl-c-619wl.html
+    retrieved: '2026-12-30'
+    notes: "In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30"
+  release_year:
+    - url: https://www.gledopto.eu/shop/gledopto-gl-c-619wl-wled-controller-6-channel-ethernet-309/document/459
+      retrieved: '2026-12-30'
+      notes: 'English manual PDF created 2026-03-12'
+    - url: https://github.com/GLEDOPTO/WLED/releases
+      retrieved: '2026-12-30'
+      notes: 'v0.15.4-gledopto, published 2026-03-23, is the first release with a GL-C-619WL build'
+  inputs.physical:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
+    retrieved: '2026-12-30'
+    notes: 'Ethernet, microphone, function button (GPIO17), and Type-C (5 V, 3 A max)'
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes: "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional lighting control'"
+  outputs.count:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
+    retrieved: '2026-12-30'
+    notes: "'Supports up to 6 channels of digital LED strip output'"
+  outputs.connector:
+    url: https://www.gledopto.com/gl-c-619wl.html
+    retrieved: '2026-12-30'
+    notes: "Product pictures: 'Reliable Wago terminals', 0.34-4 mm² (22-12 AWG)"
+  outputs.clocked:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Chips lists only single-wire ICs'
+  outputs.pixels.max_total:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
+    retrieved: '2026-12-30'
+    notes: "'Recommended 1600 ICs Max'"
+  outputs.protocols:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Chips'
+  power.voltage:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage: DC 5-12-24-36-48V'"
+  power.current.max:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current: 15A Max'"
+  case:
+    url: https://www.gledopto.com/gl-c-619wl.html
+    retrieved: '2026-12-30'
+    notes: 'White, flame-retardant PC, IP20, 129x50x23mm'
+  core.family:
+    url: https://github.com/GLEDOPTO/WLED/releases
+    retrieved: '2026-12-30'
+    notes: 'The firmware file is GL-C-619WL_16.1.0_ESP32_Ethernet.bin'
+  features:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
+    retrieved: '2026-12-30'
+    notes: "'The controller is factory-equipped with a 20A fuse, and a spare 5A fuse is also included'"
+technical_notes:
+  - The limit of 1600 ICs is a recommendation. The manual does not say whether it is per output or in total. We record it as the total, the safer reading.
+  - 'The manual also lists the chips WS2811F, SM16703SP3 and "FW1035" (the GL-C-618WL manual prints FW1935).'
+  - The USB-C port takes 5 V / 3 A from a wall adapter, not a PC USB port
+  - Updates need the build for this model from GLEDOPTO's own WLED releases
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

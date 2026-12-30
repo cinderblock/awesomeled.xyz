@@ -1,0 +1,153 @@
+name: AeX2gis
+status: active
+release_year: 2026
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/gl-c-116wl-rf.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-gl-c-116wl-rf-wled-controller-wifi-2-4ghz-rf-310
+notes: GLEDOPTO GL-C-116WL-RF, a 2-output ESP32 WLED controller where each output has its own 10 A fuse and its own relay. It takes GLEDOPTO's 2.4 GHz radio remotes as well as Wi-Fi. The GL-C-116WL is the same controller without the radio.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C # 5 V / 3 A power input and firmware flashing
+    RF remote: 2.4 GHz, up to 4 remotes (GL-RC-009S, GL-RC-208)
+    Microphone: true # PDM
+    buttons: 2 # Restart and Function (GPIO17)
+    GPIO: 3 # IO5, IO18 and IO33 on the DIY terminal, 3.3 V only
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 2 # data on GPIO2 and GPIO16
+  connector: Lever-operated spring terminals (0.34-4 mm², 22-12 AWG)
+  fuse: 10 A pluggable mini blade per output
+  current:
+    max: 10
+  clocked: false # the maker lists single-wire chips only
+  pixels:
+    max_per_output: 800
+  protocols:
+    - WS2811
+    - WS2812B
+    - WS2814A
+    - WS2815
+    - SK6812
+    - SM16703
+    - FL19038
+    - UCS2903B
+power:
+  connector: Lever terminal (20 A max), 5.5 x 2.1 mm DC socket (5 A max) or USB-C (5 V, 3 A max)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 20
+aliases:
+  - GL-C-116WL-RF
+  - GL-C-116WL
+case:
+  color: White
+  dimensions: 113x47.5x19mm
+  material: Flame-retardant PC
+  waterproof: IP20
+core:
+  family: ESP32
+datasheet:
+  url: https://www.gledopto.com/116wl-rf-manual-en.pdf
+  language: en
+features:
+  - A relay for each output (GPIO21 and GPIO19) cuts strip power when the lights are off
+  - Red LED for a blown fuse and green LED for the relay, one pair per output
+  - Terminal with 5 V and three GPIO for a button, a motion sensor, or an external relay
+images:
+  - file: aex2gis.webp
+    source: https://www.gledopto.com/gl-c-116wl-rf.html
+    credit: GLEDOPTO
+price:
+  amount: 34.99
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/wled-wled-controllers-36/gledopto-gl-c-116wl-rf-wled-controller-wifi-2-4ghz-rf-310
+  notes: GL-C-116WL-RF, incl. VAT
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.gledopto.com/gl-c-116wl-rf.html
+    retrieved: '2026-12-30'
+    notes: "In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30"
+  release_year:
+    url: https://github.com/GLEDOPTO/WLED/releases
+    retrieved: '2026-12-30'
+    notes: 'v16.0.1-gledopto, published 2026-07-09, is the first release with a GL-C-116WL build'
+  inputs.physical:
+    - url: https://www.gledopto.com/116wl-rf-manual-en.pdf
+      retrieved: '2026-12-30'
+      notes: "Restart and Function buttons, 'Type-C Input Current: 3A Max', 'The controller can be paired with up to 4 remote controls', and the DIY terminal '5V GND IO5 IO18 IO33'"
+    - url: https://www.gledopto.com/gl-c-116wl-rf.html
+      retrieved: '2026-12-30'
+      notes: 'PDM microphone and 2.4G RF remote'
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-30'
+    notes: "Readme of GLEDOPTO's own WLED build: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional lighting control'"
+  outputs.count:
+    url: https://www.gledopto.com/116wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'The output terminals labeled V+, IO2, GND; V+, IO16, GND'"
+  outputs.connector:
+    url: https://www.gledopto.com/gl-c-116wl-rf.html
+    retrieved: '2026-12-30'
+    notes: 'Product pictures: quick-connect lever terminals, 0.34-4 mm²'
+  outputs.fuse:
+    url: https://www.gledopto.com/gl-c-116wl-rf.html
+    retrieved: '2026-12-30'
+    notes: "'10A detachable fuse ×2'"
+  outputs.current.max:
+    url: https://www.gledopto.com/116wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Output Current/Channel: 10A Max'"
+  outputs.clocked:
+    url: https://www.gledopto.com/gl-c-116wl-rf.html
+    retrieved: '2026-12-30'
+    notes: 'Lists only single-wire ICs; the outputs have no clock line'
+  outputs.pixels.max_per_output:
+    url: https://www.gledopto.com/116wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Recommended IC quantity 800x2 Max'"
+  outputs.protocols:
+    url: https://www.gledopto.com/gl-c-116wl-rf.html
+    retrieved: '2026-12-30'
+    notes: 'Chip list'
+  power.voltage:
+    url: https://www.gledopto.com/116wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage: DC 5-12-24V'"
+  power.current.max:
+    url: https://www.gledopto.com/116wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current: 20A Max'"
+  case:
+    url: https://www.gledopto.com/116wl-rf-manual-en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Size: 113x47.5x19mm', 'IP Rating: IP20'"
+  core.family:
+    url: https://github.com/GLEDOPTO/WLED/releases
+    retrieved: '2026-12-30'
+    notes: 'The firmware file is GL-C-116WL_16.1.0_ESP32.bin'
+technical_notes:
+  - The GPIO pins on the DIY terminal are not 5 V tolerant. Its 5 V pin gives 300 mA at most.
+  - WLED's own ESP-NOW remotes work too, without the 2.4 GHz radio of the RF version.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true
