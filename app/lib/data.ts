@@ -157,6 +157,7 @@ export const IGNORED_COMMITS = new Set([
   '73e1618db5989bffa960925705d96be7d76ed568', // names and links the show controllers and new pixel ICs needed
   '322a7638ab4a692727100b32fc89b599e523c2ae', // the first PiCap's link to its successor
   '655aa54b709c6a7a91657990d74fe28ab7fa14c9', // wording of 22 new entries' notes
+  'f6861f9f49fb9d9be19d88ca027ae2ea4a22879f', // pattern-driver pricing -> price, payment, trial (53)
 ]);
 
 /**
