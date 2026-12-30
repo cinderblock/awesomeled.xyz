@@ -1,0 +1,106 @@
+# The best list there is
+
+## Goal
+
+Cameron, 2026-12-30: "start a new thread to push this forward, milestone after milestone. let's make this the best dam list there is." Work through the milestones below without stopping between them, until <https://awesomeled.xyz> is the best list of LED hardware there is. This file is how the thread resumes: read it first.
+
+## What "best" means
+
+Each milestone is done when its measure holds, not when its list of tasks is empty.
+
+1. **Right:** no open data finding in [ISSUES.md](../ISSUES.md) that a maker's document could settle. What no document settles is marked unconfirmed or left out.
+2. **Complete:** for each category, the sources it was compared with are written down under "What was checked" below, with every product they name either in the list or left out for a stated reason.
+3. **Useful:** of the entries still sold, at least 90% carry each fact in `bun run coverage:facts`, or the missing ones have a reason recorded here (quote-only, no distributor, or the maker publishes none).
+4. **Buildable:** the designer finishes an outdoor 5 V design and a 48 V design with real parts for every slot.
+5. **Current:** upkeep needs a person only for decisions. The monthly check says what went stale, and nothing it reports waits longer than a month.
+6. **Fast:** on a throttled phone, the worst page blocks for less than 300 ms while loading.
+
+## Baseline
+
+`bun run coverage:facts`, 2026-12-30, entries still sold:
+
+- Controllers (87): price 98%, photo 95%, input protocols 92%, pixels per output 87%, connector 91%, buffered output 79%, release year 34%.
+- Adapters (22): price 82%, photo 68%, status 55%, outputs 82%, buffered output 0%.
+- Pixels (60): price 33%, photo 50%, datasheet 88%, status 65%, idle current 60%, input threshold 53%.
+- Pixel ICs (128): price 14%, datasheet 84%, status 46%, input threshold 23%.
+- Connectors (51): status 0%, price 71%, photo 86%, datasheet 80%.
+- Microboards (36): price 81%, photo 89%, datasheet 97%.
+- Diffusive materials (43): status 0%, price 0%, photo 65%.
+- Fuses (17): photo 18%, status 59%. Wire (20): photo 0%, price 85%.
+- Pattern drivers (48): pricing 79%, photo 77%. Pixel decoders (10): datasheet 20%, status 60%.
+- Not one entry in the list has a 2026 release year, and only four have 2025.
+
+## Milestones
+
+One at a time, in small batches, each pushed when `bun run check` passes. State checked against the repo on 2026-12-30.
+
+### 1. Nothing on the page is wrong (in progress)
+
+- [x] Prices in the commercial systems' exports
+- [x] Movement when less motion is asked for
+- [x] ESPArtStick and three controllers that come with their board (PB Complete Controller, WB48, WB1616) no longer tell the designer to buy it again
+- [ ] "Found while resolving the data doubts": input thresholds on ws2813, ws2818b, and ucs8903; apa104's channel current; sk6812's two revisions
+- [ ] "Seen while reading datasheets for editions": ws2811-v1-4's name, wt32-eth01's version
+- [ ] "Seen in existing entries during the missing-parts pass": gs8208 PWM, fw1906 maker, tm1914 package, sk6812 package, apa105, tx1818, deskontroller's cited chips, twinpixx16, ENTTEC's dead pages
+- [ ] "Link fields for cross-links" and "Hand-offs from the database review": check which are still true
+- [ ] ISSUES.md cut down to what is open
+
+### 2. Nothing important is missing
+
+The first look at what is in the list shows gaps no visitor would expect. To confirm and fill, most used first:
+
+- [ ] Microboards: Raspberry Pi Pico and Pico 2, Arduino Uno and Nano, ESP32-S3 and ESP32-C3 boards, Seeed XIAO boards
+- [ ] Controllers: the current WLED boards (Athom, Gledopto, QuinLED), SP6xxE Bluetooth and Wi-Fi controllers, and the 2025 and 2026 releases from Falcon, Kulp, Advatek, ENTTEC, HinksPix, and Madrix
+- [ ] Drive libraries: `rpi_ws281x`, Espressif's `led_strip`, and Adafruit's DotStar library
+- [ ] Pattern drivers: Hyperion, HyperHDR, and the rest of the ambient-light family
+- [ ] Pixels and pixel ICs: makers' current catalogs (WorldSemi, Opsco, Titan, Sunmoon, UCS)
+- [ ] Connectors, adapters, level converters, decoders, diffusers, and commercial systems
+
+### 3. Every entry is worth opening
+
+- [ ] Prices, photos, and datasheets, where a new source exists. What was already searched: ROADMAP.md "Data backlog", [data-freshness/findings](data-freshness/findings/), and [assets-research](assets-research/)
+- [ ] Input thresholds and idle current from datasheets the list already links
+- [ ] Diffusive materials: typical prices and whether each is still sold
+- [ ] Controllers' and adapters' buffer ICs
+
+### 4. The designer can finish more designs
+
+- [ ] A sealed 5 V supply, and a fuse holder for rails above 32 V
+- [ ] Adapters without output counts or a host board (16 of 38)
+- [ ] ISSUES.md "Designer facts that depend on unrecorded data"
+
+### 5. It stays true by itself
+
+- [ ] Read a year of the monthly report and list what a person did by hand
+- [ ] The datasheet robot's pull request closes itself when one host is down
+- [ ] Prices with a machine-readable source are checked by the monthly run
+
+### 6. Speed and feel on a phone
+
+- [ ] Measure the built site again, then work on the worst pages
+
+## Decisions already made (don't re-ask)
+
+- Push `master` without asking. Never force-push. New pages, infrastructure changes, spending, and anything posted outside this repo need Cameron's yes each time.
+- No combined list of pixels and pixel ICs.
+- A board that comes with a product is a `uses` link, and one the buyer has to supply is a `host` link (CONTRIBUTING.md, "Links between entries").
+- The earlier decisions in [improvement-round-2026-12.md](improvement-round-2026-12.md), [data-freshness.md](data-freshness.md), [data-doubts.md](data-doubts.md), and [missing-parts.md](missing-parts.md) still hold.
+
+## What was checked
+
+Nothing yet. One line per source: what it lists, the date, and what was left out and why.
+
+## Open questions
+
+None yet. The audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas") go to Cameron as one short message.
+
+## Findings and gotchas
+
+- Browser tests: `rbuild` on the build host runs three e2e files in 2 minutes with 3 workers. `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` has to be set.
+- The build host is taken on 2026-12-30 from 2:15 to 7:00 AM PST (10:15–15:00Z).
+
+## Things not to do
+
+- Don't write a value no source states, and don't copy a shop's figure where the maker's document has one.
+- Don't repeat a search that is recorded as failed without a new source.
+- Don't start more than two or three research agents at once.

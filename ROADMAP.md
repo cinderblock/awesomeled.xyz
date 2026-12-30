@@ -5,6 +5,9 @@ Current work queue for Awesome LED. The original data/UX overhaul
 Designer) shipped to production 2026-07-02 — see [plans/archive/OVERHAUL-PLAN.md](plans/archive/OVERHAUL-PLAN.md) for that
 history. This is what's next.
 
+The milestones being worked through now, in order, are in
+[plans/best-list.md](plans/best-list.md).
+
 ## In flight
 
 - **System Designer** — rebuilt and shipped 2026-11-18 (plan, link format
@@ -70,8 +73,8 @@ scripts/check-links.ts --prices` lists undated/stale prices
   which part the name means (SM15055, PD9823 ×4, WES9412, WES943), or is a
   protocol, series or wildcard name ("DMX512-D", "UCS512" ×6, "TM180x") or
   software ("ChamSys" ×6); the plan lists each with what was searched.
-  Controllers' `outputs.driver.IC` is still empty everywhere; buffer ICs are
-  linked through `related: uses` instead
+  Controllers' `outputs.driver.IC` is filled on three entries only; most buffer
+  ICs are linked through `related: uses` instead
 - Connector refs: several controllers and decoders describe fixed screw
   terminals in free text (QuinLED Dig-Octa, K16000S, SP10xE, PiPixel, Plasma
   2040, …); each needs checking fixed vs. pluggable before pointing it at
@@ -79,17 +82,12 @@ scripts/check-links.ts --prices` lists undated/stale prices
 
 ## Decisions parked (owner: Cameron)
 
-- R2 bucket + public domain + account-owned token → switches on the
-  datasheet mirror (pipeline, tests and docs are ready:
-  `docs/datasheet-mirroring.md` "One-time setup"; plan: `plans/assets.md`)
 - Connector line art (outline/locking icons) — needs art direction
 - Real-device tilt test (Android: immediate; iOS: tap the rainbow logo);
   tilt sensitivity is one constant in RainbowContext.tsx
 
 ## Housekeeping
 
-- Move the master worktree out of `%TEMP%` (Windows cleanup keeps eating it;
-  must be done from a session not anchored inside it)
 - Decide the fate of the merged `rich-schema` branch
 - Remove the storage-key migration (`awesomeledlist_*` → `awesomeled_*`) in
   `app/root.tsx` and its test in `e2e/table.test.ts` after 2027-12-30
