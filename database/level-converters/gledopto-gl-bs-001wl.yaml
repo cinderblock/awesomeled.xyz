@@ -1,0 +1,65 @@
+name: GLEDOPTO GL-BS-001WL
+status: active
+creator:
+  name: GLEDOPTO
+  url: https://www.gledopto.com
+  page: https://www.gledopto.com/GL-BS-001WL.html
+vendors:
+  - name: LED-Trading (gledopto.eu)
+    url: https://www.gledopto.eu
+    page: https://www.gledopto.eu/shop/gledopto-wled-signal-amplifier-gl-bs-001wl-298
+notes:
+  'A signal amplifier in a closed case, for when the wire from the controller to the strip is so
+  long that the lights flicker or show wrong colors. It goes in line, and carries up to 20 A for the
+  strip. You choose the output resistor: 33 Ω when power, data, and ground share a cable, 249 Ω for
+  separate wires.'
+datasheet:
+  url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAghvK6yQYouJjNqAQ.pdf
+  language: en
+electrical:
+  supply_voltage: 5-48V
+images:
+  - file: gledopto-gl-bs-001wl.webp
+    source: https://www.gledopto.com/GL-BS-001WL.html
+    credit: GLEDOPTO
+io:
+  channels: 1
+  direction: fixed
+  buffered: true
+links:
+  product: https://www.gledopto.com/GL-BS-001WL.html
+price:
+  amount: 14.99
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LED-Trading (gledopto.eu)
+  url: https://www.gledopto.eu/shop/gledopto-wled-signal-amplifier-gl-bs-001wl-298
+  notes: incl. VAT
+related:
+  - type: related
+    ref: level-converters/quinled-data-booster-maxi
+    notes: A bare board that does the same job
+sources:
+  status:
+    url: https://www.gledopto.com/GL-BS-001WL.html
+    retrieved: '2026-12-30'
+    notes: In GLEDOPTO's current range; also on sale at gledopto.eu on 2026-12-30
+  notes:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAghvK6yQYouJjNqAQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current: 20A Max'; 'Please choose 249Ω resistor to signal calibration when
+      the V+, DATA, and GND of the light strip are separate wires.'; 'Please choose 33Ω resistor to
+      signal calibration when the V+, DATA, and GND of the light strip are all wrap in the same cable.'"
+  electrical.supply_voltage:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAghvK6yQYouJjNqAQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage: 5-12-24-36-48V'"
+  io.channels:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAghvK6yQYouJjNqAQ.pdf
+    retrieved: '2026-12-30'
+    notes: One DATA terminal in and one out
+  io.buffered:
+    url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAghvK6yQYouJjNqAQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'the WLED amplifier can correct signal distortion caused by long-distance transmission'"
