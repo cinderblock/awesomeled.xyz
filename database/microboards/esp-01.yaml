@@ -2,6 +2,7 @@ name: ESP-01
 release_year: 2014
 creator:
   name: Ai-Thinker
+  page: https://docs.ai-thinker.com/en/esp8266/
 power:
   gpio_voltage: 3.3V
 compute:

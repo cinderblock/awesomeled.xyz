@@ -8,8 +8,6 @@ vendors:
     page: https://www.aliexpress.com/item/4000049660873.html
 power:
   gpio_voltage: 3.3V
-aliases:
-  - Orange Pi Zero LTS
 compute:
   soc: Allwinner H3 # launched in 2019 with the H2+; H3 after an H2+ shortage
   cpu: 4× ARM Cortex-A7
@@ -54,9 +52,6 @@ sources:
     url: https://www.amazon.com/dp/B0B2RBKMC6
     retrieved: '2026-11-18'
     notes: "Orange Pi's official Amazon store (linked from orangepi.org), Zero LTS 512MB in stock at $31.99"
-  aliases:
-    url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-LTS.html
-    retrieved: '2026-11-18'
   name:
     url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-LTS.html
     retrieved: '2026-11-18'

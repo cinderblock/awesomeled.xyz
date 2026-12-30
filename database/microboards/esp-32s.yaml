@@ -2,7 +2,7 @@ name: ESP-32S
 release_year: 2016
 creator:
   name: Ai-Thinker
-  page: https://www.espressif.com/en/products/socs/esp32
+  page: https://docs.ai-thinker.com/en/esp32/
 power:
   gpio_voltage: 3.3V
 compute:
