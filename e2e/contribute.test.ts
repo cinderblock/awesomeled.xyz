@@ -54,7 +54,7 @@ test.describe('Contributing', () => {
     await expect(link).toHaveCSS('opacity', '1');
 
     // Protocol pages are lists of facts too
-    await gotoReady(page, '/protocols/ws2812');
+    await gotoReady(page, '/protocols/apa102');
     expect(await page.locator('.fact-correction').count()).toBeGreaterThan(5);
   });
 
