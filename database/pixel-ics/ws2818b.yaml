@@ -16,15 +16,22 @@ data:
   pixel_size_bits: 24
   backup_line: true
 datasheet:
-  url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf # Worldsemi V1.5
-  version: V1.5
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2818b-2.3.pdf
+  version: V2.3
   language: en
-  date: '2022-10-27'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2818b-665aba34.pdf
-    sha256: 665aba34b5260a21d3e078b9f372d277380bfbbceae9553beee9d5516eeec66b
-    retrieved: '2026-11-28'
-    source: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
+  date: '2026-07-14'
+  editions:
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
+      version: V1.5
+      language: en
+      date: '2022-10-27'
+      host: manufacturer
+      notes: 'Data high from 0.7 × VDD, and 2.1mA at idle'
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2818b-665aba34.pdf
+        sha256: 665aba34b5260a21d3e078b9f372d277380bfbbceae9553beee9d5516eeec66b
+        retrieved: '2026-11-28'
+        source: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
 dead_links:
   - url: http://www.world-semi.com/technology/details-104-4.html
     archive: https://web.archive.org/web/20200720001510/http://www.world-semi.com:80/technology/details-104-4.html
@@ -33,19 +40,20 @@ electrical:
   output_voltage: 20V
   supply_voltage: 5V
   gpio:
-    min: 3.5V
+    min: 2.5V
     max: 5V
-    notes: 0.7 × VDD, at a 5V supply
+    notes: 0.5 × VDD, at a 5V supply. Datasheets up to V2.0 (2023) asked for 0.7 × VDD (3.5V), so older stock may need a level converter. DIN and DOUT withstand 9V
   max_current: 16mA
-  quiescent_current: 2.1mA
+  quiescent_current: 0.35mA
   output_voltage_notes: 'R/G/B port rating since datasheet V1.3 (2019-09-06), which also added 24 V applications: the same IC runs in 12 V and 24 V strips with one series resistor feeding VDD (there is no separate 24 V version)'
   supply_voltage_notes: Can use an external resistor to supply 5V Vdd from a higher system voltage
+  max_current_notes: Fixed, 14.5 / 16 / 17.5mA (min / typical / max)
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ws2818
 physical:
   packages:
     - SOP-8
-    - FSOP-8
+    - SOT-23-8
 price:
   - qty: 10
     price: 0.0805
@@ -75,9 +83,9 @@ sources:
     retrieved: '2026-11-20'
     notes: V1.0 N New 20170523
   electrical.output_voltage:
-    url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
-    retrieved: '2026-11-20'
-    notes: R/G/B Channel Output Port Withstand Voltage Vout 20 V
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2818b-2.3.pdf
+    retrieved: '2026-12-30'
+    notes: "V2.3 p1: 'The OUTR, G, B ports withstand a voltage of 20V, while the DIN, DOUT port withstands 9V'"
   electrical.output_voltage_notes:
     url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
     retrieved: '2026-11-20'
@@ -87,9 +95,9 @@ sources:
     retrieved: '2026-11-20'
     notes: Built-in voltage-regulator tube, only a resistance needed to add to IC VDD feet when under 24V power supply.
   color.pwm_frequency:
-    url: https://atta.szlcsc.com/upload/public/pdf/source/20241202/4A771CD25CA8D056BF075AD1E8527C36.pdf
-    retrieved: '2026-11-20'
-    notes: PWM 控制端能够实现256级调节，扫描频率4KHz。
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2818b-2.3.pdf
+    retrieved: '2026-12-30'
+    notes: "V2.3 p1: 'The PWM control unit supports 256-level adjustment with a scanning frequency of 4 kHz'"
   technical_notes:
     url: https://atta.szlcsc.com/upload/public/pdf/source/20241202/4A771CD25CA8D056BF075AD1E8527C36.pdf
     retrieved: '2026-11-20'
@@ -99,9 +107,21 @@ sources:
     retrieved: '2026-11-18'
     notes: WorldSemi WS2818B datasheet
   electrical.gpio.min:
-    url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
-    retrieved: '2026-11-28'
-    notes: "p3: 'High level input VIH' 0.7 × VDD minimum"
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2818b-2.3.pdf
+    retrieved: '2026-12-30'
+    notes: "V2.3 p3: 'High-level input VIH' 0.5 × VDD minimum; V1.5 gave 0.7 × VDD"
+  electrical.max_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2818b-2.3.pdf
+    retrieved: '2026-12-30'
+    notes: "V2.3 p3: 'R, G, B Low-level output current IOL' 14.5 / 16.0 / 17.5 mA"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2818b-2.3.pdf
+    retrieved: '2026-12-30'
+    notes: "V2.3 p3: 'Quiescent current Io' 0.35 mA typical at DC=5V"
+  physical.packages:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2818b-2.3.pdf
+    retrieved: '2026-12-30'
+    notes: "V2.3 p1: 'We offer SOP8, SOT23-8 package.'"
 technical_notes:
   - Datasheet V1.3 (2019-09-06) raised the R/G/B port withstand voltage to 20 V and added 24 V applications.
   - Datasheet V1.5 (Oct 2022) dropped the CPC-8 package (a ~2.6 x 2.6 mm WorldSemi 8-lead part) and added FSOP-8; the English V1.5 still says 'SOP8, CPC8 and FSOP8 package types available'.
