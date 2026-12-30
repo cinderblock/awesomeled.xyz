@@ -56,12 +56,20 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 - [x] Newer datasheets from WorldSemi and Opsco: WS2818B, SK6805, SK6812, SK6818, and SK9822 now follow the makers' 2026 sheets, WS2811F has its own entry, and the WS2812 and WS2813 entries describe the current generations
 - [x] Connectors, adapters, level converters, decoders, power supplies, fuses, diffusers, and commercial systems: 44 added
 
-### 3. Every entry is worth opening
+### 3. Every entry is worth opening (done 2026-12-30)
 
-- [ ] Prices, photos, and datasheets, where a new source exists. What was already searched: ROADMAP.md "Data backlog", [data-freshness/findings](data-freshness/findings/), and [assets-research](assets-research/)
+- [x] Prices, photos, and datasheets, where a new source existed: the gaps are listed under "What no source says" below. What was already searched: ROADMAP.md "Data backlog", [data-freshness/findings](data-freshness/findings/), and [assets-research](assets-research/)
 - [x] Input thresholds and idle current from datasheets the list already links (done in milestone 1)
 - [x] Diffusive materials: 17 of the 20 named products are confirmed as still sold, 10 have a price with its size, and 11 have the maker's own figure for light passed or diffusion angle. No price: BrightView, Luminit, HARMONIA, and Makrolon DQ sell by quote; Perspex Diffuse and G-Lux had none in a readable shop. 3M's site refuses scripts, and nobody says whether Lexan DLCW is still made. The table keeps its price band, since the pieces sold differ in size
-- [ ] Controllers' and adapters' buffer ICs
+- [x] Software: price, how it is paid for, and trial limits as separate facts, read again at each maker's page
+- [x] Fuses: 11 photos. Statuses and prices for the pixel ICs, pixels, connectors, and fuses whose maker or distributor says so
+- [x] Controllers' and adapters' buffer ICs: 55 looked up, 24 found
+
+What no source says, so a gap here is final until something new turns up:
+
+- **Pixel ICs and pixels without a status or price.** LCSC was searched for all 149 of them on 2026-12-30. Apart from SM16825E (price added), it has nothing. The rest have no maker page and no distributor that states whether they are still made.
+- **Buffer ICs.** No photo, schematic, or statement names one for: aex2gis, alphapix-flex-with-expansion, aquax-wl1, athom-ls8p-dual, baldrick-dmx, deskontroller-lite-v3, digiled-strip-dmx-wav-sd-micro-player, dom-eth-804dm, elite-6d-exmu, falcon-f48v5, genius-pro-16-port, hinkspix-pro-v3, k16000s, led-player-dmx, madrix-nebula, pixlite-t16x-s-mk3, pixpoe, sonicx, sp105e, sp107e, sp110e, sp608e, sp611e, sp630e, sp801e, sp901e, meanwell-pdu, and rasppi-isolated-dmx. Unclear: sp530e has a 74HC245D that only a FAQ ties to the data line, and pocketscroller-v2 has one HCT541 for 36 lines. wemos-pwm-rgb-w has no pixel output.
+- **Connectors' status (5%), diffusers' status (37%), and wire photos (0%).** Makers don't state the first two for most parts, and the wire entries describe a type of wire, not a product.
 
 ### 4. The designer can finish more designs
 
@@ -78,7 +86,29 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 
 ### 6. Speed and feel on a phone
 
-- [ ] Measure the built site again, then work on the worst pages
+`bun run measure-speed` times the built site at phone size with the processor slowed four times and the network at slow 4G. Blocked time is the sum of every long task beyond 50 ms. Runs taken one after the other on the same machine, the lowest of three:
+
+| Page                           | Blocked before | Blocked after |
+| ------------------------------ | -------------: | ------------: |
+| `/`                            |         383 ms |        284 ms |
+| `/controllers`                 |        1073 ms |        669 ms |
+| `/pixels`                      |         630 ms |        337 ms |
+| `/pixel-ics`                   |         852 ms |        437 ms |
+| `/controllers/quinled-dig-uno` |         400 ms |        366 ms |
+| `/pixels/ws2812`               |         636 ms |        334 ms |
+| `/protocols`                   |        1379 ms |        695 ms |
+| `/designer`                    |         750 ms |        622 ms |
+| `/system-overview`             |         304 ms |        304 ms |
+| `/search?q=ws2812`             |         532 ms |        661 ms |
+
+These are one session on a busy machine: `/protocols` read 383 ms in an earlier one, and `/controllers` 593 ms. The goal is not met yet.
+
+- [x] The page is laid out once: Inter no longer replaces the fallback font after the page is up (`font-display: optional`; it is preloaded, so it is nearly always there in time)
+- [x] What is off screen on the first page is laid out when it is scrolled near (`data-first-page`, styles/layout.css). Off after the first page, on a reload, and with a #section, because going back to a place needs every size above it
+- [x] The dates in a table's rows change to "3 days ago" in small steps (`useNow`), not all at once
+- [x] Icons that every row repeats are drawn once per page (`SharedIcon`), and pills get their look from the stylesheet
+
+Tried without effect: low priority for the scripts, and the stylesheet ahead of them (that one also breaks hydration). Most of what is left on small pages is the browser's first use of a font, which a page of one line has too.
 
 ## Decisions already made (don't re-ask)
 
@@ -114,6 +144,10 @@ One ambient-light program is waiting for an answer Cameron was asked for in the 
 - Browser tests: `rbuild` on the build host runs three e2e files in 2 minutes with 3 workers. `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` has to be set.
 - `eslint --fix` used to rewrite words inside quotation marks and break `''` escapes. Fixed 2026-12-30, so a source's words now stay as written. Older quotes may still say "Wi-Fi" where the page says "WiFi".
 - The build host is taken on 2026-12-30 from 2:15 to 7:00 AM PST (10:15–15:00Z).
+
+- LCSC's search is a POST to `wmsc.lcsc.com/ftps/wm/search/v3/global`. Exact hits are in `exactMatchResult`, not in `productSearchResultVO`.
+- Titan's PDFs open only with a titanmec.com Referer, so a plain request makes them look dead.
+- The local server for the built site used to serve `/Pixels` on Windows, where Cloudflare answers 404. It minds capitals now.
 
 ## Things not to do
 
