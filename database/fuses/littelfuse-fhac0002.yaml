@@ -34,28 +34,28 @@ ip_rating: IP67
 kind: holder
 price:
   - qty: 1
-    price: 7.41
+    price: 7.56
     sku: FHAC0002ZXJ
   - qty: 10
-    price: 7.02
+    price: 7.17
     sku: FHAC0002ZXJ
   - qty: 20
-    price: 6.63
+    price: 6.76
     sku: FHAC0002ZXJ
   - qty: 50
-    price: 6.23
+    price: 6.35
     sku: FHAC0002ZXJ
   - qty: 100
-    price: 5.81
+    price: 5.93
     sku: FHAC0002ZXJ
   - qty: 200
-    price: 5.66
+    price: 5.77
     sku: FHAC0002ZXJ
   - qty: 500
-    price: 5.52
+    price: 5.63
     sku: FHAC0002ZXJ
 price_source:
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-30'
   vendor: Waytek
   part: FHAC0002ZXJ
   url: https://www.waytekwire.com/product/littelfuse-ato-atc-in-line-fuse-holder-orange
