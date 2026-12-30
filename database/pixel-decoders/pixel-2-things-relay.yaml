@@ -1,6 +1,9 @@
 name: Pixel2AC9
 status: discontinued
 creator: David Peace
+vendors:
+  - name: Wired Watts
+    page: https://www.wiredwatts.com/products/p2tac9
 notes: Drives 9 dimmable 110-120 VAC outputs (5 A each, 10 A per board) from WS2811 pixel data; also passes the WS2811 data on and outputs DMX. Powered from the 5, 12 or 24 V pixel line.
 inputs:
   protocols:
@@ -22,24 +25,17 @@ images:
     credit: Pixel2Things
 links:
   product: https://www.pixel2things.com/
-price: 109.99
+price: 109
 price_source:
-  notes: >-
-    Last list price of the PIXEL2AC9 (9 AC outputs), from a Wayback capture of the vendor's product page marked "Availability: Discontinued"; retrieved is the capture date.
-  part: PIXEL2AC9
-  retrieved: '2022-05-22'
-  url: https://web.archive.org/web/20220522221218/https://experiencelights.com/pixel2ac-9-ac-outputs/
-  vendor: Experience Lights
-related:
-  - type: replacement
-    name: Pixel2AC4
-    url: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
-    notes: The vendor named Pixel2AC3 as the replacement; Pixel2AC3's page now redirects to the 4-output Pixel2AC4
+  notes: A reseller that still lists it; the maker has discontinued the board
+  retrieved: '2026-12-30'
+  url: https://www.wiredwatts.com/products/p2tac9
+  vendor: Wired Watts
 sources:
   status:
     url: https://web.archive.org/web/20220522221218/https://experiencelights.com/pixel2ac-9-ac-outputs/
     retrieved: '2022-05-22'
-    notes: 'Availability: Discontinued; This product has been discontinued. Please see Pixel2AC3.'
+    notes: 'Availability: Discontinued; This product has been discontinued. Please see Pixel2AC3. (Wired Watts still listed the board as in stock on 2026-12-30.)'
   inputs.protocols:
     url: https://web.archive.org/web/20190818063751/https://www.pixel2things.com/9-AC-Outputs-Fully-Assembled-p137348814
     retrieved: '2026-11-18'
