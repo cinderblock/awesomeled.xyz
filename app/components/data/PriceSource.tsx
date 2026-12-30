@@ -10,6 +10,7 @@ import {
   isPriceStale,
   sourceLabel,
 } from '~/lib/price-source';
+import { formatNumber } from '~/lib/format-number';
 
 /**
  * "as of 2026-11-18 · LCSC C155753" under a price on the entry page, linking
@@ -116,7 +117,7 @@ export function PriceDetail({
         {sharedSku && <span className="price-list-sku">{sharedSku}</span>}
         <ul className={`price-list${hasExtra ? ' price-list--extra' : ''}`}>
           {rows.map((r, i) => {
-            const label = typeof r.qty === 'number' ? `${r.qty.toLocaleString('en-US')}+` : null;
+            const label = typeof r.qty === 'number' ? `${formatNumber(r.qty)}+` : null;
             return (
               <li key={i}>
                 <span className="price-list-label">{label}</span>

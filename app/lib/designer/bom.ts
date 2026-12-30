@@ -28,6 +28,7 @@ import type { ControllerUse, GroupAnalysis } from './analysis';
 import { describeLayout, type Design } from './design';
 import { SUPPLY_LOAD_FACTOR, type SystemPower } from './electrical';
 import type { PowerParts } from './power';
+import { formatNumber } from '../format-number';
 
 export type BomSection = 'parts' | 'extras';
 
@@ -78,7 +79,7 @@ export interface BomInput {
 }
 
 function n(value: number, digits = 0): string {
-  return value.toLocaleString('en-US', { maximumFractionDigits: digits });
+  return formatNumber(value, { maximumFractionDigits: digits });
 }
 
 function priced(price: PriceInfo, qty: number) {

@@ -16,6 +16,7 @@ import {
 import { priceOptions } from '~/lib/price-options';
 import { splitQuantity } from '~/lib/units';
 import { urlLabel } from '~/lib/url-label';
+import { formatNumber } from '~/lib/format-number';
 
 /** How many pills a table cell shows before folding the rest into "+n". */
 const PILL_LIMIT = 4;
@@ -42,7 +43,7 @@ function YesNo({ value }: { value: boolean }) {
 function quantityParts(field: Pick<FieldMeta, 'quantity'>, value: unknown) {
   if (typeof value === 'number' && field.quantity) {
     const q = splitQuantity(value, field.quantity);
-    return { number: q.value.toLocaleString('en-US'), unit: q.unit };
+    return { number: formatNumber(q.value), unit: q.unit };
   }
   const m = String(value).match(/^(~?[\d.,]+(?:-[\d.]+)?)\s*([A-Za-zµ]+)$/);
   return m && { number: m[1].replace('-', '–'), unit: m[2] };
@@ -208,7 +209,7 @@ function renderBody(field: FieldMeta, value: unknown, compact: boolean): React.R
 
     case 'number':
       return typeof value === 'number' ? (
-        <span className="tabular-nums">{value.toLocaleString('en-US')}</span>
+        <span className="tabular-nums">{formatNumber(value)}</span>
       ) : (
         <span>{String(value)}</span>
       );

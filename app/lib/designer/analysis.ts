@@ -53,6 +53,7 @@ import {
   powerPartIssues,
   type PowerParts,
 } from './power';
+import { formatNumber } from '../format-number';
 
 export interface GroupAnalysis {
   index: number;
@@ -122,7 +123,7 @@ export interface Analysis {
 }
 
 function n(value: number, digits = 0): string {
-  return value.toLocaleString('en-US', { maximumFractionDigits: digits });
+  return formatNumber(value, { maximumFractionDigits: digits });
 }
 
 function groupLabel(group: GroupDesign, index: number): string {

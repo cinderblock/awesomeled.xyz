@@ -15,6 +15,7 @@ import { formatQuantity, parseNumberWithUnit } from '~/lib/units';
 import { useDelayedWrite } from '~/hooks/useDelayedWrite';
 import { useNow } from '~/hooks/useNow';
 import type { TableColumn } from './table-columns';
+import { formatNumber } from '~/lib/format-number';
 
 /**
  * Loose "since" text: a year (2024), year-month (2024-06), or a full date.
@@ -38,7 +39,7 @@ export function parseSinceInput(raw: string): string | null {
 export function formatBound(column: TableColumn, n: number): string {
   if (column.quantity) return formatQuantity(n, column.quantity);
   const unit = column.filterConfig?.type === 'numeric' ? column.filterConfig.unit : undefined;
-  const text = n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const text = formatNumber(n, { maximumFractionDigits: 2 });
   return unit === '$' ? `$${text}` : unit ? `${text} ${unit}` : text;
 }
 

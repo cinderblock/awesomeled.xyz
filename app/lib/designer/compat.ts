@@ -24,6 +24,7 @@ import {
 } from './catalog';
 import type { Layout } from './design';
 import type { GroupPower } from './electrical';
+import { formatNumber } from '../format-number';
 
 export type Severity = 'error' | 'warning' | 'info';
 export type Slot =
@@ -75,7 +76,7 @@ export function worstSeverity(issues: Issue[]): Severity | null {
 }
 
 function n(value: number, digits = 0): string {
-  return value.toLocaleString('en-US', { maximumFractionDigits: digits });
+  return formatNumber(value, { maximumFractionDigits: digits });
 }
 
 function volts(value: number): string {

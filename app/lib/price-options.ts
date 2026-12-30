@@ -6,6 +6,7 @@
  */
 
 import { formatPriceSpan, formatPriceText, parsePrice, type ParsedPrice } from './currency';
+import { formatNumber } from './format-number';
 
 export const PRICE_FORM_LABELS = {
   'bare-board': 'Bare board',
@@ -80,7 +81,7 @@ export function optionDetail(option: PriceOption, shared: PriceForm | null = nul
   if (form && option.form !== shared && !says(form)) parts.push(form);
   if (option.includes) parts.push(option.includes);
   if (option.pixels != null && !says(`${option.pixels} pixels`)) {
-    parts.push(`${option.pixels.toLocaleString('en-US')} pixels`);
+    parts.push(`${formatNumber(option.pixels)} pixels`);
   }
   return parts.join(', ');
 }

@@ -26,6 +26,7 @@ import { PriceOptionRange } from '~/components/data/PriceOptions';
 import { PriceStaleMark } from '~/components/data/PriceSource';
 import { quantitySortValue } from './quantity';
 import { flattenPlatforms } from './platforms';
+import { formatNumber } from './format-number';
 
 const sortVoltage = quantitySortValue('voltage');
 const sortCurrent = quantitySortValue('current');
@@ -354,7 +355,7 @@ function formatNumericWithUnit(v: unknown, unitWidth?: string) {
     return <span>{str}</span>;
   }
 
-  const formatted = num.toLocaleString('en-US');
+  const formatted = formatNumber(num);
 
   return (
     <span className="data-table-qty">
@@ -390,7 +391,7 @@ function formatNumericValue(v: unknown) {
   if (v == null) return <span className="data-table-null">-</span>;
   const num = typeof v === 'number' ? v : parseFloat(String(v).replace(/,/g, ''));
   if (isNaN(num)) return <span className="data-table-null">-</span>;
-  return <span className="tabular-nums">{num.toLocaleString('en-US')}</span>;
+  return <span className="tabular-nums">{formatNumber(num)}</span>;
 }
 
 // Helper for formatting dates as relative time ("3 days ago", date on hover)
@@ -1051,12 +1052,12 @@ export const diffusiveMaterialColumns: Column[] = [
 function fromText(examples: unknown): string {
   const from = fromUSD({ examples });
   if (from == null) return 'Quote only';
-  return `$${from.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+  return `$${formatNumber(from, { maximumFractionDigits: 0 })}`;
 }
 
 function perPixelText(pricing: unknown): string {
   const per = perPixelUSD(pricing);
-  return per == null ? '' : `$${per.toLocaleString('en-US', { maximumSignificantDigits: 3 })}`;
+  return per == null ? '' : `$${formatNumber(per, { maximumSignificantDigits: 3 })}`;
 }
 
 export const commercialSystemColumns: Column[] = [

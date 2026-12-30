@@ -33,6 +33,8 @@
  *   t   title
  */
 
+import { formatNumber } from '../format-number';
+
 /** A pixel layout: N strings of M pixels (a matrix is just its strings) */
 export interface Layout {
   strings: number;
@@ -162,7 +164,7 @@ export function stringLengths(layout: Layout): number[] {
 export function describeLayout(layout: Layout): string {
   return layout.lengths
     ? `${layout.strings} strings (${layout.lengths.join(' + ')})`
-    : `${layout.strings} × ${layout.perString.toLocaleString('en-US')}`;
+    : `${layout.strings} × ${formatNumber(layout.perString)}`;
 }
 
 /** Parse "150" or "150.200.80" (also comma/space/plus separated) into a layout */

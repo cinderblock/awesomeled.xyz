@@ -3,12 +3,14 @@
  * and locale-dependent output would differ between build and browser.
  */
 
+import { formatNumber } from '../format-number';
+
 export function fmt(value: number, digits = 1): string {
-  return value.toLocaleString('en-US', { maximumFractionDigits: digits });
+  return formatNumber(value, { maximumFractionDigits: digits });
 }
 
 export function fmtInt(value: number): string {
-  return Math.round(value).toLocaleString('en-US');
+  return formatNumber(Math.round(value));
 }
 
 /** "950 W", "1.1 kW", "92.5 mW" */
@@ -52,7 +54,7 @@ export function fmtUsd(value: number): string {
       : value < 100
         ? { minimumFractionDigits: 2, maximumFractionDigits: 2 }
         : { maximumFractionDigits: 0 };
-  return `$${value.toLocaleString('en-US', digits)}`;
+  return `$${formatNumber(value, digits)}`;
 }
 
 /**

@@ -37,9 +37,10 @@ import {
   type Rail,
   type WireRow,
 } from './electrical';
+import { formatNumber } from '../format-number';
 
 function n(value: number, digits = 0): string {
-  return value.toLocaleString('en-US', { maximumFractionDigits: digits });
+  return formatNumber(value, { maximumFractionDigits: digits });
 }
 
 function byName(a: { name: string }, b: { name: string }): number {

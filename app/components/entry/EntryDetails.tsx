@@ -35,6 +35,7 @@ import { escapeFilterValue, fieldNames, type InlineNameLinks } from '~/lib/relat
 import { TIER_LABELS, tierRank, type Tier } from '~/lib/tiers';
 import type { Measurement, Unconfirmed } from '~/lib/types';
 import { asLinkRecord } from '~/lib/url-label';
+import { formatNumber } from '~/lib/format-number';
 
 /** Filterable field keys, each with the display labels its table column shows its values under. */
 export type FilterableFields = Map<string, Record<string, string> | undefined>;
@@ -432,7 +433,7 @@ function formatValue(
 
   const field = ctx.fields[path];
   if (field?.quantity) return <Quantity field={field} value={value} />;
-  if (typeof value === 'number' && field?.kind === 'number') return value.toLocaleString('en-US');
+  if (typeof value === 'number' && field?.kind === 'number') return formatNumber(value);
   return shown;
 }
 

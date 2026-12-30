@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { apa102RefreshRate, refreshRate } from '~/lib/protocols/signals';
 import { WS2813B_V6 } from '~/lib/protocols/reference';
+import { formatNumber } from '~/lib/format-number';
 
 const CLOCK_OPTIONS_MHZ = [2, 4, 8, 16, 24] as const;
 const PIXEL_PRESETS = [150, 500, 1000, 2000] as const;
@@ -74,7 +75,7 @@ export function SpeedCompare() {
       <div className="proto-speed-controls">
         <div className="proto-speed-field">
           <label htmlFor={sliderId} className="proto-speed-label">
-            String length: <strong>{pixels.toLocaleString('en-US')} RGB pixels</strong>
+            String length: <strong>{formatNumber(pixels)} RGB pixels</strong>
           </label>
           <div className="proto-speed-slider-row">
             <input
@@ -149,7 +150,7 @@ export function SpeedCompare() {
       </div>
 
       <p className="proto-status" aria-live="polite">
-        {pixels.toLocaleString('en-US')} RGB pixels on one output: {clockMhz} MHz clocked hits{' '}
+        {formatNumber(pixels)} RGB pixels on one output: {clockMhz} MHz clocked hits{' '}
         {formatFps(spi.fps)} ({formatMs(spi.frameNs)}) &mdash;{' '}
         {speedup >= 1 ? `${speedup.toFixed(1)}× faster` : `${(1 / speedup).toFixed(1)}× slower`}{' '}
         than 800 kHz single wire ({formatFps(ws.fps)}).

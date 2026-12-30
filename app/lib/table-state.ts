@@ -28,6 +28,7 @@
  */
 
 import { parseNumberWithUnit } from './units';
+import { formatNumber } from './format-number';
 
 export type SortDirection = 'asc' | 'desc';
 
@@ -341,7 +342,7 @@ export interface DescribeOptions {
 
 /** Human-readable description of a filter value, for chips. */
 export function getFilterDescription(value: FilterValue, opts: DescribeOptions = {}): string {
-  const num = (n: number) => (opts.formatNumber ? opts.formatNumber(n) : n.toLocaleString('en-US'));
+  const num = (n: number) => (opts.formatNumber ? opts.formatNumber(n) : formatNumber(n));
   if (isPresenceFilter(value)) return value.present ? 'has a value' : 'no value';
   if (isDateFilter(value)) return `since ${value.since}`;
   if (isSelectFilter(value)) {

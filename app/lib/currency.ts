@@ -8,6 +8,8 @@
  * refreshed occasionally rather than fetched live (the site is fully static).
  */
 
+import { formatNumber } from './format-number';
+
 // ECB reference rates → USD (via https://api.frankfurter.dev/v1/latest?base=USD).
 // Refresh occasionally; update RATES_AS_OF with them.
 export const RATES_AS_OF = '2026-11-18';
@@ -94,7 +96,7 @@ export function usdEquivalent(p: ParsedPrice): string | null {
   const low = toUSD(p);
   if (p.currency === 'USD' || !low) return null;
   const dollars = (amount: number) =>
-    `$${amount.toLocaleString('en-US', {
+    `$${formatNumber(amount, {
       minimumFractionDigits: amount < 10 ? 2 : 0,
       maximumFractionDigits: amount < 10 ? 2 : 0,
     })}`;
@@ -125,8 +127,8 @@ export function formatPriceText(p: ParsedPrice, forceCents = false): string {
   const symbol = CODE_TO_SYMBOL[p.currency];
   // Sub-dollar parts (pixel ICs at volume) need four places: $0.0213, not $0.02
   const fmt = (x: number) =>
-    x.toLocaleString(
-      'en-US',
+    formatNumber(
+      x,
       x < 1 && x > 0
         ? { minimumFractionDigits: 2, maximumFractionDigits: 4 }
         : forceCents
