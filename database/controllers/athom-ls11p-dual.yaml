@@ -1,0 +1,155 @@
+name: Athom LS11P-Dual
+status: active
+creator:
+  name: Athom Technology
+  url: https://www.athom.tech
+  page: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+notes: 'An ESP32 controller with wired Ethernet for both kinds of strip: 2 addressable outputs, and
+  5 dimmed outputs for plain RGB or RGB plus warm and cold white. It arrives with WLED installed, and
+  has a level shifter, a replaceable fuse, and a microphone. The case is labeled IoTorero.'
+inputs:
+  physical:
+    Ethernet: true
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C
+    Microphone: true
+    buttons: 1
+    GPIO: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 2
+  connector:
+    ref: pcb-screw-terminal-block
+  driver:
+    buffered: true
+  clocked: selectable
+  pixels:
+    max_per_output: 800
+  protocols:
+    - WS2812B
+    - WS2811
+    - WS2813
+    - WS2815
+    - WS2805
+    - SK6812
+    - TM1814
+    - APA102
+    - WS2801
+    - LPD8806
+    - GS8208
+  auxiliary:
+    PWM: 5
+power:
+  connector: Screw terminal or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+case:
+  color: White
+  dimensions: 103x65x22mm
+core:
+  IC: ESP32-WROOM-32E
+  family: ESP32
+  flash: 8388608
+features:
+  - Replaceable fuse
+images:
+  - file: athom-ls11p-dual.webp
+    source: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    credit: Athom Technology
+price: 23.8
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Athom Technology
+  url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+  notes: The store's sale price; it shows $34 as the regular price
+related:
+  - type: variant
+    ref: controllers/athom-ls11p
+    notes: 4 addressable outputs, and wired DMX512 on one version
+  - type: related
+    ref: controllers/athom-ls8p-dual
+    notes: Both kinds of strip without Ethernet
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: In stock in the maker's store on 2026-12-30
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: WLED receives E1.31 (sACN) and Art-Net
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: WLED also takes TPM2.net over UDP
+  inputs.physical:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes:
+      "'Microchip LAN8720A 10/100 Mbps Ethernet'; 'Built-in I2S PDM digital microphone'; 'USB-to-UART
+      flashing and debugging interface'; 'GPIO32 is reserved for compatible external sensors or switches.'
+      The product pictures show the USB-C port"
+  outputs.count:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Two addressable LED data outputs'"
+  outputs.connector:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Screw terminal connections'"
+  outputs.driver.buffered:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Built-in logic-level shifter'"
+  outputs.clocked:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: The supported strips include the clocked APA102 and WS2801
+  outputs.pixels.max_per_output:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Up to 800 addressable LEDs per channel'"
+  outputs.protocols:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Compatible strip types include'"
+  outputs.auxiliary:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Five PWM outputs for analog LED strips'"
+  power.connector:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  power.voltage:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'DC 5–24 V input'"
+  case:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  core:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'ESP32-WROOM-32E with 8 MB flash'"
+  features:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Replaceable fuse'"
+technical_notes:
+  - The first addressable output is on GPIO33 and the second on GPIO13.
+  - The page gives no current rating for the whole unit.
+wled_compatible: true

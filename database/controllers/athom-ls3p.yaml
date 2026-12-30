@@ -1,0 +1,128 @@
+name: Athom LS3P
+status: active
+creator:
+  name: Athom Technology
+  url: https://www.athom.tech
+  page: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+notes:
+  A slim in-line WLED controller for one 5 V strip, sold as the "WLED Slim Addressable LED strip
+  controller". It runs from a USB-C charger or a power bank and boosts the data signal to 5 V. It has
+  no microphone; the LS3PS does.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 1
+  connector: 3-wire plug on a short lead
+  driver:
+    buffered: true
+  clocked: false
+  protocols:
+    - WS2812B
+    - WS2811
+    - SK6812
+    - WS2813
+power:
+  connector: USB-C
+  voltage:
+    min: 5
+    max: 5
+  current:
+    max: 3
+case:
+  color: White
+core:
+  IC: ESP32-C3
+  family: ESP32
+  flash: 4194304
+images:
+  - file: athom-ls3p.webp
+    source: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    credit: Athom Technology
+price: 11.85
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Athom Technology
+  url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+  notes: The store's sale price for the controller alone; it shows $15 as the regular price. With an
+    ESP-NOW remote $26.94
+related:
+  - type: variant
+    ref: controllers/athom-ls3ps
+    notes: The same shape with an ESP32 and a microphone
+  - type: related
+    ref: controllers/athom-ls2812-c3
+    notes: In-line, for strips from 5 V to 24 V
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: In stock in the maker's store on 2026-12-30
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: WLED receives E1.31 (sACN) and Art-Net
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: WLED also takes TPM2.net over UDP
+  inputs.physical:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Please note that this controller does not have a microphone'; 'Button(GPIO9)'"
+  outputs.count:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Data (GPIO10)'"
+  outputs.connector:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  outputs.driver.buffered:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Built-in 5V logic-level converter'"
+  outputs.clocked:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'This controller supports only 5V three-wire addressable LED strips.'"
+  outputs.protocols:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Compatible LED types may include'"
+  power.connector:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'USB-C 5V power input'"
+  power.voltage:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Supported Strip Voltage | 5V only'"
+  power.current.max:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'Product picture: Max 3A'
+  case.color:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  core:
+    url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'ESP32-C3(4MB Flash)'"
+technical_notes:
+  - The page says not to count on the USB-C port for data. One of its pictures lists a USB-to-serial chip.
+wled_compatible: true

@@ -1,0 +1,156 @@
+name: Athom LS8P433
+status: active
+creator:
+  name: Athom Technology
+  url: https://www.athom.tech
+  page: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+notes:
+  A 2-output ESP32 WLED controller that also listens to 433 MHz radio, so an ordinary RF remote,
+  wall switch, or motion sensor can turn the lights on. It has a microphone, a fuse, a relay, and a
+  level shifter. The case is labeled IoTorero.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    IR: true
+    RF remote: 433 MHz
+    Microphone: true
+    buttons: 1
+    GPIO: 2
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 2
+  connector:
+    ref: pcb-screw-terminal-block
+  driver:
+    buffered: true
+  clocked: selectable
+  protocols:
+    - WS2812B
+    - WS2811
+    - WS2813
+    - WS2815
+    - SK6812
+    - TM1814
+    - APA102
+    - WS2801
+    - LPD8806
+    - GS8208
+power:
+  connector: Screw terminal or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 16
+case:
+  color: White
+core:
+  IC: ESP32-WROOM-32E
+  family: ESP32
+features:
+  - 433 MHz radio receiver for remotes, switches, and motion sensors
+  - Relay rated 16 A cuts strip power
+  - Built-in 16 A fuse
+images:
+  - file: athom-ls8p433.webp
+    source: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    credit: Athom Technology
+price: 17.23
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Athom Technology
+  url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+  notes:
+    The store's sale price for the controller alone; it shows $35.90 as the regular price. Bundles
+    add an IR remote, an RF switch, or an RF motion sensor
+related:
+  - type: related
+    ref: controllers/athom-ls8p
+    notes: The same maker's 4-output controller without the radio receiver
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: In stock in the maker's store on 2026-12-30
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: WLED receives E1.31 (sACN) and Art-Net
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: WLED also takes TPM2.net over UDP
+  inputs.physical:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'I2S PDM Digital Microphone Built in'; 'IR Remote Control (optional)'; 'Button(GPIO0)';
+      'There are two gpios can be used for professional users.'"
+  outputs.count:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'2 Channels (Use CLK as second Channel)'"
+  outputs.connector:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  outputs.driver.buffered:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'Product picture: Level Shift built-in'
+  outputs.clocked:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: The terminals DAT and CLK drive one clocked strip, or two without a clock
+  outputs.protocols:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Strip types support: WS2812B WS2811 WS2813 WS2815 SK6812 TM1814 APA102 WS2801 LDP8806
+      GS8208'. LDP8806 is a typing error for LPD8806"
+  power.connector:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  power.voltage:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Input: 5V-24V'"
+  power.current.max:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'MaxLoad: 16 A'"
+  case.color:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  core:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'ESP32 -WROOM-32E Chipset'"
+  features:
+    - url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+      retrieved: '2026-12-30'
+      notes: "'RF433 Built in'; '16A Relay Switch'; 'Fuse Built in'"
+    - url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+      retrieved: '2026-12-30'
+      notes: 'Product picture: 16A Fuse built-in'
+  notes:
+    url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes:
+      "'users can control the strip lights with an RF433 remote controller or trigger them using
+      an RF433 PIR sensor'"
+technical_notes:
+  - The sensor terminals give 5 V. The installed firmware has no settings for a sensor there, so using
+    one means building your own.
+wled_compatible: true

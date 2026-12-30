@@ -1,0 +1,114 @@
+name: Athom LS3PS
+status: active
+creator:
+  name: Athom Technology
+  url: https://www.athom.tech
+  page: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+notes:
+  A slim in-line WLED controller with a microphone for one 5 V strip. It runs from a USB-C charger
+  or a power bank, up to 3 A, and boosts the data signal to 5 V.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C
+    Microphone: true
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 1
+  connector: 3-wire plug on a short lead
+  driver:
+    buffered: true
+  clocked: false
+power:
+  connector: USB-C
+  voltage:
+    min: 5
+    max: 5
+  current:
+    max: 3
+case:
+  color: White
+core:
+  family: ESP32
+  flash: 4194304
+images:
+  - file: athom-ls3ps.webp
+    source: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    credit: Athom Technology
+price: 13.3
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Athom Technology
+  url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+  notes: The store's sale price; it shows $19 as the regular price
+related:
+  - type: variant
+    ref: controllers/athom-ls3p
+    notes: The same shape without the microphone
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: In stock in the maker's store on 2026-12-30
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: WLED receives E1.31 (sACN) and Art-Net
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: WLED also takes TPM2.net over UDP
+  inputs.physical:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Built-in high-sensitivity I2S PDM digital microphone'; 'Built-in USB-to-UART chip for
+      direct firmware flashing and updates'; 'Button Pin: GPIO0'"
+  outputs.count:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Data Pin: GPIO18'"
+  outputs.connector:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  outputs.driver.buffered:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Built-in level shifter for reliable LED data output'"
+  outputs.clocked:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Supported LED Strip: 5V, 3-wire addressable LED strip only'"
+  power.connector:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  power.voltage:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage: 5V DC'"
+  power.current.max:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Maximum Output Current: 3A'"
+  case.color:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  core:
+    url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Main Chip: ESP32 (4MB Flash)'"
+wled_compatible: true
