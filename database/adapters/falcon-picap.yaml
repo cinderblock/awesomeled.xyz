@@ -33,13 +33,6 @@ price_source:
   url: https://web.archive.org/web/20210415104512/https://www.pixelcontroller.com/store/index.php?id_product=47&controller=product
   vendor: PixelController
 related:
-  - type: replacement
-    source:
-      url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
-      retrieved: '2026-11-18'
-      notes: "PixelController's current PiCap, 4 outputs, In Stock at USD $52.00"
-    name: Falcon PiCap V2
-    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
   - type: host
     ref: microboards/raspberry-pi-1-model-b
     notes: Raspberry Pi HAT; supports Pi B+, Pi 2, Pi 3 and Pi Zero (not the original Pi B)
