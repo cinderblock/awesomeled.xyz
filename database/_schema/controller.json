@@ -81,7 +81,7 @@
         },
         "requires_host": {
           "type": ["string", "null"],
-          "description": "If controller requires additional hardware (e.g., Raspberry Pi)"
+          "description": "Board or computer it needs that does not come with it (a Raspberry Pi, a PocketBeagle)"
         }
       }
     },

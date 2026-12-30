@@ -16,7 +16,6 @@ inputs:
     - Art-Net
     - DDP
   standalone: true # plays from SD card
-  requires_host: BeagleBone Black
 outputs:
   count: 32 # 16 local + 16 remote via 4 RJ45 jacks
   connector:
@@ -57,7 +56,7 @@ related:
   - type: related
     ref: controllers/wb48
     notes: Wally's current controller (WB1616 mounts are still sold); no maker statement that it replaces the WB1616
-  - type: host
+  - type: uses
     ref: microboards/beaglebone-black
     notes: FPP cape for the BeagleBone Black (a BBB Rev C is included in the kit)
     source:
@@ -99,10 +98,6 @@ sources:
     url: https://cdn.shopify.com/s/files/1/0354/4763/6013/files/WB1616-Manual.docx?v=1674769990
     retrieved: '2026-11-18'
     notes: "WB1616 Controller Manual (maker file on Wally's Shopify CDN), Features. Archived product page: 'The WB1616 is a BBB cape controller based off of the FPP software.'"
-  inputs.requires_host:
-    url: https://cdn.shopify.com/s/files/1/0354/4763/6013/files/WB1616-eeprom.bin?v=1699928501
-    retrieved: '2026-11-18'
-    notes: FPP cape EEPROM image published by the maker (cape-info.json, designer "Wally's Lights LLC").
   power.voltage.max:
     url: https://cdn.shopify.com/s/files/1/0354/4763/6013/files/WB1616-Manual.docx?v=1674769990
     retrieved: '2026-11-18'

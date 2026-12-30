@@ -919,7 +919,7 @@
     },
     "related": {
       "type": ["array", "null"],
-      "description": "Curated links to other products. Family: `replacement` (successor of a discontinued product), `predecessor`, `variant`, `accessory`, `related`. Compatibility: `uses` (built around / contains it: a buffer IC, a pixel IC, a module), `host` (plugs into or runs on it: a shield's dev board, a cape's BeagleBone), `compatible` (protocol-, pin- or mating-compatible). Declare each relationship on one side only; detail pages derive the reverse direction automatically (app/lib/relations.ts). Put the source (datasheet/vendor page) in `notes` when the link isn't obvious from the two entries.",
+      "description": "Curated links to other products. Family: `replacement` (successor of a discontinued product), `predecessor`, `variant`, `accessory`, `related`. Compatibility: `uses` (built around / contains it: a buffer IC, a pixel IC, a module), `host` (plugs into or runs on it, and the buyer supplies it: a shield's dev board, a cape's BeagleBone; a board that comes with the product is `uses`), `compatible` (protocol-, pin- or mating-compatible). Declare each relationship on one side only; detail pages derive the reverse direction automatically (app/lib/relations.ts). Put the source (datasheet/vendor page) in `notes` when the link isn't obvious from the two entries.",
       "items": {
         "type": "object",
         "additionalProperties": false,

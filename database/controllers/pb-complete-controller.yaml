@@ -13,7 +13,6 @@ inputs:
     - Art-Net
     - DDP
   standalone: true
-  requires_host: PocketBeagle
 outputs:
   count: 16
   connector:
@@ -48,12 +47,13 @@ price_source:
   url: https://kurtcontrollers.com/?product=pb-complete-controller
   vendor: Kurt Controllers
 related:
-  - type: host
+  - type: uses
     ref: microboards/pocketbeagle
     notes: Runs on a PocketBeagle (included)
     source:
       url: https://kurtcontrollers.com/?product=pb-complete-controller
       retrieved: '2026-11-18'
+      notes: "'The controller comes with pluggable screw terminals, fuses, PocketBeagle SBC, and SanDisk Ultra 32GB micro SD card'"
   - type: compatible
     ref: controllers/pb16
     notes: Configured in xLights/FPP as a ScottNation PB16 (No Expansion)
@@ -78,10 +78,6 @@ sources:
     url: https://kurtcontrollers.com/?product=pb-complete-controller
     retrieved: '2026-11-18'
     notes: "Also: 'Visit our GitHub to download FPP backups and xLights show folder' (https://github.com/kurtlamm/PB-Complete-Controller)."
-  inputs.requires_host:
-    url: https://kurtcontrollers.com/?product=pb-complete-controller
-    retrieved: '2026-11-18'
-    notes: The PocketBeagle is included with the controller ('The controller comes with pluggable screw terminals, fuses, PocketBeagle SBC, and SanDisk Ultra 32GB micro SD card'), so this is the board it runs on rather than an extra purchase
   status:
     - url: https://kurtcontrollers.com/?product=pb-complete-controller
       retrieved: '2026-11-18'

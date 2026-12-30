@@ -276,6 +276,10 @@ related:
       retrieved: '2026-11-18'
 ```
 
+A board the buyer has to supply is a `host` (and a controller names it in
+`inputs.requires_host`); a board that comes with the product is a `uses`. The
+designer adds a `host` to the parts list as something else to buy.
+
 `outputs.connector.ref` names a connector entry by its id.
 
 ### Pixel protocols

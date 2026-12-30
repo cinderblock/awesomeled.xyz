@@ -55,9 +55,9 @@ price_source:
   vendor: EspartStick (Microcyb)
   url: https://web.archive.org/web/20250621071152/https://espartstick.ecwid.com/WLED-5v-12V-SD-Card-WiFi-EspArtStick-pixel-controller-p170368862
 related:
-  - type: host
+  - type: uses
     ref: microboards/wemos-d1-mini
-    notes: Built as a shield for the Wemos D1 Mini
+    notes: Built as a shield for the Wemos D1 Mini, and sold with one fitted
     source:
       url: https://web.archive.org/web/20231130033100/https://espartstick.ecwid.com/WLED-5v-12V-SD-Card-WiFi-EspArtStick-pixel-controller-p170368862
       retrieved: '2026-11-18'

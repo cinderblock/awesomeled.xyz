@@ -15,7 +15,6 @@ inputs:
     - Art-Net
     - DDP
   standalone: true # FPP 5.5 preloaded on the included 16 GB microSD
-  requires_host: BeagleBone Black
 outputs:
   count: 12
   connector:
@@ -52,7 +51,7 @@ price_source:
   url: https://wallyslights.com/products/wallys-lights-wb48-controller
   vendor: Wally's Lights
 related:
-  - type: host
+  - type: uses
     ref: microboards/beaglebone-black
     notes: FPP cape for the BeagleBone Black (a BBB Rev C is included in the kit)
     source:
@@ -83,10 +82,6 @@ sources:
     url: https://web.archive.org/web/20251006173741/https://wallyslights.com/products/wallys-lights-wb48-controller
     retrieved: '2026-11-18'
     notes: Wayback snapshot 2025-10-06 of the product page (live page returned HTTP 429 on 2026-11-18)
-  inputs.requires_host:
-    url: https://cdn.shopify.com/s/files/1/0354/4763/6013/files/WB48-eeprom.bin
-    retrieved: '2026-11-18'
-    notes: FPP cape EEPROM image published by the maker (cape-info.json). The kit includes '1 - BeagleBone Black Rev C' (archived product page). Value follows the database convention for BBB capes.
   outputs.driver:
     url: https://wallyslights.com/products/wallys-lights-wb48-controller
     retrieved: '2026-12-11'
