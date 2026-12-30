@@ -1,0 +1,120 @@
+name: Baldrick Scene
+status: active
+creator:
+  name: ILIGHTTHAT
+  url: https://www.ilightthat.com
+  page: https://www.baldrickboard.com/en/boards/baldrickscene
+notes:
+  'For Halloween props, interactive shows, and escape rooms: 2 pixel ports, 4 relays, and 4 inputs
+  for buttons and sensors on one board. An input can start an effect or switch a relay with no computer
+  running.'
+inputs:
+  physical:
+    Ethernet: 2
+    Wi-Fi: true
+    triggers: 4
+  protocols:
+    - DDP
+    - Art-Net
+    - sACN
+  standalone: true
+outputs:
+  count: 2
+  connector:
+    ref: mtsb-combicon
+    pins: 3
+  fuse: 7.5 A fuse per port
+  pixels:
+    max_per_output: 750
+  auxiliary:
+    relay: 4
+power:
+  voltage:
+    min: 5
+    max: 48
+case:
+  dimensions: 117 × 74 mm
+  mounting: Baldrick Medium footprint, fits the Baldrick8 bases
+features:
+  - 4 relays, each up to 8 A and 300 V, with NO and NC contacts
+  - Separate 5-24 V input for button lamps
+  - CunningFX built-in effects
+  - SD card slot, not used yet by the firmware
+images:
+  - file: baldrick-scene.webp
+    source: https://www.baldrickstore.com/relay-controllers/baldrickscene/
+    credit: ILIGHTTHAT
+price: 129
+price_source:
+  vendor: Baldrick Store
+  url: https://www.baldrickstore.com/relay-controllers/baldrickscene/
+  retrieved: '2026-12-30'
+  notes: Official US store
+related:
+  - type: related
+    ref: controllers/baldrick-input8
+    notes: The board with 8 inputs and no relays
+  - type: related
+    ref: controllers/baldrick-8
+    notes: The same maker's 8-port pixel controller
+software:
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://www.baldrickstore.com/relay-controllers/baldrickscene/
+    retrieved: '2026-12-30'
+    notes: On sale at the official US store, $129
+  inputs.protocols:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene
+    retrieved: '2026-12-30'
+    notes: "'DDP, Art-Net, E1.31, sACN'"
+  case.dimensions:
+    url: https://www.baldrickstore.com/relay-controllers/baldrickscene/
+    retrieved: '2026-12-30'
+    notes: "'Board size: 4.6 × 2.9 in (117 × 74 mm), Baldrick Medium'"
+  software.works_with:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene
+    retrieved: '2026-12-30'
+    notes: "'Full xLights support'"
+  inputs.physical:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene
+    retrieved: '2026-12-30'
+    notes: "'2 x 100Mb ports with onboard switch for daisy-chaining'; Wi-Fi 'Onboard with external antenna connector'; '4 Turniput ports'"
+  inputs.standalone:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene
+    retrieved: '2026-12-30'
+    notes:
+      "'With the Baldrick firmware at its core you get CunningFX, The Turnip Network and the built-in
+      Busk Board.'"
+  outputs.count:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene
+    retrieved: '2026-12-30'
+    notes: "'2 smart ports'"
+  outputs.connector:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene/manual
+    retrieved: '2026-12-30'
+    notes: "'3 port Phoenix connectors, ordered G (Ground) D (Data) + (Positive / Voltage)'"
+  outputs.fuse:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene/manual
+    retrieved: '2026-12-30'
+    notes: "'One for each pixel port, prefilled with 7.5A fuses'"
+  outputs.pixels.max_per_output:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene
+    retrieved: '2026-12-30'
+    notes: "'2250 (750 RGB pixels at 40fps)'"
+  outputs.auxiliary:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene
+    retrieved: '2026-12-30'
+    notes: "'4 x up to 8A and 300V (AC/DC), NO / IN / NC contacts'"
+  power.voltage:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene
+    retrieved: '2026-12-30'
+    notes: "'5–48V DC pixel input, plus 5–24V DC for button lamps'"
+  features:
+    url: https://www.baldrickboard.com/en/boards/baldrickscene
+    retrieved: '2026-12-30'
+    notes: "'SD card slot (fseq playback planned for the next firmware)'"
+technical_notes:
+  - The board has to reach the internet once over Ethernet, the first time it is switched on, to download
+    its firmware.

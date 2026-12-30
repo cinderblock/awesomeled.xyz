@@ -1,0 +1,97 @@
+name: Baldrick DMX Pro
+status: active
+creator:
+  name: ILIGHTTHAT
+  url: https://www.ilightthat.com
+  page: https://www.baldrickboard.com/en/boards/baldrickdmxpro
+notes: Turns network data into one DMX universe, on an RJ45, a 3-pin XLR, and a 5-pin XLR connector.
+  Compared with the Baldrick DMX it adds Wi-Fi, an input for a button or sensor, RDM, and a second Ethernet
+  port. It has no pixel output.
+inputs:
+  physical:
+    Ethernet: 2
+    Wi-Fi: true
+    triggers: 1
+    buttons: 1
+  protocols:
+    - DDP
+    - Art-Net
+    - sACN
+  standalone: true
+outputs:
+  auxiliary:
+    DMX512: 1
+power:
+  connector: DC barrel jack or 2-pin connector
+  voltage:
+    min: 5
+    max: 48
+case:
+  dimensions: 117 × 74 mm
+  mounting: Baldrick Medium footprint, fits the Baldrick8 bases
+features:
+  - RDM capable
+  - DMX termination switch
+  - DMX presets that an input or a restart can start
+images:
+  - file: baldrick-dmx-pro.webp
+    source: https://www.baldrickstore.com/dmx-controllers/baldrickdmxpro/
+    credit: ILIGHTTHAT
+price: 129
+price_source:
+  vendor: Baldrick Store
+  url: https://www.baldrickstore.com/dmx-controllers/baldrickdmxpro/
+  retrieved: '2026-12-30'
+  notes: Official US store
+related:
+  - type: predecessor
+    ref: controllers/baldrick-dmx
+    notes: The first version, without Wi-Fi, an input, or RDM
+software:
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://www.baldrickstore.com/dmx-controllers/baldrickdmxpro/
+    retrieved: '2026-12-30'
+    notes: On sale at the official US store, $129
+  inputs.protocols:
+    url: https://www.baldrickboard.com/en/boards/baldrickdmxpro
+    retrieved: '2026-12-30'
+    notes: "'DDP, Art-Net, E1.31, sACN'"
+  case.dimensions:
+    url: https://www.baldrickstore.com/dmx-controllers/baldrickdmxpro/
+    retrieved: '2026-12-30'
+    notes: "'Board size: 4.6 × 2.9 in (117 × 74 mm), Baldrick Medium'"
+  software.works_with:
+    url: https://www.baldrickboard.com/en/boards/baldrickdmxpro
+    retrieved: '2026-12-30'
+    notes: "'Full xLights support'"
+  inputs.physical:
+    url: https://www.baldrickboard.com/en/boards/baldrickdmxpro
+    retrieved: '2026-12-30'
+    notes: "'2 x 100Mb ports with onboard switch for daisy-chaining'; Wi-Fi 'Onboard with external antenna connector'; '1 Turniput port and onboard test button'"
+  inputs.standalone:
+    url: https://www.baldrickboard.com/en/boards/baldrickdmxpro/manual
+    retrieved: '2026-12-30'
+    notes: "Launch Preset at Boot: 'This allows you to select a preset to be loaded by default when
+      the board is loaded'"
+  outputs.auxiliary:
+    url: https://www.baldrickboard.com/en/boards/baldrickdmxpro
+    retrieved: '2026-12-30'
+    notes: "'Single universe on RJ45, 3-pin & 5-pin XLR'"
+  power.connector:
+    url: https://www.baldrickboard.com/en/boards/baldrickdmxpro
+    retrieved: '2026-12-30'
+    notes: "'5–48V DC barrel jack or 2-pin connector'"
+  power.voltage:
+    url: https://www.baldrickboard.com/en/boards/baldrickdmxpro
+    retrieved: '2026-12-30'
+    notes: "'5–48V DC barrel jack or 2-pin connector'"
+  features:
+    url: https://www.baldrickboard.com/en/boards/baldrickdmxpro
+    retrieved: '2026-12-30'
+    notes: RDM 'Capable'; DMX termination 'Onboard on/off switch'
+technical_notes:
+  - The board has to reach the internet once over Ethernet, the first time it is switched on, to download
+    its firmware.
