@@ -16,6 +16,11 @@ datasheet:
   version: Rev P
   language: en
   date: 2024-03
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/am26c31-f164827c.pdf
+    sha256: f164827cfe36d322cad02f8e1c3fcbca489013e02ba31f08d049294cd53546f7
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/am26c31.pdf
 electrical:
   supply_voltage: 4.5-5.5V
   output_current: 20mA

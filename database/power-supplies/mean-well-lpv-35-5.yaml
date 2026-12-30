@@ -17,6 +17,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/LPV-35/LPV-35-SPEC.PDF
   language: en
   date: '2026-09-07'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-lpv-35-5-d0c8966e.pdf
+    sha256: d0c8966e084369f463a6ac3181365a9dd552738c65a43f84083edc7854f93f0f
+    retrieved: '2026-12-30'
+    source: https://www.meanwell.com/upload/pdf/LPV-35/LPV-35-SPEC.PDF
 efficiency: 77
 efficiency_notes: Typical, at 230 V AC input and rated load
 environment:

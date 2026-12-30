@@ -7,6 +7,11 @@ aliases:
 datasheet:
   url: https://www.jst-mfg.com/product/pdf/eng/eRCY.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/rcy-9ee014a5.pdf
+    sha256: 9ee014a5b94e3dd6e75270daadda25311a8099fa51558a2a5d8a1287aea6fd5c
+    retrieved: '2026-12-30'
+    source: https://www.jst-mfg.com/product/pdf/eng/eRCY.pdf
   sources:
     - url: https://datasheet.lcsc.com/datasheet/pdf/63389444ed12dc20d5595b0969f9d759.pdf?productCode=C595371
       host: distributor

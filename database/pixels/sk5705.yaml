@@ -24,6 +24,11 @@ datasheet:
     - zh-CN
     - en
   date: '2025-09-11'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk5705-b4ad83ee.pdf
+    sha256: b4ad83ee01f4981d7a2df0d8467b09f3a837b97efcbdc650b007f0adff9f0968
+    retrieved: '2026-12-30'
+    source: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
   discrepancies:
     - The cover page says Rev A/1, and the header of every page says A/2
     - The overview gives a 160° viewing angle, and the radiation chart is labeled 120°

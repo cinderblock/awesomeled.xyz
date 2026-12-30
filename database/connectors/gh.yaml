@@ -8,6 +8,11 @@ aliases:
 datasheet:
   url: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/gh-b1dcb317.pdf
+    sha256: b1dcb317b6b9a4fbbedd2dbf42c64c95306a252d23de8933b85fcf161240b722
+    retrieved: '2026-12-30'
+    source: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
   sources:
     - url: https://datasheet.lcsc.com/datasheet/pdf/6c69dfd9744c15167b2bdb9469440f45.pdf?productCode=C160417
       host: distributor

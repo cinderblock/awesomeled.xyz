@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
   language: en
   date: '2026-02-04'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-hlg-480h-48a-790048cb.pdf
+    sha256: 790048cbd6b35066dc5c7a7c29ad87a52f302e0e08e92034691087dfc552171e
+    retrieved: '2026-12-30'
+    source: https://www.meanwell.com/upload/pdf/HLG-480H/HLG-480H-SPEC.PDF
 efficiency: 94.5
 efficiency_notes: Typical, at 230 V AC input and rated current; 95% at 277 V AC
 environment:

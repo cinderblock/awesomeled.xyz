@@ -6,6 +6,11 @@ aliases:
 datasheet:
   url: https://www.jst-mfg.com/product/pdf/eng/eZH.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/zh-ea6ee36d.pdf
+    sha256: ea6ee36db6758fc569e4ae416e89c9db92896482ac3c3a6fb713d66cb513b2c5
+    retrieved: '2026-12-30'
+    source: https://www.jst-mfg.com/product/pdf/eng/eZH.pdf
   sources:
     - url: https://datasheet.lcsc.com/datasheet/pdf/ea5d0349a6c3a16363d489da6a84290b.pdf?productCode=C160376
       host: distributor

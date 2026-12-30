@@ -15,6 +15,11 @@ datasheet:
   version: Rev N
   language: en
   date: 2026-06
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/am26ls31-27f604cb.pdf
+    sha256: 27f604cb8cde4757a1c3a740181b5c161baf0b0ee1d60231a83b8825022e5deb
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/am26ls31.pdf
 electrical:
   supply_voltage: 4.75-5.25V
   supply_voltage_notes: 4.5 V to 5.5 V for the AM26LS31I

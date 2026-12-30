@@ -18,6 +18,11 @@ datasheet:
   version: Rev Q
   language: en
   date: 2024-08
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/sn74ahct541-2b3e888f.pdf
+    sha256: 2b3e888f332f21fb1d22b87615701e8164b8193789dd42862a25452cc7c86d08
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/sn74ahct541.pdf
 electrical:
   supply_voltage: 4.5-5.5V
   output_current: 8mA

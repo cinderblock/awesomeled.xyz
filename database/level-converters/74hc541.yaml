@@ -16,6 +16,11 @@ datasheet:
   version: Rev E
   language: en
   date: 2022-05
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/74hc541-aa3d917b.pdf
+    sha256: aa3d917b3426b9c1cc38108a7609b939560def54b5efc578ed1fadb6098b7229
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/sn74hc541.pdf
 electrical:
   supply_voltage: 2-6V
   output_current: 6mA

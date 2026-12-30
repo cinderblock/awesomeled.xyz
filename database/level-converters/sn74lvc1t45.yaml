@@ -13,6 +13,11 @@ datasheet:
   version: Rev N
   language: en
   date: 2024-06
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/sn74lvc1t45-e6fbd840.pdf
+    sha256: e6fbd8400161399554fe905326e73236e74bb3af0b546ea1942deed14310536e
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf
 electrical:
   supply_voltage: 1.65-5.5V
   supply_voltage_notes: Each port (VCCA, VCCB) on its own supply
