@@ -48,8 +48,9 @@ electrical:
   output_voltage_notes: Recommended maximum; 30V absolute maximum
   supply_voltage: 5V
   gpio:
-    min: 3V
+    min: 3.5V
     max: 5V
+    notes: 0.7 × VDD, at a 5V supply
   max_current: 32mA
   max_current_notes: With the SET pin tied to VDD; 18mA with it floating
   quiescent_current: 1mA
@@ -79,3 +80,7 @@ sources:
     url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
     retrieved: '2026-12-25'
     notes: "VER1.1 pin table: SET '悬空时 RGB 输出端口为 18mA，接 VDD 为 32mA' (floating: 18 mA; to VDD: 32 mA)"
+  electrical.gpio.min:
+    url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"
