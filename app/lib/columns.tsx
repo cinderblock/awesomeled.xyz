@@ -2,11 +2,12 @@
  * Column configurations for each data category
  */
 
-import { ExternalLink, FileText, ShoppingCart } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import type { BaseEntry } from './types';
 import { YoutubeIcon } from '~/components/ui/BrandIcons';
 import { Badge, getBadgeForValue, packageBadge, TextPill } from '~/components/ui/FeatureBadges';
 import { RelativeDate } from '~/components/ui/RelativeDate';
+import { ExternalLinkIcon, FileTextIcon } from '~/components/ui/SharedIcon';
 import { Tooltip } from '~/components/ui/Tooltip';
 import {
   parsePrice,
@@ -134,7 +135,7 @@ function renderLinks(item: BaseEntry, linkConfigs: LinkConfig[]) {
   if (links.length === 0) return null;
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center' }}>
+    <div className="data-table-links">
       {links.map((link) => (
         <Tooltip key={link.key} content={`${link.label}: ${getDomain(link.url)}`}>
           <a
@@ -156,20 +157,20 @@ function renderLinks(item: BaseEntry, linkConfigs: LinkConfig[]) {
 // Link locations vary by category in the nested schema.
 // Product page lives in creator.page for hardware with a creator, else links.product.
 const productLinks: LinkConfig[] = [
-  { key: 'creator.page', label: 'Product page', icon: <ExternalLink size={16} /> },
-  { key: 'links.product', label: 'Product page', icon: <ExternalLink size={16} /> },
+  { key: 'creator.page', label: 'Product page', icon: <ExternalLinkIcon size={16} /> },
+  { key: 'links.product', label: 'Product page', icon: <ExternalLinkIcon size={16} /> },
 ];
 
 const datasheetLink: LinkConfig = {
   key: 'datasheet.url',
   label: 'Datasheet',
-  icon: <FileText size={16} />,
+  icon: <FileTextIcon size={16} />,
 };
 
 // Pixels / pixel-ics: datasheet
 const datasheetLinks: LinkConfig[] = [
   datasheetLink,
-  { key: 'creator.page', label: 'Product page', icon: <ExternalLink size={16} /> },
+  { key: 'creator.page', label: 'Product page', icon: <ExternalLinkIcon size={16} /> },
 ];
 
 // Other parts with datasheets (microboards, level converters, pixel decoders)
@@ -178,20 +179,20 @@ const partLinks: LinkConfig[] = [datasheetLink, ...productLinks];
 // Connectors (with suppliers)
 const connectorLinks: LinkConfig[] = [
   datasheetLink,
-  { key: 'links.product', label: 'Product page', icon: <ExternalLink size={16} /> },
+  { key: 'links.product', label: 'Product page', icon: <ExternalLinkIcon size={16} /> },
   { key: 'links.digikey', label: 'DigiKey', icon: <ShoppingCart size={16} /> },
   { key: 'links.mouser', label: 'Mouser', icon: <ShoppingCart size={16} /> },
 ];
 
 // Pattern drivers
 const patternDriverLinks: LinkConfig[] = [
-  { key: 'links.url', label: 'Project page', icon: <ExternalLink size={16} /> },
+  { key: 'links.url', label: 'Project page', icon: <ExternalLinkIcon size={16} /> },
 ];
 
 // Drive libraries (website, repo, YouTube)
 const libraryLinks: LinkConfig[] = [
-  { key: 'links.url', label: 'Website', icon: <ExternalLink size={16} /> },
-  { key: 'links.repo', label: 'Repository', icon: <ExternalLink size={16} /> },
+  { key: 'links.url', label: 'Website', icon: <ExternalLinkIcon size={16} /> },
+  { key: 'links.repo', label: 'Repository', icon: <ExternalLinkIcon size={16} /> },
   { key: 'links.youtube', label: 'YouTube', icon: <YoutubeIcon size={16} /> },
 ];
 
@@ -234,11 +235,7 @@ function renderStatus(v: unknown) {
       : status === 'discontinued'
         ? 'badge--secondary'
         : 'badge--outline';
-  return (
-    <span className={`badge ${variant}`} style={{ textTransform: 'capitalize' }}>
-      {status}
-    </span>
-  );
+  return <span className={`badge badge--status ${variant}`}>{status}</span>;
 }
 
 // Helper for boolean badges
@@ -752,7 +749,7 @@ export const patternDriverColumns: Column[] = [
     filterConfig: { type: 'select' },
     valueLabels: PAYMENT_LABELS,
     headerTip:
-      'How you pay: free (at least one version costs nothing), once, by subscription, by renting it for a show, or by buying the hardware it comes with',
+      'Free (at least one version costs nothing), one-time purchase, subscription, short-term rental, or included with hardware',
   },
   {
     key: 'platforms.os',

@@ -2,8 +2,6 @@ import {
   CheckCircle,
   AlertTriangle,
   Wifi,
-  Cpu,
-  Network,
   Bluetooth,
   Usb,
   Radio,
@@ -13,7 +11,6 @@ import {
   Cable,
   Lightbulb,
   MemoryStick,
-  SlidersHorizontal,
   AppWindow,
   CircuitBoard,
   Smartphone,
@@ -25,13 +22,14 @@ import {
   Unlock,
 } from 'lucide-react';
 import { Link } from 'react-router';
+import { CpuIcon, NetworkIcon, SlidersIcon } from '~/components/ui/SharedIcon';
 import { Tooltip } from '~/components/ui/Tooltip';
 
 // Expandable icon badge system for common terms/technologies
 // Each badge shows an icon with a tooltip for the full meaning
 
 export interface BadgeConfig {
-  icon: React.ComponentType<{ size?: number; style?: React.CSSProperties }>;
+  icon: React.ComponentType<{ size?: number }>;
   label: string;
   color: string;
   // Lowercase terms that map to this badge. The canonical id (map key) is
@@ -81,13 +79,13 @@ const BADGES: Record<string, BadgeConfig> = {
   },
 
   // Pixel-control protocols
-  artnet: { icon: Network, label: 'Art-Net', color: C.control, match: ['art-net', 'art net'] },
-  sacn: { icon: Network, label: 'sACN', color: C.control, match: ['e1.31', 'e1.31 (sacn)'] },
-  ddp: { icon: Network, label: 'DDP', color: C.control },
-  kinet: { icon: Network, label: 'KiNET', color: C.control },
-  opc: { icon: Network, label: 'OPC', color: C.control, match: ['open pixel control'] },
-  tpm2: { icon: Network, label: 'TPM2', color: C.control, match: ['tpm2.net'] },
-  dmx: { icon: SlidersHorizontal, label: 'DMX', color: C.control, match: ['dmx512'] },
+  artnet: { icon: NetworkIcon, label: 'Art-Net', color: C.control, match: ['art-net', 'art net'] },
+  sacn: { icon: NetworkIcon, label: 'sACN', color: C.control, match: ['e1.31', 'e1.31 (sacn)'] },
+  ddp: { icon: NetworkIcon, label: 'DDP', color: C.control },
+  kinet: { icon: NetworkIcon, label: 'KiNET', color: C.control },
+  opc: { icon: NetworkIcon, label: 'OPC', color: C.control, match: ['open pixel control'] },
+  tpm2: { icon: NetworkIcon, label: 'TPM2', color: C.control, match: ['tpm2.net'] },
+  dmx: { icon: SlidersIcon, label: 'DMX', color: C.control, match: ['dmx512'] },
 
   // Connectivity
   wifi: { icon: Wifi, label: 'Wi-Fi', color: C.net, match: ['wi-fi'] },
@@ -95,17 +93,17 @@ const BADGES: Record<string, BadgeConfig> = {
   // with the Wi-Fi pill in hero scans (see note below).
   'wifi-2-4': { icon: Wifi, label: '2.4 GHz', color: C.net, valueOnlyMatch: ['2.4ghz', '2.4 ghz'] },
   'wifi-5': { icon: Wifi, label: '5 GHz', color: C.net, valueOnlyMatch: ['5ghz', '5 ghz'] },
-  ethernet: { icon: Network, label: 'Ethernet', color: C.net },
+  ethernet: { icon: NetworkIcon, label: 'Ethernet', color: C.net },
   // Speed pills for Ethernet columns (exact values only; the hero already
   // shows plain Ethernet via the field key)
   'ethernet-100': {
-    icon: Network,
+    icon: NetworkIcon,
     label: '100 Mbps',
     color: C.net,
     valueOnlyMatch: ['100base-tx', '100base-t', '100mbps', '10/100'],
   },
   'ethernet-1g': {
-    icon: Network,
+    icon: NetworkIcon,
     label: 'Gigabit',
     color: C.net,
     valueOnlyMatch: ['gigabit', '1000base-t', 'gigabit ethernet'],
@@ -206,20 +204,20 @@ const BADGES: Record<string, BadgeConfig> = {
   dip14: { icon: Package, label: 'DIP-14', color: C.pixel, match: ['dip-14'] },
 
   // SoC / MCU families
-  esp32: { icon: Cpu, label: 'ESP32', color: C.chip },
-  esp8266: { icon: Cpu, label: 'ESP8266', color: C.chip },
-  rp2040: { icon: Cpu, label: 'RP2040', color: C.chip },
-  teensy: { icon: Cpu, label: 'Teensy', color: C.chip },
+  esp32: { icon: CpuIcon, label: 'ESP32', color: C.chip },
+  esp8266: { icon: CpuIcon, label: 'ESP8266', color: C.chip },
+  rp2040: { icon: CpuIcon, label: 'RP2040', color: C.chip },
+  teensy: { icon: CpuIcon, label: 'Teensy', color: C.chip },
   'raspberry-pi': {
-    icon: Cpu,
+    icon: CpuIcon,
     label: 'Raspberry Pi',
     color: C.chip,
     match: ['raspberry pi', 'rpi'],
   },
-  arm: { icon: Cpu, label: 'ARM', color: C.chip },
-  stm32: { icon: Cpu, label: 'STM32', color: C.chip },
+  arm: { icon: CpuIcon, label: 'ARM', color: C.chip },
+  stm32: { icon: CpuIcon, label: 'STM32', color: C.chip },
   fpga: { icon: CircuitBoard, label: 'FPGA', color: C.chip },
-  arduino: { icon: Cpu, label: 'Arduino', color: C.chip },
+  arduino: { icon: CpuIcon, label: 'Arduino', color: C.chip },
 
   // Power
   poe: { icon: PlugZap, label: 'PoE', color: C.power, match: ['power over ethernet'] },
@@ -376,17 +374,6 @@ function getBadgesForEntry(entry: Record<string, unknown>): BadgeConfig[] {
     .map((id) => BADGES[id]);
 }
 
-// Pill styling shared across badge variants
-const pillStyle: React.CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '0.25rem',
-  fontSize: '0.8125rem',
-  padding: '0.125rem 0.5rem',
-  borderRadius: '9999px',
-  textDecoration: 'none',
-};
-
 // Escape special chars for filter URL values
 function escapeFilterValue(val: string): string {
   return val.replace(/([|:,~!-])/g, '\\$1');
@@ -402,7 +389,7 @@ export function Badge({ badge, to }: BadgeProps) {
   const Icon = badge.icon;
   // The family color tints the pill; the text is that hue at a lightness
   // that reads on the tint in either theme (.icon-badge, components.css)
-  const style = { ...pillStyle, '--badge-color': badge.color } as React.CSSProperties;
+  const style = { '--badge-color': badge.color } as React.CSSProperties;
 
   const content = (
     <>
@@ -412,11 +399,11 @@ export function Badge({ badge, to }: BadgeProps) {
   );
 
   const pill = to ? (
-    <Link to={to} className="icon-badge" style={style} data-pill="">
+    <Link to={to} className="pill icon-badge" style={style} data-pill="">
       {content}
     </Link>
   ) : (
-    <span className="icon-badge" style={style} data-pill="">
+    <span className="pill icon-badge" style={style} data-pill="">
       {content}
     </span>
   );
@@ -426,25 +413,16 @@ export function Badge({ badge, to }: BadgeProps) {
 
 // Render a plain text pill (for non-badge values in mixed arrays)
 export function TextPill({ text, to }: { text: string; to?: string }) {
-  const style: React.CSSProperties = {
-    ...pillStyle,
-    // Theme tokens: the names used here before did not exist, so the pill
-    // fell back to a light grey in dark mode too, with near-white text on it
-    color: 'var(--muted-foreground)',
-    backgroundColor: 'var(--muted)',
-    border: '1px solid var(--border)',
-  };
-
   if (to) {
     return (
-      <Link to={to} style={{ ...style, color: 'var(--category-primary)' }} data-pill="">
+      <Link to={to} className="pill text-pill" data-pill="">
         {text}
       </Link>
     );
   }
 
   return (
-    <span style={style} data-pill="">
+    <span className="pill text-pill" data-pill="">
       {text}
     </span>
   );

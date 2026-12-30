@@ -115,6 +115,10 @@
   border: 1px solid var(--border);
 }
 
+.badge--status {
+  text-transform: capitalize;
+}
+
 .badge--success {
   background-color: oklch(0.9 0.1 145);
   color: oklch(0.3 0.15 145);
@@ -797,6 +801,27 @@ a.entry-updated:hover {
 .image-modal-close:focus-visible {
   outline: 2px solid white;
   outline-offset: 2px;
+}
+
+/* A value in a pill: a known term with its icon and color, or plain text */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.8125rem;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+}
+
+.text-pill {
+  color: var(--muted-foreground);
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+a.text-pill {
+  color: var(--category-primary);
 }
 
 /* Icon badges (FeatureBadges.tsx): a tint of the badge's family color, with

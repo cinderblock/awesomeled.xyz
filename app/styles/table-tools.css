@@ -936,10 +936,9 @@ html[data-density='compact'] .data-table td[data-col='name'] {
   padding-left: var(--space-4);
 }
 
-/* Pills carry inline sizes; dense rows need them a notch smaller */
 html[data-density='compact'] .data-table [data-pill] {
-  font-size: 0.75rem !important;
-  padding: 0 0.4rem !important;
+  font-size: 0.75rem;
+  padding: 0 0.4rem;
 }
 
 html[data-density='compact'] .data-table [data-pill] svg {

@@ -437,6 +437,11 @@
 }
 
 /* External link icon button */
+.data-table-links {
+  display: flex;
+  align-items: center;
+}
+
 .data-table-link-icon {
   display: inline-flex;
   align-items: center;

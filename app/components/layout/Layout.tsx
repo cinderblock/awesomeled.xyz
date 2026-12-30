@@ -8,6 +8,7 @@ import { CategoryNav } from './CategoryNav';
 import { CompareTray } from '../compare/CompareTray';
 import { SearchPalette } from '../search/SearchPalette';
 import { PixelScrollbar } from '../ui/PixelScrollbar';
+import { SharedIconDrawings } from '../ui/SharedIcon';
 import { Toaster } from '../ui/Toaster';
 import { TooltipProvider } from '../ui/Tooltip';
 
@@ -93,6 +94,7 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <TooltipProvider>
+      <SharedIconDrawings />
       <div className="layout-wrapper">
         {/* First stop for the Tab key: past the header and the twelve category
             tabs, straight to the page. Focus is moved by hand so the address
