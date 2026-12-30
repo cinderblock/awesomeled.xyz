@@ -1,0 +1,90 @@
+name: SparkFun Thing Plus ESP32 WROOM
+status: active
+creator:
+  name: SparkFun
+  url: https://www.sparkfun.com
+  page: https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html
+notes: ESP32 board in the Feather format, with a microSD slot, a battery charger, and one WS2812 pixel. This is the current version, with USB-C.
+power:
+  gpio_voltage: 3.3V
+aliases:
+  - SparkFun Thing Plus - ESP32 WROOM (USB-C)
+  - WRL-20168
+compute:
+  soc: ESP32
+  cpu: 2× Xtensa LX6
+  isa: Xtensa
+  clock_speed: 240MHz
+  flash: 16MB
+  ram: 520kB
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: '4.2'
+  usb: USB-C (USB-to-UART bridge)
+  serial: true
+datasheet:
+  url: https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
+  version: V2.1
+  language: en
+  date: '2026-08-05'
+images:
+  - file: sparkfun-thing-plus-esp32-wroom.webp
+    source: https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html
+    credit: SparkFun Electronics
+io:
+  max_outputs: 8
+  max_outputs_notes: WLED drives up to 17, pins permitting
+  bms: 1S
+price: 29.95
+price_source:
+  part: WRL-20168
+  retrieved: '2026-12-30'
+  url: https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html
+  vendor: SparkFun
+sources:
+  status:
+    url: https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html
+    retrieved: '2026-12-30'
+    notes: in stock, $29.95
+  notes:
+    url: https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html
+    retrieved: '2026-12-30'
+    notes: "'This Feather-compatible ESP32 board features dual-core processing, WiFi, Bluetooth, a microSD slot, a USB-C port, and a plug-and-play Qwiic connector.'; 'Includes an addressable WS2812 RGB LED'"
+  aliases:
+    url: https://docs.sparkfun.com/SparkFun_Thing_Plus_ESP32_WROOM_C/hardware_overview/
+    retrieved: '2026-12-30'
+    notes: "'SparkFun Thing Plus - ESP32 WROOM (USB-C) Hookup Guide'; the product page gives the SKU"
+  power.gpio_voltage:
+    url: https://docs.sparkfun.com/SparkFun_Thing_Plus_ESP32_WROOM_C/hardware_overview/
+    retrieved: '2026-12-30'
+    notes: "'The ESP32-WROOM Thing Plus only requires 3.3V to power the board.'"
+  compute.soc:
+    url: https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html
+    retrieved: '2026-12-30'
+    notes: "'Xtensa Dual-Core 32-bit LX6 Microprocessor (up to 240MHz)'; '448KB of ROM and 520KB SRAM'; '16MB of Embedded SPI flash storage'"
+  connectivity.wifi:
+    url: https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html
+    retrieved: '2026-12-30'
+    notes: "'Integrated 802.11b/g/n WiFi 2.4GHz transceiver'"
+  connectivity.bluetooth:
+    url: https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Bluetooth V4.2 BR/EDR and Bluetooth LE'"
+  connectivity.usb:
+    url: https://docs.sparkfun.com/SparkFun_Thing_Plus_ESP32_WROOM_C/hardware_overview/
+    retrieved: '2026-12-30'
+    notes: "'The CH340 allows the ESP32-WROOM to communicate with a computer/host device through the board's USB-C connection.'"
+  io.max_outputs:
+    url: https://documentation.espressif.com/esp32_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "RMT: 'Eight channels for sending and receiving infrared remote control signals'"
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: '''"classic" ESP32: 17 led strips (8 RMT + 8 parallel I2S + 1 single I2S, 16 with audioreactive)'''
+  io.bms:
+    url: https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html
+    retrieved: '2026-12-30'
+    notes: "'a 2-pin JST connector for a LiPo battery'; 'An onboard MAX17048 fuel gauge'"

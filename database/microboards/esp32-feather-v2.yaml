@@ -1,0 +1,111 @@
+name: ESP32 Feather V2
+status: active
+release_year: 2022
+creator:
+  name: Adafruit
+  url: https://www.adafruit.com
+  page: https://www.adafruit.com/product/5400
+notes: Adafruit's redesign of the HUZZAH32, with USB-C, more memory, and a pixel on the board. It takes the same FeatherWing add-on boards, but some pins have new numbers in code.
+power:
+  gpio_voltage: 3.3V
+aliases:
+  - Adafruit ESP32 Feather V2
+compute:
+  soc: ESP32
+  cpu: 2× Xtensa LX6
+  isa: Xtensa
+  clock_speed: 240MHz
+  flash: 8MB
+  ram: 520kB
+  ram_notes: plus 2MB PSRAM
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: '4.2'
+  usb: USB-C (USB-to-UART bridge)
+  serial: true
+datasheet:
+  url: https://documentation.espressif.com/esp32_datasheet_en.pdf
+  version: V5.3
+  language: en
+images:
+  - file: esp32-feather-v2.webp
+    source: https://www.adafruit.com/product/5400
+    credit: Adafruit Industries
+io:
+  max_outputs: 8
+  max_outputs_notes: WLED drives up to 17, pins permitting
+  bms: 1S
+  imu: add-on
+price: 19.95
+price_source:
+  part: '5400'
+  retrieved: '2026-12-30'
+  url: https://www.adafruit.com/product/5400
+  vendor: Adafruit
+related:
+  - type: predecessor
+    ref: microboards/huzzah32-feather
+    notes: Both are still sold
+    source:
+      url: https://www.adafruit.com/product/5400
+      retrieved: '2026-12-30'
+      notes: "'we made a completely refreshed design: the Adafruit ESP32 Feather V2'"
+sources:
+  status:
+    url: https://www.adafruit.com/product/5400
+    retrieved: '2026-12-30'
+    notes: in stock, $19.95
+  release_year:
+    url: https://www.adafruit.com/product/5400
+    retrieved: '2026-12-30'
+    notes: The page carries its launch video, 'New Products 2/23/22 Feat. Adafruit ESP32 Feather V2'
+  notes:
+    url: https://www.adafruit.com/product/5400
+    retrieved: '2026-12-30'
+    notes: "'the V2 has 8 MB Flash and 2 MB PSRAM'; 'Additional NeoPixel mini RGB LED'; 'The pin numbers for the I2C port (SDA, SCL), hardware UART (RX, TX), and SPI (SCK, MOSI, MISO) have changed.'"
+  aliases:
+    url: https://www.adafruit.com/product/5400
+    retrieved: '2026-12-30'
+    notes: Product title
+  power.gpio_voltage:
+    url: https://learn.adafruit.com/adafruit-feather/feather-specification
+    retrieved: '2026-12-30'
+    notes: "Adafruit's Feather specification, which covers every Feather: 'All Feathers and Featherwings use 3.3V logic'"
+  compute.soc:
+    url: https://www.adafruit.com/product/5400
+    retrieved: '2026-12-30'
+    notes: "'a dual-core ESP32 chip, 8 MB of SPI Flash, 2 MB of PSRAM'"
+  compute.clock_speed:
+    url: https://documentation.espressif.com/esp32_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'2 cores at 240 MHz'"
+  compute.ram:
+    url: https://documentation.espressif.com/esp32_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'520 KB SRAM'"
+  connectivity.wifi:
+    url: https://documentation.espressif.com/esp32_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'2.4 GHz Wi-Fi + Bluetooth + Bluetooth LE SoC'"
+  connectivity.bluetooth:
+    url: https://documentation.espressif.com/esp32_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Compliant with Bluetooth v4.2 BR/EDR and Bluetooth LE'"
+  connectivity.usb:
+    url: https://learn.adafruit.com/adafruit-esp32-feather-v2/pinouts
+    retrieved: '2026-12-30'
+    notes: "'The USB-C connector … is used for powering and programming the board'; the product page names its USB-to-serial converter, the CH9102F"
+  io.max_outputs:
+    url: https://documentation.espressif.com/esp32_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "RMT: 'Eight channels for sending and receiving infrared remote control signals'"
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: '''"classic" ESP32: 17 led strips (8 RMT + 8 parallel I2S + 1 single I2S, 16 with audioreactive)'''
+  io.bms:
+    url: https://learn.adafruit.com/adafruit-esp32-feather-v2/pinouts
+    retrieved: '2026-12-30'
+    notes: "'allows you to power the board via a lipoly battery, and, if also plugged into USB, charge the battery as well'"

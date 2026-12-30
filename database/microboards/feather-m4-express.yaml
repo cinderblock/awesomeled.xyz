@@ -1,0 +1,90 @@
+name: Feather M4 Express
+status: active
+release_year: 2018
+creator:
+  name: Adafruit
+  url: https://www.adafruit.com
+  page: https://www.adafruit.com/product/3857
+notes: Fast Feather board without Wi-Fi that comes with CircuitPython installed. With the NeoPXL8 library, it sends data to eight NeoPixel strips at once while the program keeps running.
+power:
+  gpio_voltage: 3.3V
+aliases:
+  - Adafruit Feather M4 Express
+compute:
+  soc: ATSAMD51J19
+  cpu: ARM Cortex-M4F
+  isa: ARMv7-M
+  clock_speed: 120MHz
+  flash: 512kB
+  flash_notes: plus a 2MB flash chip for files
+  ram: 192kB
+  linux: false
+connectivity:
+  usb: Micro-USB
+  serial: true
+datasheet:
+  url: https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D5x-E5x-Family-Data-Sheet-DS60001507.pdf
+  version: Rev N
+  language: en
+images:
+  - file: feather-m4-express.webp
+    source: https://www.adafruit.com/product/3857
+    credit: Adafruit Industries
+io:
+  max_outputs: 8
+  bms: 1S
+  imu: add-on
+price: 22.95
+price_source:
+  part: '3857'
+  retrieved: '2026-12-30'
+  url: https://www.adafruit.com/product/3857
+  vendor: Adafruit
+related:
+  - type: compatible
+    ref: drive-libraries/adafruit-neopxl8
+    notes: Drives eight strips at once on this chip
+    source:
+      url: https://learn.adafruit.com/adafruit-neopxl8-featherwing-and-library/overview
+      retrieved: '2026-12-30'
+      notes: "'it should work on any Adafruit “M0” or “M4” board'"
+sources:
+  status:
+    url: https://www.adafruit.com/product/3857
+    retrieved: '2026-12-30'
+    notes: in stock, $22.95
+  release_year:
+    url: https://www.adafruit.com/product/3857
+    retrieved: '2026-12-30'
+    notes: The page carries its launch video, 'New Products 6/27/2018 Featuring Adafruit Feather M4 Express'
+  notes:
+    - url: https://www.adafruit.com/product/3857
+      retrieved: '2026-12-30'
+      notes: "'we are shipping it with CircuitPython on board'"
+    - url: https://www.adafruit.com/product/4537
+      retrieved: '2026-12-30'
+      notes: "'create 8 unique waveforms over DMA that would handle all the pixel-pushing for you'"
+  aliases:
+    url: https://www.adafruit.com/product/3857
+    retrieved: '2026-12-30'
+    notes: Product title
+  power.gpio_voltage:
+    url: https://www.adafruit.com/product/3857
+    retrieved: '2026-12-30'
+    notes: "'ATSAMD51 32-bit Cortex M4 core running at 120 MHz, 32-bit, 3.3V logic and power'"
+  compute.soc:
+    url: https://www.adafruit.com/product/3857
+    retrieved: '2026-12-30'
+    notes: "'ATSAMD51J19 - with its 120MHz Cortex M4 with floating point support and 512KB Flash and 192KB RAM'; '2 MB SPI FLASH chip for storing files and CircuitPython code storage'"
+  connectivity.usb:
+    url: https://learn.adafruit.com/adafruit-feather-m4-express-atsamd51/pinouts
+    retrieved: '2026-12-30'
+    notes: "'USB - this is the positive voltage to/from the micro USB jack if connected'"
+  io.max_outputs:
+    url: https://www.adafruit.com/product/4537
+    retrieved: '2026-12-30'
+    notes: "'up to 8 strands of concurrent DMA output'"
+  io.bms:
+    url: https://www.adafruit.com/product/3857
+    retrieved: '2026-12-30'
+    notes: "'Built in 100mA lipoly charger with charging status indicator LED'"
