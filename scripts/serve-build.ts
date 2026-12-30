@@ -13,9 +13,10 @@
  *   bun scripts/serve-build.ts [dir]      # PORT=4173 by default
  */
 
-import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize, resolve, sep } from 'node:path';
+import { extname, join, normalize, relative, resolve, sep } from 'node:path';
+import { constants, createBrotliCompress } from 'node:zlib';
 import { siteBase } from './site-base';
 
 const root = resolve(process.argv[2] ?? 'build/client');
@@ -41,13 +42,20 @@ const TYPES: Record<string, string> = {
   '.woff2': 'font/woff2',
 };
 
-function isFile(path: string): boolean {
-  return existsSync(path) && statSync(path).isFile();
-}
-
 if (!existsSync(join(root, 'index.html'))) {
   console.error(`No build found in ${root}. Run \`bun run build\` first.`);
   process.exit(1);
+}
+
+const realRoot = realpathSync.native(root);
+
+/** Capitals count, as they do on the real host; Windows and macOS ignore them. */
+function isFile(path: string): boolean {
+  return (
+    existsSync(path) &&
+    statSync(path).isFile() &&
+    realpathSync.native(path) === join(realRoot, relative(root, path))
+  );
 }
 
 /** The rules in Cloudflare's _headers file: a path, then its indented headers. */
@@ -98,7 +106,7 @@ createServer((req, res) => {
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found');
     return;
   }
-  res.writeHead(status, {
+  const headers: Record<string, string> = {
     'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
     'cache-control': 'no-store',
     ...Object.fromEntries(
@@ -106,8 +114,21 @@ createServer((req, res) => {
         .filter((rule) => rule.path.test(pathname))
         .flatMap((rule) => rule.headers)
     ),
-  });
-  createReadStream(file).pipe(res);
+  };
+  // Text goes out compressed, as it does from Cloudflare: `measure-speed` would
+  // otherwise time a page several times its real size
+  const compress =
+    /^(?:text\/|application\/(?:json|xml|manifest))|svg/.test(headers['content-type']!) &&
+    /\bbr\b/.test(String(req.headers['accept-encoding']));
+  if (!compress) {
+    res.writeHead(status, headers);
+    createReadStream(file).pipe(res);
+    return;
+  }
+  res.writeHead(status, { ...headers, 'content-encoding': 'br', vary: 'accept-encoding' });
+  createReadStream(file)
+    .pipe(createBrotliCompress({ params: { [constants.BROTLI_PARAM_QUALITY]: 4 } }))
+    .pipe(res);
 }).listen(port, () => {
   console.log(`Serving ${root} at http://localhost:${port}`);
 });

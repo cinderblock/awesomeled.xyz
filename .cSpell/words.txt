@@ -1,5 +1,6 @@
 # LED/Color terms
 itemprop
+longtask
 microdata
 pricecheck
 RGB
