@@ -41,13 +41,18 @@ io:
 price:
   - name: uFL antenna, loose headers
     price: 34.95
+    sku: '3061'
+    url: https://www.adafruit.com/product/3061
   - name: PCB antenna
     price: 39.95
-  - name: PCB antenna, headers pre-soldered
-    price: 36.95
+    sku: '3010'
+  - name: PCB antenna, stacking headers soldered on
+    price: 39.95
+    sku: '3044'
+    url: https://www.adafruit.com/product/3044
 price_source:
   part: '3010'
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.adafruit.com/product/3010
   vendor: Adafruit
 sources:

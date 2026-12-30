@@ -30,15 +30,15 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 8.2
+    price: 7.9
   - qty: 2
-    price: 7.69
+    price: 7.39
   - qty: 4
-    price: 7.59
+    price: 7.29
 price_source:
   notes: One 16-pole male insert for the 16-pin stage load system (listed by Thomann as a Harting 16-pin male chassis insert); hood (e.g. Han 16B-gg-21) and crimp contacts sold separately. Thomann quantity discounts; US price, excl. sales tax.
   part: '105234'
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.thomannmusic.com/harting_09_30_016_2601.htm
   vendor: Thomann
 ratings:

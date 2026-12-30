@@ -50,12 +50,12 @@ images:
     source: https://www.radig.online/4096-Kanal-LED-Strip-Controller/SW10008
     credit: Ulrich Radig
 price:
-  amount: 79.98
+  amount: 72.98
   currency: EUR
 price_source:
   notes: Incl. 19% German VAT. Board with all SMD parts fitted, plus connectors and case
   part: SW10008
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.radig.online/4096-Kanal-LED-Strip-Controller/SW10008
   vendor: Radig Shop (Ulrich Radig)
 software:

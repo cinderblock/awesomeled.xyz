@@ -32,18 +32,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 6.8
+    price: 6.6
     sku: NAC3FXXA-W-S
   - qty: 10
-    price: 6.69
+    price: 6.49
     sku: NAC3FXXA-W-S
   - qty: 50
-    price: 6.49
+    price: 6.29
     sku: NAC3FXXA-W-S
 price_source:
   notes: One blue powerCON power-in (type A) female cable connector for 6-12 mm cable; Thomann published quantity discounts. US price, excl. sales tax.
   part: '564773'
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.thomannmusic.com/neutrik_nac3fxxa_w_s.htm
   vendor: Thomann
 ratings:

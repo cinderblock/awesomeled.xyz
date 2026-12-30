@@ -35,19 +35,19 @@ mechanical:
   pcb_mount: both
   board_fingers: false
 price:
-  - qty: 5
-    price: 0.1822
+  - qty: 10
+    price: 0.0737
     sku: SHR-03V-S-B
-  - qty: 50
-    price: 0.1443
+  - qty: 100
+    price: 0.0587
     sku: SHR-03V-S-B
-  - qty: 500
-    price: 0.1079
+  - qty: 2000
+    price: 0.0456
     sku: SHR-03V-S-B
 price_source:
   notes: 3-pin SH crimp housing only; SSH contacts sold separately.
   part: C268100
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C268100.html
   vendor: LCSC
 ratings:

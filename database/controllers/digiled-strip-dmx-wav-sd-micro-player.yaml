@@ -43,9 +43,9 @@ price:
   amount: 20.83
   currency: EUR
 price_source:
-  notes: Ex VAT (€25.00 incl. 20% VAT); bare board, SD card not included (+€15)
+  notes: Without VAT; the page shows €25.00, with 20% VAT, as the regular price. Bare board, SD card not included (+€15)
   part: SD_PLAYER_TO
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.boutique-electroconcept.com/micro-sd-player-digiled-strip-ou-dmx-512.html
   vendor: Electroconcept
 software:

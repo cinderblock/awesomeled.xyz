@@ -64,7 +64,7 @@ price:
     price: 82.48
     form: bare-board
 price_source:
-  notes: 'Brainboard-32-8L v4 $37.49 (QLD-DOBBV4) plus one powerboard at ALLNET China: Power-5 $32.99 (QLD-DOP5), Power-7 $34.99, Power-5HV $39.99, Power-7HC $44.99. The QuinLED shop gives the same starting price ("A working Brainboard-plus-Powerboard pair starts from $70.48")'
+  notes: "Brainboard-32-8L v4 $37.49 (QLD-DOBBV4) plus one powerboard at ALLNET China: Power-5 $32.99 (QLD-DOP5), Power-7 $34.99, Power-5HV $39.99, Power-7HC $44.99. The QuinLED shop's page shows $70.48 as the starting price of a working pair"
   retrieved: '2026-11-18'
   url: https://quinled.shop/product/dig-octa-system/
   vendor: ALLNET China (via quinled.shop)
