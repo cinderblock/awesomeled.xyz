@@ -47,16 +47,6 @@ related:
       url: https://learn.adafruit.com/adafruit-neopxl8-featherwing-and-library?view=all
       retrieved: '2026-12-30'
       notes: "'You can use any Feather M0 or M4…'; 'if an SPI pin is used for NeoPXL8, the Adalogger, Wi-Fi, Bluefruit will not be able to use the built-in SD/WiFi/BTLE chips!'"
-  - type: variant
-    name: NeoPXL8 FeatherWing for Feather M4
-    url: https://www.adafruit.com/product/4537
-    notes: 'For Feather M4: up to 1750 pixels per output'
-    source:
-      url: https://www.adafruit.com/product/4537
-      retrieved: '2026-12-30'
-      notes:
-        "'up to 8 strands of concurrent DMA output each one can be 1750 RGB pixels long for a total
-        of 8 x 1750 = 14000 pixels'"
   - type: compatible
     ref: adapters/octows2811-adaptor
     notes: Same RJ45 wiring

@@ -8,7 +8,7 @@ vendors:
   - name: Bürklin
     url: https://www.buerklin.com
     page: https://www.buerklin.com/en/p/schurter/micro-fuses/8020-5016/43G810/
-notes: 'Slow ceramic cartridge fuse, 6.3 x 32 mm (1/4 x 1-1/4 in), with a real DC rating: 400 V up to 16 A, and 63 V from 20 A to 32 A. It suits 48 V rails, and its delay rides out the inrush of the capacitors on long pixel runs.'
+notes: 'Slow ceramic cartridge fuse, 6.3 x 32 mm (1/4 x 1-1/4 in), with a real DC rating: 400 V up to 16 A, and 63 V from 20 A to 32 A. It suits 48 V rails, and its delay handles the inrush from the capacitors on long pixel runs.'
 aliases:
   - SHT 6.3x32
   - '8020.50'

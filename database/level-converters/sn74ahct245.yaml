@@ -1,10 +1,7 @@
 name: SN74AHCT245
 status: active
 creator: Texas Instruments
-notes: >-
-  Eight 5 V buffers in one 20-pin chip, with the direction set by a DIR pin. Its inputs read 3.3
-  V logic as high, so one chip shifts eight pixel data lines. The AHCT version of the 74HCT245,
-  with more output drive (8 mA against 6 mA).
+notes: 'Eight 5 V buffers in one 20-pin chip, with the direction set by a DIR pin. Its inputs read 3.3 V logic as high, so one chip shifts eight pixel data lines. The AHCT version of the 74HCT245, with more output drive (8 mA instead of 6 mA).'
 aliases:
   - 74AHCT245
   - SN74AHCT245N

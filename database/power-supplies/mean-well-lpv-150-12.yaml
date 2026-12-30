@@ -8,7 +8,7 @@ vendors:
   - name: TRC Electronics
     url: https://www.trcelectronics.com
     page: https://www.trcelectronics.com/products/mean-well-lpv-150-12
-notes: 120 W sealed supply with a 12 V, 10 A output, for 230 V and 277 V mains only, in a potted plastic case (IP67) for damp and outdoor places. The LPVL-150-12 is the 120 V version.
+notes: '120 W sealed supply with a 12 V, 10 A output in a potted plastic case (IP67) for damp and outdoor places. It runs on 230 V and 277 V mains only; the LPVL-150-12 is the version for 120 V.'
 cooling: convection
 cooling_notes: Fanless and fully encapsulated; the datasheet shows it mounted flat on a surface
 datasheet:

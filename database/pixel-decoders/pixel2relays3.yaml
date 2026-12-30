@@ -4,10 +4,7 @@ creator:
   name: Experience Lights
   url: https://store.experiencelights.com
   page: https://store.experiencelights.com/pixel2relays3-ready-to-run/
-notes:
-  Weatherproof box that switches three mains loads, up to 15 A at 110 V to 220 V AC, from pixel data
-  or DMX. On and off only, no dimming. It uses three pixels (nine channels) and reacts to set color codes,
-  so a test pattern does not trip the relays.
+notes: 'Weatherproof box that switches three mains loads, 110 V to 220 V AC, from pixel data or DMX. The maximum current is 15 A, and the three outputs share one input cord. On and off only, no dimming. It uses three pixels (nine channels) and reacts only to certain color codes, so a test pattern does not trip the relays.'
 inputs:
   protocols:
     - WS281X

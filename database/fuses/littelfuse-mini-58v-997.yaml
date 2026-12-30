@@ -8,7 +8,7 @@ vendors:
   - name: LCSC
     url: https://www.lcsc.com
     page: https://www.lcsc.com/product-detail/C207026.html
-notes: MINI blade fuse rated 58 V DC, in 10 ratings from 2 A to 30 A. It fits a standard MINI socket, so with a holder that is also rated 58 V it fuses feeds on a 36 V or 48 V rail, where the usual 32 V MINI fuse is out of its rating.
+notes: 'MINI blade fuse rated 58 V DC, in 10 sizes from 2 A to 30 A. It fits a standard MINI socket. With a holder that is also rated 58 V, it protects feeds on a 36 V or 48 V rail, which is too high a voltage for the usual 32 V MINI fuse.'
 aliases:
   - Series 997
   - '0997'

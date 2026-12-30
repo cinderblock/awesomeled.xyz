@@ -4,10 +4,7 @@ creator:
   name: KulpLights, LLC
   url: https://kulplights.com
   page: https://kulplights.com/product/k8-pi/
-notes:
-  Raspberry Pi cape running FPP. Eight local ports with electronic fuses and current monitoring,
-  three RJ45 differential ports that add 12 strings through receivers, and an expansion header for 16
-  more. One 5 V to 18 V supply powers the Pi and all eight ports; 24 V damages the board.
+notes: 'Board for a Raspberry Pi that runs Falcon Player (FPP). Eight local ports with electronic fuses and current monitoring, three RJ45 differential ports that add 12 strings through receivers, and an expansion header for 16 more. One 5 V to 18 V supply powers the Pi and all eight ports; 24 V damages the board.'
 inputs:
   physical:
     Ethernet: true

@@ -4,9 +4,7 @@ creator:
   name: PixelController, LLC
   url: https://pixelcontroller.com
   page: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
-notes:
-  Raspberry Pi board with four fused and buffered pixel outputs of 800 or more WS2811 pixels each,
-  a DMX output, and a real-time clock. The Pi runs Falcon Player (FPP). It replaces the two-output PiCap.
+notes: 'Add-on board for a Raspberry Pi with four fused and buffered pixel outputs of 800 or more WS2811 pixels each, a DMX output, and a real-time clock. The Pi runs Falcon Player (FPP). It replaces the two-output PiCap.'
 outputs:
   count: 4
   driver:

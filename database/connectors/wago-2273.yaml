@@ -4,9 +4,7 @@ creator:
   name: Wago
   url: https://www.wago.com
   page: https://www.wago.com/global/installation-terminal-blocks-and-connectors/push-wire-splicing-connector/p/2273-203
-notes:
-  'Small push-in splice for solid wire. It does not take stranded wire, which most LED strip leads
-  and low-voltage cable are: use the lever-operated Wago 221 for that.'
+notes: 'Small push-in splice for solid wire. It does not take stranded wire. Most LED strip leads and low-voltage cables are stranded, so use the lever-operated Wago 221 for them.'
 aliases:
   - 2273-202
   - 2273-203

@@ -4,10 +4,7 @@ creator:
   name: Adafruit
   url: https://www.adafruit.com
   page: https://www.adafruit.com/product/3975
-notes:
-  'Breadboard-friendly breakout that raises eight 3.3 V data lines to 5 V, for boards such as the
-  Metro, the ItsyBitsy, and the Raspberry Pi Pico. It is a kit: solder on two RJ45 jacks, wired like the
-  OctoWS2811 adaptor, or a 2x8 header. It carries data only, not pixel power.'
+notes: 'Breadboard-friendly breakout that raises eight 3.3 V data lines to 5 V, for boards such as the Metro, the ItsyBitsy, and the Raspberry Pi Pico. It is a kit: solder on a 2x8 header, or two RJ45 jacks wired like the OctoWS2811 adaptor. It carries data only, not pixel power.'
 outputs:
   count: 8
   clocked: false

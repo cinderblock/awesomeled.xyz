@@ -2,7 +2,7 @@ name: ACRYLITE LED Black/White
 creator:
   name: POLYVANTIS
   url: https://www.acrylite.co/
-notes: 'Glossy acrylic sheet that looks black until the LEDs behind it are on, then glows in their color. The maker calls it "LED color changing back lit" (color 9K004); shops call it black LED or day/night acrylic. It passes 25% of the light and needs no second diffuser at a normal distance, so it suits clocks, signs, and panels that should vanish when off. Allow for the light it takes. In Europe the maker sells PLEXIGLAS LED Black & White, which passes 13% (7H25 GT) or 18% (9H04 SC), from about €70 per m² at 3 mm.'
+notes: 'Glossy acrylic sheet that looks black until the LEDs behind it are on, then glows in their color. The maker calls it "LED color changing back lit" (color 9K004); shops call it black LED or day/night acrylic. It passes 25% of the light and needs no second diffuser at a normal distance, so it suits clocks, signs, and panels that should vanish when off. Plan for the light it blocks. In Europe the maker sells PLEXIGLAS LED Black & White, which passes 13% (7H25 GT) or 18% (9H04 SC), from about €70 per m² at 3 mm.'
 form:
   - sheet
 links:

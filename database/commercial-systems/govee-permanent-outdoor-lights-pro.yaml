@@ -3,7 +3,7 @@ status: active
 creator:
   name: Govee
   url: https://us.govee.com/
-notes: 'Eave lights for the home that stay up all year: small downlights on a cable, run from the Govee app, Matter, Alexa, or Google Assistant. The 200 ft kit has 120 lights, so they sit about 20 in (0.5 m) apart on average. Each gives up to 50 lm, with whites from 2700 K to 6500 K. The lights are IP67 and the control box is IP65. The cable can be cut and joined, up to 200 ft in all.'
+notes: 'Eave lights for the home that stay up all year: small downlights on a cable, controlled by the Govee app, Matter, Alexa, or Google Assistant. The 200 ft kit has 120 lights, so they sit about 20 in (0.5 m) apart on average. Each gives up to 50 lm, with whites from 2700 K to 6500 K. The lights are IP67 and the control box is IP65. The cable can be cut and joined, up to 200 ft in all.'
 core_tech: Wi-Fi app and Matter
 images:
   - file: govee-permanent-outdoor-lights-pro.webp

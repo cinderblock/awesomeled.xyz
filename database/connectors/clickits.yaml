@@ -4,11 +4,7 @@ creator:
   name: Experience Lights
   url: https://store.experiencelights.com
   page: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
-notes:
-  Gel-filled splice that joins all three wires of a pixel string at once, for outdoor repairs and
-  pigtails. Cut the wire, push it in, and squeeze it shut. Made for normal pixel wire, not the thin wire
-  of seed or pebble pixels. The V2 does not need the three wires pulled apart, and also comes with four
-  wires.
+notes: 'Gel-filled splice that joins all three wires of a pixel string at once, for outdoor repairs and pigtails. Cut the wire, push it in, and squeeze it shut. Made for normal pixel wire, not the thin wire of seed or pebble pixels. The V2 does not need the three wires pulled apart, and also comes in a four-wire version.'
 aliases:
   - CLICKIT
 common_applications:

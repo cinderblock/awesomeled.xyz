@@ -4,10 +4,7 @@ creator:
   name: Adafruit
   url: https://www.adafruit.com
   page: https://www.adafruit.com/product/757
-notes:
-  'Breakout with four BSS138 MOSFETs and 10 kΩ pull-up resistors, made for I2C and slow serial. The
-  pull-ups make its edges slow and it cannot drive a load, so it is a poor choice for a pixel data line:
-  use a buffer such as the 74AHCT125 for that.'
+notes: 'Breakout with four BSS138 MOSFETs and 10 kΩ pull-up resistors, made for I2C and slow serial. The pull-ups slow its signal edges and it cannot drive a load, so it is a poor choice for a pixel data line: use a buffer such as the 74AHCT125 for that.'
 aliases:
   - BSS138 level shifter
   - Adafruit BSS138 level converter

@@ -1,10 +1,7 @@
 name: SN74HCT14
 status: active
 creator: Texas Instruments
-notes: >-
-  Six inverters with Schmitt-trigger inputs, on a 5 V supply. An input reads as high by 2.1 V at
-  most, so 3.3 V logic drives it. Each gate inverts, so a pixel data line needs two gates in a
-  row, or a controller that inverts its output.
+notes: 'Six inverters with Schmitt-trigger inputs, on a 5 V supply. Any input of 2.1 V or more reads as high, so 3.3 V logic drives it. Each gate inverts, so a pixel data line needs two gates in a row, or a controller that inverts its output.'
 aliases:
   - 74HCT14
   - SN74HCT14N

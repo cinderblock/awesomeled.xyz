@@ -3,7 +3,7 @@ status: active
 creator:
   name: Nanoleaf
   url: https://nanoleaf.me/
-notes: 'Eave lights for the home that stay up all year. Each puck is its own pixel, 17.3 in (44 cm) from the next, with 50 lm and whites from 2200 K to 6500 K. A 5 m segment has 10 pucks, and up to 9 segments join on one 36 V, 72 W supply. The pucks, controller, and supply are IP67, and the connectors are IP65. It runs from the Nanoleaf app or Matter.'
+notes: 'Eave lights for the home that stay up all year. Each puck is its own pixel, 17.3 in (44 cm) from the next, with 50 lm and whites from 2200 K to 6500 K. A 5 m segment has 10 pucks, and up to 9 segments join on one 36 V, 72 W supply. The pucks, controller, and supply are IP67, and the connectors are IP65. It is controlled by the Nanoleaf app or Matter.'
 core_tech: Nanoleaf app and Matter
 images:
   - file: nanoleaf-permanent-outdoor-lights.webp

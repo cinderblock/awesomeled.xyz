@@ -4,10 +4,7 @@ creator:
   name: Experience Lights
   url: https://store.experiencelights.com
   page: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
-notes:
-  Weatherproof box that dims four mains loads, 10 A, 110 V to 240 V AC, from pixel data, DMX, or
-  a long-range receiver port. It reads as one RGBW pixel and passes the rest of the data on. Preset dimming
-  curves for LED and incandescent lamps are on its screen.
+notes: 'Weatherproof box that dims four mains loads, 110 V to 240 V AC, from pixel data, DMX, or a long-range receiver port. The maximum current is 10 A, and the four outputs share one input cord. It reads as one RGBW pixel and passes the rest of the data on. Preset dimming curves for LED and incandescent lamps are on its screen.'
 inputs:
   protocols:
     - WS281X
