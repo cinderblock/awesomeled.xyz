@@ -34,18 +34,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 0.5206
+    price: 0.5627
     sku: '282104-1'
   - qty: 100
-    price: 0.2942
+    price: 0.3779
     sku: '282104-1'
   - qty: 1125
-    price: 0.2512
+    price: 0.3416
     sku: '282104-1'
 price_source:
   notes: 2-position Superseal 1.5 housing only; the mating housing (282080-1), contacts and wire seals are sold separately.
   part: C86482
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C86482.html
   vendor: LCSC
 ratings:

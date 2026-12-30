@@ -36,18 +36,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 5
-    price: 0.1285
+    price: 0.1251
     sku: '1-480699-0'
   - qty: 50
-    price: 0.1002
+    price: 0.0975
     sku: '1-480699-0'
   - qty: 500
-    price: 0.0754
+    price: 0.0734
     sku: '1-480699-0'
 price_source:
   notes: 2-position Universal MATE-N-LOK housing only (6.35 mm pitch); the mating housing 1-480698-0 and the pin/socket contacts are sold separately.
   part: C187803
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C187803.html
   vendor: LCSC
 ratings:

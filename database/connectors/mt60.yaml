@@ -31,18 +31,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 0.4992
+    price: 0.5093
     sku: MT60-M
   - qty: 100
-    price: 0.3991
+    price: 0.4072
     sku: MT60-M
   - qty: 1000
-    price: 0.3877
+    price: 0.3956
     sku: MT60-M
 price_source:
   notes: One Amass MT60 3-pin male plug (solder cup); the mating female MT60-F is sold separately.
   part: C99176
-  retrieved: '2026-12-22'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C99176.html
   vendor: LCSC
 ratings:

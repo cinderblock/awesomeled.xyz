@@ -75,18 +75,18 @@ physical:
   pin_count: 4
 price:
   - qty: 5
-    price: 0.1048
+    price: 0.107
     sku: WS2812B-B/W
   - qty: 1000
-    price: 0.0617
+    price: 0.0631
     sku: WS2812B-B/W
   - qty: 5000
-    price: 0.0567
+    price: 0.0579
     sku: WS2812B-B/W
 price_source:
   notes: WS2812B-B/W; the WS2812B-B/T listing used before (C2761795) is now discontinued at LCSC ("Not available now", no price shown)
   part: C114586
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C114586.html
   vendor: LCSC
 related:

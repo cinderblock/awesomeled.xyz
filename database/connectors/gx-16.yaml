@@ -22,18 +22,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 1.0142
+    price: 0.9439
     sku: XD-GX16-4P-M
   - qty: 100
-    price: 0.6277
+    price: 0.5759
     sku: XD-GX16-4P-M
   - qty: 1000
-    price: 0.555
+    price: 0.4934
     sku: XD-GX16-4P-M
 price_source:
   notes: One 4-pin GX16 male connector; the mating female XD-GX16-4P-F is sold separately.
   part: C22392643
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C22392643.html
   vendor: LCSC
 ratings:

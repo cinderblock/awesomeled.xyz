@@ -67,18 +67,18 @@ physical:
     - DIP-8
 price:
   - qty: 20
-    price: 0.0483
+    price: 0.0403
     sku: WS2811
   - qty: 600
-    price: 0.0325
+    price: 0.0284
     sku: WS2811
   - qty: 20000
-    price: 0.0199
+    price: 0.0177
     sku: WS2811
 price_source:
   notes: SOP-8
   part: C114581
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C114581.html
   vendor: LCSC
 sources:

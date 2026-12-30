@@ -68,17 +68,17 @@ physical:
   pin_count: 6
 price:
   - qty: 5
-    price: 0.1356
+    price: 0.1266
     sku: WS2813B-B
   - qty: 1000
-    price: 0.0737
+    price: 0.0691
     sku: WS2813B-B
   - qty: 5000
-    price: 0.0612
+    price: 0.0575
     sku: WS2813B-B
 price_source:
   part: C114592
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C114592.html
   vendor: LCSC
 related:

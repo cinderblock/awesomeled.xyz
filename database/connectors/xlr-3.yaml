@@ -35,18 +35,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 3.4966
+    price: 3.8441
     sku: NC3MXX
   - qty: 100
-    price: 3.2356
+    price: 3.5559
     sku: NC3MXX
   - qty: 1000
-    price: 3.2009
+    price: 3.5178
     sku: NC3MXX
 price_source:
   notes: One Neutrik 3-pole male XLR cable connector.
   part: C368472
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C368472.html
   vendor: LCSC
 ratings:

@@ -37,18 +37,18 @@ mechanical:
   board_fingers: true
 price:
   - qty: 10
-    price: 0.0604
+    price: 0.0629
     sku: '22-01-3037'
   - qty: 100
-    price: 0.0504
+    price: 0.0528
     sku: '22-01-3037'
   - qty: 1000
-    price: 0.0416
+    price: 0.044
     sku: '22-01-3037'
 price_source:
   notes: 3-circuit KK 254 crimp housing only; crimp terminals sold separately.
   part: C185238
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C185238.html
   vendor: LCSC
 ratings:

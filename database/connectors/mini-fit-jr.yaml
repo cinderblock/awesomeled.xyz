@@ -34,18 +34,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 10
-    price: 0.05
+    price: 0.0511
     sku: '39-01-2020'
   - qty: 100
-    price: 0.0416
+    price: 0.0428
     sku: '39-01-2020'
   - qty: 1000
-    price: 0.0342
+    price: 0.0355
     sku: '39-01-2020'
 price_source:
   notes: 2-circuit Mini-Fit Jr receptacle housing only; female crimp terminals sold separately.
   part: C277599
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C277599.html
   vendor: LCSC
 ratings:

@@ -46,18 +46,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 0.6829
+    price: 0.9785
     sku: DF62W-3S-2.2C
   - qty: 100
-    price: 0.4169
+    price: 0.6337
     sku: DF62W-3S-2.2C
   - qty: 1000
-    price: 0.3602
+    price: 0.5611
     sku: DF62W-3S-2.2C
 price_source:
   notes: 3-position DF62W socket (female) crimp housing only; crimp contacts sold separately.
   part: C2904695
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C2904695.html
   vendor: LCSC
 ratings:

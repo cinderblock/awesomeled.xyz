@@ -34,18 +34,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 1.0291
+    price: 0.9776
     sku: DT06-2S
   - qty: 100
-    price: 0.6333
+    price: 0.6441
     sku: DT06-2S
   - qty: 1000
-    price: 0.5179
+    price: 0.5439
     sku: DT06-2S
 price_source:
   notes: 2-position DT plug housing (socket side) only; W2S wedge lock and size-16 socket contacts sold separately.
   part: C138526
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C138526.html
   vendor: LCSC
 ratings:

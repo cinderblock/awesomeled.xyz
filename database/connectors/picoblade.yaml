@@ -31,18 +31,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 50
-    price: 0.0204
+    price: 0.0186
     sku: '51021-0300'
   - qty: 500
-    price: 0.0163
+    price: 0.0151
     sku: '51021-0300'
   - qty: 2000
-    price: 0.0128
+    price: 0.0122
     sku: '51021-0300'
 price_source:
   notes: 3-circuit PicoBlade receptacle crimp housing only; crimp terminals sold separately.
   part: C122445
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C122445.html
   vendor: LCSC
 ratings:

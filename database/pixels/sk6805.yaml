@@ -75,17 +75,17 @@ physical:
   pin_count: 4
 price:
   - qty: 5
-    price: 0.0964
+    price: 0.0898
     sku: SK6805-EC15
   - qty: 500
-    price: 0.0607
+    price: 0.0566
     sku: SK6805-EC15
   - qty: 4500
-    price: 0.0523
+    price: 0.0487
     sku: SK6805-EC15
 price_source:
   part: C2890035
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C2890035.html
   vendor: LCSC
 related:

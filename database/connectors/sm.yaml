@@ -36,18 +36,18 @@ mechanical:
   max_pins: 18
 price:
   - qty: 10
-    price: 0.0632
+    price: 0.0569
     sku: SMP-03V-BC
   - qty: 100
-    price: 0.0505
+    price: 0.0464
     sku: SMP-03V-BC
   - qty: 1000
-    price: 0.0346
+    price: 0.0333
     sku: SMP-03V-BC
 price_source:
   notes: 3-pin SM plug housing only; contacts sold separately (SYM-001T-P0.6).
   part: C157908
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://www.lcsc.com/product-detail/C157908.html
   vendor: LCSC
 ratings:
