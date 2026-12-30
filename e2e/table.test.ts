@@ -175,7 +175,7 @@ test.describe('Filtering', () => {
     await page.getByRole('button', { name: /^Filters/ }).click();
     const drawer = page.getByRole('dialog', { name: 'Filters' });
     await drawer.getByPlaceholder('Find a filter or value…').fill('standalone');
-    await drawer.getByRole('button', { name: 'Standalone' }).click();
+    await drawer.getByRole('button', { name: 'Standalone', exact: true }).click();
     await drawer.getByRole('button', { name: /^Yes/ }).click();
 
     await expect.poll(() => searchParams(page).get('f')).toBe('inputs.standalone:yes');
