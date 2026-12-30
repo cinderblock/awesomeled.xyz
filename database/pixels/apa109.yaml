@@ -31,8 +31,9 @@ electrical:
   led_voltage: 5V
   supply_voltage: 5V
   gpio:
-    min: 3.5V
+    min: 3.4V
     max: 5V
+  quiescent_current: 1mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/apa109
   - http://neon-world.com/en/product_detail.php?cid=59&id=167
@@ -60,3 +61,11 @@ sources:
     url: https://neon-world.com/uploads/soft/20180416/1523869790.pdf
     retrieved: '2026-12-25'
     notes: "APA-109-RGBW Rev 02 p5: 'The frequency FPWM' 1.2 KHZ typical"
+  electrical.gpio.min:
+    url: https://neon-world.com/uploads/soft/20180416/1523869790.pdf
+    retrieved: '2026-11-28'
+    notes: "p5: 'The signal input flip threshold VIH' 3.4 V minimum, VDD=5.0V"
+  electrical.quiescent_current:
+    url: https://neon-world.com/uploads/soft/20180416/1523869790.pdf
+    retrieved: '2026-11-28'
+    notes: "p5: 'Static power consumption IDD' 1 mA (typical)"
