@@ -226,6 +226,8 @@ prefs
 prerendered
 Qolor
 quindorintermittenttechnology
+raspberrypifoundation
+raspberrypiltd
 rackmount
 raspberrypi
 rebrands

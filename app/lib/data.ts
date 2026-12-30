@@ -153,6 +153,7 @@ export const IGNORED_COMMITS = new Set([
   '460f291565d9535d9916ddaed0fe542c2758c265', // link sweep: two moved links, one archived (3)
   '78baec73b6eaa869eaa63b59d508ee719ee861be', // protocol pages: wording from a copy review, no facts changed
   'd282db3e19a3c54e9739e42aa9c9551ef4abf25b', // boards sold with the product: host -> uses, from quotes already recorded (4)
+  '1dddfd51ad53221ca9131fd5b468c505de2c6b61', // links and names the 53 new entries needed
 ]);
 
 /**
