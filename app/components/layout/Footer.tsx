@@ -31,6 +31,9 @@ export function Footer() {
           <Link to="/compare" className="site-footer-link">
             Compare
           </Link>
+          <Link to="/shortlists" className="site-footer-link">
+            Shortlists
+          </Link>
           <Link to="/contribute" className="site-footer-link">
             Contribute
           </Link>

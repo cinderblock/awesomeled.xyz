@@ -17,6 +17,8 @@ import {
 import { useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import { parseFilters, getFilterDescription, LIST_VIEW_KEY } from '~/lib/table-state';
 import { CompareButton } from '~/components/compare/CompareTray';
+import { SaveMenu } from '~/components/shortlist/SaveMenu';
+import { entryRef } from '~/lib/compare';
 import { designerHref } from '~/lib/designer/links';
 import { GithubIcon, YoutubeIcon } from '~/components/ui/BrandIcons';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
@@ -625,6 +627,9 @@ function EntryPage({ loaderData }: Pick<Route.ComponentProps, 'loaderData'>) {
             <h1 className="page-title category-page-title">{entry.name}</h1>
             {status && <StatusBadge status={status} />}
             <CompareButton categoryId={category.id} entryId={String(entry.id)} name={entry.name} />
+            <SaveMenu
+              items={[{ ref: entryRef(category.id, String(entry.id)), name: entry.name }]}
+            />
             {loaderData.designer && (
               <Link className="btn btn--outline btn--sm" to={loaderData.designer}>
                 <PencilRuler size={14} aria-hidden="true" /> Use in the designer

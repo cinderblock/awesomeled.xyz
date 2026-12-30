@@ -53,6 +53,9 @@ export function Header() {
             <Link to="/protocols" className="btn btn--ghost site-nav-link">
               Protocols
             </Link>
+            <Link to="/shortlists" className="btn btn--ghost site-nav-link">
+              Shortlists
+            </Link>
             <Link to="/contribute" className="btn btn--ghost site-nav-link">
               Contribute
             </Link>

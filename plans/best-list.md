@@ -138,7 +138,7 @@ One line per source: what it lists, the date, and what was left out and why. All
 
 ## Open questions
 
-Of the audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas"), Cameron approved two on 2026-12-30: the "What's new" feed and "Suggest a correction" on each fact. The Excel export is a future goal, not needed now. Named shortlists are undecided: Cameron leans toward keeping the idea if it all stays in the browser. A projects site (existing installations, with links to the parts used) is a new future goal, probably on its own subdomain. All three are in [ROADMAP.md](../ROADMAP.md), "Future goals".
+Of the audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas"), Cameron approved two on 2026-12-30: the "What's new" feed and "Suggest a correction" on each fact. The Excel export is a future goal, not needed now. Named shortlists: Cameron said "build it" on 2026-12-30, and they are built (`/shortlists`, and "Save" on entry pages, the compare tray, and the compare page). They stay in the browser's storage (`awesomeled_shortlists`), with no way to share or move one yet. A projects site (existing installations, with links to the parts used) is a new future goal, probably on its own subdomain. The export and the projects site are in [ROADMAP.md](../ROADMAP.md), "Future goals".
 
 The datasheet mirror was full at 1024 MB. Cameron raised the repo variable `MIRROR_BUDGET_MB` to 1536 on 2026-12-30 ("We can grow in the future"). All 24 waiting sheets now have a copy (1231.4 MB stored, 80%). Another 21 have none because their hosts refuse or stall CI: Farnell, Eaton, Littelfuse, and Schurter. Raising it again needs a new yes.
 

@@ -140,6 +140,13 @@
   }
 }
 
+/* Shortlists is in the footer, and in every Save panel */
+@media (max-width: 1023px) {
+  .site-nav a[href='/shortlists'] {
+    display: none;
+  }
+}
+
 /* Up to tablets, the search box needs the room: Contribute is in the footer */
 @media (max-width: 860px) {
   .site-nav a[href='/contribute'] {

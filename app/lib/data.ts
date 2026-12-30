@@ -596,6 +596,7 @@ export function getAllRoutes(): string[] {
     '/designer',
     '/search',
     '/compare',
+    '/shortlists',
   ];
 
   routes.push('/database.csv.zip', '/database.yaml.zip', '/search-index.json');

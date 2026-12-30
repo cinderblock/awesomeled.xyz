@@ -1,6 +1,7 @@
 import { Scale, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
+import { SaveMenu } from '~/components/shortlist/SaveMenu';
 import {
   clearCompare,
   COMPARE_MAX,
@@ -114,6 +115,7 @@ function Tray({ items, href }: { items: CompareItem[]; href: string | null }) {
       ) : (
         <span className="compare-tray-hint">Pick one more to compare</span>
       )}
+      <SaveMenu items={items} className="btn btn--ghost btn--sm" />
       <button type="button" className="btn btn--ghost btn--sm" onClick={clearCompare}>
         Clear
       </button>

@@ -60,7 +60,7 @@ test.describe('What a shared link and a search engine see', () => {
   });
 
   test('views that are not content of their own stay out of the index', async ({ page }) => {
-    for (const path of ['/search?q=falcon', '/compare?e=controllers/falcon-f16v4']) {
+    for (const path of ['/search?q=falcon', '/compare?e=controllers/falcon-f16v4', '/shortlists']) {
       await gotoReady(page, path);
       expect(await meta(page, 'meta[name="robots"]'), path).toContain('noindex');
     }
@@ -117,6 +117,7 @@ test.describe('What a shared link and a search engine see', () => {
     // Not content: search results, comparisons, downloads
     expect(xml).not.toContain('/search');
     expect(xml).not.toContain('/compare');
+    expect(xml).not.toContain('/shortlists');
     expect(xml).not.toContain('.json');
   });
 
