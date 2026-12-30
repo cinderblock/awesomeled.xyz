@@ -48,8 +48,7 @@ const PER_HOST_GAP_MS = 1000;
 const TIMEOUT_MS = 15000;
 const STALE_MONTHS = 12;
 // Some sites 403/close on unknown agents; a browser-ish UA reduces false alarms.
-const USER_AGENT =
-  'Mozilla/5.0 (compatible; awesomeledlist-linkcheck/1.0; +https://awesomeled.xyz)';
+const USER_AGENT = 'Mozilla/5.0 (compatible; awesomeled-linkcheck/1.0; +https://awesomeled.xyz)';
 
 // Sites that answer 403 to this checker whether or not the page exists
 // (subdomains included). Only their 403s are set apart: a 404, a 5xx or a

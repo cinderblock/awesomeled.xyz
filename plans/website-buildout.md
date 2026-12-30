@@ -10,8 +10,8 @@ compare, rich filtering, shareable URLs, exports).
 
 ## Environment
 
-- Repo: `cinderblock/list.awesomeled.xyz` (public; GitHub Pages deploy on every push to `master`, CI is free).
-- Main checkout: `C:\Users\camer\git\Personal Projects\list.awesomeled.xyz`.
+- Repo: `cinderblock/awesomeled.xyz` (public; GitHub Pages deploy on every push to `master`, CI is free).
+- Main checkout: `C:\Users\camer\git\Personal Projects\awesomeled.xyz`.
 - Each workstream runs in its own T3 thread and git worktree, branched from `origin/master`.
 - Bun only. Checks: `bun run validate`, `bun run lint`, `bun run format:check`, typecheck, tests (see `package.json`).
 - Existing planning docs: `ROADMAP.md` (current queue), `plans/archive/TODO.md`, `plans/archive/OVERHAUL-PLAN.md` (history), `database/issues.txt` (known data bugs).
