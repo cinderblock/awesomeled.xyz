@@ -39,6 +39,10 @@ Where the designer says "verify" because the list is silent. Filling one makes i
 - Kulp K16 and K32 Pro and Max
 - WorldSemi WS2916, which has taken the WS2816's place on WorldSemi's product page
 
+## Output counts mean two things on boards that send pixels in software
+
+`io.max_outputs` counts the lines a chip's own hardware drives at once. The 8-bit AVR boards have no such hardware, and their entries disagree: 1 on the Arduino Micro and Teensy++ 2.0, 54 (every pin) on the Mega 2560, 6 on the ATtiny85, and nothing on the Uno Rev3 and Nano. The nRF52840 Feather's 21 is every pin too. To see it: `grep -n max_outputs database/microboards/*.yaml`. It matters because the designer offers a board by this count, so it leaves out the Uno and thinks the Mega runs 54 lines at once.
+
 ## Product links that now lead somewhere else
 
 - `diffusive-materials/rosco-diffusion`: the product page redirects to Rosco's myColor app

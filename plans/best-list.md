@@ -47,10 +47,11 @@ One at a time, in small batches, each pushed when `bun run check` passes. State 
 
 The first look at what is in the list shows gaps no visitor would expect. To confirm and fill, most used first:
 
-- [ ] Microboards: Raspberry Pi Pico and Pico 2, Arduino Uno and Nano, ESP32-S3 and ESP32-C3 boards, Seeed XIAO boards
-- [ ] Controllers: the current WLED boards (Athom, Gledopto, QuinLED), SP6xxE Bluetooth and Wi-Fi controllers, and the 2025 and 2026 releases from Falcon, Kulp, Advatek, ENTTEC, HinksPix, and Madrix
-- [ ] Drive libraries: `rpi_ws281x`, Espressif's `led_strip`, and Adafruit's DotStar library
-- [ ] Pattern drivers: Hyperion, HyperHDR, and the rest of the ambient-light family
+- [x] Microboards: 19 added (Raspberry Pi Pico, Arduino, Espressif DevKit, Seeed XIAO, LOLIN, and Adafruit boards)
+- [x] WLED and app controllers: 18 added (QuinLED, GLEDOPTO, Athom, SMLIGHT, DOMRAEM, Sperll, and Pimoroni)
+- [ ] Show and pro controllers: the current ranges of Falcon, Kulp, Advatek, ENTTEC, HinksPix, Madrix, and Diamex, and SMLIGHT's SLWF-11
+- [x] Drive libraries: 9 added
+- [x] Pattern drivers: 7 added, one ambient-light program waits (see Open questions)
 - [ ] Pixels and pixel ICs: makers' current catalogs (WorldSemi, Opsco, Titan, Sunmoon, UCS)
 - [ ] Connectors, adapters, level converters, decoders, diffusers, and commercial systems
 
@@ -81,16 +82,21 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 
 - Push `master` without asking. Never force-push. New pages, infrastructure changes, spending, and anything posted outside this repo need Cameron's yes each time.
 - No combined list of pixels and pixel ICs.
+- `io.max_outputs` on a microboard counts the lines its chip's own hardware drives at once (ESP32 8, ESP32-S3 4, ESP32-C3 2). WLED reaches more on some chips by adding I2S, which goes in `max_outputs_notes`.
 - A board that comes with a product is a `uses` link, and one the buyer has to supply is a `host` link (CONTRIBUTING.md, "Links between entries").
 - The earlier decisions in [improvement-round-2026-12.md](improvement-round-2026-12.md), [data-freshness.md](data-freshness.md), [data-doubts.md](data-doubts.md), and [missing-parts.md](missing-parts.md) still hold.
 
 ## What was checked
 
-Nothing yet. One line per source: what it lists, the date, and what was left out and why.
+One line per source: what it lists, the date, and what was left out and why. All 2026-12-30.
+
+- **Boards.** Espressif's dev-kit pages, the Arduino store, Adafruit's product feed, Seeed's store and wiki, and wemos.cc. Added what people use for pixels; the makers' sensor, camera, and display boards were left out as off topic.
+- **WLED controllers.** The WLED docs' controller list, quinled.info and its shop, gledopto.com and gledopto.eu's comparison page, athom.tech, sperll.com, domraem.com, and Pimoroni's product data. Left for later, being small variations of entries here: GLEDOPTO GL-C-016WL-D, 620WL, 012WL, DIN rail, and mini; DOM-ETH-802DM and 806DM; Athom LS11P-Dual, RF433, and Slim; and other Sperll models. Not looked into: the WLED list's cod.m, Zedfy, LedBox, and Serg74 boards. Sperll no longer lists SP511E, SP617E, and SP621E, and Pimoroni's Plasma Stick 2040 W is sold out.
+- **Software.** GitHub projects by stars with a commit since 2025-06-01, for ws2812, neopixel, ws281x, apa102, sk6812, and ambilight. Left out: apa102-pi (one chip, one board), and Syncronorm's Depence, which runs fountains and stages and doesn't name pixels. Not looked into: Diffuse and fppconnect.
 
 ## Open questions
 
-None yet. The audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas") go to Cameron as one short message.
+One ambient-light program is waiting for an answer Cameron was asked for in the thread. The audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas") go to Cameron as one short message.
 
 ## Findings and gotchas
 
@@ -98,6 +104,7 @@ None yet. The audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas") g
 - Scanned sheets with no text layer, so not read for thresholds: APA106, PL9823, WS2815-RGBW, APA101, UCS2904 (second edition), WS2808 (first edition), WS2811 V1.52.
 - Fuwei Electronics (fuweidianzi.cn, plain HTTP) publishes datasheets for its FW parts. ENTTEC's pixel-protocol pages, 404 on 2026-12-11, answer again.
 - Browser tests: `rbuild` on the build host runs three e2e files in 2 minutes with 3 workers. `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` has to be set.
+- `eslint --fix` also rewrites words inside source quotes ("WiFi" becomes "Wi-Fi").
 - The build host is taken on 2026-12-30 from 2:15 to 7:00 AM PST (10:15–15:00Z).
 
 ## Things not to do
