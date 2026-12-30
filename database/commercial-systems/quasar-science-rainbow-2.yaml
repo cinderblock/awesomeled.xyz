@@ -1,0 +1,85 @@
+name: Quasar Science Rainbow 2
+status: active
+release_year: 2022
+creator:
+  name: Quasar Science
+  url: https://www.quasarscience.com/
+notes: 'Pixel tube for film and video, with one row of pixels: 10 in the 2 ft tube, 24 in the 4 ft, and 48 in the 8 ft. Pixels can be driven singly or in groups. Whites run from 1750 K to 10,000 K, with a CRI of up to 95. It takes wired and wireless DMX, sACN, and Art-Net without a separate data box. It runs from a wall outlet or from DC, such as a battery on a plate that is sold separately. The maker calls its LEDs RGBX; its product page and quick start guide do not say what the X stands for.'
+core_tech: DMX, sACN, Art-Net, CRMX, W-DMX, and Bluetooth
+images:
+  - file: quasar-science-rainbow-2.webp
+    source: https://www.quasarscience.com/products/rainbow-2
+    credit: Quasar Science
+links:
+  product: https://www.quasarscience.com/products/rainbow-2
+pricing:
+  examples:
+    - item: Rainbow 2, 2 ft (Q25R2)
+      pixels: 10
+      price: 865
+      source:
+        vendor: Quasar Science (US store)
+        part: 924-2301
+        url: https://www.quasarscience.com/products/rainbow-2
+        retrieved: '2026-12-30'
+        notes: 25 W, with AC and DC power cords
+    - item: Rainbow 2, 4 ft (Q50R2)
+      pixels: 24
+      price: 1170
+      source:
+        vendor: Quasar Science (US store)
+        part: 924-2302
+        url: https://www.quasarscience.com/products/rainbow-2
+        retrieved: '2026-12-30'
+        notes: 50 W; sold out on this date
+    - item: Rainbow 2, 8 ft (Q100R2)
+      pixels: 48
+      price: 1930
+      source:
+        vendor: Quasar Science (US store)
+        part: 924-2303
+        url: https://www.quasarscience.com/products/rainbow-2
+        retrieved: '2026-12-30'
+        notes: 100 W; sold out on this date
+  tier: pro-kit
+related:
+  - type: related
+    ref: commercial-systems/quasar-science-double-rainbow
+    notes: The same maker's light with two rows of pixels
+    source:
+      url: https://www.quasarscience.com/products/double-rainbow
+      retrieved: '2026-12-30'
+  - type: related
+    ref: commercial-systems/astera-titan-tube
+    notes: A pixel tube for the same film work, with a battery inside
+    source:
+      url: https://astera-led.com/wp-content/uploads/Datasheet_Titan-Tube_V4-1.pdf
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://www.quasarscience.com/products/rainbow-2
+    retrieved: '2026-12-30'
+    notes: The 2 ft tube is for sale at $865; the 4 ft and 8 ft are listed as sold out
+  release_year:
+    url: https://theasc.com/articles/quasar-science-releases-rainbow-2-double-rainbow
+    retrieved: '2026-12-30'
+    notes: 'American Cinematographer, February 21, 2022: "Quasar Science has released the Rainbow 2 and Double Rainbow tubular LED lights"'
+  core_tech:
+    url: https://www.quasarscience.com/products/rainbow-2
+    retrieved: '2026-12-30'
+    notes: 'Wired: DMX, sACN, Art-Net Wireless: CRMX, W-DMX, Bluetooth, sACN and Art-Net'
+  specs.pixels_per_run:
+    url: https://image.vps.videndum.com/lib/fe3a11737364047e741473/m/1/e0ad5bc8-abdc-494c-a61d-9019e8c5c04b.pdf
+    retrieved: '2026-12-30'
+    notes: "Quick Start Guide: 'the Q25R2's 10 individually controllable pixels', 'the Q50R2's 24 individually controllable pixels', and 'the Q100R2's 48 individually controllable pixels'; the longest tube is given here"
+  pricing.tier:
+    url: https://www.quasarscience.com/products/rainbow-2
+    retrieved: '2026-12-30'
+    notes: "'the ultimate linear LED for motion picture and content creation', run over DMX, sACN, or Art-Net; sold at a list price"
+  notes:
+    url: https://www.quasarscience.com/products/rainbow-2
+    retrieved: '2026-12-30'
+    notes: "Pixels: 10 pixels, 24 pixels; 'CCT 1,750-10,000k with high color rendition (SSI up to 91, TM30 up to 94, CRI up to 95)'; 'With no need for additional data boxes, receivers or transmitters'; universal AC input and an auxiliary DC input 'for use with power bricks and battery packs'; the battery plate is sold as an accessory; 'RGBX Spectral Science Color Engine'"
+specs:
+  pixels_per_run: 48
+target_market: Film and video

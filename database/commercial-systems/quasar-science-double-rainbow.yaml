@@ -1,0 +1,76 @@
+name: Quasar Science Double Rainbow
+status: active
+release_year: 2022
+creator:
+  name: Quasar Science
+  url: https://www.quasarscience.com/
+notes: 'Pixel light for film and video, with two rows of pixels side by side: 20 pixels in the 2 ft light and 48 in the 4 ft. Pixels can be driven singly or in groups. Whites run from 1750 K to 10,000 K, with a CRI of up to 95. It takes wired and wireless DMX, sACN, and Art-Net without a separate data box, and has a network switch built-in. It runs from a wall outlet or from DC, such as a battery on a plate that is sold separately. The maker calls its LEDs RGBX; its product page and quick start guide do not say what the X stands for.'
+core_tech: DMX, sACN, Art-Net, CRMX, W-DMX, and Bluetooth
+images:
+  - file: quasar-science-double-rainbow.webp
+    source: https://www.quasarscience.com/products/double-rainbow
+    credit: Quasar Science
+links:
+  product: https://www.quasarscience.com/products/double-rainbow
+pricing:
+  examples:
+    - item: Double Rainbow, 2 ft (RR50)
+      pixels: 20
+      price: 1415
+      source:
+        vendor: Quasar Science (US store)
+        part: 925-2301
+        url: https://www.quasarscience.com/products/double-rainbow
+        retrieved: '2026-12-30'
+        notes: 50 W; sold out on this date
+    - item: Double Rainbow, 4 ft (RR100)
+      pixels: 48
+      price: 1990
+      source:
+        vendor: Quasar Science (US store)
+        part: 925-2302
+        url: https://www.quasarscience.com/products/double-rainbow
+        retrieved: '2026-12-30'
+        notes: 100 W, with AC and DC power cords
+  tier: pro-kit
+related:
+  - type: related
+    ref: commercial-systems/quasar-science-rainbow-2
+    notes: The same maker's tube with one row of pixels
+    source:
+      url: https://www.quasarscience.com/products/rainbow-2
+      retrieved: '2026-12-30'
+  - type: related
+    ref: commercial-systems/aputure-infinibar-pb12
+    notes: A pixel bar for the same film work, with a battery inside
+    source:
+      url: https://aputure.com/en-US/products/infinibar-pb12
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://www.quasarscience.com/products/double-rainbow
+    retrieved: '2026-12-30'
+    notes: The 4 ft light is for sale at $1,990; the 2 ft is listed as sold out
+  release_year:
+    url: https://theasc.com/articles/quasar-science-releases-rainbow-2-double-rainbow
+    retrieved: '2026-12-30'
+    notes: 'American Cinematographer, February 21, 2022: "Quasar Science has released the Rainbow 2 and Double Rainbow tubular LED lights"'
+  core_tech:
+    url: https://www.quasarscience.com/products/double-rainbow
+    retrieved: '2026-12-30'
+    notes: 'Wired: DMX, sACN, Art-Net Wireless: CRMX, W-DMX, Bluetooth, sACN and Art-Net'
+  specs.pixels_per_run:
+    url: https://image.vps.videndum.com/lib/fe3a11737364047e741473/m/1/d60ef01b-627a-4ef1-a6dc-1795c78700d9.pdf
+    retrieved: '2026-12-30'
+    notes: "Quick Start Guide: 'the RR50's 20 individually controllable pixels' and 'the RR100's 48 individually controllable pixels'; the longer light is given here"
+  pricing.tier:
+    url: https://www.quasarscience.com/products/double-rainbow
+    retrieved: '2026-12-30'
+    notes: "'Double Rainbow (RR) Linear LED, with its two rows of high fidelity RGBX pixels', run over DMX, sACN, or Art-Net; sold at a list price"
+  notes:
+    url: https://www.quasarscience.com/products/double-rainbow
+    retrieved: '2026-12-30'
+    notes: "Pixels: '2 Rows of 10 = 20 Total', '2 Rows of 24 = 48 Total'; 'CCT 1,750-10,000k with high color rendition (SSI up to 91, TM30 up to 94, CRI up to 95)'; 'equipped with both an Ethernet Node and a Network Switch'; universal AC input and an auxiliary DC input 'for use with power bricks and battery packs'; the battery plate is sold as an accessory; 'RGBX Spectral Science Color Engine'"
+specs:
+  pixels_per_run: 48
+target_market: Film and video
