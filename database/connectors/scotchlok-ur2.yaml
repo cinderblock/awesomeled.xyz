@@ -1,0 +1,59 @@
+name: Scotchlok UR2
+creator: 3M
+notes:
+  Gel-filled button splice for two or three solid copper wires. Push the wires in and squeeze it
+  shut; no stripping. Made for telephone cable. Splicing one three-wire pixel string takes three of them.
+  The UR2-D is the dry version, without gel.
+aliases:
+  - 3M Scotchlok UR2
+  - Scotchlok
+  - UR2
+datasheet:
+  url: https://www.farnell.com/datasheets/1720621.pdf
+  language: en
+  date: '2012'
+mechanical:
+  min_pins: 2
+  max_pins: 3
+  wire_to_wire: true
+  pcb_mount: false
+sources:
+  notes:
+    - url: https://www.farnell.com/datasheets/1720621.pdf
+      retrieved: '2026-12-30'
+      notes:
+        "'accept two or three solid copper conductors that can be of different wire gauges, for butt
+        splicing. The UR2 connectors are filled with a sealant to provide moisture resistance. The UR2-D
+        connector is a dry version.'; published by 3M's Communication Markets Division"
+    - url: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+      retrieved: '2026-12-30'
+      notes: "'1 CLICKIT replaces the need for 3 equivalent Scotchloks'"
+  mechanical.max_pins:
+    url: https://www.farnell.com/datasheets/1720621.pdf
+    retrieved: '2026-12-30'
+    notes: "'accept two or three solid copper conductors'"
+  termination.idc:
+    url: https://www.farnell.com/datasheets/1720621.pdf
+    retrieved: '2026-12-30'
+    notes: "'wire insulation displacement contact'; 'No stripping of wire insulation required.'"
+  termination.smallest_gauge:
+    url: https://cdn.shopify.com/s/files/1/1845/4805/files/3M-UR2.pdf
+    retrieved: '2026-12-30'
+    notes: "3M sheet: '2 or 3 wire, 0.4mm - 0.9mm (26-19 AWG)'"
+  termination.largest_gauge:
+    url: https://cdn.shopify.com/s/files/1/1845/4805/files/3M-UR2.pdf
+    retrieved: '2026-12-30'
+    notes: "3M sheet: '2 or 3 wire, 0.4mm - 0.9mm (26-19 AWG)'"
+  technical_notes:
+    url: https://cdn.shopify.com/s/files/1/1845/4805/files/3M-UR2.pdf
+    retrieved: '2026-12-30'
+    notes: '3M sheet: ''2.08mm/.082" max insulation O.D.'''
+technical_notes:
+  - Takes insulation up to 2.08 mm (0.082 in) across
+termination:
+  solder: false
+  screw_terminal: false
+  crimp: false
+  idc: true
+  smallest_gauge: 26
+  largest_gauge: 19

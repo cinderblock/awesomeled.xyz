@@ -1,0 +1,83 @@
+name: Wago 2273
+status: active
+creator:
+  name: Wago
+  url: https://www.wago.com
+  page: https://www.wago.com/global/installation-terminal-blocks-and-connectors/push-wire-splicing-connector/p/2273-203
+notes:
+  'Small push-in splice for solid wire. It does not take stranded wire, which most LED strip leads
+  and low-voltage cable are: use the lever-operated Wago 221 for that.'
+aliases:
+  - 2273-202
+  - 2273-203
+  - 2273-208
+  - PUSH WIRE splicing connector
+datasheet:
+  url: https://www.farnell.com/datasheets/4524697.pdf
+  language: en
+  date: '2025-04-01'
+images:
+  - file: wago-2273.webp
+    source: https://www.wago.com/global/installation-terminal-blocks-and-connectors/push-wire-splicing-connector/p/2273-203
+    credit: WAGO
+links:
+  product: https://www.wago.com/global/installation-terminal-blocks-and-connectors/push-wire-splicing-connector/p/2273-203
+mechanical:
+  outline: Rectangular
+  contact_type: Spring
+  min_pins: 2
+  max_pins: 8
+  wire_to_wire: true
+  pcb_mount: false
+ratings:
+  max_current: 24A
+  max_voltage: 450V
+related:
+  - type: related
+    ref: connectors/wago-221
+    notes: Lever-operated splice that also takes stranded wire
+    source:
+      url: https://www.wago.com/us/products/electrical-interconnect/discover-wire-and-splicing-connectors/221-series-levernuts
+      retrieved: '2026-12-30'
+      notes: all conductor types ranging from 24-10 AWG
+sources:
+  status:
+    url: https://www.wago.com/global/installation-terminal-blocks-and-connectors/push-wire-splicing-connector/p/2273-203
+    retrieved: '2026-12-30'
+    notes: In the current WAGO catalog
+  notes:
+    url: https://www.wago.com/global/installation-terminal-blocks-and-connectors/push-wire-splicing-connector/p/2273-203
+    retrieved: '2026-12-30'
+    notes: "'PUSH WIRE® splicing connector; for solid conductors; max. 2.5 mm²'"
+  mechanical.min_pins:
+    url: https://www.wago.com/global/installation-terminal-blocks-and-connectors/push-wire-splicing-connector/p/2273-202
+    retrieved: '2026-12-30'
+    notes: "'2-conductor'"
+  mechanical.max_pins:
+    url: https://www.wago.com/global/installation-terminal-blocks-and-connectors/push-wire-splicing-connector/p/2273-208
+    retrieved: '2026-12-30'
+    notes: "'8-conductor'"
+  ratings.max_current:
+    url: https://www.farnell.com/datasheets/4524697.pdf
+    retrieved: '2026-12-30'
+    notes: "WAGO data sheet for the 2273-203: 'Rated current 24 A' (IEC/EN 60998)"
+  ratings.max_voltage:
+    url: https://www.farnell.com/datasheets/4524697.pdf
+    retrieved: '2026-12-30'
+    notes: "WAGO data sheet for the 2273-203: 'Nominal voltage 450 V'"
+  termination.smallest_gauge:
+    url: https://www.farnell.com/datasheets/4524697.pdf
+    retrieved: '2026-12-30'
+    notes: "'Solid conductor 0.5 … 2.5 mm² / 20 … 16 AWG'"
+  termination.largest_gauge:
+    url: https://www.farnell.com/datasheets/4524697.pdf
+    retrieved: '2026-12-30'
+    notes: "'Solid conductor 0.5 … 2.5 mm² / 20 … 16 AWG'"
+termination:
+  solder: false
+  screw_terminal: false
+  crimp: false
+  smallest_gauge: 20
+  largest_gauge: 16
+wiring:
+  colors: Clear, with a cover color for each size

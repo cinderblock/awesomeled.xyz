@@ -1,0 +1,85 @@
+name: CLICKITS
+status: active
+creator:
+  name: Experience Lights
+  url: https://store.experiencelights.com
+  page: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+notes:
+  Gel-filled splice that joins all three wires of a pixel string at once, for outdoor repairs and
+  pigtails. Cut the wire, push it in, and squeeze it shut. Made for normal pixel wire, not the thin wire
+  of seed or pebble pixels. The V2 does not need the three wires pulled apart, and also comes with four
+  wires.
+aliases:
+  - CLICKIT
+common_applications:
+  - Repairing pixel strings
+  - Attaching pigtails
+images:
+  - file: clickits.webp
+    source: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+    credit: Experience Lights
+links:
+  product: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+mechanical:
+  outline: Rectangular
+  min_pins: 3
+  max_pins: 4
+  wire_to_wire: true
+  pcb_mount: false
+price:
+  - qty: 10
+    price: 1.05
+  - qty: 100
+    price: 0.825
+  - qty: 1000
+    price: 0.715
+price_source:
+  retrieved: '2026-12-30'
+  url: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+  vendor: Experience Lights
+  notes: 'V2, three-wire: packs of 10 ($10.50), 100 ($82.50), and 1,000 ($715)'
+ratings:
+  max_current: 5A
+  ip_rating: IP64
+related:
+  - type: related
+    ref: connectors/scotchlok-ur2
+    notes: One CLICKIT does the work of three
+    source:
+      url: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+      retrieved: '2026-12-30'
+      notes: "'1 CLICKIT replaces the need for 3 equivalent Scotchloks'"
+sources:
+  status:
+    url: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+    retrieved: '2026-12-30'
+    notes: V2 packs in stock
+  notes:
+    url: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+    retrieved: '2026-12-30'
+    notes: "'Custom crafted 3-wire connector'; 'not designed to support the small gauge wire found
+      in seed, pebble or EVO pixels'; 'No need to separate the wires. Simply cut the wire, insert, and
+      press it closed.'; '4-Wire variant'"
+  ratings.max_current:
+    url: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+    retrieved: '2026-12-30'
+    notes: "'Rated up to 5A'"
+  ratings.ip_rating:
+    url: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+    retrieved: '2026-12-30'
+    notes: "'Gel filled for a reliable IP64 connection'"
+  termination.idc:
+    url: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+    retrieved: '2026-12-30'
+    notes: "'No need to strip the wire'; 'Metal pieces are embedded into the plastic part'"
+  technical_notes:
+    url: https://store.experiencelights.com/clickits-super-fast-pixel-splicing/
+    retrieved: '2026-12-30'
+    notes: "'Supports pixel wire with a max 2.20mm insulation outer diameter.'"
+technical_notes:
+  - Takes insulation up to 2.20 mm across
+termination:
+  solder: false
+  screw_terminal: false
+  crimp: false
+  idc: true

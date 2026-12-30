@@ -1,0 +1,52 @@
+name: USB-C
+status: active
+creator:
+  name: USB Implementers Forum
+  url: https://www.usb.org
+  page: https://www.usb.org/usb-type-cr-cable-and-connector-specification
+notes:
+  Power and data inlet on small pixel controllers and microcontroller boards. The connector itself
+  can carry 240 W, 5 A at 48 V, but only when the supply, the cable, and the device all support USB Power
+  Delivery at that level. Check what the board asks for before planning pixels around it.
+aliases:
+  - USB Type-C
+  - Type-C
+common_applications:
+  - 5 V power inlet on small controllers
+  - Flashing and serial data on microcontroller boards
+images:
+  - file: usb-c.webp
+    source: https://commons.wikimedia.org/wiki/File:USB-C_connector_and_receptacle.webp
+    credit: Wikideas1
+    license: CC0
+links:
+  product: https://www.usb.org/usb-type-cr-cable-and-connector-specification
+mechanical:
+  gendered: true
+  pcb_mount: SMT
+other_links:
+  - https://gct.co/files/specs/usb4105-spec.pdf
+  - https://www.usb.org/usb-charger-pd
+ratings:
+  max_current: 5A
+  max_current_notes: All power pins together, not per contact
+  max_voltage: 48V
+sources:
+  notes:
+    url: https://www.usb.org/usb-charger-pd
+    retrieved: '2026-12-30'
+    notes:
+      "'enable delivering up to 240W of power over full featured USB Type-C cable and connector';
+      'New 28V, 36V, and 48V fixed voltages enable up to 140W, 180W and 240W power levels, respectively.'"
+  ratings.max_current:
+    url: https://gct.co/files/specs/usb4105-spec.pdf
+    retrieved: '2026-12-30'
+    notes: "GCT USB4105 receptacle, 4.1: '5.00A collectively for VBUS pins'"
+  ratings.max_voltage:
+    url: https://gct.co/files/specs/usb4105-spec.pdf
+    retrieved: '2026-12-30'
+    notes: "GCT USB4105 receptacle, 4.2 and 4.3: '48V DC', '240W'"
+  mechanical.pcb_mount:
+    url: https://gct.co/files/specs/usb4105-spec.pdf
+    retrieved: '2026-12-30'
+    notes: "GCT USB4105: 'USB Type C Receptacle for USB2.0, SMT Type, PCB Top Mount'"
