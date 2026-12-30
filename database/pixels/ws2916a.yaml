@@ -1,0 +1,135 @@
+name: WS2916A
+status: active
+release_year: 2026
+creator:
+  name: WorldSemi
+  url: https://www.world-semi.com/
+  page: https://www.world-semi.com/products/ws2916a.html
+notes: 16-bit 5V pixel with a current-gain word at the start of every frame and a backup data input; the brighter of the WS2916 pair
+color:
+  order: GRB
+  channel_bits: 16
+  brightness_control:
+    bits: 5
+    method: current
+    scope: per_channel
+    notes: 'One gain word at the start of the frame sets the whole chain, not each LED: 32 steps from 0 to 16.5mA'
+  pwm_frequency: 10kHz
+  pwm_frequency_notes: The 5050 part; the WS2916A-MINI sheet says 2kHz
+data:
+  protocol: ws2816a
+  protocol_basis: datasheet
+  protocol_notes: GRB order; 16-bit gain word; backup input
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 48
+  backup_line: true
+datasheet:
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+  version: V1.0
+  language: en
+  date: '2026-08-22'
+  editions:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-mini-2.1.pdf
+      version: V1.0
+      language: en
+      host: manufacturer
+      notes: WS2916A-MINI, the 3535 package
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2121-2.5.pdf
+      version: V1.0
+      language: en
+      date: '2026-08-22'
+      host: manufacturer
+      notes: WS2916A-2121, the 2121 package
+  discrepancies:
+    - The data-transmission drawing shows only the 48-bit words and leaves out the gain word that the data structure lists
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 3.7-5.3V in the sheet; the maker's catalog says 3.3-5.5V
+  channel_current: 16mA
+  channel_current_notes: At full gain (32 steps from 0 to 16.5mA)
+  gpio:
+    min: 2.75V
+    min_notes: 0.55 × VDD, at a 5V supply
+  quiescent_current: 0.6mA
+physical:
+  packages:
+    - '5050'
+    - '3535'
+    - '2121'
+  pin_count: 6
+related:
+  - type: related
+    ref: pixels/ws2816a
+    notes: 'Takes the same frame: a gain word, then 48 bits per LED'
+sources:
+  status:
+    url: https://www.world-semi.com/products/ws2916a.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current catalog, with a datasheet and a sample request
+  release_year:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p11 change record: 'V1.0 New 20260822'"
+  color.order:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: '48-bit RGB grayscale data structure, high-bit first transmission, sent in GRB sequence'"
+  color.channel_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'Each channel has up to 16 bits of grayscale data. Each channel has 32 levels of current gain.'"
+  color.brightness_control:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: 'p5: a 16-bit gain word, IG4 to IB0 and a check bit; p6: gain table, 0 to 16.50 mA'
+  color.pwm_frequency:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+      retrieved: '2026-12-30'
+      notes: "p1: 'RGB Port with 10KHz refresh frequency'"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-mini-2.1.pdf
+      retrieved: '2026-12-30'
+      notes: "p2: 'Refresh Frequency is 2KHz'"
+  data.protocol:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p4: T0H 200 to 380ns, T1H 540ns to 1µs, bit at least 1.25µs, reset over 280µs; p5: a 16-bit gain word ('The check code can be either 0 or 1'), then 48 bits per LED"
+  data.bitrate:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The data transmission speed can reach up to 800Kbps'"
+  data.backup_line:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p2: pin 6 BI 'Bypass signal input', pin 1 BO 'Bypass signal output'"
+  electrical.supply_voltage:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: 'Power supply voltage VDD' +3.7 to +5.3 V"
+    - url: https://www.world-semi.com/products/ws2916a.html
+      retrieved: '2026-12-30'
+      notes: "'3.3V-5.5V - 16mA'"
+  electrical.channel_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Port output current Iout' 16 mA typical; p6: 16.50 mA at gain 1F"
+  electrical.gpio.min:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'High-level input voltage VIH' 0.55VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Quiescent current IVDD' 0.6 mA typical at DC=5V"
+  physical.packages:
+    url: https://www.world-semi.com/products/ws2916a.html
+    retrieved: '2026-12-30'
+    notes: "'Package options: 5050, 3535, 2121'"
+variants:
+  - name: WS2916A-MINI
+    suffix: -MINI
+    differences: 3535 package
+  - name: WS2916A-2121
+    suffix: '-2121'
+    differences: 2121 package

@@ -1,0 +1,111 @@
+name: WS2813B-RGBW
+status: active
+release_year: 2026
+creator:
+  name: WorldSemi
+  url: https://www.world-semi.com/
+  page: https://www.world-semi.com/products/ws2813b-rgbw-v1.html
+notes: 5V RGBW pixel with a backup data input, so one dead LED does not cut off the rest of the strip
+aliases:
+  - WS2813B-RGBW-V1
+color:
+  order: GRBW
+  channel_bits: 8
+  pwm_frequency: 4kHz
+data:
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: GRBW order; backup input
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 32
+  backup_line: true
+datasheet:
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+  version: V1.4
+  language: en
+  date: '2026-08-28'
+  discrepancies:
+    - The electrical table gives a quiescent current of 0.6mA; the heading of the LED table says 2mA
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 3.7-5.3V
+  channel_current: 15mA
+  channel_current_notes: Each color, white included; the maker's catalog says 16mA
+  gpio:
+    min: 3.5V
+    min_notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 0.6mA
+physical:
+  packages:
+    - '5050'
+  pin_count: 6
+related:
+  - type: variant
+    ref: pixels/ws2813
+  - type: variant
+    ref: pixels/ws2815-rgbw
+    notes: The 12V version
+sources:
+  status:
+    url: https://www.world-semi.com/products/ws2813b-rgbw-v1.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current catalog, with a datasheet and a sample request
+  release_year:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p10 change record: 'V1.0 New 20260331'"
+  aliases:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p10 change record: 'V1.4 Change P/N to WS2813B-RGBW-V1'"
+  color.order:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: 'Data transmit in order of GRBW, high bit data is first'"
+  color.channel_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The gray levels of each pixel's 4 basic colors are of 256 levels'"
+  color.pwm_frequency:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The refresh frequency reaches to 4KHz'"
+  data.protocol:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: 'p4: T0H 220 to 380ns, T1H 580ns to 1µs, bit at least 1.25us, reset over 280µs; p5: 32 bits per LED'
+  data.bitrate:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'Data transmitting at speeds of up to 800Kbps'"
+  data.backup_line:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: pin 2 BIN 'Backup Control data signal input'"
+  electrical.supply_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The 5V power supply voltage'; p3: VDD +3.7 to +5.3 V"
+  electrical.channel_current:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: p4, LED characteristics at a working current of 15mA, 'W=15mA'
+    - url: https://www.world-semi.com/products/ws2813b-rgbw-v1.html
+      retrieved: '2026-12-30'
+      notes: "'4.0V-5.3V · 16mA'"
+  electrical.gpio.min:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'High-level Input VIH' 0.7VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Quiescent Current Io' 0.6 mA typical at DC=5V"
+  physical.packages:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'integrated in a package of 5050 components'"
+technical_notes:
+  - Offered with pure (6000-6500K), natural (3500-4500K), or warm (2700-3200K) white

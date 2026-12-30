@@ -1,0 +1,107 @@
+name: WS2812A
+status: active
+release_year: 2026
+creator:
+  name: WorldSemi
+  url: https://www.world-semi.com/
+  page: https://www.world-semi.com/products/ws2812a.html
+notes: High-power WS2812 in a flat 5054 package, for bright 5V lighting
+aliases:
+  - WS2812A-5054MP
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 2kHz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+  version: V1.0
+  language: en
+  date: '2026-08-13'
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 3.7-5.7V in the sheet; the maker's catalog says 4.0-5.3V
+  channel_current: 34mA
+  channel_current_notes: The maker's catalog says 32mA
+  gpio:
+    min: 3.5V
+    min_notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 0.6mA
+physical:
+  packages:
+    - '5054'
+  pin_count: 6
+related:
+  - type: variant
+    ref: pixels/ws2812
+sources:
+  status:
+    url: https://www.world-semi.com/products/ws2812a.html
+    retrieved: '2026-12-30'
+    notes: "In the maker's current catalog: '4.0–5.3 V · 32 mA · 5054 package', 'High-brightness addressable RGB LED in a 5054 package'"
+  release_year:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p8 change record: 'V1.0 NEW 20260813'"
+  aliases:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: The sheet is headed WS2812A-5054MP-V1
+  color.order:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: 'Data transmit in order of GRB, high bit data at first'"
+  color.channel_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'OUT R/G/B output gray level: 256 gray scale'"
+  color.pwm_frequency:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'Port Refresh frequency is of 2KHz'"
+  data.protocol:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: 'p4: T0H 220 to 380ns, T1H 580ns to 1µs, bit at least 1.25us, reset over 280µs; p5: 24 bits per LED'
+  data.bitrate:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'Send data at speeds of 800Kbps'"
+  data.backup_line:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: one data input, DIN'
+  electrical.supply_voltage:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: 'Power supply voltage VDD' +3.7 to +5.7 V"
+    - url: https://www.world-semi.com/products/ws2812a.html
+      retrieved: '2026-12-30'
+      notes: "'4.0–5.3 V'"
+  electrical.channel_current:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "p4, LED characteristics: each color's brightness at 34mA, DC=5V"
+    - url: https://www.world-semi.com/products/ws2812a.html
+      retrieved: '2026-12-30'
+      notes: "'32 mA'"
+  electrical.gpio.min:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'High Voltage Input VIH' 0.7VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Quiescent current Io' 0.6 mA typical at DC=5V"
+  physical.packages:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'integrated in a 5054 package'"
