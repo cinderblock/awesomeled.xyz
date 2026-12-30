@@ -28,10 +28,6 @@ Where the designer says "verify" because the list is silent. Filling one makes i
 
 - Falcon F48V4, between the F48 and the F48V5. Sold out in the maker's store on 2026-12-30.
 
-## Output counts mean two things on boards that send pixels in software
-
-`io.max_outputs` counts the lines a chip's own hardware drives at once. The 8-bit AVR boards have no such hardware, and their entries disagree: 1 on the Arduino Micro and Teensy++ 2.0, 54 (every pin) on the Mega 2560, 6 on the ATtiny85, and nothing on the Uno Rev3 and Nano. The nRF52840 Feather's 21 is every pin too. To see it: `grep -n max_outputs database/microboards/*.yaml`. It matters because the designer offers a board by this count, so it leaves out the Uno and thinks the Mega runs 54 lines at once.
-
 ## Fields the power-parts research wanted and the schemas lack
 
 Not added, because each needs a second example first: `output.mode` (constant voltage or constant current), detail in `protections` such as hiccup or latch-off, `input.dc_voltage`, notes beside `full_load_temperature` and `output.ripple`, `wiring.lead_gauges[]` for holders sold with several lead sizes, `features.sealed`, `insulation.jacket_material`, `electrical.ampacity_ambient`, and `variants[]` for color and spool-length order codes.

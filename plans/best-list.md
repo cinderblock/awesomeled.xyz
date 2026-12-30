@@ -68,11 +68,11 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 - [x] A sealed 5 V supply (Mean Well LPV-60-5 and LPV-100-5; 60 W is the most Mean Well seals at 5 V), and fuses with holders above 32 V (Littelfuse 58 V MINI in the FHM holders, Schurter SHT in the Bussmann S-8301-6 or Schurter FXP). An outdoor 5 V design and a 48 V design now fill every power slot with real parts
 - [x] Supplies that run on only one kind of mains (LPV-150, LPVL-150) say so and rank behind those that run on both
 - [x] Adapters without output counts or a host board: the ones still made that sit on a board are linked (the two Evil Genius shields, SparkFun's DMX shield, and the two ArtGateOne boards), and the boards they need were added (HUZZAH32, ESP32 Feather V2, Feather M4 Express, and SparkFun Thing Plus). What is left can't be: four amplifiers and receivers that take a data line, not a board; Plasma 2040, which is a controller by itself; a memory-card adapter; two eBay boards whose listings refuse to load; and discontinued boards
-- [ ] ISSUES.md "Designer facts that depend on unrecorded data"
+- [x] Boards that send pixels in software: output counts from the drivers' source (AVR 1, nRF52840 4, SAMD21 by its timer pins), and a pixel limit from the board's memory. What is left in ISSUES.md "Facts the designer has to call unknown" has no maker statement to cite
 
 ### 5. It stays true by itself
 
-- [ ] Read a year of the monthly report and list what a person did by hand
+- [x] Read a year of the monthly report and list what a person did by hand: 14 dead links from 2026-07 to 2026-12 (archive copy and `dead_links`, still a person's call), moved links followed one by one (the report now lists them under MOVED), stale prices read again (`check-prices` does it), and links that refuse scripts looked at again and again (listed apart as BLOCKED)
 - [x] The datasheet robot's pull request closed itself when one host was down: each run now starts from the mirrors the last unmerged run made
 - [x] The monthly run reads prices again at their shops (`scripts/check-prices.ts`). On its first run, 2026-12-30: 283 of 379 confirmed, 19 LCSC prices rewritten, 8 corrected by hand, and 72 on pages with no readable price (Waytek, Fisheries Supply, TI's single-piece prices, OSH Park, and Raspberry Pi's PDFs are most of them). Confirmed ones go in a pull request; changed ones are listed in the rolling issue
 
