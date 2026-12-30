@@ -1,6 +1,9 @@
 name: LED Strip Driver Module
 creator: diymore
 notes: P9813 (clocked CIN/DIN input) to three high-current MOSFET outputs for a 12V RGB strip; cascadable.
+inputs:
+  protocols:
+    - P9813
 outputs:
   count: 3
   types:
@@ -18,6 +21,9 @@ price_source:
   retrieved: '2026-11-18'
   url: https://www.aliexpress.us/w/wholesale-led-strip-driver-module-v1.0.html
   vendor: AliExpress (street)
+related:
+  - type: uses
+    ref: pixel-ics/p9813
 sources:
   notes:
     url: https://www.diymore.cc/products/full-color-rgb-led-strip-driver-module-shield-for-arduino-stm32-avr-v1-0
@@ -27,3 +33,7 @@ sources:
     url: https://www.diymore.cc/products/full-color-rgb-led-strip-driver-module-shield-for-arduino-stm32-avr-v1-0.js
     retrieved: '2026-11-18'
     notes: '"vendor":"diymore"'
+  inputs.protocols:
+    url: https://www.diymore.cc/products/full-color-rgb-led-strip-driver-module-shield-for-arduino-stm32-avr-v1-0
+    retrieved: '2026-11-18'
+    notes: Based on a P9813
