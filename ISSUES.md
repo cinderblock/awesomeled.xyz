@@ -34,10 +34,6 @@ Where the designer says "verify" because the list is silent. Filling one makes i
 
 - Falcon F48V4, between the F48 and the F48V5. Sold out in the maker's store on 2026-12-30.
 
-## WorldSemi and Opsco have newer datasheets than the ones linked
-
-Seen 2026-12-30 on <https://www.world-semi.com/> and <https://www.opscoled.com/en/download.html>: WS2818B V2.3 (V1.5 is linked), newer revisions for WS2812, WS2813, and WS2815, and December 2026 sheets for SK6805, SK6812, SK6813, SK6818, and SK9822, some with new package variants. WS2813E is missing as a variant of WS2813. The WS2811F, an alias of WS2811, has its own sheet with 40 V outputs. WS2816 and WS2816A have left WorldSemi's product pages. It matters because a field follows the maker's current sheet.
-
 ## Output counts mean two things on boards that send pixels in software
 
 `io.max_outputs` counts the lines a chip's own hardware drives at once. The 8-bit AVR boards have no such hardware, and their entries disagree: 1 on the Arduino Micro and Teensy++ 2.0, 54 (every pin) on the Mega 2560, 6 on the ATtiny85, and nothing on the Uno Rev3 and Nano. The nRF52840 Feather's 21 is every pin too. To see it: `grep -n max_outputs database/microboards/*.yaml`. It matters because the designer offers a board by this count, so it leaves out the Uno and thinks the Mega runs 54 lines at once.
