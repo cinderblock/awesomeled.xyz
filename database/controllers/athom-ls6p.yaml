@@ -1,0 +1,131 @@
+name: Athom LS6P
+status: active
+creator:
+  name: Athom Technology
+  url: https://www.athom.tech
+  page: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+notes: A 4-output ESP32 controller that can power a short strip from a USB-C charger and measures the energy the strip uses. It arrives with WLED installed and is sold as the "WLED PD Energy Meter ESP32 Sound Reactive Addressable LED Strip Controller". The case is labeled IoTorero.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C # firmware flashing, and USB-PD power input
+    Microphone: true # PDM
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 4 # data on GPIO18, 5, 17 and 16
+  connector:
+    ref: pcb-screw-terminal-block
+  driver:
+    buffered: true # level shifter
+  clocked: selectable
+  protocols:
+    - WS2811
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2815
+    - SK6812
+    - TM1814
+    - GS8208
+    - APA102
+    - WS2801
+    - LPD8806
+power:
+  connector: Screw terminal or USB-C (USB-PD, 5 V or 12 V)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 16
+case:
+  color: White
+core:
+  IC: ESP32-WROOM-32E
+  family: ESP32
+features:
+  - Asks a USB-PD charger for 5 V or 12 V, chosen with a switch
+  - Energy meter for the power the strip uses
+  - Built-in 16 A fuse
+images:
+  - file: athom-ls6p.webp
+    source: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    credit: Athom Technology
+price: 19.95
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Athom Technology
+  part: LS6P-WLED
+  url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+  notes: The store's sale price; it shows $35 as the regular price. $22.23 shipped from the US (LS6P-WLED-LA)
+related:
+  - type: related
+    ref: controllers/athom-ls8p
+    notes: The same maker's controller without USB-PD and energy meter, up to 48 V
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "In stock in the maker's store on 2026-12-30"
+  inputs.physical:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'I2S PDM Digital Microphone built-in', 'USB to Uart Chipset built-in', 'Button(GPIO0)'"
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: 'WLED receives E1.31 (sACN) and Art-Net'
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: 'WLED also takes TPM2.net over UDP'
+  outputs.count:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'4 Channels'"
+  outputs.connector:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'Product pictures'
+  outputs.driver.buffered:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Level Shift Chipset built-in'"
+  outputs.clocked:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'The supported strips include the clocked APA102 and WS2801'
+  outputs.protocols:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Strip types support: WS2812B WS2811 WS2813 WS2814 WS2815 SK6812 TM1814 APA102 WS2801 LDP8806 GS8208'. LDP8806 is a typing error for LPD8806"
+  power.voltage:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Input: 5V-24V'"
+  power.current.max:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'Maximum load 16 A'
+  core:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'ESP32-WROOM-32E Chipset'"
+  features:
+    url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Features a manual voltage switch for 5V or 12V LED strip compatibility'; 'Energy Meter Chipset built-in'; '16A Fuse built-in'"
+technical_notes:
+  - Set the 5 V / 12 V switch to the strip's voltage before you connect a USB-C charger.
+wled_compatible: true

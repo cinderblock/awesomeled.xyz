@@ -1,0 +1,130 @@
+name: Athom LS8P
+status: active
+creator:
+  name: Athom Technology
+  url: https://www.athom.tech
+  page: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+notes: A low-cost 4-output ESP32 controller that arrives with WLED installed, sold as the "WLED ESP32 Music Reactive Addressable LED Strip Controller". It has a level shifter, a fuse, a relay, and a microphone built-in. The case is labeled IoTorero. The newer version takes 5 V to 48 V.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    IR: true # the receiver and remote are an option
+    Microphone: true # PDM
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 4 # data on GPIO18, 5, 17 and 16
+  connector:
+    ref: pcb-screw-terminal-block
+  current:
+    max: 10
+  driver:
+    buffered: true # 3.3 V to 5 V level shifter
+  clocked: selectable # two outputs can work as one data and clock pair
+  protocols:
+    - WS2812
+    - WS2815
+    - SK6812
+power:
+  connector: Screw terminal or DC barrel jack
+  voltage:
+    min: 5
+    max: 48 # 24 V on the LS8P24V version
+  current:
+    max: 16
+case:
+  color: White
+core:
+  IC: ESP32-WROOM-32E
+  family: ESP32
+  flash: 8388608
+features:
+  - Relay rated 16 A cuts strip power
+  - Built-in 16 A fuse
+images:
+  - file: athom-ls8p.webp
+    source: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    credit: Athom Technology
+price:
+  - name: 5-48 V, controller only
+    price: 19.53
+    form: enclosed
+    sku: LS8P48V-WLED
+  - name: 5-48 V, with IR receiver and remote
+    price: 23.93
+    form: enclosed
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Athom Technology
+  url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+  notes: The store's sale prices; it shows $35.50 and $43.50 as the regular prices. The 5-24 V version (LS8P24V-WLED) is $16.78, regular $30.50
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "In stock in the maker's store on 2026-12-30"
+  inputs.physical:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Built-in PDM digital microphone'; product pictures show one button and the connector for the optional IR receiver"
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: 'WLED receives E1.31 (sACN) and Art-Net'
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: 'WLED also takes TPM2.net over UDP'
+  outputs.count:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Four independent LED output channels'"
+  outputs.connector:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'Product pictures'
+  outputs.current.max:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "Case label: 'Output: 10A/Channel, Total Output: 16A'"
+  outputs.driver.buffered:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Integrated 3.3V to 5V level shifter'"
+  outputs.clocked:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "The 5-24 V version's terminals are labeled DAT1, CLK1, DAT2 and CLK2"
+  outputs.protocols:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+  power.voltage:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'5V-48V DC wide voltage input'"
+  power.current.max:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "Case label: 'Total Output: 16A'"
+  core:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'ESP32-WROOM-32E with 8MB flash'"
+  features:
+    url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Built-in 16A high-power relay'; picture: '16A Fuse built-in'"
+technical_notes:
+  - Working temperature on the label -20 to 45 °C
+wled_compatible: true

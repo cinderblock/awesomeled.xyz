@@ -1,0 +1,117 @@
+name: Athom LS8P-Dual
+status: active
+creator:
+  name: Athom Technology
+  url: https://www.athom.tech
+  page: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+notes: One controller for both kinds of strip, sold as the "WLED High Power LED Strip Controller". It has one addressable output and five dimmed outputs for plain RGB, RGBW, or RGB plus warm and cold white strips. It arrives with WLED installed. The case is labeled IoTorero.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    IR: true # the remote is an option
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 1
+  connector:
+    ref: pcb-screw-terminal-block
+  clocked: false # one data terminal, no clock
+  auxiliary:
+    PWM: 5 # R, G, B, cold white and warm white
+power:
+  connector: Screw terminal or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 16
+case:
+  color: White
+core:
+  IC: ESP32-C3
+  family: ESP32
+  flash: 4194304
+images:
+  - file: athom-ls8p-dual.webp
+    source: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    credit: Athom Technology
+other_links:
+  - https://www.athom.tech/blank-1/wled-rgbcct-analog-and-digital-light-strip-controller
+price:
+  - name: Controller only
+    price: 14.88
+    form: enclosed
+    sku: LS8P-Dual-WLED
+  - name: With IR remote
+    price: 16.32
+    form: enclosed
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Athom Technology
+  url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+  notes: The store's sale prices; it shows $31 and $34 as the regular prices
+related:
+  - type: related
+    ref: controllers/athom-ls8p
+    notes: The same maker's controller with 4 addressable outputs and a level shifter
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "In stock in the maker's store on 2026-12-30"
+  inputs.physical:
+    url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Button:GPIO9'; the IR receiver is on GPIO10"
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: 'WLED receives E1.31 (sACN) and Art-Net'
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: 'WLED also takes TPM2.net over UDP'
+  outputs.count:
+    url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Output channel: Analog RGBCCT and 1CH Addressable'"
+  outputs.connector:
+    url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'Product pictures'
+  outputs.clocked:
+    url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'Case label: GND, DAT, CW, WW, B, G, R, VCC'
+  outputs.auxiliary:
+    url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Analog RGBCCT'"
+  power.voltage:
+    url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'DC5-24V'
+  power.current.max:
+    url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Output current: 16A'"
+  core:
+    url: https://www.athom.tech/blank-1/wled-high-power-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'ESP32C3 with 4M memory'"
+technical_notes:
+  - The maker's store lists it twice, also as "WLED RGBCCT Analog and Digital Light Strip Controller", with the same part number.
+  - The page names no level shifter and no fuse, unlike the maker's other controllers.
+  - Units ordered before 2026-01-08 have a different chip. Pick the WLED file that matches yours when you update.
+wled_compatible: true

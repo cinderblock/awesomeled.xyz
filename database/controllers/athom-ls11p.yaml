@@ -1,0 +1,131 @@
+name: Athom LS11P
+status: active
+creator:
+  name: Athom Technology
+  url: https://www.athom.tech
+  page: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+notes: A 4-output ESP32 controller with wired Ethernet that arrives with WLED installed, sold as the "Ethernet WLED ESP32 Addressable DMX LED Strip Controller". One version adds wired DMX512 in and out. It has a level shifter, a replaceable fuse, a relay, and a microphone. The case is labeled IoTorero.
+inputs:
+  physical:
+    Ethernet: true
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C # firmware flashing, CH340K
+    DMX512: Screw terminal, DMX version only
+    Microphone: true # PDM
+    buttons: 1
+    GPIO: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+    - DMX512 # DMX version only
+  standalone: true # runs WLED
+outputs:
+  count: 4 # data on GPIO5, 16, 4 and 12
+  connector:
+    ref: pcb-screw-terminal-block
+  driver:
+    buffered: true # logic-level shifter
+  auxiliary:
+    DMX512: 1 # DMX version only
+power:
+  connector: Screw terminal or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 16
+case:
+  color: White
+  dimensions: 103x65x22mm
+core:
+  IC: ESP32-WROOM-32E
+  family: ESP32
+  flash: 8388608
+features:
+  - Relay (GPIO2) rated 16 A cuts strip power
+  - Replaceable 16 A fuse
+images:
+  - file: athom-ls11p.webp
+    source: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    credit: Athom Technology
+price:
+  - name: Without DMX
+    price: 23.8
+    form: enclosed
+    sku: LS11P-WLED
+  - name: With DMX in and out
+    price: 25.9
+    form: enclosed
+    sku: LS11P-WLED-DMX
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Athom Technology
+  url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+  notes: The store's sale prices; it shows $34 and $37 as the regular prices. With DMX and an ESP-NOW remote $40.60
+related:
+  - type: related
+    ref: controllers/athom-ls8p
+    notes: The same maker's 4-output controller without Ethernet, up to 48 V
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "In stock in the maker's store on 2026-12-30"
+  inputs.physical:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Built-in DMX input and output allow the controller to receive DMX commands'; 'The onboard CH340K USB-to-serial chip'; '1 reserved digital GPIO'"
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: 'WLED receives E1.31 (sACN) and Art-Net'
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: 'WLED also takes TPM2.net over UDP'
+    - url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+      retrieved: '2026-12-30'
+      notes: "'DMX input and DMX output'"
+  outputs.count:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Four LED data channels'"
+  outputs.connector:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'Product pictures'
+  outputs.driver.buffered:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Built-in logic-level shifter'"
+  power.voltage:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: '5-24 V'
+  power.current.max:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'The relay and fuse are rated up to 16A. Actual safe operating current depends on the installation'"
+  case.dimensions:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: 'Product picture'
+  core:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'ESP32-WROOM-32E module with 8MB flash memory'"
+  features:
+    url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
+    retrieved: '2026-12-30'
+    notes: "'Built-in 16A-rated relay', 'Replaceable 16A-rated fuse'"
+technical_notes:
+  - The maker says DMX may have to be set up in WLED or in compatible firmware.
+wled_compatible: true
