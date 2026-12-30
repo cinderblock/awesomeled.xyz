@@ -1,0 +1,47 @@
+name: WS2812FX
+status: active
+creator:
+  name: Harm Aldick
+  url: https://github.com/kitesurfer1404
+notes: Arduino library of ready-made effects on top of Adafruit's NeoPixel library. For sketches that need a few animations without writing them.
+features: 55 effects, up to 10 segments with their own effect, speed and colors, up to 8 custom effects
+hardware: Tested on Arduino Uno, Micro, Nano and Leonardo, ESP8266 and ESP32
+language: C++
+license: MIT
+links:
+  repo: https://github.com/kitesurfer1404/WS2812FX
+platforms:
+  - Arduino
+  - ESP8266
+  - ESP32
+related:
+  - type: uses
+    ref: drive-libraries/neopixel
+    notes: Needs Adafruit's NeoPixel library to drive the pixels
+    source:
+      url: https://github.com/kitesurfer1404/WS2812FX/blob/master/library.properties
+      retrieved: '2026-12-30'
+      notes: "'depends=Adafruit NeoPixel'"
+sources:
+  status:
+    url: https://github.com/kitesurfer1404/WS2812FX/releases
+    retrieved: '2026-12-30'
+    notes: Release v1.4.7 published 2026-07-03
+  features:
+    url: https://github.com/kitesurfer1404/WS2812FX/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'55 different effects. And counting.'; 'dividing your string of LEDs into segments (up to ten)'; 'Up to eight user created custom effects'"
+  hardware:
+    url: https://github.com/kitesurfer1404/WS2812FX/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Tested on Arduino Uno/Micro/Nano/Leonardo and ESP8266/ESP32.'"
+  license:
+    url: https://github.com/kitesurfer1404/WS2812FX/blob/master/LICENSE
+    retrieved: '2026-12-30'
+  supported_ics:
+    url: https://github.com/kitesurfer1404/WS2812FX/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'blinken effects for the WS2811/WS2812/NeoPixel LEDs'"
+supported_ics:
+  - WS2811
+  - WS2812

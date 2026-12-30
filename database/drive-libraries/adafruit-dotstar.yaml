@@ -1,0 +1,35 @@
+name: Adafruit DotStar
+creator: Adafruit
+notes: Arduino library for two-wire (data and clock) pixels, the counterpart of Adafruit's NeoPixel library. The last release and the last commit are both from November 2023.
+aliases:
+  - Adafruit_DotStar
+features: Hardware SPI or any two pins; every RGB color order
+language: C++
+license: LGPL-3.0
+links:
+  repo: https://github.com/adafruit/Adafruit_DotStar
+platforms:
+  - Arduino
+sources:
+  notes:
+    url: https://github.com/adafruit/Adafruit_DotStar/releases
+    retrieved: '2026-12-30'
+    notes: Release 1.2.5 published 2023-11-15, the day of the last commit; the repository is not archived
+  features:
+    url: https://github.com/adafruit/Adafruit_DotStar/blob/master/Adafruit_DotStar.h
+    retrieved: '2026-12-30'
+    notes: Two constructors, one for hardware SPI and one with data and clock pins; DOTSTAR_RGB to DOTSTAR_BGR
+  license:
+    url: https://github.com/adafruit/Adafruit_DotStar/blob/master/Adafruit_DotStar.h
+    retrieved: '2026-12-30'
+    notes: "File header: 'GNU Lesser General Public License ... either version 3 of the License, or (at your option) any later version'. GitHub detects the license file as GPL-3.0"
+  platforms:
+    url: https://github.com/adafruit/Adafruit_DotStar/blob/master/library.properties
+    retrieved: '2026-12-30'
+    notes: "Arduino library, 'architectures=*'"
+  supported_ics:
+    url: https://github.com/adafruit/Adafruit_DotStar/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'two-wire-based LED pixels and strips such as Adafruit DotStar LEDs and other APA102-compatible devices'"
+supported_ics:
+  - APA102

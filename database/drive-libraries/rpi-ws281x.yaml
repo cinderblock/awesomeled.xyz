@@ -1,0 +1,57 @@
+name: rpi_ws281x
+status: active
+creator:
+  name: Jeremy Garff
+  url: https://github.com/jgarff
+notes: C library that drives WS281x and SK6812 pixels straight from a Raspberry Pi's pins, with no microcontroller in between. Many Raspberry Pi projects use it, often through its Python binding. It doesn't support the Raspberry Pi 5.
+aliases:
+  - rpi-ws281x
+features: DMA output through PWM (2 strings), PCM (1 string) or SPI (1 string); bindings for Python, Rust, PowerShell, Java, C#, Go and Swift
+hardware: Raspberry Pi 1, 2, 3, 4, 400, Zero and Zero 2 W, and Compute Modules 1, 3 and 4. PWM output can't be used together with the Pi's analog audio.
+language: C
+license: BSD-2-Clause
+links:
+  repo: https://github.com/jgarff/rpi_ws281x
+other_links:
+  - https://github.com/rpi-ws281x/rpi-ws281x-python
+platforms:
+  - Raspberry Pi
+sources:
+  status:
+    url: https://github.com/jgarff/rpi_ws281x/commits/master
+    retrieved: '2026-12-30'
+    notes: "Last commit 2026-12-04, 'Add support for Pi 4 Model B 3GB rev f03115 (#571)'; the last release is v1.0.0, 2023-03-06"
+  notes:
+    url: https://github.com/jgarff/rpi_ws281x/issues/528
+    retrieved: '2026-12-30'
+    notes: "Issue 'Support for Raspberry Pi 5' is open; rpihw.c lists no Pi 5"
+  features:
+    url: https://github.com/jgarff/rpi_ws281x/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'The LEDs can be controlled by either the PWM (2 independent channels) or PCM controller (1 channel) or the SPI interface (1 channel).' 'Bindings' section lists the languages"
+  hardware:
+    - url: https://github.com/jgarff/rpi_ws281x/blob/master/rpihw.c
+      retrieved: '2026-12-30'
+      notes: Table of supported board revisions
+    - url: https://github.com/jgarff/rpi_ws281x/blob/master/README.md
+      retrieved: '2026-12-30'
+      notes: "'Since this library and the onboard Raspberry Pi audio both use the PWM, they cannot be used together.'"
+  license:
+    url: https://github.com/jgarff/rpi_ws281x/blob/master/LICENSE
+    retrieved: '2026-12-30'
+  supported_ics:
+    - url: https://github.com/jgarff/rpi_ws281x/blob/master/README.md
+      retrieved: '2026-12-30'
+      notes: "'This includes WS2812 and SK6812RGB RGB LEDs. Preliminary support is now included for SK6812RGBW LEDs'"
+    - url: https://github.com/jgarff/rpi_ws281x/blob/master/ws2811.h
+      retrieved: '2026-12-30'
+      notes: Strip types WS2811_STRIP_*, WS2812_STRIP, SK6812_STRIP and SK6812W_STRIP
+  language:
+    url: https://github.com/jgarff/rpi_ws281x/blob/master/ws2811.c
+    retrieved: '2026-12-30'
+    notes: The library is written in C
+supported_ics:
+  - WS2811
+  - WS2812
+  - SK6812
+  - SK6812W

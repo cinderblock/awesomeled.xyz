@@ -1,0 +1,51 @@
+name: Adafruit NeoPXL8
+status: active
+creator: Adafruit
+notes: Arduino library that sends data to eight NeoPixel strips at once by DMA. For larger installations on Adafruit's Feather and similar boards. Its NeoPXL8HDR class adds 16-bit color, dithering and frame blending.
+aliases:
+  - Adafruit_NeoPXL8
+  - NeoPXL8
+features: 8 parallel outputs over DMA, 16-bit color, temporal dithering, gamma correction, frame blending
+hardware: SAMD21, SAMD51, RP2040, RP235x and ESP32-S3. The SAMD chips and the RP2040 family limit which pins can be used; the ESP32-S3 doesn't.
+language: C++
+license: MIT
+links:
+  repo: https://github.com/adafruit/Adafruit_NeoPXL8
+platforms:
+  - Arduino
+  - SAMD21
+  - SAMD51
+  - RP2040
+  - RP2350
+  - ESP32-S3
+related:
+  - type: uses
+    ref: drive-libraries/neopixel
+    notes: Built on Adafruit's NeoPixel library
+    source:
+      url: https://github.com/adafruit/Adafruit_NeoPXL8/blob/master/Adafruit_NeoPXL8.h
+      retrieved: '2026-12-30'
+      notes: "'Adafruit_NeoPXL8 is a subclass of Adafruit_NeoPixel'"
+sources:
+  status:
+    url: https://github.com/adafruit/Adafruit_NeoPXL8/releases
+    retrieved: '2026-12-30'
+    notes: Release 1.4.2 published 2026-11-27
+  features:
+    url: https://github.com/adafruit/Adafruit_NeoPXL8/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'DMA-driven 8-way concurrent NeoPixel driver'; NeoPXL8HDR adds '16-bit color, temporal dithering, gamma correction and frame blending'"
+  hardware:
+    url: https://github.com/adafruit/Adafruit_NeoPXL8/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'SAMD21 (M0+), SAMD51 (M4), RP2040, RP235x, and ESP32S3 microcontrollers'; section 'Pin MUXing'"
+  license:
+    url: https://github.com/adafruit/Adafruit_NeoPXL8/blob/master/Adafruit_NeoPXL8.h
+    retrieved: '2026-12-30'
+    notes: "File header: 'SPDX-License-Identifier: MIT'"
+  supported_ics:
+    url: https://github.com/adafruit/Adafruit_NeoPXL8/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: Names NeoPixels only, no chip
+supported_ics:
+  - NeoPixel

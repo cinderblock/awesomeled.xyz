@@ -1,0 +1,48 @@
+name: luma.led_matrix
+status: active
+creator:
+  name: Richard Hull
+  url: https://github.com/rm-hull
+notes: Python library for text, images and animation on LED matrices and seven-segment displays from a Raspberry Pi. It drives WS2812 and APA102 pixels as well as MAX7219 modules, all through the same drawing canvas.
+features: Pillow-compatible drawing canvas, scrolling, terminal-style printing, several matrices joined into one, on-screen emulator
+hardware: Raspberry Pi and other Linux single-board computers, including Pimoroni's Unicorn HATs. WS2812 output goes through rpi_ws281x.
+language: Python
+license: MIT
+links:
+  url: https://luma-led-matrix.readthedocs.io/en/latest/
+  repo: https://github.com/rm-hull/luma.led_matrix
+platforms:
+  - Raspberry Pi
+  - Linux
+related:
+  - type: uses
+    ref: drive-libraries/rpi-ws281x
+    notes: Drives WS2812 pixels through it
+    source:
+      url: https://github.com/rm-hull/luma.led_matrix/blob/main/luma/led_matrix/device.py
+      retrieved: '2026-12-30'
+      notes: 'The ws2812 class imports _rpi_ws281x'
+sources:
+  status:
+    url: https://pypi.org/project/luma.led-matrix/
+    retrieved: '2026-12-30'
+    notes: Version 1.9.0 published 2026-02-01
+  features:
+    url: https://github.com/rm-hull/luma.led_matrix/blob/main/README.rst
+    retrieved: '2026-12-30'
+    notes: "'it provides a Pillow-compatible drawing canvas', 'multiple cascaded devices', 'scrolling/panning capability', 'terminal-style printing', 'pygame emulator'"
+  hardware:
+    url: https://github.com/rm-hull/luma.led_matrix/blob/main/README.rst
+    retrieved: '2026-12-30'
+    notes: "'on the Raspberry Pi and other Linux-based single board computers'"
+  license:
+    url: https://github.com/rm-hull/luma.led_matrix/blob/main/README.rst
+    retrieved: '2026-12-30'
+    notes: "'The MIT License (MIT). Copyright (c) 2013-2026 Richard Hull & Contributors'"
+  supported_ics:
+    url: https://github.com/rm-hull/luma.led_matrix/blob/main/README.rst
+    retrieved: '2026-12-30'
+    notes: "'Display drivers for MAX7219, WS2812, APA102'"
+supported_ics:
+  - WS2812
+  - APA102

@@ -1,0 +1,50 @@
+name: smart-leds
+status: active
+creator:
+  name: smart-leds-rs
+  url: https://github.com/smart-leds-rs
+notes: Rust crate for addressable LEDs on microcontrollers. It handles colors, brightness and gamma; a separate driver crate, picked for the LED chip and the board, sends the data.
+features: Works with any driver crate that implements smart-leds-trait, such as ws2812-spi, ws2812-timer-delay and apa102-spi
+hardware: Any board that has a driver crate. It runs without the Rust standard library.
+language: Rust
+license: MIT OR Apache-2.0
+links:
+  repo: https://github.com/smart-leds-rs/smart-leds
+other_links:
+  - https://crates.io/crates/smart-leds
+  - https://github.com/smart-leds-rs/ws2812-spi-rs
+  - https://github.com/cat-in-136/ws2812-esp32-rmt-driver
+platforms:
+  - Embedded Rust
+sources:
+  status:
+    url: https://github.com/smart-leds-rs/smart-leds/commits/master
+    retrieved: '2026-12-30'
+    notes: Last commit 2026-02-08; the last published version is 0.4.0, 2024-01-14
+  notes:
+    url: https://github.com/smart-leds-rs/smart-leds/blob/master/src/lib.rs
+    retrieved: '2026-12-30'
+    notes: "'Smart leds is a collection of crates to use smart leds on embedded devices with rust.' Functions brightness and gamma, modules colors and hsv"
+  features:
+    url: https://github.com/smart-leds-rs/smart-leds/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'this crate doesn't implement any specific drivers by itself. It has to be coupled with a device driver that implements the smart-leds-trait, like the ws2812-spi, the ws2812-timer-delay or the apa102-spi drivers'"
+  hardware:
+    url: https://github.com/smart-leds-rs/smart-leds/blob/master/Cargo.toml
+    retrieved: '2026-12-30'
+    notes: "Categories 'embedded', 'no-std', 'hardware-support'"
+  license:
+    url: https://github.com/smart-leds-rs/smart-leds/blob/master/Cargo.toml
+    retrieved: '2026-12-30'
+    notes: '''license = "MIT OR Apache-2.0"'''
+  supported_ics:
+    url: https://github.com/smart-leds-rs/smart-leds/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Use various addressable LEDs like the ws2812 (neopixel) or apa102 (dotstar) in rust.'"
+  language:
+    url: https://github.com/smart-leds-rs/smart-leds
+    retrieved: '2026-12-30'
+    notes: A Rust crate
+supported_ics:
+  - WS2812
+  - APA102

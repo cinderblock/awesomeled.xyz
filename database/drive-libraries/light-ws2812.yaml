@@ -1,0 +1,55 @@
+name: light_ws2812
+status: active
+creator:
+  name: cpldcpu
+  url: https://github.com/cpldcpu
+notes: Very small C library for 8-bit AVR chips, down to the ATtiny4. For projects with little memory to spare. A companion library in the same repository drives APA102 and SK9822.
+features: Bit-banged output with less than 50 bytes of code in most cases, timing set from the CPU clock at compile time, up to 8 strips on one port, Arduino wrapper
+hardware: AVR at 8 MHz and up, including the ATtiny 4/5/9/10/20/40. XMEGA is untested, and Arm Cortex-M0 support is experimental.
+language: C
+license: GPL-3.0
+links:
+  repo: https://github.com/cpldcpu/light_ws2812
+  youtube: https://www.youtube.com/watch?v=Uwxt7SuSV7Y
+platforms:
+  - AVR
+  - Arduino
+sources:
+  status:
+    url: https://github.com/cpldcpu/light_ws2812/commits/master
+    retrieved: '2026-12-30'
+    notes: Last commit 2025-10-20; the last release is v2.6, 2024-05-06
+  features:
+    url: https://github.com/cpldcpu/light_ws2812/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Size optimized assembler without unrolled loops (<50 bytes in most cases)'; 'The code timing is automatically adjusted to the CPU clock at compile time'; 'control up to 8 LED strips on the same Port'"
+  hardware:
+    url: https://github.com/cpldcpu/light_ws2812/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'A CPU clock speed of 8 MHz and up is recommended.' 'Supports standard AVR, reduced core AVR (Attiny 4/5/9/10/20/40) and XMEGA (untested) without special case handling. Experimental Cortex-M0 ARM support.'"
+  license:
+    url: https://github.com/cpldcpu/light_ws2812/blob/master/library.json
+    retrieved: '2026-12-30'
+    notes: "'license: GPL-3.0-only'"
+  supported_ics:
+    url: https://github.com/cpldcpu/light_ws2812/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Supported Devices': 'WS2811 800kHz mode, WS2812S, WS2812B, WS2812C'; 'WS2813'; 'SK6812, SK6812RGBW'; 'PD9853'; 'APA106, APA104'; 'APA102, APA102C, SK9822: Use dedicated library'"
+  language:
+    url: https://github.com/cpldcpu/light_ws2812/tree/master/light_ws2812_AVR
+    retrieved: '2026-12-30'
+    notes: The AVR library is written in C
+supported_ics:
+  - WS2811
+  - WS2812S
+  - WS2812B
+  - WS2812C
+  - WS2813
+  - SK6812
+  - SK6812RGBW
+  - PD9853
+  - APA104
+  - APA106
+  - APA102
+  - APA102C
+  - SK9822

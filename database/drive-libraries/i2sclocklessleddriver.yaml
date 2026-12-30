@@ -1,0 +1,53 @@
+name: I2SClocklessLedDriver
+status: active
+creator:
+  name: Yves Bazin
+  url: https://github.com/hpwit
+notes: Arduino library that drives up to 16 strips in parallel from one ESP32, using its I2S peripheral and DMA so that Wi-Fi doesn't disturb the output. For large matrices and installations. Works with FastLED's pixel arrays.
+features: Up to 16 parallel strips of the same or different lengths, RGB and RGBW, DMA output
+hardware: ESP32
+language: C++
+license: MIT
+links:
+  repo: https://github.com/hpwit/I2SClocklessLedDriver
+platforms:
+  - ESP32
+  - Arduino
+related:
+  - type: compatible
+    ref: drive-libraries/fastled
+    notes: Takes FastLED's CRGB arrays, for RGB pixels
+    source:
+      url: https://github.com/hpwit/I2SClocklessLedDriver/blob/main/README.md
+      retrieved: '2026-12-30'
+      notes: "'If you are using RGB led type then this library is fully compatible with fastLED library'"
+sources:
+  status:
+    url: https://github.com/hpwit/I2SClocklessLedDriver/releases
+    retrieved: '2026-12-30'
+    notes: Release 1.4 published 2026-04-06
+  creator:
+    url: https://github.com/hpwit/I2SClocklessLedDriver/blob/main/library.properties
+    retrieved: '2026-12-30'
+    notes: "'author=Yves BAZIN'"
+  features:
+    url: https://github.com/hpwit/I2SClocklessLedDriver/blob/main/README.md
+    retrieved: '2026-12-30'
+    notes: "'It allows to drive up to 16 strips leds in parallel'; section 'If you want strips of different lengths'; 'the I2S will be fed by the DMA without use of the CPU'"
+  license:
+    url: https://github.com/hpwit/I2SClocklessLedDriver
+    retrieved: '2026-12-30'
+    notes: GitHub repository license MIT
+  supported_ics:
+    - url: https://github.com/hpwit/I2SClocklessLedDriver/blob/main/README.md
+      retrieved: '2026-12-30'
+      notes: "RGB 'WS2812, WS2813, WS2815'; RGBW 'SK6812'"
+    - url: https://github.com/hpwit/I2SClocklessLedDriver/blob/main/library.properties
+      retrieved: '2026-12-30'
+      notes: "'NeoPixels (WS2811, WS2812, WS2813 & SK6812)'"
+supported_ics:
+  - WS2811
+  - WS2812
+  - WS2813
+  - WS2815
+  - SK6812

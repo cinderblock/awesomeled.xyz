@@ -1,0 +1,56 @@
+name: Espressif led_strip
+status: active
+creator: Espressif
+notes: Espressif's own addressable LED driver for ESP-IDF, installed from its component registry. For firmware written directly in ESP-IDF, without Arduino.
+aliases:
+  - led_strip
+  - espressif/led_strip
+  - LED Strip Driver
+features: RMT or SPI output, asynchronous refresh, 8- or 16-bit color, RGB and RGBW in any color order, custom bit timing (RMT)
+hardware: Espressif chips. DMA output over RMT is available on chips like the ESP32-S3 and ESP32-P4.
+language: C
+license: Apache-2.0
+links:
+  url: https://components.espressif.com/components/espressif/led_strip
+  repo: https://github.com/espressif/idf-extra-components/tree/master/led_strip
+other_links:
+  - https://espressif.github.io/idf-extra-components/latest/led_strip/index.html
+platforms:
+  - ESP32
+  - ESP-IDF
+sources:
+  status:
+    url: https://components.espressif.com/components/espressif/led_strip
+    retrieved: '2026-12-30'
+    notes: Version 3.1.1 published 2026-10-22; the component's last commit is dated 2026-12-30
+  features:
+    - url: https://github.com/espressif/idf-extra-components/blob/master/led_strip/CHANGELOG.md
+      retrieved: '2026-12-30'
+      notes: "3.1.0: 'Add async refresh API', 'Support to use custom timing config in RMT backend'; 3.0.3: 'Support WS2816 with 16-bit color'"
+    - url: https://github.com/espressif/idf-extra-components/blob/master/led_strip/include/led_strip_types.h
+      retrieved: '2026-12-30'
+      notes: Color component formats with 3 or 4 components of 1 or 2 bytes each
+  hardware:
+    url: https://espressif.github.io/idf-extra-components/latest/led_strip/index.html
+    retrieved: '2026-12-30'
+    notes: "'DMA feature is available on chips like ESP32-S3/P4'"
+  license:
+    url: https://github.com/espressif/idf-extra-components/blob/master/led_strip/LICENSE
+    retrieved: '2026-12-30'
+  platforms:
+    url: https://github.com/espressif/idf-extra-components/blob/master/led_strip/idf_component.yml
+    retrieved: '2026-12-30'
+    notes: '''idf: ">=5.2"'''
+  supported_ics:
+    url: https://github.com/espressif/idf-extra-components/blob/master/led_strip/include/led_strip_types.h
+    retrieved: '2026-12-30'
+    notes: LED_MODEL_WS2812, LED_MODEL_SK6812, LED_MODEL_WS2811 and LED_MODEL_WS2816
+  language:
+    url: https://github.com/espressif/idf-extra-components/tree/master/led_strip/src
+    retrieved: '2026-12-30'
+    notes: The component is written in C
+supported_ics:
+  - WS2812
+  - SK6812
+  - WS2811
+  - WS2816
