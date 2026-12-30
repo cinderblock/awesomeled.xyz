@@ -214,6 +214,11 @@ export function SupplyPicker({
                 .join(' · ')}
               notes={
                 <>
+                  {s.mainsOnly != null && (
+                    <Note severity={s.mainsOnly === 120 ? 'warning' : 'info'}>
+                      {s.mainsOnly} V AC input only.
+                    </Note>
+                  )}
                   {!suitsSite && (
                     <Note severity="info">Not sealed: outdoors it needs a rated enclosure.</Note>
                   )}

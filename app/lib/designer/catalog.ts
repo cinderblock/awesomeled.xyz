@@ -1212,7 +1212,20 @@ export interface SupplyOption {
   ipText?: string;
   /** Cooled by a built-in fan */
   fan: boolean;
+  /** The one kind of mains it runs on; null = both, or no input range recorded */
+  mainsOnly: Mains | null;
   price: PriceInfo;
+}
+
+/** Mains by its nominal voltage: 120 stands for 100-127 V, 230 for 220-240 V */
+export type Mains = 120 | 230;
+
+/** The one kind of mains an AC input range covers; null when it covers both, or isn't recorded */
+function onlyMains(input: unknown): Mains | null {
+  const range = parseQuantity(input, 'voltage');
+  if (range?.max == null) return null;
+  if (range.max < 220) return 120;
+  return range.value > 127 ? 230 : null;
 }
 
 /** Null when the entry records neither its voltage nor enough to tell its power */
@@ -1239,6 +1252,7 @@ export function buildSupplyOption(entry: BaseEntry): SupplyOption | null {
     ip: parseIp(ipText),
     ipText,
     fan: entry.cooling === 'fan',
+    mainsOnly: onlyMains(dict(entry.input).voltage),
     price: buildPrice(entry),
   };
 }

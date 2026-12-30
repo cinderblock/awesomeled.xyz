@@ -101,6 +101,17 @@ describe('supplies for a rail', () => {
     expect(order(100, 12)).toEqual(['box12-150', 'old12-150']);
   });
 
+  test('a supply for one kind of mains goes behind those that run on both', () => {
+    const cheap = {
+      ...must(index.supplies, 'box12-150'),
+      id: 'one-mains',
+      mainsOnly: 230 as const,
+      price: must(index.supplies, 'old12-150').price,
+    };
+    const list = supplyRows({ voltage: 12, designWatts: 100 }, [cheap, ...catalog.supplies], false);
+    expect(list.map((r) => r.supply.id)).toEqual(['box12-150', 'one-mains', 'old12-150']);
+  });
+
   test('the designer takes the first row unless the builder chose', () => {
     const rail = { voltage: 5, designWatts: 1200 };
     const auto = pickSupply(rail, catalog.supplies, null, false);
@@ -410,6 +421,24 @@ describe('parts the builder chose', () => {
   test('a supply over 60 A is flagged', () => {
     const a = analyze('p=rgb5&x=8&n=500&c=big16&s=box5-500');
     expect(issue(a, 'supply-current')).toMatchObject({ severity: 'warning', rail: 5 });
+  });
+
+  test('a supply for one kind of mains says so', () => {
+    const base = index.supplies;
+    const supplies = new Map(base).set('low5', {
+      ...must(base, 'box5-300'),
+      id: 'low5',
+      name: 'LOW5',
+      mainsOnly: 120,
+    });
+    const design = parseDesign(new URLSearchParams('p=rgb5&x=1&n=100&c=&s=low5'));
+    expect(issue(analyzeDesign(design, { ...index, supplies }), 'supply-mains')).toMatchObject({
+      severity: 'warning',
+      rail: 5,
+      message: 'LOW5 takes 120 V AC input only.',
+      fix: 'Do not use it on 220–240 V outlets: choose another supply there.',
+    });
+    expect(codes(analyze('p=rgb5&x=1&n=100&c=&s=box5-300'))).not.toContain('supply-mains');
   });
 
   test('a supply for a voltage the design doesn’t use is reported, not dropped', () => {

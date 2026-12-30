@@ -572,6 +572,18 @@ describe('power supplies, fuses and wire', () => {
     expect(buildSupplyOption(entry('a', { output: { current: '5A' } }))).toBeNull();
   });
 
+  test('a supply that runs on one kind of mains only says which', () => {
+    const mains = (voltage?: string) =>
+      buildSupplyOption(
+        entry('m', { input: { voltage }, output: { voltage: '12V', current: '5A' } })
+      )?.mainsOnly;
+    expect(mains('90-132V')).toBe(120);
+    expect(mains('180-305V')).toBe(230);
+    expect(mains('85-264V')).toBeNull();
+    expect(mains('100-240V')).toBeNull();
+    expect(mains(undefined)).toBeNull();
+  });
+
   test('desktop and wall-plug adapters need no mains wiring', () => {
     expect(isPlugIn(must(power.supplies, 'brick5'))).toBe(true);
     expect(isPlugIn({ form: 'wall-plug' })).toBe(true);

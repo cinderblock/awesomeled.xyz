@@ -141,7 +141,8 @@ export interface SupplyRow {
 }
 
 /**
- * Every supply at the rail's voltage, best first: still on sale, sealed when
+ * Every supply at the rail's voltage, best first: still on sale, running on
+ * both 120 V and 230 V mains (the design doesn't say which it has), sealed when
  * the install is outdoors, no more than SUPPLY_MAX_AMPS per unit, fewest
  * units, a plug-in adapter where one unit covers the load (no mains wiring),
  * then cheapest, then smallest.
@@ -166,6 +167,7 @@ export function supplyRows(
     .sort(
       (a, b) =>
         Number(isRetired(a.supply.status)) - Number(isRetired(b.supply.status)) ||
+        Number(a.supply.mainsOnly != null) - Number(b.supply.mainsOnly != null) ||
         Number(b.suitsSite) - Number(a.suitsSite) ||
         Number(a.overCurrent) - Number(b.overCurrent) ||
         a.count - b.count ||
@@ -733,6 +735,17 @@ export function powerPartIssues(
         rail: rail.voltage,
         message: `${supply.name} can deliver ${n(supply.amps, 1)} A into a short between the supply and the fuses.`,
         fix: `Keep the wiring from the supply to the fuses short and heavy, or split the rail across supplies of ${SUPPLY_MAX_AMPS} A or less.`,
+      });
+    }
+    if (supply.mainsOnly != null) {
+      issues.push({
+        // On 230 V a 120 V supply is damaged; on 120 V a 230 V one doesn't start
+        severity: supply.mainsOnly === 120 ? 'warning' : 'info',
+        code: 'supply-mains',
+        slot: 'supply',
+        rail: rail.voltage,
+        message: `${supply.name} takes ${volts(supply.mainsOnly)} AC input only.`,
+        fix: `Do not use it on ${supply.mainsOnly === 120 ? '220–240' : '100–127'} V outlets: choose another supply there.`,
       });
     }
     if (demand.outdoor && !sealed(supply.ip)) {
