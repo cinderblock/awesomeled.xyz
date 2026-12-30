@@ -119,4 +119,36 @@ test.describe('What a shared link and a search engine see', () => {
     expect(xml).not.toContain('/compare');
     expect(xml).not.toContain('.json');
   });
+
+  test('every page names the feed, and the feed is well-formed Atom', async ({ page, request }) => {
+    await page.goto('/controllers/falcon-f16v4');
+    await expect(
+      page.locator('link[rel="alternate"][type="application/atom+xml"]')
+    ).toHaveAttribute('href', '/feed.xml');
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Atom feed' })).toHaveAttribute(
+      'href',
+      '/feed.xml'
+    );
+
+    const xml = await (await request.get('/feed.xml')).text();
+    const feed = await page.evaluate((text) => {
+      const doc = new DOMParser().parseFromString(text, 'application/xml');
+      const items = [...doc.getElementsByTagName('entry')];
+      const html = items[0]?.getElementsByTagName('content')[0]?.textContent ?? '';
+      const first = new DOMParser().parseFromString(html, 'text/html').querySelector('a');
+      return {
+        error: doc.querySelector('parsererror')?.textContent ?? null,
+        items: items.length,
+        ids: new Set(items.map((item) => item.getElementsByTagName('id')[0].textContent)).size,
+        link: first?.getAttribute('href') ?? '',
+      };
+    }, xml);
+    expect(feed.error).toBeNull();
+    expect(feed.items).toBeGreaterThan(5);
+    expect(feed.ids).toBe(feed.items);
+    // The entries it names are pages of this site
+    expect(feed.link).toContain(`${ORIGIN}/`);
+    expect((await request.get(feed.link.replace(ORIGIN, ''))).status()).toBe(200);
+  });
 });

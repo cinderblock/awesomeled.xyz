@@ -15,12 +15,20 @@ import { Layout as AppLayout } from '~/components/layout/Layout';
 import { NotFound } from '~/components/search/NotFound';
 import { withBase } from '~/lib/base';
 import { pageTitle } from '~/lib/meta';
+import { SITE_NAME } from '~/lib/site';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'icon', href: withBase('/favicon.ico'), sizes: '48x48' },
   { rel: 'icon', href: withBase('/icon.svg'), type: 'image/svg+xml' },
   { rel: 'apple-touch-icon', href: withBase('/apple-touch-icon.png'), sizes: '180x180' },
   { rel: 'manifest', href: withBase('/site.webmanifest') },
+  // How a feed reader finds the feed from the address of any page
+  {
+    rel: 'alternate',
+    type: 'application/atom+xml',
+    title: `${SITE_NAME}: what’s new`,
+    href: withBase('/feed.xml'),
+  },
   // The one font file every page needs, fetched alongside the stylesheet
   // instead of after it (styles/fonts.css has the rest, loaded on demand).
   // Fonts are always fetched in CORS mode, so the preload must say so too.

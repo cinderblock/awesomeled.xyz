@@ -17,6 +17,7 @@ export default [
   route('database.yaml.zip', 'routes/database-yaml-zip.ts'),
   route('sitemap.xml', 'routes/sitemap.ts'),
   route('robots.txt', 'routes/robots.ts'),
+  route('feed.xml', 'routes/feed.ts'),
   // Link-preview images (OpenGraph cards), drawn while prerendering
   route('og/site.jpg', 'routes/og.site.ts'),
   route('og/:category.jpg', 'routes/og.$category.ts'),

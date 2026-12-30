@@ -55,10 +55,10 @@ export default {
 
     // Every prerendered path also gets a `.data` file, which the app fetches
     // when it navigates to a page. Nothing navigates to a link-preview image,
-    // the sitemap or robots.txt (crawlers fetch the files themselves), and an
+    // the sitemap, robots.txt or the feed (their readers fetch the files), and an
     // image's `.data` is the picture again at two and a half times the size:
     // 600 of them were 40 MB of upload for nothing.
-    const unused = [join(client, 'sitemap.xml.data'), join(client, 'robots.txt.data')];
+    const unused = ['sitemap.xml', 'robots.txt', 'feed.xml'].map((f) => join(client, `${f}.data`));
     for (const file of await readdir(join(client, 'og'), { recursive: true })) {
       if (file.endsWith('.jpg.data')) unused.push(join(client, 'og', file));
     }

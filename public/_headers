@@ -21,3 +21,7 @@
 # type React Router itself serves these files with.
 /*.data
   Content-Type: text/x-script; charset=utf-8
+
+# By its extension the feed would be plain XML. This says what it is.
+/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8

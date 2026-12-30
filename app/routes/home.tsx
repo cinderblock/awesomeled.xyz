@@ -248,6 +248,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </h2>
           <p className="home-section-lede">
             Entries are re-checked against their makers’ pages over time. These were looked at last.
+            Follow new and re-checked entries with the <a href={withBase('/feed.xml')}>Atom feed</a>
+            .
           </p>
           <ul className="home-recent">
             {recent.map((entry) => {

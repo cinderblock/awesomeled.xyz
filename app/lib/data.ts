@@ -162,15 +162,25 @@ export const IGNORED_COMMITS = new Set([
   'ac41efa0855fdd2fba0aa2e5943013bf9aa5cd9d', // 3.5 and 3.81 mm plugs linked to their own connector entries, from the entries' own notes
 ]);
 
+/** One commit that added or reviewed a database file. */
+export interface ReviewEvent {
+  /** Where the file is today */
+  path: string;
+  /** ISO time of the commit */
+  time: string;
+  /** The commit that created the file */
+  added: boolean;
+}
+
 /**
- * Newest reviewing commit per database file, from `git log --name-status -M`
+ * Every reviewing commit of every database file, from `git log --name-status -M`
  * output (newest first). A rename carries the file's history to its new path:
  * commits older than the rename count for the renamed file, while a file
  * added later at the old path starts fresh. Ignored and `Not-A-Review:`
  * commits don't count, but the renames they make still apply.
  */
-export function lastReviewTimes(log: string, ignored: Set<string>): Map<string, string> {
-  const times = new Map<string, string>();
+export function reviewEvents(log: string, ignored: Set<string>): ReviewEvent[] {
+  const events: ReviewEvent[] = [];
   // old path -> the path whose history it now is
   const movedTo = new Map<string, string>();
   const current = (path: string) => movedTo.get(path) ?? path;
@@ -192,8 +202,17 @@ export function lastReviewTimes(log: string, ignored: Set<string>): Map<string, 
     // Older commits on the old path belong to the renamed file
     if (status.startsWith('R') && paths.length === 2) movedTo.set(paths[0], path);
     if (skip || !path.endsWith('.yaml')) continue;
-    // Newest first, so the first time a path appears is its latest review
-    if (!times.has(path)) times.set(path, timestamp);
+    events.push({ path, time: timestamp, added: status === 'A' });
+  }
+  return events;
+}
+
+/** Newest reviewing commit per database file. */
+export function lastReviewTimes(log: string, ignored: Set<string>): Map<string, string> {
+  const times = new Map<string, string>();
+  // Newest first, so the first time a path appears is its latest review
+  for (const { path, time } of reviewEvents(log, ignored)) {
+    if (!times.has(path)) times.set(path, time);
   }
   return times;
 }
@@ -237,22 +256,18 @@ export function ensureFullHistory(repoRoot: string, git: Git = runGit): void {
   );
 }
 
-/**
- * Last review time of every database YAML file (full path -> Date), from one
- * `git log` over the whole history. Cached for the lifetime of the process.
- */
-export function getGitTimestamps(): Map<string, Date> {
-  if (gitTimestampCache) {
-    return gitTimestampCache;
-  }
+// The output of reviewLog(), which reads the whole history once per process
+let reviewLogCache: string | null = null;
 
-  const repoRoot = resolve(getDatabasePath(), '..');
+/** `git log` of the database's YAML files, for reviewEvents(). */
+function reviewLog(repoRoot: string): string {
+  if (reviewLogCache != null) return reviewLogCache;
   ensureFullHistory(repoRoot);
 
   // A `Not-A-Review: <reason>` commit trailer works like IGNORED_COMMITS for
   // commits whose hash isn't known in advance (CI bots, e.g. the datasheet
   // mirror's PR, which may be rebased or squashed on merge).
-  const output = runGit(
+  reviewLogCache = runGit(
     [
       'log',
       '--format=%H %aI %(trailers:key=Not-A-Review,valueonly,separator=%x2C)',
@@ -264,8 +279,26 @@ export function getGitTimestamps(): Map<string, Date> {
     ],
     repoRoot
   );
+  return reviewLogCache;
+}
+
+/** Every time a database file was added or reviewed, newest first. */
+export function getReviewEvents(): ReviewEvent[] {
+  return reviewEvents(reviewLog(resolve(getDatabasePath(), '..')), IGNORED_COMMITS);
+}
+
+/**
+ * Last review time of every database YAML file (full path -> Date). Cached for
+ * the lifetime of the process.
+ */
+export function getGitTimestamps(): Map<string, Date> {
+  if (gitTimestampCache) {
+    return gitTimestampCache;
+  }
+
+  const repoRoot = resolve(getDatabasePath(), '..');
   const timestamps = new Map<string, Date>();
-  for (const [path, time] of lastReviewTimes(output, IGNORED_COMMITS)) {
+  for (const [path, time] of lastReviewTimes(reviewLog(repoRoot), IGNORED_COMMITS)) {
     timestamps.set(resolve(repoRoot, path), new Date(time));
   }
 
@@ -567,6 +600,8 @@ export function getAllRoutes(): string[] {
   routes.push('/database.csv.zip', '/database.yaml.zip', '/search-index.json');
   // For search engines and link previews (routes/sitemap.ts, robots.ts, og.*.ts)
   routes.push('/sitemap.xml', '/robots.txt', '/og/site.jpg');
+  // What's new, for feed readers (routes/feed.ts)
+  routes.push('/feed.xml');
 
   for (const protocol of loadProtocols()) routes.push(`/protocols/${protocol.id}`);
 
