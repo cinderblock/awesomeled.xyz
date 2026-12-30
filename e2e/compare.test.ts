@@ -162,7 +162,7 @@ test.describe('Compare page', () => {
     // already-compared entries are not offered again
     await page.getByRole('button', { name: 'Add an entry' }).click();
     await dialog.getByRole('combobox').fill('falcon f48');
-    await expect(dialog.getByRole('option', { name: /^Falcon F48/ })).toHaveCount(0);
+    await expect(dialog.getByRole('option', { name: /^Falcon F48(?!V)/ })).toHaveCount(0);
   });
 
   test('entries from different categories line up on the fields they share', async ({ page }) => {
