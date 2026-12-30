@@ -160,6 +160,7 @@ export const IGNORED_COMMITS = new Set([
   'f6861f9f49fb9d9be19d88ca027ae2ea4a22879f', // pattern-driver pricing -> price, payment, trial (53)
   '46cf83824482f7d13ce7f6c921efa93aac992416', // links updated and dead ones archived, 2026-12-30 link check
   'ac41efa0855fdd2fba0aa2e5943013bf9aa5cd9d', // 3.5 and 3.81 mm plugs linked to their own connector entries, from the entries' own notes
+  'd2a4ea75d325b8e2be526cb826b0a0f43510d606', // the ClickLights photo, no facts checked
 ]);
 
 /** One commit that added or reviewed a database file. */
