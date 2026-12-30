@@ -48,11 +48,11 @@ electrical:
   led_voltage_notes: The 26V in rev 02 is what the R/G/B outputs withstand (VDS max); the built-in LEDs share the 5V supply
   supply_voltage: 5.2V
   gpio:
-    min: 3.4V
-    min_notes: VIH 3.4V at VDD 5.0V (datasheet rev 02)
+    min: 3.25V
+    min_notes: 0.65 × VDD, at a 5V supply (rev B/1); rev 02 printed 3.4V
     max: 5V
   channel_current: 12mA
-  quiescent_current: 1mA
+  quiescent_current: 0.6mA
   wattage: 200mW
   channel_current_notes: 10-14.5mA per color in the current sheet (rev B/1); rev 02 (2015) prints no LED current
 images:
@@ -99,11 +99,11 @@ sources:
     notes: 'OPSCO SK6812 listed, 15300 in stock'
   color.pwm_frequency:
     url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
-    retrieved: 2026-11-18
+    retrieved: '2026-11-18'
     notes: 'Electrical parameters: FPWM 1.2 KHZ typical'
   electrical.gpio:
     url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
-    retrieved: 2026-11-18
+    retrieved: '2026-11-18'
     notes: 'Electrical parameters: VIH 3.4V min, VIL 1.6V max, at VDD=5.0V; R/G/B port VDS,MAX 26V'
   electrical.channel_current:
     - url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
@@ -146,6 +146,14 @@ sources:
     url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
     retrieved: '2026-12-25'
     notes: "Opsco SK6812-012 Rev. B/1 (2025-08-11): pulse widths on p7, and p8, '24bit data structure', G7 to G0, R7 to R0, B7 to B0, high bit first"
+  electrical.gpio.min:
+    url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
+    retrieved: '2026-11-28'
+    notes: "Rev B/1 p6: 'Signal input flip threshold VIH' 0.65*VDD minimum, VDD=5.0V"
+  electrical.quiescent_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
+    retrieved: '2026-11-28'
+    notes: "Rev B/1 p6: 'Static power consumption IDD' 0.6 mA (typical), VDD=4.5V, outputs off"
 variants:
   - name: SKC6812RV
     differences: "Opsco's 2020 revision of the 5050 RGB SK6812 (5.0x4.8x1.6mm): 4kHz PWM, 0.25mA quiescent current, reset 200µs"
