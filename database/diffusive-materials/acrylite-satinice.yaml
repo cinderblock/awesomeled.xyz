@@ -11,6 +11,11 @@ datasheet:
   url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-Satinice-Technical-Information.pdf
   version: 3773G
   date: 2024-07
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/diffusive-materials/acrylite-satinice-4f36d8ad.pdf
+    sha256: 4f36d8ad92bf3af9da564a82e6e4a2e9dc7ed030440aeaa88e8644b950cfa439
+    retrieved: '2026-12-30'
+    source: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-Satinice-Technical-Information.pdf
 form:
   - sheet
 links:

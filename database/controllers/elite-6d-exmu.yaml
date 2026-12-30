@@ -58,6 +58,11 @@ core:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/elite-6d-exmu-66bb3707.pdf
+    sha256: 66bb370795f2503646ba4b45f725cb1cec4e5d2f2770a9f26970ff0cdd624f9d
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAglLy61AYohKzejwM.pdf
 features:
   - Built-in PDM microphone for WLED AudioReactive effects
   - Relay (GPIO18) cuts power to the strips when the lights are switched off

@@ -14,6 +14,11 @@ datasheet:
   version: Rev P
   language: en
   date: '2024-03'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/sn74ahct1g125-564b239f.pdf
+    sha256: 564b239f73ff629f960832fa7e1c64f6a651eea28f64115ecefcdb7af22ca416
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
 electrical:
   supply_voltage: 4.5-5.5V
   output_current: 8mA

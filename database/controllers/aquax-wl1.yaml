@@ -58,6 +58,11 @@ case:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/aquax-wl1-67b09d48.pdf
+    sha256: 67b09d484f7b6fa6715c319cf9191e2b0af5aecc2b47a874363e36643c44b743
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg09GR0gYo6oXyPw.pdf
 features:
   - Relay (GPIO18) cuts power to the strips when the lights are switched off
   - Works with WLED's ESP-NOW remotes

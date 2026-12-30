@@ -23,6 +23,11 @@ datasheet:
   url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
   version: V1.1
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1935b-33d68bd1.pdf
+    sha256: 33d68bd10c9f4329254dcdd1ff3fd017df8d74fb573177db6da89027aacdcfaf
+    retrieved: '2026-12-30'
+    source: http://www.fuweidianzi.cn/upload/202309151818332.pdf
   discrepancies:
     - The feature list rates the outputs at 12V; the limit table and the recommended conditions say 15V
 electrical:

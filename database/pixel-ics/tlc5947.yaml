@@ -20,6 +20,11 @@ datasheet:
   version: Rev B
   language: en
   date: '2015-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tlc5947-5212c127.pdf
+    sha256: 5212c127bb5e5230ac9eadecbe356afb17a533dcca5649e4a376a3f5f73f416b
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/tlc5947.pdf
 electrical:
   output_voltage: 30V
   supply_voltage: 3-5.5V

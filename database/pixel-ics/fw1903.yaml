@@ -28,32 +28,62 @@ datasheet:
   url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
   version: V1.2
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1903-3e686349.pdf
+    sha256: 3e686349c8b9fd10aa99c9e0dd08d03a5a07ccd430d5cf9f92d20b1dbc7174a0
+    retrieved: '2026-12-30'
+    source: http://www.fuweidianzi.cn/upload/202306151103402.pdf
   editions:
     - url: http://www.fuweidianzi.cn/upload/202306151105232.pdf
       version: V1.1
       language: zh-CN
       host: manufacturer
       notes: FW1903P
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1903-4a110a63.pdf
+        sha256: 4a110a638fa832ed99a8a4bff4b838aca97711a5a944bcc332458447d0859957
+        retrieved: '2026-12-30'
+        source: http://www.fuweidianzi.cn/upload/202306151105232.pdf
     - url: http://www.fuweidianzi.cn/upload/202304231745232.pdf
       version: V1.0
       language: zh-CN
       host: manufacturer
       notes: FW1903PB
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1903-df373a95.pdf
+        sha256: df373a95af4e9c93ebe23bcfc28069dd03ae4e8aaf9dd31c7350716baf2c7fa8
+        retrieved: '2026-12-30'
+        source: http://www.fuweidianzi.cn/upload/202304231745232.pdf
     - url: http://www.fuweidianzi.cn/upload/202306151104552.pdf
       version: V1.1
       language: zh-CN
       host: manufacturer
       notes: FW1903PE
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1903-ba26c1c4.pdf
+        sha256: ba26c1c493cd46c05eb44c66196925c8b8a057500dc8b7190848648c184a5921
+        retrieved: '2026-12-30'
+        source: http://www.fuweidianzi.cn/upload/202306151104552.pdf
     - url: http://www.fuweidianzi.cn/upload/202405251036112.pdf
       version: V1.2
       language: zh-CN
       host: manufacturer
       notes: FW1903S
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1903-7561c444.pdf
+        sha256: 7561c4442c2206350ee5932bb1e239fe9ab294676ab71467623464055cad829b
+        retrieved: '2026-12-30'
+        source: http://www.fuweidianzi.cn/upload/202405251036112.pdf
     - url: http://www.fuweidianzi.cn/upload/202306151104232.pdf
       version: V1.2
       language: zh-CN
       host: manufacturer
       notes: FW1903B
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1903-d80aa0dc.pdf
+        sha256: d80aa0dcee87b9a01bf57f5b3f78d4b99647da8958a3f640aa7c860c0ccd0b91
+        retrieved: '2026-12-30'
+        source: http://www.fuweidianzi.cn/upload/202306151104232.pdf
   discrepancies:
     - Recommended VCC is 10-27V, but the absolute maximum table says 24V
 electrical:

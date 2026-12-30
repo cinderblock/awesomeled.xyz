@@ -60,6 +60,11 @@ core:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg9YWsyAYoufKf6QM.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/gl-c-017wl-d-e69af4ae.pdf
+    sha256: e69af4aea714cfd6ca458635b59d89e1018665f15d25b9c0c8986a88250af19b
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAg9YWsyAYoufKf6QM.pdf
 features:
   - Relay (GPIO18) cuts power to the strips when the lights are switched off
   - Input fuse

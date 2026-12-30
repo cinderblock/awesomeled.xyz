@@ -8,6 +8,11 @@ datasheet:
   url: https://www.plexiglas.de/files/plexiglas-content/pdf/technische-informationen/212-15-EN-PLEXIGLAS-LED-edge-lighting.pdf
   version: 212-15
   date: 2024-07
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/diffusive-materials/plexiglas-led-edge-lit-was-endlightent-f2a446ce.pdf
+    sha256: f2a446cec5f5499b188c66f369542ed03829f9c92b0fd9ec709697d627ed6c9f
+    retrieved: '2026-12-30'
+    source: https://www.plexiglas.de/files/plexiglas-content/pdf/technische-informationen/212-15-EN-PLEXIGLAS-LED-edge-lighting.pdf
 form:
   - sheet
 images:

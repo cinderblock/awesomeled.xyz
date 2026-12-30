@@ -15,6 +15,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
   language: en
   date: '2026-02-04'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-hlg-240h-48a-c7c89c44.pdf
+    sha256: c7c89c44de3aaacdb8a69d0066585c3c675b888a645d261db0d1c22f0b4dcd8a
+    retrieved: '2026-12-30'
+    source: https://www.meanwell.com/upload/pdf/HLG-240H/HLG-240H-SPEC.PDF
 efficiency: 93
 efficiency_notes: Typical, at 230 V AC input and rated current
 environment:

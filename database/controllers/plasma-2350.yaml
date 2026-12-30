@@ -41,6 +41,11 @@ datasheet:
   url: https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_Plasma_2350_Schematic.pdf?v=1724926880
   language: en
   date: '2024-08'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/plasma-2350-32454bb4.pdf
+    sha256: 32454bb4208508131a496467c10afcea9be8f197397a6854b49ed5f99a3d2931
+    retrieved: '2026-12-30'
+    source: https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_Plasma_2350_Schematic.pdf?v=1724926880
 features:
   - Qw/ST (STEMMA QT) connector for sensors
   - SP/CE connector

@@ -5,6 +5,11 @@ notes: Lenticular embossed plastic sheet
 datasheet:
   url: https://www.orafol.com/products/americas/en/technical-data-sheet/rowlux-moire-pattern-a-rowlux-illusion-film---pc13-id11431-technical-data-sheet-americas-en.pdf
   date: 2026-07
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/diffusive-materials/rowlux-fe853e52.pdf
+    sha256: fe853e5280d1541d9d359b05adcfd7deb237e0aded735ed4113529e2f5b2c1ec
+    retrieved: '2026-12-30'
+    source: https://www.orafol.com/products/americas/en/technical-data-sheet/rowlux-moire-pattern-a-rowlux-illusion-film---pc13-id11431-technical-data-sheet-americas-en.pdf
 form:
   - film
 images:

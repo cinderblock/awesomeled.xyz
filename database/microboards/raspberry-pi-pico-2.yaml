@@ -30,6 +30,11 @@ datasheet:
   version: Release 5
   language: en
   date: '2026-07-03'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/raspberry-pi-pico-2-cbcfaf88.pdf
+    sha256: cbcfaf881018c686495a2e53c7bd281e7e0a8217d79447d73eda7c8f74b7f675
+    retrieved: '2026-12-30'
+    source: https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
 images:
   - file: raspberry-pi-pico-2.webp
     source: https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/images/pico-2.png

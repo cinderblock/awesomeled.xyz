@@ -5,6 +5,11 @@ notes: embossed DOE, 10°, 20°, 30°, 10°x20°, 10°x30°, 10°x40°, 10°x60�
   15°x45°, 20°x40° and the unique 40°/60° Reversible
 datasheet:
   url: https://us.rosco.com/sites/default/files/content/resource/2026-06/Rosco_OPTI-SCULPT_DataSheet_web_v19_3.pdf
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/diffusive-materials/rosco-opti-sculpt-6fe86163.pdf
+    sha256: 6fe861630355852b206a1473cd4cacc089fa895e4b483831a0a570ebfba6cd2a
+    retrieved: '2026-12-30'
+    source: https://us.rosco.com/sites/default/files/content/resource/2026-06/Rosco_OPTI-SCULPT_DataSheet_web_v19_3.pdf
 form:
   - film
 images:

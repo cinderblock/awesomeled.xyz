@@ -50,6 +50,11 @@ datasheet:
   version: V1.3
   language: de
   date: '2022-08'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/led-player-me-fe3abf8e.pdf
+    sha256: fe3abf8ee95aa7a4691d153728d471e431fdbe988c0b9863c4a2f63ada9714ba
+    retrieved: '2026-12-30'
+    source: https://www.diamex-shop.de/mediafiles/LG/LED-Player-ME_Anleitung.pdf
 images:
   - file: led-player-me.webp
     source: https://www.diamex-shop.de/LED-Player-ME-fuer-Stripes-und-Panels-bis-4096-RGB-LEDs

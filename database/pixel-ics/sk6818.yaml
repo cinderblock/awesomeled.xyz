@@ -16,6 +16,11 @@ datasheet:
     - zh-CN
     - en
   date: '2026-12-17'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sk6818-48d37ddf.pdf
+    sha256: 48d37ddf4df8adb650c79563c499f2dcd1a91223e51b5e12d1273329a6d0de8b
+    retrieved: '2026-12-30'
+    source: https://yunpan.cdn.site.joinf.com/5661500355682615/iSkeQzzB8F.pdf
   editions:
     - url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
       language:

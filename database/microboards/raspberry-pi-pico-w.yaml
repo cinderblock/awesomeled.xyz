@@ -32,6 +32,11 @@ datasheet:
   version: Release 8
   language: en
   date: '2026-11-19'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/raspberry-pi-pico-w-ea1b76c6.pdf
+    sha256: ea1b76c6413f1afda7ea6fe5b3d3ba14fceafe92aa935590c5181220253bcd29
+    retrieved: '2026-12-30'
+    source: https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf
 images:
   - file: raspberry-pi-pico-w.webp
     source: https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/images/pico-w.png

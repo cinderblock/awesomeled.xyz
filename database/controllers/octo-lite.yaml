@@ -70,6 +70,11 @@ datasheet:
   url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
   language: en
   date: '2026-02'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/octo-lite-f54bee97.pdf
+    sha256: f54bee97ccb999e45ee63114f3eb5fa0916c531800e890b87b8bc3d22a08103c
+    retrieved: '2026-12-30'
+    source: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
 features:
   - Custom pixel protocols can be created in its web page
   - Port Sync keeps the outputs in step with each other

@@ -28,6 +28,11 @@ datasheet:
   version: V1.1
   language: en
   date: '2024-12-12'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2915-bacd891c.pdf
+    sha256: bacd891c0bc2815d37af17ceb08133e0c0eef07fcf17fa7c1b374d97097a5c39
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
   discrepancies:
     - The electrical table labels the 60mA figure 'W1, W2 parallel connection', while the pin table and the application note say the joined pins give 120mA
     - The maker lists the part for 5-48V supplies, but the sheet rates the outputs at 35V

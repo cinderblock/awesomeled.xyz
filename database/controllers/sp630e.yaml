@@ -38,6 +38,11 @@ case:
 datasheet:
   url: https://backend.sperll.com/uploads/20240911/1bce780cf01f4d4d0f0318640207dcd0.pdf
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/sp630e-9d5e97d8.pdf
+    sha256: 9d5e97d8ab0840712c0e22206e883408ac035f988d8bf5015e394c34ab5394f2
+    retrieved: '2026-12-30'
+    source: https://backend.sperll.com/uploads/20240911/1bce780cf01f4d4d0f0318640207dcd0.pdf
 images:
   - file: sp630e.webp
     source: https://sperll.com/product/118

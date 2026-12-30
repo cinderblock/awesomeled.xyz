@@ -20,6 +20,11 @@ datasheet:
     - zh-CN
     - en
   date: '2026-12-17'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sk6812-5050-4898b152.pdf
+    sha256: 4898b152f59f79039493250c2eba48876f033a653275ab4b89e98b1c09471c9c
+    retrieved: '2026-12-30'
+    source: https://yunpan.cdn.site.joinf.com/5661500355682615/843mKkmb3z.pdf
   editions:
     - url: https://www.normandled.com/upload/201805/SK6812%205050%20Datasheet.pdf
       version: Rev 06

@@ -25,6 +25,11 @@ datasheet:
   version: Release 14
   language: en
   date: '2026-12-17'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/feather-rp2040-scorpio-32288d65.pdf
+    sha256: 32288d6569556cc8347a978b71af030f9e6d317f87f89f29b0c841cf016462c0
+    retrieved: '2026-12-30'
+    source: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
 images:
   - file: feather-rp2040-scorpio.webp
     source: https://www.adafruit.com/product/5650

@@ -29,6 +29,11 @@ datasheet:
     - zh-CN
     - en
   date: '2026-12-17'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk6803-51df9980.pdf
+    sha256: 51df9980f401bf72c10bd57991c08e4c9c5ae8da6fdfc35b4519703b742bfa22
+    retrieved: '2026-12-30'
+    source: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
   editions:
     - url: https://yunpan.cdn.site.joinf.com/5661500355682615/SjysXkp2T6.pdf
       version: Rev A/2
@@ -38,6 +43,11 @@ datasheet:
       date: '2026-12-15'
       host: manufacturer
       notes: SK6803RGB-EC10WP4-H-DCB-002, the 1.1x1.1x0.9mm package
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6803-2ba9a3d5.pdf
+        sha256: 2ba9a3d57295db68fc698db80d4396517b88b0c1e890da837c6a7f127adc9582
+        retrieved: '2026-12-30'
+        source: https://yunpan.cdn.site.joinf.com/5661500355682615/SjysXkp2T6.pdf
     - url: https://datasheet.lcsc.com/datasheet/pdf/f6fab97b8ec0aff4f0449eca20378f8c.pdf
       version: Rev B/0
       language:
@@ -46,6 +56,11 @@ datasheet:
       date: '2024-07-12'
       host: distributor
       notes: SK6803MINI-E-001, LCSC copy; 2.9mA
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6803-13a8add5.pdf
+        sha256: 13a8add5bfa2a24b2eb28496dbd3a63b266cb06fc693313b70b6dec8da409fd9
+        retrieved: '2026-12-30'
+        source: https://datasheet.lcsc.com/datasheet/pdf/f6fab97b8ec0aff4f0449eca20378f8c.pdf
     - url: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
       version: Rev A/1
       language:
@@ -54,6 +69,11 @@ datasheet:
       date: '2024-12-02'
       host: distributor
       notes: SK6803HV-P6, the 12V 5050 part (Normand edition)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6803-93db5651.pdf
+        sha256: 93db56510977c42d79d116c3281091a9d87f6e4063102c3998e3f377a1fb210b
+        retrieved: '2026-12-30'
+        source: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
     - url: https://www.normandled.com/upload/202502/SK6803MINI-HB-HV%20LED%20Datasheet.pdf
       version: Rev A/1
       language:
@@ -62,6 +82,11 @@ datasheet:
       date: '2024-12-02'
       host: distributor
       notes: SK6803MINI-HB-HV, the 12V 3.7x3.5mm part (Normand edition)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6803-297a4ce1.pdf
+        sha256: 297a4ce1e11cc94d212cb4de1cb053d1bfc59437afdd47d3a2c00255885da050
+        retrieved: '2026-12-30'
+        source: https://www.normandled.com/upload/202502/SK6803MINI-HB-HV%20LED%20Datasheet.pdf
     - url: https://www.normandled.com/upload/202609/SK6803-T52491H4RGBP6-VC-E-A%20LED%20Datasheet.pdf
       version: Rev A/1
       language:
@@ -70,6 +95,11 @@ datasheet:
       date: '2026-04-09'
       host: distributor
       notes: SK6803-T52491H4RGBP6-VC-E-A, the 24V 5249 part (Normand edition)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6803-7f461b8c.pdf
+        sha256: 7f461b8c41ba74e9673407ef43de93f27b268256bf434656d8e8fcf315b80c21
+        retrieved: '2026-12-30'
+        source: https://www.normandled.com/upload/202609/SK6803-T52491H4RGBP6-VC-E-A%20LED%20Datasheet.pdf
     - url: https://www.normandled.com/upload/202502/SK6803RGB-EC4004-A%20LED%20Datasheet.pdf
       version: Rev A/0
       language:
@@ -78,6 +108,11 @@ datasheet:
       date: '2025-01-10'
       host: distributor
       notes: SK6803RGB-EC4004-A, the side-emitting 4.0x0.45mm package (Normand edition)
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6803-7a3a8880.pdf
+        sha256: 7a3a888071e8a3785d54b2d3c6c44d41583afd4a76f847ae5f49520e92fe44b7
+        retrieved: '2026-12-30'
+        source: https://www.normandled.com/upload/202502/SK6803RGB-EC4004-A%20LED%20Datasheet.pdf
   discrepancies:
     - The SK6803MINI-E sheet's overview says 5mA, but its tables say 3mA (2.9mA typical)
 electrical:

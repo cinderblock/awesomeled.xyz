@@ -23,6 +23,11 @@ datasheet:
   version: V1.3
   language: en
   date: '2026-07-31'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2811g-38aa91bb.pdf
+    sha256: 38aa91bbf5c2d557bf311f7c1c62277d10793ff57a4a4870db56739d03a8d39c
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2811g-1.3.pdf
   discrepancies:
     - The timing table asks for a reset over 300µs, and the drawing below it shows both 350µs and 280µs
     - The maker's catalog lists the part for 5-48V supplies, but the sheet says below 36V and rates the outputs at 40V

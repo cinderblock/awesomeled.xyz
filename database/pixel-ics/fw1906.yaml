@@ -22,6 +22,11 @@ datasheet:
   version: V1.1
   language: zh-CN
   date: '2023-06-15'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1906-7a0e36be.pdf
+    sha256: 7a0e36be1a5382ed884e63ed6f1adce2628d74193622cfef86a46ad69e7e7e9d
+    retrieved: '2026-12-30'
+    source: http://www.fuweidianzi.cn/upload/202306151106182.pdf
   editions:
     - url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
       version: V1.0

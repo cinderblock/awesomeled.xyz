@@ -79,6 +79,11 @@ datasheet:
   url: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
   language: en
   date: '2026-02'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/falcon-f-prop-59fdde67.pdf
+    sha256: 59fdde677fcb9db54e53f486173894f91527878a3c2644ea7bc71d4e82e1c98a
+    retrieved: '2026-12-30'
+    source: https://github.com/Pixelcontroller/f-prop_issues/raw/main/F-Prop.pdf
 features:
   - Sound output on a 3.5 mm jack, from WAV files
   - Onboard vibration sensor and 16 timers as triggers

@@ -28,6 +28,11 @@ datasheet:
     - zh-CN
     - en
   date: '2026-12-16'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk6809-a8a7e9bb.pdf
+    sha256: a8a7e9bb600613a10e7f899d9e45934ca6c9b3de30894253f7c6a17a6a620c88
+    retrieved: '2026-12-30'
+    source: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
   editions:
     - url: https://yunpan.cdn.site.joinf.com/5661500355682615/eYj7Stawcn.pdf
       version: Rev A/6
@@ -37,6 +42,11 @@ datasheet:
       date: '2026-12-17'
       host: manufacturer
       notes: SK6809-T52491H6RGBP6-VC-E-A-001, the 24V 5.2x4.9mm package
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6809-8b996df6.pdf
+        sha256: 8b996df69711dd811b7dc5075989293060f815f02c9750f5cf7338025a44eabe
+        retrieved: '2026-12-30'
+        source: https://yunpan.cdn.site.joinf.com/5661500355682615/eYj7Stawcn.pdf
 electrical:
   led_voltage: 5-24V
   led_voltage_notes: SK6809D-EC20; the SK6809-T5249 takes 20-24V

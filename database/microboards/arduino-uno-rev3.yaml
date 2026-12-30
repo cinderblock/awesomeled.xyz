@@ -29,6 +29,11 @@ datasheet:
   version: Rev 7
   language: en
   date: '2026-12-23'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/arduino-uno-rev3-a620bda8.pdf
+    sha256: a620bda89b55b5e074c72744c26e44ca6faf30483fa96ba981ea204c1fda6632
+    retrieved: '2026-12-30'
+    source: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
 images:
   - file: arduino-uno-rev3.webp
     source: https://store-usa.arduino.cc/products/arduino-uno-rev3

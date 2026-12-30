@@ -15,6 +15,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/LPV-150/LPV,LPVL-150-SPEC.pdf
   language: en
   date: '2026-09-07'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-lpvl-150-12-2c6ffb17.pdf
+    sha256: 2c6ffb1746bb99c894e8b238b2e2d483f375059a1d303962e26b15651dd75638
+    retrieved: '2026-12-30'
+    source: https://www.meanwell.com/upload/pdf/LPV-150/LPV,LPVL-150-SPEC.pdf
 efficiency: 87
 efficiency_notes: Typical, at 115 V AC input and rated load
 environment:

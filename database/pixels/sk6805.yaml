@@ -21,6 +21,11 @@ datasheet:
     - zh-CN
     - en
   date: '2026-12-16'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk6805-116d3319.pdf
+    sha256: 116d331985e42367c56dee2b2c91bb9d19a4bdd60b51926acd3f3bcfd46de841
+    retrieved: '2026-12-30'
+    source: https://yunpan.cdn.site.joinf.com/5661500355682615/ZMpW7TRjQB.pdf
   editions:
     - url: https://yunpan.cdn.site.joinf.com/5661500355682615/zmcmJek8jc.pdf
       version: Rev A/2
@@ -30,6 +35,11 @@ datasheet:
       date: '2026-12-16'
       host: manufacturer
       notes: SK6805-EC20, the 2020 package, with the same electrical figures as the SK6805-EC15
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6805-e67b40d5.pdf
+        sha256: e67b40d54f8064e5033670ded9aae9a0386bfaa0c6261d49f48766164142a836
+        retrieved: '2026-12-30'
+        source: https://yunpan.cdn.site.joinf.com/5661500355682615/zmcmJek8jc.pdf
     - url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
       version: Rev 03
       language: en

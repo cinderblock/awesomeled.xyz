@@ -20,6 +20,11 @@ datasheet:
   version: V2.3
   language: en
   date: '2026-07-14'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2818b-885e313b.pdf
+    sha256: 885e313b446f7cfe76e66a90298fd3f79fe62f1f9c9e295584b0ef848c3a2044
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2818b-2.3.pdf
   editions:
     - url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
       version: V1.5

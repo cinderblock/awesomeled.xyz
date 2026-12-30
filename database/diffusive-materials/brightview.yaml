@@ -5,6 +5,11 @@ notes: High End ,High-efficiency microlenses in optically clear materials
 datasheet:
   url: https://www.brightviewtechnologies.com/pdf/BrightView_Technologies-Comprehensive-Product-Notes-PNL-US-001-RevAD.pdf
   version: Rev AD
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/diffusive-materials/brightview-2e6fefc5.pdf
+    sha256: 2e6fefc56047854f5fe10810548d90988d6ad7b03b4ac25d37ae90a4a8033d4b
+    retrieved: '2026-12-30'
+    source: https://www.brightviewtechnologies.com/pdf/BrightView_Technologies-Comprehensive-Product-Notes-PNL-US-001-RevAD.pdf
 form:
   - film
   - sheet

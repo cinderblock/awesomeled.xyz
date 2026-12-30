@@ -22,6 +22,11 @@ datasheet:
   url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
   version: V1.0
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1934-3c8bb979.pdf
+    sha256: 3c8bb979974776d09233463ae1d05c6fb5ae906503dfe8952a58fcc43d8f9422
+    retrieved: '2026-12-30'
+    source: http://www.fuweidianzi.cn/upload/202306201402192.pdf
   discrepancies:
     - The limit table gives the outputs -0.4 to +9V, the same as VDD, while the feature list and the recommended conditions say 24V
 electrical:

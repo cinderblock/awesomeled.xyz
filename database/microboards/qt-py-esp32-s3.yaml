@@ -35,6 +35,11 @@ datasheet:
   version: V2.2
   language: en
   date: '2026-03-05'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/qt-py-esp32-s3-2d5a7cb7.pdf
+    sha256: 2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f
+    retrieved: '2026-12-30'
+    source: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
 images:
   - file: qt-py-esp32-s3.webp
     source: https://www.adafruit.com/product/5426

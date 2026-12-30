@@ -22,6 +22,11 @@ datasheet:
   url: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
   version: V1.0
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1926d-8346ef0e.pdf
+    sha256: 8346ef0e943f22ccb8c87b4d1a010f97a97bddabf669944feb011b4417478f0a
+    retrieved: '2026-12-30'
+    source: https://datasheet.lcsc.com/datasheet/pdf/b8c382ada04e664a7b290d1bf2979ac3.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: With the output off; absolute maximum 30V

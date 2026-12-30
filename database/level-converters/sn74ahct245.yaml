@@ -18,6 +18,11 @@ datasheet:
   version: Rev S
   language: en
   date: '2023-07'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/sn74ahct245-9e1ded06.pdf
+    sha256: 9e1ded06a2c7c7a235003859827224a1df869135ac4670f7608b9dc6420ff22c
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/sn74ahct245.pdf
 electrical:
   supply_voltage: 4.5-5.5V
   output_current: 8mA

@@ -28,22 +28,42 @@ datasheet:
   version: V1.0
   language: en
   date: '2026-08-22'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/ws2916b-2eccab3c.pdf
+    sha256: 2eccab3c3125e3a2902983181e50fdc446b642875b3bee3764de46ce5bc38d30
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2916b-v1.pdf
   editions:
     - url: https://www.world-semi.com/downloads/datasheets/en/ws2916b-mini-v1.pdf
       version: V1.0
       language: en
       host: manufacturer
       notes: WS2916B-MINI, the 3535 package
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2916b-37ca4849.pdf
+        sha256: 37ca4849dcc2e480900ed2ae8923ba42a10f305dff2f9ef17f41817f48c8fc2d
+        retrieved: '2026-12-30'
+        source: https://www.world-semi.com/downloads/datasheets/en/ws2916b-mini-v1.pdf
     - url: https://www.world-semi.com/downloads/datasheets/en/ws2916b-2121-v1.pdf
       version: V1.0
       language: en
       host: manufacturer
       notes: WS2916B-2121, the 2121 package
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2916b-020f50b3.pdf
+        sha256: 020f50b330f88f8feb52e295edf651896a3377e84f3be750829524445cc0a74e
+        retrieved: '2026-12-30'
+        source: https://www.world-semi.com/downloads/datasheets/en/ws2916b-2121-v1.pdf
     - url: https://www.world-semi.com/downloads/datasheets/en/ws2916b-1313-v1.pdf
       version: V1.0
       language: en
       host: manufacturer
       notes: 'WS2916B-1313-4P, the 1313 package: four pins, no backup input'
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2916b-5bebf0cc.pdf
+        sha256: 5bebf0cc56c4bf9e48330180bbb90447d01bddacda08b05815e08e5b8070faed
+        retrieved: '2026-12-30'
+        source: https://www.world-semi.com/downloads/datasheets/en/ws2916b-1313-v1.pdf
   discrepancies:
     - The refresh rate is 10kHz in the description and 4kHz in the feature list of the same page
     - The maker's catalog says 6mA where the sheet says 9mA

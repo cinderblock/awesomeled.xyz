@@ -18,6 +18,11 @@ datasheet:
   url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/905/S8000_Specs.PDF
   language: en
   date: 2003-05
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/fuses/eaton-bussmann-s-8301-6-6cdaaeaa.pdf
+    sha256: 6cdaaeaad5268db1c95e4ec0bec491b1628247e9279523a005a1163e8e4809ae
+    retrieved: '2026-12-30'
+    source: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/905/S8000_Specs.PDF
 electrical:
   max_voltage: 300V
   max_voltage_notes: AC and DC

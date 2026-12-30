@@ -44,6 +44,11 @@ datasheet:
   url: https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_Plasma_2350_W_Schematic.pdf?v=1732206580
   language: en
   date: '2024-11'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/plasma-2350-w-80f983a2.pdf
+    sha256: 80f983a27cddfb81576ed6959f3573102ccd032d104aebb23abd76784c99c9b1
+    retrieved: '2026-12-30'
+    source: https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_Plasma_2350_W_Schematic.pdf?v=1732206580
 features:
   - Raspberry Pi RM2 radio module
   - Qw/ST (STEMMA QT) connector for sensors

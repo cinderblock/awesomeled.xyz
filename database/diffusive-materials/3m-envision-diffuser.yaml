@@ -4,6 +4,11 @@ notes: 'Self-adhesive white backlight film for glass and plastics: 3M Envision D
 datasheet:
   url: https://www.wensco.com/customer/docs/skudocs/3m-3735-diffuser.pdf
   date: 2013-03
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/diffusive-materials/3m-envision-diffuser-e87ac3b4.pdf
+    sha256: e87ac3b44bbe3cf43a8644e6bf981f718ff3b7144924e372c816197f52a18423
+    retrieved: '2026-12-30'
+    source: https://www.wensco.com/customer/docs/skudocs/3m-3735-diffuser.pdf
 form:
   - film
 links:

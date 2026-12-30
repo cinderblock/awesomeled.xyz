@@ -22,6 +22,11 @@ datasheet:
   version: V1.4
   language: en
   date: '2026-07-14'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2811c-51a2190c.pdf
+    sha256: 51a2190c0a318242c0d79eadfc29206e6c33bf92660754b77571768798d933d3
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
 electrical:
   output_voltage: 20V
   supply_voltage: 5V

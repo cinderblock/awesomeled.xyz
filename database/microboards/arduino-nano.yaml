@@ -27,6 +27,11 @@ datasheet:
   version: Rev 6
   language: en
   date: '2026-12-23'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/arduino-nano-e4af1800.pdf
+    sha256: e4af1800cbe321f6523c3649ad1b84f6841314ae28297b23f380e2ee75bcdf7f
+    retrieved: '2026-12-30'
+    source: https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf
 images:
   - file: arduino-nano.webp
     source: https://store-usa.arduino.cc/products/arduino-nano

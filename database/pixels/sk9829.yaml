@@ -29,6 +29,11 @@ datasheet:
     - zh-CN
     - en
   date: '2026-12-17'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk9829-09a1d286.pdf
+    sha256: 09a1d286d84d718cfba4ccdfdf85284c14ea7a1f66f8ea52a8332d69f0a0cede
+    retrieved: '2026-12-30'
+    source: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
   discrepancies:
     - The naming table calls 9829 'the 68 series IC' in English; the Chinese says 9829 series
     - The overview gives the lowest data rate as 600kbps in Chinese and 800kbps in English; the tables say 600kbps

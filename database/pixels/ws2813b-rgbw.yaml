@@ -25,6 +25,11 @@ datasheet:
   version: V1.4
   language: en
   date: '2026-08-28'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/ws2813b-rgbw-4b5cd99b.pdf
+    sha256: 4b5cd99bb98c42e784f93f1064a0ae08ea6e0d52952ac5206838dfc8c07bd930
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2813b-rgbw-v1-1.0.pdf
   discrepancies:
     - The electrical table gives a quiescent current of 0.6mA; the heading of the LED table says 2mA
 electrical:

@@ -26,6 +26,11 @@ datasheet:
   url: https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D5x-E5x-Family-Data-Sheet-DS60001507.pdf
   version: Rev N
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/feather-m4-express-9a911a0e.pdf
+    sha256: 9a911a0ec57f0a0db0f2056eefcfb47ffa6703e9de2e6b78f66cb24152a8a5ae
+    retrieved: '2026-12-30'
+    source: https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D5x-E5x-Family-Data-Sheet-DS60001507.pdf
 images:
   - file: feather-m4-express.webp
     source: https://www.adafruit.com/product/3857

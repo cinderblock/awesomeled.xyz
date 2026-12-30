@@ -29,6 +29,11 @@ datasheet:
   version: Rev 12
   language: en
   date: '2026-12-23'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/arduino-uno-r4-wifi-267f9069.pdf
+    sha256: 267f90698989294a247756482f762cc188241159128cc94efee8b484572ed421
+    retrieved: '2026-12-30'
+    source: https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf
 images:
   - file: arduino-uno-r4-wifi.webp
     source: https://store-usa.arduino.cc/products/uno-r4-wifi
