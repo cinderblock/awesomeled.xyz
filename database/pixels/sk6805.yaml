@@ -5,6 +5,7 @@ notes: Integrated-IC addressable RGB LED in nano/micro packages; single-wire WS2
 color:
   order: GRB
   channel_bits: 8
+  pwm_frequency: 1kHz
 data:
   protocol: ws2811
   protocol_basis: datasheet
@@ -14,16 +15,32 @@ data:
   pixel_size_bits: 24
   backup_line: false
 datasheet:
-  url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf # Shenzhen Normand SK6805MICRO/SK6805-2427, rev 03 (2018-06-11)
-  version: Rev 03
-  language: en
-  date: '2018-06-11'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixels/sk6805-93ea396a.pdf
-    sha256: 93ea396a249c0f48722b65d55feb7689a9af1845864f82eab176ed78a159f73f
-    retrieved: '2026-11-28'
-    source: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
+  url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZMpW7TRjQB.pdf
+  version: Rev A/2
+  language:
+    - zh-CN
+    - en
+  date: '2026-12-16'
   editions:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/zmcmJek8jc.pdf
+      version: Rev A/2
+      language:
+        - zh-CN
+        - en
+      date: '2026-12-16'
+      host: manufacturer
+      notes: SK6805-EC20, the 2020 package, with the same electrical figures as the SK6805-EC15
+    - url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
+      version: Rev 03
+      language: en
+      date: '2018-06-11'
+      host: distributor
+      notes: 'SK6805MICRO (SK6805-2427) rev 03, the 2427 package: data high from 0.7 × VDD and 1mA at idle'
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6805-93ea396a.pdf
+        sha256: 93ea396a249c0f48722b65d55feb7689a9af1845864f82eab176ed78a159f73f
+        retrieved: '2026-11-28'
+        source: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
     - url: https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf
       version: Rev 01
       language: en
@@ -38,14 +55,14 @@ datasheet:
 electrical:
   led_voltage: 5V
   supply_voltage: 3.7-5.5V
-  supply_voltage_notes: Datasheet recommends roughly 3.7-5.5V VDD
-  channel_current: ~5mA
-  channel_current_notes: Approximate for the 2427 nano package; well below the 20mA of a 5050 SK6812
+  supply_voltage_notes: VDD in the current sheet
+  channel_current: 5mA
+  channel_current_notes: 4.7 / 5 / 6.3mA (min / typical / max)
   wattage: 100mW
   gpio:
-    min: 3.5V
-    min_notes: 0.7 × VDD, at a 5V supply
-  quiescent_current: 1mA
+    min: 3.9V
+    min_notes: 0.78 × VDD, at a 5V supply, for the 1515 and 2020 packages; 0.7 × VDD (3.5V) for the 2427
+  quiescent_current: 0.5mA
 images:
   - file: sk6805.webp
     source: https://www.adafruit.com/product/3484
@@ -89,18 +106,36 @@ sources:
     - url: https://www.opscoled.com/en/product/details.html?id=26
       retrieved: '2026-12-11'
       notes: "SK6805-EC15: Opsco product page (CHIP Series): 'Within built SK6812 IC 1515RGB SMD LED, achieve single pixel control'"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/zmcmJek8jc.pdf
+      retrieved: '2026-12-30'
+      notes: 'SK6805-EC20: Opsco specification SK6805-EC20-001 rev A/2 (2026-12-16): VDD 3.7 / 5.0 / 5.5 V, VIH 0.78VDD minimum, 4.7 / 5 / 6.3 mA per output, PWM 1.0 KHz, static power consumption 0.5 mA, 800 Kbps'
   data.protocol:
     url: https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf
     retrieved: '2026-11-18'
     notes: Opsco SK6805-2427 specification Rev. No. 01 (2016-08-08), product overview; 800 Kbps, TH+TL=1.25us+-600ns.
   electrical.gpio.min:
-    url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
-    retrieved: '2026-11-28'
-    notes: "p5: 'The signal input flip threshold VIH' 0.7 × VDD minimum"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZMpW7TRjQB.pdf
+      retrieved: '2026-12-30'
+      notes: "SK6805-EC15-001 rev A/2 p6: 'Signal input flip threshold VIH' 0.78VDD minimum, VDD=5.0V; the SK6805-EC20-001 sheet gives the same"
+    - url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
+      retrieved: '2026-11-28'
+      notes: "SK6805-2427 p5: 'The signal input flip threshold VIH' 0.7 × VDD minimum"
   electrical.quiescent_current:
-    url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
-    retrieved: '2026-11-28'
-    notes: "p5: 'Static power consumption IDD' 1 mA (typical)"
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZMpW7TRjQB.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev A/2 p6: 'Static power consumption IDD' 0.5 mA (typical)"
+  color.pwm_frequency:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZMpW7TRjQB.pdf
+    retrieved: '2026-12-30'
+    notes: "SK6805-EC15-001 rev A/2 p6: 'PWM frequency FPWM' 1.0 KHz typical"
+  electrical.supply_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZMpW7TRjQB.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev A/2 p6: 'Chip input voltage VDD' 3.7 / 5.0 / 5.5 V"
+  electrical.channel_current:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZMpW7TRjQB.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev A/2 p6: 'B/G/R output drive current IDOUT' 4.7 / 5 / 6.3 mA"
 technical_notes:
   - 24-bit color (8 bits per channel) over a single-wire unipolar RZ protocol
   - NeoPixel-compatible; sold by Adafruit as nano (2427) and other micro packages
@@ -109,3 +144,6 @@ variants:
   - name: SK6805-EC15
     suffix: -EC15
     differences: 1.5x1.5x0.65mm (1515) package on a PCB substrate, also written SK6805-1515; 5mA per channel
+  - name: SK6805-EC20
+    suffix: -EC20
+    differences: 2020 package on a PCB substrate, with the electrical figures of the SK6805-EC15

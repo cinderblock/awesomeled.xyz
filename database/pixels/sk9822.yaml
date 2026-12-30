@@ -11,27 +11,36 @@ color:
     method: current
     scope: global
     notes: not PWM, unlike APA102's
-  pwm_frequency: 4.6kHz
-  pwm_frequency_notes: Rev 07 (2019); the 2016 rev 01 sheet said 1.2kHz
+  pwm_frequency: 1.2kHz
+  pwm_frequency_notes: 1.2kHz in the current sheet (rev B/5, 2026) and in the first one (2016); rev 07 (2019) said 4.6kHz, and one part measured 4.7kHz
 data:
   protocol: apa102
   protocol_basis: datasheet
   protocol_notes: Shows each frame only after the next start frame
   clocked: true
-  bitrate: 30MHz
+  bitrate: 15MHz
   pixel_size_bits: 32
   backup_line: false
+  bitrate_notes: Maximum clock in the current sheet (rev B/5); rev 07 (2019) said 30MHz
 datasheet:
-  url: https://www.normandled.com/upload/201909/SK9822%20LED%20Datasheet.pdf # Shenzhen Normand SK9822 sheet, rev 07 (2019-01-16)
-  version: Rev 07
-  language: en
-  date: '2019-01-16'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixels/sk9822-eb852181.pdf
-    sha256: eb852181adb856bf38a36c68231bc0813512136583af6316b0286a54f530227f
-    retrieved: '2026-11-28'
-    source: https://www.normandled.com/upload/201909/SK9822%20LED%20Datasheet.pdf
+  url: https://yunpan.cdn.site.joinf.com/5661500355682615/wXYsXbnXtD.pdf
+  version: Rev B/5
+  language:
+    - zh-CN
+    - en
+  date: '2026-12-17'
   editions:
+    - url: https://www.normandled.com/upload/201909/SK9822%20LED%20Datasheet.pdf
+      version: Rev 07
+      language: en
+      date: '2019-01-16'
+      host: distributor
+      notes: 'Rev 07 (2019), Normand copy: 4.6kHz PWM and data up to 30MHz'
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk9822-eb852181.pdf
+        sha256: eb852181adb856bf38a36c68231bc0813512136583af6316b0286a54f530227f
+        retrieved: '2026-11-28'
+        source: https://www.normandled.com/upload/201909/SK9822%20LED%20Datasheet.pdf
     - url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
       version: Rev 01
       language: en
@@ -48,12 +57,15 @@ electrical:
   led_voltage: 5V
   supply_voltage: 5V
   gpio:
+    min: 3.75V
+    min_notes: 0.75 × VDD, at a 5V supply
     max: 5V
   channel_current: 20mA
-  channel_current_notes: 19-22mA in 5050 package, 10mA for 2020 package; extra 5 bits control current, not PWM
-  quiescent_current: 1mA
+  channel_current_notes: 20mA in the 5050 package, 16-21mA in Opsco's current 2020 package (SK9822-EC20); the extra 5 bits control this current, not the PWM
+  quiescent_current: 0.3mA
   wattage: 300mW
   led_voltage_notes: The 17V in rev 01 is what the R/G/B outputs withstand (VDS max); the built-in LEDs share the 5V supply
+  supply_voltage_notes: VDD 3.7-5.3V
 images:
   - file: sk9822.webp
     source: https://www.adafruit.com/product/2343
@@ -122,7 +134,38 @@ sources:
     url: https://www.pololu.com/file/0J1234/sk9822_datasheet.pdf
     retrieved: '2026-12-25'
     notes: "Rev 01 (2016-03-18): every page is headed 'DONGGUANG OPSCO OPTOELECTRONICS CO., LTD'. No Newstar sheet for it was found"
+  data.bitrate:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/wXYsXbnXtD.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev B/5 p3: 'Maximum serial input data frequency 15MHz'"
+  electrical.supply_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/wXYsXbnXtD.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev B/5 p6: 'Chip input voltage VDD' 3.7 V minimum, 5.3 V maximum"
+  electrical.gpio.min:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/wXYsXbnXtD.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev B/5 p6: 'Signal input flip threshold VIH' 0.75VDD minimum"
+  electrical.channel_current:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/wXYsXbnXtD.pdf
+      retrieved: '2026-12-30'
+      notes: "Rev B/5 p6: 'R/B/G output drive current IDOUT' 20 mA typical"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/FyZdEwzTbr.pdf
+      retrieved: '2026-12-30'
+      notes: 'SK9822-EC20-000 rev A/3 (2026-12-16) p6: IDOUT 16 mA minimum, 21 mA maximum; optical figures at 18mA'
+  electrical.quiescent_current:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/wXYsXbnXtD.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev B/5 p6: 'Static power consumption IDD' 0.3 mA typical"
+  variants:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/FyZdEwzTbr.pdf
+      retrieved: '2026-12-30'
+      notes: "SK9822-EC20: Opsco specification SK9822-EC20-000 rev A/3 (2026-12-16): VIH 0.75VDD minimum, output drive current 16 to 21 mA, PWM 1.2 KHz, static power consumption 1 mA, 'Maximum serial input data frequency 15MHz'"
 technical_notes:
   - APA102 protocol compatible clone with improved brightness control
   - 5-bit brightness uses current control instead of APA102's PWM - no 400Hz flicker
   - Better for video/photography applications due to no low-frequency PWM
+variants:
+  - name: SK9822-EC20
+    suffix: -EC20
+    differences: '2020 package: 16-21mA per channel and 1mA quiescent current'

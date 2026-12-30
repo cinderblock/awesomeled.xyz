@@ -95,3 +95,11 @@ sources:
     - url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
       retrieved: '2026-12-25'
       notes: "Rev 01 (2019) has green first: 'in order to send data (G7 - G6 - ... B0)'"
+  variants:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/wDNDT5CAm4.pdf
+      retrieved: '2026-12-30'
+      notes: "SK6813RGBWP6-HV: Opsco specification SK6813RGBWP6-XX-HV-A-000 rev A/2 (2026-12-17): 'Forward voltage: 12V@8mA(OUT RGBW)'; 'Chip input voltage VIN/VCC' 10.5 to 14.0 V, VIH 0.65*VDD minimum with VDD=5V 'Internally Regulated Logic Voltage', PWM 8.0 KHz, static power consumption 0.26 mA"
+variants:
+  - name: SK6813RGBWP6-HV
+    suffix: RGBWP6-HV
+    differences: '4-channel (RGBW) version: 8mA per channel from a 10.5-14V supply, 8kHz PWM, 0.26mA quiescent current, and takes data from 3.25V (its logic runs from an internal 5V)'

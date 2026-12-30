@@ -10,21 +10,32 @@ data:
   clocked: false
   channels: 4
 datasheet:
-  url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf # Normand SK6818 LED spec (24 V 5249 RGBW variant); no standalone SK6818 IC datasheet published
+  url: https://yunpan.cdn.site.joinf.com/5661500355682615/iSkeQzzB8F.pdf
+  version: Rev A/2
   language:
     - zh-CN
     - en
-  date: '2026-09-02'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sk6818-1430d3d9.pdf
-    sha256: 1430d3d9ce4bdc1e4c29893ea7faae1da27a53b8243d3d40071bd81a13dbffed
-    retrieved: '2026-11-28'
-    source: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
+  date: '2026-12-17'
+  editions:
+    - url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
+      language:
+        - zh-CN
+        - en
+      date: '2026-09-02'
+      host: distributor
+      notes: Normand copy of the provisional SK6818-T52491H4 sheet, with the same figures
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sk6818-1430d3d9.pdf
+        sha256: 1430d3d9ce4bdc1e4c29893ea7faae1da27a53b8243d3d40071bd81a13dbffed
+        retrieved: '2026-11-28'
+        source: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
 electrical:
   gpio:
     min: 3.5V
-    notes: 0.7 × VDD, at a 5V supply
+    notes: 0.7 × VDD, where VDD is 5V, made inside the 24V part
   quiescent_current: 1.2mA
+  max_current: 17mA
+  max_current_notes: The default; Opsco advises 7mA per output in use
 images:
   - file: sk6818.webp
     source: https://www.normandled.com/Product/view/id/930.html
@@ -43,10 +54,18 @@ sources:
     retrieved: '2026-11-20'
     notes: 'Provisional specification of the SK6818 LED (Normand), page 9: 32-bit data structure G7..G0 R7..R0 B7..B0 W7..W0; page 8: T0H 0.2 / 0.3 / 0.4 us, T1H 0.7 / 0.9 / 1.0 us, reset over 200 us'
   electrical.gpio.min:
-    url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
-    retrieved: '2026-11-28'
-    notes: "p7: 'Signal input flip threshold VIH' 0.7 × VDD minimum"
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/iSkeQzzB8F.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev A/2 p7: 'Signal input flip threshold VIH' 0.7*VDD minimum, VDD=5V 'Internally Regulated Logic Voltage'"
   electrical.quiescent_current:
-    url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
-    retrieved: '2026-11-28'
-    notes: "p7: 'Static power consumption IDD' 1.2 mA (typical), VDD = 4.5V, outputs off"
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/iSkeQzzB8F.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev A/2 p7: 'Static power consumption IDD' 1.2 mA (typical), VDD=4.5V, outputs off"
+  color.pwm_frequency:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/iSkeQzzB8F.pdf
+    retrieved: '2026-12-30'
+    notes: "SK6818-T52491H6 rev A/2 p7: 'PWM frequency FPWM' 1.2 KHz typical"
+  electrical.max_current:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/iSkeQzzB8F.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev A/2 p7: 'B/G/R/W output drive current IDOUT' 17 mA, 'Practical use Recommended RGBW:7MA'"

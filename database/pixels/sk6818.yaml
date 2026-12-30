@@ -10,6 +10,7 @@ data:
   clocked: false
   bitrate: 800kHz
   backup_line: false
+  pixel_size_bits: 32
 datasheet:
   url: https://asset.conrad.com/media10/add/160267/c1/-/en/001575814DS01/datasheet-1575814-thomsen-strip-5m-300-rgbw-ip68-led-pasik-entrieda-a-a-e-zastrcky-zasuvka-5-v-5-m-rgbw.pdf
   language: en
@@ -37,3 +38,10 @@ sources:
     url: https://www.normandled.com/upload/202609/SK6818-T52491H4RGBWP6-VC-XW-E-A%20LED%20Datasheet.pdf
     retrieved: '2026-12-25'
     notes: "Normand's SK6818 sheet (the 24V version) p9: '高位先发，按照GRBW的顺序发送数据' (high bit first, sent in GRBW order). No sheet for the 5V version was found"
+  variants:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/iSkeQzzB8F.pdf
+      retrieved: '2026-12-30'
+      notes: "SK6818-T5249: Opsco specification SK6818-T52491H6RGBWP6-VC-XW-E-A-000 rev A/2 (2026-12-17): '24V@ (default OUT RGBW/17MA) Practical use Recommended 7mA (OUT RGBW)'; 'Chip input voltage VIN' 21 to 25.5 V, VIH 0.7*VDD minimum with VDD=5V 'Internally Regulated Logic Voltage', PWM 1.2 KHz, static power consumption 1.2 mA, 800 Kbps, 'send data in GRBW order'. The H4 version's sheet (https://yunpan.cdn.site.joinf.com/5661500355682615/AbJpeDdfb7.pdf, rev A/0, 2026-12-09) gives the same figures"
+variants:
+  - name: SK6818-T5249
+    differences: '24V version in a 6-pin 5249 package: runs from 21-25.5V, idles at 1.2mA, and takes data at 5V logic (3.5V or more). It drives 17mA per channel by default, but Opsco advises 7mA in use'

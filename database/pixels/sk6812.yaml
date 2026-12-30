@@ -9,7 +9,8 @@ aliases:
 color:
   order: GRB
   channel_bits: 8
-  pwm_frequency: 1.2kHz
+  pwm_frequency: 1kHz
+  pwm_frequency_notes: 1.0kHz in the current sheet (rev B/4, 2026); the 2015 sheet said 1.2kHz
 data:
   protocol: ws2811
   protocol_basis: datasheet
@@ -20,18 +21,26 @@ data:
   backup_line: false
   max_per_string: null
 datasheet:
-  url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf # newer OPSCO revision (SK6812-012 rev B/1) via LCSC C5378720
-  version: Rev B/1
+  url: https://yunpan.cdn.site.joinf.com/5661500355682615/843mKkmb3z.pdf
+  version: Rev B/4
   language:
     - zh-CN
     - en
-  date: '2025-08-11'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixels/sk6812-b6cff3ef.pdf
-    sha256: b6cff3ef127c82600982e88fd6defecb0a4e8eade076a6dc76997707072f2c56
-    retrieved: '2026-11-28'
-    source: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
+  date: '2026-12-17'
   editions:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
+      version: Rev B/1
+      language:
+        - zh-CN
+        - en
+      date: '2025-08-11'
+      host: distributor
+      notes: SK6812-012 rev B/1, via LCSC C5378720
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6812-b6cff3ef.pdf
+        sha256: b6cff3ef127c82600982e88fd6defecb0a4e8eade076a6dc76997707072f2c56
+        retrieved: '2026-11-28'
+        source: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
     - url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
       version: Rev 02
       language: en
@@ -46,15 +55,16 @@ datasheet:
 electrical:
   led_voltage: 5V
   led_voltage_notes: The 26V in rev 02 is what the R/G/B outputs withstand (VDS max); the built-in LEDs share the 5V supply
-  supply_voltage: 5.2V
+  supply_voltage: 5V
   gpio:
     min: 3.25V
-    min_notes: 0.65 × VDD, at a 5V supply (rev B/1); rev 02 printed 3.4V
+    min_notes: 0.65 × VDD, at a 5V supply (rev B/4); rev 02 printed 3.4V
     max: 5V
   channel_current: 12mA
   quiescent_current: 0.6mA
   wattage: 200mW
-  channel_current_notes: 10-14.5mA per color in the current sheet (rev B/1); rev 02 (2015) prints no LED current
+  channel_current_notes: 10-14.5mA per color in the current sheet (rev B/4); rev 02 (2015) prints no LED current
+  supply_voltage_notes: VDD 3.7-5.5V
 images:
   - file: sk6812.webp
     source: https://www.normandled.com/Product/view/id/795.html
@@ -73,6 +83,7 @@ physical:
     - '5050'
     - '3535'
     - '4020'
+    - '2020'
   pin_count: 4
 price:
   - qty: 5
@@ -98,17 +109,20 @@ sources:
     retrieved: '2026-11-18'
     notes: 'OPSCO SK6812 listed, 15300 in stock'
   color.pwm_frequency:
-    url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
-    retrieved: '2026-11-18'
-    notes: 'Electrical parameters: FPWM 1.2 KHZ typical'
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/843mKkmb3z.pdf
+      retrieved: '2026-12-30'
+      notes: "SK6812-012 rev B/4 p6: 'PWM frequency FPWM' 1.0 KHz typical, at IOUT=12mA"
+    - url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
+      retrieved: '2026-11-18'
+      notes: 'Rev 02, electrical parameters: FPWM 1.2 KHZ typical'
   electrical.gpio:
     url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
     retrieved: '2026-11-18'
     notes: 'Electrical parameters: VIH 3.4V min, VIL 1.6V max, at VDD=5.0V; R/G/B port VDS,MAX 26V'
   electrical.channel_current:
-    - url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
-      retrieved: '2026-12-25'
-      notes: "SK6812-012 rev B/1 p6: 'B/G/R output drive current IDOUT' 10 / 12 / 14.5 mA (min / typical / max) at VDD=5.0V; part number key: '68 series IC; 12mA current version'"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/843mKkmb3z.pdf
+      retrieved: '2026-12-30'
+      notes: "Rev B/4 p6: 'B/G/R output drive current IDOUT' 10 / 12 / 14.5 mA (min / typical / max) at VDD=5.0V"
     - url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
       retrieved: '2026-12-25'
       notes: "Rev 02 p4: the 49 mA there is 'DOUT drive capability', the data output's, not an LED current; its p7 graphs are generic LED curves"
@@ -142,22 +156,29 @@ sources:
     - url: https://www.normandled.com/upload/202005/SK6812RGBP8%20LED%20Datasheet.pdf
       retrieved: '2026-12-11'
       notes: "SK6812RGBP8: SPC / SK6812RGBP8 Rev. No. 04 (2019-01-18), Normand's edition: 'SK6812RGBP8 is a smart LED control circuit and light emitting circuit in one controlled LED source, which has the shape of a 5050 LED chip'; product naming 'SK 6812RGB P8': 'Refers to the 68 series IC 12MA current version', 'P8: 8 BIN pins'; pins VSS, DOUT, DIN, VDD, OUTG, OUTR, OUTB, NC; 24 bits G7...B0. LCSC C7423115 carries Opsco's own SK6812RGBP8-003 sheet (https://datasheet.lcsc.com/datasheet/pdf/7bedb3da9656aebc58131bacc96dc544.pdf)"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/mpix3tMnYe.pdf
+      retrieved: '2026-12-30'
+      notes: "SK6812-EC20: Opsco specification SK6812-EC20-001 rev A/3 (2026-12-16): '12mA current version', '2.0x2.0x0.65mm PCB holder' package; VIH 0.6VDD minimum, output drive current 12 mA, PWM 1.0 KHz, static power consumption 0.50 mA"
   data.protocol:
-    url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
-    retrieved: '2026-12-25'
-    notes: "Opsco SK6812-012 Rev. B/1 (2025-08-11): pulse widths on p7, and p8, '24bit data structure', G7 to G0, R7 to R0, B7 to B0, high bit first"
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/843mKkmb3z.pdf
+    retrieved: '2026-12-30'
+    notes: "SK6812-012 rev B/4 p6-8: single-pole return-to-zero code, 24 bits, 'High bit first send, send data in GRB order (G7 → G6 →.... B0)'"
   electrical.gpio.min:
-    url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
-    retrieved: '2026-11-28'
-    notes: "Rev B/1 p6: 'Signal input flip threshold VIH' 0.65*VDD minimum, VDD=5.0V"
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/843mKkmb3z.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev B/4 p6: 'Signal input flip threshold VIH' 0.65*VDD minimum, VDD=5.0V"
   electrical.quiescent_current:
-    url: https://datasheet.lcsc.com/datasheet/pdf/9f469126feffa69bd23486dc2acd2d83.pdf
-    retrieved: '2026-11-28'
-    notes: "Rev B/1 p6: 'Static power consumption IDD' 0.6 mA (typical), VDD=4.5V, outputs off"
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/843mKkmb3z.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev B/4 p6: 'Static power consumption IDD' 0.6 mA (typical), VDD=4.5V, outputs off"
   physical.packages:
     url: https://atta.szlcsc.com/upload/public/pdf/source/20230330/F1A167741926C16B6569128F16D7FD80.pdf
     retrieved: '2026-12-30'
     notes: "Opsco SK6812SIDE-A-S specification (A/1, 2021-01-09), the side-emitting part: '4.0x2.0x1.6毫米 0.2W 智能外控表面贴装SMD型侧面发光LED'"
+  electrical.supply_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/843mKkmb3z.pdf
+    retrieved: '2026-12-30'
+    notes: "Rev B/4 p6: 'Chip input voltage VDD' 3.7 / 5.0 / 5.5 V (min / typical / max)"
 variants:
   - name: SKC6812RV
     differences: "Opsco's 2020 revision of the 5050 RGB SK6812 (5.0x4.8x1.6mm): 4kHz PWM, 0.25mA quiescent current, reset 200µs"
@@ -169,3 +190,6 @@ variants:
   - name: SK6812RGBP8
     suffix: RGBP8
     differences: '8-pin 5050 package: besides VSS, DOUT, DIN and VDD it brings out the three driver outputs (OUTG, OUTR, OUTB); one pin is unconnected'
+  - name: SK6812-EC20
+    suffix: -EC20
+    differences: 2.0x2.0x0.65mm (2020) package on a PCB substrate; 12mA per channel, 0.5mA quiescent current, and takes data from 0.6 × VDD (3V at 5V)

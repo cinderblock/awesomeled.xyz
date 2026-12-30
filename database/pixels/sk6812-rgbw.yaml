@@ -53,6 +53,7 @@ images:
 physical:
   packages:
     - '5050'
+    - '3535'
   pin_count: 4
 price:
   - qty: 1
@@ -93,6 +94,12 @@ sources:
     - url: https://www.opscoled.com/en/product/details.html?id=20
       retrieved: '2026-12-11'
       notes: "SK6812RGBWP8: Opsco product page: 'Within built SK6812(SK6818) IC 5050RGB(RGBW) SMD LED, 8PIN, It not only have the function of SOP8 IC, but also is a single led, collocate 5050RGB (RGBW), used in 12V (a P8, with 2 RGB (RGBW)), 24V (a P8, with 5 RGB (RGBW)) marquee'"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/bcTdw3beKZ.pdf
+      retrieved: '2026-12-30'
+      notes: "SK6812RGBWP8: Opsco's current sheet, SK6812RGBWP8-XX-A-00X rev B/4: 'Forward voltage: 5V@8mA(OUT RGB), 5V@16.5mA(OUT W)'; VIH 0.65*VDD minimum, PWM 4.0 KHz, static power consumption 0.29 mA; 'send data in GRBW/Y/A order (R7 → R6 →.... W0)', over a bit table that runs R7...R0 G7...G0 B7...B0 W7...W0"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/TQWA853jke.pdf
+      retrieved: '2026-12-30'
+      notes: "SK6812MINIRGBW: Opsco specification SK6812MINIRGBW-XX-P6-A-000 rev A/4 (2026-12-17): 'The package size is 3.7*3.5*1.9mm', 'P6: 6PINS', 'Forward voltage: 5V@8mA(OUT GRB), 5V@16.5mA(OUT W)'; VIH 0.65*VDD minimum, PWM 4.0 KHz, static power consumption 0.29 mA; 'send data in GRBW order (G7 → G6 →.... W0)'"
   data.protocol:
     url: https://www.normandled.com/upload/201805/SK6812RGBX-XX%20Datasheet.pdf
     retrieved: '2026-12-25'
@@ -117,4 +124,7 @@ technical_notes:
 variants:
   - name: SK6812RGBWP8
     suffix: P8
-    differences: '8-pin 5050 package that also brings out the four driver outputs (OUTR, OUTG, OUTB, OUTW), so one LED can drive plain RGBW LEDs in series on 12V or 24V; its datasheet gives the data order as R, G, B, W'
+    differences: 8-pin 5050 package that also brings out the four driver outputs (OUTR, OUTG, OUTB, OUTW), so one LED can drive plain RGBW LEDs in series on 12V or 24V. The current sheet gives 8mA per color, 16.5mA for white, and 4kHz PWM; its text says the data goes in GRBW order, but its bit table starts with red
+  - name: SK6812MINIRGBW
+    suffix: MINI
+    differences: '3.7x3.5x1.9mm (3535) package with 6 pins: 8mA per color, 16.5mA for white, 4kHz PWM, 0.29mA quiescent current, and takes data from 0.65 × VDD (3.25V at 5V)'
