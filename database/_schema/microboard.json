@@ -68,7 +68,17 @@
           "type": ["string", "null"]
         },
         "isa": {
-          "enum": ["Xtensa", "RISC-V", "AVR", "ARMv6-M", "ARMv6Z", "ARMv7-M", "ARMv7-A", "ARMv8-A"],
+          "enum": [
+            "Xtensa",
+            "RISC-V",
+            "AVR",
+            "ARMv6-M",
+            "ARMv6Z",
+            "ARMv7-M",
+            "ARMv8-M",
+            "ARMv7-A",
+            "ARMv8-A"
+          ],
           "description": "Instruction set architecture"
         },
         "clock_speed": {
