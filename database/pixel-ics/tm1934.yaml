@@ -1,4 +1,5 @@
 name: TM1934
+status: active
 creator: Titan Micro Electronics
 notes: RGB driver with a backup data input (FDI) that keeps the string running past a failed chip
 color:
@@ -92,5 +93,9 @@ sources:
     url: https://web.archive.org/web/20200224201035id_/http://www.titanmec.com:80/index.php/project/download/id/680.html
     retrieved: '2026-11-28'
     notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 3.5 V minimum, VDD=5.0V; Vil 0 to 1.5 V"
+  status:
+    url: https://www.titanmec.com/product/led-decorative-driver-chip/double-line-series/p/1.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current list of double-line LED drivers
 technical_notes:
   - 'Test modes: the chip can be locked to DI-only or FDI-only input to check wiring during aging and installation (datasheet, Functions of different operating modes)'

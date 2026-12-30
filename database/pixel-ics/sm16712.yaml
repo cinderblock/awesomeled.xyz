@@ -1,4 +1,5 @@
 name: SM16712
+status: active
 creator: Shenzhen Sunmoon Microelectronics
 color:
   channel_bits: 8
@@ -51,3 +52,7 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols/sm16712
     retrieved: '2026-11-18'
     notes: Advatek Lighting pixel-protocol page
+  status:
+    url: https://www.chinaasic.com/en/chipDetails/detail_134.html
+    retrieved: '2026-12-30'
+    notes: The maker's current catalog lists SM16712P

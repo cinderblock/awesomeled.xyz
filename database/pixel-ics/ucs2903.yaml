@@ -1,4 +1,5 @@
 name: UCS2903
+status: active
 creator: Lianxinke Microelectronics
 color:
   channel_bits: 8
@@ -51,3 +52,7 @@ sources:
     url: https://www.superlightingled.com/PDF/SPEC/UCS2903-Datasheet.pdf
     retrieved: '2026-11-28'
     notes: "p3: 'High level input voltage VIH' 0.7 × VDD minimum in the recommended ranges; the electrical table on the same page prints 0.6Vdd"
+  status:
+    url: http://szucs.cn/page136
+    retrieved: '2026-12-30'
+    notes: The maker's current table of 256-level single-wire cascade ICs lists UCS2903B

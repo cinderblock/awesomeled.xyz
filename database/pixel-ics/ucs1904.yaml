@@ -1,4 +1,5 @@
 name: UCS1904
+status: active
 creator: Lianxinke Microelectronics
 color:
   channel_bits: 8
@@ -55,3 +56,7 @@ sources:
     url: https://datasheet4u.com/pdf/1350120/UCS1904.pdf
     retrieved: '2026-12-26'
     notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"
+  status:
+    url: http://szucs.cn/page136
+    retrieved: '2026-12-30'
+    notes: The maker's current table of 256-level single-wire cascade ICs lists UCS1904S

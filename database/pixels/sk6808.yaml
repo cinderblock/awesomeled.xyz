@@ -1,4 +1,5 @@
 name: SK6808
+status: active
 release_year: 2021
 creator:
   name: Opsco Optoelectronics
@@ -165,6 +166,10 @@ sources:
     url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
     retrieved: '2026-12-11'
     notes: "p3: 'The data protocol being used is unipolar RZ communication mode. The 24-bit data is transmitted from the controller to DIN of the first element ... the remaining data is passed through the internal amplification circuit and sent out on the DO port'; p7, data transmission time: code period 1.20us minimum, T0H 0.2 / 0.32 / 0.4 us, T1H 0.58 / 0.64 / 1.0 us, reset low over 80us; 'The speed of data transmission fDIN' 800 KHZ"
+  status:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/khmMXWdc7A.pdf
+    retrieved: '2026-12-30'
+    notes: SK6808RV-EC2018 rev A/1, one of the current sheets on Opsco's downloads page
 technical_notes:
   - "Advatek's SK6808 protocol page describes a different part under this name: a 12V RGBW 5050 pixel with an 8kHz PWM, 'sometimes referred to as SKC6808'. The Normand SK6808 datasheets are for the 5V RGB parts described here"
   - The SK6808D-EC3227 sheet asks for a reset of 200us; the SK6808MICRO sheet for over 80us

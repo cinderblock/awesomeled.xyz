@@ -1,4 +1,5 @@
 name: UCS8903
+status: active
 release_year: 2012
 creator: Lianxinke Microelectronics
 notes: Early 16-bit version of the UCS1903. The current version is the UCS8903B
@@ -84,3 +85,7 @@ sources:
     url: https://datasheet4u.com/pdf/838056/UCS8903.pdf
     retrieved: '2026-12-26'
     notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"
+  status:
+    url: http://szucs.cn/page140
+    retrieved: '2026-12-30'
+    notes: The maker's current catalog lists UCS8903B

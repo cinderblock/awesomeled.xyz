@@ -1,4 +1,5 @@
 name: SM16511
+status: active
 creator: Shenzhen Sunmoon Microelectronics
 aliases:
   - SM16511BK
@@ -51,3 +52,7 @@ sources:
     url: https://www.chinaasic.com/chipDetails/detail_141.html
     retrieved: '2026-12-25'
     notes: "'OUTR/G/B 输出端口耐压 26V'; 'OUTR/G/B 默认电流 17mA'"
+  status:
+    url: https://www.chinaasic.com/en/chipDetails/detail_141.html
+    retrieved: '2026-12-30'
+    notes: The maker's current catalog lists SM16511BK

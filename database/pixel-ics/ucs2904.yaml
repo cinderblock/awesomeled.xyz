@@ -1,4 +1,5 @@
 name: UCS2904
+status: active
 creator: Lianxinke Microelectronics
 notes: >-
   RGBW (4-channel) version of the UCS2903. Constant-current outputs preset to 17mA; current
@@ -137,6 +138,10 @@ sources:
     - url: https://www.gree-leds.com/web/userfiles/download/UCS2904EnDatasheet.pdf
       retrieved: '2026-12-25'
       notes: "Function characteristic 8: 'power on self test (white color)'"
+  status:
+    url: http://szucs.cn/page136
+    retrieved: '2026-12-30'
+    notes: The maker's current table of 256-level single-wire cascade ICs lists UCS2904B
 technical_notes:
   - One output lights at power-on as a self-test. It is blue in Superlighting LED's datasheet, and white in Greeled's 2021 one
   - Latches on a low level longer than 24µs

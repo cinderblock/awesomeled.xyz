@@ -1,4 +1,5 @@
 name: UCS8904
+status: active
 creator: Lianxinke Microelectronics
 aliases:
   - UCS8904B
@@ -104,3 +105,7 @@ sources:
     url: https://datasheet4u.com/pdf/1513136/UCS8904B.pdf
     retrieved: '2026-12-26'
     notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 0.7 × VDD minimum"
+  status:
+    url: http://szucs.cn/page140
+    retrieved: '2026-12-30'
+    notes: The maker's current catalog lists UCS8904B and UCS8904BL
