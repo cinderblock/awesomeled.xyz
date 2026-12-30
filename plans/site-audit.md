@@ -397,12 +397,12 @@
 
 ## Ideas (not defects)
 
-- **"What's new" feed:** an Atom feed or changelog page of added and re-reviewed entries, built from the same git history as #1. S to M.
+- **"What's new" feed** (built 2026-12-30, `/feed.xml`, one item a day)**:** an Atom feed or changelog page of added and re-reviewed entries, built from the same git history as #1. S to M.
 - **Alias URLs:** `/pixels/ws2812b` redirecting to `/pixels/ws2812`, so the names people type in the address bar and paste in forums resolve. S.
 - **Saved views with names:** "my shortlist" instead of the silent restore in #15. M.
 - **Share sheet on phones:** `navigator.share` behind "Share & export". S.
 - **XLSX export:** sidesteps the CSV encoding problem in #28 and keeps units as numbers. M.
-- **"Suggest a correction" on each fact:** a prefilled issue link next to a field, since the review date is per entry. M.
+- **"Suggest a correction" on each fact** (built 2026-12-30)**:** a prefilled issue link next to a field, since the review date is per entry. M.
 - **Keyboard shortcut for compare:** `c` opens the tray (pairs with #20). S.
 - **`security.txt`** and a short privacy note (pairs with #38). S.
 - **Designer:** a "cheapest complete system" preset per pixel type, and remembering the last design locally. M.

@@ -43,7 +43,7 @@ One at a time, in small batches, each pushed when `bun run check` passes. State 
 - [x] "Seen while reading datasheets for editions", "Seen in existing entries during the missing-parts pass", and both hand-off lists
 - [x] ISSUES.md cut down to what is open
 
-### 2. Nothing important is missing (first round done 2026-12-30, second under way)
+### 2. Nothing important is missing (done 2026-12-30, two rounds)
 
 The first look at what is in the list shows gaps no visitor would expect. To confirm and fill, most used first:
 
@@ -51,7 +51,7 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 - [x] WLED and app controllers: 18 added (QuinLED, GLEDOPTO, Athom, SMLIGHT, DOMRAEM, Sperll, and Pimoroni)
 - [x] Show and pro controllers: 18 added (Kulp, Falcon, ENTTEC, Advatek, Genius, Diamex, and SMLIGHT)
 - [x] Drive libraries: 9 added
-- [x] Pattern drivers: 7 added, one ambient-light program waits (see Open questions)
+- [x] Pattern drivers: 8 added
 - [x] Pixels and pixel ICs: 21 added (WorldSemi, Fuwei, Opsco, Titan, and TI), with three new protocols
 - [x] Newer datasheets from WorldSemi and Opsco: WS2818B, SK6805, SK6812, SK6818, and SK9822 now follow the makers' 2026 sheets, WS2811F has its own entry, and the WS2812 and WS2813 entries describe the current generations
 - [x] Connectors, adapters, level converters, decoders, power supplies, fuses, diffusers, and commercial systems: 44 added
@@ -138,7 +138,7 @@ One line per source: what it lists, the date, and what was left out and why. All
 
 ## Open questions
 
-One ambient-light program is waiting for an answer Cameron was asked for in the thread. The audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas") go to Cameron as one short message.
+Of the audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas"), Cameron approved two on 2026-12-30: the "What's new" feed and "Suggest a correction" on each fact. The XLSX export waits for a yes or no: it would add numbers that sort as numbers, a frozen header, and working links. Named shortlists: recommended to skip, because a bookmarked compare link does nearly the same.
 
 The datasheet mirror is full (2026-12-30: 1023.9 of 1024 MB, 23 sheets skipped, 9 stored files that no entry uses, 23.1 MB). New entries still link the maker's own sheet; only the copy is missing. Recommended: raise the repo variable `MIRROR_BUDGET_MB` to 4096, still inside R2's free 10 GB. It is an R2 setting, so Cameron decides.
 
