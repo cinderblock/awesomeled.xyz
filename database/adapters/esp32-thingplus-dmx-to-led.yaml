@@ -9,6 +9,7 @@ inputs:
 outputs:
   clocked: selectable
   connector: Poke-home terminals
+  count: 3
 power:
   voltage:
     max: 12
@@ -48,6 +49,18 @@ related:
       url: https://github.com/sparkfun/SparkFun_ESP32_Thing_Plus_DMX_to_LED_Shield/blob/master/Hardware/SparkFun%20ESP32%20Thing%20Plus%20DMX%20to%20LED%20Shield.sch
       retrieved: '2026-11-18'
       notes: "Eagle schematic: U1, deviceset 'RS485', value 'MAX3485CSA'"
+  - type: host
+    ref: microboards/sparkfun-thing-plus-esp32-wroom
+    source:
+      url: https://www.sparkfun.com/sparkfun-esp32-thing-plus-dmx-to-led-shield.html
+      retrieved: '2026-12-30'
+      notes: "'designed to work with the SparkFun Thing Plus - ESP32 WROOM or any board with a Feather footprint'"
+  - type: host
+    ref: microboards/huzzah32-feather
+    source:
+      url: https://www.sparkfun.com/sparkfun-esp32-thing-plus-dmx-to-led-shield.html
+      retrieved: '2026-12-30'
+      notes: "'any board with a Feather footprint, so Feathers and Feather-Wings will fit it'"
 software:
   works_with:
     - SparkFunDMX
@@ -71,3 +84,7 @@ sources:
     url: https://www.sparkfun.com/sparkfun-esp32-thing-plus-dmx-to-led-shield.html
     retrieved: '2026-11-18'
     notes: SparkFun ESP32 Thing Plus DMX to LED Shield
+  outputs.count:
+    url: https://learn.sparkfun.com/tutorials/sparkfun-esp32-dmx-to-led-shield/all
+    retrieved: '2026-12-30'
+    notes: "Poke-home table: data D0, D1, and D2 on COPI, CIPO, and pin 27; 'all of the clock lines have been connected to the same output'"

@@ -11,3 +11,11 @@ diy_or_ots: DIY
 links:
   product: https://github.com/ArtGateOne/ArtGateOne-DMX
 parent: Arduino Uno
+related:
+  - type: host
+    ref: microboards/arduino-uno-rev3
+    notes: Also needs an Ethernet shield with a W5100 or W5500, and a MAX485 module
+    source:
+      url: https://github.com/ArtGateOne/ArtGateOne-DMX
+      retrieved: '2026-12-30'
+      notes: "'Required: Arduino UNO; Ethernet Shield with W5100/W5500; OLED display 128x32 I2C; module with max485'"

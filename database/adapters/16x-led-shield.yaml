@@ -37,6 +37,13 @@ related:
       url: https://www.evilgeniuslabs.org/hexadecimal-nodemcu-32s-wi-fi-and-ble-led-controller
       retrieved: '2026-11-18'
       notes: "'two 74HCT245 level shifters'; parts list 'SN74HCT245N Level Shifters'"
+  - type: host
+    ref: microboards/esp-32s
+    notes: Made for the NodeMCU-32S
+    source:
+      url: https://www.evilgeniuslabs.org/hexadecimal-nodemcu-32s-wi-fi-and-ble-led-controller
+      retrieved: '2026-12-30'
+      notes: "'This is a shield/breakout for NodeMCU-32S Board'"
 software:
   firmware:
     - esp32-fastled-webserver
