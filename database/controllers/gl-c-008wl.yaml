@@ -49,6 +49,11 @@ core:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgh4CsyAYo6qPh7wI.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/gl-c-008wl-0322c5fb.pdf
+    sha256: 0322c5fbd6aa9f90d4fb0aaca54f2a81469ee2d37d5167c0c27f8eecc9a66231
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgh4CsyAYo6qPh7wI.pdf
 features:
   - Relay (GPIO12) cuts power to the strips when the lights are switched off
 images:

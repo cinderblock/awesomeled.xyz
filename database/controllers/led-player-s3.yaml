@@ -47,6 +47,11 @@ datasheet:
   language: de
   version: Rev. 03/20
   date: 2020-03
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/led-player-s3-720e8558.pdf
+    sha256: 720e8558f03d79961d5e3e1f2e7b4a92c0320bb2ce98eb2ce7a504907a70d850
+    retrieved: '2026-12-30'
+    source: https://www.diamex-shop.de/mediafiles/LG/led-player_s3.pdf
 images:
   - file: led-player-s3.webp
     source: https://www.diamex-shop.de/LED-Player-S3-WS2812-von-SD-Karte-oder-PC-ansteuern

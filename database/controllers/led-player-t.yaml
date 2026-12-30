@@ -47,6 +47,11 @@ datasheet:
   language: de
   version: Rev. 01/17
   date: 2017-01
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/led-player-t-2057b25b.pdf
+    sha256: 2057b25b61b303b36a3f9df098eb133e347bf7156834ee1151775a69196b6a2c
+    retrieved: '2026-12-30'
+    source: https://www.diamex-shop.de/mediafiles/LG/LED-Player-T_DE.pdf
 images:
   - file: led-player-t.webp
     source: https://www.diamex-shop.de/LED-Player-T-Effekte-TPM2-von-SD-Karte-und-USB-abspielen

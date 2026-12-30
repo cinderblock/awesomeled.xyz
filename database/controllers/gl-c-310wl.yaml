@@ -59,6 +59,11 @@ core:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/gl-c-310wl-416f502e.pdf
+    sha256: 416f502ea2ae378f13cc4aa22ba330e8b29b2b3fc62a63ab350b802eed91bec5
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgz8Xs1QYomP_isgc.pdf
 features:
   - Relay (GPIO18) cuts power to the strips when the lights are switched off
 images:

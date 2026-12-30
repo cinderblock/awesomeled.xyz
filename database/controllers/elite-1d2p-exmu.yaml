@@ -60,6 +60,11 @@ core:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgnPCt0gYosti5hgY.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/elite-1d2p-exmu-32260cd2.pdf
+    sha256: 32260cd28c9ffedae31d95493e5da0e37bb6d8886ceca684f95ce4163c425247
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgnPCt0gYosti5hgY.pdf
 features:
   - Relay (GPIO18) cuts power to the strips when the lights are switched off
   - 20 A pluggable mini blade fuse (spare 5 A fuse included)

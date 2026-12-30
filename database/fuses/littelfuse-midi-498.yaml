@@ -31,6 +31,11 @@ current_ratings:
 datasheet:
   url: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/fuses/littelfuse-midi-498-f84bc6d2.pdf
+    sha256: f84bc6d25ef11554e8d16981feac0188e13b41f36ea84250e98b679317876863
+    retrieved: '2026-12-30'
+    source: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
 electrical:
   max_voltage: 32V
   interrupting_rating: 1000A

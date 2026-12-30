@@ -50,6 +50,11 @@ core:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/gl-c-012wl-24ed519a.pdf
+    sha256: 24ed519a9dec7086eac12e95dd348e064c623b2b5ee02bf60c7f290c4d73c0ab
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAgy5CsyAYo7KHCmAY.pdf
 images:
   - file: gl-c-012wl.webp
     source: https://www.gledopto.com/GL-C-012WL.html
