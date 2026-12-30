@@ -1,0 +1,109 @@
+name: WS2916A-RGBW
+status: active
+release_year: 2026
+creator:
+  name: WorldSemi
+  url: https://www.world-semi.com/
+  page: https://www.world-semi.com/products/ws2916a-rgbw.html
+notes: 16-bit 5V RGBW pixel with a strong white (60mA), a current-gain word at the start of every frame, and a backup data input
+color:
+  order: GRBW
+  channel_bits: 16
+  brightness_control:
+    bits: 5
+    method: current
+    scope: per_channel
+    notes: 'One gain word at the start of the frame sets the whole chain, not each LED: 32 steps from 0 to 30.5mA (60.7mA for white)'
+  pwm_frequency: 2kHz
+data:
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 64
+  backup_line: true
+  protocol: ws2914
+  protocol_basis: datasheet
+  protocol_notes: GRBW order; backup input
+datasheet:
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+  version: V1.0
+  language: en
+  date: '2026-08-28'
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 3.5-5.7V
+  channel_current: 30mA
+  channel_current_notes: R, G, and B at full gain; white is 60mA
+  gpio:
+    min: 2.75V
+    min_notes: 0.55 × VDD, at a 5V supply
+  quiescent_current: 0.3mA
+physical:
+  packages:
+    - '5050'
+  pin_count: 6
+related:
+  - type: variant
+    ref: pixels/ws2916a
+sources:
+  status:
+    url: https://www.world-semi.com/products/ws2916a-rgbw.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current catalog, with a datasheet and a sample request
+  release_year:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p12 change record: 'V1.0 New 20260828'"
+  color.order:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: 'Data transmit in order of GRBW, high bit data at first'"
+  color.channel_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The gray levels of each pixel's 4 basic colors are of 65536 levels'"
+  color.brightness_control:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: 'p5: a 32-bit gain word ahead of the color data; p7: gain table, 0 to 30.46 mA for RGB and 0 to 60.7 mA for W'
+  color.pwm_frequency:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The refresh frequency reaches to 2KHz'"
+  data.bitrate:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'Data transmitting at speeds of up to 800Kbps'"
+  data.pixel_size_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'the first pixel collect initial 64bit data'"
+  data.backup_line:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: pin 2 BIN 'Bypass Control data signal input'"
+  electrical.supply_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'DC5V power supply'; p3: VDD 3.5 to 5.7 V"
+  electrical.channel_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: p4, LED characteristics at 'RGB=30mA W=60mA'
+  electrical.gpio.min:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'High-level Input VIH' 0.55VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Quiescent Current Io' 0.3 mA typical at DC=5V"
+  physical.packages:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'integrated in a 5050 components'"
+technical_notes:
+  - 'A frame starts with one 32-bit gain word for the whole chain: 5 bits each for G, R, B, and W, then 12 zero bits. After it come 64 bits per LED'
+  - 'Bit times: 220-380ns high for a 0, 520ns-1µs for a 1, at least 1.25µs per bit, reset over 280µs'
+  - The maker warns against running white and RGB at full brightness together, because the LED overheats
+  - Offered with pure (6000-6500K), natural (4000-5000K), or warm (2700-3200K) white, color rendering index over 90

@@ -1,0 +1,31 @@
+name: WS2915
+frame:
+  start: 'One 26-bit current-gain word for the whole chain: 5 bits each for R, G, B, W1, and W2, then a check bit that is sent as 1. Each chip passes it on'
+  pixel_bits: 80
+  channels: 5
+  channel_bits: 16
+  pixel: R, G, B, W1, W2, 16 bits each, high bit first
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+      retrieved: '2026-12-30'
+      notes: "Page 5: '26-bit current gain data structure', 'Composition of 80bit data', 'Data transmit in order of RGBW1W2, high bit data at first'; the check digit is sent as 1"
+  timing:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+      retrieved: '2026-12-30'
+      notes: 'Page 4: T0H 220 to 380ns, T1H 580ns to 1µs, bit at least 1.25µs, reset over 280µs'
+summary: >-
+  WS2811-style bits with 16 bits per channel for RGB and two whites, and one 26-bit current-gain word
+  ahead of the first pixel's 80 bits.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.25µs
+  zero_pulse:
+    min: 220ns
+    max: 380ns
+  one_pulse:
+    min: 580ns
+    max: 1µs
+  reset: 280µs

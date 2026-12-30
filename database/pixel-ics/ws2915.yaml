@@ -1,0 +1,120 @@
+name: WS2915
+status: active
+release_year: 2024
+creator:
+  name: WorldSemi
+  url: https://www.world-semi.com/
+  page: https://www.world-semi.com/products/ws2915.html
+notes: 16-bit five-channel driver for RGB plus two whites on 5V to 24V strips, with adjustable current
+color:
+  channel_bits: 16
+  brightness_control:
+    bits: 5
+    method: current
+    scope: per_channel
+    notes: One gain word at the start of the frame, 32 steps per color
+  pwm_frequency: 4kHz
+data:
+  clocked: false
+  channels: 5
+  bitrate: 800kHz
+  pixel_size_bits: 80
+  backup_line: false
+  protocol: ws2915
+  protocol_basis: datasheet
+  protocol_notes: RGB, then two whites
+datasheet:
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+  version: V1.1
+  language: en
+  date: '2024-12-12'
+  discrepancies:
+    - The electrical table labels the 60mA figure 'W1, W2 parallel connection', while the pin table and the application note say the joined pins give 120mA
+    - The maker lists the part for 5-48V supplies, but the sheet rates the outputs at 35V
+electrical:
+  output_voltage: 35V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 3.5-5.7V; a built-in regulator takes higher supplies through a series resistor (4.7 kΩ at 12V, 10 kΩ at 24V)
+  gpio:
+    min: 2.75V
+    notes: 0.55 × VDD, at a 5V supply; DIN and DOUT withstand 24V
+  max_current: 30mA
+  max_current_notes: R, G, and B at full gain. Each white is 60mA, or 120mA with W1 and W2 joined
+  current_programmable: true
+  quiescent_current: 0.3mA
+physical:
+  packages:
+    - SOP-10
+related:
+  - type: related
+    ref: pixel-ics/ws2805
+    notes: The 8-bit driver for RGB plus two whites; the WS2915 works in the same application circuits, but takes other data
+    source:
+      url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'WS2915 is compatible with the earlier 12V WS2805 application circuit'"
+sources:
+  status:
+    url: https://www.world-semi.com/products/ws2915.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current catalog as an LED driver IC, with a datasheet and a sample request
+  release_year:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p8 changelog: 'V1.0 New 20240801'"
+  color.channel_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '65,536 levels gray-scale adjustable'; p5: 16 bits per channel"
+  color.brightness_control:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p5, '26-bit current gain data structure': five bits each for R, G, B, W1, and W2, and a check bit"
+  color.pwm_frequency:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The scanning frequency is 4KHz'"
+  data.channels:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'WS2915 is a dedicated circuit for five-channel LED drive control'"
+  data.bitrate:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The data transmission speed can reach 800Kbps'"
+  data.pixel_size_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: 'Composition of 80bit data', in order of R, G, B, W1, W2"
+  data.backup_line:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: 'p2: DIN is the only data input; pin 8 is SET'
+  electrical.output_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: channel output withstand voltage -0.7 to 35 V'
+  electrical.supply_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: VDD +3.5 to +5.7 V; p6: RV 150R at 5V, 4.7k at 12V, 10k at 24V'
+  electrical.gpio.min:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'High voltage input VIH' 0.55VDD minimum"
+  electrical.max_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: IOL 30 mA typical on R, G, B; 60 mA typical on W1, W2; p6: 'After short-circuiting, the current will be 120mA'"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Static current Io' 0.3 mA typical at DC=5V"
+  physical.packages:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2915-v1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'SOP10 Package'"
+technical_notes:
+  - 'A frame starts with one 26-bit gain word for the whole chain: 5 bits each for R, G, B, W1, and W2, then a check bit sent as 1. After it come 80 bits per chip'
+  - 'Bit times are those of the WS2811: 220-380ns high for a 0, 580ns-1µs for a 1, at least 1.25µs per bit, reset over 280µs'
+  - SET open selects five channels; SET to GND selects four, with W1 and W2 joined

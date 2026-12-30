@@ -1,0 +1,37 @@
+name: WS2914
+frame:
+  start: 'One 32-bit current-gain word for the whole chain: 5 bits each for R, G, B, and W, then 12 zero bits. Each chip passes it on'
+  pixel_bits: 64
+  channels: 4
+  channel_bits: 16
+  pixel: R, G, B, W (G, R, B, W on the WS2916A-RGBW), 16 bits each, high bit first
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "Pages 4 and 5: a 32-bit current-gain word, then 64 bits per chip; the table ends the gain word with 12 bits marked 'Check digit 0'"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2916A-RGBW V1.0, page 5: the same frame with green first ('Data transmit in order of GRBW')"
+  timing:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+      retrieved: '2026-12-30'
+      notes: 'Page 4: T0H 220 to 380ns, T1H 580ns to 1µs, bit at least 1.25µs, reset over 280µs'
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: 'WS2916A-RGBW V1.0, page 4: T0H 220 to 380ns, T1H 520ns to 1µs, bit at least 1.25µs, reset over 280µs'
+summary: >-
+  WS2811-style bits with 16 bits per channel for RGBW, and one 32-bit current-gain word ahead of the
+  first pixel's 64 bits.
+timing:
+  bitrate: 800kHz
+  bit_period: 1.25µs
+  zero_pulse:
+    min: 220ns
+    max: 380ns
+  one_pulse:
+    min: 580ns
+    max: 1µs
+  reset: 280µs

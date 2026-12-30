@@ -1,0 +1,33 @@
+name: SK9828
+frame:
+  pixel_bits: 48
+  channels: 3
+  channel_bits: 16
+  pixel: R, G, B, 16 bits each, high bit first
+  end: >-
+    One 16-bit word for the whole chain after the last pixel: a standby bit (1 puts the chips to
+    sleep), then 5 bits of current gain each for R, G, and B
+  latch: Every chip updates once the line has stayed low for the reset time
+signal: single-wire
+sources:
+  frame:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: "SK9828RGB-FC10 A1, page 9: 'First chip 48bit data+second chip 48bit data+...+Nth chip 48bit data+1bit standby order+15bit current gain data'"
+  timing:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: 'SK9828RGB-FC10 A1, page 7: T0H 0.18 to 0.22µs, T1H 0.43 to 0.47µs, bit at least 0.65µs, reset over 300µs'
+summary: >-
+  Single-wire bits at 1.5Mbps, 48 bits per pixel, and one 16-bit word with a standby bit and the
+  current gains after the last pixel.
+timing:
+  bitrate: 1.5MHz
+  bit_period: 0.65µs
+  zero_pulse:
+    min: 180ns
+    max: 220ns
+  one_pulse:
+    min: 430ns
+    max: 470ns
+  reset: 300µs

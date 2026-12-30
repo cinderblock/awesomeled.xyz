@@ -1,0 +1,120 @@
+name: WS2914
+status: active
+release_year: 2024
+creator:
+  name: WorldSemi
+  url: https://www.world-semi.com/
+  page: https://www.world-semi.com/products/ws2914.html
+notes: 16-bit RGBW driver for 5V to 24V strips, with a backup data input, adjustable current, and a white output of up to 120mA
+color:
+  channel_bits: 16
+  brightness_control:
+    bits: 5
+    method: current
+    scope: per_channel
+    notes: One gain word at the start of the frame, 32 steps per color
+  pwm_frequency: 2kHz
+data:
+  clocked: false
+  channels: 4
+  bitrate: 800kHz
+  pixel_size_bits: 64
+  backup_line: true
+  protocol: ws2914
+  protocol_basis: datasheet
+  protocol_notes: RGBW order; backup input
+datasheet:
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+  version: V1.0
+  language: en
+  date: '2024-08-01'
+  discrepancies:
+    - The package page is titled ESOP10; the maker's catalog says SOP-10
+    - The maker lists the part for 5-48V supplies, but the sheet rates the outputs at 35V
+electrical:
+  output_voltage: 35V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 3.5-5.7V; a built-in regulator takes higher supplies through a series resistor (4.7 kΩ at 12V, 10 kΩ at 24V)
+  gpio:
+    min: 3V
+    notes: 0.6 × VDD, at a 5V supply; DIN and DOUT withstand 24V
+  max_current: 30mA
+  max_current_notes: R, G, and B at full gain (28 / 30 / 35mA, min / typical / max). White is 60mA on W1, or 120mA with the W1 and W2 pins joined
+  current_programmable: true
+  quiescent_current: 0.3mA
+physical:
+  packages:
+    - ESOP-10
+related:
+  - type: related
+    ref: pixel-ics/ws2814
+    notes: The 8-bit RGBW driver; the WS2914 works in the same application circuits, but takes other data
+    source:
+      url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "p5: 'WS2914 is compatible with the earlier 12V WS2814 application circuit'"
+sources:
+  status:
+    url: https://www.world-semi.com/products/ws2914.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current catalog as an LED driver IC, with a datasheet and a sample request
+  release_year:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p7 changelog: 'V1.0 New 20240801'"
+  color.channel_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '65,536 levels gray-scale adjustable'; p5: 16 bits each for R, G, B, W1"
+  color.brightness_control:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p5, '4-channel data structure': five gain bits each for R, G, B, and W1 ahead of the color data"
+  color.pwm_frequency:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The refresh frequencies of the R, G, B, W1, W2 output ports are up to 2 KHz'"
+  data.channels:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'WS2914 is a dedicated circuit for four-channel LED drive control'; W1 and W2 share one value"
+  data.bitrate:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The data transmission speed can reach 800Kbps'"
+  data.pixel_size_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'the first IC collect initial 64 bits data'; p5: R, G, B, W1 order"
+  data.backup_line:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p2: pin 8 FDIN, 'Data2 Input'"
+  electrical.output_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: channel output withstand voltage -0.7 to 35 V'
+  electrical.supply_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: VDD +3.5 to +5.7 V; p5: RV 150R at 5V, 4.7k at 12V, 10k at 24V'
+  electrical.gpio.min:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'High voltage input VIH' 0.60VDD minimum"
+  electrical.max_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: IOL 28 / 30 / 35 mA on R, G, B; 58 / 60 / 70 mA on W1; 120 mA typical, 150 mA maximum for 'W1 W2 Parallel connection'"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Static current Io' 0.3 mA typical at DC=5V"
+  physical.packages:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'ESOP10 Package'"
+technical_notes:
+  - 'A frame starts with one 32-bit gain word for the whole chain: 5 bits each for R, G, B, and W1, then 12 zero bits. After it come 64 bits per chip'
+  - 'Bit times are those of the WS2811: 220-380ns high for a 0, 580ns-1µs for a 1, at least 1.25µs per bit, reset over 280µs'
+  - The maker rates a chain at 400 or more chips at 30 frames a second

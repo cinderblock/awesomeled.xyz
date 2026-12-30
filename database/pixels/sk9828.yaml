@@ -1,0 +1,183 @@
+name: SK9828
+status: active
+release_year: 2025
+creator:
+  name: Opsco Optoelectronics
+  url: https://www.opscoled.com
+vendors:
+  - name: Shenzhen Normand Electronic
+    url: https://www.normandled.com
+    page: https://www.normandled.com/Product/view/id/933.html
+notes: A tiny 16-bit RGB pixel for fine-pitch panels, down to 0.8x0.8mm, with one data line at 1.5Mbps and a current setting for each color at the end of every frame
+color:
+  order: RGB
+  channel_bits: 16
+  brightness_control:
+    bits: 5
+    method: current
+    scope: per_channel
+    notes: 'One gain word at the end of the frame sets the whole chain, not each LED: about 0.4mA per step'
+  pwm_frequency: 8kHz
+data:
+  clocked: false
+  bitrate: 1.5MHz
+  pixel_size_bits: 48
+  pixel_size_notes: Plus one 16-bit word per frame, after the last LED's 48 bits
+  backup_line: false
+  protocol: sk9828
+  protocol_basis: datasheet
+  protocol_notes: RGB order
+datasheet:
+  url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+  version: Rev A1
+  language:
+    - zh-CN
+    - en
+  date: '2026-01-03'
+  editions:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZHZt7yzmYN.pdf
+      version: Rev A4
+      language:
+        - zh-CN
+        - en
+      date: '2026-06-26'
+      host: manufacturer
+      notes: SK9828RGB-FC0808WP4-000, the 0.82x0.82x0.7mm package
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/BHtS4aE6ET.pdf
+      version: Rev A0
+      language:
+        - zh-CN
+        - en
+      date: '2026-07-29'
+      host: manufacturer
+      notes: SK9828RGB-D-FC13WP4-H-000, the 1.3x1.3x0.9mm package
+electrical:
+  led_voltage: 5V
+  supply_voltage: 3.7-5.5V
+  gpio:
+    min: 3.25V
+    min_notes: 0.65 × VDD, at a 5V supply
+  channel_current: 13mA
+  channel_current_notes: The highest setting on the SK9828MICROX; heat limits the smaller packages to 5.1mA (1313), 3.2mA (1010), and 1.2mA (0808)
+  quiescent_current: 0.23mA
+physical:
+  packages:
+    - '1010'
+    - '0808'
+    - '1313'
+    - '2222'
+  pin_count: 4
+related:
+  - type: related
+    ref: pixels/sk9816
+    notes: Also takes a current-gain word after the last LED, but with 8-bit colors
+    source:
+      url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+      retrieved: '2026-12-30'
+      notes: "p9: 'First chip 48bit data+second chip 48bit data+...+Nth chip 48bit data+1bit standby order+15bit current gain data'"
+sources:
+  status:
+    url: https://www.opscoled.com/products/opsco-sk9828rgb-fc-series-built-in-ic-1010-rgb-true-color-full-color-led-light-chip.html
+    retrieved: '2026-12-30'
+    notes: Opsco's product page for 'SK9828RGB-FC10WP4-H-000'
+  release_year:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZHZt7yzmYN.pdf
+    retrieved: '2026-12-30'
+    notes: "p15, revision record: '2025-03-11 A0 首次发行 First issue'"
+  vendors:
+    url: https://www.normandled.com/Product/view/id/933.html
+    retrieved: '2026-12-30'
+    notes: Normand product page 'SK9828RGB-FC0808WP4 LED'
+  color.order:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: "p9: 'High bit first send, send data in RGB order (R15 → R14 → ... B0)'"
+  color.channel_bits:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Grayscale adjustment: 65536 levels'; p9: '48 bit data structure', 16 bits per color"
+  color.brightness_control:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+      retrieved: '2026-12-30'
+      notes: "p9: 'The current gain adjustment bits for the red, green, and blue lights each 5 bits'; p10: 00000 is 0.4 mA, 00111 is 3.2 mA"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/BHtS4aE6ET.pdf
+      retrieved: '2026-12-30'
+      notes: 'p10: 00000 is 0.4 mA, 01100 is 5.1 mA'
+  color.pwm_frequency:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'PWM frequency' 8 KHz typical"
+  data.bitrate:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Transfer rate' 1500 Kbps typical"
+  data.pixel_size_bits:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: "p9: '1bit standby order+15bit current gain data' follow the 48 bits of the last chip"
+  data.backup_line:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: 'p4: four pins, GND, DOUT, VDD, and DIN (one data input)'
+  electrical.led_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Forward voltage: 5V@0.4-3.2mA (OUT RGB)'"
+  electrical.supply_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Chip input voltage' 3.7 / 5 / 5.5 V"
+  electrical.gpio.min:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: 'p6: VIH 0.65*VDD minimum, at VDD=5V'
+  electrical.channel_current:
+    - url: https://www.opscoled.com/products/opsco-sk9828microx-led-chip-smd-built-in-ic-2222-rgb-dream-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: "'5V@0.4-13mA (OUT GRB)'"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/BHtS4aE6ET.pdf
+      retrieved: '2026-12-30'
+      notes: "p10: 'Based on product heat dissipation, the recommended maximum current for this product is 5.1mA'"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+      retrieved: '2026-12-30'
+      notes: "p10: '... the recommended maximum current for this product is 3.2mA'"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZHZt7yzmYN.pdf
+      retrieved: '2026-12-30'
+      notes: "p10: 'This product is recommended to have an output current not exceeding 1.2mA'"
+  electrical.quiescent_current:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Static power consumption' 0.23 mA typical, 'VDD=5V, RGB grayscale set to 0'"
+  physical.packages:
+    - url: https://www.opscoled.com/products/opsco-sk9828rgb-fc-series-built-in-ic-1010-rgb-true-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: "'Built-in IC 1010 RGB', '1.1*1.1*0.9mm'"
+    - url: https://www.opscoled.com/products/opsco-sk9828rgb-fc-series-built-in-ic-0808-rgb-true-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: "'Built-in IC 0808 RGB', '0.82*0.82*0.7mm'"
+    - url: https://www.opscoled.com/products/opsco-sk9828rgb-fc-series-built-in-ic-1313-rgb-true-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: "'Built-in IC 1313 RGB', '1.3*1.3*0.9mm'"
+    - url: https://www.opscoled.com/products/opsco-sk9828microx-led-chip-smd-built-in-ic-2222-rgb-dream-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: "'Built-in IC 2222 RGB', '2.2*2.2*1.05mm'"
+  technical_notes:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
+    retrieved: '2026-12-30'
+    notes: 'p7: T0H 0.18 / 0.20 / 0.22µs, T1H 0.43 / 0.45 / 0.47µs, symbol period at least 0.65µs, reset over 300µs; p9: the 16-bit word after the last LED'
+technical_notes:
+  - 'Bits: a 0 is high for 0.2µs and a 1 for 0.45µs, in a period of at least 0.65µs; the line low for over 300µs ends the frame'
+  - 'Frame: 48 bits per LED (R, G, B, high bit first), then one 16-bit word: a standby bit (1 puts the chips to sleep), then 5 bits of current each for R, G, and B'
+variants:
+  - name: SK9828RGB-FC10
+    suffix: RGB-FC10
+    differences: 1.1x1.1x0.9mm package, up to 3.2mA
+  - name: SK9828RGB-FC0808
+    suffix: RGB-FC0808
+    differences: 0.82x0.82x0.7mm package, up to 1.2mA
+  - name: SK9828RGB-FC13
+    suffix: RGB-FC13
+    differences: 1.3x1.3x0.9mm package, up to 5.1mA
+  - name: SK9828MICROX
+    suffix: MICROX
+    differences: 2.2x2.2x1.05mm package, up to 13mA
