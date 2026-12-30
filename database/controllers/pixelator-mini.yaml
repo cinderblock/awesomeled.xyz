@@ -1,0 +1,244 @@
+name: Pixelator Mini
+status: active
+creator:
+  name: ENTTEC
+  url: https://www.enttec.com
+  page: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
+notes:
+  Network controller for pixels far from the rack. Its 8 outputs carry ENTTEC's own PLink signal
+  up to 300 m over network cable. Each run ends at a PLink Injector, sold separately, which turns the
+  signal into pixel data. The Mk2 has 16 outputs that stay in step; these 8 each run at their own frame
+  rate.
+inputs:
+  physical:
+    Ethernet: 1
+    PoE: 802.3af
+  protocols:
+    - Art-Net
+    - sACN
+    - ESP
+  standalone: false
+outputs:
+  count: 8
+  connector:
+    notes: PLink, to a PLink Injector (5 V or 12-24 V model)
+    ref: rj45
+  fuse: Resettable, on each data port
+  differential: true
+  driver:
+    buffered: true
+    notes: Differential PLink line outputs. The PLink Injector at the far end makes the pixel signal
+  clocked: selectable
+  pixels:
+    max_total: 5440
+  protocols:
+    - Adafruit Pixie
+    - APA102
+    - APA102C
+    - APA104
+    - APA105
+    - APA109
+    - CS8812
+    - DM412
+    - DMX512
+    - DMX512-D
+    - FW1906
+    - GS8206
+    - GS8208
+    - HD107S
+    - HD108
+    - ICND2110
+    - INK1003
+    - LB1908
+    - LPD6803
+    - LPD8803
+    - LPD8806
+    - MBI6020
+    - MBI6023
+    - MY9221
+    - MY9231
+    - MY9291
+    - NS108E
+    - P9412
+    - P943
+    - P9813
+    - P9883
+    - QED3001
+    - SK6805
+    - SK6812
+    - SK6813
+    - SK6818
+    - SK6822
+    - SK9822
+    - SM16511
+    - SM16703
+    - SM16704
+    - SM16712
+    - SM16714
+    - SM16716
+    - SM16803
+    - SM16804
+    - TLS3001
+    - TM1803
+    - TM1804
+    - TM1809
+    - TM1814
+    - TM1824
+    - TM1829
+    - TM1903
+    - TM1914
+    - TM1934
+    - TX1818
+    - UCS1903
+    - UCS1904
+    - UCS2603
+    - UCS2903
+    - UCS2904
+    - UCS2912
+    - UCS512B
+    - UCS5603
+    - UCS7804
+    - UCS8903
+    - UCS8904
+    - UCS9812
+    - WS2801
+    - WS2808
+    - WS2811
+    - WS2811 V1.4
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2815
+    - WS2815B
+    - WS2816A
+    - WS2816B
+    - WS2816C
+    - WS2818
+    - WS2818A
+    - WS2818B
+    - WS2851
+    - GS8208B
+    - SJ1221
+    - ENTTEC SPXL
+    - TLC5973
+    - TM1812
+    - 9PDOT
+power:
+  connector: DC jack (12-24 V), or power over Ethernet
+  voltage:
+    min: 12
+    max: 24
+case:
+  material: ABS and anodized aluminum
+  dimensions: 200x120x42mm
+  mounting: Surface, TS35 DIN rail, or 19-inch rack (half width, 1U)
+  waterproof: IP20
+data:
+  fps: 100
+datasheet:
+  url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+  language: en
+  date: 2025-10
+features:
+  - Up to 2 pixel protocols at once, one for each group of 4 outputs
+  - Custom pixel protocols can be created in its web page
+  - Also drives ENTTEC's CVC4 and CCC4 dimmers for ordinary LED strip and fixtures
+images:
+  - file: pixelator-mini.webp
+    source: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
+    credit: ENTTEC
+price: 625
+price_source:
+  vendor: ENTTEC
+  url: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
+  part: '70067'
+  retrieved: '2026-12-30'
+  notes: Includes a 12 V power adapter. PLink Injectors are sold separately
+related:
+  - type: variant
+    ref: controllers/pixelator-mini-mk2
+    notes: 16 outputs in step with each other, and 128 universes
+software:
+  works_with:
+    - ELM
+sources:
+  status:
+    url: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
+    retrieved: '2026-12-30'
+    notes: "'4 in stock' in the maker's store, $625"
+  inputs.physical:
+    url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'1* Ethernet (RJ45)', 'PoE IEEE802.3AF'"
+  inputs.protocols:
+    url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: 'Input Protocols: Art-Net, sACN, ESP'
+  inputs.standalone:
+    url: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
+    retrieved: '2026-12-30'
+    notes: "Comparison table: 'Standalone Mode', No"
+  outputs.count:
+    url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'8* PLINK output (RJ45)'"
+  outputs.fuse:
+    url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Resettable fuse & TVS suppression per port.'"
+  outputs.differential:
+    url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Pin 1: Data +', 'Pin 2: Data –', 'Pin 7/8: Ground'"
+  outputs.clocked:
+    url: https://www.enttec.com/pixel-protocols/
+    retrieved: '2026-12-30'
+    notes:
+      The table marks clocked types such as APA102 and WS2801 as supported by this controller and
+      by the PLink Injector
+  outputs.pixels.max_total:
+    url: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
+    retrieved: '2026-12-30'
+    notes: "'Control up to 32 universes of pixels (4,096 RGBW / 5,440 RGB / 16,384 W)'"
+  outputs.protocols:
+    - url: https://www.enttec.com/pixel-protocols/
+      retrieved: '2026-12-30'
+      notes: Every row marked 'Yes' in the PIXELATOR MINI column
+    - url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+      retrieved: '2026-12-30'
+      notes: Pre-listed protocols that the table does not have
+  power:
+    url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Power input (DC Jack)', '12-24V DC'"
+  case:
+    url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+    retrieved: '2026-12-30'
+  data.fps:
+    url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Max Refresh Rate 100fps'"
+  notes:
+    url: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
+    retrieved: '2026-12-30'
+    notes: "'outputting up to 32 universes'; 'data integrity up to 300m'; 'Each of the PIXELATOR
+      MINI’s eight PLink output ports can run its own frame rate and universe count'"
+  features:
+    url: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
+    retrieved: '2026-12-30'
+    notes:
+      "'you can output up to two different protocols simultaneously: one using ports 1-4 and the
+      other via ports 5-8'"
+  software.works_with:
+    url: https://www.enttec.com/product/led-pixel-control/pixelator-mini-lighting-controller-ethernet-to-spi-pixel-converter/
+    retrieved: '2026-12-30'
+    notes: 'Comparison table: 16-universe license code for ENTTEC LED Mapper (ELM) 2024'
+technical_notes:
+  - 16 universes at 2 per output. Setting more than 2 on an output turns on an overdrive mode, for up
+    to 4 per output and 32 in all
+  - The PLink Injector can be up to 3 m from the pixels
+  - Where a picture spans several outputs, ENTTEC says to run above 35 frames per second so that timing
+    differences do not show
+  - Do not connect a PLink output to an Ethernet switch or other network gear. ENTTEC warns that it can
+    cause permanent damage
