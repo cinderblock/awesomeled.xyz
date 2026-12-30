@@ -11,6 +11,11 @@ notes: A pair of boards that carries one data signal up to 250 m over a twisted 
 datasheet:
   url: https://docs.codm.de/assets/wled-range-extender/en/codm-wled-range-extender-0.4-quick-start-1.0-en.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/codm-wled-range-extender-0c62ab98.pdf
+    sha256: 0c62ab9828ef463881d2537316537c4622fa0041f26d4d26f8eaa7ee5cba411d
+    retrieved: '2026-12-30'
+    source: https://docs.codm.de/assets/wled-range-extender/en/codm-wled-range-extender-0.4-quick-start-1.0-en.pdf
 electrical:
   supply_voltage: 5-24V
 images:

@@ -45,6 +45,11 @@ core:
 datasheet:
   url: https://docs.codm.de/assets/wled-lan-controller/de/codm-wled-lan-controller-1.2-Datenblatt-anleitung-1.0.1.pdf
   language: de
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/codm-wled-lan-controller-df43bd2a.pdf
+    sha256: df43bd2add227014057e482162b51c398bfab8e2f868947a19ba30d7c471763c
+    retrieved: '2026-12-30'
+    source: https://docs.codm.de/assets/wled-lan-controller/de/codm-wled-lan-controller-1.2-Datenblatt-anleitung-1.0.1.pdf
 features:
   - Plug-in module with 4 isolated button inputs, sold separately
   - Reverse-polarity protection

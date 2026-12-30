@@ -16,6 +16,11 @@ notes:
 datasheet:
   url: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAghvK6yQYouJjNqAQ.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/gledopto-gl-bs-001wl-4bacbce4.pdf
+    sha256: 4bacbce476a63aae641515a2ca08a24deab5d9d581de598d775b966461061d6e
+    retrieved: '2026-12-30'
+    source: https://10558736.s21i.faiusr.com/61/ABUIABA9GAAghvK6yQYouJjNqAQ.pdf
 electrical:
   supply_voltage: 5-48V
 images:

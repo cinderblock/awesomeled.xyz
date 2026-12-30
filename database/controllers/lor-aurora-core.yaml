@@ -45,6 +45,11 @@ case:
 datasheet:
   url: https://www1.lightorama.com/PDF/Aurora%20Core%20-%20Users%20Manual%202024.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/lor-aurora-core-7b85433b.pdf
+    sha256: 7b85433bb549b5472c3368cc2bdc3564c7e192f755981f3292147b2c05240b31
+    retrieved: '2026-12-30'
+    source: https://www1.lightorama.com/PDF/Aurora%20Core%20-%20Users%20Manual%202024.pdf
 features:
   - Current reading for each port, with a count of the pixels on it
   - Information screen

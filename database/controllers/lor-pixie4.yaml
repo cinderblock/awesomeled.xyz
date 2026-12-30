@@ -50,6 +50,11 @@ aliases:
 datasheet:
   url: https://www1.lightorama.com/PDF/Pixie4.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/lor-pixie4-8fa99a0f.pdf
+    sha256: 8fa99a0f93e48161e938ad9186157628f6448bbac3e657e4a0e3f76335ebe996
+    retrieved: '2026-12-30'
+    source: https://www1.lightorama.com/PDF/Pixie4.pdf
 images:
   - file: lor-pixie4.webp
     source: https://store.lightorama.com/products/pixie4-controller

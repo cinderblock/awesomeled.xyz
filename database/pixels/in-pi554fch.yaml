@@ -24,6 +24,11 @@ datasheet:
   version: '2.2'
   language: en
   date: '2016-10-31'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/in-pi554fch-17357525.pdf
+    sha256: 17357525a3cb2631ea13e5971ea0102148b1f1e7fad10d3e358ccc69a56de49c
+    retrieved: '2026-12-30'
+    source: https://cdn.sparkfun.com/assets/f/2/2/8/3/IN-PI554FCH.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V
