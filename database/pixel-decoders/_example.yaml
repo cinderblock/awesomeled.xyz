@@ -16,7 +16,7 @@ inputs:
     - WS2811
 outputs:
   count: 4
-  types: # pixel-data, dmx512, pwm, relay, servo, power
+  types: # pixel-data, dmx512, hub75, pwm, relay, servo, power
     - pwm
   connector: Screw terminal # or a ref into connectors/, see Example 2
 diy_or_ots: OTS # DIY, OTS or both

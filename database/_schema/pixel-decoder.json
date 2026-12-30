@@ -67,8 +67,8 @@
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "description": "What the outputs carry: pixel-data (isolated, boosted or switched pixel data), dmx512, pwm (MOSFET/dimmer outputs), relay, servo, power",
-          "items": { "enum": ["pixel-data", "dmx512", "pwm", "relay", "servo", "power"] }
+          "description": "What the outputs carry: pixel-data (isolated, boosted or switched pixel data), dmx512, hub75 (matrix panels), pwm (MOSFET/dimmer outputs), relay, servo, power",
+          "items": { "enum": ["pixel-data", "dmx512", "hub75", "pwm", "relay", "servo", "power"] }
         },
         "connector": { "$ref": "common.json#/definitions/output_connector" }
       }

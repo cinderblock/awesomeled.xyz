@@ -1211,6 +1211,7 @@ export const levelConverterColumns: Column[] = [
 const DECODER_OUTPUT_LABELS: Record<string, string> = {
   'pixel-data': 'Pixel data',
   dmx512: 'DMX512',
+  hub75: 'HUB75',
   pwm: 'PWM',
   relay: 'Relay',
   servo: 'Servo',
