@@ -7,8 +7,8 @@
   "additionalProperties": false,
   "definitions": {
     "color_type": {
-      "enum": ["RGB", "RGBW", "RGBMA", "W", "WW", "CTA"],
-      "description": "RGB; RGBW (with white); RGBMA (with mint and amber); W (white); WW (warm white); CTA (tunable white, color-temperature adjustable). Add new ones here."
+      "enum": ["RGB", "RGBW", "RGBWW", "RGBMA", "W", "WW", "CTA"],
+      "description": "RGB; RGBW (with white); RGBWW (with warm white and cool white); RGBMA (with mint and amber); W (white); WW (warm white); CTA (tunable white, color-temperature adjustable). Add new ones here."
     }
   },
   "properties": {

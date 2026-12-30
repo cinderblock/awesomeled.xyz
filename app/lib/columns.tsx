@@ -1074,7 +1074,7 @@ export const commercialSystemColumns: Column[] = [
     render: (v) => renderBadgeArray(Array.isArray(v) ? v : v == null ? [] : [v]),
     filterConfig: { type: 'select' },
     headerTip:
-      'Emitter colors of the variants sold. RGBMA: with mint and amber. WW: warm white. CTA: tunable white.',
+      'Emitter colors of the variants sold. RGBWW: with warm white and cool white. RGBMA: with mint and amber. WW: warm white. CTA: tunable white.',
   },
   {
     key: 'specs.dimming_bits',
