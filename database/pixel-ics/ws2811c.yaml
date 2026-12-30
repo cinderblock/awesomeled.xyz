@@ -1,0 +1,94 @@
+name: WS2811C
+status: active
+creator:
+  name: WorldSemi
+  url: https://www.world-semi.com/
+  page: https://www.world-semi.com/products/ws2811c.html
+notes: WS2811 with twice the output current, for brighter modules and strips
+color:
+  channel_bits: 8
+  pwm_frequency: 4kHz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+  version: V1.4
+  language: en
+  date: '2026-07-14'
+electrical:
+  output_voltage: 20V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 3.5-5.8V; a built-in regulator takes supplies up to 24V through a series resistor
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5V supply; DIN withstands 9.5V
+  max_current: 35mA
+  max_current_notes: Fixed, 30 / 35 / 40mA (min / typical / max); the maker's catalog says 32mA
+  current_programmable: false
+  quiescent_current: 0.6mA
+physical:
+  packages:
+    - SOP-8
+related:
+  - type: variant
+    ref: pixel-ics/ws2811
+    notes: The WS2811 gives 16.5mA per output
+sources:
+  status:
+    url: https://www.world-semi.com/products/ws2811c.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current catalog as an LED driver IC, with a datasheet and a sample request
+  color.channel_bits:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'Gray scale adjustment circuit (with 256 adjustable gray levels)'"
+  color.pwm_frequency:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The PWM control unit supports 256-level adjustment with a scanning frequency of 4 kHz'"
+  data.protocol:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+    retrieved: '2026-12-30'
+    notes: "p4: T0H 220 to 380ns, T1H 580ns to 1us, bit at least 1.25us, reset over 280µs; 24 bits, 'Data transmit in order of RGB, high bit data at first'"
+  data.bitrate:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'Data transmission speed can reach up to 800 Kbps'"
+  electrical.output_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The OUTR, G, B ports withstand a voltage of 20V, while the DIN port withstands 9.5 V'"
+  electrical.supply_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+    retrieved: '2026-12-30'
+    notes: "p2: VDD +3.5 to +5.8 V; p1: 'for power supplies below 24V, simply connect a resistor in series to the VDD pin'"
+  electrical.gpio.min:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'High-level input VIH' 0.7VDD minimum"
+  electrical.max_current:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: 'R、G、B Low-level output current IOL' 30 / 35 / 40 mA"
+    - url: https://www.world-semi.com/products/ws2811c.html
+      retrieved: '2026-12-30'
+      notes: "'5-24V · 32mA per RGB channel · SOP8 package'"
+  electrical.current_programmable:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+    retrieved: '2026-12-30'
+    notes: 'p2 pin table: no current-setting pin; pin 7 is NC'
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811c-1.4.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Quiescent current Io' 0.6 mA typical at DC=5V"
+  physical.packages:
+    url: https://www.world-semi.com/products/ws2811c.html
+    retrieved: '2026-12-30'
+    notes: "'SOP8 package'"

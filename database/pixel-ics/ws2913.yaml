@@ -1,0 +1,141 @@
+name: WS2913
+status: active
+release_year: 2024
+creator:
+  name: WorldSemi
+  url: https://www.world-semi.com/
+  page: https://www.world-semi.com/products/ws2913.html
+notes: '16-bit three-channel driver that can stand in for a WS2811: a pin selects 8-bit or 16-bit data, and one gain word per frame sets the current'
+aliases:
+  - WS2913F
+color:
+  channel_bits:
+    - 8
+    - 16
+  channel_bits_notes: 'SET pin: open is 8-bit, tied to VDD is 16-bit'
+  brightness_control:
+    bits: 5
+    method: current
+    scope: per_channel
+    notes: One gain word at the start of the frame, 32 steps per color
+  pwm_frequency: 2kHz
+data:
+  protocol:
+    - ws2816a
+    - ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order. The WS2816A frame, with a 16-bit gain word, when SET is tied to VDD; WS2811 when SET is open
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  pixel_size_bits: 48
+  backup_line: false
+datasheet:
+  url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+  version: V1.6
+  language: en
+  date: '2025-10-15'
+  editions:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2913f-1.0.pdf
+      version: V1.1
+      language: en
+      date: '2026-07-31'
+      host: manufacturer
+      notes: 'The WS2913F (SOT23-8), split off from the WS2913 sheet: outputs rated 40V'
+  discrepancies:
+    - The WS2913F sheet's pin table lists DIN1 and DIN2 and no SET pin, while its pin drawing, its application circuit, and its note on SET match the WS2913
+    - The data-transmission drawing shows only the 48-bit words and leaves out the gain word that the data structure lists
+    - The maker lists the part for 5-48V supplies, but the WS2913 sheet rates the outputs at 35V and the WS2913F sheet says supplies below 36V
+electrical:
+  output_voltage: 35V
+  output_voltage_notes: 40V on the WS2913F
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 3.5-5.7V; a built-in regulator takes higher supplies through a series resistor (4.7 kΩ at 12V, 10 kΩ at 24V)
+  gpio:
+    min: 2.75V
+    notes: 0.55 × VDD, at a 5V supply; DIN and DOUT withstand 24V
+  max_current: 17mA
+  max_current_notes: 15 / 17 / 19mA (min / typical / max) at full gain; the gain word lowers it in 32 steps
+  current_programmable: true
+  quiescent_current: 0.8mA
+physical:
+  packages:
+    - SOP-8
+    - FSOP-8
+    - SOT-23-8
+related:
+  - type: compatible
+    ref: pixel-ics/ws2811
+    notes: Works in WS2811 application circuits; takes WS2811 data with SET open
+    source:
+      url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'WS2913 is compatible with the earlier 12V WS2811 application circuit'"
+sources:
+  status:
+    url: https://www.world-semi.com/products/ws2913.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current catalog as an LED driver IC, with a datasheet and a sample request
+  release_year:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "p8 changelog: 'V1.0 New 20240801'"
+  aliases:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913f-1.0.pdf
+    retrieved: '2026-12-30'
+    notes: "p9 changelog: 'V1.0 New(Separated from WS2913) 20260714'; the same data frame, current, and SET pin in an SOT23-8 package"
+  color.channel_bits:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+      retrieved: '2026-12-30'
+      notes: "p2, pin 7 SET: 'NC = 8-bit grayscale PWM output, VDD = 16-bit grayscale PWM output'"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2913f-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "p2: 'When the SET pin is left floating, it is 8-bit and fully compatible with WS2811. When connected to VDD, it is 16-bit.'"
+  color.brightness_control:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "p4: '16bit current gain data structure', IR4 to IB0 and a check bit; p5: current-gain table, 32 settings from 0 to 17.36mA"
+  color.pwm_frequency:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The PWM control terminal can achieve 65,536 levels adjustment, scan frequency is 2KHz'"
+  data.protocol:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+      retrieved: '2026-12-30'
+      notes: 'p3: T0H 220 to 380ns, T1H 580ns to 1us, reset over 280µs, bit at least 1.25µs; p4: a 16-bit gain word (check bit: ''please send "1"''), then 48 bits of R, G, B per chip'
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2913f-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "p2: 8-bit mode is 'fully compatible with WS2811'"
+  data.bitrate:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'The data transmission speed can reach 800Kbps'"
+  electrical.output_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'OUTR、G、B ports compression 35V. DOUT、DIN port withstand voltage 24V'; p2 absolute maximum -0.7 to 35 V"
+  electrical.supply_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+    retrieved: '2026-12-30'
+    notes: 'p2: VDD +3.5 to +5.7 V; p6: RV 150R at 5V, 4.7k at 12V, 10k at 24V'
+  electrical.gpio.min:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'High voltage input VIH' 0.55VDD minimum"
+  electrical.max_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'R/G/B Low voltage output current IOL' 15.0 / 17.0 / 19.0 mA"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Static current Io' 0.8 mA typical at DC=5V; the WS2913F sheet says 0.6 mA"
+  physical.packages:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
+      retrieved: '2026-12-30'
+      notes: "p1: 'Two packaging options:SOP8 and FSOP8 are provided'"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2913f-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "p8: 'SOT23-8 Package'"
+technical_notes:
+  - The maker rates a chain at 400 or more chips at 30 frames a second in 16-bit mode
