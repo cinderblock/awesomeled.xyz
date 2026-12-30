@@ -34,18 +34,16 @@ Each milestone is done when its measure holds, not when its list of tasks is emp
 
 One at a time, in small batches, each pushed when `bun run check` passes. State checked against the repo on 2026-12-30.
 
-### 1. Nothing on the page is wrong (in progress)
+### 1. Nothing on the page is wrong (done 2026-12-30)
 
 - [x] Prices in the commercial systems' exports
 - [x] Movement when less motion is asked for
 - [x] ESPArtStick and three controllers that come with their board (PB Complete Controller, WB48, WB1616) no longer tell the designer to buy it again
-- [ ] "Found while resolving the data doubts": input thresholds on ws2813, ws2818b, and ucs8903; apa104's channel current; sk6812's two revisions
-- [ ] "Seen while reading datasheets for editions": ws2811-v1-4's name, wt32-eth01's version
-- [ ] "Seen in existing entries during the missing-parts pass": gs8208 PWM, fw1906 maker, tm1914 package, sk6812 package, apa105, tx1818, deskontroller's cited chips, twinpixx16, ENTTEC's dead pages
-- [ ] "Link fields for cross-links" and "Hand-offs from the database review": check which are still true
-- [ ] ISSUES.md cut down to what is open
+- [x] Input thresholds and idle currents read from the stored copy of every linked datasheet with a text layer: 8 wrong thresholds fixed, about 65 missing ones filled
+- [x] "Seen while reading datasheets for editions", "Seen in existing entries during the missing-parts pass", and both hand-off lists
+- [x] ISSUES.md cut down to what is open
 
-### 2. Nothing important is missing
+### 2. Nothing important is missing (in progress)
 
 The first look at what is in the list shows gaps no visitor would expect. To confirm and fill, most used first:
 
@@ -59,7 +57,7 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 ### 3. Every entry is worth opening
 
 - [ ] Prices, photos, and datasheets, where a new source exists. What was already searched: ROADMAP.md "Data backlog", [data-freshness/findings](data-freshness/findings/), and [assets-research](assets-research/)
-- [ ] Input thresholds and idle current from datasheets the list already links
+- [x] Input thresholds and idle current from datasheets the list already links (done in milestone 1)
 - [ ] Diffusive materials: typical prices and whether each is still sold
 - [ ] Controllers' and adapters' buffer ICs
 
@@ -96,6 +94,9 @@ None yet. The audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas") g
 
 ## Findings and gotchas
 
+- Text pulled out of a datasheet PDF can scramble its tables. FW1906's gave 3.0 V where the page prints 3.5 V. Look at the rendered page when the row reads oddly.
+- Scanned sheets with no text layer, so not read for thresholds: APA106, PL9823, WS2815-RGBW, APA101, UCS2904 (second edition), WS2808 (first edition), WS2811 V1.52.
+- Fuwei Electronics (fuweidianzi.cn, plain HTTP) publishes datasheets for its FW parts. ENTTEC's pixel-protocol pages, 404 on 2026-12-11, answer again.
 - Browser tests: `rbuild` on the build host runs three e2e files in 2 minutes with 3 workers. `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` has to be set.
 - The build host is taken on 2026-12-30 from 2:15 to 7:00 AM PST (10:15–15:00Z).
 
