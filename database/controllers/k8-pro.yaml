@@ -1,0 +1,196 @@
+name: K8-Pro
+status: active
+release_year: 2026
+creator:
+  name: KulpLights, LLC
+  url: https://kulplights.com
+  page: https://kulplights.com/product/k8-pro/
+notes: 'PocketBeagle 2 cape that runs FPP (Falcon Player) for holiday and other pixel shows, with a 5 A mini-blade fuse on every local port. 8 strings plug in directly. The other 16 leave through 4 RJ45 ports and need differential receivers.'
+inputs:
+  physical:
+    Ethernet: 1 # gigabit jack, wired through USB
+    USB: USB-A host # 3 ports, for a Wi-Fi adapter and other USB devices
+    buttons: 5 # up, down, enter, back, and test
+    GPIO: 8
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true # FPP plays sequences from the SD card
+  requires_host: PocketBeagle 2
+outputs:
+  count: 24 # 8 local + 16 differential (4 RJ45, 4 strings each)
+  connector: 3.5 mm pluggable screw terminal, 3-pin (local); RJ45 (differential)
+  fuse: 5 A mini blade per output
+  driver:
+    buffered: true
+    notes: 5 V logic with a series resistor on each data line
+  current:
+    max: 5
+  differential: true # only the 4 RJ45 ports
+  pixels:
+    max_per_output: 800 # at 40 fps, on local ports and on differential strings
+  clocked: false
+  protocols:
+    - WS2811
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2815
+    - WS2818
+    - SK6812
+    - SK6813
+    - SM16703
+    - GS8206
+    - GS8208
+    - TM1809
+    - TM1812
+    - UCS1904
+    - UCS2903
+    - APA104
+    - APA106
+    - APA109
+    - SK6812RGBW
+    - SK6818
+    - SM16704
+    - UCS2904
+    - WS2814
+    - TM1814
+    - TM1814A
+    - UCS8903
+    - UCS8904
+    - UCS1903
+    - TM1803
+    - GW6205
+    - TM1804
+    - SK6822
+    - PL9823
+    - UCS1912
+    - GE8822
+  auxiliary:
+    DMX512: 1 # RS-485; also PixelNet, Renard, or LOR
+power:
+  connector: Screw terminal, 2 inputs (30 A each)
+  voltage:
+    min: 5
+    max: 24
+case:
+  dimensions: 103x129.4mm
+data:
+  storage:
+    - type: microSD # in the PocketBeagle 2
+features:
+  - 2 separate power banks of 4 ports each, so 5 V, 12 V, and 24 V pixels can share one board
+  - FPP switches each bank of 4 ports on and off
+  - Two-way differential ports, so Falcon V5 smart receivers report their fuse status and current
+  - Line-level sound output and a socket for an FM transmitter
+  - 4-pin fan header controlled by temperature
+  - OLED status display and a real-time clock
+  - A reversed supply does not damage the board
+images:
+  - file: k8-pro.webp
+    source: https://kulplights.com/product/k8-pro/
+    credit: KulpLights, LLC
+price:
+  - name: Board only
+    price: 100
+    form: bare-board
+    sku: K8-PRO-N-N
+  - name: With PocketBeagle 2
+    price: 140
+    form: bare-board
+    sku: K8-PRO-Y-N
+  - name: With PocketBeagle 2 Industrial
+    price: 160
+    form: bare-board
+    sku: K8-PRO-I-N
+price_source:
+  notes: No SD card. A 32 GB card with FPP on it is $17 more.
+  retrieved: '2026-12-30'
+  url: https://kulplights.com/product/k8-pro/
+  vendor: Kulp Lights LLC
+related:
+  - type: host
+    ref: microboards/pocketbeagle-2
+    notes: The PocketBeagle 2 plugs into this board. The first PocketBeagle does not work
+    source:
+      url: https://kulplights.com/product/k8-pro/
+      retrieved: '2026-12-30'
+  - type: variant
+    ref: controllers/k8-pb
+    notes: The older PocketBeagle 2 board, with one 5-18 V supply for all 8 ports and no Ethernet jack
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://kulplights.com/product/k8-pro/
+    retrieved: '2026-12-30'
+    notes: 'In stock, board only $100'
+  release_year:
+    url: https://kulplights.com/wp-json/wp/v2/product?per_page=100&_fields=slug,date,modified
+    retrieved: '2026-12-30'
+    notes: "The maker's store published the product page on 2026-04-18"
+  inputs.physical:
+    url: https://kulplights.com/manuals/boards/k8-pro/
+    retrieved: '2026-12-30'
+    notes: "'Ethernet: 1 × Gigabit (USB-attached)', 'USB-A: 3', 'Up / Down / Enter / Back / Test', 'I²C + 8 GPIO'"
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'
+  inputs.requires_host:
+    url: https://kulplights.com/manuals/boards/k8-pro/
+    retrieved: '2026-12-30'
+    notes: "'PocketBeagle 2 (not PocketBeagle 1), FPP 9.0 or later'"
+  outputs.count:
+    url: https://kulplights.com/manuals/boards/k8-pro/
+    retrieved: '2026-12-30'
+    notes: "'Total strings: 24'"
+  outputs.fuse:
+    url: https://kulplights.com/manuals/boards/k8-pro/
+    retrieved: '2026-12-30'
+    notes: "'5 A mini-blade fuse per port'"
+  outputs.current.max:
+    url: https://kulplights.com/product/k8-pro/
+    retrieved: '2026-12-30'
+    notes: "'Each string is protected by a 5A mini-blade fuse'"
+  outputs.driver:
+    url: https://kulplights.com/manuals/hardware/pixel-outputs/
+    retrieved: '2026-12-30'
+    notes: "'The data output is 5 V logic on every board, whatever the pixel voltage'; 'Each data line has a series resistor at the controller'. No buffer IC is named"
+  outputs.pixels.max_per_output:
+    url: https://kulplights.com/manuals/hardware/pixel-outputs/
+    retrieved: '2026-12-30'
+    notes: "'FPP drives up to 800 pixels per port at 40 frames per second on these boards, on the local ports and on each differential string'"
+  outputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: "xLights' list for FPP's BBShiftString driver (FPPShiftStringCape), which kulp.xcontroller assigns to this board. Kulp itself names only the WS2811/WS2812 family"
+  outputs.auxiliary.DMX512:
+    url: https://kulplights.com/manuals/boards/k8-pro/
+    retrieved: '2026-12-30'
+    notes: "'1 (DMX), RS-485 transmit'"
+  power:
+    url: https://kulplights.com/manuals/boards/k8-pro/
+    retrieved: '2026-12-30'
+    notes: "'2 terminals rated 30 A, 5–24 V DC, one bank of 4 ports each'"
+  case.dimensions:
+    url: https://kulplights.com/manuals/boards/k8-pro/
+    retrieved: '2026-12-30'
+  features:
+    - url: https://kulplights.com/manuals/boards/k8-pro/
+      retrieved: '2026-12-30'
+    - url: https://kulplights.com/manuals/hardware/power/
+      retrieved: '2026-12-30'
+      notes: "'If a supply is wired backwards, that bank simply stays off; nothing on the controller is damaged'"
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/kulp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'xLights controller definition, which lists the K8-Pro by name'
+technical_notes:
+  - Smart receivers use part of the 800 pixels. V5 receivers leave about 725 per string
+  - All strings share one bit timing, so chips with different timing (such as WS2811 and TM1804) cannot run at the same time
+  - One set power terminal also runs the electronics and must have power for the board to start
