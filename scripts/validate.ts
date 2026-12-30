@@ -277,6 +277,22 @@ function loadAll(folders: string[]): Map<string, Map<string, BaseEntry | Error>>
   return all;
 }
 
+/**
+ * One board belongs in one hardware folder: a shield is easily added as a
+ * controller when it is already an adapter. (Software may share a board's name.)
+ */
+const ONE_FOLDER = ['controllers', 'adapters', 'microboards'];
+
+function checkFiledTwice(folder: string, entry: BaseEntry, db: Map<string, BaseEntry[]>): string[] {
+  if (!ONE_FOLDER.includes(folder)) return [];
+  const key = (e: BaseEntry) => String(e.name).trim().toLowerCase();
+  return ONE_FOLDER.filter((other) => other !== folder).flatMap((other) =>
+    (db.get(other) ?? [])
+      .filter((e) => key(e) === key(entry))
+      .map((e) => `same name as ${other}/${e.id}: keep one of the two entries`)
+  );
+}
+
 async function main() {
   const only = process.argv[2]; // optional category filter
   const today = new Date().toISOString().slice(0, 10);
@@ -347,6 +363,7 @@ async function main() {
           ? ['no pixel or pixel IC names this protocol']
           : []),
         ...checkProtocol(data, protocolById),
+        ...checkFiledTwice(folder, data, db),
         ...checkFieldPaths(data as Record<string, unknown>, 'sources'),
         ...checkFieldPaths(data as Record<string, unknown>, 'unconfirmed'),
         ...checkMeasurements(
