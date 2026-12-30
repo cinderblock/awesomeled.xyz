@@ -1,4 +1,5 @@
 name: Plastazote LD45
+status: active
 creator:
   name: Zotefoams
   url: https://www.zotefoams.com
@@ -11,7 +12,7 @@ images:
     source: https://www.zotefoams.com/product/azote/plastazote/
     credit: Zotefoams
 links:
-  product: https://www.theplasticshop.co.uk/LD45-45kg-foam-sheet.html
+  product: https://www.zotefoams.com/our-materials/azote/plastazote/
 materials:
   - XLPE
 optical:
@@ -27,6 +28,19 @@ physical:
   flexible: true
   fire_retardant: false
   sizes_available: 2000mm wide; cosplay sheets 2-8mm, up to 40x80in
+price:
+  amount: 20.7
+  currency: GBP
+price_source:
+  notes: 2000 x 1000 mm, 3 mm thick, white; before VAT, and the shop has a £50 minimum order
+  retrieved: '2026-12-30'
+  url: https://www.plastock.co.uk/products/plastazote-ld45-closed-cell-pe-foam-sheet
+  vendor: Plastock
 pricing:
   price_range: $$
 purpose_made: false
+sources:
+  status:
+    url: https://www.zotefoams.com/our-materials/azote/plastazote/
+    retrieved: '2026-12-30'
+    notes: The maker's page lists colors for Plastazote LD45, with "Request a Quote"

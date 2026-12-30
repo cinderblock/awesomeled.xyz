@@ -1,4 +1,5 @@
 name: Perspex G-Lux Edge Lit Acrylic
+status: active
 creator: Perspex International
 notes: Appears clear; lit from the edge, it diffuses light out of the front face.
 form:
@@ -18,3 +19,8 @@ physical:
 pricing:
   price_range: $$$$
 purpose_made: true
+sources:
+  status:
+    url: https://www.perspex.co.uk/materials/perspex-cast-acrylic/s-lux-and-g-lux/
+    retrieved: '2026-12-30'
+    notes: On the maker's site, with samples to order

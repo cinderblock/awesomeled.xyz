@@ -1,6 +1,10 @@
 name: Rowlux
+status: active
 creator: ORAFOL
 notes: Lenticular embossed plastic sheet
+datasheet:
+  url: https://www.orafol.com/products/americas/en/technical-data-sheet/rowlux-moire-pattern-a-rowlux-illusion-film---pc13-id11431-technical-data-sheet-americas-en.pdf
+  date: 2026-07
 form:
   - film
 images:
@@ -22,10 +26,26 @@ optical:
   properties:
     - backlight
     - edge-lit
+  light_passed: 88-91%
 physical:
   flexible: true
   fire_retardant: true
   sample_thickness: 0.015in
+price: 6.46
+price_source:
+  notes: one foot off a 25 in wide roll, clear Moiré
+  retrieved: '2026-12-30'
+  url: https://www.eplastics.com/films/rowlux-illusion-film
+  vendor: ePlastics
 pricing:
   price_range: $$$$
 purpose_made: true
+sources:
+  status:
+    url: https://www.orafol.com/en/americas/products/category/advanced-polymer-films-rowlux-illusion-film
+    retrieved: '2026-12-30'
+    notes: On the maker's site, with a data sheet dated 07/26
+  optical.light_passed:
+    url: https://www.orafol.com/products/americas/en/technical-data-sheet/rowlux-moire-pattern-a-rowlux-illusion-film---pc13-id11431-technical-data-sheet-americas-en.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 2: 88-91% (ASTM D-1003), typical for the polycarbonate, clear'

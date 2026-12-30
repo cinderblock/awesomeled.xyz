@@ -1,4 +1,5 @@
 name: Rosco Diffusion
+status: active
 creator: Rosco
 notes: Rosco theatrical diffusion
 form:
@@ -8,7 +9,7 @@ images:
     source: https://ca.rosco.com/en/product/cinegel
     credit: Rosco
 links:
-  product: https://emea.rosco.com/en/products/catalog/filters-diffusions
+  product: https://us.rosco.com/en/product/cinegel
 materials:
   - PET
   - PVC
@@ -24,6 +25,17 @@ optical:
 physical:
   flexible: true
   fire_retardant: true
+price: 12.5
+price_source:
+  notes: 20 x 24 in sheet of Cinegel 3026 Tough White Diffusion
+  retrieved: '2026-12-30'
+  url: https://www.filmandvideolighting.com/rocitowh2di3.html
+  vendor: BarnDoor Lighting
 pricing:
   price_range: $$$
 purpose_made: true
+sources:
+  status:
+    url: https://us.rosco.com/en/product/cinegel
+    retrieved: '2026-12-30'
+    notes: '"Cinegel offers over 30 different materials that alter the size, shape and intensity of the beam"'

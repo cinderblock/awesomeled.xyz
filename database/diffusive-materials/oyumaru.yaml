@@ -1,4 +1,5 @@
 name: Oyumaru
+status: active
 creator: Hinodewashi
 notes: Hot water moldable rubber, flexible. When set, possible to mold
   round single LEDs into shapes, usable as a mould for polymorph as well
@@ -9,7 +10,7 @@ images:
     source: https://www.hinodewashi.co.jp/product_cat/oyumaru/
     credit: Hinodewashi
 links:
-  product: https://www.amazon.com/Hinodewashi-Oyumaru-Monochromatic-OO-250C-Clear/dp/B00MG5PYPI
+  product: https://www.hinodewashi.co.jp/product_cat/oyumaru/
 materials:
   - ethylene copolymer
 optical:
@@ -24,6 +25,19 @@ optical:
 physical:
   flexible: true
   fire_retardant: false
+price:
+  amount: 3.29
+  currency: GBP
+price_source:
+  notes: four clear sticks
+  retrieved: '2026-12-30'
+  url: https://www.fredaldous.co.uk/products/oyumaru-reusable-modelling-compound-clear-4-pack
+  vendor: Fred Aldous
 pricing:
   price_range: $$
 purpose_made: false
+sources:
+  status:
+    url: https://www.hinodewashi.co.jp/product_cat/oyumaru/
+    retrieved: '2026-12-30'
+    notes: The maker's catalog lists Oyumaru Clear (CLE-O) at 200 yen before tax

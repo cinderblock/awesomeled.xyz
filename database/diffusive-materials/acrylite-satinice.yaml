@@ -7,6 +7,10 @@ vendors:
   - name: Canal Plastics Center
     page: https://www.canalplastic.com/products/0d010-df-frosted-satin-ice-acrylic-sheet
 notes: 'Frosted acrylic sheet that hides LED dots and still passes most of the light; outside the Americas it is sold as PLEXIGLAS Satinice. The light-scattering beads run through the whole sheet, so cut edges and bent parts stay frosted. Colorless grade 0D010 DF passes 91% at 1.5 mm, 86% at 3 mm, and 78% at 6 mm. For stronger diffusion, WD853, WD854, and WD855 pass 85%, 79%, and 72% at 3 mm, and white WD008 passes 60%. A 12 x 12 in piece of 3 mm 0D010 costs about $14.'
+datasheet:
+  url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-Satinice-Technical-Information.pdf
+  version: 3773G
+  date: 2024-07
 form:
   - sheet
 links:
@@ -20,9 +24,16 @@ optical:
   properties:
     - diffusive
     - backlight
+  light_passed: 65-91%
 physical:
   flexible: false
   sizes_available: '49 x 97 in; 1.5, 2, 3, 4.5, 6, 9, and 12 mm (0D010 DF and WD008 DF)'
+price: 13.87
+price_source:
+  notes: 12 x 12 in, 1/8 in (3 mm) thick, colorless 0D010 DF
+  retrieved: '2026-12-30'
+  url: https://www.canalplastic.com/products/0d010-df-frosted-satin-ice-acrylic-sheet
+  vendor: Canal Plastics Center
 purpose_made: true
 related:
   - type: related
@@ -48,3 +59,7 @@ sources:
     url: https://www.tapplastics.com/image/catalog/ACRYLITE-Satinice-Technical-Information.pdf
     retrieved: '2026-12-30'
     notes: Semi-finished polymethyl methacrylate (PMMA) products
+  optical.light_passed:
+    url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-Satinice-Technical-Information.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 4, colorless 0D010 DF: 91% at 1.5 mm, 86% at 3 mm, and 65% at 12 mm'

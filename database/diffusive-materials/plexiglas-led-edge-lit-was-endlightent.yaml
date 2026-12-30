@@ -1,8 +1,13 @@
 name: Plexiglas LED (formerly EndLighten T)
+status: active
 creator: Röhm
 vendors:
   - Polyvantis
 notes: PMMA sheets and rods with light-diffusing particles for edge lighting.
+datasheet:
+  url: https://www.plexiglas.de/files/plexiglas-content/pdf/technische-informationen/212-15-EN-PLEXIGLAS-LED-edge-lighting.pdf
+  version: 212-15
+  date: 2024-07
 form:
   - sheet
 images:
@@ -10,7 +15,7 @@ images:
     source: https://www.polyvantis-shop.com/en-de/products/plexiglas/plexiglas-led/pl0e011l.html
     credit: Polyvantis (PLEXIGLAS)
 links:
-  product: https://www.polyvantis-shop.com/ie/products/plexiglas-led/
+  product: https://www.polyvantis-shop.com/ie/products/plexiglas/plexiglas-led/
 materials:
   - PMMA
 optical:
@@ -25,6 +30,19 @@ physical:
   flexible: false
   fire_retardant: true
   sizes_available: up to 1220x2440
+price:
+  amount: 163.23
+  currency: EUR
+price_source:
+  notes: per m², 6 mm Clear 0E011 L cut to size, with 23% VAT; the starting price
+  retrieved: '2026-12-30'
+  url: https://www.polyvantis-shop.com/ie/products/plexiglas/plexiglas-led/pl0e011l.html
+  vendor: POLYVANTIS shop (Ireland)
 pricing:
   price_range: $$$$$
 purpose_made: true
+sources:
+  status:
+    url: https://www.polyvantis-shop.com/ie/products/plexiglas/plexiglas-led/pl0e011l.html
+    retrieved: '2026-12-30'
+    notes: Cut to size in the maker's own shop

@@ -2,6 +2,10 @@ name: Lumieo 2
 status: discontinued
 creator: ALP Lighting Components
 notes: Premium white acrylic sheet with high transmission (80 %) and excellent lamp hiding, 0.030 or 0.080 in thick. No longer listed by ALP (2026-11).
+dead_links:
+  - url: https://alpadvantage.com/products/lumieo-ii/
+    archive: https://web.archive.org/web/20210120184855/https://alpadvantage.com/products/lumieo-ii/
+    checked: '2026-12-30'
 form:
   - sheet
 links:
@@ -23,3 +27,8 @@ physical:
 pricing:
   price_range: $$$$
 purpose_made: true
+sources:
+  status:
+    url: https://alpadvantage.com/product-type/specialty-sheet-film/
+    retrieved: '2026-12-30'
+    notes: The product's old address leads to the maker's list of specialty sheets, which leaves it out

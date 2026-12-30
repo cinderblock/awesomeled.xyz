@@ -1,6 +1,9 @@
 name: Lexan DLCW
 creator: SABIC
 notes: "LEXAN DLCW (Diffused Light Cool White): translucent polycarbonate sheet whose surface texture combines high diffusion with high transmission (60-85 %). Rated UL94 HB. SABIC's sheet business is now Polyvantis (2024); current availability unconfirmed."
+datasheet:
+  url: https://www.polymershapes.com/wp-content/uploads/2021/06/Polymershapes_ProductFlyer_DLCW-Flyer-2021.pdf
+  date: '2021'
 dead_links:
   - url: https://sfs.sabic.eu/product/lexan-solid-sheet/sign-sheet/
     checked: '2026-07-01'
@@ -18,9 +21,20 @@ optical:
     - tinted
   properties:
     - backlight
+  light_passed: 65-85%
+  diffusion_angle: 46-140°
 physical:
   flexible: false
   fire_retardant: false
 pricing:
   price_range: $$$$$
 purpose_made: true
+sources:
+  optical.light_passed:
+    url: https://www.polymershapes.com/wp-content/uploads/2021/06/Polymershapes_ProductFlyer_DLCW-Flyer-2021.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 2: three grades, 85%, 75%, and 65%'
+  optical.diffusion_angle:
+    url: https://www.polymershapes.com/wp-content/uploads/2021/06/Polymershapes_ProductFlyer_DLCW-Flyer-2021.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 2: half-luminance angle from the axis, 23° (3862X, 1 mm) to 70° (3864X, 1 mm); doubled here'

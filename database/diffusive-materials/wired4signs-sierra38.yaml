@@ -22,6 +22,12 @@ optical:
 physical:
   flexible: false
   sizes_available: '38 mm outside diameter; 609 mm, 1 m, 1.5 m, 2 m, 2.39 m, and 3 m long'
+price: 51.17
+price_source:
+  notes: 1 m white tube with its LED mounting plate; black is $57.99
+  retrieved: '2026-12-30'
+  url: https://www.wired4signsusa.com/products/1-50-round-acrylic-led-tube-model-sierra38
+  vendor: Wired4Signs USA
 purpose_made: true
 sources:
   status:

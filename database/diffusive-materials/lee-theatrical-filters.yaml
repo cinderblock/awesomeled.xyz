@@ -1,4 +1,5 @@
 name: Lee Theatrical Filters
+status: active
 creator: LEE Filters
 notes: Lee Filters, professional theatre and photo gel, diffusion range and Zircon LED specific diffusion; Zircon 810 is a solid choice
 form:
@@ -8,7 +9,7 @@ images:
     source: https://www.leefilters.com/lighting/zircon.html
     credit: LEE Filters
 links:
-  product: https://www.leefilters.com/lighting/zircon.html#zircon-divider-diffusion
+  product: https://leefilters.com/lighting/zircon-led-lighting-filters/
 materials:
   - PET
   - PC
@@ -23,6 +24,17 @@ optical:
 physical:
   flexible: true
   fire_retardant: true
+price: 17
+price_source:
+  notes: 24 x 24 in sheet of 810 Zircon Diffusion 1; a 4 x 10 ft roll is $116
+  retrieved: '2026-12-30'
+  url: https://usa.leefiltersdirect.com/products/810-zircon-diffusion-1
+  vendor: LEE Filters Direct USA
 pricing:
   price_range: $$$
 purpose_made: true
+sources:
+  status:
+    url: https://leefilters.com/lighting/diffusion-index-ldi/
+    retrieved: '2026-12-30'
+    notes: '"Our Zircon diffusion filters offer three different strengths of diffusion specifically designed for LEDs"'

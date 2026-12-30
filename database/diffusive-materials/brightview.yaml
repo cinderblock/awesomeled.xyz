@@ -1,11 +1,15 @@
 name: BrightView
+status: active
 creator: BrightView Technologies
 notes: High End ,High-efficiency microlenses in optically clear materials
+datasheet:
+  url: https://www.brightviewtechnologies.com/pdf/BrightView_Technologies-Comprehensive-Product-Notes-PNL-US-001-RevAD.pdf
+  version: Rev AD
 form:
   - film
   - sheet
 links:
-  product: https://www.brightviewtechnologies.com/products/led-diffusers/led-diffuser-products/page.aspx?id=1102
+  product: https://www.brightviewtechnologies.com/lighting-products
 materials:
   - PET
   - PC
@@ -18,9 +22,19 @@ optical:
     - clear
   properties:
     - transmissive
+  diffusion_angle: 5-110°
 physical:
   flexible: true
   fire_retardant: true
 pricing:
   price_range: $$$$$
 purpose_made: true
+sources:
+  status:
+    url: https://www.brightviewtechnologies.com/lighting-products
+    retrieved: '2026-12-30'
+    notes: The maker's lighting products page lists the C-Series and offers samples
+  optical.diffusion_angle:
+    url: https://www.brightviewtechnologies.com/pdf/BrightView_Technologies-Comprehensive-Product-Notes-PNL-US-001-RevAD.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 2: C-Series diffuser strength, 5 to 110 degrees'

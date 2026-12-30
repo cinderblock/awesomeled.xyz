@@ -1,4 +1,5 @@
 name: Instamorph/ Polymorph
+status: active
 creator: Happy Wire Dog
 notes: Hot water moldable plastic, very rigid when set and possible to mold round single LEDs into shapes
 form:
@@ -22,6 +23,17 @@ optical:
 physical:
   flexible: false
   fire_retardant: false
+price: 11.99
+price_source:
+  notes: 3 oz bag, linked from the maker's shop page
+  retrieved: '2026-12-30'
+  url: https://www.amazon.com/dp/B0BB198PRN
+  vendor: Amazon
 pricing:
   price_range: $$
 purpose_made: false
+sources:
+  status:
+    url: https://www.instamorph.com/shop/
+    retrieved: '2026-12-30'
+    notes: '"InstaMorph is sold on Amazon.com in 3 oz and 6 oz bags of white plastic"; 5 lb and more from the maker'

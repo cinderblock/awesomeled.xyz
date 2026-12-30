@@ -1,4 +1,5 @@
 name: Perspex Diffuse
+status: active
 creator: Perspex International
 form:
   - sheet
@@ -17,6 +18,7 @@ optical:
     - clear
   properties:
     - backlight
+  light_passed: 60-80%
 physical:
   flexible: false
   fire_retardant: true
@@ -36,3 +38,11 @@ sources:
     url: https://www.perspex.co.uk/materials/perspex-cast-acrylic/diffuse/
     retrieved: '2026-11-18'
     notes: 3050 x 2030
+  status:
+    url: https://www.perspex.co.uk/materials/perspex-cast-acrylic/diffuse/
+    retrieved: '2026-12-30'
+    notes: On the maker's site in three grades, with samples to order
+  optical.light_passed:
+    url: https://www.perspex.co.uk/materials/perspex-cast-acrylic/diffuse/
+    retrieved: '2026-12-30'
+    notes: '"available in 3 grades with 60%, 70% and 80% light transmissions"'

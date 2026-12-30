@@ -1,11 +1,16 @@
 name: Light Shaping Diffusers
+status: active
 creator: Luminit
 notes: Very efficient holographic repro gratings, only work with small point sources
+datasheet:
+  url: https://luminitco.com/wp-content/uploads/2015/11/Luminit_Technical_datasheet.pdf
+  version: Rev. 03-20-23
+  date: 2023-03-20
 form:
   - film
   - sheet
 links:
-  product: https://www.luminitco.com/
+  product: https://luminitco.com/light-shaping-diffusers/
 materials:
   - PET
   - PC
@@ -18,9 +23,24 @@ optical:
     - clear
   properties:
     - transmissive
+  light_passed: 85-92%
+  diffusion_angle: 0.5-100°
 physical:
   flexible: true
   fire_retardant: true
 pricing:
   price_range: $$$$$
 purpose_made: true
+sources:
+  status:
+    url: https://luminitco.com/contact-us/request-a-sample-kit/
+    retrieved: '2026-12-30'
+    notes: The maker offers a sample kit of its Light Shaping Diffusers
+  optical.light_passed:
+    url: https://luminitco.com/wp-content/uploads/2015/11/Luminit_Technical_datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 1: "between 85% and 92% transmission efficiency"'
+  optical.diffusion_angle:
+    url: https://luminitco.com/wp-content/uploads/2015/11/Luminit_Technical_datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 2: circular diffusers, 0.5° to 100° FWHM; elliptical ones spread more one way than the other'

@@ -1,4 +1,5 @@
 name: Harmonia PC (1050-24)-(3050-24)
+status: active
 creator: MAIP
 notes: 'HARMON(i)A diffusing compounds: reflective micro-spheres instead of TiO2, on PMMA and PC bases (grade 3050 is PMMA).'
 dead_links:
@@ -8,7 +9,7 @@ dead_links:
 form:
   - resin
 links:
-  product: https://www.plastix-world.com/better-with-a-diffusing-polymers/
+  product: https://www.maipsrl.com/harmonia
 materials:
   - PMMA
   - PC
@@ -27,3 +28,8 @@ physical:
 pricing:
   price_range: $$$$$
 purpose_made: true
+sources:
+  status:
+    url: https://www.maipsrl.com/harmonia
+    retrieved: '2026-12-30'
+    notes: The maker's page offers HARMONIA on several base polymers, in many colors and translucencies; it doesn't name the grades

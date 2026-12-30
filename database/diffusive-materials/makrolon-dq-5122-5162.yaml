@@ -1,4 +1,5 @@
 name: Makrolon DQ (5122)-(5162)
+status: active
 creator: Covestro
 notes: 'Makrolon DQ ("Diffusion Quality"): light-diffusing polycarbonate injection-moulding resins, DQ5122 (low), DQ5142 (medium) and DQ5162 (high diffusion).'
 form:
@@ -8,7 +9,7 @@ images:
     source: https://solutions.covestro.com/en/highlights/articles/cases/2019/trevos
     credit: Covestro
 links:
-  product: https://solutions.covestro.com/en/highlights/articles/cases/2019/trevos
+  product: https://www.covestro.com/en/products/makrolon-dq5122-86298856
 materials:
   - PC
 optical:
@@ -19,6 +20,8 @@ optical:
     - tinted
   properties:
     - diffusive
+  light_passed: 45-87%
+  diffusion_angle: 20-116°
 physical:
   flexible: false
   fire_retardant: true
@@ -26,3 +29,16 @@ physical:
 pricing:
   price_range: $$$$$
 purpose_made: true
+sources:
+  status:
+    url: https://www.covestro.com/en/products/makrolon-dq5122-86298856
+    retrieved: '2026-12-30'
+    notes: DQ5122, DQ5142, and DQ5162 each have a page in the maker's current catalog
+  optical.light_passed:
+    url: https://www.covestro.com/en/products/makrolon-dq5122-86298856
+    retrieved: '2026-12-30'
+    notes: 'Product pages, ISO 13468-2: DQ5122 passes 87% at 1 mm and 76% at 4 mm; DQ5162 passes 69% and 45%'
+  optical.diffusion_angle:
+    url: https://www.covestro.com/en/products/makrolon-dq5122-86298856
+    retrieved: '2026-12-30'
+    notes: 'Product pages, half-power angle from the axis: DQ5122 10° at 1 mm to 30° at 4 mm; DQ5162 44° to 58°; doubled here'

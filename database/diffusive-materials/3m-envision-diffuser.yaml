@@ -1,6 +1,9 @@
 name: 3M Envision Diffuser
 creator: 3M
 notes: 'Self-adhesive white backlight film for glass and plastics: 3M Envision Diffuser Film 3735-50 / 3735-60 (50 or 60 % transmission), cast PVC.'
+datasheet:
+  url: https://www.wensco.com/customer/docs/skudocs/3m-3735-diffuser.pdf
+  date: 2013-03
 form:
   - film
 links:
@@ -15,6 +18,7 @@ optical:
     - tinted
   properties:
     - diffusive
+  light_passed: 50-60%
 physical:
   flexible: true
   fire_retardant: true
@@ -23,3 +27,8 @@ physical:
 pricing:
   price_range: $$$$
 purpose_made: true
+sources:
+  optical.light_passed:
+    url: https://www.wensco.com/customer/docs/skudocs/3m-3735-diffuser.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 1: "Films 3735-50 and 3735-60 ... provide 50% resp. 60% light transmission"'

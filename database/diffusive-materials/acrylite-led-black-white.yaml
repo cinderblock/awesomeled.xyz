@@ -1,8 +1,13 @@
 name: ACRYLITE LED Black/White
+status: active
 creator:
   name: POLYVANTIS
   url: https://www.acrylite.co/
 notes: 'Glossy acrylic sheet that looks black until the LEDs behind it are on, then glows in their color. The maker calls it "LED color changing back lit" (color 9K004); shops call it black LED or day/night acrylic. It passes 25% of the light and needs no second diffuser at a normal distance, so it suits clocks, signs, and panels that should vanish when off. Plan for the light it blocks. In Europe the maker sells PLEXIGLAS LED Black & White, which passes 13% (7H25 GT) or 18% (9H04 SC), from about €70 per m² at 3 mm.'
+datasheet:
+  url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-LED-color-changing-back-lit-physical-properties.pdf
+  version: 4097A
+  date: 2025-01
 form:
   - sheet
 links:
@@ -15,6 +20,7 @@ optical:
   properties:
     - diffusive
     - backlight
+  light_passed: 25%
 physical:
   flexible: false
   sizes_available: '48 x 96 in; 3 and 4.5 mm'
@@ -39,3 +45,11 @@ sources:
     url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-LED-color-changing-back-lit-Sell-Sheet.pdf
     retrieved: '2026-12-30'
     notes: Semi-finished polymethyl methacrylate (PMMA) products
+  status:
+    url: https://www.acrylite.co/products/brands/acrylite-led/color-changing-back-lit
+    retrieved: '2026-12-30'
+    notes: On the maker's site
+  optical.light_passed:
+    url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-LED-color-changing-back-lit-physical-properties.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 2: "has a light transmittance of 25%"'

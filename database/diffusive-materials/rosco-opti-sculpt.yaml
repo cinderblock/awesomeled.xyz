@@ -1,7 +1,10 @@
 name: Rosco Opti Sculpt
+status: active
 creator: Rosco
 notes: embossed DOE, 10°, 20°, 30°, 10°x20°, 10°x30°, 10°x40°, 10°x60°, 15°x35°,
   15°x45°, 20°x40° and the unique 40°/60° Reversible
+datasheet:
+  url: https://us.rosco.com/sites/default/files/content/resource/2026-06/Rosco_OPTI-SCULPT_DataSheet_web_v19_3.pdf
 form:
   - film
 images:
@@ -18,11 +21,32 @@ optical:
   diffusivity: 4
   properties:
     - transmissive
+  light_passed: '>85%'
+  diffusion_angle: 10-60°
 physical:
   flexible: true
   sizes_available: 24x20in, 24x40in
   fire_retardant: true
   sample_thickness: 0.01in
+price: 83.65
+price_source:
+  notes: 20 x 24 in sheet, 20°
+  retrieved: '2026-12-30'
+  url: https://www.techni-lux.com/Products/LedLightDiffusers/Rosco/108100202420/UG-LDR202020
+  vendor: Techni-Lux
 pricing:
   price_range: $$$$
 purpose_made: true
+sources:
+  status:
+    url: https://us.rosco.com/en/product/opti-sculpt
+    retrieved: '2026-12-30'
+    notes: '"Available in standard 24"x20" and larger 24"x40" seamless sheets"'
+  optical.light_passed:
+    url: https://us.rosco.com/sites/default/files/content/resource/2026-06/Rosco_OPTI-SCULPT_DataSheet_web_v19_3.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 3: "Transmission: >85%"'
+  optical.diffusion_angle:
+    url: https://us.rosco.com/sites/default/files/content/resource/2026-06/Rosco_OPTI-SCULPT_DataSheet_web_v19_3.pdf
+    retrieved: '2026-12-30'
+    notes: 'Page 1: eleven designs, from 10° round to 40°/60° reversible'
