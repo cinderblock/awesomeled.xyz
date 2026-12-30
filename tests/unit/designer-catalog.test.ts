@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  buildBoardOption,
   buildCatalog,
   buildConnectorOption,
   buildControllerOption,
@@ -243,6 +244,16 @@ describe('controller options', () => {
     expect(small.maxTotal).toBeNull();
     expect(must(index.controllers, 'total8').maxTotal).toBe(2400);
     expect(must(index.controllers, 'total8').maxPerOutput).toBeNull();
+  });
+
+  test("a board's pixel limit is what its memory holds, at three bytes a pixel", () => {
+    const limit = (ram: unknown) =>
+      buildBoardOption(entry('b', { compute: { ram }, io: { max_outputs: 1 } }))?.maxTotal;
+    expect(limit('2kB')).toBe(682);
+    expect(limit('512B')).toBe(170);
+    expect(limit(undefined)).toBeNull();
+    // Versions with different memory: no single limit
+    expect(limit(['1GB', '2GB'])).toBeNull();
   });
 
   test('listed pixel protocols resolve through names, aliases and variants', () => {

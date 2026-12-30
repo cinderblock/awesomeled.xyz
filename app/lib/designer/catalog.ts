@@ -562,7 +562,7 @@ export interface ControllerOption {
   /** Pixel data outputs per unit; 0 when the entry records only auxiliary outputs (DMX ports) */
   outputs: number | null;
   maxPerOutput: number | null;
-  /** Device-wide pixel limit (quoted for 8-bit RGB), when the maker states one */
+  /** Device-wide pixel limit (quoted for 8-bit RGB): the maker's, or what a board's memory holds */
   maxTotal: number | null;
   clockedSupport: 'clocked' | 'async' | 'both' | 'unknown';
   /** outputs.protocols exactly as the vendor lists them */
@@ -874,6 +874,16 @@ function boardTokens(entry: BaseEntry): string[] {
 }
 
 /**
+ * The most 8-bit RGB pixels a board's memory can hold, at three bytes each. An
+ * upper bound: the firmware needs some of the memory for itself.
+ */
+function pixelsInMemory(ram: unknown): number | null {
+  const bytes = parseQuantity(ram, 'memory')?.value;
+  // Memory comes in 1024s, whatever the data calls them
+  return bytes == null ? null : Math.floor((bytes >= 1000 ? bytes * 1.024 : bytes) / 3);
+}
+
+/**
  * A bare microboard as a controller candidate: usable pixel outputs come from
  * io.max_outputs (firmware-documented); most other specs are honestly unknown
  * and surface as "verify" notes. Returns null when the board records no
@@ -897,7 +907,7 @@ export function buildBoardOption(entry: BaseEntry): ControllerOption | null {
     status: str(entry.status),
     outputs,
     maxPerOutput: null,
-    maxTotal: null,
+    maxTotal: pixelsInMemory(dict(entry.compute).ram),
     clockedSupport: 'unknown',
     listedProtocols: [],
     drives: [],

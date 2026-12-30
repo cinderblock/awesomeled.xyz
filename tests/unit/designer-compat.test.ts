@@ -158,6 +158,18 @@ describe('pixels per output', () => {
 });
 
 describe('device-wide pixel limit', () => {
+  test('a board says its memory is the limit, and offers its other pins', () => {
+    const board = { ...controller('mb-esp'), outputs: 1, maxTotal: 682 };
+    const long = fit(board, pixel('rgb5'), { strings: 1, perString: 700 });
+    expect(find(long.issues, 'per-output')?.message).toContain('has memory for at most 682');
+    const four = fit(board, pixel('rgb5'), { strings: 4, perString: 50 });
+    expect(find(four.issues, 'multiple-units')?.fix).toContain('other pins');
+    // Pins don't help when memory is what runs out
+    const full = fit(board, pixel('rgb5'), { strings: 2, perString: 680 });
+    expect(find(full.issues, 'multiple-units')).toBeDefined();
+    expect(find(full.issues, 'multiple-units')?.fix).toBeUndefined();
+  });
+
   test('is scaled for pixels with more than three channels', () => {
     expect(totalLimit(controller('total8'), pixel('rgb5'))).toBe(2400);
     expect(totalLimit(controller('total8'), pixel('rgbw5'))).toBe(1800);
