@@ -1,0 +1,136 @@
+name: A1-SLWF-11
+status: active
+release_year: 2026
+creator:
+  name: SMLIGHT
+  url: https://smlight.tech
+  page: https://smlight.tech/products/slwf-11
+notes: Small, low-cost WLED controller for one strip. It uses the older ESP8266 chip, so it has no microphone and WLED's sound effects are not built-in. It has a receiver for an infrared remote. For sound effects, the same maker sells the A1-SLWF-03, with an ESP32 and a microphone.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C # 5 V power and firmware flashing
+    IR: true # 38 kHz; the remote is optional
+    buttons: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 1 # data on GPIO2, clock on GPIO12
+  connector: Screw terminal
+  driver:
+    buffered: true # 3.3 V to 5 V level shifting on data and clock
+  clocked: selectable
+  protocols:
+    - WS2811
+    - WS2812B
+    - WS2815
+    - SK6812
+    - APA102
+    - SK9822
+    - WS2801
+power:
+  connector: Screw terminal, 5.5 x 2.1 mm DC barrel jack, or USB-C (5 V)
+  voltage:
+    min: 5
+    max: 24
+aliases:
+  - SLWF-11
+  - A-SLWF-11
+case:
+  color: White
+core:
+  IC: ESP8266
+  family: ESP8266
+features:
+  - Expansion header with spare pins, an analog input, and 3.3 V
+images:
+  - file: a1-slwf-11.webp
+    source: https://smlight.tech/products/slwf-11
+    credit: SMLIGHT
+price: 9.99
+price_source:
+  notes: Controller without the infrared remote. The store's regular price is $12.99
+  retrieved: '2026-12-30'
+  vendor: smartlight.me
+  url: https://smartlight.me/led-strips/adressable-led-strips/slwf-11
+related:
+  - type: related
+    ref: controllers/a1-slwf-03
+    notes: The same maker's controller with an ESP32 and a built-in microphone
+    source:
+      url: https://smlight.tech/products/slwf-11
+      retrieved: '2026-12-30'
+software:
+  firmware:
+    - WLED
+    - ESPHome
+sources:
+  status:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+    notes: "'Shipping now' from smartlight.me, the maker's own store, and AliExpress"
+  release_year:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+    notes: "'New product', with a preliminary data sheet dated 2026-12"
+  aliases:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+    notes: 'The page uses SLWF-11 and A-SLWF-11. The label on the case says A1-SLWF-11'
+  inputs.physical:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+    notes: "'Wi-Fi 2.4 GHz', '38 kHz IR receiver', 'On-board push button', 'Built-in USB-to-UART flasher'"
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: 'WLED receives E1.31 (sACN) and Art-Net'
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: 'WLED also takes TPM2.net over UDP'
+  outputs.count:
+    - url: https://smlight.tech/products/slwf-11
+      retrieved: '2026-12-30'
+      notes: "'Data · GPIO2', 'Clock · GPIO12', and a screw terminal with VCC, clock, data, and ground"
+    - url: https://smlight.tech/articles/introducing-slwf-11
+      retrieved: '2026-12-30'
+      notes: "The announcement says 'four data lines', which the data sheet does not support"
+  outputs.driver.buffered:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+    notes: "'Data · GPIO2 · level-shifted 5 V', 'Clock · GPIO12 · level-shifted 5 V'"
+  outputs.clocked:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+    notes: "'3-wire strips (Data only)', '4-wire strips (Data + Clock)'"
+  outputs.protocols:
+    url: https://smartlight.me/led-strips/adressable-led-strips/slwf-11
+    retrieved: '2026-12-30'
+    notes: "'3-wire (WS2812B, WS2811, SK6812) · 4-wire (APA102, SK9822, WS2801) · WS2815'"
+  power.connector:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+    notes: "'One source at a time'"
+  power.voltage:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+    notes: "'Drives 5–24 V strips'. The preliminary data sheet still marks the highest input voltage as 'TBC'"
+  core.IC:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+  software.firmware:
+    url: https://smlight.tech/products/slwf-11
+    retrieved: '2026-12-30'
+    notes: "'Pre-flashed WLED', 'ESPHome compatible'"
+technical_notes:
+  - The data sheet is preliminary. It does not give a current limit yet
+  - Use only one power input at a time, never USB-C together with the DC jack or the screw terminal
+wled_compatible: true
