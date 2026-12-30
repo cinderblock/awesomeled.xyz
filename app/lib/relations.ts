@@ -280,6 +280,9 @@ const MAKER_ALIASES: Record<string, string> = {
   bekonixexrocketlife: 'bekonix',
   arjanvanvughtopensource: 'arjanvanvught',
   quindorintermittenttechnology: 'quindor',
+  raspberrypifoundation: 'raspberrypi',
+  raspberrypiltd: 'raspberrypi',
+  smartlightme: 'smlight',
   teamp: 'te',
   tedeutsch: 'te',
   elationlighting: 'elation',
@@ -290,6 +293,8 @@ const MAKER_ALIASES: Record<string, string> = {
 const MAKER_LABELS: Record<string, string> = {
   te: 'TE Connectivity',
   aircoookie: 'Aircoookie',
+  raspberrypi: 'Raspberry Pi',
+  smlight: 'SMLIGHT',
 };
 
 /** Legal-form and filler words dropped before comparing maker names */
