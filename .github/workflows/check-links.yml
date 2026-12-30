@@ -1,10 +1,11 @@
 name: Monthly link check
 
-# Sweeps every URL in the database for link rot, lists prices that are older
-# than a year or undated, and keeps one rolling issue up to date with the
-# findings (DEAD urls come with ready-to-paste dead_links stubs; CHECK urls
+# Reads recorded prices again at their shops, sweeps every URL in the database
+# for link rot, lists prices that are older than a year or undated, and keeps
+# one rolling issue up to date with the findings (DEAD urls come with ready-to-paste dead_links stubs; CHECK urls
 # are erroring and need a human look; BLOCKED urls are on sites that refuse
-# scripts, folded away because they can't be verified from here).
+# scripts, folded away because they can't be verified from here). Prices the
+# shops still show, and LCSC's new ones, go in a pull request.
 
 on:
   schedule:
@@ -13,7 +14,8 @@ on:
 
 permissions:
   issues: write
-  contents: read
+  contents: write # the prices' branch
+  pull-requests: write
 
 concurrency:
   group: check-links
@@ -29,6 +31,13 @@ jobs:
       - uses: oven-sh/setup-bun@v2
 
       - run: bun install --frozen-lockfile
+
+      # Before the link check, whose list of old prices then leaves out the ones
+      # confirmed here
+      - name: Read prices again
+        run: |
+          bun run check-prices --write | tee check-prices.log
+        continue-on-error: true
 
       - name: Run link checker
         run: |
@@ -50,6 +59,11 @@ jobs:
             const report = blocked ? full.replace(blocked[0], () => '') : full;
             const summary = (log.match(/^ok \d+ \| dead \d+ \| check \d+( \| blocked \d+)?( \| back \d+)?$/m) ?? ['(no summary — checker crashed?)'])[0];
             const prices = (log.match(/^prices: \d+ dated \| \d+ stale \| \d+ undated$/m) ?? [''])[0];
+            // check-prices has the same layout; its last section is the unread ones.
+            const shopLog = fs.existsSync('check-prices.log') ? fs.readFileSync('check-prices.log', 'utf8') : '';
+            const shops = (shopLog.match(/^shops: .+$/m) ?? ['shops: (no summary — price check crashed?)'])[0];
+            const shopStart = shopLog.search(/^={10,}$/m);
+            const shopReport = shopStart >= 0 ? shopLog.slice(shopStart).trim() : shopLog.trim();
             const date = new Date().toISOString().slice(0, 10);
             const title = 'Link-rot report (rolling)';
 
@@ -80,10 +94,18 @@ jobs:
               `**${summary}**`,
               ...(prices ? ['', `**${prices}**`] : []),
               '',
-              'DEAD urls need a `dead_links` entry (stubs below); CHECK urls are erroring and need a human look. BLOCKED urls are on sites that refuse scripts, so they are unverified. Stale prices need re-checking at their source (bump `price_source.retrieved`). See the workflow run for the full log.',
+              `**${shops}**`,
+              '',
+              'DEAD urls need a `dead_links` entry (stubs below); CHECK urls are erroring and need a human look. BLOCKED urls are on sites that refuse scripts, so they are unverified. Stale prices need re-checking at their source (bump `price_source.retrieved`). Under Prices, CHANGED ones no longer match the page at the shop: correct the price, or say in `price_source.notes` why the page differs. The pull request from `ci/check-prices` holds the confirmed ones. See the workflow run for the full log.',
               '',
               '```',
-              clip(report, 45000),
+              clip(report, 35000),
+              '```',
+              '',
+              '### Prices',
+              '',
+              '```',
+              clip(shopReport, 12000),
               '```',
               ...(blocked
                 ? [
@@ -91,7 +113,7 @@ jobs:
                     `<details><summary>Blocked: ${blocked[1]} unverified links on sites that refuse scripts</summary>`,
                     '',
                     '```',
-                    clip(blocked[2].trim(), 15000),
+                    clip(blocked[2].trim(), 13000),
                     '```',
                     '',
                     '</details>',
@@ -117,7 +139,7 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: issues[0].number,
-                body: `Refreshed ${date}: **${summary}**${prices ? ` — ${prices}` : ''}${quiet ? `\n\n${quiet}` : ''}`,
+                body: `Refreshed ${date}: **${summary}**${prices ? ` — ${prices}` : ''} — ${shops}${quiet ? `\n\n${quiet}` : ''}`,
               });
             } else {
               await github.rest.issues.create({
@@ -128,3 +150,38 @@ jobs:
                 labels: ['link-rot'],
               });
             }
+
+      - name: Format and validate the rewritten YAML
+        run: |
+          bunx prettier --write --log-level warn "database/**/*.yaml"
+          bun run validate
+
+      - name: Open a pull request with the confirmed prices
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: ci/check-prices
+          title: 'data: prices read again at their shops'
+          # The trailer keeps these rows' "Reviewed" dates (app/lib/data.ts):
+          # the price has its own date. Keep it in the merge commit's message
+          # if the pull request is squashed.
+          commit-message: |
+            data: prices read again at their shops
+
+            Automated by .github/workflows/check-links.yml
+
+            Not-A-Review: prices confirmed by script (CI)
+          body: |
+            `bun run check-prices --write` read these prices again. Either the
+            shop still shows the recorded price, and only
+            `price_source.retrieved` moved, or LCSC's quantity prices changed
+            and the new ones are written.
+
+            Prices that changed anywhere else are listed in the rolling
+            link-rot issue for a person to look at.
+
+            Merge with **Rebase and merge** (or keep the `Not-A-Review:`
+            trailer in the squash message) so these rows keep their
+            "Reviewed" dates. Pull requests opened with the default token
+            don't trigger CI; the workflow already ran prettier + validate.
+          add-paths: database/**
+          delete-branch: true

@@ -214,6 +214,11 @@ price_source:
   url: https://www.adafruit.com/product/1234
 ```
 
+Record the regular price, not a sale. Once a month a script looks each price up
+at its `url` (`bun run check-prices`), so link the page that shows it. If that
+page gives another figure for the same price, say so in `price_source.notes`:
+"Without VAT; the page shows €25.00".
+
 A product sold in more than one version (a bare board or a ready-to-run unit,
 with or without Ethernet) lists each version and its price:
 

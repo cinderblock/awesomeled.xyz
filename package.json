@@ -30,6 +30,7 @@
     "coverage:assets": "bun run scripts/asset-coverage.ts",
     "coverage:facts": "bun run scripts/fact-coverage.ts",
     "check-links": "bun run scripts/check-links.ts",
+    "check-prices": "bun run scripts/check-prices.ts",
     "sheet-parity": "bun run scripts/sheet-parity/main.ts"
   },
   "dependencies": {

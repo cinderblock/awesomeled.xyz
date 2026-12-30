@@ -1,4 +1,7 @@
 # LED/Color terms
+itemprop
+microdata
+pricecheck
 RGB
 RGBW
 GRBW

@@ -97,7 +97,10 @@
           "format": "uri",
           "description": "Page the price was read from"
         },
-        "notes": { "type": "string" }
+        "notes": {
+          "type": "string",
+          "description": "What the price is for or leaves out. When the page prints another figure for it (with tax, say), write `page shows €25.00`: the monthly price check looks for that one instead."
+        }
       }
     },
     "price_options": {
