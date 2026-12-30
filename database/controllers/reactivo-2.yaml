@@ -18,7 +18,8 @@ inputs:
 outputs:
   count: 1
   connector:
-    ref: mtsb-combicon
+    ref: mc-1-5-3-5mm
+    pins: 4
   pixels:
     max_per_output: 1024
   clocked: selectable # supports clocked and single-wire pixels
@@ -133,6 +134,10 @@ software:
     - LSS Remote
     - REACTIVO software
 sources:
+  outputs.connector:
+    url: https://www.ledstripstudio.com/shop/wp-content/uploads/2026/09/reactivo-2_datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "'pluggable terminal block with 3.5mm contact spacing e.g. 15EDGRC-3.5-04P'"
   status:
     url: https://www.ledstripstudio.com/shop/product/reactivo-2-art-net-standalone-pixel-controller/
     retrieved: '2026-11-18'

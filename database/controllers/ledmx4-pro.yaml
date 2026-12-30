@@ -18,7 +18,8 @@ inputs:
 outputs:
   count: 4
   connector:
-    ref: mtsb-combicon
+    ref: mc-1-5-3-5mm
+    pins: 4
   clocked: selectable # supports both clocked and clockless pixels
   pixels:
     max_per_output: 680 # 2720 total across 4 outputs
@@ -97,6 +98,10 @@ software:
   works_with:
     - Madrix
 sources:
+  outputs.connector:
+    url: https://dmxking.com/downloads/LeDMX4%20PRO%20User%20Manual%20(EN).pdf
+    retrieved: '2026-12-23'
+    notes: "'4x 4way 3.5mm pitch pluggable terminal blocks for pixel strip outputs.'"
   status:
     url: https://dmxking.tv/discontinued/ledmx4-pro
     retrieved: '2026-11-18'

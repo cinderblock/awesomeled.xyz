@@ -22,7 +22,8 @@ inputs:
 outputs:
   count: 4
   connector:
-    ref: mtsb-combicon
+    ref: mc-1-5-3-5mm
+    pins: 4
   driver:
     buffered: true
   pixels:
@@ -112,6 +113,10 @@ related:
       url: https://dmxking.tv/downloads/LeDMX4%20MAX%20User%20Manual%20(EN).pdf
       retrieved: '2026-11-18'
 sources:
+  outputs.connector:
+    url: https://dmxking.com/downloads/LeDMX4%20MAX%20User%20Manual%20(EN).pdf
+    retrieved: '2026-12-23'
+    notes: "'4x 4way 3.5mm pitch pluggable terminal blocks for pixel strip outputs.'"
   inputs.physical:
     url: https://dmxking.tv/downloads/LeDMX4%20MAX%20User%20Manual%20(EN).pdf
     retrieved: '2026-11-18'
