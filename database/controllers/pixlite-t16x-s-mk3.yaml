@@ -1,0 +1,213 @@
+name: PixLite T16X-S Mk3
+status: active
+release_year: 2024
+creator:
+  name: Advatek
+  url: https://www.advateklighting.com
+  page: https://www.advateklighting.com/products/t16x-s
+notes: Long-range transmitter for permanent installations. It sends pixel data up to 300 m over network cable to as many as 16 PixLite R1F-S or R2F-S receivers, which are sold separately and power the pixels. It splits each output of the PixLite T8-S Mk3 in two, so one unit reaches twice as many places with the same total number of pixels.
+inputs:
+  physical:
+    Ethernet: 2 # dual gigabit
+    DMX512: RS-485 aux (in or out)
+    buttons: 2 # Test and Reset
+  protocols:
+    - Art-Net
+    - sACN
+    - DMX512
+  standalone: true # Advatek SHOWTime plays recordings from microSD
+outputs:
+  count: 32 # in expanded mode, data-only pixels; 16 otherwise
+  connector:
+    notes: 16 ports, to PixLite R1F-S or R2F-S receivers
+    ref: rj45
+  clocked: selectable # clocked pixels only with expanded mode off
+  pixels:
+    max_per_output: 1020 # with 16 outputs; 510 with 32
+    max_total: 16320
+  auxiliary:
+    DMX512: 1 # the RS-485 aux port, as an input or an output
+  protocols:
+    - APA102
+    - APA102C
+    - APA104
+    - APA105
+    - APA109
+    - Adafruit Pixie
+    - Brightek VF1212VGBCHN1
+    - CS8812
+    - DM412
+    - DMX512
+    - DMX512-D
+    - ENTTEC SPXL
+    - FW1906
+    - GS8206
+    - GS8208
+    - GS8303
+    - GS8304
+    - HC1816
+    - HD107S
+    - HD108
+    - ICND2110
+    - INK1003
+    - LB1908
+    - LPD6803
+    - LPD8803
+    - LPD8806
+    - MBI6020
+    - MBI6023
+    - MBI6024
+    - MY9221
+    - MY9231
+    - MY9291
+    - NS108E
+    - P9412
+    - P943
+    - P9813
+    - P9883
+    - QED3001
+    - SK6805
+    - SK6808
+    - SK6812
+    - SK6813
+    - SK6818
+    - SK6822
+    - SK6851
+    - SK9822
+    - SM15055
+    - SM16703
+    - SM16704
+    - SM16705
+    - SM16712
+    - SM16714
+    - SM16716
+    - SM16803
+    - SM16804
+    - SM16824
+    - SM8606
+    - TLS3001
+    - TM1803
+    - TM1804
+    - TM1809
+    - TM1814
+    - TM1824
+    - TM1829
+    - TM1903
+    - TM1914
+    - TM1934
+    - TX1818
+    - UCS1903
+    - UCS1904
+    - UCS2603
+    - UCS2903
+    - UCS2904
+    - UCS2912
+    - UCS5603
+    - UCS7604
+    - UCS7804
+    - UCS8603
+    - UCS8903
+    - UCS8904
+    - UCS9812
+    - WS2801
+    - WS2805
+    - WS2808
+    - WS2811
+    - WS2811 V1.4
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2815
+    - WS2815B
+    - WS2816A
+    - WS2816B
+    - WS2816C
+    - WS2818
+    - WS2818A
+    - WS2818B
+    - WS2851
+power:
+  connector: Mains socket (100-240 V AC), for the transmitter's own electronics only
+case:
+  material: Aluminum
+  dimensions: 169x282x42mm
+  mounting: Flat surface, or 19-inch data rack with an optional kit
+data:
+  storage:
+    - type: microSD
+datasheet:
+  url: https://cdn.sanity.io/files/3y31615s/production/d3e96037e227acd93785b0b47399ebbca152cd5c.pdf
+  language: en
+  date: '2026-02-26'
+features:
+  - Electrical fault protection on all ports (+/- 48 V DC)
+  - Ethernet loop for a redundant network connection
+images:
+  - file: pixlite-t16x-s-mk3.webp
+    source: https://www.advateklighting.com/products/t16x-s
+    credit: Advatek
+other_links:
+  - https://cdn.sanity.io/files/3y31615s/production/aaa894b06adc431db9a4e2247cb87fee8a672d79.pdf
+price: 1249
+price_source:
+  notes: List price without a power cable or conformal coating. The store's US price for the page; its Australian price was AUD 1839. Receivers are sold separately
+  part: PIXT16XS3
+  retrieved: '2026-12-30'
+  url: https://www.advateklighting.com/products/t16x-s
+  vendor: Advatek
+related:
+  - type: variant
+    ref: controllers/pixlite-t8-s-mk3
+    notes: The same capacity on 8 connectors
+    source:
+      url: https://www.advateklighting.com/products/t16x-s
+      retrieved: '2026-12-30'
+      notes: "'16 physical output connectors, each supporting half the signal capacity of the T8'"
+sources:
+  status:
+    url: https://www.advateklighting.com/products/t16x-s
+    retrieved: '2026-12-30'
+    notes: "In the maker's current range and in stock"
+  release_year:
+    url: https://www.advateklighting.com/products/t16x-s
+    retrieved: '2026-12-30'
+    notes: 'The store record behind the page was created on 2024-11-22'
+  inputs.physical:
+    - url: https://cdn.sanity.io/files/3y31615s/production/d3e96037e227acd93785b0b47399ebbca152cd5c.pdf
+      retrieved: '2026-12-30'
+      notes: "'Ethernet Ports: 2 x 10/100/1000 Mbit/s', 'Auxiliary Port: 1 x RS485 Input/Output'"
+    - url: https://cdn.sanity.io/files/3y31615s/production/aaa894b06adc431db9a4e2247cb87fee8a672d79.pdf
+      retrieved: '2026-12-30'
+      notes: "Section 7.4: 'The Test and Reset buttons'"
+  inputs.protocols:
+    url: https://cdn.sanity.io/files/3y31615s/production/aaa894b06adc431db9a4e2247cb87fee8a672d79.pdf
+    retrieved: '2026-12-30'
+    notes: "'The controller converts sACN, Art-Net and DMX512 protocols'"
+  outputs.count:
+    url: https://cdn.sanity.io/files/3y31615s/production/d3e96037e227acd93785b0b47399ebbca152cd5c.pdf
+    retrieved: '2026-12-30'
+    notes: "'Pixel Outputs: 16 / 32' (expanded mode disabled / enabled); 'RJ45 Data Outputs: 16'"
+  outputs.clocked:
+    url: https://cdn.sanity.io/files/3y31615s/production/d3e96037e227acd93785b0b47399ebbca152cd5c.pdf
+    retrieved: '2026-12-30'
+    notes: "Expanded mode disabled: 'Any pixel type'. Enabled: 'Data-only pixel types'"
+  outputs.pixels:
+    url: https://cdn.sanity.io/files/3y31615s/production/d3e96037e227acd93785b0b47399ebbca152cd5c.pdf
+    retrieved: '2026-12-30'
+    notes: "'RGB Pixels per Output: 1020 / 510', 'Total Pixel Universes: 96 / 96'"
+  outputs.protocols:
+    url: https://www.advateklighting.com/pixel-protocols
+    retrieved: '2026-12-30'
+    notes: "Advatek's pixel protocol table, which covers the whole PixLite Mk3 series. The same list as our other PixLite Mk3 entries"
+  power.connector:
+    url: https://cdn.sanity.io/files/3y31615s/production/d3e96037e227acd93785b0b47399ebbca152cd5c.pdf
+    retrieved: '2026-12-30'
+    notes: "'Input Power: 100V-240V AC', 'AC Fuse: 1A M205'"
+  case:
+    url: https://cdn.sanity.io/files/3y31615s/production/d3e96037e227acd93785b0b47399ebbca152cd5c.pdf
+    retrieved: '2026-12-30'
+technical_notes:
+  - RGBW pixels are limited to 768 per output, or 384 in expanded mode
+  - The R2F-S receiver works only in expanded mode, and the R4D-S receiver does not work with this transmitter
+  - Installs indoors, or outdoors inside a weatherproof enclosure with the conformal coating option
