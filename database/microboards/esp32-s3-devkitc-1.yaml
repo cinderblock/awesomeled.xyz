@@ -1,0 +1,104 @@
+name: ESP32-S3-DevKitC-1
+status: active
+release_year: 2021
+creator:
+  name: Espressif
+  url: https://www.espressif.com
+  page: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+notes: "Espressif's basic board for the ESP32-S3, with two USB ports: one through a serial bridge and one straight to the chip. An addressable RGB LED is on the board. Older 8 MB versions are at end of life."
+power:
+  voltage:
+    min: 5V
+    max: 5V
+  gpio_voltage: 3.3V
+aliases:
+  - ESP32-S3-DevKitC-1-N16R8
+  - ESP32-S3-DevKitC-1U-N16R8
+  - ESP32-S3-DevKitC-1-N32R16V
+compute:
+  soc: ESP32-S3
+  cpu: 2× Xtensa LX7
+  isa: Xtensa
+  clock_speed: 240MHz
+  flash:
+    - 16MB
+    - 32MB
+  ram: 512kB
+  ram_notes: plus 8MB PSRAM (16MB on the N32R16V)
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: 5.0 LE
+  usb: Micro-USB x2 (USB-to-UART bridge, OTG)
+  serial: true
+datasheet:
+  url: https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+  version: V1.8
+  language: en
+  date: '2026-03-02'
+images:
+  - file: esp32-s3-devkitc-1.webp
+    source: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+    credit: Espressif Systems
+io:
+  max_outputs: 4 # ESP32-S3: 4 RMT TX channels
+  max_outputs_notes: WLED drives up to 12, pins permitting
+price: 19.95
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Adafruit
+  part: '5364'
+  url: https://www.adafruit.com/product/5364
+  notes: ESP32-S3-WROOM-2 version with 32 MB flash and 16 MB PSRAM
+sources:
+  status:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+    retrieved: '2026-12-30'
+    notes: Ordering table lists the N32R16V, N16R8 and 1U-N16R8 as current and marks the N8 and N8R2 '(EOL)'
+  release_year:
+    url: https://www.adafruit.com/product/5312
+    retrieved: '2026-12-30'
+    notes: Adafruit's page for the first version it sold carries its launch video, 'New Prods 11/17/21'
+  aliases:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+    retrieved: '2026-12-30'
+    notes: Part numbers in the ordering table
+  power.voltage:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+    retrieved: '2026-12-30'
+    notes: "Power options: either USB port, '5V and G (GND) pins', '3V3 and G (GND) pins'"
+  power.gpio_voltage:
+    - url: https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "'VDD33 Power supply voltage' 3.0 / 3.3 / 3.6 V, which sets the pins' logic level"
+    - url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+      retrieved: '2026-12-30'
+      notes: "'Power regulator that converts a 5 V supply into a 3.3 V output.'"
+  compute.soc:
+    url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Xtensa dual-core 32-bit LX7 microprocessor'; 'Clock speed: up to 240 MHz'; 'SRAM: 512 KB'"
+  compute.flash:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+    retrieved: '2026-12-30'
+    notes: 'Ordering table: N16R8 has 16 MB flash and 8 MB PSRAM, N32R16V has 32 MB and 16 MB'
+  connectivity.wifi:
+    url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'2.4 GHz Wi-Fi (IEEE 802.11b/g/n) and Bluetooth 5 (LE)'"
+  connectivity.usb:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+    retrieved: '2026-12-30'
+    notes: "USB-to-UART Port: 'A Micro-B port'; USB Port: 'A Micro-B port connected to the internal USB-Serial-JTAG interface by default ... this port can be used as USB OTG'"
+  io.max_outputs:
+    - url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "RMT: 'Four TX channels'"
+    - url: https://kno.wled.ge/features/multi-strip/
+      retrieved: '2026-12-30'
+      notes: "WLED reaches more by adding the chip's parallel I2S output: 'ESP32-S3: 12 led strips (with parallel I2S)'"
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: "'ESP32-S3: 12 led strips (with parallel I2S)'"

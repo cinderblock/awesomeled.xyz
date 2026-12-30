@@ -1,0 +1,94 @@
+name: ESP32-C3-DevKitM-1
+status: active
+release_year: 2021
+creator:
+  name: Espressif
+  url: https://www.espressif.com
+  page: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html
+notes: Espressif's small board for the single-core ESP32-C3, with an addressable RGB LED on it. The current version is the N4X; the first one is at end of life.
+power:
+  voltage:
+    min: 5V
+    max: 5V
+  gpio_voltage: 3.3V
+aliases:
+  - ESP32-C3-DevKitM-1-N4X
+compute:
+  soc: ESP32-C3
+  cpu: RISC-V (32-bit, single-core)
+  isa: RISC-V
+  clock_speed: 160MHz
+  flash: 4MB
+  ram: 400kB
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: 5.0 LE
+  usb: Micro-USB (USB-to-UART bridge)
+  serial: true
+datasheet:
+  url: https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf
+  version: V2.3
+  language: en
+  date: '2026-12-11'
+images:
+  - file: esp32-c3-devkitm-1.webp
+    source: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html
+    credit: Espressif Systems
+io:
+  max_outputs: 2 # ESP32-C3: 2 RMT TX channels
+price: 9.95
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Adafruit
+  part: '5337'
+  url: https://www.adafruit.com/product/5337
+  notes: Out of stock at retrieval; the listing is for the first version, not the N4X
+sources:
+  status:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html
+    retrieved: '2026-12-30'
+    notes: Ordering table lists the ESP32-C3-DevKitM-1-N4X as current and marks the first version '(EOL)'
+  release_year:
+    url: https://www.espressif.com/en/news/ESP32-C3-DevKitM-1
+    retrieved: '2026-12-30'
+    notes: "Post of 2021-03-30: 'It is expected to hit the stores in the second half of April 2021.'"
+  aliases:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html
+    retrieved: '2026-12-30'
+    notes: Part number in the ordering table
+  power.voltage:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html
+    retrieved: '2026-12-30'
+    notes: "Power options: 'Micro-USB Port, default power supply', '5V and GND pin headers', '3V3 and GND pin headers'"
+  power.gpio_voltage:
+    - url: https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "'VDD33 Power supply voltage' 3.0 / 3.3 / 3.6 V, which sets the pins' logic level"
+    - url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html
+      retrieved: '2026-12-30'
+      notes: "'Power regulator that converts a 5 V supply into a 3.3 V output.'"
+  compute.soc:
+    url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'32-bit RISC-V single-core processor'; 'Clock speed: up to 160 MHz'; 'SRAM: 400 KB (16 KB for cache)'"
+  compute.flash:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html
+    retrieved: '2026-12-30'
+    notes: "'They both have a flash of 4 MB, integrated inside the chip's package.'"
+  connectivity.wifi:
+    url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'2.4 GHz Wi-Fi (802.11b/g/n) and Bluetooth 5 (LE)'"
+  connectivity.usb:
+    url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html
+    retrieved: '2026-12-30'
+    notes: "'Micro-USB Port'; 'Single USB-UART bridge chip provides transfer rates up to 3 Mbps.'"
+  io.max_outputs:
+    - url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "'Remote control peripheral, with 2 transmit channels and 2 receive channels'"
+    - url: https://kno.wled.ge/features/multi-strip/
+      retrieved: '2026-12-30'
+      notes: "'ESP32-C3: 2 led Strips'"
