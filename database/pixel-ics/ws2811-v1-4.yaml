@@ -1,5 +1,6 @@
 name: WS2811 V1.4
 creator: WorldSemi
+notes: The WS2811 as revised in 2018. WorldSemi's datasheet says V1.4 in its page footers and V1.5 in its list of revisions
 color:
   channel_bits: 8
   pwm_frequency: 2kHz
