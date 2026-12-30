@@ -1,0 +1,50 @@
+name: ACRYLITE Satinice
+status: active
+creator:
+  name: POLYVANTIS
+  url: https://www.acrylite.co/
+vendors:
+  - name: Canal Plastics Center
+    page: https://www.canalplastic.com/products/0d010-df-frosted-satin-ice-acrylic-sheet
+notes: 'Frosted acrylic sheet that hides LED dots and still passes most of the light; outside the Americas it is sold as PLEXIGLAS Satinice. The light-scattering beads run through the whole sheet, so cut edges and bent parts stay frosted. Colorless grade 0D010 DF passes 91% at 1.5 mm, 86% at 3 mm, and 78% at 6 mm. For stronger diffusion, WD853, WD854, and WD855 pass 85%, 79%, and 72%, and white WD008 passes 60% at 3 mm. A 12 x 12 in piece of 3 mm 0D010 costs about $14.'
+form:
+  - sheet
+links:
+  product: https://www.acrylite.co/products/brands/acrylite-satinice/optimum-light-diffusion
+materials:
+  - PMMA
+optical:
+  tints:
+    - clear
+    - tinted
+  properties:
+    - diffusive
+    - backlight
+physical:
+  flexible: false
+  sizes_available: '49 x 97 in; 1.5, 2, 3, 4.5, 6, 9, and 12 mm (0D010 DF and WD008 DF)'
+purpose_made: true
+related:
+  - type: related
+    ref: diffusive-materials/acrylite-led-black-white
+    notes: The same maker's sheet that looks black until the LEDs behind it are on
+    source:
+      url: https://www.acrylite.co/products/brands/acrylite-led/color-changing-back-lit
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://www.canalplastic.com/products/0d010-df-frosted-satin-ice-acrylic-sheet
+    retrieved: '2026-12-30'
+    notes: 'ACRYLITE® Satinice, color 0D010 DF, for sale in 1/16", 1/8", and 1/4"'
+  notes:
+    url: https://www.tapplastics.com/image/catalog/ACRYLITE-Satinice-Technical-Information.pdf
+    retrieved: '2026-12-30'
+    notes: 'Technical Information 3773G (07/24), pages 2 and 4: "Light diffusing beads evenly distributed throughout material", "Texture is retained after thermoforming", and the Light Transmission table. The price is from Canal Plastics Center: 12" x 12", 1/8", $13.87 (a full 48" x 96" sheet is $347)'
+  physical.sizes_available:
+    url: https://www.tapplastics.com/image/catalog/ACRYLITE-Satinice-Technical-Information.pdf
+    retrieved: '2026-12-30'
+    notes: 'Product Specifications table, page 3: 49" x 97", .060" (1.5mm) to .472" (12mm)'
+  materials:
+    url: https://www.tapplastics.com/image/catalog/ACRYLITE-Satinice-Technical-Information.pdf
+    retrieved: '2026-12-30'
+    notes: Semi-finished polymethyl methacrylate (PMMA) products

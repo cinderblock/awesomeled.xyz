@@ -1,0 +1,42 @@
+name: Wired4Signs Sierra38
+status: active
+creator:
+  name: Wired4Signs USA
+  url: https://www.wired4signsusa.com/
+notes: 'Round acrylic tube, 38 mm (1.5 in) across, made to turn an LED strip into a glowing tube light. The strip, up to 12 mm wide and 20 W/m, sticks to an aluminum plate that slides into a rail inside and carries the heat away. The tube looks solid white or smoky black when off and takes the color of the LEDs when on. It is stiff enough to hang or stand by itself and is UV stable for outdoor use. A 1 m white tube with its plate costs $51.17; end caps are separate. The clear version shows the dots.'
+form:
+  - tube
+images:
+  - file: wired4signs-sierra38.webp
+    source: https://www.wired4signsusa.com/products/1-50-round-acrylic-led-tube-model-sierra38
+    credit: Wired4Signs USA
+links:
+  product: https://www.wired4signsusa.com/products/1-50-round-acrylic-led-tube-model-sierra38
+materials:
+  - PMMA
+optical:
+  tints:
+    - tinted
+  properties:
+    - diffusive
+physical:
+  flexible: false
+  sizes_available: '38 mm outside diameter; 609 mm, 1 m, 1.5 m, 2 m, 2.39 m, and 3 m long'
+purpose_made: true
+sources:
+  status:
+    url: https://www.wired4signsusa.com/products/1-50-round-acrylic-led-tube-model-sierra38
+    retrieved: '2026-12-30'
+    notes: All lengths in white and black available in the maker's store
+  notes:
+    url: https://www.wired4signsusa.com/products/1-50-round-acrylic-led-tube-model-sierra38
+    retrieved: '2026-12-30'
+    notes: 'Maximum LED strip width: 12mm; Maximum LED power: 20 W/m; "manufactured in the USA"; "The tubes appear solid white or black when unlit, and take on the LED color when illuminated"; "strong enough to be self-supporting"; White / 1m (39") / Tube with LED mounting plate $51.17'
+  materials:
+    url: https://www.wired4signsusa.com/products/1-50-round-acrylic-led-tube-model-sierra38
+    retrieved: '2026-12-30'
+    notes: 'Diffuser tube: PMMA (UL 746C F1 rated)'
+  physical.sizes_available:
+    url: https://www.wired4signsusa.com/products/1-50-round-acrylic-led-tube-model-sierra38
+    retrieved: '2026-12-30'
+    notes: 'Outside diameter: 38mm (1.50"); lengths listed as variants'

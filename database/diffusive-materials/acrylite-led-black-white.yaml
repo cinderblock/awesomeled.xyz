@@ -1,0 +1,41 @@
+name: ACRYLITE LED Black/White
+creator:
+  name: POLYVANTIS
+  url: https://www.acrylite.co/
+notes: 'Glossy acrylic sheet that looks black until the LEDs behind it are on, then glows in their color. The maker calls it "LED color changing back lit" (color 9K004); shops call it black LED or day/night acrylic. It passes 25% of the light and needs no second diffuser at a normal distance, so it suits clocks, signs, and panels that should vanish when off. Allow for the light it takes. In Europe the maker sells PLEXIGLAS LED Black & White, which passes 13% (7H25 GT) or 18% (9H04 SC), from about €70 per m² at 3 mm.'
+form:
+  - sheet
+links:
+  product: https://www.acrylite.co/products/brands/acrylite-led/color-changing-back-lit
+materials:
+  - PMMA
+optical:
+  tints:
+    - tinted
+  properties:
+    - diffusive
+    - backlight
+physical:
+  flexible: false
+  sizes_available: '48 x 96 in; 3 and 4.5 mm'
+purpose_made: true
+related:
+  - type: related
+    ref: diffusive-materials/acrylite-satinice
+    notes: The same maker's frosted sheet, which passes far more light
+    source:
+      url: https://www.tapplastics.com/image/catalog/ACRYLITE-Satinice-Technical-Information.pdf
+      retrieved: '2026-12-30'
+sources:
+  notes:
+    url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-LED-color-changing-back-lit-Sell-Sheet.pdf
+    retrieved: '2026-12-30'
+    notes: 'Product Information 3980A (01/25): "black in daylight and glows in the color of the LEDs at night"; Black/White 9K004, Transmission 25%; "It is not necessary to add a separate diffusing panel ... when a standard distance from the lights is used". European grades and prices from https://www.polyvantis-shop.com/ro/plexiglas-led-black-white/ (69.53 €/m² for 7H25 GT and 77.50 €/m² for 9H04 SC, with 21% VAT)'
+  physical.sizes_available:
+    url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-LED-color-changing-back-lit-Sell-Sheet.pdf
+    retrieved: '2026-12-30'
+    notes: 'Black/White 9K004: 48x96, .118" (3.0 mm) and .177" (4.5 mm)'
+  materials:
+    url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-LED-color-changing-back-lit-Sell-Sheet.pdf
+    retrieved: '2026-12-30'
+    notes: Semi-finished polymethyl methacrylate (PMMA) products
