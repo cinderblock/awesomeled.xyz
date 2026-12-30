@@ -7,6 +7,9 @@ outputs:
   clocked: false
   differential: true
   connector: Phoenix Screw
+  driver:
+    buffered: true
+    IC: AM26C31I
 power:
   voltage:
     min: 5
@@ -55,3 +58,7 @@ sources:
     url: https://www.wizardofwire.com/product/data-to-differential-board/
     retrieved: '2026-12-30'
     notes: '"Out of stock. We can email you when stock is available". Nothing says it is discontinued'
+  outputs.driver.buffered:
+    url: https://www.wizardofwire.com/wp-content/uploads/2021/07/Data-To-Diff-3-scaled.jpg
+    retrieved: '2026-12-30'
+    notes: "'AM26C31I G4'"

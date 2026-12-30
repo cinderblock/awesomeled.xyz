@@ -8,6 +8,9 @@ outputs:
   count: 1
   clocked: selectable
   connector: Screw terminals
+  driver:
+    buffered: true
+    IC: 74HCT125
 power:
   voltage:
     max: 12
@@ -44,3 +47,7 @@ sources:
     url: https://www.mottramlabs.com/pixel_products.html
     retrieved: '2026-12-30'
     notes: The maker's product list offers MLP201123 with a Buy Me link
+  outputs.driver.buffered:
+    url: https://web.archive.org/web/2025id_/https://mottramlabs.com/pdf/DTA201123.pdf
+    retrieved: '2026-12-30'
+    notes: "'An on-board 74HCT125 line driver provides a 5V P/P output from the normal 3.3V output supplied by the ESP32 chip'"

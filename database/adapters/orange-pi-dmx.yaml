@@ -4,6 +4,9 @@ creator: Arjan van Vught
 outputs:
   count: 4
   clocked: selectable
+  driver:
+    buffered: true
+    IC: 74HCT125
 power:
   voltage:
     max: 5
@@ -25,3 +28,7 @@ sources:
     url: https://github.com/vanvught/rpidmx512
     retrieved: '2026-12-30'
     notes: The project is maintained (last change 2026-11-25), though its site files the Orange Pi builds under "Archive"
+  outputs.driver.buffered:
+    url: https://www.orangepi-dmx.org/orange-pi/ws28xxapa102ucsx903tlc59711p9813-configuration/prototype-boards/multi-port-pixel-prototype-boards/4-output-4x-4-universes-for-new-implementations-please-use-the-8x-4u-board
+    retrieved: '2026-12-30'
+    notes: "'At the end there is the volt level-shifter driver, the 74HCT125'"

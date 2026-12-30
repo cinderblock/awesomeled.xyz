@@ -4,6 +4,8 @@ notes: Artnet to 170 Pixels , single universe
 outputs:
   count: 1
   clocked: false
+  driver:
+    buffered: false
 power:
   voltage:
     max: 12
@@ -25,3 +27,8 @@ related:
       url: https://github.com/ArtGateOne/ArtGateOne-LED/blob/main/README.md
       retrieved: '2026-12-30'
       notes: "'Required: Arduino UNO; Ethernet Shield with W5100/W5500; OLED display 128x32 i2c'"
+sources:
+  outputs.driver.buffered:
+    url: https://github.com/ArtGateOne/ArtGateOne-LED/blob/main/README.md
+    retrieved: '2026-12-30'
+    notes: "'Arduino UNO', 'LED WS2812 / 6 pin ---- Led Di'"

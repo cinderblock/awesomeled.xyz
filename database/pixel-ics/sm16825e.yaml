@@ -69,6 +69,22 @@ physical:
   packages:
     - ESOP-8
     - EMSOP-8
+price:
+  - qty: 1
+    price: 0.7468
+    sku: SM16825E
+  - qty: 500
+    price: 0.2885
+    sku: SM16825E
+  - qty: 1000
+    price: 0.2837
+    sku: SM16825E
+price_source:
+  notes: LCSC showed 0 stock at retrieval (lead-time order)
+  part: C54300420
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C54300420.html
+  vendor: LCSC
 sources:
   status:
     url: https://www.chinaasic.com/en/chipDetails/detail_517.html

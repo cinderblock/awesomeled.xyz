@@ -34,6 +34,9 @@ outputs:
     - UCS1903
     - SM16703
     - DMX512
+  driver:
+    buffered: true
+    IC: 74HC245
 power:
   voltage:
     min: 5
@@ -58,3 +61,7 @@ sources:
     url: https://www.ledlightinghut.com/sp108e-wifi-spi-led-controller.html
     retrieved: '2026-11-18'
     notes: RESELLER (LED Lighting Hut, the vendor this entry already cites), product description.
+  outputs.driver.buffered:
+    url: https://tasmota.github.io/docs/devices/SP108E-HardwareAnalysis
+    retrieved: '2026-12-30'
+    notes: "'74HC245 buffers the outputs'"

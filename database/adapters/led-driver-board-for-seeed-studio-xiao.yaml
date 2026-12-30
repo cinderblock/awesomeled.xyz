@@ -27,6 +27,9 @@ outputs:
     - WS2813
     - WS2815
     - SK6812
+  driver:
+    buffered: true
+    IC: SN74LVC1T45
 power:
   voltage:
     min: 12
@@ -108,9 +111,7 @@ sources:
   outputs.protocols:
     url: https://wiki.seeedstudio.com/led_driver_board/
     retrieved: '2026-12-30'
-    notes:
-      "'addressable RGB LEDs including NeoPixel WS2811, WS2812(B), WS2813, WS2815, SK6812, and other
-      1-wire protocol LEDs'"
+    notes: "'addressable RGB LEDs including NeoPixel WS2811, WS2812(B), WS2813, WS2815, SK6812, and other 1-wire protocol LEDs'"
   power.voltage:
     url: https://wiki.seeedstudio.com/led_driver_board/
     retrieved: '2026-12-30'
@@ -118,9 +119,7 @@ sources:
   power.connector:
     url: https://www.seeedstudio.com/LED-Driver-Board-for-Seeed-Studio-XIAO-p-6451.html
     retrieved: '2026-12-30'
-    notes:
-      "'Supports 12V/2A power via standard DC adapter (EU/US plugs) or direct DC wiring, featuring
-      a universal 5.5mm x 2.1mm DC Barrel Jack connector.'"
+    notes: "'Supports 12V/2A power via standard DC adapter (EU/US plugs) or direct DC wiring, featuring a universal 5.5mm x 2.1mm DC Barrel Jack connector.'"
   software.firmware:
     url: https://wiki.seeedstudio.com/led_driver_board/
     retrieved: '2026-12-30'
@@ -129,3 +128,7 @@ sources:
     url: https://wiki.seeedstudio.com/led_driver_board/
     retrieved: '2026-12-30'
     notes: "'Designed for all Seeed Studio XIAO boards'"
+  outputs.driver.buffered:
+    url: https://files.seeedstudio.com/wiki/LED_Driver_Board_for_XIAO/LED_Driver_Board_for_Seeed_Studio_XIAO_SCH_PDF_20250417.pdf
+    retrieved: '2026-12-30'
+    notes: "'SN74LVC1T45DB'"

@@ -5,6 +5,9 @@ outputs:
   count: 6
   clocked: selectable
   connector: Solder pads
+  driver:
+    buffered: true
+    IC: 74HCT245
 power:
   voltage:
     max: 5
@@ -69,3 +72,7 @@ sources:
   parent:
     url: https://www.tindie.com/products/jasoncoon/6-output-wemos-d1-mini-wi-fi-led-controller/
     retrieved: '2026-11-18'
+  outputs.driver.buffered:
+    url: https://www.evilgeniuslabs.org/hex-wemos-d1-mini-wifi-led-controller
+    retrieved: '2026-12-30'
+    notes: "'The shield includes a 74HCT245 level shifter', 'Six digital output pins (D1, D2, D5, D6, D7, D8) are run through the level shifter'"

@@ -5,6 +5,9 @@ outputs:
   count: 4
   clocked: selectable
   connector: Solder pads
+  driver:
+    buffered: true
+    IC: 74HCT125
 power:
   voltage:
     max: 5
@@ -67,3 +70,7 @@ sources:
     url: https://www.evilgeniuslabs.org/mini-wifi-led-controller
     retrieved: '2026-11-18'
     notes: "'shield/breakout for the Wemos D1 Mini (and D1 Mini Pro) ESP8266 board'"
+  outputs.driver.buffered:
+    url: https://www.evilgeniuslabs.org/mini-wifi-led-controller
+    retrieved: '2026-12-30'
+    notes: "'The shield includes the slightly smaller 74HCT125 level shifter', 'Four digital output pins (D5 - D8) are run through the level shifter'"

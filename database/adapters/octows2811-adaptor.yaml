@@ -5,6 +5,9 @@ outputs:
   count: 8
   clocked: false
   connector: RJ45
+  driver:
+    buffered: true
+    IC: 74HCT245
 power:
   voltage:
     max: 5
@@ -83,3 +86,7 @@ sources:
     url: https://www.pjrc.com/store/octo28_adaptor.html
     retrieved: '2026-11-18'
     notes: "'connects Teensy 3.2 - Teensy 4.1 to thousands of LEDs'"
+  outputs.driver.buffered:
+    url: https://www.pjrc.com/store/octo28_adaptor.html
+    retrieved: '2026-12-30'
+    notes: "'The adaptor features a 74HCT245 buffer chip and 100 ohm impedance matching resistors'"

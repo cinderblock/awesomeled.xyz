@@ -54,6 +54,9 @@ outputs:
     - BS0901
     - BS0902
     - BS0815
+  driver:
+    buffered: true
+    IC: 74HC245
 power:
   voltage:
     max: 24
@@ -90,3 +93,7 @@ sources:
     url: https://www.nikom.biz/pdf/A404013.pdf
     retrieved: '2026-11-18'
     notes: "'2012 T-1000S Operating manual'"
+  outputs.driver.buffered:
+    url: https://learnitstepbystep.blogspot.com/2022/05/what-is-inside-t-1000s-pixel-led.html
+    retrieved: '2026-12-30'
+    notes: "'we have two 74HC245D transceiver ICs'"

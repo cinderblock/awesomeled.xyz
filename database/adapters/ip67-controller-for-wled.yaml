@@ -5,6 +5,9 @@ outputs:
   count: 2
   clocked: selectable
   connector: IP67 plug
+  driver:
+    buffered: true
+    IC: SN74AHCT125
 power:
   voltage:
     max: 12
@@ -36,3 +39,7 @@ sources:
     - url: https://github.com/srg74/Controller-for-WLED-firmware
       retrieved: '2026-11-18'
       notes: repository description / readme heading; readme 'Firmware used' also links the WLED usermod 'Enclosure_with_OLED_temp_ESP07'
+  outputs.driver.buffered:
+    url: https://github.com/srg74/Controller-for-WLED-firmware/blob/master/resources/schematic.pdf
+    retrieved: '2026-12-30'
+    notes: "'Level Shifter', 'SN74AHCT125'"

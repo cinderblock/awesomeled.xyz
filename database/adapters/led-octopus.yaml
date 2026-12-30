@@ -5,6 +5,9 @@ outputs:
   count: 8
   clocked: false
   connector: Phoenix Screw
+  driver:
+    buffered: true
+    IC: 74HCT245
 power:
   voltage:
     max: 5
@@ -60,3 +63,7 @@ sources:
     url: https://www.tindie.com/products/essenceeng/led-octopus/
     retrieved: '2026-12-30'
     notes: Still listed, but "This seller is taking a break"
+  outputs.driver.buffered:
+    url: https://media.tindie.com/datasheets/11354/2018-01-22-00-08-08/LEDoctopus_v1_schem.pdf
+    retrieved: '2026-12-30'
+    notes: "'74HCT245DW / SN74HCT245NSR'"

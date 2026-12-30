@@ -10,6 +10,10 @@ inputs:
 outputs:
   count: 1
   clocked: false
+  driver:
+    buffered: true
+    IC: M74VHC1GT125
+    notes: V1 and V2 boards
 power:
   voltage:
     max: 5
@@ -72,3 +76,7 @@ sources:
   creator:
     url: https://forkineye.com/espixelstick-v3/
     retrieved: '2026-11-18'
+  outputs.driver.buffered:
+    url: http://forkineye.com/wp-content/uploads/2016/09/ESPixelStick-V2-Assembly-and-Usage.pdf
+    retrieved: '2026-12-30'
+    notes: "'M74VHC1GT125DT1G'"

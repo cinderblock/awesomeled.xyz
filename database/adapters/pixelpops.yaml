@@ -3,6 +3,9 @@ creator: Pops Electronics
 outputs:
   count: 1 # the 4 was DMX universes, not outputs
   clocked: false
+  driver:
+    IC: 2N7000
+    notes: One transistor shifts the data up to 5 V
 power:
   voltage:
     max: 12 # 5 V or 12 V pixels
@@ -48,3 +51,7 @@ sources:
     url: https://web.archive.org/web/20250627191305/https://www.doityourselfchristmas.com/wiki/index.php?title=ESPixel_Stick_%26_ESPixel_Pops
     retrieved: '2026-11-18'
     notes: ukewarrior's variation of Bill Porter's ESPixel design
+  outputs.driver:
+    url: https://web.archive.org/web/20250607015242/https://www.doityourselfchristmas.com/wiki/images/3/32/ESPixel_PopsSchematic.pdf
+    retrieved: '2026-12-30'
+    notes: "'Q1 - One Mosfet. This must be: 2N7000 or ZVN3306A'"

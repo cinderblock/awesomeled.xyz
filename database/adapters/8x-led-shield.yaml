@@ -5,6 +5,9 @@ outputs:
   count: 8
   clocked: selectable
   connector: Solder pads
+  driver:
+    buffered: true
+    IC: 74HCT245
 power:
   voltage:
     max: 5
@@ -61,3 +64,7 @@ sources:
   software.works_with:
     url: https://www.tindie.com/products/jasoncoon/octo-level-shifter-featherwing/
     retrieved: '2026-11-18'
+  outputs.driver.buffered:
+    url: https://www.evilgeniuslabs.org/level-shifter-featherwing
+    retrieved: '2026-12-30'
+    notes: "'The shield includes a 74HCT245 level shifter', 'Eight digital output pins (12, 13, 14, 15, 27, 32, 33, SCL) are run through the level shifter'"

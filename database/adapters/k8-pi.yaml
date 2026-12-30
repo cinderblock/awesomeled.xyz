@@ -21,6 +21,9 @@ outputs:
     - WS2811
   auxiliary:
     DMX512: 1
+  driver:
+    IC: AC573
+    notes: A latch drives the local ports; the expansion header is not buffered
 power:
   voltage:
     min: 5
@@ -104,9 +107,7 @@ sources:
   outputs.count:
     url: https://kulplights.com/manuals/boards/k8-pi/
     retrieved: '2026-12-30'
-    notes:
-      "'8 eFused pixel ports with per-port current monitoring, 3 differential ports and an expansion
-      port for 16 more strings: 36 strings in all'"
+    notes: "'8 eFused pixel ports with per-port current monitoring, 3 differential ports and an expansion port for 16 more strings: 36 strings in all'"
   outputs.connector:
     url: https://kulplights.com/manuals/boards/k8-pi/
     retrieved: '2026-12-30'
@@ -134,8 +135,7 @@ sources:
   power.voltage:
     url: https://kulplights.com/manuals/boards/k8-pi/
     retrieved: '2026-12-30'
-    notes: "'One power terminal, 5–18 V. It powers the Pi and all eight ports'; 'A 24 V supply will
-      damage the board.'"
+    notes: "'One power terminal, 5–18 V. It powers the Pi and all eight ports'; 'A 24 V supply will damage the board.'"
   parent:
     url: https://kulplights.com/manuals/boards/k8-pi/
     retrieved: '2026-12-30'
@@ -144,3 +144,7 @@ sources:
     url: https://kulplights.com/manuals/boards/k8-pi/
     retrieved: '2026-12-30'
     notes: "'Requires Raspberry Pi 3 B+, 4 or 5, FPP 10 or later'"
+  outputs.driver:
+    url: https://kulplights.com/wp-content/uploads/2023/02/IMG_0349-scaled.jpeg
+    retrieved: '2026-12-30'
+    notes: "'AC573'"

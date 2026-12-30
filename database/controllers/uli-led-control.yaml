@@ -33,6 +33,10 @@ outputs:
     - LPD8803
     - LPD8806
     - UCS1909
+  driver:
+    buffered: true
+    IC: MM74HCT245
+    notes: V4 boards; the older ones used ADUM1400 isolators
 power:
   voltage:
     min: 7
@@ -92,6 +96,10 @@ sources:
     url: https://web.archive.org/web/20211020061125/https://shop.ulrichradig.de/Module/Light-Control-DMX/4096-Kanal-LED-Strip-Controller.html
     retrieved: '2026-11-18'
     notes: Jinx -> pattern-drivers/jinx (Jinx!), Madrix -> madrix-5 (alias needed); PixelInvaders not in DB.
+  outputs.driver.buffered:
+    url: https://www.ulrichradig.de/home/uploads/File/ArtNet1360Pixel/ArtNet1360Pixel.zip
+    retrieved: '2026-12-30'
+    notes: "'MM74HCT 245WM'"
 technical_notes:
   - With data + clock pixels only 4 of the 8 outputs are available (sheet note; not stated on the maker's pages)
   - Pre-programmed STM32F405; works with Jinx, Madrix and PixelInvaders

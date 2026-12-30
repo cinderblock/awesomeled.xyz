@@ -6,6 +6,9 @@ outputs:
   count: 4
   clocked: selectable
   connector: Screw terminals
+  driver:
+    buffered: true
+    IC: SN74AHCT125
 power:
   voltage:
     min: 5
@@ -63,3 +66,7 @@ sources:
     url: https://www.tindie.com/products/serg74/wled-shield-board-for-addressable-leds/
     retrieved: '2026-12-30'
     notes: Assembled board "Sold out since Nov 10, 2024". The design is still worked on (last change on GitHub 2026-12-26)
+  outputs.driver.buffered:
+    url: https://github.com/srg74/WLED-wemos-shield/blob/master/resources/BOM/BOM_Digi-key_v3.0.csv
+    retrieved: '2026-12-30'
+    notes: "'LV1,SN74AHCT125,Texas Instruments'"

@@ -5,6 +5,9 @@ outputs:
   count: 16
   clocked: selectable
   connector: Solder pads
+  driver:
+    buffered: true
+    IC: 74HCT245
 power:
   voltage:
     max: 5
@@ -62,3 +65,7 @@ sources:
     url: https://www.tindie.com/products/jasoncoon/16-output-nodemcu-esp32-wifi-ble-led-controller/
     retrieved: '2026-11-18'
     notes: Tindie description
+  outputs.driver.buffered:
+    url: https://www.evilgeniuslabs.org/hexadecimal-nodemcu-32s-wi-fi-and-ble-led-controller
+    retrieved: '2026-12-30'
+    notes: "'The shield includes two 74HCT245 level shifters', '(2) SN74HCT245N Level Shifters'"

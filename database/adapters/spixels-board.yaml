@@ -5,6 +5,9 @@ outputs:
   count: 16
   clocked: always
   connector: JST
+  driver:
+    buffered: true
+    IC: 74HCT245
 power:
   voltage:
     max: 5
@@ -70,3 +73,7 @@ sources:
   creator:
     url: https://github.com/hzeller/spixels
     retrieved: '2026-11-18'
+  outputs.driver.buffered:
+    url: https://github.com/hzeller/spixels/blob/master/hardware/pi-adapter-16/README.md
+    retrieved: '2026-12-30'
+    notes: "'4 | 74HCT245 | TSSOP-20 | HCT or AHCT _not_ HC', 'each connector gets a dedicated buffered signal'"

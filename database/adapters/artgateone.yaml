@@ -4,6 +4,9 @@ notes: Artnet to DMX single Universe with OLED display, maintained ,modern proje
 outputs:
   auxiliary:
     DMX512: 1
+  driver:
+    IC: MAX485
+    notes: The DMX line driver module
 power:
   voltage:
     max: 12
@@ -19,3 +22,8 @@ related:
       url: https://github.com/ArtGateOne/ArtGateOne-DMX
       retrieved: '2026-12-30'
       notes: "'Required: Arduino UNO; Ethernet Shield with W5100/W5500; OLED display 128x32 I2C; module with max485'"
+sources:
+  outputs.driver:
+    url: https://raw.githubusercontent.com/ArtGateOne/ArtGateOne-DMX/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'module with max485', 'MAX485 module'"

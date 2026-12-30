@@ -10,6 +10,9 @@ outputs:
   clocked: selectable
   connector: Poke-home terminals
   count: 3
+  driver:
+    buffered: true
+    IC: TXB0104
 power:
   voltage:
     max: 12
@@ -88,3 +91,7 @@ sources:
     url: https://learn.sparkfun.com/tutorials/sparkfun-esp32-dmx-to-led-shield/all
     retrieved: '2026-12-30'
     notes: "Poke-home table: data D0, D1, and D2 on COPI, CIPO, and pin 27; 'all of the clock lines have been connected to the same output'"
+  outputs.driver.buffered:
+    url: https://cdn.sparkfun.com/assets/c/1/c/c/d/SparkFun_ESP32_Thing_Plus_DMX_to_LED_Shield.pdf
+    retrieved: '2026-12-30'
+    notes: "'LED Logic Translation', 'TXB0104'"
