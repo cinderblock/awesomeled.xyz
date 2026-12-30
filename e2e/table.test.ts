@@ -385,6 +385,35 @@ test.describe('Columns', () => {
   });
 });
 
+test('settings saved under the old key names carry over', async ({ page }) => {
+  // Goes with the migration in root.tsx: remove both after 2027-12-30
+  await gotoReady(page, '/about');
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('awesomeledlist_density', '"comfortable"');
+    localStorage.setItem('awesomeledlist_columns_controllers', '["name","price"]');
+    localStorage.setItem('awesomeledlist_designer_draft', 'old draft');
+    // Already saved under the new name: the newer value wins
+    localStorage.setItem('awesomeledlist_table_view', '"cards"');
+    localStorage.setItem('awesomeled_table_view', '"table"');
+    localStorage.setItem('theme', 'dark');
+  });
+
+  await gotoReady(page, '/controllers');
+  await expect(page.locator('html')).toHaveAttribute('data-density', 'comfortable');
+  await expect(page.locator('html')).toHaveAttribute('data-table-layout', 'table');
+  await expect(
+    page.locator('.data-table-container thead th[data-col]:not([data-col="__select"])')
+  ).toHaveCount(2);
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({
+    awesomeled_density: '"comfortable"',
+    awesomeled_columns_controllers: '["name","price"]',
+    awesomeled_designer_draft: 'old draft',
+    awesomeled_table_view: '"table"',
+    theme: 'dark',
+  });
+});
+
 test.describe('Density', () => {
   const rowHeight = (page: Page) =>
     page
@@ -411,7 +440,7 @@ test.describe('Density', () => {
     await gotoReady(page, '/controllers');
     await page.getByRole('button', { name: 'Show dense rows' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-density', 'compact');
-    expect(await page.evaluate(() => localStorage.getItem('awesomeledlist_density'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('awesomeled_density'))).toBeNull();
   });
 
   test('a table on a phone starts with roomy rows, for tapping', async ({ page }) => {

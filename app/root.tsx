@@ -38,16 +38,29 @@ const themeScript = `
   var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   var isDark = theme === 'dark' || (theme === 'system' && prefersDark) || (!theme && prefersDark);
   root.classList.add(isDark ? 'dark' : 'light');
+  // Keys started with 'awesomeledlist_' until the site was renamed. Carry a
+  // returning visitor's settings over. Remove after 2027-12-30.
+  try {
+    Object.keys(localStorage).forEach(function (key) {
+      var oldPrefix = 'awesomeledlist_';
+      if (key.indexOf(oldPrefix) !== 0) return;
+      var renamed = 'awesomeled_' + key.slice(oldPrefix.length);
+      if (localStorage.getItem(renamed) === null) {
+        localStorage.setItem(renamed, localStorage.getItem(key));
+      }
+      localStorage.removeItem(key);
+    });
+  } catch (e) {}
   function pref(key) {
     try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
   }
   // Same query as hooks/useNarrowScreen.ts
   var narrow = window.matchMedia('(max-width: 640px)').matches;
-  var view = pref('awesomeledlist_table_view');
+  var view = pref('awesomeled_table_view');
   var cards = view === 'cards' || (view !== 'table' && narrow);
   root.dataset.tableLayout = cards ? 'cards' : 'table';
   // Dense rows and full cards, but the other way around on a phone (hooks/useDensity.ts)
-  var density = pref('awesomeledlist_density');
+  var density = pref('awesomeled_density');
   root.dataset.density =
     density === 'compact' || density === 'comfortable'
       ? density

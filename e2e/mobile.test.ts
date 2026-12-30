@@ -135,7 +135,7 @@ test.describe('Fields', () => {
       page,
     }) => {
       await page.addInitScript(
-        (view) => localStorage.setItem('awesomeledlist_table_view', JSON.stringify(view)),
+        (view) => localStorage.setItem('awesomeled_table_view', JSON.stringify(view)),
         view
       );
       for (const width of [320, 375, 430]) {
@@ -332,7 +332,7 @@ test.describe('Tapping', () => {
   test('a price in another currency says what it is in dollars', async ({ page }) => {
     // In a table, on a tap; a card is one big link, so there the entry says it
     await page.addInitScript(() =>
-      localStorage.setItem('awesomeledlist_table_view', JSON.stringify('table'))
+      localStorage.setItem('awesomeled_table_view', JSON.stringify('table'))
     );
     await gotoReady(page, '/controllers?q=deskontrol+lite+16&cols=name,price');
     await page.locator('td[data-col="price"] .tabular-nums').first().tap();

@@ -10,7 +10,7 @@
 
 import { getPref, setPref, usePref } from './prefs';
 
-export const COMPARE_PREF = 'awesomeledlist_compare';
+export const COMPARE_PREF = 'awesomeled_compare';
 /** More than four columns stops being a comparison and becomes a table again */
 export const COMPARE_MAX = 4;
 

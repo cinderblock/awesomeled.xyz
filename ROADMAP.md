@@ -91,3 +91,5 @@ scripts/check-links.ts --prices` lists undated/stale prices
 - Move the master worktree out of `%TEMP%` (Windows cleanup keeps eating it;
   must be done from a session not anchored inside it)
 - Decide the fate of the merged `rich-schema` branch
+- Remove the storage-key migration (`awesomeledlist_*` → `awesomeled_*`) in
+  `app/root.tsx` and its test in `e2e/table.test.ts` after 2027-12-30

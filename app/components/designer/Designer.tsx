@@ -55,7 +55,7 @@ import { SlotRow } from './SlotRow';
 import { SystemDiagram } from './SystemDiagram';
 import { useDesignState } from './useDesignState';
 
-const DRAFT_KEY = 'awesomeledlist_designer_draft';
+const DRAFT_KEY = 'awesomeled_designer_draft';
 
 /** Which picker is open: a slot of one group, or a system-wide one (the source, a power part) */
 interface OpenSlot {

@@ -103,9 +103,9 @@ export function saveListView(
 }
 
 // localStorage key prefixes
-export const COLUMNS_STORAGE_KEY = 'awesomeledlist_columns_';
+export const COLUMNS_STORAGE_KEY = 'awesomeled_columns_';
 /** Pre-column-picker format: a list of hidden default columns */
-export const LEGACY_HIDDEN_COLUMNS_STORAGE_KEY = 'awesomeledlist_hidden_columns_';
+export const LEGACY_HIDDEN_COLUMNS_STORAGE_KEY = 'awesomeled_hidden_columns_';
 
 // ---------------------------------------------------------------------------
 // Type guards

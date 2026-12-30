@@ -12,8 +12,8 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 
-export const DENSITY_PREF = 'awesomeledlist_density';
-export const TABLE_VIEW_PREF = 'awesomeledlist_table_view';
+export const DENSITY_PREF = 'awesomeled_density';
+export const TABLE_VIEW_PREF = 'awesomeled_table_view';
 
 type Listener = () => void;
 
