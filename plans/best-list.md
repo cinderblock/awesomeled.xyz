@@ -140,6 +140,8 @@ One line per source: what it lists, the date, and what was left out and why. All
 
 One ambient-light program is waiting for an answer Cameron was asked for in the thread. The audit's leftover ideas ([site-audit.md](site-audit.md), "Ideas") go to Cameron as one short message.
 
+The datasheet mirror is full (2026-12-30: 1023.9 of 1024 MB, 23 sheets skipped, 9 stored files that no entry uses, 23.1 MB). New entries still link the maker's own sheet; only the copy is missing. Recommended: raise the repo variable `MIRROR_BUDGET_MB` to 4096, still inside R2's free 10 GB. It is an R2 setting, so Cameron decides.
+
 ## Findings and gotchas
 
 - Text pulled out of a datasheet PDF can scramble its tables. FW1906's gave 3.0 V where the page prints 3.5 V. Look at the rendered page when the row reads oddly.
@@ -147,8 +149,7 @@ One ambient-light program is waiting for an answer Cameron was asked for in the 
 - Fuwei Electronics (fuweidianzi.cn, plain HTTP) publishes datasheets for its FW parts. ENTTEC's pixel-protocol pages, 404 on 2026-12-11, answer again.
 - Browser tests: `rbuild` on the build host runs three e2e files in 2 minutes with 3 workers. `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright-awesomeled` has to be set.
 - `eslint --fix` used to rewrite words inside quotation marks and break `''` escapes. Fixed 2026-12-30, so a source's words now stay as written. Older quotes may still say "Wi-Fi" where the page says "WiFi".
-- The build host is taken on 2026-12-30 from 2:15 to 7:00 AM PST (10:15–15:00Z).
-
+- With the build host busy (load 57 on 24 threads), four tests in `e2e/table.test.ts` time out or fail. They pass alone with one worker, and in CI.
 - LCSC's search is a POST to `wmsc.lcsc.com/ftps/wm/search/v3/global`. Exact hits are in `exactMatchResult`, not in `productSearchResultVO`.
 - Titan's PDFs open only with a titanmec.com Referer, so a plain request makes them look dead.
 - The local server for the built site used to serve `/Pixels` on Windows, where Cloudflare answers 404. It minds capitals now.
