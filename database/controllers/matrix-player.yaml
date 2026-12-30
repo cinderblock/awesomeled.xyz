@@ -1,0 +1,112 @@
+name: MATRIX-Player
+status: active
+creator:
+  name: Diamex
+  url: https://www.diamex-shop.de
+  page: https://www.diamex-shop.de/MATRIX-Player-bis-zu-1024-WS2812-LEDs-einfach-ansteuern
+notes:
+  USB interface that lets a PC drive one line of up to 1024 LEDs with JINX! or GLEDIATOR. It stores
+  nothing and needs the PC running. Several can share one PC, each on its own USB port. Screw terminals
+  and a cable are extra.
+inputs:
+  physical:
+    USB: micro-USB
+    buttons: 1
+  protocols:
+    - TPM2
+  standalone: false
+outputs:
+  count: 1
+  connector: Solder pads or M3 ring lugs; screw terminal optional
+  clocked: false
+  pixels:
+    max_per_output: 1024
+    max_total: 1024
+  protocols:
+    - WS2811
+    - WS2812
+    - SK6812
+    - UCS1903
+    - PL9823
+    - APA104
+    - APA106
+  driver:
+    buffered: true
+    notes: 5 V output level
+power:
+  connector: Solder pads or micro-USB
+  voltage:
+    min: 5
+    max: 5
+case:
+  dimensions: 45x25mm
+core:
+  family: ARM Cortex-M0
+  clock: 48000000
+images:
+  - file: matrix-player.webp
+    source: https://www.diamex-shop.de/MATRIX-Player-bis-zu-1024-WS2812-LEDs-einfach-ansteuern
+    credit: Diamex
+other_links:
+  - https://www.diamex-shop.de/mediafiles/LG/MatrixPlayer.zip
+price:
+  amount: 19.9
+  currency: EUR
+price_source:
+  vendor: Diamex
+  url: https://www.diamex-shop.de/MATRIX-Player-bis-zu-1024-WS2812-LEDs-einfach-ansteuern
+  part: '150060'
+  retrieved: '2026-12-30'
+  notes:
+    Includes 19% German VAT. A connection kit (screw terminal, lugs, and screws) is €2 more, and
+    a micro-USB cable is €2 more
+software:
+  works_with:
+    - JINX!
+    - GLEDIATOR
+sources:
+  status:
+    url: https://www.diamex-shop.de/MATRIX-Player-bis-zu-1024-WS2812-LEDs-einfach-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Sofort verfügbar' (available now)"
+  inputs.physical:
+    url: https://www.diamex-shop.de/MATRIX-Player-bis-zu-1024-WS2812-LEDs-einfach-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'1 Taste zur Bedienung des Players'; 'Micro-USB 2.0 Anschluß als virtueller COM-Port'"
+  inputs.protocols:
+    url: https://www.diamex-shop.de/MATRIX-Player-bis-zu-1024-WS2812-LEDs-einfach-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Daten im TPM2-Format'"
+  inputs.standalone:
+    url: https://www.diamex-shop.de/mediafiles/LG/MatrixPlayer.zip
+    retrieved: '2026-12-30'
+    notes: "Manual, page 1: 'Der MATRIX-Player fungiert dabei als Signalwandler zur Übertragung der
+      Daten vom Computer'"
+  outputs.driver:
+    url: https://www.diamex-shop.de/mediafiles/LG/MatrixPlayer.zip
+    retrieved: '2026-12-30'
+    notes: "Manual, page 1: 'Ausgangspegel: 5 Volt'. No driver IC is named"
+  outputs.pixels:
+    url: https://www.diamex-shop.de/MATRIX-Player-bis-zu-1024-WS2812-LEDs-einfach-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Maximale Anzahl: 1024 Leuchtdioden'"
+  outputs.protocols:
+    url: https://www.diamex-shop.de/mediafiles/LG/MatrixPlayer.zip
+    retrieved: '2026-12-30'
+    notes: "Manual, page 1: 'Led-Typen: WS2812 (kompatibel WS2811, SK6812, UCS1903, PL9823, APA104/106)'"
+  power.voltage:
+    url: https://www.diamex-shop.de/mediafiles/LG/MatrixPlayer.zip
+    retrieved: '2026-12-30'
+    notes: "Manual, page 1: 'Stromaufnahme (5V USB): ca. 20mA'"
+  core:
+    url: https://www.diamex-shop.de/mediafiles/LG/MatrixPlayer.zip
+    retrieved: '2026-12-30'
+    notes: "Manual, page 1: 'ARM Cortex-M0, 32-Bit Microcontroller mit 48 MHz Taktfrequenz'"
+  case.dimensions:
+    url: https://www.diamex-shop.de/MATRIX-Player-bis-zu-1024-WS2812-LEDs-einfach-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Platinengröße: 45 x 25mm'"
+  software.works_with:
+    url: https://www.diamex-shop.de/MATRIX-Player-bis-zu-1024-WS2812-LEDs-einfach-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Mit verfügbarer Freeware (Jinx!; gLEDiator)'"

@@ -1,0 +1,108 @@
+name: LED-Player-F
+status: active
+creator:
+  name: Diamex
+  url: https://www.diamex-shop.de
+  page: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+notes:
+  "The smallest of Diamex's players: it keeps up to 30 TPM2 effect files in its own memory, with no card, and starts them by button or by four control inputs. Also shows live data
+  from a PC over USB. Meant for models and effects lighting. It fits a breadboard once pin headers are
+  soldered on."
+inputs:
+  physical:
+    USB: micro-USB
+    buttons: 1
+    triggers: 4
+  protocols:
+    - TPM2
+  standalone: true
+outputs:
+  count: 1
+  connector: Screw terminal
+  clocked: false
+  pixels:
+    max_per_output: 256
+    max_total: 256
+  protocols:
+    - WS2812B
+    - PL9823
+    - APA106
+    - SK6812 (RGB)
+    - SK6812 (RGBW)
+  driver:
+    buffered: true
+    notes: 5 V output level
+power:
+  connector: Screw terminal or micro-USB
+  voltage:
+    min: 5
+    max: 5
+case:
+  dimensions: 31x20mm
+data:
+  storage:
+    - type: flash
+      features:
+        - 8 MB, up to 30 TPM2 files
+images:
+  - file: led-player-f.webp
+    source: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    credit: Diamex
+other_links:
+  - https://www.diamex-shop.de/mediafiles/LG/Player-F_10.zip
+price:
+  amount: 19.9
+  currency: EUR
+price_source:
+  vendor: Diamex
+  url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+  part: '150189'
+  retrieved: '2026-12-30'
+  notes: Includes 19% German VAT. €17.90 each from 3, €14.90 each from 5. A micro-USB cable is €2 more
+software:
+  works_with:
+    - JINX!
+sources:
+  status:
+    url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Sofort verfügbar' (available now)"
+  inputs.physical:
+    url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes:
+      "'Taste zur Bedienung des Players'; 'Steuerleitungen zum Sofortstart von max. 15 Dateien';
+      the board has inputs IN0 to IN3"
+  inputs.protocols:
+    url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Dateien und serielle Daten im TPM2-Format'"
+  outputs.driver:
+    url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'LED-Ausgangspegel 5 Volt'. No driver IC is named"
+  outputs.pixels:
+    url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Maximale Anzahl: 256 Leuchtdioden'"
+  outputs.protocols:
+    url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes:
+      "'Es können alle WS2812 kompatiblen LEDs (z.B. WS2812, PL9823, APA-106, SK6812 [RGBW]) oder
+      Stripes benutzt werden'; 'Unterstützung von RGB und RGBW-LEDs'"
+  power.voltage:
+    url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Stromversorgung über USB-Port oder LED-Anschluss 5 Volt'"
+  case.dimensions:
+    url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Platinengröße: ca. 31 x 20 mm'"
+  data.storage:
+    url: https://www.diamex-shop.de/LED-Player-F-WS2812-aus-Flash-Speicher-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Integrierter Flash-Speicher 8 Megabyte'; 'Maximal 30 Dateien (Sequenzen)'"
+technical_notes:
+  - Power it from USB or from the screw terminal, never both at once
+  - Files are loaded with a Windows program from Diamex

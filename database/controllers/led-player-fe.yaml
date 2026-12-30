@@ -1,0 +1,120 @@
+name: LED-Player-FE
+status: active
+creator:
+  name: Diamex
+  url: https://www.diamex-shop.de
+  page: https://www.diamex-shop.de/LED-Player-FE-WS2812-aus-Flash-Speicher-16-MB-oder-vom-PC-ansteuern
+notes:
+  Plays up to 50 TPM2 effect files from its own memory on up to 600 LEDs, started by its buttons
+  or by six control inputs, or shows live data from a PC over USB. Meant for models, displays, and effects
+  lighting. Its files and program do not work with the LED-Player-F or F2.
+inputs:
+  physical:
+    USB: mini-USB
+    buttons: 2
+    triggers: 6
+  protocols:
+    - TPM2
+  standalone: true
+outputs:
+  count: 1
+  connector: Screw terminal
+  clocked: false
+  pixels:
+    max_per_output: 600
+    max_total: 600
+  protocols:
+    - WS2811
+    - WS2812B
+    - PL9823
+    - APA106
+    - SK6812 (RGB)
+    - SK6812 (RGBW)
+  driver:
+    buffered: true
+    notes: 5 V output level
+power:
+  connector: Screw terminal or mini-USB
+  voltage:
+    min: 5
+    max: 5
+case:
+  dimensions: 55x22mm
+data:
+  storage:
+    - type: flash
+      features:
+        - 16 MB, about 14.5 MB of it for up to 50 TPM2 files
+datasheet:
+  url: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
+  language: de
+  version: Rev. 11/22
+  date: 2022-11
+images:
+  - file: led-player-fe.webp
+    source: https://www.diamex-shop.de/LED-Player-FE-WS2812-aus-Flash-Speicher-16-MB-oder-vom-PC-ansteuern
+    credit: Diamex
+price:
+  amount: 24.9
+  currency: EUR
+price_source:
+  vendor: Diamex
+  url: https://www.diamex-shop.de/LED-Player-FE-WS2812-aus-Flash-Speicher-16-MB-oder-vom-PC-ansteuern
+  part: '150240'
+  retrieved: '2026-12-30'
+  notes: Includes 19% German VAT. An acrylic case is €4 more, and a mini-USB cable is €2 more
+related:
+  - type: related
+    ref: controllers/led-player-f2
+    notes: Same idea with 8 MB for 300 LEDs
+software:
+  works_with:
+    - JINX!
+sources:
+  status:
+    url: https://www.diamex-shop.de/LED-Player-FE-WS2812-aus-Flash-Speicher-16-MB-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Sofort verfügbar' (available now)"
+  inputs.physical:
+    url: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'2 Tasten zur Bedienung des Players'; 'Steuerleitungen zum Sofortstart von max. 31 Dateien';
+      Ext1 to Ext6, each switched to ground"
+  inputs.protocols:
+    url: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
+    retrieved: '2026-12-30'
+    notes: "'Dateien und serielle Daten im TPM2-Format'"
+  outputs.driver:
+    url: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
+    retrieved: '2026-12-30'
+    notes: "'LED-Ausgangspegel 5 Volt'. No driver IC is named"
+  outputs.pixels:
+    url: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
+    retrieved: '2026-12-30'
+    notes: "'Maximale Anzahl LEDs: 600'; 'maximal 600 RGB oder RGBW Leuchtdioden'"
+  outputs.protocols:
+    url: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
+    retrieved: '2026-12-30'
+    notes: "'LEDs der Typen WS2812B, PL9823, APA-106, SK6812 und kompatibel'; 'WS2811/12 kompatibles
+      Datenformat 800 kBit'; 'Unterstützung von RGB und RGBW-LEDs'"
+  power.voltage:
+    url: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
+    retrieved: '2026-12-30'
+    notes: "'Schließen Sie nie eine höhere Spannung als 5 Volt'"
+  case.dimensions:
+    url: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
+    retrieved: '2026-12-30'
+    notes: "'Platinengröße: ca. 55 x 22 mm (ohne Gehäuse)'. The shop page says 40 x 21 mm, which doesn't match its own photo"
+  data.storage:
+    url: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
+    retrieved: '2026-12-30'
+    notes: "'Integrierter Flash-Speicher 16 Megabyte (davon ca. 14,5 Megabyte für Daten nutzbar)';
+      'Maximal Anzahl Dateien: 50'"
+  notes:
+    url: https://www.diamex-shop.de/LED-Player-FE-WS2812-aus-Flash-Speicher-16-MB-oder-vom-PC-ansteuern
+    retrieved: '2026-12-30'
+    notes: "'Das Filetool und die Projektdateien sind nicht zum LED-Player-F/F2 kompatibel.'"
+technical_notes:
+  - Power it from USB or from the screw terminal, never both at once
+  - Files are loaded with a Windows program from Diamex

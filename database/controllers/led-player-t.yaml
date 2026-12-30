@@ -1,0 +1,109 @@
+name: LED-Player-T
+status: active
+creator:
+  name: Diamex
+  url: https://www.diamex-shop.de
+  page: https://www.diamex-shop.de/LED-Player-T-Effekte-TPM2-von-SD-Karte-und-USB-abspielen
+notes: Boxed player with a 4-digit display and an infrared remote. It runs its own built-in effects,
+  plays TPM2 files from a microSD card, or shows live data from a PC over USB, on up to 1024 LEDs. It
+  has no network.
+inputs:
+  physical:
+    USB: mini-USB
+    buttons: 4
+    IR: true
+  protocols:
+    - TPM2
+  standalone: true
+outputs:
+  count: 1
+  connector: Screw terminal
+  clocked: false
+  pixels:
+    max_per_output: 1024
+    max_total: 1024
+  protocols:
+    - WS2812B
+    - PL9823
+    - APA106
+    - SK6812 (RGB)
+    - SK6812 (RGBW)
+power:
+  connector: Screw terminal or mini-USB
+  voltage:
+    min: 5
+    max: 5
+case:
+  dimensions: 73x45x15mm
+  material: Acrylic
+data:
+  storage:
+    - type: microSD
+      max_size: 32
+      features:
+        - FAT32
+datasheet:
+  url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-T_DE.pdf
+  language: de
+  version: Rev. 01/17
+  date: 2017-01
+images:
+  - file: led-player-t.webp
+    source: https://www.diamex-shop.de/LED-Player-T-Effekte-TPM2-von-SD-Karte-und-USB-abspielen
+    credit: Diamex
+price:
+  amount: 49.9
+  currency: EUR
+price_source:
+  vendor: Diamex
+  url: https://www.diamex-shop.de/LED-Player-T-Effekte-TPM2-von-SD-Karte-und-USB-abspielen
+  part: '150094'
+  retrieved: '2026-12-30'
+  notes: Includes 19% German VAT. The remote is included. A mini-USB cable is €2 more
+software:
+  works_with:
+    - JINX!
+    - GLEDIATOR
+sources:
+  status:
+    url: https://www.diamex-shop.de/LED-Player-T-Effekte-TPM2-von-SD-Karte-und-USB-abspielen
+    retrieved: '2026-12-30'
+    notes: "'Sofort verfügbar' (available now)"
+  inputs.physical:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-T_DE.pdf
+    retrieved: '2026-12-30'
+    notes: "'4 Tasten zur Bedienung'; 'Infrarot-Fernbedienung zur drahtlosen Auswahl der Effekte';
+      'USB 2.0 Anschluß, virtueller COM-Port'"
+  inputs.protocols:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-T_DE.pdf
+    retrieved: '2026-12-30'
+    notes: "'Serielle Daten im TPM2-Format (Jinx, Glediator)'"
+  outputs.pixels:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-T_DE.pdf
+    retrieved: '2026-12-30'
+    notes: "'Maximale Anzahl: 1024 Leuchtdioden'"
+  outputs.protocols:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-T_DE.pdf
+    retrieved: '2026-12-30'
+    notes: "'LEDs der Typen WS2812B, PL9823, APA-106, SK6812 und kompatibel'; 'WS2812 (RGB), SK6812
+      (RGBW)'"
+  power.voltage:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-T_DE.pdf
+    retrieved: '2026-12-30'
+    notes: "'Schließen Sie nie eine höhere Spannung als 5 Volt'; 'Stromaufnahme bei 5V max. 100mA'"
+  case:
+    url: https://www.diamex-shop.de/LED-Player-T-Effekte-TPM2-von-SD-Karte-und-USB-abspielen
+    retrieved: '2026-12-30'
+    notes: "'Plexiglasgehäuse mit den Maßen ca.: 73 x 45 x 15mm'; 'Gehäusefarbe kann variieren'"
+  data.storage:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-T_DE.pdf
+    retrieved: '2026-12-30'
+    notes: "'Einschub für Micro-SD-Karte bis 32GB im Fat32-Format'"
+  software.works_with:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-T_DE.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'Programme wie JINX oder GLEDIATOR können TPM2-Daten direkt auf den virtuellen USB-COM-Port
+      ausgeben'"
+technical_notes:
+  - Power it from USB or from the screw terminal, never both at once
