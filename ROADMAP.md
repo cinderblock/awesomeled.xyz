@@ -54,8 +54,12 @@ The milestones being worked through now, in order, are in
   Socapex, SP13/SP17, TeePlug, WAGO 221, Wieland RST — distributors block
   scripts), 23 pixel ICs and 20 pixels (no distributor stocks them; lot-only
   AliExpress listings), quote-only commercial systems (Lumisphere, Glasson,
-  TMB, LEDSnaps, ENTTEC SMART PXL, Schnick-Schnack). `node
-scripts/check-links.ts --prices` lists undated/stale prices
+  TMB, LEDSnaps, ENTTEC SMART PXL, Schnick-Schnack). The 169 pixel parts
+  without a price were looked up at LCSC and JLCPCB again on 2026-12-30: 22
+  got one. Five are listed but out of stock (NS107S-2020, SM16825E,
+  LC8812B-RGBW, SK6808SIDE-A, and SK6851N-RG); the rest aren't listed.
+  `node scripts/check-links.ts --prices` lists undated and stale prices;
+  `node scripts/check-prices.ts` reads the recorded ones again at their shops
 - Remaining images (2026-11-18 pass covered 73% of hardware entries; every
   skip has a reason in `plans/assets-research/`): molex.com /
   phoenixcontact.com block bots (XH, PicoBlade, Mini-Fit Jr, KK, MSTB),

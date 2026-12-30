@@ -60,7 +60,7 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 
 - [ ] Prices, photos, and datasheets, where a new source exists. What was already searched: ROADMAP.md "Data backlog", [data-freshness/findings](data-freshness/findings/), and [assets-research](assets-research/)
 - [x] Input thresholds and idle current from datasheets the list already links (done in milestone 1)
-- [ ] Diffusive materials: typical prices and whether each is still sold
+- [x] Diffusive materials: 17 of the 20 named products are confirmed as still sold, 10 have a price with its size, and 11 have the maker's own figure for light passed or diffusion angle. No price: BrightView, Luminit, HARMONIA, and Makrolon DQ sell by quote; Perspex Diffuse and G-Lux had none in a readable shop. 3M's site refuses scripts, and nobody says whether Lexan DLCW is still made. The table keeps its price band, since the pieces sold differ in size
 - [ ] Controllers' and adapters' buffer ICs
 
 ### 4. The designer can finish more designs
@@ -74,7 +74,7 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 
 - [ ] Read a year of the monthly report and list what a person did by hand
 - [x] The datasheet robot's pull request closed itself when one host was down: each run now starts from the mirrors the last unmerged run made
-- [ ] Prices with a machine-readable source are checked by the monthly run
+- [x] The monthly run reads prices again at their shops (`scripts/check-prices.ts`). On its first run, 2026-12-30: 283 of 379 confirmed, 19 LCSC prices rewritten, 8 corrected by hand, and 72 on pages with no readable price (Waytek, Fisheries Supply, TI's single-piece prices, OSH Park, and Raspberry Pi's PDFs are most of them). Confirmed ones go in a pull request; changed ones are listed in the rolling issue
 
 ### 6. Speed and feel on a phone
 
