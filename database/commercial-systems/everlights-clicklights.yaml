@@ -9,6 +9,10 @@ notes:
   separately and has a white LED beside the colors, about 70 lumens. They face outward or downward,
   run on 24 V, and are rated IP68. The maker doesn't say how many lights are in a strand."
 core_tech: EverLights app and Smart Bridge
+images:
+  - file: everlights-clicklights.webp
+    source: https://myeverlights.com/product/clicklights-bundle-preview/
+    credit: EverLights
 links:
   product: https://myeverlights.com/product/clicklights-bundle-preview/
 pricing:
