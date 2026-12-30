@@ -155,6 +155,7 @@ export const IGNORED_COMMITS = new Set([
   'd282db3e19a3c54e9739e42aa9c9551ef4abf25b', // boards sold with the product: host -> uses, from quotes already recorded (4)
   '1dddfd51ad53221ca9131fd5b468c505de2c6b61', // links and names the 53 new entries needed
   '73e1618db5989bffa960925705d96be7d76ed568', // names and links the show controllers and new pixel ICs needed
+  '322a7638ab4a692727100b32fc89b599e523c2ae', // the first PiCap's link to its successor
 ]);
 
 /**
