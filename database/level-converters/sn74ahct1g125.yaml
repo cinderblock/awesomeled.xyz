@@ -1,0 +1,93 @@
+name: SN74AHCT1G125
+status: active
+creator: Texas Instruments
+notes: >-
+  One gate of the 74AHCT125 in a 5-pin package: a single 5 V buffer whose input reads 3.3 V logic
+  as high. For boards that drive one or two pixel data lines and have no room for a 14-pin chip.
+aliases:
+  - 74AHCT1G125
+  - SN74AHCT1G125DBVR
+  - SN74AHCT1G125DCKR
+  - SN74AHCT1G125DRLR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
+  version: Rev P
+  language: en
+  date: '2024-03'
+electrical:
+  supply_voltage: 4.5-5.5V
+  output_current: 8mA
+  input_high_voltage: 2V
+  input_high_voltage_notes: 'VCC = 4.5 V to 5.5 V'
+images:
+  - file: sn74ahct1g125.webp
+    source: https://www.ti.com/product/SN74AHCT1G125
+    credit: Texas Instruments
+io:
+  channels: 1
+  direction: fixed
+  buffered: true
+links:
+  product: https://www.ti.com/product/SN74AHCT1G125
+physical:
+  packages:
+    - SOT-23-5
+    - SC-70-5
+    - SOT-553-5
+price:
+  - qty: 1
+    price: 0.139
+    sku: SN74AHCT1G125DBVR
+  - qty: 1000
+    price: 0.048
+    sku: SN74AHCT1G125DBVR
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN74AHCT1G125
+  vendor: TI
+related:
+  - type: variant
+    ref: level-converters/sn74ahct125n
+    notes: Four of the same buffers in one 14-pin part
+    source:
+      url: https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf
+      retrieved: '2026-12-30'
+      notes: "Title: 'Quadruple Bus Buffer Gates With 3-State Outputs'; same AHCT family, supply range, VIH and drive"
+sources:
+  status:
+    url: https://www.ti.com/product/SN74AHCT1G125
+    retrieved: '2026-12-30'
+    notes: 'TI product page status ACTIVE'
+  aliases:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS378P: title + Package Option Addendum (DBV = SOT-23-5, DCK = SC70-5, DRL = SOT-553-5)'
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SCLS378P, Package Information: 'DBV (SOT-23, 5)', 'DCK (SC-70, 5)', 'DRL (SOT-553, 5)'"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
+    retrieved: '2026-12-30'
+    notes: "'Operating range of 4.5V to 5.5V'"
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
+    retrieved: '2026-12-30'
+    notes: "'±8mA output drive at 5V'"
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SCLS378P, 5.3 Recommended Operating Conditions: VIH min 2 V, VIL max 0.8 V, VCC 4.5 V to 5.5 V; 'Inputs are TTL-voltage compatible'"
+  io.channels:
+    url: https://www.ti.com/product/SN74AHCT1G125
+    retrieved: '2026-12-30'
+    notes: 'Number of channels 1'
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
+    retrieved: '2026-12-30'
+    notes: "'When OE is low, data is passed from the A input to the Y output.'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf
+    retrieved: '2026-12-30'
+    notes: "'The SN74AHCT1G125 device is a single bus buffer gate/line driver with 3-state output.'"

@@ -234,8 +234,14 @@ raspberrypi
 rebrands
 reoptimize
 repointed
+Alexa
+downlights
+Itsy
+luminaires
 Sanan
+Schmitt
 Schottky
+Sidus
 skus
 Sonoff
 stackable

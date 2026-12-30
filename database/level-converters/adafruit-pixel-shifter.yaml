@@ -1,0 +1,58 @@
+name: Adafruit Pixel Shifter
+status: active
+creator:
+  name: Adafruit
+  url: https://www.adafruit.com
+  page: https://www.adafruit.com/product/6066
+notes:
+  Solder-free board that raises a 3.3 V data line, and a clock line if there is one, to 5 V. It makes
+  its own 5 V from the 3 V to 5 V supply, and has an inverted data output for pixels such as the TM1814.
+  A small pixel on the board shows whether data is arriving.
+electrical:
+  supply_voltage: 3-5V
+images:
+  - file: adafruit-pixel-shifter.webp
+    source: https://www.adafruit.com/product/6066
+    credit: Adafruit Industries
+io:
+  channels: 2
+  direction: fixed
+  buffered: true
+links:
+  product: https://www.adafruit.com/product/6066
+other_links:
+  - https://learn.adafruit.com/adafruit-pixel-shifter
+price: 4.5
+price_source:
+  part: '6066'
+  retrieved: '2026-12-30'
+  url: https://www.adafruit.com/product/6066
+  vendor: Adafruit
+  notes: Out of stock on the day; not marked discontinued
+sources:
+  status:
+    url: https://www.adafruit.com/product/6066
+    retrieved: '2026-12-30'
+    notes: Listed at $4.50, out of stock, not marked discontinued
+  notes:
+    url: https://www.adafruit.com/product/6066
+    retrieved: '2026-12-30'
+    notes: "'On-board is a tiny 5V voltage generator, two shifters and one inverter.'; 'some funky
+      variants like the TM1814 that want inverted signal levels'; 'simple, low-cost, and solder-free';
+      'there's a single tiny NeoPixel on the Data line'"
+  electrical.supply_voltage:
+    url: https://www.adafruit.com/product/6066
+    retrieved: '2026-12-30'
+    notes: "'Provide it 3-5V power (it only needs a few milliamps)'"
+  io.channels:
+    url: https://www.adafruit.com/product/6066
+    retrieved: '2026-12-30'
+    notes: "'it will shift up to two signal lines, with one of them also available as an inverted output'"
+  io.direction:
+    url: https://learn.adafruit.com/adafruit-pixel-shifter?view=all
+    retrieved: '2026-12-30'
+    notes: DAT and CLK are inputs; D5, !D5 and C5 are outputs
+  io.buffered:
+    url: https://www.adafruit.com/product/6066
+    retrieved: '2026-12-30'
+    notes: "'The onboard 74HCT2G34 shifter can easily handle 10MHz signals'"

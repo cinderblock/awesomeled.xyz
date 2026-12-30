@@ -1,0 +1,86 @@
+name: TXS0102
+status: active
+creator: Texas Instruments
+notes: >-
+  Two-bit translator that senses the direction itself, made for short I2C and UART links between
+  chips. Pull-up resistors hold its outputs, so it is a weak choice for a pixel data line: use a
+  buffer such as the 74AHCT125 for that.
+aliases:
+  - TXS0102DCTR
+  - TXS0102DCUR
+  - TXS0102DQER
+  - TXS0102DQMR
+  - TXS0102YZPR
+  - TXS0102DTTR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/txs0102.pdf
+  version: Rev L
+  language: en
+  date: '2026-01'
+electrical:
+  supply_voltage: 1.65-5.5V
+  supply_voltage_notes: A port 1.65-3.6 V, B port 2.3-5.5 V (VCCA ≤ VCCB)
+  input_high_voltage: 2.9V
+  input_high_voltage_notes: 'Dual supply: VCCA - 0.4 V on the A side, so 2.9 V with VCCA at 3.3 V'
+images:
+  - file: txs0102.webp
+    source: https://www.ti.com/product/TXS0102
+    credit: Texas Instruments
+io:
+  channels: 2
+  direction: auto
+  buffered: false
+links:
+  product: https://www.ti.com/product/TXS0102
+physical:
+  packages:
+    - SSOP-8
+    - VSSOP-8
+    - X2SON-8
+    - SON-8
+    - DSBGA-8
+price:
+  - qty: 1
+    price: 0.647
+    sku: TXS0102DCUR
+  - qty: 1000
+    price: 0.262
+    sku: TXS0102DCUR
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/TXS0102
+  vendor: TI
+sources:
+  status:
+    url: https://www.ti.com/product/TXS0102
+    retrieved: '2026-12-30'
+    notes: 'TI product page status ACTIVE'
+  aliases:
+    url: https://www.ti.com/lit/ds/symlink/txs0102.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCES640L: title + Package Option Addendum (DCT = SSOP, DCU = VSSOP, DQE = X2SON, DQM = SON, YZP and DTT = DSBGA)'
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/txs0102.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCES640L, Package Information: SSOP (DCT), VSSOP (DCU), X2SON (DQE), SON (DQM), DSBGA (YZP, DTT), 8 pins'
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/txs0102.pdf
+    retrieved: '2026-12-30'
+    notes: "'1.65V to 3.6V on A port and 2.3V to 5.5V on B port (VCCA ≤ VCCB)'"
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/txs0102.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCES640L, 5.3 Recommended Operating Conditions: VIH A-port I/Os min VCCI - 0.4 V at VCCA = 2.3 V to 3.6 V'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/txs0102.pdf
+    retrieved: '2026-12-30'
+    notes: "'This two-bit non-inverting translator'"
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/txs0102.pdf
+    retrieved: '2026-12-30'
+    notes: "'No direction-control signal needed'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/txs0102.pdf
+    retrieved: '2026-12-30'
+    notes: "'pass-gate architecture with edge-rate accelerators (one-shots)'; 'pull-up resistors are included on the device for dc current sourcing'; 'TI recommends careful PCB layout practices with short PCB trace lengths to avoid excessive capacitive loading'"

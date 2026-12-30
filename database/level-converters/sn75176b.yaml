@@ -1,0 +1,97 @@
+name: SN75176B
+status: active
+creator: Texas Instruments
+notes: >-
+  5 V RS-485 transceiver with one driver and one receiver. One at each end of a twisted pair
+  carries a data line over a long cable. The driver input reads 3.3 V logic as high. Its 8-pin
+  pinout is the industry standard that parts such as the MAX3485 follow.
+aliases:
+  - SN75176
+  - '75176'
+  - SN75176BP
+  - SN75176BD
+  - SN75176BDR
+  - SN75176BPSR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
+  version: Rev I
+  language: en
+  date: '2025-08'
+electrical:
+  supply_voltage: 4.75-5.25V
+  output_current: 60mA
+  output_current_notes: driver; 8 mA for the receiver output
+  input_high_voltage: 2V
+  input_high_voltage_notes: 'D, DE and RE inputs, VCC = 4.75 V to 5.25 V'
+images:
+  - file: sn75176b.webp
+    source: https://www.ti.com/product/SN75176B
+    credit: Texas Instruments
+io:
+  channels: 1
+  buffered: true
+  differential: true
+links:
+  product: https://www.ti.com/product/SN75176B
+physical:
+  packages:
+    - DIP-8
+    - SOIC-8
+    - SOP-8
+price:
+  - qty: 1
+    price: 2.529
+    sku: SN75176BP
+  - qty: 1000
+    price: 1.129
+    sku: SN75176BP
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN75176B
+  vendor: TI
+related:
+  - type: compatible
+    ref: level-converters/max3485
+    notes: 3.3 V transceiver in the same 75176 pinout
+    source:
+      url: https://www.analog.com/media/en/technical-documentation/data-sheets/MAX3483-MAX3491.pdf
+      retrieved: '2026-12-30'
+      notes: "'Industry Standard 75176 Pinout (MAX3483/MAX3485/MAX3486)'"
+sources:
+  status:
+    url: https://www.ti.com/product/SN75176B
+    retrieved: '2026-12-30'
+    notes: 'TI product page status ACTIVE'
+  aliases:
+    url: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS101I: title + Package Option Addendum (P = PDIP, D = SOIC, PS = SOP)'
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SLLS101I, Package Information: 'D (SOIC, 8)', 'P (PDIP, 8)', 'PS (SOP, 8)'"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS101I, 5.2 Recommended Operating Conditions: VCC 4.75 V to 5.25 V'
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
+    retrieved: '2026-12-30'
+    notes: "'The driver is designed for up to 60mA of sink or source current.'; 5.2: receiver IOL max 8 mA"
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SLLS101I, 5.2 Recommended Operating Conditions: VIH (D, DE, and RE) min 2 V, VIL max 0.8 V'
+  io.channels:
+    url: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
+    retrieved: '2026-12-30'
+    notes: "'combine a 3-state differential line driver and a differential input line receiver'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
+    retrieved: '2026-12-30'
+    notes: "'Designed for multipoint transmission on long bus lines in noisy environments'"
+  io.differential:
+    url: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
+    retrieved: '2026-12-30'
+    notes: "'SNx5176B Differential Bus Transceivers'; 'Meets or exceeds the requirements of ANSI standards TIA/EIA-422-B and TIA/EIA-485-A'"

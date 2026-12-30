@@ -1,0 +1,105 @@
+name: SN74AHCT245
+status: active
+creator: Texas Instruments
+notes: >-
+  Eight 5 V buffers in one 20-pin chip, with the direction set by a DIR pin. Its inputs read 3.3
+  V logic as high, so one chip shifts eight pixel data lines. The AHCT version of the 74HCT245,
+  with more output drive (8 mA against 6 mA).
+aliases:
+  - 74AHCT245
+  - SN74AHCT245N
+  - SN74AHCT245DWR
+  - SN74AHCT245PWR
+  - SN74AHCT245DBR
+  - SN74AHCT245DGVR
+  - SN74AHCT245DGSR
+  - SN74AHCT245NSR
+  - SN74AHCT245RGYR
+  - SN74AHCT245RKSR
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn74ahct245.pdf
+  version: Rev S
+  language: en
+  date: '2023-07'
+electrical:
+  supply_voltage: 4.5-5.5V
+  output_current: 8mA
+  input_high_voltage: 2V
+  input_high_voltage_notes: 'VCC = 4.5 V to 5.5 V'
+images:
+  - file: sn74ahct245.webp
+    source: https://www.ti.com/product/SN74AHCT245
+    credit: Texas Instruments
+io:
+  channels: 8
+  direction: dir-pin
+  buffered: true
+links:
+  product: https://www.ti.com/product/SN74AHCT245
+physical:
+  packages:
+    - DIP-20
+    - SOIC-20
+    - SOP-20
+    - SSOP-20
+    - TSSOP-20
+    - TVSOP-20
+    - VSSOP-20
+    - VQFN-20
+price:
+  - qty: 1
+    price: 0.944
+    sku: SN74AHCT245N
+  - qty: 1000
+    price: 0.382
+    sku: SN74AHCT245N
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN74AHCT245
+  vendor: TI
+related:
+  - type: variant
+    ref: level-converters/sn74hct245
+    notes: Same octal transceiver in the HCT family
+    source:
+      url: https://www.ti.com/lit/ds/symlink/sn74hct245.pdf
+      retrieved: '2026-12-30'
+      notes: "Title: 'Octal Bus Transceivers With 3-State Outputs'; '±6-mA output drive at 5 V'"
+sources:
+  status:
+    url: https://www.ti.com/product/SN74AHCT245
+    retrieved: '2026-12-30'
+    notes: 'TI product page status ACTIVE'
+  aliases:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct245.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS233S: title + Package Option Addendum (N = PDIP, DW = SOIC, PW = TSSOP, DB = SSOP, DGV = TVSOP, DGS = VSSOP, NS = SOP, RGY and RKS = VQFN)'
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct245.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS233S, Package Information for the SN74AHCT245: VQFN (RGY, RKS), PDIP (N), SOP (NS), SSOP (DB), TVSOP (DGV), SOIC (DW), TSSOP (PW), VSSOP (DGS), 20 pins'
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct245.pdf
+    retrieved: '2026-12-30'
+    notes: "'These parts operate from 4.5 V to 5.5 V.'"
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct245.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS233S, 6.3 Recommended Operating Conditions: IOH max -8 mA, IOL max 8 mA'
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct245.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SCLS233S, 6.3 Recommended Operating Conditions: VIH min 2 V, VIL max 0.8 V, VCC 4.5 V to 5.5 V; 'Inputs are TTL-voltage compatible'"
+  io.channels:
+    url: https://www.ti.com/product/SN74AHCT245
+    retrieved: '2026-12-30'
+    notes: 'Number of channels 8'
+  io.direction:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct245.pdf
+    retrieved: '2026-12-30'
+    notes: "'designed for asynchronous two-way communication between data buses', in the direction set by the 'logic level at the direction-control (DIR) input'"
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/sn74ahct245.pdf
+    retrieved: '2026-12-30'
+    notes: "Title 'Octal Bus Transceivers With 3-State Outputs'; 6.3: IOH -8 mA, IOL 8 mA"

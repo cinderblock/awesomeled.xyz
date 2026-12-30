@@ -1,0 +1,99 @@
+name: SN74LV1T125
+status: active
+creator: Texas Instruments
+notes: >-
+  A single buffer made for level shifting: its output follows its own supply, and its input
+  threshold is low enough for logic one step down, so on 5 V it takes 3.3 V data. The SN74LV1T34
+  with an output-enable pin added.
+aliases:
+  - 74LV1T125
+  - SN74LV1T125DBVR
+  - SN74LV1T125DBVRG4
+  - SN74LV1T125DCKR
+  - SN74LV1T125DCKRG4
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf
+  version: Rev D
+  language: en
+  date: '2024-03'
+electrical:
+  supply_voltage: 1.8-5.5V
+  output_current: 8mA
+  output_current_notes: at 5 V; 7 mA at 3.3 V
+  input_high_voltage: 2.03V
+  input_high_voltage_notes: 'VCC = 4.5 V to 5.0 V, -40 °C to +125 °C; 2.11 V at VCC = 5.5 V'
+images:
+  - file: sn74lv1t125.webp
+    source: https://www.ti.com/product/SN74LV1T125
+    credit: Texas Instruments
+io:
+  channels: 1
+  direction: fixed
+  buffered: true
+links:
+  product: https://www.ti.com/product/SN74LV1T125
+physical:
+  packages:
+    - SOT-23-5
+    - SC-70-5
+price:
+  - qty: 1
+    price: 0.42
+    sku: SN74LV1T125DBVR
+  - qty: 1000
+    price: 0.17
+    sku: SN74LV1T125DBVR
+price_source:
+  notes: list price
+  retrieved: '2026-12-30'
+  url: https://www.ti.com/product/SN74LV1T125
+  vendor: TI
+related:
+  - type: variant
+    ref: level-converters/sn74lv1t34dbvrg4
+    notes: Same single buffer without the output-enable pin
+    source:
+      url: https://www.ti.com/lit/ds/symlink/sn74lv1t34.pdf
+      retrieved: '2026-12-30'
+      notes: "Title 'Single Power Supply Single Buffer GATE CMOS Logic Level Shifter'"
+sources:
+  status:
+    url: https://www.ti.com/product/SN74LV1T125
+    retrieved: '2026-12-30'
+    notes: 'TI product page status ACTIVE'
+  aliases:
+    url: https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS745D: title + Package Option Addendum (DBV = SOT-23-5, DCK = SC70-5; the G4 orderables are listed alongside)'
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf
+    retrieved: '2026-12-30'
+    notes: "TI datasheet SCLS745D, Package Information: 'DBV (SOT-23, 5)', 'DCK (SC70, 5)'"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf
+    retrieved: '2026-12-30'
+    notes: "'Operating range of 1.8V to 5.5V'"
+  electrical.output_current:
+    url: https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf
+    retrieved: '2026-12-30'
+    notes: "'8.0mA output drive at 5V', '7.0mA output drive at 3.3V'"
+  electrical.input_high_voltage:
+    url: https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf
+    retrieved: '2026-12-30'
+    notes: 'TI datasheet SCLS745D, 6.5 Electrical Characteristics: VIH min 2.02 V (25 °C) / 2.03 V (-40 °C to +125 °C) at VCC = 4.5 V to 5.0 V; 2.11 V at 5.5 V'
+  io.channels:
+    url: https://www.ti.com/product/SN74LV1T125
+    retrieved: '2026-12-30'
+    notes: 'Bits (#) 1'
+  io.direction:
+    url: https://www.ti.com/product/SN74LV1T125
+    retrieved: '2026-12-30'
+    notes: 'Direction control (typ) Fixed-direction'
+  io.buffered:
+    url: https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf
+    retrieved: '2026-12-30'
+    notes: "Title 'Single Power Supply Single Buffer Gate with 3-State Output CMOS Logic Level Shifter'"
+  notes:
+    url: https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf
+    retrieved: '2026-12-30'
+    notes: "'The SN74LV1T125 is a single buffer gate with reduced input thresholds to support voltage translation applications.'; 'Up translation: ... 3.3V to 5.0V at 5.0V VCC'; 'Logic output is referenced to VCC'"
