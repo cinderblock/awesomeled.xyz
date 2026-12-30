@@ -498,6 +498,7 @@
     },
     "programming_language": {
       "enum": [
+        "C",
         "C++",
         "C#",
         "GLSL",
@@ -505,6 +506,7 @@
         "JavaScript",
         "Processing",
         "Python",
+        "Rust",
         "Visual Basic",
         "WGSL"
       ],

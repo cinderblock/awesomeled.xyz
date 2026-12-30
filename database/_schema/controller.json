@@ -10,6 +10,13 @@
       "type": "string",
       "description": "Product name"
     },
+    "aliases": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "Other names the product is sold under, such as the maker's model number beside a product name."
+    },
     "status": {
       "anyOf": [
         {

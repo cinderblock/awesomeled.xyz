@@ -15,7 +15,7 @@ power:
 compute:
   soc: ESP32-S3 # spelled as the maker does
   cpu: 2x Xtensa LX7
-  isa: Xtensa # Xtensa, RISC-V, AVR, ARMv6-M, ARMv6Z, ARMv7-M, ARMv7-A, ARMv8-A
+  isa: Xtensa # Xtensa, RISC-V, AVR, ARMv6-M, ARMv6Z, ARMv7-M, ARMv7-A, ARMv8-A, ARMv8-M
   clock_speed: 240MHz
   flash: 16MB # memory grammar: B, kB, MB, GB, TB
   ram: 512kB
@@ -30,7 +30,8 @@ connectivity:
   serial: true
   poe: add-on # true, false or add-on
 io:
-  max_outputs: 8 # usable pixel data outputs
+  max_outputs: 4 # data lines the chip's own hardware drives at once
+  max_outputs_notes: WLED drives up to 12, pins permitting
   storage: microSD # false, microSD, SD or add-on
   bms: false # false, 1S (LiPo charger) or diode
   imu: false # false, true or add-on
