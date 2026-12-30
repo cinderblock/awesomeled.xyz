@@ -3,7 +3,8 @@ import { CopyLinkButton, EntryContribute } from '~/components/entry/EntryActions
 import { KeyValueGrid, Section } from '~/components/entry/EntryDetails';
 import { PageWrapper } from '~/components/layout/PageWrapper';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
-import { EntryLinkRows, FieldSources } from '~/components/ui/EntryLinks';
+import { DeadLinksContext, EntryLinkRows, FieldSources } from '~/components/ui/EntryLinks';
+import { getDeadLinks } from '~/lib/dead-links';
 import { LocalDate } from '~/components/ui/LocalDate';
 import { getDatabase, getRelationGraph, loadProtocols } from '~/lib/data';
 import { breadcrumbJsonLd, pageMeta, pageTitle } from '~/lib/meta';
@@ -67,7 +68,15 @@ export async function clientLoader({ serverLoader }: Route.ClientLoaderArgs) {
 }
 
 /** What a transmitter sends for one protocol, which parts take it, and what drives them */
-export default function ProtocolPage({ loaderData }: Route.ComponentProps) {
+export default function ProtocolRoute({ loaderData }: Route.ComponentProps) {
+  return (
+    <DeadLinksContext value={getDeadLinks(loaderData.protocol)}>
+      <ProtocolPage loaderData={loaderData} />
+    </DeadLinksContext>
+  );
+}
+
+function ProtocolPage({ loaderData }: Pick<Route.ComponentProps, 'loaderData'>) {
   const { protocol, members, worksWith } = loaderData;
   const path = `/protocols/${protocol.id}`;
   const explained = EXPLAINED[protocol.signal];

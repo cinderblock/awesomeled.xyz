@@ -14,7 +14,7 @@ import {
   Link2,
   PencilRuler,
 } from 'lucide-react';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import { parseFilters, getFilterDescription, LIST_VIEW_KEY } from '~/lib/table-state';
 import { CompareButton } from '~/components/compare/CompareTray';
 import { designerHref } from '~/lib/designer/links';
@@ -23,7 +23,8 @@ import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { PageWrapper } from '~/components/layout/PageWrapper';
 import { FeatureBadges } from '~/components/ui/FeatureBadges';
 import { Tooltip } from '~/components/ui/Tooltip';
-import { EntryLinkRows, type FieldSource } from '~/components/ui/EntryLinks';
+import { DeadLinksContext, EntryLinkRows, type FieldSource } from '~/components/ui/EntryLinks';
+import { archivedCopy, getDeadLinks, type DeadLinks } from '~/lib/dead-links';
 import {
   fieldLabel,
   KeyValueGrid,
@@ -157,46 +158,19 @@ interface EntryLink {
   note?: string;
 }
 
-// One item of an entry's `dead_links` array (common.json#/definitions/dead_links)
-interface DeadLink {
-  url: string;
-  archive?: string;
-  notes?: string;
-}
-
-// Newest Wayback Machine capture (their server redirects to it)
-function waybackUrl(url: string): string {
-  return `https://web.archive.org/web/${url}`;
-}
-
-function getDeadLinks(entry: Record<string, unknown>): Map<string, DeadLink> {
-  const map = new Map<string, DeadLink>();
-  if (Array.isArray(entry.dead_links)) {
-    for (const item of entry.dead_links) {
-      if (item && typeof item === 'object' && typeof (item as DeadLink).url === 'string') {
-        map.set((item as DeadLink).url, item as DeadLink);
-      }
-    }
-  }
-  return map;
-}
-
 // Collect external links from the rich nested schema (links.*, creator.page,
 // datasheet.url) plus any legacy top-level url / *_url fields. Links listed in
 // `dead_links` are swapped for their archived copies.
-function getEntryLinks(
-  entry: Record<string, unknown>,
-  deadLinks: Map<string, DeadLink>
-): EntryLink[] {
+function getEntryLinks(entry: Record<string, unknown>, deadLinks: DeadLinks): EntryLink[] {
   const out: EntryLink[] = [];
   const seen = new Set<string>();
   const add = (url: unknown, label: string, icon: EntryLink['icon'], note?: string) => {
     if (typeof url !== 'string' || !url.startsWith('http') || seen.has(url)) return;
     seen.add(url);
-    const dead = deadLinks.get(url);
-    if (dead) {
+    const archived = archivedCopy(deadLinks, url);
+    if (archived) {
       out.push({
-        url: dead.archive ?? waybackUrl(url),
+        url: archived,
         label: `${label} (archived)`,
         icon: Archive,
         deadOriginal: url,
@@ -394,7 +368,15 @@ function isGroup(v: unknown): v is Record<string, unknown> {
 
 const emptySubscribe = () => () => {};
 
-export default function EntryPage({ loaderData }: Route.ComponentProps) {
+export default function EntryRoute({ loaderData }: Route.ComponentProps) {
+  return (
+    <DeadLinksContext value={getDeadLinks(loaderData.entry)}>
+      <EntryPage loaderData={loaderData} />
+    </DeadLinksContext>
+  );
+}
+
+function EntryPage({ loaderData }: Pick<Route.ComponentProps, 'loaderData'>) {
   const { category, entry, links: entryLinks, siblings, imageSizes, fields } = loaderData;
   const connectorNames = loaderData.connectorNames ?? {};
   const nameLinks = loaderData.nameLinks ?? {};
@@ -411,7 +393,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
   const images = entryImages(entry);
   const [activeImage, setActiveImage] = useState(0);
   const hero = images[Math.min(activeImage, images.length - 1)];
-  const deadLinks = getDeadLinks(entry);
+  const deadLinks = useContext(DeadLinksContext);
   const links = getEntryLinks(entry, deadLinks);
   const [modalImage, setModalImage] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -493,11 +475,6 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
   const lists: [string, string[]][] = []; // technical_notes, datasheet_discrepancies
   let variants: Record<string, unknown>[] | null = null;
   const editions = editionRows(entry.datasheet);
-  // An edition whose link is dead opens its archived copy
-  const archivedCopy = (url: string) => {
-    const dead = deadLinks.get(url);
-    return dead ? (dead.archive ?? waybackUrl(url)) : undefined;
-  };
 
   for (const [key, value] of Object.entries(entry)) {
     if (SKIP_KEYS.has(key)) continue;
@@ -650,11 +627,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
             <CopyLinkButton path={`${category.path}/${entry.id}`} />
           </div>
           {entry.creator ? (
-            <CreatorLine
-              creator={entry.creator}
-              categoryPath={category.path}
-              deadLinks={deadLinks}
-            />
+            <CreatorLine creator={entry.creator} categoryPath={category.path} />
           ) : null}
           <FeatureBadges entry={entry} />
           {links.length > 0 && (
@@ -722,7 +695,10 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
 
         {groups.map(([key, group]) => (
           <Section key={key} title={humanize(key)}>
-            {key === 'datasheet' && <DatasheetEditions rows={editions} archived={archivedCopy} />}
+            {key === 'datasheet' && (
+              // An edition whose link is dead opens its archived copy
+              <DatasheetEditions rows={editions} archived={(url) => archivedCopy(deadLinks, url)} />
+            )}
             {/* A Datasheet card can be its editions and nothing else */}
             {Object.values(group).some((v) => v != null) && (
               <KeyValueGrid
@@ -804,7 +780,6 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
   );
 }
 
-// Attribution line under the hero image: links to the original source when known
 /**
  * Attribution under the hero image: credit (linked to the source page), plus
  * the license and a "modified" note for openly licensed images — CC licenses
@@ -812,6 +787,7 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
  * background-removed / cropped / resized by scripts/crop-image.ts).
  */
 function ImageCredit({ image }: { image: EntryImage }) {
+  const deadLinks = useContext(DeadLinksContext);
   if (!image.source && !image.credit) return null;
   const who = image.credit ?? stripSchemaAndWww(image.source ?? '').split('/')[0];
   const licHref = image.license ? licenseUrl(image.license) : undefined;
@@ -819,7 +795,11 @@ function ImageCredit({ image }: { image: EntryImage }) {
     <figcaption className="entry-image-credit">
       Image:{' '}
       {image.source ? (
-        <a href={image.source} target="_blank" rel="noopener noreferrer">
+        <a
+          href={archivedCopy(deadLinks, image.source) ?? image.source}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {who}
         </a>
       ) : (
@@ -857,23 +837,16 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-function CreatorLine({
-  creator,
-  categoryPath,
-  deadLinks,
-}: {
-  creator: unknown;
-  categoryPath: string;
-  deadLinks: Map<string, DeadLink>;
-}) {
+function CreatorLine({ creator, categoryPath }: { creator: unknown; categoryPath: string }) {
+  const deadLinks = useContext(DeadLinksContext);
   if (creator && typeof creator === 'object') {
     const c = creator as { name?: string; url?: string; page?: string };
     let href = c.page || c.url;
     let deadNote: string | undefined;
-    if (href && deadLinks.has(href)) {
-      const dead = deadLinks.get(href)!;
+    const archived = href && archivedCopy(deadLinks, href);
+    if (archived) {
       deadNote = `Original link no longer works (${href}) — showing an archived copy`;
-      href = dead.archive ?? waybackUrl(href);
+      href = archived;
     }
     return (
       <p className="page-description">

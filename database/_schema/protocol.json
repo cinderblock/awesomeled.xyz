@@ -98,7 +98,8 @@
         "latch": { "type": "string", "description": "What makes the new data show" }
       }
     },
-    "sources": { "$ref": "common.json#/definitions/sources" }
+    "sources": { "$ref": "common.json#/definitions/sources" },
+    "dead_links": { "$ref": "common.json#/definitions/dead_links" }
   },
   "definitions": {
     "bits": {

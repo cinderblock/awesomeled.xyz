@@ -1,8 +1,13 @@
+import { createContext, useContext } from 'react';
 import { Link } from 'react-router';
+import { archivedCopy, type DeadLinks } from '~/lib/dead-links';
 import type { LinkItem, LinkRow } from '~/lib/relations';
 import { CATEGORIES, type SourceRecord } from '~/lib/types';
 
 export type FieldSource = SourceRecord;
+
+/** The page's dead links, so a source line opens the archived copy instead */
+export const DeadLinksContext = createContext<DeadLinks>(new Map());
 
 // Long lists collapse the rest behind a tap-to-expand "+N more": rows in the
 // full-width link sections after 24, lists inside a (narrow) field card after
@@ -77,12 +82,14 @@ function hostOf(url: string): string {
  * away, so a long quote doesn't bury a narrow card.
  */
 function SourceLink({ source }: { source: FieldSource }) {
+  const archived = archivedCopy(useContext(DeadLinksContext), source.url);
   return (
     <div className="entry-source">
       source:{' '}
-      <a href={source.url} target="_blank" rel="noopener noreferrer">
+      <a href={archived ?? source.url} target="_blank" rel="noopener noreferrer">
         {hostOf(source.url)}
       </a>
+      {archived && ' (archived)'}
       {source.retrieved ? `, ${source.retrieved}` : ''}
       {source.notes && (
         <details className="entry-source-note">
