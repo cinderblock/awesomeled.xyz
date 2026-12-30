@@ -39,6 +39,21 @@ physical:
   packages:
     - '5054'
   pin_count: 6
+price:
+  - qty: 5
+    price: 0.1926
+    sku: WS2812A-5054MP
+  - qty: 1000
+    price: 0.1109
+    sku: WS2812A-5054MP
+  - qty: 5000
+    price: 0.095
+    sku: WS2812A-5054MP
+price_source:
+  part: C55629356
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C55629356.html
+  vendor: LCSC
 related:
   - type: variant
     ref: pixels/ws2812

@@ -60,6 +60,22 @@ physical:
     - '5050'
     - '3535'
   pin_count: 6
+price:
+  - qty: 5
+    price: 0.0816
+    sku: TX1818CWCJ-F01
+  - qty: 500
+    price: 0.0496
+    sku: TX1818CWCJ-F01
+  - qty: 5000
+    price: 0.0419
+    sku: TX1818CWCJ-F01
+price_source:
+  notes: 5050 TX1818CWCJ-F01; other packages have their own numbers
+  part: C27636975
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C27636975.html
+  vendor: LCSC
 sources:
   status:
     url: https://www.lcsc.com/product-detail/C784552.html

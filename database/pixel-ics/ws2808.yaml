@@ -81,6 +81,21 @@ physical:
     - SOP-8
     - FSOP-8
     - SOT-23-8
+price:
+  - qty: 10
+    price: 0.069
+    sku: WS2808
+  - qty: 1000
+    price: 0.0425
+    sku: WS2808
+  - qty: 8000
+    price: 0.0362
+    sku: WS2808
+price_source:
+  part: C22371539
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C22371539.html
+  vendor: LCSC
 sources:
   status:
     url: https://www.lcsc.com/product-detail/C22371539.html

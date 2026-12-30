@@ -38,6 +38,21 @@ electrical:
 physical:
   packages:
     - SOT-23-8
+price:
+  - qty: 10
+    price: 0.0486
+    sku: WS2811F
+  - qty: 3000
+    price: 0.0309
+    sku: WS2811F
+  - qty: 9000
+    price: 0.0266
+    sku: WS2811F
+price_source:
+  part: C5446692
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C5446692.html
+  vendor: LCSC
 related:
   - type: variant
     ref: pixel-ics/ws2811

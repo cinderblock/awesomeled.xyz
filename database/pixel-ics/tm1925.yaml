@@ -1,4 +1,5 @@
 name: TM1925
+status: active
 creator: Titan Micro Electronics
 notes: 9-channel fixed 20mA driver (three RGB pixels per IC) on Titan's idle-high single-wire code; plays a built-in seven-color pattern when the data signal stops
 color:
@@ -44,6 +45,21 @@ physical:
   packages:
     - SOP-14
     - DIP-14
+price:
+  - qty: 5
+    price: 0.2131
+    sku: TM1925
+  - qty: 500
+    price: 0.1165
+    sku: TM1925
+  - qty: 5000
+    price: 0.0977
+    sku: TM1925
+price_source:
+  part: C5174540
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C5174540.html
+  vendor: LCSC
 sources:
   creator:
     url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
@@ -111,6 +127,10 @@ sources:
     url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
     retrieved: '2026-12-10'
     notes: "V1.1 功能说明 + 通讯速率: '采用归一码的方式发送信号', DO stays high until it forwards data ('在转发数据之前，DO口一直为高电平'), 0 and 1 codes told apart by their low time (T0L 150-450 ns, T1L 600-900 ns, 1200 ns period) and Reset is a high level of at least 140 us (500 us typical). Plain 24-bit R G B packets, no command packet: the TM1913's idle-high code, with the same 600 ms internal-control fallback. Titan's product table files it under 归1 with the TM1913."
+  status:
+    url: https://www.lcsc.com/product-detail/C5174540.html
+    retrieved: '2026-12-30'
+    notes: TM1925 in stock at LCSC (780 pcs)
 technical_notes:
   - 'Internal-control mode: with no signal on DIN at power-up, or 600 ms after the signal stops, the chip cycles its outputs through the seven on/off combinations of R, G and B'
   - Between bytes of one frame the line must not stay high for longer than the Reset time, or the chip resets

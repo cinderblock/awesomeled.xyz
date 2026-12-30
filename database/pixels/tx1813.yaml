@@ -77,6 +77,22 @@ physical:
     - '1515'
     - '5050'
   pin_count: 6
+price:
+  - qty: 5
+    price: 0.0681
+    sku: TX1813MWA5
+  - qty: 500
+    price: 0.0514
+    sku: TX1813MWA5
+  - qty: 5000
+    price: 0.0474
+    sku: TX1813MWA5
+price_source:
+  notes: 1.6x1.5mm TX1813MWA5; other packages have their own numbers
+  part: C27636993
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C27636993.html
+  vendor: LCSC
 sources:
   status:
     url: https://www.lcsc.com/product-detail/C3975084.html

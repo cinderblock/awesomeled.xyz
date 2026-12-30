@@ -68,6 +68,21 @@ physical:
   packages:
     - SOP-8
     - SOT-23-8
+price:
+  - qty: 5
+    price: 0.1081
+    sku: TM1903
+  - qty: 500
+    price: 0.0634
+    sku: TM1903
+  - qty: 4000
+    price: 0.0527
+    sku: TM1903
+price_source:
+  part: C5352786
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C5352786.html
+  vendor: LCSC
 sources:
   status:
     url: https://www.lcsc.com/product-detail/C5352786.html

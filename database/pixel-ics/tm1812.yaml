@@ -1,4 +1,5 @@
 name: TM1812
+status: active
 creator: Titan Micro Electronics
 notes: 12-channel driver, four RGB pixels per IC
 color:
@@ -66,6 +67,21 @@ physical:
   packages:
     - SOP-16
     - DIP-16
+price:
+  - qty: 5
+    price: 0.1753
+    sku: TM1812-SOP16-TA1515B
+  - qty: 500
+    price: 0.1054
+    sku: TM1812-SOP16-TA1515B
+  - qty: 4000
+    price: 0.0919
+    sku: TM1812-SOP16-TA1515B
+price_source:
+  part: C51025768
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C51025768.html
+  vendor: LCSC
 related:
   - type: compatible
     ref: pixel-ics/tm1809
@@ -110,6 +126,10 @@ sources:
     - url: https://media.ledyi.com/tm1812-datasheet_6ef0c9a77a3a4c46a743ccc71fea5742267b75eb1a8bb3ddd20854bc6f5df778.pdf
       retrieved: '2026-12-25'
       notes: 'V1.4 (English) gave a shorter reset: 8µs minimum, 24µs typical'
+  status:
+    url: https://www.lcsc.com/product-detail/C51025768.html
+    retrieved: '2026-12-30'
+    notes: TM1812-SOP16-TA1515B in stock at LCSC (1,945 pcs)
 technical_notes:
   - Outputs are 4 groups of R/G/B PWM outputs (1OUTR-4OUTB); the chip forwards data only after it has taken its own 96 bits.
   - Titan Micro also sells the TM1812B (datasheet V1.2) with 30V outputs and a 6-30V supply range.

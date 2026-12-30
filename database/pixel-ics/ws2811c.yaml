@@ -36,6 +36,21 @@ electrical:
 physical:
   packages:
     - SOP-8
+price:
+  - qty: 5
+    price: 0.0915
+    sku: WS2811C
+  - qty: 500
+    price: 0.0589
+    sku: WS2811C
+  - qty: 4000
+    price: 0.0456
+    sku: WS2811C
+price_source:
+  part: C2920043
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C2920043.html
+  vendor: LCSC
 related:
   - type: variant
     ref: pixel-ics/ws2811

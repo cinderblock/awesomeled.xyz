@@ -46,6 +46,22 @@ electrical:
   channel_current: 12mA
   channel_current_notes: Working current of each colour, white included
   quiescent_current: 2mA
+price:
+  - qty: 5
+    price: 0.1737
+    sku: WS2815B-RGBW
+  - qty: 1000
+    price: 0.1016
+    sku: WS2815B-RGBW
+  - qty: 5000
+    price: 0.0875
+    sku: WS2815B-RGBW
+price_source:
+  notes: 'the last stock: LCSC marks this part number as no longer produced'
+  part: C19188610
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C19188610.html
+  vendor: LCSC
 related:
   - type: variant
     ref: pixels/ws2815

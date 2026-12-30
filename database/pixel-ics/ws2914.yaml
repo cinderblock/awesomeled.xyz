@@ -45,6 +45,21 @@ electrical:
 physical:
   packages:
     - ESOP-10
+price:
+  - qty: 5
+    price: 0.1361
+    sku: WS2914
+  - qty: 500
+    price: 0.0842
+    sku: WS2914
+  - qty: 4000
+    price: 0.0718
+    sku: WS2914
+price_source:
+  part: C56593653
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C56593653.html
+  vendor: LCSC
 related:
   - type: related
     ref: pixel-ics/ws2814

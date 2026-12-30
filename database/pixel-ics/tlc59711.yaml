@@ -46,6 +46,21 @@ electrical:
 physical:
   packages:
     - HTSSOP-20
+price:
+  - qty: 1
+    price: 3.281
+    sku: TLC59711PWPR
+  - qty: 500
+    price: 2.5026
+    sku: TLC59711PWPR
+  - qty: 1000
+    price: 2.4694
+    sku: TLC59711PWPR
+price_source:
+  part: C116842
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C116842.html
+  vendor: LCSC
 sources:
   status:
     url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf

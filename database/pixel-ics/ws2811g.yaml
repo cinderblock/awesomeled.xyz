@@ -41,6 +41,22 @@ physical:
   packages:
     - SOP-8
     - SOT-23-8
+price:
+  - qty: 10
+    price: 0.0537
+    sku: WS2811G-F
+  - qty: 3000
+    price: 0.0315
+    sku: WS2811G-F
+  - qty: 9000
+    price: 0.0262
+    sku: WS2811G-F
+price_source:
+  notes: the FSOP-8 part, WS2811G-F; the SOP-8 one is C22371545
+  part: C22371546
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C22371546.html
+  vendor: LCSC
 related:
   - type: variant
     ref: pixel-ics/ws2811

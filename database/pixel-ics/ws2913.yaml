@@ -63,6 +63,22 @@ physical:
     - SOP-8
     - FSOP-8
     - SOT-23-8
+price:
+  - qty: 5
+    price: 0.1118
+    sku: WS2913/SOP8
+  - qty: 500
+    price: 0.0851
+    sku: WS2913/SOP8
+  - qty: 4000
+    price: 0.0799
+    sku: WS2913/SOP8
+price_source:
+  notes: SOP-8; the SOT-23-8 part is C56593652
+  part: C42417629
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C42417629.html
+  vendor: LCSC
 related:
   - type: compatible
     ref: pixel-ics/ws2811

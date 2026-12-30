@@ -49,6 +49,21 @@ electrical:
 physical:
   packages:
     - SOP-8
+price:
+  - qty: 5
+    price: 0.1305
+    sku: TM1815A-SOP8
+  - qty: 500
+    price: 0.079
+    sku: TM1815A-SOP8
+  - qty: 5000
+    price: 0.0673
+    sku: TM1815A-SOP8
+price_source:
+  part: C22767322
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C22767322.html
+  vendor: LCSC
 related:
   - type: variant
     ref: pixel-ics/tm1815b

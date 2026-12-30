@@ -43,6 +43,21 @@ electrical:
 physical:
   packages:
     - SOIC-8
+price:
+  - qty: 1
+    price: 0.4683
+    sku: TLC5973DR
+  - qty: 500
+    price: 0.2598
+    sku: TLC5973DR
+  - qty: 1000
+    price: 0.2466
+    sku: TLC5973DR
+price_source:
+  part: C122567
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C122567.html
+  vendor: LCSC
 sources:
   status:
     url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf

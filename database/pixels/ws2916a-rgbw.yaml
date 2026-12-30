@@ -42,6 +42,22 @@ physical:
   packages:
     - '5050'
   pin_count: 6
+price:
+  - qty: 5
+    price: 0.1365
+    sku: WS2916A-RGBW-6000K-6500K
+  - qty: 1000
+    price: 0.0844
+    sku: WS2916A-RGBW-6000K-6500K
+  - qty: 5000
+    price: 0.0719
+    sku: WS2916A-RGBW-6000K-6500K
+price_source:
+  notes: 6000-6500K white; warmer whites have their own numbers
+  part: C56525235
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C56525235.html
+  vendor: LCSC
 related:
   - type: variant
     ref: pixels/ws2916a

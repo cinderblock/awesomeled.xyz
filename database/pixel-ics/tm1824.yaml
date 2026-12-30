@@ -52,6 +52,22 @@ other_links:
 physical:
   packages:
     - SOP-8
+price:
+  - qty: 5
+    price: 0.0866
+    sku: TM1824
+  - qty: 500
+    price: 0.0526
+    sku: TM1824
+  - qty: 5000
+    price: 0.0444
+    sku: TM1824
+price_source:
+  notes: LCSC marks this part number as no longer produced
+  part: C19192204
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C19192204.html
+  vendor: LCSC
 sources:
   status:
     - url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html

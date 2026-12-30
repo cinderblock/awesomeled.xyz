@@ -34,6 +34,21 @@ physical:
   packages:
     - HTSSOP-32
     - VQFN-32
+price:
+  - qty: 1
+    price: 2.8438
+    sku: TLC5947RHBR
+  - qty: 500
+    price: 1.696
+    sku: TLC5947RHBR
+  - qty: 1000
+    price: 1.6397
+    sku: TLC5947RHBR
+price_source:
+  part: C702083
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C702083.html
+  vendor: LCSC
 related:
   - type: related
     ref: pixel-ics/tlc59711

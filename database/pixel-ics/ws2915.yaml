@@ -45,6 +45,21 @@ electrical:
 physical:
   packages:
     - SOP-10
+price:
+  - qty: 5
+    price: 0.2377
+    sku: WS2915
+  - qty: 500
+    price: 0.1402
+    sku: WS2915
+  - qty: 4000
+    price: 0.1213
+    sku: WS2915
+price_source:
+  part: C55160510
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C55160510.html
+  vendor: LCSC
 related:
   - type: related
     ref: pixel-ics/ws2805

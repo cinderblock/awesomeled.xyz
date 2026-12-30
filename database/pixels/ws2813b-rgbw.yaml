@@ -41,6 +41,22 @@ physical:
   packages:
     - '5050'
   pin_count: 6
+price:
+  - qty: 5
+    price: 0.2107
+    sku: WS2813B-RGBW-V1-4000-4500K
+  - qty: 1000
+    price: 0.1213
+    sku: WS2813B-RGBW-V1-4000-4500K
+  - qty: 5000
+    price: 0.104
+    sku: WS2813B-RGBW-V1-4000-4500K
+price_source:
+  notes: 4000-4500K white; 6000-6500K is C56593657 at the same price
+  part: C56593656
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C56593656.html
+  vendor: LCSC
 related:
   - type: variant
     ref: pixels/ws2813
