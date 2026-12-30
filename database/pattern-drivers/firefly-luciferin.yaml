@@ -1,0 +1,72 @@
+name: Firefly Luciferin
+status: active
+creator:
+  name: DPsoftware
+  url: https://github.com/sblantipodi
+notes: Free program that matches the LEDs behind a screen to the picture on it. It captures the picture from the computer it runs on, or from a TV or console through a USB capture card, and can adapt HDR colors to the LEDs. Other modes react to music. It sends colors only to its own free firmware, Glow Worm Luciferin, which runs on ESP8266 and ESP32 boards.
+inputs:
+  video: Input
+  audio: Input
+  other:
+    - MQTT
+    - MCP
+outputs:
+  serial: Output
+  serial_notes: Over USB, to a board running Glow Worm Luciferin
+  other:
+    - Glow Worm Luciferin
+  other_notes: Over Wi-Fi or Ethernet, to one or several boards. The firmware drives WS2812B, SK6812 and APA102 strips
+capabilities:
+  live: true
+images:
+  - file: firefly-luciferin.webp
+    source: https://github.com/sblantipodi/firefly_luciferin
+    credit: DPsoftware
+    license: GPL-3.0
+integrations: Glow Worm Luciferin firmware, Home Assistant, Matter
+kind: live
+license: GPL-3.0
+links:
+  url: https://github.com/sblantipodi/firefly_luciferin
+other_links:
+  - https://github.com/sblantipodi/glow_worm_luciferin
+payment:
+  - free
+platforms:
+  os:
+    - Windows
+    - Linux
+  hardware:
+    - Raspberry Pi
+price: free
+sources:
+  status:
+    url: https://github.com/sblantipodi/firefly_luciferin/releases
+    retrieved: '2026-12-30'
+    notes: Release v3.0.5 published 2026-12-04; last commit 2026-12-30
+  notes:
+    url: https://github.com/sblantipodi/firefly_luciferin/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Capture your PC directly or connect consoles and TV sticks through HDMI capture.'; 'HDR to SDR tone mapping'; 'Glow Worm Luciferin, the firmware on your LED controller, brings them to your LEDs.'"
+  inputs:
+    url: https://github.com/sblantipodi/firefly_luciferin/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Firefly Luciferin captures the screen and calculates the colors.'; 'supports Home Assistant, MQTT, and Matter'; 'AI control through MCP'"
+  inputs.audio:
+    url: https://github.com/sblantipodi/firefly_luciferin/wiki/Light-effects
+    retrieved: '2026-12-30'
+    notes: "'Effects can follow captured video, react to audio, or run as standalone lighting.'"
+  outputs:
+    - url: https://github.com/sblantipodi/firefly_luciferin/wiki/Quick-start
+      retrieved: '2026-12-30'
+      notes: "'In either setup, Firefly sends colors to Glow Worm over WiFi, Ethernet, or USB, depending on your controller and firmware.'"
+    - url: https://github.com/sblantipodi/firefly_luciferin/wiki/RGB-and-RGBW-support
+      retrieved: '2026-12-30'
+      notes: "'RGB strips and RGBW strips (WS2812B, SK6812, APA102, SK9812)'"
+  license:
+    url: https://github.com/sblantipodi/firefly_luciferin/blob/master/LICENSE
+    retrieved: '2026-12-30'
+  platforms:
+    url: https://github.com/sblantipodi/firefly_luciferin/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Multi platform, Windows and Linux ready, supporting x86 and ARM architectures.'; 'Firefly processes the captured video on a PC or Raspberry Pi'"
