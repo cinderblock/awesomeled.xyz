@@ -50,6 +50,11 @@ core:
 datasheet:
   url: https://docs.codm.de/assets/wled-controller/en/codm-wled-controller-0.10-Quickstart-Guide-1.3-web.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/codm-wled-controller-493636ff.pdf
+    sha256: 493636ff4c7601c6e91bf0fe0eada12155ecd16820eb8a084670a54e010f7b54
+    retrieved: '2026-12-30'
+    source: https://docs.codm.de/assets/wled-controller/en/codm-wled-controller-0.10-Quickstart-Guide-1.3-web.pdf
 features:
   - Free pins on solder pads at 3.3 V, for a microphone or sensors
   - Reverse-polarity protection
