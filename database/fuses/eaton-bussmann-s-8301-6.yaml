@@ -1,0 +1,81 @@
+name: Eaton Bussmann S-8301-6 Fuse Block (6 Circuits)
+creator:
+  name: Eaton (Bussmann)
+  url: https://www.eaton.com
+  page: https://www.eaton.com/ph/en-us/catalog/electronic-components/s-8000-fuse-holder.html
+vendors:
+  - name: DigiKey
+    url: https://www.digikey.com
+    page: https://www.digikey.com/en/products/detail/eaton-electronics-division/S-8301-6-R/1024382
+notes: Open block with screw terminals for six 1/4 x 1-1/4 in (6.3 x 32 mm) cartridge fuses, rated 300 V DC and up to 30 A a circuit, so it can split a 48 V rail where automotive blade-fuse blocks stop at 32 V.
+aliases:
+  - S-8301-6-R
+  - S-8301-6
+  - BK/S-8301-6-R
+  - S-8000 series
+circuits: 6
+datasheet:
+  url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/905/S8000_Specs.PDF
+  language: en
+  date: 2003-05
+electrical:
+  max_voltage: 300V
+  max_voltage_notes: AC and DC
+  max_current: 30A
+  max_current_notes: UL rating; CSA rates the screw-terminal version 25 A
+features:
+  cover: false
+fuse_type: 6.3x32mm
+ip_rating: false
+kind: block
+other_links:
+  - https://elliottelectric.com/Media/CHCC1DU-EDN
+sources:
+  circuits:
+    url: https://elliottelectric.com/Media/CHCC1DU-EDN
+    retrieved: '2026-12-30'
+    notes: "Bussmann Series Full Line Catalog 1007 (June 2017), page 8-4, S-8000 blocks, table: 'S-8301-(poles)-R', poles 1-12"
+  electrical.max_voltage:
+    url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/905/S8000_Specs.PDF
+    retrieved: '2026-12-30'
+    notes: 'S-8000 Series data sheet OC-2608 (5/03), SPECIFICATIONS table: S-8300, Voltage Rating AC 300V, Voltage Rating DC 300V'
+  electrical.max_current:
+    url: https://elliottelectric.com/Media/CHCC1DU-EDN
+    retrieved: '2026-12-30'
+    notes: "Bussmann Series Full Line Catalog 1007 (June 2017), page 8-4, S-8000 blocks, table: S-8301-(poles)-R, Screw, 'UL 30 A CSA 25A'"
+  features.cover:
+    url: https://elliottelectric.com/Media/CHCC1DU-EDN
+    retrieved: '2026-12-30'
+    notes: Bussmann Series Full Line Catalog 1007 (June 2017), page 8-4, S-8000 blocks, heading 'S-8000 bolt-in and snap-in mount open blocks'; the photo shows bare clips
+  ip_rating:
+    url: https://elliottelectric.com/Media/CHCC1DU-EDN
+    retrieved: '2026-12-30'
+    notes: Bussmann Series Full Line Catalog 1007 (June 2017), page 8-4, S-8000 blocks, heading 'S-8000 bolt-in and snap-in mount open blocks'; no ingress rating is given
+  fuse_type:
+    url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/905/S8000_Specs.PDF
+    retrieved: '2026-12-30'
+    notes: 'S-8000 Series data sheet OC-2608 (5/03), Description: ''For 1/4" x 1-1/4" (6.3mm x 32mm) fuses'''
+  wiring.termination:
+    url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/905/S8000_Specs.PDF
+    retrieved: '2026-12-30'
+    notes: "S-8000 Series data sheet OC-2608 (5/03), catalog number key: type of terminal '3 = Screw'"
+  wiring.negative_bus:
+    url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/905/S8000_Specs.PDF
+    retrieved: '2026-12-30'
+    notes: S-8000 Series data sheet OC-2608 (5/03), the drawings show fuse clips only, with no bus
+  technical_notes:
+    - url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/905/S8000_Specs.PDF
+      retrieved: '2026-12-30'
+      notes: S-8000 Series data sheet OC-2608 (5/03), Dimensions tables and catalog number key
+    - url: https://elliottelectric.com/Media/CHCC1DU-EDN
+      retrieved: '2026-12-30'
+      notes: Bussmann Series Full Line Catalog 1007 (June 2017), page 8-4, S-8000 blocks, table and Agency information
+technical_notes:
+  - 'The poles are separate: there is no shared feed. Run the supply to one side of every fuse with jumpers or a terminal block, and size that wiring for the total current.'
+  - The clips and screws are live and uncovered, so it belongs inside an enclosure.
+  - The number before -R is the number of circuits, from 1 to 12. The 6-circuit block is 92.1 mm wide.
+  - S-8001 and S-8002 have solder terminals, S-8101 and S-8102 have 3/16 in quick-connect tabs, and S-8201 and S-8202 have 1/4 in tabs (UL 30 A, CSA 16 A).
+  - UL Recognized (E14853) and CSA certified. The body is UL 94 V-0 thermoplastic, rated 130 °C.
+wiring:
+  termination: screw terminals
+  negative_bus: false

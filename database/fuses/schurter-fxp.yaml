@@ -1,0 +1,106 @@
+name: Schurter FXP Panel Fuseholder
+status: active
+creator:
+  name: Schurter
+  url: https://www.schurter.com
+  page: https://www.schurter.com/en/datasheet/FXP
+vendors:
+  - name: Bürklin
+    url: https://www.buerklin.com
+    page: https://www.buerklin.com/en/p/schurter/fuse-holders/3-141-376/46G9881/
+notes: Closed holder for one 6.3 x 32 mm (1/4 x 1-1/4 in) cartridge fuse, rated 600 V DC. It snaps into a cutout in the panel of a power box, and the fuse is changed from the front with a screwdriver.
+aliases:
+  - FXP
+  - 3-141-376
+circuits: 1
+datasheet:
+  url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+  language: en
+  date: '2026-07-22'
+electrical:
+  max_voltage: 600V
+  max_voltage_notes: AC and DC, by UL and CSA. The VDE rating is 500 V AC
+  max_current: 25A
+  max_current_notes: The VDE rating, with a fuse that sheds up to 8 W at 23 °C; UL and CSA rate it 45 A
+features:
+  cover: true
+fuse_type: 6.3x32mm
+images:
+  - file: schurter-fxp.webp
+    source: https://www.schurter.com/en/datasheet/FXP
+    credit: Schurter
+ip_rating: IP40
+kind: holder
+price:
+  - qty: 1
+    price:
+      amount: 13.73
+      currency: EUR
+    sku: 3-141-376
+  - qty: 10
+    price:
+      amount: 12.63
+      currency: EUR
+    sku: 3-141-376
+  - qty: 50
+    price:
+      amount: 11.74
+      currency: EUR
+    sku: 3-141-376
+  - qty: 100
+    price:
+      amount: 10.69
+      currency: EUR
+    sku: 3-141-376
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Bürklin
+  part: 46G9881
+  url: https://www.buerklin.com/en/p/schurter/fuse-holders/3-141-376/46G9881/
+  notes: Without VAT (the page shows 16.3387 € with 19% German VAT)
+sources:
+  status:
+    url: https://www.buerklin.com/en/p/schurter/fuse-holders/3-141-376/46G9881/
+    retrieved: '2026-12-30'
+    notes: "3-141-376 listed for sale, 'Standard delivery time from the manufacturer is: 11 Weeks'"
+  circuits:
+    url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+    retrieved: '2026-12-30'
+    notes: "FXP datasheet, 'Fuse-Link: 6.3 x 32mm'; the drawing shows one fuse"
+  electrical.max_voltage:
+    url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+    retrieved: '2026-12-30'
+    notes: "FXP datasheet, Technical Data, Rated Voltage: '500VAC (VDE), 600VAC/VDC (UL/CSA)'"
+  electrical.max_current:
+    url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+    retrieved: '2026-12-30'
+    notes: "FXP datasheet, Technical Data, Rated current: '25A (VDE), 45A (UL/CSA)'; Rated Power Acceptance IEC: '8W / 25A @ Ta 23°C'"
+  features.cover:
+    url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+    retrieved: '2026-12-30'
+    notes: "FXP datasheet, Variants table, Cap: 'slotted'; Shock-Safe Category PC2"
+  fuse_type:
+    url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+    retrieved: '2026-12-30'
+    notes: "FXP datasheet, Technical Data, Fuse-Link: '6.3 x 32mm'"
+  ip_rating:
+    url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+    retrieved: '2026-12-30'
+    notes: "FXP datasheet, Technical Data, Degree of Protection: 'IP40'"
+  standards:
+    url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+    retrieved: '2026-12-30'
+    notes: "FXP datasheet, Product standards: 'IEC 60127-6', 'UL 4248-1', 'CSA C22.2 no. 4248.1'"
+  technical_notes:
+    url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+    retrieved: '2026-12-30'
+    notes: FXP datasheet, Technical Data, References, and Derating Curves
+standards:
+  - IEC 60127-6
+  - UL 4248-1
+  - CSA C22.2 No. 4248.1
+technical_notes:
+  - The terminals are made for soldering, not for plug-on connectors or bare wire.
+  - The heat it can shed falls with the air temperature, from 8 W at 23 °C to nothing at about 75 °C with a fuse at its full current, so a hot box needs a margin.
+  - 'Schurter lists these fuses for it: SHT, SPT, SHF, SUT, SUT-H, and A12FA, all 6.3 x 32 mm.'
+  - Snaps into a 50.5 x 22.5 mm cutout in a 3 mm panel. Thermoplastic body (UL 94V-0), -40 to +85 °C.

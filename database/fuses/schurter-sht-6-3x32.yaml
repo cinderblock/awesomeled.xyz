@@ -1,0 +1,126 @@
+name: Schurter SHT 6.3x32 Cartridge Fuse
+status: active
+creator:
+  name: Schurter
+  url: https://www.schurter.com
+  page: https://www.schurter.com/en/datasheet/SHT_6.3x32
+vendors:
+  - name: Bürklin
+    url: https://www.buerklin.com
+    page: https://www.buerklin.com/en/p/schurter/micro-fuses/8020-5016/43G810/
+notes: 'Slow ceramic cartridge fuse, 6.3 x 32 mm (1/4 x 1-1/4 in), with a real DC rating: 400 V up to 16 A, and 63 V from 20 A to 32 A. It suits 48 V rails, and its delay rides out the inrush of the capacitors on long pixel runs.'
+aliases:
+  - SHT 6.3x32
+  - '8020.50'
+current_ratings:
+  - 0.5
+  - 1
+  - 1.25
+  - 1.6
+  - 2
+  - 2.5
+  - 3.15
+  - 4
+  - 5
+  - 6.3
+  - 8
+  - 10
+  - 12.5
+  - 16
+  - 20
+  - 25
+  - 32
+datasheet:
+  url: https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf
+  language: en
+  date: '2026-07-21'
+electrical:
+  max_voltage: 63V
+  max_voltage_notes: 'The lowest in the series, for the 20 A, 25 A, and 32 A fuses. The 0.5 A to 16 A fuses are rated 400 V DC. AC: 500 V up to 10 A, 400 V above'
+  interrupting_rating: 20000A
+  interrupting_rating_notes: At 63 V DC. At 400 V DC it is 1500 A up to 4 A and 1000 A from 5 A to 16 A
+  response: slow
+fuse_type: 6.3x32mm
+images:
+  - file: schurter-sht-6-3x32.webp
+    source: https://www.schurter.com/en/datasheet/SHT_6.3x32
+    credit: Schurter
+kind: fuse
+price:
+  - qty: 1
+    price:
+      amount: 0.7
+      currency: EUR
+    sku: '8020.5016'
+  - qty: 10
+    price:
+      amount: 0.64
+      currency: EUR
+    sku: '8020.5016'
+  - qty: 50
+    price:
+      amount: 0.58
+      currency: EUR
+    sku: '8020.5016'
+  - qty: 100
+    price:
+      amount: 0.53
+      currency: EUR
+    sku: '8020.5016'
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Bürklin
+  part: 43G810
+  url: https://www.buerklin.com/en/p/schurter/micro-fuses/8020-5016/43G810/
+  notes: The 3.15 A fuse, without VAT (the page shows 0.8330 € with 19% German VAT). The 10 A fuse (8020.5021) is 0.80 € without VAT, in tens
+related:
+  - type: compatible
+    ref: fuses/schurter-fxp
+    notes: Panel holder that Schurter lists for this fuse
+    source:
+      url: https://www.schurter.com/en/datasheet/typ_FXP.pdf
+      retrieved: '2026-12-30'
+      notes: "FXP datasheet, References: 'Fuseholder to ... SHT 6.3x32'"
+  - type: compatible
+    ref: fuses/eaton-bussmann-s-8301-6
+    notes: Six-circuit block for the same size of fuse
+sources:
+  status:
+    url: https://www.buerklin.com/en/p/schurter/micro-fuses/8020-5016/43G810/
+    retrieved: '2026-12-30'
+    notes: 8020.5016 listed for sale, 690 in stock; the 1 A to 32 A ratings are listed as variants
+  current_ratings:
+    url: https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf
+    retrieved: '2026-12-30'
+    notes: SHT 6.3x32 datasheet, Variants table, order numbers 8020.5008 (0.5 A) to 8020.5026 (32 A)
+  electrical.max_voltage:
+    url: https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf
+    retrieved: '2026-12-30'
+    notes: "SHT 6.3x32 datasheet, Variants table, Rated Voltage [VDC]: 400 for 0.5 A to 16 A, 63 for 20 A, 25 A, and 32 A. Technical Data: '500VAC, 63 - 400 VDC'"
+  electrical.interrupting_rating:
+    url: https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf
+    retrieved: '2026-12-30'
+    notes: "SHT 6.3x32 datasheet, Variants table, Breaking Capacity notes 1) to 5): '20 kA @ 63 VDC' for every rating; '1500 A @ 400 VDC' in note 1 and '1000 A @ 400 VDC' in notes 2 to 4"
+  electrical.response:
+    url: https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf
+    retrieved: '2026-12-30'
+    notes: "SHT 6.3x32 datasheet, Technical Data, Characteristic: 'Time-Lag T'"
+  fuse_type:
+    url: https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf
+    retrieved: '2026-12-30'
+    notes: "SHT 6.3x32 datasheet, title: 'Cartridge Fuse, 6.3x32 mm'"
+  standards:
+    url: https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf
+    retrieved: '2026-12-30'
+    notes: "SHT 6.3x32 datasheet, Product standards: 'Designed according to UL 248-14' and 'Designed according to CSA22.2 No. 248.14'"
+  technical_notes:
+    url: https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf
+    retrieved: '2026-12-30'
+    notes: SHT 6.3x32 datasheet, Technical Data, Pre-Arcing Time, and Variants tables
+standards:
+  - UL 248-14
+  - CSA C22.2 No. 248.14
+technical_notes:
+  - Opens within 80 s at 2.75 times its rating (0.5 A to 10 A), and can carry 1.5 times its rating for an hour, so size the wire for more than the number on the fuse.
+  - Power loss at 1.5 times the rating is 3 W for the 10 A fuse and 5.7 W for the 16 A fuse. Check that the holder can shed that heat.
+  - Ceramic tube, nickel-plated caps, -40 to +85 °C. Order numbers ending in .G are the same fuse in a bulk pack of 1000.

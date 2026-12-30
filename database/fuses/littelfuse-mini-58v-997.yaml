@@ -1,0 +1,124 @@
+name: Littelfuse MINI 58V Blade Fuse
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+  page: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/mini/997/0997010-wxn
+vendors:
+  - name: LCSC
+    url: https://www.lcsc.com
+    page: https://www.lcsc.com/product-detail/C207026.html
+notes: MINI blade fuse rated 58 V DC, in 10 ratings from 2 A to 30 A. It fits a standard MINI socket, so with a holder that is also rated 58 V it fuses feeds on a 36 V or 48 V rail, where the usual 32 V MINI fuse is out of its rating.
+aliases:
+  - Series 997
+  - '0997'
+  - MINI 58V
+current_ratings:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 7.5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
+  language: en
+electrical:
+  max_voltage: 58V
+  interrupting_rating: 1000A
+  interrupting_rating_notes: At 58 V DC
+  response: fast
+fuse_type: Mini
+images:
+  - file: littelfuse-mini-58v-997.webp
+    source: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
+    credit: Littelfuse
+kind: fuse
+price:
+  - qty: 1
+    price: 0.419
+    sku: 0997010.WXN
+  - qty: 10
+    price: 0.3352
+    sku: 0997010.WXN
+  - qty: 30
+    price: 0.299
+    sku: 0997010.WXN
+  - qty: 100
+    price: 0.253
+    sku: 0997010.WXN
+  - qty: 500
+    price: 0.2333
+    sku: 0997010.WXN
+  - qty: 1000
+    price: 0.2218
+    sku: 0997010.WXN
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LCSC
+  part: C207026
+  url: https://www.lcsc.com/product-detail/C207026.html
+  notes: The 10 A fuse
+related:
+  - type: compatible
+    ref: fuses/littelfuse-fhm0001
+    notes: In-line holder rated 58 V DC, for fuses up to 20 A
+    source:
+      url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+      retrieved: '2026-12-30'
+      notes: "'Compatible with 32V/58V MINI blade fuses'; read 2026-12-10"
+  - type: compatible
+    ref: fuses/littelfuse-fhm0002
+    notes: In-line holder rated 58 V DC, for fuses up to 30 A
+    source:
+      url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+      retrieved: '2026-12-30'
+      notes: "'Compatible with 32V/58V MINI blade fuses'; read 2026-12-10"
+  - type: variant
+    ref: fuses/littelfuse-mini-297
+    notes: The 32 V version
+sources:
+  status:
+    url: https://www.lcsc.com/product-detail/C207026.html
+    retrieved: '2026-12-30'
+    notes: 0997010.WXN listed for sale, 2,479 in stock
+  current_ratings:
+    url: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
+    retrieved: '2026-12-30'
+    notes: "'MINI Blade Fuses Rated 58V' datasheet, Ratings table: 0997002, 0997003, 0997004, 0997005, 099707.5, 0997010, 0997015, 0997020, 0997025, and 0997030"
+  electrical.max_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
+    retrieved: '2026-12-30'
+    notes: "'MINI Blade Fuses Rated 58V' datasheet, Specifications: 'Voltage Rating: 58 VDC'"
+  electrical.interrupting_rating:
+    url: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
+    retrieved: '2026-12-30'
+    notes: "'MINI Blade Fuses Rated 58V' datasheet, Specifications: 'Interrupting Rating: 1000A @ 58 VDC'"
+  electrical.response:
+    url: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
+    retrieved: '2026-12-30'
+    notes: "'MINI Blade Fuses Rated 58V' datasheet, 'Same Time-Current characteristic as the 32V MINI fuse', a fast-acting one; the time-current table gives 0.15 to 5 s at 200% of rating"
+  fuse_type:
+    url: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
+    retrieved: '2026-12-30'
+    notes: "'MINI Blade Fuses Rated 58V' datasheet, 'MINI style fuse for use in 42V Systems ... Fits into standard MINI fuse sockets'; dimensions drawing: 10.9 mm wide"
+  standards:
+    url: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
+    retrieved: '2026-12-30'
+    notes: "'MINI Blade Fuses Rated 58V' datasheet, Specifications: 'Complies with: SAE J2077, SAE 2576, ISO 8820, UL 248 Special Purpose Fuses'"
+  technical_notes:
+    url: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
+    retrieved: '2026-12-30'
+    notes: "'MINI Blade Fuses Rated 58V' datasheet, introduction and Specifications"
+standards:
+  - SAE J2077
+  - SAE 2576
+  - ISO 8820
+  - UL 248
+technical_notes:
+  - A rejection feature on the body keeps a fuse with a lower voltage rating from being put in its place, in a socket made for it.
+  - 'Component temperature range: -40 to +125 °C. Silver-plated zinc alloy blades.'
