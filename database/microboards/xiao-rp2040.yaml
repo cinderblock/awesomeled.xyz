@@ -1,0 +1,97 @@
+name: XIAO RP2040
+status: active
+release_year: 2021
+creator:
+  name: Seeed Studio
+  url: https://www.seeedstudio.com
+  page: https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html
+notes: Thumb-sized RP2040 board with 11 pins. It has no battery charger; the XIAO RP2040 Plus adds one, along with 15 more pins.
+power:
+  voltage:
+    min: 5V
+    max: 5V
+  gpio_voltage: 3.3V
+aliases:
+  - Seeed Studio XIAO RP2040
+compute:
+  soc: RP2040
+  cpu: 2× ARM Cortex-M0+
+  isa: ARMv6-M
+  clock_speed: 133MHz
+  flash: 2MB
+  ram: 264kB
+  linux: false
+connectivity:
+  usb: USB-C
+  serial: true
+datasheet:
+  url: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+  version: Release 14
+  language: en
+  date: '2026-12-17'
+images:
+  - file: xiao-rp2040.webp
+    source: https://wiki.seeedstudio.com/XIAO-RP2040/
+    credit: Seeed Studio
+io:
+  max_outputs: 8 # RP2040: 8 PIO state machines, one per data line
+  bms: false
+price: 3.9
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Seeed Studio
+  part: '102010428'
+  url: https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html
+  notes: One board from the China or Germany warehouse; $4.99 from the United States warehouse
+related:
+  - type: variant
+    ref: microboards/xiao-esp32c3
+    notes: Same shape and family, with an ESP32-C3 for Wi-Fi
+    source:
+      url: https://wiki.seeedstudio.com/XIAO-RP2040/
+      retrieved: '2026-12-30'
+      notes: "'uses the common 14-pin XIAO footprint, consisting of 11 GPIO pins and three power pins'"
+sources:
+  status:
+    url: https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html
+    retrieved: '2026-12-30'
+    notes: in stock, $3.90
+  release_year:
+    url: https://www.hackster.io/news/seeed-studio-s-latest-xiao-board-packs-a-raspberry-pi-rp2040-into-a-tiny-thumb-size-dev-board-5faddafc2ac8
+    retrieved: '2026-12-30'
+    notes: "Article of 2021-07-29: 'interested parties can be notified when the board is back in stock at its retail price of $5.40'"
+  aliases:
+    url: https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html
+    retrieved: '2026-12-30'
+    notes: Page title 'Seeed Studio XIAO RP2040'
+  power.voltage:
+    url: https://wiki.seeedstudio.com/XIAO-RP2040/
+    retrieved: '2026-12-30'
+    notes: "'allows to power the device with a 5V supply via VIN-PIN and 5V-PIN'"
+  power.gpio_voltage:
+    url: https://wiki.seeedstudio.com/XIAO-RP2040/
+    retrieved: '2026-12-30'
+    notes: "'Working voltage of MCU is 3.3V. Voltage input connected to general I/O pins may cause chip damage if it's higher than 3.3V.'"
+  compute.soc:
+    url: https://wiki.seeedstudio.com/XIAO-RP2040/
+    retrieved: '2026-12-30'
+    notes: "'Dual-core Arm Cortex-M0+ processor running at up to 133 MHz'; '264 KB of SRAM and 2 MB of onboard Flash memory'"
+  compute.isa:
+    url: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'The processor implements the ARMv6-M architecture profile.'"
+  connectivity.usb:
+    url: https://wiki.seeedstudio.com/XIAO-RP2040/
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage (Type-C): 5V'"
+  io.max_outputs:
+    - url: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "'8 PIO state machines'"
+    - url: https://github.com/raspberrypi/pico-examples/blob/master/pio/ws2812/ws2812.pio
+      retrieved: '2026-12-30'
+      notes: Raspberry Pi's 'ws2812' example uses one state machine to drive one data line ('sm_config_set_sideset_pins(&c, pin)')
+  io.bms:
+    url: https://wiki.seeedstudio.com/XIAO-RP2040/
+    retrieved: '2026-12-30'
+    notes: "'Battery Management (PMIC)': 'None' on the XIAO RP2040, 'Onboard PMIC' on the Plus"

@@ -1,0 +1,100 @@
+name: XIAO ESP32C3
+status: active
+release_year: 2022
+creator:
+  name: Seeed Studio
+  url: https://www.seeedstudio.com
+  page: https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html
+notes: Thumb-sized ESP32-C3 board (21 × 17.8 mm) with Wi-Fi, 11 pins and a charger for a lithium battery. Good for small and battery-powered builds.
+power:
+  voltage:
+    min: 3.7V
+    max: 5V
+  gpio_voltage: 3.3V
+aliases:
+  - Seeed Studio XIAO ESP32C3
+  - XIAO ESP32-C3
+compute:
+  soc: ESP32-C3
+  cpu: RISC-V (32-bit, single-core)
+  isa: RISC-V
+  clock_speed: 160MHz
+  flash: 4MB
+  ram: 400kB
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: 5.0 LE
+  usb: USB-C
+  serial: true
+datasheet:
+  url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+  version: V2.5
+  language: en
+  date: '2026-11-11'
+images:
+  - file: xiao-esp32c3.webp
+    source: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+    credit: Seeed Studio
+io:
+  max_outputs: 2 # ESP32-C3: 2 RMT TX channels
+  bms: 1S
+price: 4.9
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Seeed Studio
+  part: '113991054'
+  url: https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html
+  notes: One board from the China or Germany warehouse; $5.99 from the United States warehouse
+sources:
+  status:
+    url: https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html
+    retrieved: '2026-12-30'
+    notes: in stock, $4.90
+  release_year:
+    url: https://www.hackster.io/news/seeed-studio-launches-compact-risc-v-xiao-esp32-c3-for-battery-powered-wearable-and-iot-projects-932ba7de4fe9
+    retrieved: '2026-12-30'
+    notes: "Article of 2022-07-08: 'now available to pre-order' from Seeed Studio, 'with shipping expected to begin in mid-August'"
+  aliases:
+    url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+    retrieved: '2026-12-30'
+    notes: "'Seeed Studio XIAO ESP32C3 is an IoT mini development board'; the page also writes 'XIAO ESP32-C3'"
+  power.voltage:
+    url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+    retrieved: '2026-12-30'
+    notes: "'Input voltage (VIN): 5V'; 'Input voltage (BAT): 3.7V'"
+  power.gpio_voltage:
+    - url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+      retrieved: '2026-12-30'
+      notes: "3V3 pin: 'the regulated output from the onboard regulator'"
+    - url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: Recommended supply voltage 3.0 / 3.3 / 3.6 V for the pins
+  compute.soc:
+    url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+    retrieved: '2026-12-30'
+    notes: "'ESP32-C3, 32-bit RISC-V single-core processor that operates at up to 160 MHz'; '400KB of SRAM, and 4MB of on-board flash memory'"
+  connectivity.wifi:
+    url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+    retrieved: '2026-12-30'
+    notes: "'Complete 2.4GHz Wi-Fi subsystem'"
+  connectivity.bluetooth:
+    url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+    retrieved: '2026-12-30'
+    notes: "'Bluetooth Low Energy 5.0 / Bluetooth Mesh'"
+  connectivity.usb:
+    url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+    retrieved: '2026-12-30'
+    notes: "'Connect XIAO ESP32C3 to your computer via a USB Type-C cable.'"
+  io.max_outputs:
+    - url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "'Remote control peripheral, with 2 transmit channels and 2 receive channels'"
+    - url: https://kno.wled.ge/features/multi-strip/
+      retrieved: '2026-12-30'
+      notes: "'ESP32-C3: 2 led Strips'"
+  io.bms:
+    url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+    retrieved: '2026-12-30'
+    notes: "'Battery charging chip: Supports lithium battery charge and discharge management'"

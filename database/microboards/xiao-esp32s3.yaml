@@ -1,0 +1,118 @@
+name: XIAO ESP32S3
+status: active
+release_year: 2023
+creator:
+  name: Seeed Studio
+  url: https://www.seeedstudio.com
+  page: https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html
+notes: Thumb-sized ESP32-S3 board (21 × 17.8 mm) with Wi-Fi, 11 pins and a charger for a lithium battery. The Sense version adds a camera, a microphone, and a card slot; the Plus version has more pins and flash.
+power:
+  voltage:
+    min: 3.7V
+    max: 5V
+  gpio_voltage: 3.3V
+aliases:
+  - Seeed Studio XIAO ESP32S3
+  - XIAO ESP32-S3
+compute:
+  soc: ESP32-S3
+  cpu: 2× Xtensa LX7
+  isa: Xtensa
+  clock_speed: 240MHz
+  flash: 8MB
+  ram: 512kB
+  ram_notes: plus 8MB PSRAM
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: 5.0 LE
+  usb: USB-C
+  serial: true
+datasheet:
+  url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+  version: V2.2
+  language: en
+  date: '2026-03-05'
+images:
+  - file: xiao-esp32s3.webp
+    source: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+    credit: Seeed Studio
+io:
+  max_outputs: 4 # ESP32-S3: 4 RMT TX channels
+  bms: 1S
+  max_outputs_notes: WLED drives up to 12, pins permitting
+price: 7.49
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Seeed Studio
+  part: '113991114'
+  url: https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html
+  notes: One board from the China or Germany warehouse; $7.99 from the United States warehouse
+related:
+  - type: variant
+    ref: microboards/xiao-esp32c3
+    notes: Same size and family, with the single-core ESP32-C3
+    source:
+      url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
+      retrieved: '2026-12-30'
+      notes: "'Dimensions 21 x 17.8mm', the same as this board"
+sources:
+  status:
+    url: https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html
+    retrieved: '2026-12-30'
+    notes: in stock, $7.49
+  release_year:
+    url: https://www.cnx-software.com/2023/03/22/xiao-esp32s3-tiny-esp32-s3-wifi-4-and-ble-5-0-module-for-iot-ai-robotics/
+    retrieved: '2026-12-30'
+    notes: "Article of 2023-03-22: 'can be pre-ordered for $7.49 plus shipping with deliveries scheduled to start on March 31'"
+  aliases:
+    url: https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html
+    retrieved: '2026-12-30'
+    notes: "'Seeed Studio XIAO ESP32S3'; the wiki writes 'XIAO ESP32-S3'"
+  power.voltage:
+    url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+    retrieved: '2026-12-30'
+    notes: "'Input voltage (Type-C): 5V'; 'Input voltage (BAT): 3.7V'"
+  power.gpio_voltage:
+    - url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+      retrieved: '2026-12-30'
+      notes: "3V3 pin: 'the regulated output from the onboard regulator'"
+    - url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "'VDD3P3_CPU, Recommended input voltage' 3.0 / 3.3 / 3.6 V"
+  compute.soc:
+    url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+    retrieved: '2026-12-30'
+    notes: "'ESP32S3 32-bit, dual-core, Xtensa processor chip operating up to 240 MHz'; '8MB PSRAM and 8MB FLASH'"
+  compute.ram:
+    url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'SRAM: 512 KB'"
+  connectivity.wifi:
+    url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+    retrieved: '2026-12-30'
+    notes: "'Complete 2.4GHz Wi-Fi subsystem'"
+  connectivity.bluetooth:
+    url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+    retrieved: '2026-12-30'
+    notes: "'Bluetooth Low Energy 5.0 / Bluetooth Mesh'"
+  connectivity.usb:
+    url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+    retrieved: '2026-12-30'
+    notes: "'Power Supply: Type-C 5V'; a battery charges 'through the XIAO ESP32-S3's USB port'"
+  io.max_outputs:
+    - url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "RMT: 'Four TX channels'"
+    - url: https://kno.wled.ge/features/multi-strip/
+      retrieved: '2026-12-30'
+      notes: "WLED reaches more by adding the chip's parallel I2S output: 'ESP32-S3: 12 led strips (with parallel I2S)'"
+  io.bms:
+    url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+    retrieved: '2026-12-30'
+    notes: "'Lithium battery charge management capability'; 'we recommend you to purchase qualified rechargeable 3.7V lithium battery'"
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: "'ESP32-S3: 12 led strips (with parallel I2S)'"
