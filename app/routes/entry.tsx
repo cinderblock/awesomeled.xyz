@@ -472,6 +472,7 @@ function EntryPage({ loaderData }: Pick<Route.ComponentProps, 'loaderData'>) {
   }, [prevEntry?.id, nextEntry?.id, category.path, navigate]);
 
   const status = typeof entry.status === 'string' ? entry.status : null;
+  const subject = { name: entry.name, path: `${category.path}/${entry.id}` };
 
   // Partition the entry into overview scalars, group cards, notes, and related links
   const overview: [string, unknown][] = [];
@@ -694,6 +695,7 @@ function EntryPage({ loaderData }: Pick<Route.ComponentProps, 'loaderData'>) {
               unconfirmed={unconfirmed}
               status={status}
               fields={fields}
+              subject={subject}
             />
           </Section>
         )}
@@ -717,6 +719,7 @@ function EntryPage({ loaderData }: Pick<Route.ComponentProps, 'loaderData'>) {
                 unconfirmed={unconfirmed}
                 pathPrefix={key}
                 fields={fields}
+                subject={subject}
               />
             )}
           </Section>

@@ -4,6 +4,7 @@
  * pages both use them.
  */
 
+import { Flag } from 'lucide-react';
 import { Link } from 'react-router';
 import { Quantity } from '~/components/data/FieldValue';
 import { DatasheetLine, MeasurementLine } from '~/components/data/Measured';
@@ -19,6 +20,8 @@ import {
 import { ValueBadges } from '~/components/ui/FeatureBadges';
 import { LocalDate } from '~/components/ui/LocalDate';
 import { MoreInfo } from '~/components/ui/MoreInfo';
+import { Tooltip } from '~/components/ui/Tooltip';
+import { factCorrectionUrl } from '~/lib/correction';
 import { formatPriceText, parsePrice } from '~/lib/currency';
 import {
   asRange,
@@ -82,6 +85,7 @@ export function KeyValueGrid({
   labels = {},
   fields = {},
   status,
+  subject,
 }: {
   entries: [string, unknown][];
   categoryPath: string;
@@ -103,6 +107,8 @@ export function KeyValueGrid({
   /** Units and meanings of the entry's fields, by dotted path */
   fields?: Record<string, FieldInfo>;
   status?: string | null;
+  /** Whose facts these are; each fact then offers a correction */
+  subject?: Subject;
 }) {
   const ctx: FormatContext = {
     categoryPath,
@@ -113,6 +119,7 @@ export function KeyValueGrid({
     measurements,
     unconfirmed,
     fields,
+    subject,
   };
   return (
     <dl className="detail-grid">
@@ -145,12 +152,23 @@ function Row({
 }) {
   const meaning = ctx.fields[path]?.description;
   const notes = [...(asRange(value)?.notes ?? []), ...(note ? [note] : [])];
+  const correction =
+    ctx.subject && !holdsRows(key, value, ctx)
+      ? factCorrectionUrl({ ...ctx.subject, label, field: path, value })
+      : null;
   return (
     <div className="detail-row">
       <dt className="detail-key detail-key--label">
         {meaning ? (
           <MoreInfo label={label} ariaLabel={`${label}: what it means`} className="detail-meaning">
             <p className="more-info-text">{meaning}</p>
+            {correction && (
+              <p className="more-info-text">
+                <a href={correction} target="_blank" rel="noopener noreferrer">
+                  Suggest a correction
+                </a>
+              </p>
+            )}
           </MoreInfo>
         ) : (
           label
@@ -165,6 +183,19 @@ function Row({
               {text}
             </span>
           ))}
+        {correction && (
+          <Tooltip content="Suggest a correction on GitHub">
+            <a
+              className="fact-correction"
+              href={correction}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Suggest a correction: ${label}`}
+            >
+              <Flag size={12} aria-hidden="true" />
+            </a>
+          </Tooltip>
+        )}
       </dd>
       {notes.filter(isLong).map((text) => (
         <dd key={text} className="detail-value detail-value--long detail-note">
@@ -173,6 +204,25 @@ function Row({
       ))}
     </div>
   );
+}
+
+/** The entry a fact belongs to: its name, and the site path of its page */
+export interface Subject {
+  name: string;
+  path: string;
+}
+
+/** Whether formatValue draws a value as rows of its own, each a fact by itself */
+function holdsRows(key: string, value: unknown, ctx: FormatContext): boolean {
+  if (Array.isArray(value)) return value.some((item) => holdsRows(key, item, ctx));
+  if (!value || typeof value !== 'object' || value instanceof Date) return false;
+  if (key === 'price' && parsePrice(value)) return false;
+  if (key === 'source' && isPriceSource(value)) return false;
+  if (key === 'connector') {
+    const { ref } = value as { ref?: unknown };
+    if (typeof ref === 'string' && ctx.connectorNames[ref]) return false;
+  }
+  return !asLinkRecord(value) && !asRange(value);
 }
 
 interface FormatContext {
@@ -184,6 +234,7 @@ interface FormatContext {
   measurements: Record<string, Measurement[]>;
   unconfirmed: Record<string, Unconfirmed>;
   fields: Record<string, FieldInfo>;
+  subject?: Subject;
 }
 
 /**

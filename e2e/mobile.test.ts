@@ -354,6 +354,15 @@ test.describe('Tapping', () => {
     await expect(menu).toHaveCount(0);
   });
 
+  test('a fact is corrected from its label, without a flag on every row', async ({ page }) => {
+    await gotoReady(page, '/controllers/falcon-f16v4');
+    await expect(page.locator('.fact-correction').first()).toBeHidden();
+    await page.getByRole('button', { name: 'Max pixels per output: what it means' }).tap();
+    await expect(
+      page.getByRole('dialog').getByRole('link', { name: 'Suggest a correction' })
+    ).toHaveAttribute('href', /Max\+pixels\+per\+output/);
+  });
+
   test('an explanation closes when plain text is tapped', async ({ page }) => {
     await gotoReady(page, '/pixels/ws2815');
     await page

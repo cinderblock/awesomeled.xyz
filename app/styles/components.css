@@ -366,6 +366,39 @@ a.entry-updated:hover {
 .detail-value:not(.detail-value--long) > .detail-note {
   display: block;
 }
+/* "Suggest a correction" at the end of each fact, in the card's margin so that
+   it takes no room from the value. A mouse finds it on the row it is over, and
+   the keyboard when it gets there. A touch screen can't show it like that, and
+   a flag on every row would be clutter: there the link is in the note that a
+   pressed label opens, and "Report a problem" ends the page. */
+.detail-value {
+  position: relative;
+}
+.fact-correction {
+  position: absolute;
+  top: -0.125rem;
+  right: -1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding-right: 0.1875rem;
+  color: var(--muted-foreground);
+  opacity: 0;
+}
+.detail-row:hover > .detail-value > .fact-correction,
+.fact-correction:focus-visible {
+  opacity: 1;
+}
+.fact-correction:hover {
+  color: var(--foreground);
+}
+@media (hover: none) {
+  .fact-correction {
+    display: none;
+  }
+}
 /* A label that says what it means when pressed */
 .more-info.detail-meaning {
   padding: 0;

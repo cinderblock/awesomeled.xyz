@@ -48,7 +48,7 @@ test.describe('Facts on an entry page', () => {
     await expect(pixels).toHaveText('1,024');
     const lines = await pixels.evaluate((el) => {
       const range = document.createRange();
-      range.selectNodeContents(el);
+      range.selectNode(el.firstChild!);
       return range.getClientRects().length;
     });
     expect(lines).toBe(1);

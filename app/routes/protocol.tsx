@@ -143,6 +143,7 @@ function ProtocolPage({ loaderData }: Pick<Route.ComponentProps, 'loaderData'>) 
                 sources={protocol.sources}
                 pathPrefix={key}
                 labels={labels}
+                subject={{ name: protocol.name, path: `/protocols/${protocol.id}` }}
               />
               <FieldSources sources={protocol.sources[key]} />
             </Section>

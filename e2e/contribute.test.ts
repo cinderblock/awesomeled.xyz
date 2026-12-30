@@ -33,6 +33,31 @@ test.describe('Contributing', () => {
     expect(report.searchParams.get('title')).toBe('Correction: Falcon F16V4');
   });
 
+  test('each fact offers a correction with that fact filled in', async ({ page }) => {
+    await gotoReady(page, '/controllers/falcon-f16v4');
+    const link = page.getByRole('link', { name: 'Suggest a correction: Max pixels per output' });
+    const form = new URL((await link.getAttribute('href'))!).searchParams;
+    expect(form.get('template')).toBe('1-correction.yml');
+    expect(form.get('title')).toBe('Correction: Falcon F16V4, Max pixels per output');
+    expect(form.get('wrong')).toMatch(
+      /^Max pixels per output \(outputs\.pixels\.max_per_output\)\nListed now: \d+\nShould be: $/
+    );
+
+    // Out of sight until the mouse is on the fact or the keyboard gets there
+    await page.mouse.move(0, 0);
+    await expect(link).toHaveCSS('opacity', '0');
+    await page.locator('.detail-row', { has: link }).locator('.detail-key').hover();
+    await expect(link).toHaveCSS('opacity', '1');
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Tab');
+    await link.focus();
+    await expect(link).toHaveCSS('opacity', '1');
+
+    // Protocol pages are lists of facts too
+    await gotoReady(page, '/protocols/ws2812');
+    expect(await page.locator('.fact-correction').count()).toBeGreaterThan(5);
+  });
+
   test('copy link puts the entry address on the clipboard', async ({ page, context }) => {
     const permissions = ['clipboard-read', 'clipboard-write'];
     await context.grantPermissions(permissions);
