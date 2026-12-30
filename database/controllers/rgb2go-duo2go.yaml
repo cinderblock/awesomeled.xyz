@@ -1,0 +1,91 @@
+name: RGB2Go Duo2Go
+status: active
+creator:
+  name: RGB 2 Go
+vendors:
+  - name: Above AVL
+    page: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+notes: Small 2-port board that ships with WLED installed and takes its data over Wi-Fi only. This is
+  revision 1.6, built on an ESP8266; revision 2 moved to an ESP32.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true
+outputs:
+  count: 2
+  clocked: false
+  current:
+    max: 5
+  pixels:
+    max_per_output: 600
+  protocols:
+    - WS2811
+power:
+  voltage:
+    min: 5
+    max: 12
+  current:
+    max: 10
+core:
+  family: ESP8266
+features:
+  - Reverse-polarity protection for the board, but not for the pixels
+images:
+  - file: rgb2go-duo2go.webp
+    source: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+    credit: RGB 2 Go
+price: 39
+price_source:
+  vendor: Above AVL
+  url: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+  retrieved: '2026-12-30'
+software:
+  firmware:
+    - WLED
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+    retrieved: '2026-12-30'
+    notes: In stock on this date
+  notes:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/RGB2Go.xcontroller
+    retrieved: '2026-12-30'
+    notes: xLights lists '2.x (ESP32)' and '1.x (ESP8266)'
+  inputs.physical:
+    url: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+    retrieved: '2026-12-30'
+    notes: "'Wi-Fi only'; 'ESP8266 Based'"
+  inputs.protocols:
+    url: https://kno.wled.ge/interfaces/e1.31-dmx/
+    retrieved: '2026-12-30'
+    notes: What WLED takes over the network
+  outputs.count:
+    url: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+    retrieved: '2026-12-30'
+    notes: "'2-Port Pixel Controller'"
+  outputs.current:
+    url: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+    retrieved: '2026-12-30'
+    notes: "'5A MAX per output. (10A Total)'"
+  outputs.pixels.max_per_output:
+    url: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+    retrieved: '2026-12-30'
+    notes: "'Supports max of 400 pixels per port for 40fps'; 'Supports max of 600 pixels per port
+      for 20fps'"
+  power.voltage:
+    url: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+    retrieved: '2026-12-30'
+    notes: "'Supports 12v & 5v pixels and strip'"
+  software:
+    url: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
+    retrieved: '2026-12-30'
+    notes: "'Runs WLED software, pre-installed'; 'XLights Compatible'"
+technical_notes:
+  - Port 1 is GPIO2 and port 2 is GPIO1.

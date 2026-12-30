@@ -1,0 +1,121 @@
+name: PB16v2
+status: active
+creator:
+  name: computergeek1507
+  url: https://github.com/computergeek1507/PB_16
+  page: https://computergeek1507.github.io/PB_16/PB_16v2_SMD
+notes:
+  'Open source (CERN-OHL-S) FPP pixel controller for a PocketBeagle, by Scott Hanson: the surface-mount
+  version of the PB16, with better reverse-polarity protection. It has 16 pixel ports, 4 more through
+  a long-range receiver, and 16 more through an expansion board.'
+inputs:
+  physical:
+    USB: USB-A host
+    GPIO: 2
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true
+  requires_host: PocketBeagle
+outputs:
+  count: 36
+  driver:
+    buffered: true
+  clocked: false
+  auxiliary:
+    DMX512: 2
+  pixels:
+    max_per_output: 1300
+  protocols:
+    - WS2811
+power:
+  voltage:
+    min: 5
+    max: 24
+data:
+  storage:
+    - type: microSD
+features:
+  - 1 network jack carries 4 more outputs over a long cable to a receiver board
+  - DMX, Renard, and LOR on the serial outputs
+  - Headers for an OLED display and a real-time clock
+images:
+  - file: pb16v2.webp
+    source: https://github.com/computergeek1507/PB_16/blob/master/PB_16v2_SMD/Real_PB_16v2.jpg
+    credit: Scott Hanson
+    license: CERN-OHL-S-2.0
+price: 165
+price_source:
+  vendor: Tindie
+  url: https://www.tindie.com/products/scooter_seh/pb16-v2-pixel-controller/
+  retrieved: '2026-12-30'
+  notes: The designer's own listing, out of stock on this date
+related:
+  - type: host
+    ref: microboards/pocketbeagle
+    notes: Plugs onto a PocketBeagle
+    source:
+      url: https://github.com/computergeek1507/PB_16
+      retrieved: '2026-12-30'
+  - type: predecessor
+    ref: controllers/pb16
+    notes: The through-hole original, with a second DMX jack in place of the long-range jack
+  - type: variant
+    ref: controllers/bbb16v2
+    notes: The version for a BeagleBone Black
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://github.com/computergeek1507/PB_16
+    retrieved: '2026-12-30'
+    notes: Open hardware design files, still maintained
+  inputs.physical:
+    url: https://computergeek1507.github.io/PB_16/
+    retrieved: '2026-12-30'
+    notes: "'USB port for Ethernet,WIFI, or Audio'; '2 pin GPIO Header for Push Button or Relay Support'"
+  inputs.standalone:
+    url: https://computergeek1507.github.io/PB_16/
+    retrieved: '2026-12-30'
+    notes: "'Standalone/Master/Remote/Bridge Support'"
+  outputs.auxiliary:
+    url: https://computergeek1507.github.io/PB_16/
+    retrieved: '2026-12-30'
+    notes: "'2 DMX Serial Outputs'"
+  outputs.pixels.max_per_output:
+    url: https://computergeek1507.github.io/PB_16/
+    retrieved: '2026-12-30'
+    notes: "'700 pixel per output at 40 FPS or 1300 at 20 FPS'"
+  power.voltage:
+    url: https://computergeek1507.github.io/PB_16/
+    retrieved: '2026-12-30'
+    notes: "'5v - 24v Vin Support'"
+  software.firmware:
+    url: https://computergeek1507.github.io/PB_16/
+    retrieved: '2026-12-30'
+    notes: "'Powered by FPP Falcon Player'"
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/scott.xcontroller
+    retrieved: '2026-12-30'
+    notes: xLights controller definition
+  outputs.count:
+    url: https://computergeek1507.github.io/PB_16/PB_16v2_SMD
+    retrieved: '2026-12-30'
+    notes:
+      "'16 local pixel ports, one remote receiver port(4 remote ports), a 16 port expansion, and
+      2 serial ports. A total of 36 pixel outputs.'"
+  outputs.driver:
+    url: https://github.com/computergeek1507/PB_16/blob/master/PB_16v2_SMD/PB_16.pdf
+    retrieved: '2026-12-30'
+    notes: 'Schematic: 74HCT541 buffers on the pixel outputs'
+  notes:
+    url: https://computergeek1507.github.io/PB_16/
+    retrieved: '2026-12-30'
+    notes: "'The v2 has an improved reverse protect circuit and USB power supply circuit.'"
+technical_notes:
+  - Since v2.3 (2026-02-09) the expansion header is the 24-pin Falcon V4 type; earlier boards take 40-pin
+    Falcon V3 expansion boards.
