@@ -36,6 +36,11 @@ datasheet:
   language: en
   version: REV07272021
   date: '2021-07-27'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/fuses/littelfuse-mega-298-b52f77e2.pdf
+    sha256: b52f77e225a39dd2acd7a0b2af56df099f43aff9b1069a6ac75952ef83668d6f
+    retrieved: '2026-12-30'
+    source: https://assets-fe147638ed.cdn.insitecloud.net/ff0a6a064bbe5c1/Littelfuse_MEGA_Datasheet.pdf
 electrical:
   max_voltage: 32V
   interrupting_rating: 2000A

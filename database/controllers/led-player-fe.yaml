@@ -50,6 +50,11 @@ datasheet:
   language: de
   version: Rev. 11/22
   date: 2022-11
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/led-player-fe-53c32c4c.pdf
+    sha256: 53c32c4cb1187186cc9087f1f5045a337d9dbcf2447417bdb715588e530686bc
+    retrieved: '2026-12-30'
+    source: https://www.diamex-shop.de/mediafiles/LG/led-player-fe.pdf
 images:
   - file: led-player-fe.webp
     source: https://www.diamex-shop.de/LED-Player-FE-WS2812-aus-Flash-Speicher-16-MB-oder-vom-PC-ansteuern

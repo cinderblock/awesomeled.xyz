@@ -140,6 +140,11 @@ datasheet:
   url: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
   language: en
   date: 2025-10
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/pixelator-mini-e7f21127.pdf
+    sha256: e7f211271fade653bbd86a9b274d8d98182daf3fb764be269593ef78fbb969d4
+    retrieved: '2026-12-30'
+    source: https://cdn.enttec.com/pdf/assets/70067/70067_PIXELATOR_MINI_DATASHEET.pdf
 features:
   - Up to 2 pixel protocols at once, one for each group of 4 outputs
   - Custom pixel protocols can be created in its web page

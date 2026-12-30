@@ -33,6 +33,11 @@ current_ratings:
 datasheet:
   url: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/fuses/eaton-bussmann-mrbf-4301e067.pdf
+    sha256: 4301e0673407a858a9848f95c16cf717f4bca08f209cf1269c6c56be7fb24309
+    retrieved: '2026-12-30'
+    source: https://assets-fe147638ed.cdn.insitecloud.net/6c3239aa28783b6/45559.pdf
 electrical:
   max_voltage: 58V
   interrupting_rating: 2000A
