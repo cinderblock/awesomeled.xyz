@@ -192,9 +192,12 @@ sources:
     retrieved: '2026-11-18'
     notes: '€490.00, In stock'
   outputs.protocols:
-    url: https://deskontroller.com/download/deskontroller-lite-V3-user-manual.pdf
-    retrieved: '2026-11-18'
-    notes: "deskontroller LITE V3 technical manual, Appendix A (applies to all LITE V3 models: 'The deskontroller LITE V3 series shares the same hardware logic, the same Web UI and the same output architecture across the full range')."
+    - url: https://deskontroller.com/download/deskontroller-lite-V3-user-manual.pdf
+      retrieved: '2026-11-18'
+      notes: "deskontroller LITE V3 technical manual, Appendix A (applies to all LITE V3 models: 'The deskontroller LITE V3 series shares the same hardware logic, the same Web UI and the same output architecture across the full range')."
+    - url: https://deskontroller.com/support/pixel-protocols/
+      retrieved: '2026-12-30'
+      notes: "'All IC families listed here are supported by deskontroller LITE V3. This is the master compatibility list': adds HD108, CS8812B, UCS2905, and WS2805 to the manual's list"
   software.works_with:
     url: https://deskontroller.com/support/software/
     retrieved: '2026-11-18'
