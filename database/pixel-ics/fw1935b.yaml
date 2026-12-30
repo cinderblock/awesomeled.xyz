@@ -1,0 +1,102 @@
+name: FW1935B
+status: active
+creator:
+  name: Fuwei Electronics
+  url: http://www.fuweidianzi.cn/
+  page: http://www.fuweidianzi.cn/ProDetail.aspx?ProID=111
+notes: Three-channel driver with a backup data input for 5V to 12V strips and pixels, with a standby mode that cuts the idle current
+color:
+  channel_bits: 8
+  channel_bits_notes: The outputs dim in 4096 steps, from 8-bit data
+  pwm_frequency: 3.6kHz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: Bit periods from 1.25µs (800kHz) to 2.5µs (400kHz)
+  pixel_size_bits: 24
+  backup_line: true
+datasheet:
+  url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+  version: V1.1
+  language: zh-CN
+  discrepancies:
+    - The feature list rates the outputs at 12V; the limit table and the recommended conditions say 15V
+electrical:
+  output_voltage: 12V
+  output_voltage_notes: 15V in the limit table
+  supply_voltage: 4.5-6.5V
+  supply_voltage_notes: VDD pin, typically 5V, with a built-in 5.5V regulator; 9V and 12V supplies go through a series resistor (350 Ω and 680 Ω)
+  gpio:
+    min: 3.5V
+    notes: At a 5V supply
+  max_current: 12mA
+  max_current_notes: Fixed
+  current_programmable: false
+  quiescent_current: 0.92mA
+physical:
+  packages:
+    - SOP-8
+related:
+  - type: variant
+    ref: pixel-ics/fw1935
+    notes: The FW1935 gives 14mA and has 24V outputs
+sources:
+  creator:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: "'深圳市富微电子有限公司' (Shenzhen Fuwei Electronics) on every page"
+  status:
+    url: http://www.fuweidianzi.cn/Product.aspx?TypeID=4
+    retrieved: '2026-12-30'
+    notes: "In the maker's current table of decorative LED drivers: 5-12V, SOP8"
+  color.channel_bits:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: "p5: 8 bits per output, '256 级可调' (256 steps); p1: 'PWM辉度控制电路，调制灰度等级4096级' (4096 grayscale levels)"
+  color.pwm_frequency:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: OUT PWM output frequency 3.6 KHz typical'
+  data.protocol:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: 'p4: T0H about 360 ns, T1H about 720 ns, 1.25 μs bit, reset at least 200 μs; p5: 24 bits per chip, R7 to B0, high bit first'
+  data.bitrate:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '数据传输速率800KHz' (data rate 800 kHz)"
+  data.backup_line:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: "p2: pin 7 FDIN, '备用数据输入' (backup data input)"
+  electrical.output_voltage:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'OUT输出端口耐压12V' (outputs withstand 12V); p2: OUT port -0.4 to +15.0 V"
+  electrical.supply_voltage:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3, recommended conditions: VDD 4.5 / 5.0 / 6.5 V; p6: no resistor at 5V, 350Ω at 9V, 680Ω at 12V'
+  electrical.gpio.min:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: Vih 3.5 V minimum at VDD=5.0V'
+  electrical.max_current:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '固定恒流输出12mA' (fixed 12mA)"
+  electrical.quiescent_current:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: '一般模式下无信号灭屏电流 IDD2' (normal mode, no signal, outputs off) 920 μA; '待机模式电流 IDD1' (standby) 200 μA"
+  physical.packages:
+    url: http://www.fuweidianzi.cn/upload/202309151818332.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'SOP8、倒装、灯芯一体封装' (SOP8, flip chip, or built into an LED)"
+technical_notes:
+  - Goes into standby (0.2mA) when it receives all zeros, or after 1 second without data
+  - Also sold as a bare flip chip and built into LEDs

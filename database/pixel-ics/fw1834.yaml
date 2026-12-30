@@ -1,0 +1,101 @@
+name: FW1834
+status: active
+creator:
+  name: Fuwei Electronics
+  url: http://www.fuweidianzi.cn/
+  page: http://www.fuweidianzi.cn/ProDetail.aspx?ProID=90
+notes: RGBW driver with a backup data input for 5V to 24V strips
+color:
+  channel_bits: 8
+  pwm_frequency: 2kHz
+data:
+  protocol: ws2811-rgbw
+  protocol_basis: datasheet
+  protocol_notes: RGBW order; backup input
+  clocked: false
+  channels: 4
+  bitrate: 800kHz
+  bitrate_notes: Bit periods from 1.25µs (800kHz) to 2.5µs (400kHz)
+  pixel_size_bits: 32
+  backup_line: true
+datasheet:
+  url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+  version: V1.2
+  language: zh-CN
+  discrepancies:
+    - 'Recommended VDD is 4-24V, but the absolute maximum table says 7V: higher supplies go through a series resistor'
+    - The recommended output voltage is at most 5V, but the absolute maximum table says 24V
+    - The package section is titled SSOP10, but the drawing gives both MSOP10 and SSOP10 dimensions
+electrical:
+  output_voltage: 24V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD at most 7V; a series resistor feeds it from higher supplies (820 Ω at 12V, 1.8 kΩ at 24V)
+  gpio:
+    min: 3V
+    notes: At a 5V supply; 3.5V typical
+  max_current: 14mA
+  max_current_notes: R, G, and B; 16mA on W. Fixed, ±3% between channels, ±5% between chips
+  current_programmable: false
+  quiescent_current: 0.75mA
+physical:
+  packages:
+    - SSOP-10
+sources:
+  creator:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: "'深圳市富微电子有限公司' (Shenzhen Fuwei Electronics) on every page"
+  status:
+    url: http://www.fuweidianzi.cn/Product.aspx?TypeID=4
+    retrieved: '2026-12-30'
+    notes: "In the maker's current table of decorative LED drivers: 5-24V, SSOP10"
+  color.channel_bits:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '辉度调节电路，256 级辉度可调' (256 levels)"
+  color.pwm_frequency:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: OUT PWM output frequency 2 KHz typical'
+  data.channels:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'FW1834 是带备用信号线的RGBW四通道LED恒流驱动控制专用集成电路' (four-channel RGBW driver with a backup signal line)"
+  data.protocol:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: T0H 260 / 320 / 400 ns, T1H 620 / 700 / 760 ns, 1250 ns bit, reset 80 μs typical; p4: 32 bits per chip in RGBW order, high bit first'
+  data.bitrate:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '数据传输速率可达800Kbps' (up to 800 kbit/s)"
+  data.backup_line:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: pin 9 FI, '备用信号脚' (backup signal pin)"
+  electrical.output_voltage:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: 'p2, absolute maximum: OUT port 24 V'
+  electrical.supply_voltage:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: 'p2: VDD 4 / 5.0 / 24 V recommended, -0.5 to +7.0 V absolute maximum; p4: RV=820R at 12V, 1.8K at 24V'
+  electrical.gpio.min:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: 'p2: Vih 3 V minimum, 3.5 V typical, at VDD=5.0V'
+  electrical.max_current:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'OUTR/OUTG/OUTB 输出恒流14mA; OUTW 输出恒流16mA' (14mA on R, G, B; 16mA on W)"
+  electrical.quiescent_current:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: "p2: '静态电流 IDD' (static current) 0.5 / 0.75 / 1.0 mA at VDD=4.0V"
+  physical.packages:
+    url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'SSOP10封装' (SSOP10 package)"
+technical_notes:
+  - Stays dark at power-up

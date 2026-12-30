@@ -1,0 +1,99 @@
+name: FW1934
+status: active
+creator:
+  name: Fuwei Electronics
+  url: http://www.fuweidianzi.cn/
+  page: http://www.fuweidianzi.cn/ProDetail.aspx?ProID=95
+notes: Three-channel driver with a backup data input for 5V to 24V strips; the small-package sibling of the FW1935
+color:
+  channel_bits: 8
+  pwm_frequency: 666Hz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: Bit periods from 1.25µs (800kHz) to 2.5µs (400kHz)
+  pixel_size_bits: 24
+  backup_line: true
+datasheet:
+  url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+  version: V1.0
+  language: zh-CN
+  discrepancies:
+    - The limit table gives the outputs -0.4 to +9V, the same as VDD, while the feature list and the recommended conditions say 24V
+electrical:
+  output_voltage: 24V
+  supply_voltage: 4.5-8.5V
+  supply_voltage_notes: VDD pin, typically 5V, with a built-in 5V regulator; the maker's product table lists the part as 5-24V
+  gpio:
+    min: 3.5V
+    notes: At a 5V supply
+  max_current: 14mA
+  max_current_notes: Fixed, 13.3 / 14 / 14.7mA (min / typical / max); ±3% between channels, ±5% between chips
+  current_programmable: false
+  quiescent_current: 1.2mA
+physical:
+  packages:
+    - SOT-23-8
+related:
+  - type: variant
+    ref: pixel-ics/fw1935
+    notes: The same figures in an SOP-8 package
+sources:
+  creator:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: "'深圳市富微电子有限公司' (Shenzhen Fuwei Electronics) on every page"
+  status:
+    url: http://www.fuweidianzi.cn/Product.aspx?TypeID=4
+    retrieved: '2026-12-30'
+    notes: "In the maker's current table of decorative LED drivers: 5-24V, SOT23-8"
+  color.channel_bits:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'PWM辉度控制电路，256 级辉度可调' (256 levels)"
+  color.pwm_frequency:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: OUT PWM output frequency 666 Hz typical'
+  data.protocol:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3: T0H 310 / 360 / 410 ns, T1H 650 / 720 / 1000 ns, 1.25 μs bit, reset at least 200 μs; p4: 24 bits per chip, R7 to B0, high bit first'
+  data.bitrate:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '串行数据传输速率800KHz' (serial data rate 800 kHz)"
+  data.backup_line:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: pin 6 FDIN, '备用数据输入' (backup data input)"
+  electrical.output_voltage:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'OUT输出端口耐压24V' (outputs withstand 24V); p2, recommended conditions: 24.0 V maximum"
+  electrical.supply_voltage:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: 'p2, recommended conditions: VDD 4.5 / 5.0 / 8.5 V'
+  electrical.gpio.min:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: 'p2: Vih 3.5 V minimum at VDD=5.0V'
+  electrical.max_current:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '固定恒流输出14mA' (fixed 14mA); p2: Iout 13.3 / 14 / 14.7 mA at Vout=3.0V"
+  electrical.quiescent_current:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: "p2: '静态电流 IDD' (static current) 0.5 / 1.2 / 1.5 mA at VDD=4.0V"
+  physical.packages:
+    url: http://www.fuweidianzi.cn/upload/202306201402192.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '封装形式：SOT23-8'"
+technical_notes:
+  - Data on FDIN runs one 24-bit packet ahead, and a chip that reads FDIN drops that packet, so the pattern does not shift; connect the controller to DIN on the first chip

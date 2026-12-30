@@ -1,0 +1,139 @@
+name: FW1903
+status: active
+creator:
+  name: Fuwei Electronics
+  url: http://www.fuweidianzi.cn/
+  page: http://www.fuweidianzi.cn/ProDetail.aspx?ProID=93
+notes: Three-channel driver for 12V and 24V strips and modules, fed straight from the LED supply through one resistor
+aliases:
+  - FW1903P
+  - FW1903PB
+  - FW1903PE
+  - FW1903S
+  - FW1903B
+color:
+  channel_bits: 8
+  pwm_frequency: 2.6kHz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: Bit periods from 1.25µs (800kHz) to 2.5µs (400kHz)
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+  version: V1.2
+  language: zh-CN
+  editions:
+    - url: http://www.fuweidianzi.cn/upload/202306151105232.pdf
+      version: V1.1
+      language: zh-CN
+      host: manufacturer
+      notes: FW1903P
+    - url: http://www.fuweidianzi.cn/upload/202304231745232.pdf
+      version: V1.0
+      language: zh-CN
+      host: manufacturer
+      notes: FW1903PB
+    - url: http://www.fuweidianzi.cn/upload/202306151104552.pdf
+      version: V1.1
+      language: zh-CN
+      host: manufacturer
+      notes: FW1903PE
+    - url: http://www.fuweidianzi.cn/upload/202405251036112.pdf
+      version: V1.2
+      language: zh-CN
+      host: manufacturer
+      notes: FW1903S
+    - url: http://www.fuweidianzi.cn/upload/202306151104232.pdf
+      version: V1.2
+      language: zh-CN
+      host: manufacturer
+      notes: FW1903B
+  discrepancies:
+    - Recommended VCC is 10-27V, but the absolute maximum table says 24V
+electrical:
+  output_voltage: 24V
+  supply_voltage: 10-27V
+  supply_voltage_notes: Recommended range, typically 24V, through a series resistor (1.5 kΩ at 12V, 2.4 kΩ at 24V)
+  gpio:
+    min: 3V
+    notes: At a 24V supply
+  max_current: 18mA
+  max_current_notes: Fixed. 18mA on the FW1903, FW1903P, and FW1903PB; 16mA on the FW1903B; 14mA on the FW1903PE and FW1903S. ±3% between channels, ±5% between chips
+  current_programmable: false
+  quiescent_current: 0.93mA
+physical:
+  packages:
+    - SOP-8
+    - SOT-23-8
+sources:
+  creator:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: "'深圳市富微电子有限公司' (Shenzhen Fuwei Electronics) on every page"
+  status:
+    url: http://www.fuweidianzi.cn/Product.aspx?TypeID=4
+    retrieved: '2026-12-30'
+    notes: "In the maker's current table of decorative LED drivers: 10-24V, SOP8, with the FW1903B, FW1903P, FW1903PB, FW1903PE, and FW1903S"
+  aliases:
+    url: http://www.fuweidianzi.cn/Product.aspx?TypeID=4
+    retrieved: '2026-12-30'
+    notes: All six are in the same table; their sheets match in timing, frame, and voltage, and differ in current, package, and whether they light at power-up
+  color.channel_bits:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'PWM辉度控制电路，256 级辉度可调' (256 levels)"
+  color.pwm_frequency:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'OUT PWM 输出频率' (output PWM frequency) 2.6 KHz typical"
+  data.protocol:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: 'p4: T0H 320 / 360 / 400 ns, T1H 640 / 720 / 800 ns, 1250 ns bit, reset at least 200 μs; p5: 24 bits per chip, R7 to B0'
+  data.bitrate:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '数据传输速率可达800Kbps' (up to 800 kbit/s); p4: works with bit periods from 1.25 μs to 2.5 μs"
+  electrical.output_voltage:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'OUT输出端口耐压24V' (outputs withstand 24V)"
+  electrical.supply_voltage:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3, recommended conditions: VCC 10 / 24 / 27 V; p6: series resistor 1.5 kΩ at 12V, 2.4 kΩ at 24V'
+  electrical.gpio.min:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 3 V minimum at VCC=24.0V"
+  electrical.max_current:
+    - url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+      retrieved: '2026-12-30'
+      notes: "FW1903 p1: '固定恒流输出18mA（可定制15mA）' (fixed 18mA, 15mA to order)"
+    - url: http://www.fuweidianzi.cn/upload/202306151104232.pdf
+      retrieved: '2026-12-30'
+      notes: 'FW1903B p3: Iout 16 mA'
+    - url: http://www.fuweidianzi.cn/upload/202306151104552.pdf
+      retrieved: '2026-12-30'
+      notes: "FW1903PE p1: '固定恒流输出14mA' (fixed 14mA)"
+    - url: http://www.fuweidianzi.cn/upload/202405251036112.pdf
+      retrieved: '2026-12-30'
+      notes: 'FW1903S p3: Iout 14 mA'
+  electrical.quiescent_current:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: '静态电流 IDD' (static current) 0.77 / 0.93 / 1.17 mA at VCC=24.0V"
+  physical.packages:
+    url: http://www.fuweidianzi.cn/upload/202306151103402.pdf
+    retrieved: '2026-12-30'
+    notes: 'p2: pin tables for SOP8 and SOT23-8'
+technical_notes:
+  - Lights white at power-up on the FW1903, FW1903P, and FW1903PB; stays dark on the FW1903B, FW1903PE, and FW1903S
+  - The maker's table lists the FW1903 and FW1903B in SOP-8 and the others in SOT-23-8
+  - Needs no capacitor between VCC and GND, says the maker
