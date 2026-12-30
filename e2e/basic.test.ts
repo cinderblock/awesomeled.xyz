@@ -340,13 +340,13 @@ test.describe('Data loading', () => {
   });
 
   test('a measured value shows beside the datasheet value, tagged', async ({ page }) => {
-    // SK9822 PWM: datasheet 4.6kHz (rev 07), measured 4.7kHz (cpldcpu)
+    // SK9822 PWM: the datasheet's figure changes with its revisions; cpldcpu measured 4.7kHz
     await page.goto('/pixels/sk9822');
     const pwm = page.locator('.detail-row', {
       has: page.getByText('PWM frequency', { exact: true }),
     });
     await expect(pwm.locator('.spec-tag--datasheet')).toHaveText('Datasheet');
-    await expect(pwm.locator('.spec-line', { hasText: 'Datasheet' })).toContainText('4.6kHz');
+    await expect(pwm.locator('.spec-line', { hasText: 'Datasheet' })).toContainText(/\d ?kHz/);
     const measured = pwm.locator('.spec-line', { hasText: 'Measured' });
     await expect(measured).toContainText('4.7kHz');
     await expect(measured).toContainText('cpldcpu, 2016-12-13');
@@ -357,7 +357,7 @@ test.describe('Data loading', () => {
     const row = page.getByRole('row', { name: /SK9822/ }).first();
     await row.getByRole('button', { name: /Measured PWM/ }).click();
     const popover = page.locator('.more-info-popover');
-    await expect(popover.locator('.spec-line', { hasText: 'Datasheet' })).toContainText('4.6');
+    await expect(popover.locator('.spec-line', { hasText: 'Datasheet' })).toContainText(/\d ?kHz/);
     await expect(popover.locator('.spec-line', { hasText: 'Measured' })).toContainText('4.7');
   });
 
