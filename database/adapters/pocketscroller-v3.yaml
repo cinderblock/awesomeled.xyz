@@ -1,0 +1,110 @@
+name: PocketScroller V3
+status: active
+creator:
+  name: KulpLights, LLC
+  url: https://kulplights.com
+  page: https://kulplights.com/product/pocketscroller-v3/
+notes: "PocketBeagle 2 cape running FPP that drives HUB75 LED panels, not pixel strings: 8 outputs,
+  enough for about 80 panels of 64×32 at 60 Hz and 12-bit color. Works with 1/32-scan panels and with
+  FM6363C PWM panels. Adds Gigabit Ethernet, 3 USB ports, an OLED display, and a clock. 5 V only; the
+  panels need their own supply. The original PocketBeagle doesn't work."
+inputs:
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+outputs:
+  count: 8
+  protocols:
+    - HUB75
+  connector: HUB75
+  driver:
+    buffered: true
+power:
+  voltage:
+    min: 5
+    max: 5
+diy_or_ots: DIY
+images:
+  - file: pocketscroller-v3.webp
+    source: https://kulplights.com/product/pocketscroller-v3/
+    credit: KulpLights, LLC
+links:
+  product: https://kulplights.com/product/pocketscroller-v3/
+parent: PocketBeagle 2
+price:
+  - name: Board only
+    price: 65
+    form: bare-board
+    sku: POCKETSCROLLERV3-N-None
+  - name: With PocketBeagle 2
+    price: 105
+    form: bare-board
+    sku: POCKETSCROLLERV3-Y-None
+  - name: With PocketBeagle 2 Industrial
+    price: 125
+    form: bare-board
+    sku: POCKETSCROLLERV3-I-None
+price_source:
+  vendor: Kulp Lights
+  url: https://kulplights.com/product/pocketscroller-v3/
+  retrieved: '2026-12-30'
+  notes: SD card not included; a 32 GB card with FPP is +$17.
+related:
+  - type: host
+    ref: microboards/pocketbeagle-2
+    notes: Cape for the PocketBeagle 2, also sold with one fitted. Not for the original PocketBeagle
+    source:
+      url: https://kulplights.com/manuals/boards/pocketscroller-v3/
+      retrieved: '2026-12-30'
+      notes: "Specifications: 'Requires | PocketBeagle 2 (not PocketBeagle 1), FPP 9.0 or later'"
+  - type: variant
+    ref: adapters/pocketscroller-v2
+    notes: 6-output version, which also fits the original PocketBeagle
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://kulplights.com/product/pocketscroller-v3/
+    retrieved: '2026-12-30'
+    notes: In stock, board only $65
+  notes:
+    url: https://kulplights.com/manuals/boards/pocketscroller-v3/
+    retrieved: '2026-12-30'
+    notes: "Capacity: 'up to 10 panels per output at 12-bit colour (80 panels)' at 60 Hz, from FPP's
+      refresh estimator; PWM panels: 'FM6363C, FM6353, FM6373'; 'Ethernet | 1 × Gigabit (USB-attached)';
+      'USB-A | 3'"
+  outputs.count:
+    url: https://kulplights.com/manuals/boards/pocketscroller-v3/
+    retrieved: '2026-12-30'
+    notes:
+      "Specifications: 'Panel outputs | 8 × HUB75 (2×8 shrouded header), with E line for 1/32-scan
+      panels'"
+  outputs.driver.buffered:
+    url: https://kulplights.com/manuals/boards/pocketscroller-v3/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Signal level | 5 V'; the terminal 'powers the PocketBeagle 2, the panel
+      drivers, Ethernet and the USB ports'"
+  power.voltage.max:
+    url: https://kulplights.com/manuals/boards/pocketscroller-v3/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Power input | 5 V DC only, 2-pin 5.08 mm screw terminal'"
+  parent:
+    url: https://kulplights.com/manuals/hardware/pocketbeagle2/
+    retrieved: '2026-12-30'
+    notes: "'These capes do not work with the original PocketBeagle (PocketBeagle 1).'"
+  software.firmware:
+    url: https://kulplights.com/manuals/boards/pocketscroller-v3/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Requires | PocketBeagle 2 (not PocketBeagle 1), FPP 9.0 or later'"
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/kulp.xcontroller
+    retrieved: '2026-12-30'
+    notes: xLights controller definition 'PocketScroller', with an LED panel matrix (no version)
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'

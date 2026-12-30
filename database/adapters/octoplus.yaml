@@ -1,0 +1,121 @@
+name: OctoPlus
+status: active
+creator:
+  name: KulpLights, LLC
+  url: https://kulplights.com
+  page: https://kulplights.com/product/octoplus/
+notes:
+  'BeagleBone Black cape running FPP that drives HUB75 LED panels, not pixel strings: 8 outputs,
+  enough for 16 to 24 panels of 64×32 at 60 Hz and 12-bit color, or 40 at 8-bit. An updated "Octoscroller"
+  with a clock, temperature sensor, OLED display, and buttons. 1/32-scan panels don''t work. 5 V only;
+  the panels need their own supply.'
+inputs:
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+outputs:
+  count: 8
+  protocols:
+    - HUB75
+  connector: HUB75
+  driver:
+    buffered: true
+power:
+  voltage:
+    min: 5
+    max: 5
+diy_or_ots: DIY
+images:
+  - file: octoplus.webp
+    source: https://kulplights.com/product/octoplus/
+    credit: KulpLights, LLC
+links:
+  product: https://kulplights.com/product/octoplus/
+parent: BeagleBone Black
+price:
+  - name: Board only
+    price: 28
+    form: bare-board
+    sku: OCTOPLUS-N-N
+  - name: With BeagleBone Green
+    price: 73
+    form: bare-board
+    sku: OCTOPLUS-G-N
+  - name: With BeagleBone Black
+    price: 128
+    form: bare-board
+    sku: OCTOPLUS-B-N
+price_source:
+  vendor: Kulp Lights
+  url: https://kulplights.com/product/octoplus/
+  retrieved: '2026-12-30'
+  notes:
+    Out of stock at Kulp Lights on that day; Wired Watts had the board at the same price. SD card
+    not included; a 32 GB card with FPP is +$17.
+related:
+  - type: host
+    ref: microboards/beaglebone-black
+    notes: Plugs onto a BeagleBone Black (also the Industrial and Wireless)
+    source:
+      url: https://kulplights.com/manuals/hardware/beaglebone-black/
+      retrieved: '2026-12-30'
+      notes: "Compatibility table: 'BeagleBone Black | ✔ | the usual choice'"
+  - type: host
+    ref: microboards/beaglebone-green
+    notes: Also runs on a BeagleBone Green (not the Green Wireless)
+    source:
+      url: https://kulplights.com/manuals/hardware/beaglebone-black/
+      retrieved: '2026-12-30'
+      notes:
+        "Compatibility table: 'BeagleBone Green | ✔ | no barrel jack (it's powered from the cape
+        anyway)'"
+  - type: variant
+    ref: adapters/pocketscroller-v3
+    notes: Faster 8-output cape for the PocketBeagle 2, with the E line
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    - url: https://wiredwatts.com/octoplus
+      retrieved: '2026-12-30'
+      notes: "'Availability: In Stock - Act now, only 1 available!', $28.00"
+    - url: https://kulplights.com/manuals/boards/octoplus/
+      retrieved: '2026-12-30'
+      notes: "Board revisions: 'v2.3.1 | Current board.' The maker's own shop was out of stock"
+  notes:
+    url: https://kulplights.com/manuals/boards/octoplus/
+    retrieved: '2026-12-30'
+    notes:
+      "Capacity & refresh rate: '2–3 panels per output at 12-bit colour, or 5 per output at 8-bit
+      (40 panels)' at 60 Hz, measured; 'No E line, so 1/32-scan panels (such as 64×64 1/32) don't
+      work'"
+  outputs.count:
+    url: https://kulplights.com/manuals/boards/octoplus/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'LED panel outputs | 8 × HUB75 (Output 1–8), no E line'"
+  outputs.driver.buffered:
+    url: https://kulplights.com/manuals/boards/octoplus/
+    retrieved: '2026-12-30'
+    notes:
+      "Board revisions, v2.3: 'Adds a 5 V buffer for the panels' clock, latch, OE and row-select
+      lines'. On the earlier v2.2x boards the lines come straight from the BeagleBone"
+  power.voltage.max:
+    url: https://kulplights.com/manuals/boards/octoplus/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Power input | 5 V DC only, 2-pin 3.5 mm screw terminal'"
+  software.firmware:
+    url: https://kulplights.com/manuals/boards/octoplus/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Requires | BeagleBone Black or compatible, FPP 9.5 or later'"
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/kulp.xcontroller
+    retrieved: '2026-12-30'
+    notes: xLights controller definition 'OctoPlus', with an LED panel matrix
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'

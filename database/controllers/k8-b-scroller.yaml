@@ -1,0 +1,185 @@
+name: K8-B-Scroller
+status: active
+creator:
+  name: KulpLights, LLC
+  url: https://kulplights.com
+  page: https://kulplights.com/product/k8-b-scroller/
+notes: BeagleBone Black cape running FPP that drives pixel strings and HUB75 LED panels at the same
+  time, such as a "tune to" sign and the lights around it. 8 local fused ports, 1 RJ45 port for 4 more
+  strings through a differential receiver, and 3 HUB75 outputs. One 5-18 V terminal powers the board
+  and the local ports; the panels need their own 5 V supply.
+inputs:
+  physical:
+    Ethernet: true
+    buttons: 6
+    GPIO: 4
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true
+  requires_host: BeagleBone Black
+outputs:
+  count: 12
+  connector:
+    ref: mtsb-combicon
+    pins: 3
+    notes: 8 local ports, 3.5 mm pitch pluggable, plugs included; 4 strings on RJ45
+  differential: true
+  clocked: false
+  driver:
+    buffered: true
+  fuse: 5 A mini-blade fuse per local port
+  current:
+    max: 5
+  pixels:
+    max_per_output: 800
+  auxiliary:
+    HUB75: 3
+    DMX512: 2
+  protocols:
+    - WS2811
+    - WS2812
+power:
+  voltage:
+    min: 5
+    max: 18
+case:
+  dimensions: 86.36 × 108.86 mm
+  mounting: 7 M3 holes
+data:
+  storage:
+    - type: microSD
+features:
+  - Pixel strings and HUB75 panels from one board
+  - Fuse-OK LED per port
+  - OLED display and menu buttons
+  - Real-time clock with backup cell
+  - Temperature sensor
+images:
+  - file: k8-b-scroller.webp
+    source: https://kulplights.com/product/k8-b-scroller/
+    credit: KulpLights, LLC
+price:
+  - name: Board only
+    price: 75
+    form: bare-board
+    sku: K8-B-Scroller-N-N-Y
+  - name: With BeagleBone Green
+    price: 120
+    form: bare-board
+    sku: K8-B-Scroller-G-N-Y
+  - name: With BeagleBone Black
+    price: 175
+    form: bare-board
+    sku: K8-B-Scroller-B-N-Y
+price_source:
+  vendor: Kulp Lights
+  url: https://kulplights.com/product/k8-b-scroller/
+  retrieved: '2026-12-30'
+  notes:
+    SD card not included; a 32 GB card with FPP is +$17. The BeagleBone Green version was out of
+    stock.
+related:
+  - type: host
+    ref: microboards/beaglebone-black
+    notes: Plugs onto a BeagleBone Black (also the Industrial and Wireless)
+    source:
+      url: https://kulplights.com/manuals/hardware/beaglebone-black/
+      retrieved: '2026-12-30'
+      notes: "Compatibility table: 'BeagleBone Black | ✔ | the usual choice'"
+  - type: host
+    ref: microboards/beaglebone-green
+    notes: Also runs on a BeagleBone Green (not the Green Wireless)
+    source:
+      url: https://kulplights.com/manuals/hardware/beaglebone-black/
+      retrieved: '2026-12-30'
+      notes:
+        "Compatibility table: 'BeagleBone Green | ✔ | no barrel jack (it's powered from the cape
+        anyway)'"
+  - type: variant
+    ref: controllers/k8-b
+    notes: Same 8 local ports with 28 more strings and no panel outputs
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://kulplights.com/product/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes: In stock, board only $75
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'
+  inputs.physical:
+    url: https://kulplights.com/manuals/boards/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Ethernet & USB | the BeagleBone's own'; 'Display & buttons | 128×64
+      OLED, Up / Down / Back / Enter / Test, Power'; the GPIO / I²C header has 'four BeagleBone pins'"
+  inputs.requires_host:
+    url: https://kulplights.com/manuals/boards/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Requires | BeagleBone Black or compatible, FPP 9.5 or later'"
+  outputs.count:
+    url: https://kulplights.com/manuals/boards/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Local pixel ports | 8 (PT1–PT8)' and 'Differential ports | 1 × RJ45
+      = 4 strings (9–12), send-only'"
+  outputs.current.max:
+    url: https://kulplights.com/manuals/boards/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Port protection | 5 A mini-blade fuse per port, with a fuse-OK LED'"
+  outputs.pixels.max_per_output:
+    url: https://kulplights.com/product/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes:
+      "'8 local ports (fused with LED indicators) that can each drive 800 pixels (with power injection)
+      at 40FPS' and 'The 800 pixels per string is the same for all strings'"
+  outputs.auxiliary:
+    url: https://kulplights.com/manuals/boards/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'LED panel outputs | 3 × HUB75 (Panel 1–Panel 3), with E line'; 'DMX
+      / serial | 2, RS-485 transmit, on a 2×3 header'"
+  outputs.protocols: &id001
+    url: https://kulplights.com/manuals/hardware/pixel-outputs/
+    retrieved: '2026-12-30'
+    notes: "Data signal: 'The data output is 5 V logic on every board, whatever the pixel voltage.
+      It works directly with WS2811/WS2812-family pixels at 5, 12 and 24 V.'"
+  outputs.driver.buffered: *id001
+  power.voltage:
+    url: https://kulplights.com/manuals/boards/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes:
+      "Specifications: 'Power input | 1 terminal, 5–18 V DC, powers the controller and all 8 pixel
+      ports'"
+  case.dimensions:
+    url: https://kulplights.com/manuals/boards/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes: "Dimensions & mounting: '86.36 × 108.86 mm (3.40 × 4.29 in), 7 plated mounting holes, 3.2
+      mm'"
+  software.firmware:
+    url: https://kulplights.com/manuals/boards/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Requires | BeagleBone Black or compatible, FPP 9.5 or later'"
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/kulp.xcontroller
+    retrieved: '2026-12-30'
+    notes:
+      'xLights controller definition: K8, variant K8-B-Scroller, 12 pixel ports, 2 serial ports,
+      and an LED panel matrix'
+  technical_notes:
+    url: https://kulplights.com/manuals/boards/k8-b-scroller/
+    retrieved: '2026-12-30'
+    notes: Power terminal, Panel outputs, Differential port, and Board revisions
+technical_notes:
+  - All 8 local ports run at the supply voltage, so they suit 5 V or 12 V pixels. A 24 V supply damages
+    the board.
+  - Each panel output drives about 5 P5 (64×32) or 10 P10 (32×16) panels, so 15 or 30 in all. The E line
+    is wired, so 1/32-scan panels work.
+  - Mini-blade fuses, so no port switching or current readings. The differential port only sends; smart
+    receivers work in v1, v2, or V4 mode.
+  - The first boards (v1.0) have a separate 5 V terminal for the BeagleBone. v1.1 powers it from the one
+    terminal.

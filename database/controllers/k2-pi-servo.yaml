@@ -1,0 +1,184 @@
+name: K2-Pi-Servo
+status: active
+creator:
+  name: KulpLights, LLC
+  url: https://kulplights.com
+  page: https://kulplights.com/product/k2-pi-servo/
+notes: Raspberry Pi hat running FPP that drives pixels and hobby servos, for props that move, for a
+  Pi 3 B+, 4, or 5. 2 pixel ports with eFuses and current monitoring, and 16 servo outputs with their
+  own power terminal. The Pi's audio still works. No DMX, differential ports, or clock.
+inputs:
+  physical:
+    Ethernet: true
+    Wi-Fi: true
+    buttons: 5
+    GPIO: 5
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true
+  requires_host: Raspberry Pi 3 Model B+, Raspberry Pi 4 Model B, Raspberry Pi 5
+outputs:
+  count: 2
+  connector:
+    ref: mtsb-combicon
+    pins: 3
+    notes: 3.5 mm pitch pluggable, plugs included
+  clocked: false
+  driver:
+    buffered: true
+  fuse: eFuse per port, about 6 A
+  current:
+    max: 6
+  pixels:
+    max_per_output: 1600
+  auxiliary:
+    Servo: 16
+    I2C: true
+  protocols:
+    - WS2811
+    - WS2812
+power:
+  voltage:
+    min: 5
+    max: 24
+case:
+  dimensions: 76.43 × 56.00 mm
+  mounting: 4 M2.5 holes that line up with the Pi's
+data:
+  storage:
+    - type: microSD
+features:
+  - Per-port power switching and current monitoring
+  - OLED display and menu buttons
+  - Temperature sensor
+images:
+  - file: k2-pi-servo.webp
+    source: https://kulplights.com/product/k2-pi-servo/
+    credit: KulpLights, LLC
+price:
+  - name: Board only
+    price: 55
+    form: bare-board
+    sku: K2-Pi-Servo-N-N
+  - name: With Raspberry Pi 3 B+
+    price: 100
+    form: bare-board
+    sku: K2-Pi-Servo-3B-N
+  - name: With Raspberry Pi 4, 1 GB
+    price: 110
+    form: bare-board
+    sku: K2-Pi-Servo-1G-N
+  - name: With Raspberry Pi 4, 2 GB
+    price: 130
+    form: bare-board
+    sku: K2-Pi-Servo-2G-N
+price_source:
+  vendor: Kulp Lights
+  url: https://kulplights.com/product/k2-pi-servo/
+  retrieved: '2026-12-30'
+  notes: SD card not included; a 32 GB card with FPP is +$17.
+related:
+  - type: host
+    ref: microboards/raspberry-pi-3-model-b-plus
+    notes: Hat for the Pi 3 B+
+    source:
+      url: https://kulplights.com/manuals/hardware/raspberry-pi/
+      retrieved: '2026-12-30'
+      notes: "'K8-Pi, K2-Pi-Servo | Pi 3 B+, Pi 4 or Pi 5. The hat's mounting holes match these Pis.'"
+  - type: host
+    ref: microboards/raspberry-pi-4-model-b
+    notes: Hat for the Pi 4
+    source:
+      url: https://kulplights.com/manuals/hardware/raspberry-pi/
+      retrieved: '2026-12-30'
+      notes: "'K8-Pi, K2-Pi-Servo | Pi 3 B+, Pi 4 or Pi 5. The hat's mounting holes match these Pis.'"
+  - type: host
+    ref: microboards/raspberry-pi-5
+    notes: Hat for the Pi 5
+    source:
+      url: https://kulplights.com/manuals/hardware/raspberry-pi/
+      retrieved: '2026-12-30'
+      notes: "'K8-Pi, K2-Pi-Servo | Pi 3 B+, Pi 4 or Pi 5. The hat's mounting holes match these Pis.'"
+  - type: variant
+    ref: controllers/k2-pi0
+    notes: Smaller hat for the Pi Zero 2 W, without the servo outputs
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://kulplights.com/product/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: In stock, board only $55
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'
+  inputs.physical:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Ethernet & USB | the Pi's own'; 'Display & buttons | 128×64 OLED, Up
+      / Down / Back / Enter / Test'; the GPIO / I²C header has 'five Pi GPIO pins'"
+  inputs.requires_host:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Requires | Raspberry Pi 3 B+, 4 or 5, FPP 10 or later'"
+  outputs.count:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Local pixel ports | 2 (Port 1, Port 2), 3-pin 3.5 mm pluggable, plugs
+      included'"
+  outputs.current.max:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Port protection | eFuse per port, about 6 A, latching'"
+  outputs.pixels.max_per_output:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Pixels per string | up to 1600; about 800 at 40 fps'"
+  outputs.auxiliary:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Servo outputs | 16, standard 3-pin servo headers (signal, V+, GND)'"
+  outputs.protocols: &id001
+    url: https://kulplights.com/manuals/hardware/pixel-outputs/
+    retrieved: '2026-12-30'
+    notes: "Data signal: 'The data output is 5 V logic on every board, whatever the pixel voltage.
+      It works directly with WS2811/WS2812-family pixels at 5, 12 and 24 V.'"
+  outputs.driver.buffered: *id001
+  power.voltage:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes:
+      "Specifications: 'Power inputs | pixels & Pi: 5–24 V DC. Servos: separate terminal, typically
+      5–6 V.'"
+  case.dimensions:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: "Dimensions & mounting: '76.43 × 56.00 mm (3.01 × 2.20 in), 4 holes, 2.7 mm, for M2.5 screws'"
+  software.firmware:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: "Specifications: 'Requires | Raspberry Pi 3 B+, 4 or 5, FPP 10 or later'"
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/kulp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'xLights controller definition: K2-Pi-Servo, 2 pixel ports and 16 PWM ports'
+  technical_notes:
+    url: https://kulplights.com/manuals/boards/k2-pi-servo/
+    retrieved: '2026-12-30'
+    notes: Power terminals, Servo outputs, and Pixel ports; the 20 fps figure is on the Raspberry Pi
+      page of the same manual
+technical_notes:
+  - 'Two power terminals with their screws in opposite order: one (5-24 V) for the Pi and the two pixel
+    ports, and one for the servos, usually 5-6 V. The servo terminal has no fuse and no reverse-polarity
+    protection.'
+  - The servo signal is 5 V, with pulses from 500 to 2500 µs at 50 Hz by default. The outputs can also
+    dim small LEDs.
+  - 'Each string takes up to 1600 pixels, and the longest one sets the frame rate: about 40 fps at 800
+    pixels, 20 fps at 1600.'
+  - With a 5 V supply, turn its output up to about 5.3 V so the Pi gets a full 5 V.
