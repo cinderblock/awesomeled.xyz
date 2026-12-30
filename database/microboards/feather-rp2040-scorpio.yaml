@@ -1,0 +1,89 @@
+name: Feather RP2040 SCORPIO
+status: active
+release_year: 2022
+creator:
+  name: Adafruit
+  page: https://www.adafruit.com/product/5650
+notes: RP2040 board made for driving eight NeoPixel strips at once. Its eight pixel outputs have a built-in level shifter and send 5 V data; all its other pins work at 3.3 V.
+power:
+  gpio_voltage: 5V
+aliases:
+  - Adafruit Feather RP2040 SCORPIO
+compute:
+  soc: RP2040
+  cpu: 2× ARM Cortex-M0+
+  isa: ARMv6-M
+  clock_speed: ~125MHz
+  flash: 8MB
+  ram: 264kB
+  linux: false
+connectivity:
+  usb: USB-C
+  serial: true
+datasheet:
+  url: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+  version: Release 14
+  language: en
+  date: '2026-12-17'
+images:
+  - file: feather-rp2040-scorpio.webp
+    source: https://www.adafruit.com/product/5650
+    credit: Adafruit Industries
+io:
+  max_outputs: 8
+  bms: 1S
+price: 14.5
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Adafruit
+  part: '5650'
+  url: https://www.adafruit.com/product/5650
+related:
+  - type: compatible
+    ref: drive-libraries/adafruit-neopxl8
+    notes: The library written for driving its eight outputs at once
+    source:
+      url: https://www.adafruit.com/product/5650
+      retrieved: '2026-12-30'
+      notes: "'NeoPXL8 driver code available in Arduino and CircuitPython'"
+sources:
+  status:
+    url: https://www.adafruit.com/product/5650
+    retrieved: '2026-12-30'
+    notes: in stock, $14.50
+  release_year:
+    url: https://www.adafruit.com/product/5650
+    retrieved: '2026-12-30'
+    notes: The page carries the launch video, '#NewProducts 12/26/22 feat. Adafruit Feather RP2040 SCORPIO'
+  aliases:
+    url: https://www.adafruit.com/product/5650
+    retrieved: '2026-12-30'
+    notes: Product title
+  power.gpio_voltage:
+    url: https://learn.adafruit.com/introducing-feather-rp2040-scorpio/8x-i-o-header
+    retrieved: '2026-12-30'
+    notes: "'From the factory, SCORPIO is configured for 5V output on these eight pins (all other I/O pins work at 3.3V logic as usual).' Solder pads change the eight to 3.3 V"
+  compute.soc:
+    url: https://www.adafruit.com/product/5650
+    retrieved: '2026-12-30'
+    notes: "'RP2040 32-bit Cortex M0+ dual core running at ~125 MHz @ 3.3V logic and power'; '264 KB RAM'; '8 MB SPI FLASH chip'"
+  compute.isa:
+    url: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'The processor implements the ARMv6-M architecture profile.'"
+  connectivity.usb:
+    url: https://www.adafruit.com/product/5650
+    retrieved: '2026-12-30'
+    notes: "'USB Type C connector lets you access built-in ROM USB bootloader and serial port debugging'"
+  io.max_outputs:
+    url: https://www.adafruit.com/product/5650
+    retrieved: '2026-12-30'
+    notes: "'8 x consecutive GPIO outputs with 5V level shifting for PIO NeoPixel driving'"
+  io.bms:
+    url: https://learn.adafruit.com/introducing-feather-rp2040-scorpio/pinouts
+    retrieved: '2026-12-30'
+    notes: "'The Feather is also capable of charging batteries plugged into this port via USB.'"
+  notes:
+    url: https://www.adafruit.com/product/5650
+    retrieved: '2026-12-30'
+    notes: "'designed specifically for NeoPixel (WS2812) driving'; 'with up to 8 outputs concurrently, all through DMA'"

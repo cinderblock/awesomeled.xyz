@@ -1,0 +1,127 @@
+name: QT Py ESP32-S3
+status: active
+release_year: 2022
+creator:
+  name: Adafruit
+  page: https://www.adafruit.com/product/5426
+notes: Thumb-sized ESP32-S3 board with the size and pinout of the Seeed XIAO, one NeoPixel, and a plug-in connector for I2C sensors. It comes with either more flash or added PSRAM.
+power:
+  voltage:
+    min: 3V
+    max: 6V
+  gpio_voltage: 3.3V
+aliases:
+  - Adafruit QT Py ESP32-S3
+  - Adafruit QT Py S3
+compute:
+  soc: ESP32-S3
+  cpu: 2× Xtensa LX7
+  isa: Xtensa
+  clock_speed: 240MHz
+  flash:
+    - 4MB
+    - 8MB
+  ram: 512kB
+  ram_notes: plus 2MB PSRAM on the 4MB flash version
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: 5.0 LE
+  usb: USB-C (native USB)
+  serial: true
+datasheet:
+  url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+  version: V2.2
+  language: en
+  date: '2026-03-05'
+images:
+  - file: qt-py-esp32-s3.webp
+    source: https://www.adafruit.com/product/5426
+    credit: Adafruit Industries
+io:
+  max_outputs: 4 # ESP32-S3: 4 RMT TX channels
+  bms: diode
+  max_outputs_notes: WLED drives up to 12, pins permitting
+price:
+  - name: 8 MB flash, no PSRAM
+    price: 12.5
+    sku: '5426'
+  - name: 4 MB flash, 2 MB PSRAM
+    price: 12.5
+    sku: '5700'
+    url: https://www.adafruit.com/product/5700
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Adafruit
+  url: https://www.adafruit.com/product/5426
+related:
+  - type: compatible
+    ref: microboards/xiao-esp32s3
+    notes: Same size, shape, and pinout as the XIAO boards
+    source:
+      url: https://www.adafruit.com/product/5426
+      retrieved: '2026-12-30'
+      notes: "'Same size, form-factor, and pin-out as Seeed Xiao'"
+sources:
+  status:
+    url: https://www.adafruit.com/product/5426
+    retrieved: '2026-12-30'
+    notes: in stock, $12.50; the 2 MB PSRAM version (5700) as well
+  release_year:
+    - url: https://www.espressif.com/en/news/ESP32-S3_QT_Py_Dev_Board
+      retrieved: '2026-12-30'
+      notes: 'Post of 2022-01-28: Adafruit has unveiled the board'
+    - url: https://www.adafruit.com/api/products/5426
+      retrieved: '2026-12-30'
+      notes: Adafruit's catalog added the product on 2022-04-15 ('date_added')
+  aliases:
+    url: https://www.adafruit.com/product/5426
+    retrieved: '2026-12-30'
+    notes: The product titles start with 'Adafruit QT Py ESP32-S3' and, for product 5700, 'Adafruit QT Py S3'
+  power.voltage:
+    url: https://learn.adafruit.com/adafruit-qt-py-esp32-s3/pinouts
+    retrieved: '2026-12-30'
+    notes: "'battery input pads with diode protection for external battery packs from 3V to 6V input'; USB-C supplies 5 V"
+  power.gpio_voltage:
+    - url: https://www.adafruit.com/product/5426
+      retrieved: '2026-12-30'
+      notes: "'3.3V regulator with 600mA peak output'"
+    - url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "'VDD3P3_CPU, Recommended input voltage' 3.0 / 3.3 / 3.6 V"
+  compute.soc:
+    url: https://www.adafruit.com/product/5426
+    retrieved: '2026-12-30'
+    notes: "'ESP32-S3 Dual Core 240MHz Tensilica processor'"
+  compute.flash:
+    url: https://learn.adafruit.com/adafruit-qt-py-esp32-s3/pinouts
+    retrieved: '2026-12-30'
+    notes: "'There are two versions of this board: 4MB Flash/2MB PSRAM and 8MB Flash/No PSRAM.'"
+  compute.ram:
+    url: https://www.adafruit.com/product/5426
+    retrieved: '2026-12-30'
+    notes: "'Comes with 8MB Flash, 512KB SRAM, no PSRAM'"
+  connectivity.wifi:
+    url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'2.4 GHz Wi-Fi (IEEE 802.11b/g/n) and Bluetooth 5 (LE)'"
+  connectivity.usb:
+    url: https://www.adafruit.com/product/5426
+    retrieved: '2026-12-30'
+    notes: "'USB Type C connector'; 'Native USB supported by every OS'"
+  io.max_outputs:
+    - url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "RMT: 'Four TX channels'"
+    - url: https://kno.wled.ge/features/multi-strip/
+      retrieved: '2026-12-30'
+      notes: "WLED reaches more by adding the chip's parallel I2S output: 'ESP32-S3: 12 led strips (with parallel I2S)'"
+  io.bms:
+    url: https://www.adafruit.com/product/5426
+    retrieved: '2026-12-30'
+    notes: "'Battery input pads on underside with diode protection for external battery packs up to 6V input'"
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: "'ESP32-S3: 12 led strips (with parallel I2S)'"
