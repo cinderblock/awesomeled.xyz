@@ -1,0 +1,70 @@
+name: Astera Helios Tube
+status: active
+creator:
+  name: Astera
+notes:
+  'Battery-powered pixel tube for film, TV, and events, about half the length of the Titan Tube:
+  550 mm long and 43 mm across, with 8 pixels. It draws 24 W and gives 1340 lm at 4000 K, with a CRI
+  of 96 or more. The battery lasts up to 20 hours. Control is by wireless DMX (CRMX), or by wired DMX
+  through a separate power and data box. It is IP65 only with the FP1-SP cover. Units made after October
+  2021 are called FP2-BTB and have Bluetooth built-in.'
+core_tech: CRMX, UHF, Bluetooth, and wired DMX
+images:
+  - file: astera-helios-tube.webp
+    source: https://astera-led.com/products/helios-tube/
+    credit: Astera
+links:
+  product: https://astera-led.com/products/helios-tube/
+pricing:
+  examples:
+    - item: Helios Tube
+      pixels: 8
+      price: 702
+      source:
+        vendor: Focused Technology
+        url: https://www.focusedtechnology.com/astera-helios-tube.html
+        retrieved: '2026-12-30'
+        notes: Dealer price for one tube
+  tier: pro-kit
+related:
+  - type: related
+    ref: commercial-systems/astera-titan-tube
+    notes: The longer tube of the same family, with 16 pixels
+    source:
+      url: https://www.focusedtechnology.com/astera-helios-tube.html
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://www.focusedtechnology.com/astera-helios-tube.html
+    retrieved: '2026-12-30'
+    notes: 'Our Price: $702.00, "Usually ships the same business day"; also a current product on astera-led.com'
+  core_tech:
+    url: https://astera-led.com/products/helios-tube/specs/
+    retrieved: '2026-12-30'
+    notes: 'Wireless Protocols, FP2-BTB: "CRMX, UHF, Bluetooth, WiFi"; Wired DMX: "Yes (via FP1-PWB
+      / FP3-DTL / PWB-2-86)"'
+  specs.pixels_per_run:
+    url: https://astera-led.com/products/helios-tube/specs/
+    retrieved: '2026-12-30'
+    notes: 'Pixels: 8'
+  specs.color_type:
+    url: https://astera-led.com/products/helios-tube/specs/
+    retrieved: '2026-12-30'
+    notes: 'Colors: RGBMintAmber'
+  pricing.tier:
+    url: https://www.focusedtechnology.com/astera-helios-tube.html
+    retrieved: '2026-12-30'
+    notes:
+      '"Film lighting LED tube for TV and broadcasting", sold by dealers at a list price and run
+      over DMX'
+  notes:
+    url: https://astera-led.com/products/helios-tube/specs/
+    retrieved: '2026-12-30'
+    notes:
+      LED Power Draw 24 W; Luminous Flux 4000K 1 340 Lumens; CRI (Ra)/ TLCI ≥96; Battery Runtime
+      up to 20 hours; IP65 (only with FP1-SP); 550 mm x Ø 43 mm; "units manufactured after October 2021,
+      they have the BTB feature built-in and are now called FP2-BTB"
+specs:
+  pixels_per_run: 8
+  color_type: RGBMA
+target_market: Film, TV, and events

@@ -1,0 +1,67 @@
+name: Twinkly Permanent Lights
+status: active
+creator:
+  name: Twinkly
+  url: https://twinkly.com/
+notes: 'Eave lights for the home that stay up all year: 72 lights on three strings, 42 cm (16.5 in)
+  apart, 30 m (100 ft) in all. Each light is its own pixel, with a white LED beside the colors. All
+  three strings have to be connected for the set to work. The lights are IP65 and the plug is IP44.
+  The supply gives 24 V and 72 W.'
+core_tech: Twinkly app
+images:
+  - file: twinkly-permanent-lights.webp
+    source: https://twinkly.com/products/permanent-lights
+    credit: Twinkly
+links:
+  product: https://twinkly.com/products/permanent-lights
+pricing:
+  examples:
+    - item: Starter kit, 100 ft (30 m)
+      pixels: 72
+      price: 157.99
+      source:
+        vendor: Twinkly (US store)
+        part: TWPL072STW-WUS
+        url: https://twinkly.com/products/permanent-lights
+        retrieved: '2026-12-30'
+        notes: US plug (Type A)
+  tier: plug-and-play
+related:
+  - type: related
+    ref: commercial-systems/twinkly
+    notes: Twinkly's light strings, run from the same app
+    source:
+      url: https://help.twinkly.com/hc/en-gb/articles/21602224800925-What-s-Twinkly-Permanent-Lights
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://twinkly.com/products/permanent-lights
+    retrieved: '2026-12-30'
+    notes: The US starter kit is for sale and in stock
+  specs.pixels_per_run:
+    url: https://help.twinkly.com/hc/en-gb/articles/21602224800925-What-s-Twinkly-Permanent-Lights
+    retrieved: '2026-12-30'
+    notes: '"Number of lamps: 72"; "you can control each individual LED"; "3 LED Strings (24 LEDs each)"'
+  specs.color_type:
+    url: https://help.twinkly.com/hc/en-gb/articles/21602224800925-What-s-Twinkly-Permanent-Lights
+    retrieved: '2026-12-30'
+    notes: '"LED type: RGB+W (Multicolor + White)"'
+  specs.dedicated_psu:
+    url: https://help.twinkly.com/hc/en-gb/articles/21602224800925-What-s-Twinkly-Permanent-Lights
+    retrieved: '2026-12-30'
+    notes: 'Box contents: GEN II Controller, Power Supply, 3 LED Strings'
+  pricing.tier:
+    url: https://help.twinkly.com/hc/en-gb/articles/21602224800925-What-s-Twinkly-Permanent-Lights
+    retrieved: '2026-12-30'
+    notes: Sold as one set with its controller and power supply, and run from the Twinkly App
+  notes:
+    url: https://help.twinkly.com/hc/en-gb/articles/21602224800925-What-s-Twinkly-Permanent-Lights
+    retrieved: '2026-12-30'
+    notes:
+      '"Lamp spacing 42 cm | 16,5 in."; "Lighted length 30 m | 100 ft."; "72W (24V 3.0A)"; "Always
+      connect all three strings for proper functionality."; "the plug is IP44 certified"'
+specs:
+  pixels_per_run: 72
+  dedicated_psu: true
+  color_type: RGBW
+target_market: Homes

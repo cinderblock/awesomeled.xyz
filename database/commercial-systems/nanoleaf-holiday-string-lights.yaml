@@ -1,0 +1,61 @@
+name: Nanoleaf Holiday String Lights
+status: active
+creator:
+  name: Nanoleaf
+  url: https://nanoleaf.me/
+notes:
+  Light string for trees, railings, and patios, with 300 LEDs that each take their own color. Whites
+  run from 2700 K to 6500 K. A built-in microphone lets it follow music. The string is IP44 and the
+  controller is IP67.
+core_tech: Matter over Wi-Fi
+images:
+  - file: nanoleaf-holiday-string-lights.webp
+    source: https://nanoleaf.me/en-us/products/nanoleaf-holiday-string-lights
+    credit: Nanoleaf
+links:
+  product: https://nanoleaf.me/en-us/products/nanoleaf-holiday-string-lights
+pricing:
+  examples:
+    - item: Holiday String Lights, 300 LEDs
+      pixels: 300
+      price: 69.99
+      source:
+        vendor: Nanoleaf (US store)
+        part: N7102K03-25HSL
+        url: https://nanoleaf.me/en-us/products/nanoleaf-holiday-string-lights
+        retrieved: '2026-12-30'
+        notes: A 250-LED version, $59.99, was sold out on this date
+  tier: plug-and-play
+related:
+  - type: related
+    ref: commercial-systems/nanoleaf-permanent-outdoor-lights
+    notes: The same maker's eave lights
+    source:
+      url: https://nanoleaf.me/en-us/products/nanoleaf-holiday-string-lights
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-holiday-string-lights
+    retrieved: '2026-12-30'
+    notes: The 300-LED version is for sale and in stock in the US store
+  core_tech:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-holiday-string-lights
+    retrieved: '2026-12-30'
+    notes: 'Version: "Matter Wi-Fi / 300 LEDs"'
+  specs.pixels_per_run:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-holiday-string-lights
+    retrieved: '2026-12-30'
+    notes: '"Individually addressable LEDs"; version: "Matter Wi-Fi / 300 LEDs"'
+  pricing.tier:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-holiday-string-lights
+    retrieved: '2026-12-30'
+    notes: 'Sold online at a list price: "Connect with compatible smart home platforms through Matter"'
+  notes:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-holiday-string-lights
+    retrieved: '2026-12-30'
+    notes:
+      '"adjustable whites from 2700K to 6500K"; "using the built-in microphone"; "IP44-rated string
+      lights and an IP67-rated controller"'
+specs:
+  pixels_per_run: 300
+target_market: Homes

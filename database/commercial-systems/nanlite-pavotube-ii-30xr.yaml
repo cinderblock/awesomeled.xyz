@@ -1,0 +1,65 @@
+name: Nanlite PavoTube II 30XR
+status: active
+creator:
+  name: Nanlite
+notes: Battery-powered pixel tube for film, TV, and studios. It is 4 ft long, has 16 pixels, and is
+  rated at 70 W. Whites run from 2700 K to 12000 K, with a CRI of 97. It also runs from a wall outlet.
+  Control is by wireless DMX (CRMX), DMX with RDM, or the NANLINK app. It has three 1/4"-20 mounting
+  threads.
+core_tech: CRMX, DMX, and app
+images:
+  - file: nanlite-pavotube-ii-30xr.webp
+    source: https://nanliteus.com/products/pavotube-ii-30xr-4-rgbww-led-pixel-tube-with-built-in-crmx
+    credit: Nanlite
+links:
+  product: https://nanliteus.com/products/pavotube-ii-30xr-4-rgbww-led-pixel-tube-with-built-in-crmx
+pricing:
+  examples:
+    - item: PavoTube II 30XR, 1-light kit
+      pixels: 16
+      price: 463.2
+      source:
+        vendor: Nanlite (US store)
+        part: PT30XR
+        url: https://nanliteus.com/products/pavotube-ii-30xr-4-rgbww-led-pixel-tube-with-built-in-crmx
+        retrieved: '2026-12-30'
+        notes: The 4-light kit is $1,759.20
+  tier: pro-kit
+related:
+  - type: related
+    ref: commercial-systems/astera-titan-tube
+    notes: Astera's battery-powered tube, also with 16 pixels and CRMX
+    source:
+      url: https://astera-led.com/products/titan/
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://nanliteus.com/products/pavotube-ii-30xr-4-rgbww-led-pixel-tube-with-built-in-crmx
+    retrieved: '2026-12-30'
+    notes: Kits of 1, 2, 4, and 8 lights are for sale and in stock
+  core_tech:
+    url: https://nanliteus.com/products/pavotube-ii-30xr-4-rgbww-led-pixel-tube-with-built-in-crmx
+    retrieved: '2026-12-30'
+    notes: '"Built-in CRMX, DMX/RDM, and NANLINK App control"'
+  specs.pixels_per_run:
+    url: https://nanliteus.com/products/pavotube-ii-30xr-4-rgbww-led-pixel-tube-with-built-in-crmx
+    retrieved: '2026-12-30'
+    notes: '"16 controllable pixels"'
+  specs.color_type:
+    url: https://nanliteus.com/products/pavotube-ii-30xr-4-rgbww-led-pixel-tube-with-built-in-crmx
+    retrieved: '2026-12-30'
+    notes: '"70W RGBWW rated power"'
+  pricing.tier:
+    url: https://nanliteus.com/products/pavotube-ii-30xr-4-rgbww-led-pixel-tube-with-built-in-crmx
+    retrieved: '2026-12-30'
+    notes: '"flexible shooting on location or in studio", controlled over DMX and sold at a list price'
+  notes:
+    url: https://nanliteus.com/products/pavotube-ii-30xr-4-rgbww-led-pixel-tube-with-built-in-crmx
+    retrieved: '2026-12-30'
+    notes:
+      '"Powerful 4-Foot Full-Color Pixel Light"; "2,700K–12,000K CCT"; "CRI 97"; "Built-in 4,400mAh
+      battery with AC power support"; "three 1/4"-20 mounting receivers"'
+specs:
+  pixels_per_run: 16
+  color_type: RGBWW
+target_market: Film, TV, and studios

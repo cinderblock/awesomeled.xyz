@@ -1,0 +1,73 @@
+name: Twinkly Strings HD
+status: active
+creator:
+  name: Twinkly
+  url: https://twinkly.com/
+notes: 'Light string with its LEDs closer together than on the plain Twinkly Strings: one every 5.5
+  cm. It has 500 LEDs on 27.5 m or 700 on 38.5 m, with whites from warm to cool beside the colors. IP44,
+  for indoors and outdoors. It runs on 24 V, at 36 W, and cannot be extended.'
+core_tech: Twinkly app, over Wi-Fi and Bluetooth
+images:
+  - file: twinkly-strings-hd.webp
+    source: https://twinkly.com/products/strings-hd
+    credit: Twinkly
+links:
+  product: https://twinkly.com/products/strings-hd
+pricing:
+  examples:
+    - item: Strings HD, 700 LEDs
+      pixels: 700
+      price: 189.99
+      source:
+        vendor: Twinkly (US store)
+        part: TWS700SPP-GUS
+        url: https://twinkly.com/products/strings-hd
+        retrieved: '2026-12-30'
+        notes: US plug (Type A). The 500-LED version is $179.99
+  tier: plug-and-play
+related:
+  - type: related
+    ref: commercial-systems/twinkly
+    notes: Twinkly's light strings, run from the same app
+    source:
+      url: https://help.twinkly.com/hc/en-gb/articles/37313110459549-What-s-Twinkly-HD-Strings
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://twinkly.com/products/strings-hd
+    retrieved: '2026-12-30'
+    notes: The 500 and 700 LED versions with a US plug are for sale and in stock
+  core_tech:
+    url: https://help.twinkly.com/hc/en-gb/articles/37313110459549-What-s-Twinkly-HD-Strings
+    retrieved: '2026-12-30'
+    notes: 'Connectivity: Wi-Fi & Bluetooth; Control: Twinkly App'
+  specs.pixels_per_run:
+    url: https://help.twinkly.com/hc/en-gb/articles/37313110459549-What-s-Twinkly-HD-Strings
+    retrieved: '2026-12-30'
+    notes:
+      Versions of 500 and 700 LEDs; "Each individual LED is independently addressable"; "Non-extendable
+      design"
+  specs.color_type:
+    url: https://help.twinkly.com/hc/en-gb/articles/37313110459549-What-s-Twinkly-HD-Strings
+    retrieved: '2026-12-30'
+    notes: '"RGB + Warm-to-Cool White LEDs"; the store calls it Multicolor + White'
+  specs.dedicated_psu:
+    url: https://help.twinkly.com/hc/en-gb/articles/37313110459549-What-s-Twinkly-HD-Strings
+    retrieved: '2026-12-30'
+    notes: '"Power supply protection: IP44"; Output voltage 24 V'
+  pricing.tier:
+    url: https://twinkly.com/products/strings-hd
+    retrieved: '2026-12-30'
+    notes: Sold online as a set with its plug
+  notes:
+    url: https://help.twinkly.com/hc/en-gb/articles/37313110459549-What-s-Twinkly-HD-Strings
+    retrieved: '2026-12-30'
+    notes:
+      'LED spacing 5.5 cm; 500 LEDs "Lighted length: 27.5 m"; 700 LEDs "Lighted length: 38.5 m";
+      Power consumption 36 W; Output voltage 24 V; Protection rating IP44; "The main difference between
+      Strings HD and traditional Twinkly Strings is the higher LED density."'
+specs:
+  pixels_per_run: 700
+  dedicated_psu: true
+  color_type: RGBW
+target_market: Homes

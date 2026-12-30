@@ -1,0 +1,71 @@
+name: Nanoleaf Multicolor Lightstrip
+status: active
+creator:
+  name: Nanoleaf
+  url: https://nanoleaf.me/
+notes: Stick-on strip for TVs, desks, and cabinets, 5 m (16.4 ft) long. The Standard version has 50
+  zones that each take their own color, and the HD version has 300. Whites run from 2700 K to 6500 K.
+  It can be cut shorter.
+core_tech: Matter over Wi-Fi
+images:
+  - file: nanoleaf-multicolor-lightstrip.webp
+    source: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+    credit: Nanoleaf
+links:
+  product: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+pricing:
+  examples:
+    - item: Multicolor HD, 5 m
+      pixels: 300
+      price: 49.99
+      source:
+        vendor: Nanoleaf (US store)
+        part: NF085K03-5ALS
+        url: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+        retrieved: '2026-12-30'
+    - item: Multicolor Standard, 5 m
+      pixels: 50
+      price: 39.99
+      source:
+        vendor: Nanoleaf (US store)
+        part: N7203K03-5LS
+        url: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+        retrieved: '2026-12-30'
+  tier: plug-and-play
+related:
+  - type: related
+    ref: commercial-systems/nanoleaf-permanent-outdoor-lights
+    notes: The same maker's eave lights
+    source:
+      url: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+    retrieved: '2026-12-30'
+    notes: Both versions are for sale and in stock in the US store
+  core_tech:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+    retrieved: '2026-12-30'
+    notes:
+      '"Works with Apple Home, Google Home, Alexa, and SmartThings through Matter over Wi-Fi with
+      a compatible Matter hub."'
+  specs.pixels_per_run:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+    retrieved: '2026-12-30'
+    notes: '"50 addressable zones on Standard or 300 on HD"'
+  pricing.tier:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+    retrieved: '2026-12-30'
+    notes:
+      'Sold online at a list price: "React to music, mirror on-screen colors, or connect with Razer
+      Chroma and Overwolf"'
+  notes:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-multicolor-lightstrip
+    retrieved: '2026-12-30'
+    notes:
+      '"adjustable whites from 2700K to 6500K"; "The 16.4 ft (5 m) adhesive-backed lightstrip can
+      be trimmed"'
+specs:
+  pixels_per_run: 300
+target_market: Homes

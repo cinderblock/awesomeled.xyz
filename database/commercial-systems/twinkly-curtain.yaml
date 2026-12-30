@@ -1,0 +1,75 @@
+name: Twinkly Curtain
+status: active
+creator:
+  name: Twinkly
+  url: https://twinkly.com/
+notes:
+  Curtain of light strings for windows, walls, and backdrops. The 210 is 10 drops of 21 LEDs (1.5
+  x 2.1 m), and the 400 is 20 drops of 20 LEDs (3 x 2 m). Drops hang 15 cm apart, with an LED every
+  8 cm. A phone camera finds where each LED is, so patterns fit the way it hangs. IP44, for indoors
+  and outdoors. It runs on 24 V, at 36 W, and cannot be extended.
+core_tech: Twinkly app, over Wi-Fi and Bluetooth
+images:
+  - file: twinkly-curtain.webp
+    source: https://twinkly.com/products/curtain
+    credit: Twinkly
+links:
+  product: https://twinkly.com/products/curtain
+pricing:
+  examples:
+    - item: Curtain Multicolor + White, 210 LEDs
+      pixels: 210
+      price: 99.99
+      source:
+        vendor: Twinkly (US store)
+        part: TWW210SPP-TUS-UPC
+        url: https://twinkly.com/products/curtain
+        retrieved: '2026-12-30'
+        notes: US plug (Type A). The 400-LED version is $199.99, and was sold out on this date
+  tier: plug-and-play
+related:
+  - type: related
+    ref: commercial-systems/twinkly
+    notes: Twinkly's light strings, run from the same app
+    source:
+      url: https://help.twinkly.com/hc/en-gb/articles/18277835673373-what-s-twinkly-curtains
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://twinkly.com/products/curtain
+    retrieved: '2026-12-30'
+    notes: The 210-LED version with a US plug is for sale and in stock
+  core_tech:
+    url: https://help.twinkly.com/hc/en-gb/articles/18277835673373-what-s-twinkly-curtains
+    retrieved: '2026-12-30'
+    notes: 'Connectivity: Wi-Fi & Bluetooth; Control: Twinkly App'
+  specs.pixels_per_run:
+    url: https://help.twinkly.com/hc/en-gb/articles/18277835673373-what-s-twinkly-curtains
+    retrieved: '2026-12-30'
+    notes: 'Sizes of 210 and 400 LEDs; "LED type: Individually addressable"; Extendable: No'
+  specs.color_type:
+    url: https://help.twinkly.com/hc/en-gb/articles/18277835673373-what-s-twinkly-curtains
+    retrieved: '2026-12-30'
+    notes: '"RGB or RGB + Warm-to-Cool White"; the store calls them Multicolor and Multicolor + White'
+  specs.dedicated_psu:
+    url: https://help.twinkly.com/hc/en-gb/articles/18277835673373-what-s-twinkly-curtains
+    retrieved: '2026-12-30'
+    notes: '"Power supply protection: IP44"; Output voltage 24 V'
+  pricing.tier:
+    url: https://twinkly.com/products/curtain
+    retrieved: '2026-12-30'
+    notes:
+      'Sold online as a set with its plug: "Choose from infinitely customizable lighting effects
+      or create your own"'
+  notes:
+    url: https://help.twinkly.com/hc/en-gb/articles/18277835673373-what-s-twinkly-curtains
+    retrieved: '2026-12-30'
+    notes: '"10 drops × 21 LEDs", 1.5 × 2.1 m; "20 drops × 20 LEDs", 3 × 2 m; "Drop spacing: 15 cm";
+      "LED spacing: 8 cm"; Power consumption 36 W; Output voltage 24 V; Protection rating IP44'
+specs:
+  pixels_per_run: 400
+  dedicated_psu: true
+  color_type:
+    - RGB
+    - RGBW
+target_market: Homes and events

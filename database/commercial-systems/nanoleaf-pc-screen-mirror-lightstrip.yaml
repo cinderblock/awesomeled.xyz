@@ -1,0 +1,59 @@
+name: Nanoleaf PC Screen Mirror Lightstrip
+status: active
+creator:
+  name: Nanoleaf
+  url: https://nanoleaf.me/
+notes: USB-C strip that sticks to the back of a monitor of up to 32 in and copies the colors on the
+  screen. It is 2.5 m (8.2 ft) long with 75 LEDs that each take their own color, and it can be cut shorter.
+  It works only with the Nanoleaf desktop app for Windows and Mac, not with the phone app.
+core_tech: Nanoleaf Desktop App
+images:
+  - file: nanoleaf-pc-screen-mirror-lightstrip.webp
+    source: https://nanoleaf.me/en-us/products/nanoleaf-pc-screen-mirror
+    credit: Nanoleaf
+links:
+  product: https://nanoleaf.me/en-us/products/nanoleaf-pc-screen-mirror
+pricing:
+  examples:
+    - item: PC Screen Mirror Lightstrip, 2.5 m
+      pixels: 75
+      price: 29.99
+      source:
+        vendor: Nanoleaf (US store)
+        part: N7601K03-1LS4D
+        url: https://nanoleaf.me/en-us/products/nanoleaf-pc-screen-mirror
+        retrieved: '2026-12-30'
+  tier: plug-and-play
+related:
+  - type: related
+    ref: commercial-systems/nanoleaf-permanent-outdoor-lights
+    notes: The same maker's eave lights
+    source:
+      url: https://nanoleaf.me/en-us/products/nanoleaf-pc-screen-mirror
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-pc-screen-mirror
+    retrieved: '2026-12-30'
+    notes: For sale and in stock in the US store
+  core_tech:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-pc-screen-mirror
+    retrieved: '2026-12-30'
+    notes: '"Controlled exclusively through the Nanoleaf Desktop App for Windows and Mac."'
+  specs.pixels_per_run:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-pc-screen-mirror
+    retrieved: '2026-12-30'
+    notes: '"75 individually addressable LEDs mirror on-screen colors as they change"'
+  pricing.tier:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-pc-screen-mirror
+    retrieved: '2026-12-30'
+    notes: Sold online at a list price as "1 Kit / 8.2ft (2.5m)"
+  notes:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-pc-screen-mirror
+    retrieved: '2026-12-30'
+    notes:
+      '"This USB-C lightstrip mirrors on-screen colors in real time"; "The trimmable zigzag lightstrip
+      fits monitors up to 32 inches (81 cm)"; "Not compatible with the Nanoleaf mobile app."'
+specs:
+  pixels_per_run: 75
+target_market: Desks and gaming

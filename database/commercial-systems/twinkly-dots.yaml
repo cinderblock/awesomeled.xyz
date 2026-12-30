@@ -1,0 +1,73 @@
+name: Twinkly Dots
+status: active
+creator:
+  name: Twinkly
+  url: https://twinkly.com/
+notes: Thin, flexible light string with an LED every 5 cm (2 in), in black or clear, to stick around
+  furniture, mirrors, and screens. The 200 is 10 m long and the 400 is 20 m, both IP44. The 60 is 3
+  m long, runs from a USB port (5 V, 1 A), and is for indoors only. Some 200s and 400s are one 24 V
+  line and others are two 5 V strands, so check the adapter before replacing it.
+core_tech: Twinkly app
+images:
+  - file: twinkly-dots.webp
+    source: https://twinkly.com/products/dots
+    credit: Twinkly
+links:
+  product: https://twinkly.com/products/dots
+pricing:
+  examples:
+    - item: Dots, 400 LEDs, clear
+      pixels: 400
+      price: 108.79
+      source:
+        vendor: Twinkly (US store)
+        part: TWD400STP-TUS-UPC
+        url: https://twinkly.com/products/dots
+        retrieved: '2026-12-30'
+        notes: US plug (Type A). The 200-LED version is $59.99
+  tier: plug-and-play
+related:
+  - type: related
+    ref: commercial-systems/twinkly
+    notes: Twinkly's light strings, run from the same app
+    source:
+      url: https://help.twinkly.com/hc/en-gb/articles/18277836139805-what-is-twinkly-dots
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://twinkly.com/products/dots
+    retrieved: '2026-12-30'
+    notes: The 200 and 400 LED versions in clear, with a US plug, are for sale and in stock
+  specs.pixels_per_run:
+    - url: https://help.twinkly.com/hc/en-gb/articles/18277836139805-what-is-twinkly-dots
+      retrieved: '2026-12-30'
+      notes: '"Number of lamps: 60, 200 and 400."'
+    - url: https://twinkly.com/products/dots
+      retrieved: '2026-12-30'
+      notes: '"gives you control of each LED no matter how you position lights"'
+  specs.color_type:
+    url: https://help.twinkly.com/hc/en-gb/articles/18277836139805-what-is-twinkly-dots
+    retrieved: '2026-12-30'
+    notes: '"LED Type: RGB (Multicolor)"'
+  pricing.tier:
+    url: https://twinkly.com/products/dots
+    retrieved: '2026-12-30'
+    notes:
+      'Sold online as a set with its plug: "Play, customize and create effects from a palette of
+      16M+ colors"'
+  notes:
+    - url: https://help.twinkly.com/hc/en-gb/articles/18277836139805-what-is-twinkly-dots
+      retrieved: '2026-12-30'
+      notes:
+        '"Distance between LEDs: 5 cm | 2 in"; Lighted length 3 m, 10 m, and 20 m; "IP44, outdoor
+        and indoor use (200 and 400 LEDs variations). IP20, indoor use only (USB-powered variation)";
+        "Input: 5V min. 1A"'
+    - url: https://help.twinkly.com/hc/en-gb/articles/18277834094877-what-are-the-technical-specs-of-power-adapters-for-Most-Retail-Products
+      retrieved: '2026-12-30'
+      notes:
+        '"Single-line versions are powered by a 24V power supply"; "Dual-strand versions are powered
+        by 5V"'
+specs:
+  pixels_per_run: 400
+  color_type: RGB
+target_market: Homes
