@@ -23,7 +23,7 @@ connectivity:
   usb: false
 datasheet:
   url: https://img03.71360.com/w3/77q677/20240919/5d6cececc6c26c4578416e5960c038f5.pdf
-  version: V1.3
+  version: V1.4
   language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/wt32-eth01-26de2b2d.pdf
@@ -46,6 +46,8 @@ datasheet:
         - url: http://www.wireless-tag.com/wp-content/uploads/2020/08/WT32-ETH01%E8%A7%84%E6%A0%BC%E4%B9%A6V1.2EN%EF%BC%88%E8%8B%B1%E6%96%87%EF%BC%89.pdf
           host: manufacturer
           notes: the original; unreachable as of 2026-12
+  discrepancies:
+    - The title page still says Version 1.3 (23 October 2019); the filename on the maker's page and the revision history (January 30, 2023) say V1.4
 dead_links:
   - url: http://www.wireless-tag.com/wp-content/uploads/2020/08/WT32-ETH01%E8%A7%84%E6%A0%BC%E4%B9%A6V1.2EN%EF%BC%88%E8%8B%B1%E6%96%87%EF%BC%89.pdf
     archive: https://web.archive.org/web/20211019172238/http://www.wireless-tag.com/wp-content/uploads/2020/08/WT32-ETH01%E8%A7%84%E6%A0%BC%E4%B9%A6V1.2EN%EF%BC%88%E8%8B%B1%E6%96%87%EF%BC%89.pdf
