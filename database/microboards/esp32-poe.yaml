@@ -44,6 +44,7 @@ io:
   bms: 1S
   imu: false
   max_outputs: 8 # WLED: 8 parallel RMT channels on classic ESP32
+  max_outputs_notes: WLED drives up to 17, pins permitting
 price:
   amount: 17.95
   currency: EUR
@@ -63,3 +64,7 @@ sources:
     url: https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware
     retrieved: '2026-11-18'
     notes: 'order options listed on the board page: same PCB with module/antenna/temperature options'
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: '''"classic" ESP32: 17 led strips (8 RMT + 8 parallel I2S + 1 single I2S, 16 with audioreactive)'''

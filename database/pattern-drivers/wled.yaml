@@ -1,7 +1,7 @@
 name: WLED
 status: active
 creator: Aircoookie, community
-notes: 'Great standalone pixel controller software for ESP8266 and ESP32 based boards. See also: WLED-SR, sound reactive fork'
+notes: Great standalone pixel controller software for ESP8266 and ESP32 based boards.
 inputs:
   video: false
   audio: Input # AudioReactive, built in since 0.15

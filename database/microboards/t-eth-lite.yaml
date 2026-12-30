@@ -35,6 +35,7 @@ images:
 io:
   max_outputs: 4 # ESP32-S3: 4 RMT TX channels
   storage: microSD
+  max_outputs_notes: WLED drives up to 12, pins permitting
 price: 14.88
 price_source:
   notes: ESP32-S3 variant [H674]; classic ESP32 variant [H673] $13.30; PoE shield [H675] $11.43 extra
@@ -81,3 +82,7 @@ sources:
     - url: https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/blob/master/README.md
       retrieved: '2026-12-11'
       notes: "LilyGO's product table names the module: 'T-ETH-Lite-ESP32S3 | ESP32-S3-WROOM-1 | 16MB | 8MB(OPI) | W5500'"
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: "'ESP32-S3: 12 led strips (with parallel I2S)'"

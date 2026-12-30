@@ -24,8 +24,7 @@ related:
       url: https://shop.pimoroni.com/en-us/products/plasma-2040
       retrieved: '2026-11-18'
       notes: 'Pimoroni: "Meet its successor Plasma 2350"'
-    name: Plasma 2350
-    url: https://shop.pimoroni.com/en-us/products/plasma-2350
+    ref: controllers/plasma-2350
 software:
   firmware:
     - MicroPython

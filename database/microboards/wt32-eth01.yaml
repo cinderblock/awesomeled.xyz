@@ -61,6 +61,7 @@ images:
     credit: Wireless-Tag
 io:
   max_outputs: 8 # WLED: 8 parallel RMT channels on classic ESP32
+  max_outputs_notes: WLED drives up to 17, pins permitting
 price: 10.93
 price_source:
   notes: >-
@@ -79,3 +80,7 @@ sources:
     url: https://en.wireless-tag.com/product-item-2.html
     retrieved: '2026-11-18'
     notes: WT32-ETH01_Shenzhen Qiming Cloud Technology Co., Ltd.
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: '''"classic" ESP32: 17 led strips (8 RMT + 8 parallel I2S + 1 single I2S, 16 with audioreactive)'''

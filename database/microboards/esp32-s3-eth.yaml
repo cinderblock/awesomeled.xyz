@@ -35,6 +35,7 @@ images:
 io:
   storage: microSD
   max_outputs: 4 # ESP32-S3: 4 RMT TX channels
+  max_outputs_notes: WLED drives up to 12, pins permitting
 price:
   - name: Board only
     price: 16.99
@@ -64,3 +65,7 @@ sources:
     url: https://www.waveshare.com/wiki/ESP32-S3-ETH
     retrieved: '2026-12-11'
     notes: "GPIO demo: 'The low level of the output is 0V, and the high level is the operating voltage of the current board. Since the operating voltage of ESP32-S3 is 3.3V, the high level is 3.3V.'"
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: "'ESP32-S3: 12 led strips (with parallel I2S)'"

@@ -40,6 +40,8 @@ power:
     max: 24
   current:
     max: 15
+aliases:
+  - GL-C-616WL
 case:
   color: Black
   dimensions: 129x50x23mm

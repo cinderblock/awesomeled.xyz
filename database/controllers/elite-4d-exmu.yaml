@@ -41,6 +41,8 @@ power:
     max: 24
   current:
     max: 15
+aliases:
+  - GL-C-618WL
 case:
   color: White
   dimensions: 129x50x23mm
