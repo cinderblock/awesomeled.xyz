@@ -33,6 +33,9 @@ images:
   - file: arduino-uno-rev3.webp
     source: https://store-usa.arduino.cc/products/arduino-uno-rev3
     credit: Arduino
+io:
+  max_outputs: 1
+  max_outputs_notes: Every pin can have its own strip; they are sent one after another
 price: 27.6
 price_source:
   retrieved: '2026-12-30'
@@ -68,3 +71,7 @@ sources:
     url: https://store-usa.arduino.cc/products/arduino-uno-rev3
     retrieved: '2026-12-30'
     notes: "'it features the Atmega16U2 (Atmega8U2 up to version R2) programmed as a USB-to-serial converter'; the datasheet lists a 'USB B Connector'"
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
+    retrieved: '2026-12-30'
+    notes: AVR chips time each bit in software, with interrupts off ("Need 100% focus on instruction timing"), so one line sends at a time

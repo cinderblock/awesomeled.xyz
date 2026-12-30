@@ -48,7 +48,8 @@ io:
   storage: add-on # shield
   bms: false
   imu: false
-  max_outputs: 1 # AVR bit-bang
+  max_outputs: 1
+  max_outputs_notes: Every pin can have its own strip; they are sent one after another
 price: 24
 price_source:
   notes: last list price, still shown on the PJRC store page (Inventory Status Out Of Stock)
@@ -60,3 +61,7 @@ sources:
     url: https://www.pjrc.com/store/teensypp.html
     retrieved: '2026-11-18'
     notes: '"Teensy++ 2.0 is discontinued. PJRC has no plans to manufacture more"'
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
+    retrieved: '2026-12-30'
+    notes: AVR chips time each bit in software, with interrupts off ("Need 100% focus on instruction timing"), so one line sends at a time

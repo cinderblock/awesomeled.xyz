@@ -31,6 +31,9 @@ images:
   - file: arduino-nano.webp
     source: https://store-usa.arduino.cc/products/arduino-nano
     credit: Arduino
+io:
+  max_outputs: 1
+  max_outputs_notes: Every pin can have its own strip; they are sent one after another
 price: 25.7
 price_source:
   retrieved: '2026-12-30'
@@ -62,3 +65,7 @@ sources:
     url: https://store-usa.arduino.cc/products/arduino-nano
     retrieved: '2026-12-30'
     notes: "'can be powered via the Mini-B USB connection'; pins 0 and 1 'are connected to the corresponding pins of the FTDI USB-to-TTL Serial chip'"
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
+    retrieved: '2026-12-30'
+    notes: AVR chips time each bit in software, with interrupts off ("Need 100% focus on instruction timing"), so one line sends at a time

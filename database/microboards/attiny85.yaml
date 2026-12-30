@@ -36,9 +36,10 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://ww1.microchip.com/downloads/en/devicedoc/atmel-2586-avr-8-bit-microcontroller-attiny25-attiny45-attiny85_datasheet.pdf
 io:
-  max_outputs: 6
+  max_outputs: 1
   bms: false
   imu: false
+  max_outputs_notes: Every pin can have its own strip; they are sent one after another
 price: 1.66
 price_source:
   notes: >-
@@ -68,3 +69,7 @@ sources:
     url: https://www.microchip.com/en-us/product/ATtiny85
     retrieved: '2026-11-18'
     notes: 'Status: In Production'
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
+    retrieved: '2026-12-30'
+    notes: AVR chips time each bit in software, with interrupts off ("Need 100% focus on instruction timing"), so one line sends at a time

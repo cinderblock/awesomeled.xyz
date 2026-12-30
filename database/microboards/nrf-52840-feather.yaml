@@ -46,7 +46,7 @@ images:
     source: https://www.adafruit.com/product/4062
     credit: Adafruit Industries
 io:
-  max_outputs: 21
+  max_outputs: 4
   bms: 1S
   imu: add-on # FeatherWing
 price: 24.95
@@ -71,3 +71,7 @@ sources:
     url: https://learn.adafruit.com/adafruit-feather/feather-specification
     retrieved: '2026-12-11'
     notes: "Adafruit's Feather specification, which covers every Feather: 'All Feathers and Featherwings use 3.3V logic - so do not make anything that requires 5.0V logic.'"
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
+    retrieved: '2026-12-30'
+    notes: 'nRF52: each strip takes one free PWM unit with DMA, out of PWM0 to PWM3'

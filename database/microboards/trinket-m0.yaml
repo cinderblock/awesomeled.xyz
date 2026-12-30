@@ -34,9 +34,10 @@ images:
     source: https://www.adafruit.com/product/3500
     credit: Adafruit Industries
 io:
-  max_outputs: 4
+  max_outputs: 2
   bms: diode
   imu: false
+  max_outputs_notes: More pins can have strips, sent one after another
 price: 10.95
 price_source:
   part: '3500'
@@ -52,3 +53,7 @@ sources:
     url: https://www.adafruit.com/product/3500
     retrieved: '2026-11-18'
     notes: product title
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPXL8/blob/master/Adafruit_NeoPXL8.cpp
+    retrieved: '2026-12-30'
+    notes: One line per TCC0 output of the SAMD21; of this board's five pins, only 0 (PA08) and 2 (PA09) have one

@@ -22,6 +22,8 @@ io:
   storage: add-on
   bms: false
   imu: false
+  max_outputs: 1
+  max_outputs_notes: Every pin can have its own strip; they are sent one after another
 price: 16
 price_source:
   notes: final list price; out of stock (last physical count Jul 20, 2022)
@@ -48,5 +50,9 @@ sources:
     url: https://www.pjrc.com/teensy/index.html
     retrieved: '2026-11-18'
     notes: 'I/O: 25, 5 Volt'
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
+    retrieved: '2026-12-30'
+    notes: AVR chips time each bit in software, with interrupts off ("Need 100% focus on instruction timing"), so one line sends at a time
 technical_notes:
   - 25 I/O pins, 12 analog inputs, 7 PWM outputs, 1 each of UART, I2C and SPI

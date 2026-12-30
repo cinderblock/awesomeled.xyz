@@ -181,7 +181,7 @@
       "properties": {
         "max_outputs": {
           "type": ["integer", "null"],
-          "description": "Data lines the board can drive at once with its chip's own hardware (RMT channels, PIO state machines, DMA), as far as the board brings out the pins. Firmware that reaches more goes in max_outputs_notes."
+          "description": "Data lines the board can drive at once with its chip's own hardware (RMT channels, PIO state machines, DMA), as far as the board brings out the pins. 1 for a chip that times the bits in software (AVR), however many pins it has: it sends on one after another. Firmware that reaches more goes in max_outputs_notes."
         },
         "max_outputs_notes": {
           "type": "string"

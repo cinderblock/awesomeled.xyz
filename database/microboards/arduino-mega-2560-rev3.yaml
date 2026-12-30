@@ -37,9 +37,10 @@ images:
     credit: Arduino
     license: CC BY-SA 4.0
 io:
-  max_outputs: 54
+  max_outputs: 1
   bms: false
   imu: false
+  max_outputs_notes: Every pin can have its own strip; they are sent one after another
 price: 49.9
 price_source:
   notes: regular price (also $49.90 in Aug and Oct 2026 captures); on sale $34.93 (30% off) at retrieval
@@ -60,3 +61,7 @@ sources:
     url: https://store-usa.arduino.cc/products/arduino-mega-2560-rev3
     retrieved: '2026-12-11'
     notes: "'Each of the 54 digital pins on the Mega can be used as an input or output, using pinMode(), digitalWrite(), and digitalRead() functions. They operate at 5 volts.'"
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
+    retrieved: '2026-12-30'
+    notes: AVR chips time each bit in software, with interrupts off ("Need 100% focus on instruction timing"), so one line sends at a time

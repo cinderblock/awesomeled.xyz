@@ -36,7 +36,8 @@ images:
 io:
   bms: false
   imu: false
-  max_outputs: 1 # AVR bit-bang (FastLED)
+  max_outputs: 1
+  max_outputs_notes: Every pin can have its own strip; they are sent one after another
 price: 22.8
 price_source:
   notes: regular price; on sale $12.54 at retrieval
@@ -49,3 +50,7 @@ sources:
     url: https://store-usa.arduino.cc/products/arduino-micro
     retrieved: '2026-11-18'
     notes: 'in stock, regular $22.80'
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
+    retrieved: '2026-12-30'
+    notes: AVR chips time each bit in software, with interrupts off ("Need 100% focus on instruction timing"), so one line sends at a time

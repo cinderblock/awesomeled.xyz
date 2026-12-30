@@ -37,7 +37,8 @@ images:
 io:
   bms: 1S
   imu: add-on # FeatherWing
-  max_outputs: 1 # SAMD21 NeoPixel bit-bang
+  max_outputs: 8
+  max_outputs_notes: Use pin 6 in place of the library's default MISO, which the Wi-Fi module needs
 price:
   - name: uFL antenna, loose headers
     price: 34.95
@@ -64,3 +65,7 @@ sources:
     url: https://www.adafruit.com/product/3010
     retrieved: '2026-11-18'
     notes: product title
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPXL8/blob/master/Adafruit_NeoPXL8.cpp
+    retrieved: '2026-12-30'
+    notes: '"8-way concurrent DMA NeoPixel library" for the SAMD21, one line per TCC0 output; this board brings out all eight'

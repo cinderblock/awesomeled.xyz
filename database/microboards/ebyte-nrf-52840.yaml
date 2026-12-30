@@ -24,6 +24,8 @@ datasheet:
     sha256: ed55bc86e548bbd11ca36e048dcf4388afc51dee502ff1ee60cd366fff066554
     retrieved: '2026-11-28'
     source: https://www.cdebyte.com/pdf-down.aspx?id=3866
+io:
+  max_outputs: 4
 other_links:
   - https://cdn-learn.adafruit.com/assets/assets/000/092/427/original/nRF52840_PS_v1.1.pdf # Nordic nRF52840 SoC product specification v1.1 (the chip on the module), Adafruit copy
 price: 6.54
@@ -50,3 +52,7 @@ sources:
     url: https://www.cdebyte.com/pdf-down.aspx?id=3866
     retrieved: '2026-12-11'
     notes: "E73-2G4M08S1C user manual, operating parameter table: 'Communication level (V)' typical 3.3, remark 'For 5V TTL, it may be at risk of burning down'. The module has no regulator: its pins follow the supply it is given ('Operating voltage (V)' 1.7 to 5.5, typical 3.3)"
+  io.max_outputs:
+    url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
+    retrieved: '2026-12-30'
+    notes: 'nRF52: each strip takes one free PWM unit with DMA, out of PWM0 to PWM3'
