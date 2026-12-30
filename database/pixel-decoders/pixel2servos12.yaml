@@ -1,0 +1,61 @@
+name: Pixel2Servos12
+status: active
+creator:
+  name: Experience Lights
+  url: https://store.experiencelights.com
+  page: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+notes:
+  Moves up to 12 hobby servos, analog or digital, from pixel data or DMX. The pixel line (5 V, 12
+  V, or 24 V) powers the board; the servos need their own 5 V to 6 V supply. Pulse widths and end positions
+  are set per servo on its screen.
+inputs:
+  protocols:
+    - WS281X
+outputs:
+  count: 12
+  types:
+    - servo
+diy_or_ots: OTS
+images:
+  - file: pixel2servos12.webp
+    source: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+    credit: Experience Lights
+links:
+  product: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+price: 115.99
+price_source:
+  part: PIXEL2SERVOS12
+  retrieved: '2026-12-30'
+  url: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+  vendor: Experience Lights
+related:
+  - type: related
+    ref: pixel-decoders/pixel-2-things-servo
+    notes: Earlier board in the same Pixel2Things line, with 6 servo and 9 DC outputs
+    source:
+      url: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+    retrieved: '2026-12-30'
+    notes: In stock at $115.99
+  notes:
+    url: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+    retrieved: '2026-12-30'
+    notes:
+      "'can powered by the 5V, 12V or 24V in your existing pixel wiring, but does require an external
+      power supply to provide the 5-6V power for the connected servos'; 'Configurable pulse widths on
+      a per-servo basis.'; 'Interactive configurable min/max mode'"
+  inputs.protocols:
+    url: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+    retrieved: '2026-12-30'
+    notes: "'control up to 12 analog or digital Servos from a WS281X pixel line or DMX'"
+  outputs.count:
+    url: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+    retrieved: '2026-12-30'
+    notes: "'12 servo outputs.'"
+  outputs.types:
+    url: https://store.experiencelights.com/12-output-servo-controller-pixel2servos12/
+    retrieved: '2026-12-30'
+    notes: "'12 servo outputs.'"

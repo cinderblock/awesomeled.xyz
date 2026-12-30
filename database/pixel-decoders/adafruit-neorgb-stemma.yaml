@@ -1,0 +1,78 @@
+name: Adafruit NeoRGB Stemma
+status: active
+creator:
+  name: Adafruit
+  url: https://www.adafruit.com
+  page: https://www.adafruit.com/product/5888
+notes:
+  'Makes a plain 3 V to 16 V RGB strip behave as one pixel: a WS2811 chip drives three MOSFETs, 3
+  A each. Common-anode RGB only, not RGBW. Above 2 A in total, feed power to the screw terminals instead
+  of the JST plug. It passes the data on, so several can be chained.'
+inputs:
+  protocols:
+    - WS2811
+    - WS2812
+outputs:
+  count: 3
+  types:
+    - pwm
+  connector: Screw terminal
+diy_or_ots: OTS
+images:
+  - file: adafruit-neorgb-stemma.webp
+    source: https://www.adafruit.com/product/5888
+    credit: Adafruit Industries
+links:
+  product: https://www.adafruit.com/product/5888
+other_links:
+  - https://learn.adafruit.com/adafruit-neorgb-stemma
+price: 4.95
+price_source:
+  part: '5888'
+  retrieved: '2026-12-30'
+  url: https://www.adafruit.com/product/5888
+  vendor: Adafruit
+related:
+  - type: uses
+    ref: pixel-ics/ws2811
+    notes: One WS2811F drives the three MOSFETs
+    source:
+      url: https://www.adafruit.com/product/5888
+      retrieved: '2026-12-30'
+      notes: "'using a WS2811F chip to AO3406 N-channel FETs'"
+  - type: uses
+    ref: connectors/ph
+    notes: Data and power input, 3-pin STEMMA plug
+    source:
+      url: https://learn.adafruit.com/adafruit-neorgb-stemma?view=all
+      retrieved: '2026-12-30'
+      notes: "'2mm pitch STEMMA JST port for use with 3-pin STEMMA JST PH cables'"
+sources:
+  status:
+    url: https://www.adafruit.com/product/5888
+    retrieved: '2026-12-30'
+    notes: In stock at $4.95
+  notes:
+    - url: https://www.adafruit.com/product/5888
+      retrieved: '2026-12-30'
+      notes:
+        "'you can treat any PWM-able common-anode RGB LED strip or LED as a single NeoPixel, at up
+        to 16V and 3 Amps per channel'; 'this won't work on RGBW strips'; 'If you need to chain more
+        than one ... there's a pin for the Output signal on the board.'"
+    - url: https://learn.adafruit.com/adafruit-neorgb-stemma?view=all
+      retrieved: '2026-12-30'
+      notes:
+        "'If you are using more than 2A of current total across all 3 channels, you'll need to wire
+        the power supply to the terminal block since JST PH connectors are only rated for 2A.'"
+  inputs.protocols:
+    url: https://www.adafruit.com/product/5888
+    retrieved: '2026-12-30'
+    notes: "'It can convert standard 3-5V 800KHz NeoPixel signal using a WS2811F chip'"
+  outputs.count:
+    url: https://www.adafruit.com/product/5888
+    retrieved: '2026-12-30'
+    notes: "'3 Amps a piece'; 'controlling 3 independent single-channel LEDs or strips'"
+  outputs.connector:
+    url: https://www.adafruit.com/product/5888
+    retrieved: '2026-12-30'
+    notes: '''a 5-pin 0.1" screw terminal block on the other'''

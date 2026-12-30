@@ -1,0 +1,62 @@
+name: Pixel2AC4
+status: active
+creator:
+  name: Experience Lights
+  url: https://store.experiencelights.com
+  page: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
+notes:
+  Weatherproof box that dims four mains loads, 10 A, 110 V to 240 V AC, from pixel data, DMX, or
+  a long-range receiver port. It reads as one RGBW pixel and passes the rest of the data on. Preset dimming
+  curves for LED and incandescent lamps are on its screen.
+inputs:
+  protocols:
+    - WS281X
+outputs:
+  count: 4
+  types:
+    - pwm
+diy_or_ots: OTS
+images:
+  - file: pixel2ac4.webp
+    source: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
+    credit: Experience Lights
+links:
+  product: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
+price: 169.99
+price_source:
+  part: PIXEL2AC4
+  retrieved: '2026-12-30'
+  url: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
+  vendor: Experience Lights
+related:
+  - type: predecessor
+    ref: pixel-decoders/pixel-2-things-relay
+    notes: Nine-output AC dimmer in the same Pixel2Things line
+    source:
+      url: https://store.experiencelights.com/pixel2ac3-ready-to-run/
+      retrieved: '2026-12-30'
+      notes: The maker named the Pixel2AC3 as the replacement for the nine-output board; that page now redirects to the Pixel2AC4
+sources:
+  status:
+    url: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
+    retrieved: '2026-12-30'
+    notes: In stock at $169.99
+  notes:
+    url: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
+    retrieved: '2026-12-30'
+    notes:
+      "'4 AC outputs support loads up to 10A at 110V-220VAC.'; 'AC Voltage 110V-120V @ 60hz 220V-240V
+      @ 50hz'; 'fully assembled inside a weatherproof enclosure'; 'it can be represented as a single
+      RGBW pixel in your sequencer'; 'Preset dimming curves include LED and incandescent light curves.'"
+  inputs.protocols:
+    url: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
+    retrieved: '2026-12-30'
+    notes: "'Input Data Type Any WS281X String, DMX or Long Range Receiver'"
+  outputs.count:
+    url: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
+    retrieved: '2026-12-30'
+    notes: "'# of AC Outputs 4'"
+  outputs.types:
+    url: https://store.experiencelights.com/4-output-ac-dimming-controller-pixel2ac4/
+    retrieved: '2026-12-30'
+    notes: "'Dimmable? YES'; 'allows you to control 4 dimmable AC loads from a WS281X pixel line'"

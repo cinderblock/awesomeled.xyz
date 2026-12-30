@@ -1,0 +1,55 @@
+name: Pixel2Relays3
+status: active
+creator:
+  name: Experience Lights
+  url: https://store.experiencelights.com
+  page: https://store.experiencelights.com/pixel2relays3-ready-to-run/
+notes:
+  Weatherproof box that switches three mains loads, up to 15 A at 110 V to 220 V AC, from pixel data
+  or DMX. On and off only, no dimming. It uses three pixels (nine channels) and reacts to set color codes,
+  so a test pattern does not trip the relays.
+inputs:
+  protocols:
+    - WS281X
+outputs:
+  count: 3
+  types:
+    - relay
+diy_or_ots: OTS
+images:
+  - file: pixel2relays3.webp
+    source: https://store.experiencelights.com/pixel2relays3-ready-to-run/
+    credit: Experience Lights
+links:
+  product: https://store.experiencelights.com/pixel2relays3-ready-to-run/
+price: 174.99
+price_source:
+  part: PIXEL2RELAYS3
+  retrieved: '2026-12-30'
+  url: https://store.experiencelights.com/pixel2relays3-ready-to-run/
+  vendor: Experience Lights
+  notes: Out of stock on the day
+sources:
+  status:
+    url: https://store.experiencelights.com/pixel2relays3-ready-to-run/
+    retrieved: '2026-12-30'
+    notes: In the current range; out of stock on the day, with a restock notice form
+  notes:
+    url: https://store.experiencelights.com/pixel2relays3-ready-to-run/
+    retrieved: '2026-12-30'
+    notes: "'3 relay outputs support loads up to 15A at 110V-220VAC.'; 'This product is non-dimming;
+      it is on/off only.'; 'uses 3 pixels (9 channels) worth of data'; 'uses codes in pixel data to
+      turn on, off and latch. The reason for this is so that relays do not engage accidentally during
+      test mode.'"
+  inputs.protocols:
+    url: https://store.experiencelights.com/pixel2relays3-ready-to-run/
+    retrieved: '2026-12-30'
+    notes: "'drive non-dimmable, higher current, AC loads from a WS281X pixel line OR DMX'"
+  outputs.count:
+    url: https://store.experiencelights.com/pixel2relays3-ready-to-run/
+    retrieved: '2026-12-30'
+    notes: "'3 relay outputs'"
+  outputs.types:
+    url: https://store.experiencelights.com/pixel2relays3-ready-to-run/
+    retrieved: '2026-12-30'
+    notes: "'3 relay outputs'"
