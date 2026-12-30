@@ -1,0 +1,55 @@
+name: Govee Permanent Outdoor Lights Pro
+status: active
+creator:
+  name: Govee
+  url: https://us.govee.com/
+notes: 'Eave lights for the home that stay up all year: small downlights on a cable, run from the Govee app, Matter, Alexa, or Google Assistant. The 200 ft kit has 120 lights, so they sit about 20 in (0.5 m) apart on average. Each gives up to 50 lm, with whites from 2700 K to 6500 K. The lights are IP67 and the control box is IP65. The cable can be cut and joined, up to 200 ft in all.'
+core_tech: Wi-Fi app and Matter
+images:
+  - file: govee-permanent-outdoor-lights-pro.webp
+    source: https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights
+    credit: Govee
+links:
+  product: https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights
+pricing:
+  examples:
+    - item: 200 ft kit (H706C)
+      pixels: 120
+      price: 399.99
+      source:
+        vendor: Govee (US store)
+        part: H706C
+        url: https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights
+        retrieved: '2026-12-30'
+        notes: 'Sale price; the list price is $759.99. The 150 ft kit (H706B) is $389.99 and the 100 ft kit (H706A) is $279.99.'
+  tier: plug-and-play
+sources:
+  status:
+    url: https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: 'In stock, ready to ship'
+  specs.pixels_per_run:
+    url: https://us.govee.com/collections/permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: 'the Govee Permanent Outdoor Lights Pro 200ft kit has 120 [lights]. The product page limits a run: "Total length must not exceed 200ft/60m"'
+  specs.dedicated_psu:
+    url: https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: 'What''s in the box: "Adapter x1", "Control Box x1", "Driver Module x1"'
+  pricing.tier:
+    url: https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: 'Complete kit with lights, control box, and power adapter. "Pair DIY permanent lights with Matter, Alexa, and Google Assistant"'
+  notes:
+    url: https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: '"50 lm/light with tunable 2700K–6500K white light"; "The string lights are IP67 waterproof with an IP65-rated control box"; "Cut and connect lights". The spacing is 200 ft divided by 120 lights'
+  specs.color_type:
+    url: https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: 'Colors: RGBWWIC'
+specs:
+  pixels_per_run: 120
+  dedicated_psu: true
+  color_type: RGBWW
+target_market: Homes

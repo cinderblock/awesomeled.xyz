@@ -1,0 +1,61 @@
+name: Astera Titan Tube
+status: active
+creator:
+  name: Astera
+  page: https://astera-led.com/products/titan/
+notes: 'Battery-powered pixel tube for film, TV, and events. It is 1035 mm long and 43 mm across, with 16 pixels and a CRI of 96 or more. It draws 48 W and runs 1 h 45 min at full brightness, or up to 20 hours dimmed. Control is by the AsteraApp, wireless DMX (CRMX), or wired DMX through a separate power and data box. It is IP65 only with the FP1-SP cover. Units made after September 2021 are called FP1-BTB and have Bluetooth built-in.'
+core_tech: CRMX, UHF, Bluetooth, and wired DMX
+images:
+  - file: astera-titan-tube.webp
+    source: https://astera-led.com/products/titan/
+    credit: Astera
+links:
+  product: https://astera-led.com/products/titan/
+pricing:
+  examples:
+    - item: Titan Tube
+      pixels: 16
+      price: 967.5
+      source:
+        vendor: Focused Technology
+        part: TITAN-TUBE
+        url: https://www.focusedtechnology.com/astera-titan-tube.html
+        retrieved: '2026-12-30'
+        notes: Dealer price for one tube
+  tier: pro-kit
+related:
+  - type: related
+    ref: commercial-systems/astera-nyx
+    notes: The same maker's bulb, run from the same app
+    source:
+      url: https://astera-led.com/products/titan/
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://www.focusedtechnology.com/astera-titan-tube.html
+    retrieved: '2026-12-30'
+    notes: 'Our Price: $967.50, "Usually ships the same business day"; also in the current product menu on astera-led.com'
+  core_tech:
+    url: https://astera-led.com/wp-content/uploads/Datasheet_Titan-Tube_V4-1.pdf
+    retrieved: '2026-12-30'
+    notes: 'Wireless Protocols, Titan Tube BTB: "CRMX, UHF, Bluetooth, Wi-Fi"; Wired DMX: "Yes (via FP1-PWB / FP3-DTL / PWB-2-86 / PWB-1-100)"'
+  specs.pixels_per_run:
+    url: https://astera-led.com/wp-content/uploads/Datasheet_Titan-Tube_V4-1.pdf
+    retrieved: '2026-12-30'
+    notes: 'Datasheet version 4.0 of 2025-07-03, page 1: Pixels 16'
+  specs.color_type:
+    url: https://astera-led.com/wp-content/uploads/Datasheet_Titan-Tube_V4-1.pdf
+    retrieved: '2026-12-30'
+    notes: 'Colors: RGBMintAmber'
+  pricing.tier:
+    url: https://astera-led.com/wp-content/uploads/Datasheet_Titan-Tube_V4-1.pdf
+    retrieved: '2026-12-30'
+    notes: '"the ultimate LED tube for filmmakers, studios, event technician[s]", run "with the AsteraApp, with wired or wireless DMX"; sold by dealers at a list price'
+  notes:
+    url: https://astera-led.com/wp-content/uploads/Datasheet_Titan-Tube_V4-1.pdf
+    retrieved: '2026-12-30'
+    notes: 'LED Power Draw 48 W; CRI (Ra)/TLCI ≥96; Battery Runtime up to 20 hours, 1h 45m at max brightness; IP65 (only with FP1-SP); 1035 mm x Ø 43 mm; units made after September 2021 "are now called FP1-BTB"'
+specs:
+  pixels_per_run: 16
+  color_type: RGBMA
+target_market: Film, TV, and events

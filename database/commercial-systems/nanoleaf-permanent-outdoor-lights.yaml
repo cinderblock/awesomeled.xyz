@@ -1,0 +1,55 @@
+name: Nanoleaf Permanent Outdoor Lights
+status: active
+creator:
+  name: Nanoleaf
+  url: https://nanoleaf.me/
+notes: 'Eave lights for the home that stay up all year. Each puck is its own pixel, 17.3 in (44 cm) from the next, with 50 lm and whites from 2200 K to 6500 K. A 5 m segment has 10 pucks, and up to 9 segments join on one 36 V, 72 W supply. The pucks, controller, and supply are IP67, and the connectors are IP65. It runs from the Nanoleaf app or Matter.'
+core_tech: Nanoleaf app and Matter
+images:
+  - file: nanoleaf-permanent-outdoor-lights.webp
+    source: https://nanoleaf.me/en-us/products/nanoleaf-permanent-outdoor-lights
+    credit: Nanoleaf
+links:
+  product: https://nanoleaf.me/en-us/products/nanoleaf-permanent-outdoor-lights
+pricing:
+  examples:
+    - item: Starter kit with cable covers, 98 ft (30 m)
+      pixels: 60
+      price: 249.99
+      source:
+        vendor: Nanoleaf (US store)
+        part: KIT_N7401K03-30POL
+        url: https://nanoleaf.me/en-us/products/nanoleaf-permanent-outdoor-lights
+        retrieved: '2026-12-30'
+        notes: 'The 30 m kit with side clips is $149.99, and the 15 m kit with cable covers is $139.99.'
+  tier: plug-and-play
+sources:
+  status:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: Starter kits for sale and available in the US store
+  specs.pixels_per_run:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: 'Max Supported Length 147 ft (45 m) | 9 × 16.4 ft (5 m) Light Strings | 90 Pucks; "Each LED puck individually addressable"'
+  specs.dedicated_psu:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: PSU Output Voltage 36V DC, Rated Current 2A, Rated Power 72W
+  pricing.tier:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: 'Starter kit sold online at a list price, with its own controller and supply: "Control through the Nanoleaf App or Matter with Apple Home, Google Home, Alexa, and SmartThings"'
+  notes:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: 'Distance Between Pucks 17.3 in 44 cm; Pucks per Segment 10; Brightness per Puck 50 lm; Color Temperature 2200–6500K; IP67 Rating Controller, LED Pucks, Power Supply Unit; IP65 Rating Light String/Strand Connectors'
+  specs.color_type:
+    url: https://nanoleaf.me/en-us/products/nanoleaf-permanent-outdoor-lights
+    retrieved: '2026-12-30'
+    notes: Color Channels RGBCW; per puck 3 Warm White + 3 Cool White + 1 RGB
+specs:
+  pixels_per_run: 90
+  dedicated_psu: true
+  color_type: RGBWW
+target_market: Homes

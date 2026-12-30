@@ -1,0 +1,66 @@
+name: Aputure INFINIBAR PB12
+status: active
+creator:
+  name: Aputure
+  url: https://aputure.com/
+notes: 'Pixel bar for film and video, 47.4 in (1204 mm) long, with 96 pixels and a flat front that runs to both ends, so bars join without a gap. Pixel effects use its RGB LEDs; as a plain light it uses RGBWW, from 2000 K to 10,000 K, and gives 2077 lm. The built-in battery lasts about 80 minutes at full output. It is IP20, so for indoor use. Control is by the Sidus Link app, CRMX, or DMX through a USB-C adapter that is sold separately.'
+core_tech: Sidus Link app, CRMX, and DMX/RDM
+images:
+  - file: aputure-infinibar-pb12.webp
+    source: https://aputure.com/en-US/products/infinibar-pb12
+    credit: Aputure
+links:
+  product: https://aputure.com/en-US/products/infinibar-pb12
+pricing:
+  examples:
+    - item: INFINIBAR PB12
+      pixels: 96
+      price: 639
+      source:
+        vendor: Aputure (US store)
+        part: APL0300A1G
+        url: https://aputure.com/en-US/products/infinibar-pb12
+        retrieved: '2026-12-30'
+        notes: One 4 ft bar with its power adapter, clamp, and case
+  tier: pro-kit
+related:
+  - type: related
+    ref: commercial-systems/astera-titan-tube
+    notes: A pixel tube for the same film work, with fewer pixels and a longer battery life
+    source:
+      url: https://astera-led.com/wp-content/uploads/Datasheet_Titan-Tube_V4-1.pdf
+      retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://aputure.com/en-US/products/infinibar-pb12
+    retrieved: '2026-12-30'
+    notes: For sale in Aputure's US store at $639 ("Add to Cart")
+  core_tech:
+    url: https://aputure.com/en-US/products/infinibar-pb12
+    retrieved: '2026-12-30'
+    notes: 'Control Methods: Sidus Link App, DMX/RDM, LumenRadio CRMX'
+  specs.pixels_per_run:
+    url: https://aputure.com/en-US/products/infinibar-pb12
+    retrieved: '2026-12-30'
+    notes: 'Pixel Mapping: 96 Pixels'
+  specs.dedicated_psu:
+    url: https://aputure.com/en-US/products/infinibar-pb12
+    retrieved: '2026-12-30'
+    notes: "What's in the Box: 48W DC Power Adapter (3m)"
+  pricing.tier:
+    url: https://aputure.com/en-US/products/infinibar-pb12
+    retrieved: '2026-12-30'
+    notes: 'For "industry professionals, cinematographers, and lighting technicians", run over CRMX or wired DMX; sold at a list price'
+  notes:
+    url: https://aputure.com/en-US/products/infinibar-pb12
+    retrieved: '2026-12-30'
+    notes: 'Single Pixel Mode Light Engine RGBWW, Multi Pixel Mode Light Engine RGB; CCT 2,000K - 10,000K; Lumens 2,077lm; Battery Life Approx. 80 Mins @ Max Output; IP 20; Fixture 120.4 x 4.5 x 4.3cm'
+  specs.color_type:
+    url: https://aputure.com/en-US/products/infinibar-pb12
+    retrieved: '2026-12-30'
+    notes: 96 RGBWW programmable pixels
+specs:
+  pixels_per_run: 96
+  dedicated_psu: true
+  color_type: RGBWW
+target_market: Film and video
