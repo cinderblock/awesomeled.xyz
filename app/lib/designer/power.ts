@@ -212,7 +212,19 @@ export function pickSupply(
 // Fuses
 
 /** Fuse sizes in the order the designer reaches for them: the common blade first */
-const FUSE_TYPE_ORDER = ['ATO', 'Mini', 'Low-profile Mini', 'Micro2', 'Maxi'];
+const FUSE_TYPE_ORDER = [
+  'ATO',
+  'Mini',
+  'Low-profile Mini',
+  'Micro2',
+  'Maxi',
+  '5x20mm',
+  '6.3x32mm',
+  // Bolt-down: they start at 30 A, too much for most feeds
+  'MIDI',
+  'MRBF',
+  'MEGA',
+];
 
 function fuseTypeRank(type: string): number {
   const rank = FUSE_TYPE_ORDER.indexOf(type);

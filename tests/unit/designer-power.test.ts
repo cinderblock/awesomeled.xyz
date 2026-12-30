@@ -169,6 +169,20 @@ describe('fuse series', () => {
       pickFuse(demand({ maxVoltage: 48, maxFeedAmps: 30 }), catalog.fuses, catalog.holders)
     ).toBeNull();
   });
+
+  test('a bolt-down fuse waits for a feed the blades cannot carry, however cheap it is', () => {
+    const bolt = {
+      ...must(index.fuses, 'ato-cheap'),
+      id: 'midi',
+      fuseType: 'MIDI',
+      ratings: [30, 60, 100],
+    };
+    const holder = { ...catalog.holders[0], id: 'midi-holder', fuseType: 'MIDI' };
+    const pick = (maxFeedAmps: number) =>
+      pickFuse(demand({ maxFeedAmps }), [bolt, ...catalog.fuses], [holder, ...catalog.holders])?.id;
+    expect(pick(4)).toBe('ato-cheap');
+    expect(pick(50)).toBe('midi');
+  });
 });
 
 describe('fuse holders and blocks', () => {

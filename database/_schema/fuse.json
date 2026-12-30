@@ -162,8 +162,19 @@
   },
   "definitions": {
     "fuse_type": {
-      "enum": ["ATO", "Mini", "Low-profile Mini", "Micro2", "Maxi", "5x20mm", "6.3x32mm"],
-      "description": "ATO: regular automotive blade, 19.1 mm wide (ATO, ATC, ATOF, APR). Mini: 10.9 mm wide blade (ATM, APM). Low-profile Mini: a Mini with short blades (APS). Micro2: 9.1 mm wide two-blade (ATR). Maxi: 29.2 mm wide blade (APX). 5x20mm and 6.3x32mm: glass or ceramic cartridge fuses."
+      "enum": [
+        "ATO",
+        "Mini",
+        "Low-profile Mini",
+        "Micro2",
+        "Maxi",
+        "5x20mm",
+        "6.3x32mm",
+        "MIDI",
+        "MEGA",
+        "MRBF"
+      ],
+      "description": "ATO: regular automotive blade, 19.1 mm wide (ATO, ATC, ATOF, APR). Mini: 10.9 mm wide blade (ATM, APM). Low-profile Mini: a Mini with short blades (APS). Micro2: 9.1 mm wide two-blade (ATR). Maxi: 29.2 mm wide blade (APX). 5x20mm and 6.3x32mm: glass or ceramic cartridge fuses. Bolt-down: MIDI (also AMI, two M5 studs 30 mm apart), MEGA (also AMG, two M8 studs 51 mm apart), and MRBF (a square block on one stud)."
     }
   }
 }

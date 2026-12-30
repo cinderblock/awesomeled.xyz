@@ -891,7 +891,7 @@ describe('the real database builds a sane catalog', () => {
     }
     for (const fuse of catalog.fuses) {
       expect(fuse.ratings[0]).toBeGreaterThan(0);
-      expect(fuse.ratings[fuse.ratings.length - 1]).toBeLessThanOrEqual(150);
+      expect(fuse.ratings[fuse.ratings.length - 1]).toBeLessThanOrEqual(500);
       if (fuse.maxVoltage != null) expect(fuse.maxVoltage).toBeGreaterThanOrEqual(12);
     }
     for (const holder of catalog.holders) {
