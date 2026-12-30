@@ -32,6 +32,11 @@ datasheet:
   version: Rev 13
   language: en
   date: '2026-12-23'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/arduino-nano-esp32-83852ff9.pdf
+    sha256: 83852ff95ac9452770800efdcff3944b0e8f72138e662ed95081cf074be08c40
+    retrieved: '2026-12-30'
+    source: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
 images:
   - file: arduino-nano-esp32.webp
     source: https://store-usa.arduino.cc/products/nano-esp32

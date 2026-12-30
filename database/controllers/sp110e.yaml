@@ -38,6 +38,11 @@ case:
 datasheet:
   url: https://backend.sperll.com/uploads/20240911/e37f0e87a63bc036b7e866e3982b0ba8.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/sp110e-178ee8eb.pdf
+    sha256: 178ee8ebc7b24b90a83261ecde38c4204dd984a8e947c204a7b191b7152ac6b3
+    retrieved: '2026-12-30'
+    source: https://backend.sperll.com/uploads/20240911/e37f0e87a63bc036b7e866e3982b0ba8.pdf
 features:
   - 120 built-in effects
   - Reverse-polarity protection

@@ -71,6 +71,11 @@ datasheet:
   url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
   language: en
   date: '2026-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/octo-mk3-f050761b.pdf
+    sha256: f050761be3c685458c036e71bfe1b693c525a19d54abba7cf3c36a7f40fc4d35
+    retrieved: '2026-12-30'
+    source: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
 features:
   - Custom pixel protocols can be created in its web page
   - Port Sync keeps the outputs in step with each other

@@ -14,6 +14,11 @@ datasheet:
   version: Rev G
   language: en
   date: '2016-11'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/sn74hct14-b7a949ae.pdf
+    sha256: b7a949ae2b3b7dceaf0452f804eae69357cbcee863c0af63b04964bbbf494710
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/sn74hct14.pdf
 electrical:
   supply_voltage: 4.5-5.5V
   output_current: 4mA

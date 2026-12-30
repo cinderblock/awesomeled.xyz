@@ -16,6 +16,11 @@ datasheet:
   version: Rev D
   language: en
   date: '2024-03'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/sn74lv1t125-17c3db37.pdf
+    sha256: 17c3db37ec5c91981d7b0f6746ccb7529cbee0f8e3470e7668e98a9caa093126
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf
 electrical:
   supply_voltage: 1.8-5.5V
   output_current: 8mA

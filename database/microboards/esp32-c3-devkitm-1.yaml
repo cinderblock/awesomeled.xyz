@@ -32,6 +32,11 @@ datasheet:
   version: V2.3
   language: en
   date: '2026-12-11'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/esp32-c3-devkitm-1-bf5e9401.pdf
+    sha256: bf5e94014aaf13d09be3e03dac458c1406a8d79810730bf90c70755960f958c6
+    retrieved: '2026-12-30'
+    source: https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf
 images:
   - file: esp32-c3-devkitm-1.webp
     source: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html

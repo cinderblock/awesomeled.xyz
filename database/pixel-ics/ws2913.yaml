@@ -35,6 +35,11 @@ datasheet:
   version: V1.6
   language: en
   date: '2025-10-15'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2913-7ac62ba8.pdf
+    sha256: 7ac62ba8c3f75a2b59ba29e8979330ba2d04858550d8bfde2ab5e1e9210ed7d4
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2913-v1.6.pdf
   editions:
     - url: https://www.world-semi.com/downloads/datasheets/en/ws2913f-1.0.pdf
       version: V1.1
@@ -42,6 +47,11 @@ datasheet:
       date: '2026-07-31'
       host: manufacturer
       notes: 'The WS2913F (SOT23-8), split off from the WS2913 sheet: outputs rated 40V'
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2913-9d89869e.pdf
+        sha256: 9d89869e7189a7b8d20eb533b59359b01741338ff98d957b4313af916c38ac44
+        retrieved: '2026-12-30'
+        source: https://www.world-semi.com/downloads/datasheets/en/ws2913f-1.0.pdf
   discrepancies:
     - The WS2913F sheet's pin table lists DIN1 and DIN2 and no SET pin, while its pin drawing, its application circuit, and its note on SET match the WS2913
     - The data-transmission drawing shows only the 48-bit words and leaves out the gain word that the data structure lists

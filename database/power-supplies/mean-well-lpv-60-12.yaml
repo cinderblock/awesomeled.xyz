@@ -15,6 +15,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
   language: en
   date: '2026-09-07'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-lpv-60-12-e26725b8.pdf
+    sha256: e26725b882b9be421700ea8ce30631300d191dd23a59011a398c7019c3bcfe95
+    retrieved: '2026-12-30'
+    source: https://www.meanwell.com/upload/pdf/LPV-60/LPV-60-SPEC.PDF
 efficiency: 83
 efficiency_notes: Typical, at 230 V AC input and rated load
 environment:

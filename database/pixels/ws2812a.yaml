@@ -25,6 +25,11 @@ datasheet:
   version: V1.0
   language: en
   date: '2026-08-13'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/ws2812a-fc1a8890.pdf
+    sha256: fc1a8890b4ee9ea2cc91c0619ab157e019419bdcda4d0525b9f129f15357be94
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2812a-1.0.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

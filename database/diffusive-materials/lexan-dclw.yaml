@@ -4,6 +4,11 @@ notes: "LEXAN DLCW (Diffused Light Cool White): translucent polycarbonate sheet 
 datasheet:
   url: https://www.polymershapes.com/wp-content/uploads/2021/06/Polymershapes_ProductFlyer_DLCW-Flyer-2021.pdf
   date: '2021'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/diffusive-materials/lexan-dclw-b1ce770b.pdf
+    sha256: b1ce770b23f4ef676d08eb4496037b4a44ff8a539451cdb8923212805a01d5f4
+    retrieved: '2026-12-30'
+    source: https://www.polymershapes.com/wp-content/uploads/2021/06/Polymershapes_ProductFlyer_DLCW-Flyer-2021.pdf
 dead_links:
   - url: https://sfs.sabic.eu/product/lexan-solid-sheet/sign-sheet/
     checked: '2026-07-01'

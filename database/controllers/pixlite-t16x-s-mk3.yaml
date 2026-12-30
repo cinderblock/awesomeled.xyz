@@ -140,6 +140,11 @@ datasheet:
   url: https://cdn.sanity.io/files/3y31615s/production/d3e96037e227acd93785b0b47399ebbca152cd5c.pdf
   language: en
   date: '2026-02-26'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/pixlite-t16x-s-mk3-6de6ce68.pdf
+    sha256: 6de6ce6884e402a0a1b181f58366f785f3ad9018dd426b1f2097ce586a7ce0cd
+    retrieved: '2026-12-30'
+    source: https://cdn.sanity.io/files/3y31615s/production/d3e96037e227acd93785b0b47399ebbca152cd5c.pdf
 features:
   - Electrical fault protection on all ports (+/- 48 V DC)
   - Ethernet loop for a redundant network connection

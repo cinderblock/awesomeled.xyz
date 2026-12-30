@@ -34,6 +34,11 @@ datasheet:
     - zh-CN
     - en
   date: '2026-01-03'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk9828-be5a6983.pdf
+    sha256: be5a69832fc9426c3ff00c23d538fb928f204ff660292eaba5f5f49e3d9cafb3
+    retrieved: '2026-12-30'
+    source: https://yunpan.cdn.site.joinf.com/5661500355682615/3tEJ6jCiMd.pdf
   editions:
     - url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZHZt7yzmYN.pdf
       version: Rev A4
@@ -43,6 +48,11 @@ datasheet:
       date: '2026-06-26'
       host: manufacturer
       notes: SK9828RGB-FC0808WP4-000, the 0.82x0.82x0.7mm package
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk9828-79099051.pdf
+        sha256: 790990517bf9b4ef5ec20509f39bf9e76b29c139a8241323a3810237a2fdb41d
+        retrieved: '2026-12-30'
+        source: https://yunpan.cdn.site.joinf.com/5661500355682615/ZHZt7yzmYN.pdf
     - url: https://yunpan.cdn.site.joinf.com/5661500355682615/BHtS4aE6ET.pdf
       version: Rev A0
       language:
@@ -51,6 +61,11 @@ datasheet:
       date: '2026-07-29'
       host: manufacturer
       notes: SK9828RGB-D-FC13WP4-H-000, the 1.3x1.3x0.9mm package
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk9828-ce98cb8e.pdf
+        sha256: ce98cb8e3663ec0de527ebdd7fa48bd15c15e485b4e94367ac4bab5f41c3735a
+        retrieved: '2026-12-30'
+        source: https://yunpan.cdn.site.joinf.com/5661500355682615/BHtS4aE6ET.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 3.7-5.5V

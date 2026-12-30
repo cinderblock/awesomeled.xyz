@@ -22,6 +22,11 @@ datasheet:
   url: http://www.fuweidianzi.cn/upload/202408021754072.pdf
   version: V1.2
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1834-99b964cf.pdf
+    sha256: 99b964cf7739e3c587dab110141de73a369a5b00a388518114de97fff2653370
+    retrieved: '2026-12-30'
+    source: http://www.fuweidianzi.cn/upload/202408021754072.pdf
   discrepancies:
     - 'Recommended VDD is 4-24V, but the absolute maximum table says 7V: higher supplies go through a series resistor'
     - The recommended output voltage is at most 5V, but the absolute maximum table says 24V

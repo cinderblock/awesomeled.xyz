@@ -53,6 +53,11 @@ core:
 datasheet:
   url: https://www.gledopto.com/118wl-rf-manual-en.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/sonicx-5b8497a6.pdf
+    sha256: 5b8497a6f08138e95baaeb24096e535f62fff4aa31b95a2a90f04d73bf136338
+    retrieved: '2026-12-30'
+    source: https://www.gledopto.com/118wl-rf-manual-en.pdf
 features:
   - 3.5 mm audio input for sound-reactive effects without room noise; a 1 m cable is included
   - 3.5 mm audio output for earphones or speakers

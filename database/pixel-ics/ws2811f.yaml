@@ -22,6 +22,11 @@ datasheet:
   version: V2.5
   language: en
   date: '2026-07-28'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2811f-0da413df.pdf
+    sha256: 0da413df8fbe2af5fe7d3a7660da6ec14a9b2ea6703b5178853d5a6e3613e73e
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2811f-2.5.pdf
   discrepancies:
     - The maker's catalog lists the part for 5-48V supplies, but the sheet says below 36V and rates the outputs at 40V
 electrical:

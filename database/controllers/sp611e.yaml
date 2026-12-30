@@ -33,6 +33,11 @@ case:
 datasheet:
   url: https://backend.sperll.com/uploads/20240911/d22e8a3e95101b2b07f298a2dd4da3dc.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/sp611e-a42da4c5.pdf
+    sha256: a42da4c52d9b2b442c0e5e355053ea9eeb666b5584b1115773e77af8e4ec83a4
+    retrieved: '2026-12-30'
+    source: https://backend.sperll.com/uploads/20240911/d22e8a3e95101b2b07f298a2dd4da3dc.pdf
 features:
   - 142 built-in effects and 18 music effects
   - Reverse-polarity protection

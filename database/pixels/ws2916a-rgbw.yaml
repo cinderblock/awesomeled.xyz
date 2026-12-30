@@ -28,6 +28,11 @@ datasheet:
   version: V1.0
   language: en
   date: '2026-08-28'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/ws2916a-rgbw-3b7faf16.pdf
+    sha256: 3b7faf1635dfeb61caea7afc4fcadfe3c58646a3b24d20e5585896e20acf6a10
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2916a-rgbw-1.0.pdf
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

@@ -29,6 +29,11 @@ datasheet:
   version: V2.5
   language: en
   date: '2026-11-11'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/lolin-c3-mini-fede706c.pdf
+    sha256: fede706c39ce663c861136724ffe32dff3f1407fa7f2dac18bbd0d21f0634205
+    retrieved: '2026-12-30'
+    source: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
 images:
   - file: lolin-c3-mini.webp
     source: https://www.wemos.cc/en/latest/c3/c3_mini.html

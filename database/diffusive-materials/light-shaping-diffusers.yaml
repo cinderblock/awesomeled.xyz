@@ -6,6 +6,11 @@ datasheet:
   url: https://luminitco.com/wp-content/uploads/2015/11/Luminit_Technical_datasheet.pdf
   version: Rev. 03-20-23
   date: 2023-03-20
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/diffusive-materials/light-shaping-diffusers-0f0cd199.pdf
+    sha256: 0f0cd199c86a4ecb749778d8bf7eb1bcbc37ef2e55180867e85a04faf7156a8e
+    retrieved: '2026-12-30'
+    source: https://luminitco.com/wp-content/uploads/2015/11/Luminit_Technical_datasheet.pdf
 form:
   - film
   - sheet

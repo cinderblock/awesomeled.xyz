@@ -33,6 +33,11 @@ datasheet:
   version: V2.5
   language: en
   date: '2026-11-11'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/xiao-esp32c3-fede706c.pdf
+    sha256: fede706c39ce663c861136724ffe32dff3f1407fa7f2dac18bbd0d21f0634205
+    retrieved: '2026-12-30'
+    source: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
 images:
   - file: xiao-esp32c3.webp
     source: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/

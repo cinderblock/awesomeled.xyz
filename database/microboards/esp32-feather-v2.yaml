@@ -29,6 +29,11 @@ datasheet:
   url: https://documentation.espressif.com/esp32_datasheet_en.pdf
   version: V5.3
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/esp32-feather-v2-a7917e6b.pdf
+    sha256: a7917e6b47528c9dcab06837a49d452e582751335797db879f1cf2d17cd29adf
+    retrieved: '2026-12-30'
+    source: https://documentation.espressif.com/esp32_datasheet_en.pdf
 images:
   - file: esp32-feather-v2.webp
     source: https://www.adafruit.com/product/5400

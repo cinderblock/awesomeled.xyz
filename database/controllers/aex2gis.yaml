@@ -63,6 +63,11 @@ core:
 datasheet:
   url: https://www.gledopto.com/116wl-rf-manual-en.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/aex2gis-c1bad506.pdf
+    sha256: c1bad506efde47a82376392870a84c6ff7180495b2b2cf3d8697d8d26628dd67
+    retrieved: '2026-12-30'
+    source: https://www.gledopto.com/116wl-rf-manual-en.pdf
 features:
   - A relay for each output (GPIO21 and GPIO19) cuts strip power when the lights are off
   - Red LED for a blown fuse and green LED for the relay, one pair per output

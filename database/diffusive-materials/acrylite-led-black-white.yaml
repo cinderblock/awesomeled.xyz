@@ -8,6 +8,11 @@ datasheet:
   url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-LED-color-changing-back-lit-physical-properties.pdf
   version: 4097A
   date: 2025-01
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/diffusive-materials/acrylite-led-black-white-edf5ea95.pdf
+    sha256: edf5ea95d4c841d860ffa8daf49ba07ca656bde6d164af241a600f805f68906d
+    retrieved: '2026-12-30'
+    source: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-LED-color-changing-back-lit-physical-properties.pdf
 form:
   - sheet
 links:

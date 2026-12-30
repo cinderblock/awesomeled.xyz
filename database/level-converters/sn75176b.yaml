@@ -17,6 +17,11 @@ datasheet:
   version: Rev I
   language: en
   date: '2025-08'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/sn75176b-941eb2ec.pdf
+    sha256: 941eb2ec6bc5ff64a9d6376339ea4a3853b00de6d5197a800158b3b5be17f2fb
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/sn75176b.pdf
 electrical:
   supply_voltage: 4.75-5.25V
   output_current: 60mA

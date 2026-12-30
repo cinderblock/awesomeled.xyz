@@ -31,6 +31,11 @@ datasheet:
   version: Release 22
   language: en
   date: '2026-11-19'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/raspberry-pi-pico-bc6c12c4.pdf
+    sha256: bc6c12c43cba947c61e76331fc6c0a9f979545ff50699b8934adcbc39d4410eb
+    retrieved: '2026-12-30'
+    source: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
 images:
   - file: raspberry-pi-pico.webp
     source: https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/images/pico.png

@@ -40,6 +40,11 @@ datasheet:
   version: V2.1
   language: en
   date: '2026-08-05'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/esp32-devkitc-4c7a345d.pdf
+    sha256: 4c7a345d1c1bfec34c38665639e39a7f43b79a35a12f6adcc2c7c0f83850f8b8
+    retrieved: '2026-12-30'
+    source: https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
 images:
   - file: esp32-devkitc.webp
     source: https://www.espressif.com/en/products/devkits

@@ -29,18 +29,33 @@ datasheet:
   version: V1.0
   language: en
   date: '2026-08-22'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/ws2916a-0d2cd543.pdf
+    sha256: 0d2cd5431beabbb214caf3fc0ef7ab01dd11c007146d33c1289a97ce80ce4d33
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2.1.pdf
   editions:
     - url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-mini-2.1.pdf
       version: V1.0
       language: en
       host: manufacturer
       notes: WS2916A-MINI, the 3535 package
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2916a-a0420989.pdf
+        sha256: a0420989c945b506d88d0401e98665269acd6f635382440242e7b9450e578d3c
+        retrieved: '2026-12-30'
+        source: https://www.world-semi.com/downloads/datasheets/en/ws2916a-mini-2.1.pdf
     - url: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2121-2.5.pdf
       version: V1.0
       language: en
       date: '2026-08-22'
       host: manufacturer
       notes: WS2916A-2121, the 2121 package
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2916a-ffce11db.pdf
+        sha256: ffce11db7f7df5e983503905e0307bd19e57253ddb659377b5713270e4c3414b
+        retrieved: '2026-12-30'
+        source: https://www.world-semi.com/downloads/datasheets/en/ws2916a-2121-2.5.pdf
   discrepancies:
     - The data-transmission drawing shows only the 48-bit words and leaves out the gain word that the data structure lists
 electrical:

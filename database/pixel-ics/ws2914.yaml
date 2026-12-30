@@ -28,6 +28,11 @@ datasheet:
   version: V1.0
   language: en
   date: '2024-08-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2914-7a88369b.pdf
+    sha256: 7a88369babf843afd551e08a5efdf7d31628ffa16bfdd2f2127afa353b349d5d
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2914-v1.0.pdf
   discrepancies:
     - The package page is titled ESOP10; the maker's catalog says SOP-10
     - The maker lists the part for 5-48V supplies, but the sheet rates the outputs at 35V

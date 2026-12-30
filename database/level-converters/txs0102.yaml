@@ -17,6 +17,11 @@ datasheet:
   version: Rev L
   language: en
   date: '2026-01'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/txs0102-75397ef7.pdf
+    sha256: 75397ef71b07af6e47b81441a502a224c59b6ac359083d71516465f0c885eaf7
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/txs0102.pdf
 electrical:
   supply_voltage: 1.65-5.5V
   supply_voltage_notes: A port 1.65-3.6 V, B port 2.3-5.5 V (VCCA ≤ VCCB)

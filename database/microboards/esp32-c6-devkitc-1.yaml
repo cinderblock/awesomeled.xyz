@@ -32,6 +32,11 @@ datasheet:
   version: V1.4
   language: en
   date: '2025-12-10'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/microboards/esp32-c6-devkitc-1-16302076.pdf
+    sha256: 163020762fa6d499e0c611c5a13e78ad9d4720b421c6bc5e14e16fc748862b73
+    retrieved: '2026-12-30'
+    source: https://documentation.espressif.com/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf
 images:
   - file: esp32-c6-devkitc-1.webp
     source: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html

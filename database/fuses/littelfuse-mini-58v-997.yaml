@@ -27,6 +27,11 @@ current_ratings:
 datasheet:
   url: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/fuses/littelfuse-mini-58v-997-d66d2f90.pdf
+    sha256: d66d2f901e0ad2b4feefc9a0a5fabee6fdb57172420d76fbd3a855f95b13646b
+    retrieved: '2026-12-30'
+    source: https://datasheet.lcsc.com/datasheet/pdf/a8d0005248b6d07121134d8226bd33f3.pdf?productCode=C207026
 electrical:
   max_voltage: 58V
   interrupting_rating: 1000A

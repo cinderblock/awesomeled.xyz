@@ -29,6 +29,11 @@ datasheet:
     - zh-CN
     - en
   date: '2026-12-17'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixels/sk9822-db413d21.pdf
+    sha256: db413d21975e234f88ef1b360b3e65ec5c6f417543ca5aa5539eed68331d772b
+    retrieved: '2026-12-30'
+    source: https://yunpan.cdn.site.joinf.com/5661500355682615/wXYsXbnXtD.pdf
   editions:
     - url: https://www.normandled.com/upload/201909/SK9822%20LED%20Datasheet.pdf
       version: Rev 07
