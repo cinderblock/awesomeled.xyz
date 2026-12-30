@@ -33,8 +33,9 @@ electrical:
   output_voltage: 20V
   supply_voltage: 5V
   gpio:
-    min: 3V
+    min: 3.5V
     max: 5V
+    notes: 0.7 × VDD, at a 5V supply
   max_current: 16mA
   quiescent_current: 2.1mA
   output_voltage_notes: 'R/G/B port rating since datasheet V1.3 (2019-09-06), which also added 24 V applications: the same IC runs in 12 V and 24 V strips with one series resistor feeding VDD (there is no separate 24 V version)'
@@ -97,6 +98,10 @@ sources:
     url: https://www.lcsc.com/datasheet/C114582.pdf
     retrieved: '2026-11-18'
     notes: WorldSemi WS2818B datasheet
+  electrical.gpio.min:
+    url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'High level input VIH' 0.7 × VDD minimum"
 technical_notes:
   - Datasheet V1.3 (2019-09-06) raised the R/G/B port withstand voltage to 20 V and added 24 V applications.
   - Datasheet V1.5 (Oct 2022) dropped the CPC-8 package (a ~2.6 x 2.6 mm WorldSemi 8-lead part) and added FSOP-8; the English V1.5 still says 'SOP8, CPC8 and FSOP8 package types available'.
