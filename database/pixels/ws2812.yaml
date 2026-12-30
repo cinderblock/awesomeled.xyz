@@ -30,6 +30,17 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf
   editions:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2812b-v6-1.0.pdf
+      version: V1.5
+      language: en
+      host: manufacturer
+      notes: WS2812B-V6, the current standard 5050 part; takes data from 0.55 × VDD
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2812b-v7-1.0.pdf
+      version: V1.3
+      language: en
+      date: '2026-07-24'
+      host: manufacturer
+      notes: WS2812B-V7, the current high-brightness 5050 part; takes data from 0.55 × VDD
     - url: https://cdn-shop.adafruit.com/datasheets/WS2812.pdf
       language: en
       host: distributor
@@ -44,7 +55,7 @@ electrical:
   supply_voltage: 5V
   gpio:
     min: 3.5V
-    min_notes: 0.7 × VDD, at a 5V supply
+    min_notes: 0.7 × VDD, at a 5V supply. The V6 and V7 generations of WS2812B and WS2812C take 0.55 × VDD (2.75V), so check which one a strip has
     max: 5V
   channel_current: 16.5mA
   channel_current_notes: RGB channel current of the 6-pin WS2812S (15.5-17.5mA); the original WS2812 sheet said 18.5mA
@@ -142,6 +153,18 @@ sources:
     - url: https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf
       retrieved: '2026-12-11'
       notes: "WS2812-2020: WorldSemi datasheet headed 'WS2812B-2020' (V1.3; 'New-Official release' 20180808; Adafruit's copy): '12mA operating current per channel', 'Control circuit and RGB chip are integrated in a package of 2020 components', 'All external electronic components including capacitors are not required'"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2812c-v6-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2812C: WorldSemi datasheet headed 'WS2812C-V6' (V1.1; scanned, read from page renders) p1: 'Each channel's working current is 5mA', 'Static power consumption is below 1μA; 3.3 V power supply is supported', 'LED won't be damaged when the power supply is reversed'; p3: power supply +3.3 to +5.3 V, VIH 0.55VDD minimum"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2812e-2.1.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2812E: WorldSemi datasheet headed 'WS2812E-V5' (V1.5; scanned, read from page renders) p1: 'WS2812E-V5 is an Economy intelligent control LED light source'; p3: power supply +3.7 to +5.3 V, working temperature -40 to +65 °C, VIH 0.7VDD minimum, quiescent current 0.3 mA; p4: LED characteristics at 12.5mA"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2812b-v6-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2812B-V6: WorldSemi datasheet headed 'WS2812B-V6' (V1.5; scanned, read from page renders) p1: 'Reverse power connection will not cause damage', 'Static power consumption is below 1μA; 3.3 V power supply is supported'; p3: power supply +3.3 to +5.3 V, working temperature -40 to +85 °C, VIH 0.55VDD minimum; p4: LED characteristics at 12mA"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2812b-v7-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2812B-V7: WorldSemi datasheet headed 'WS2812B-V7' (V1.3; scanned, read from page renders) p1: 'High-brightness RGB chip, with concentrated color consistency'; p3: power supply +3.3 to +5.3 V, VIH 0.55VDD minimum; p4: LED characteristics at 16mA; p9 modify record: 'New' 20250929, 'Driver IC upgrade, Current change to 16mA' 20260420"
   data.protocol:
     url: https://www.lcsc.com/datasheet/C2761795.pdf
     retrieved: '2026-11-18'
@@ -164,10 +187,10 @@ variants:
     differences: Most common variant, improved thermal pad
   - name: WS2812C
     suffix: C
-    differences: Further thermal improvements
+    differences: 'Low-power version: 5mA per channel instead of 12mA. The current WS2812C-V6 idles below 1µA, runs from 3.3-5.3V, and takes data from 0.55 × VDD'
   - name: WS2812E
     suffix: E
-    differences: Extended temperature range
+    differences: 'Economy version, now WS2812E-V5: 12.5mA per channel, 3.7-5.3V supply, and a narrower temperature range (-40 to 65°C, where WS2812B goes to 85°C)'
   - name: WS2812D
     suffix: D
     differences: 'Through-hole (DIP) version with 4 leads: round 5mm (WS2812D-F5) and 8mm (WS2812D-F8) and square 2.45 x 4.8 x 4.5mm (WS2812D-255) bodies; 12mA per channel in the V6 datasheets'
@@ -186,3 +209,9 @@ variants:
   - name: WS2812-2020
     suffix: '-2020'
     differences: '2020 package (molded); 5mA per channel in its 2018 V1.0 datasheet. The later WS2812B-2020 datasheet gives 12mA'
+  - name: WS2812B-V6
+    suffix: B-V6
+    differences: 'Current standard 5050 WS2812B: 12mA per channel, idles below 1µA, runs from 3.3-5.3V, takes data from 0.55 × VDD (2.75V at 5V), and survives reversed power'
+  - name: WS2812B-V7
+    suffix: B-V7
+    differences: 'High-brightness WS2812B from 2025: 16mA per channel since April 2026, otherwise the figures of the WS2812B-V6'

@@ -99,6 +99,9 @@ sources:
     - url: https://www.world-semi.com/products-rgbic-led.html
       retrieved: '2026-12-11'
       notes: "WorldSemi's current catalog (page data in /assets/modules/lib/catalog/groupProducts.js), series 'WS2813 5V 8-Bit Single-Wire Self-Bypass Protocol RGBIC LED': WS2813A '3.3V-5.5V · 16mA ... Package options: 5050, 3535, 2121' (WS2813A-V7, WS2813A-MINI-V7, WS2813A-2121-V7); WS2813B '3.3V-5.5V · 16mA ... 6-pin RGBIC LED, Package options: 5050, 3535, 2121, 2020'; WS2813C '3.3V-5.5V · 5mA ... Package options: 5050, 3535, 2121, 2020'; then WS2813E. No WS2813D"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2813e-1.0.pdf
+      retrieved: '2026-12-30'
+      notes: "WS2813E: WorldSemi datasheet headed 'WS2813E' (V2.2; scanned, read from page renders) p1: 'The control circuit and RGB chip are integrated in a 5050 components', 'components will not be damaged when the 5V power supply is connected in reverse'; p3: DIN2 'Bypass signal input', VIH 0.7VDD minimum, quiescent current 0.6 mA; p4: typical brightness 380 / 1050 / 270 mcd at 16mA"
   data.protocol:
     url: https://web.archive.org/web/20220216172054/http://newstar-ledstrip.com/product/20171208112004735.pdf
     retrieved: '2026-11-18'
@@ -137,3 +140,6 @@ variants:
   - name: WS2813D
     suffix: D
     differences: 5mA per channel like WS2813C, but brighter (100/420/110mcd R/G/B); no longer in WorldSemi's catalog
+  - name: WS2813E
+    suffix: E
+    differences: '16mA per channel (380/1050/270mcd R/G/B), 5050 only: 0.6mA quiescent, takes data from 0.7 × VDD (3.5V at 5V), and survives reversed power'

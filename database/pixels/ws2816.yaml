@@ -89,9 +89,12 @@ sources:
     retrieved: '2026-11-18'
     notes: PWM rate 10,000Hz, 16-bit per channel (distributor listings agree)
   status:
-    url: https://www.lcsc.com/product-detail/C4154877.html
-    retrieved: '2026-11-18'
-    notes: 'Worldsemi WS2816B-2020 listed, 11800 in stock'
+    - url: https://www.lcsc.com/product-detail/C4154877.html
+      retrieved: '2026-11-18'
+      notes: 'Worldsemi WS2816B-2020 listed, 11800 in stock'
+    - url: https://www.world-semi.com/ws2816-family/
+      retrieved: '2026-12-30'
+      notes: "WorldSemi still has a 'WS2816 Family' page, but its product list and downloads no longer carry the LEDs"
   color.channel_bits:
     url: https://www.lcsc.com/datasheet/C4154877.pdf
     retrieved: '2026-11-18'
