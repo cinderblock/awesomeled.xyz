@@ -1,0 +1,129 @@
+name: Plasma 2350 W
+status: active
+release_year: 2024
+creator:
+  name: Pimoroni
+  url: https://shop.pimoroni.com
+  page: https://shop.pimoroni.com/products/plasma-2350-w
+notes: The Plasma 2350 with Wi-Fi and Bluetooth, a small RP2350 board that runs one 5 V strip from a USB-C charger. For people who want to write their own effects in MicroPython or C++ and control them over the network.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Bluetooth: true
+    USB: USB-C # power and programming
+    buttons: 1 # user button A; Reset and BOOT are separate
+  standalone: true # runs your own program
+outputs:
+  count: 1
+  connector:
+    ref: pcb-screw-terminal-block
+    notes: 5V, DAT, CLK and GND
+  driver:
+    buffered: true # two-channel level shifter to 5 V
+    impedance: 27.4
+  clocked: selectable
+  protocols:
+    - WS2812
+    - SK6812
+    - APA102
+    - SK9822
+power:
+  connector: USB-C
+  voltage:
+    min: 5
+    max: 5
+  current:
+    max: 3
+core:
+  IC: RP2350A
+  family: RP2350
+  clock: 150000000
+  flash: 4194304
+datasheet:
+  url: https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_Plasma_2350_W_Schematic.pdf?v=1732206580
+  language: en
+  date: '2024-11'
+features:
+  - Raspberry Pi RM2 radio module
+  - Qw/ST (STEMMA QT) connector for sensors
+  - RGB status LED
+images:
+  - file: plasma-2350-w.webp
+    source: https://shop.pimoroni.com/products/plasma-2350-w
+    credit: Pimoroni
+price:
+  - name: Board only
+    price: 18
+    form: bare-board
+    sku: PIM729
+  - name: STARter Kit
+    price: 41
+    form: kit
+    includes: Plasma 2350 W, USB-C cable, and 10 m RGB LED star wire
+    sku: PIM758
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Pimoroni
+  url: https://shop.pimoroni.com/en-us/products/plasma-2350-w
+  notes: £13.75 and £31.25 in the UK
+related:
+  - type: variant
+    ref: controllers/plasma-2350
+    notes: The same board without Wi-Fi and Bluetooth, with an SP/CE connector
+software:
+  firmware:
+    - MicroPython
+sources:
+  status:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: 'Board and kit in stock on 2026-12-30'
+  release_year:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: "Published in the maker's store on 2024-11-22"
+  inputs.physical:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: "'Raspberry Pi RM2 module (CYW43439), supporting IEEE 802.11 b/g/n wireless LAN, and Bluetooth'; '2.4 GHz wireless'; 'Reset, BOOT and a user button'"
+  outputs.count:
+    url: https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_Plasma_2350_W_Schematic.pdf?v=1732206580
+    retrieved: '2026-12-30'
+    notes: 'One output screw terminal: 5V, DATA_5V, CLK_5V, GND'
+  outputs.connector:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: "'Screw terminals for attaching your LED strip'"
+  outputs.driver:
+    url: https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_Plasma_2350_W_Schematic.pdf?v=1732206580
+    retrieved: '2026-12-30'
+    notes: "Block 'Output level shifting and screw terminal': U3 runs on 5 V, with 27.4 Ω in series on data and clock. The part number of U3 is not given"
+  outputs.clocked:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: "'controller for WS2812/Neopixel and APA102/Dotstar addressable LED strips'"
+  outputs.protocols:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: "'Compatible with 5V WS2812/Neopixel/SK6812 and APA102/Dotstar/SK9822 LEDs'"
+  power.voltage:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: 'USB-C power for 5 V LEDs'
+  power.current.max:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: "'USB-C connector for power and programming (3A max)'"
+  core:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: "'Powered by RP2350A (Dual Arm Cortex M33 running at up to 150MHz with 520KB of SRAM)', '4MB of QSPI flash'"
+  software.firmware:
+    url: https://shop.pimoroni.com/products/plasma-2350-w
+    retrieved: '2026-12-30'
+    notes: "Links 'Plasma MicroPython firmware and examples'"
+technical_notes:
+  - The strip takes all its current through the USB-C connector, 3 A at most. A longer strip needs its own 5 V supply.
+  - 'The maker says current stock has the RP2350-E9 fault: an input that you pull low may need an outside resistor of 8.2 kΩ or less.'
+  - Size about 61 x 22 x 12 mm with connectors
