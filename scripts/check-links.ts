@@ -9,7 +9,7 @@
  *   - CHECK:   suspicious but not provably dead (403, 429, 5xx, timeouts —
  *              often just bot-blocking); needs a human look
  *   - BLOCKED: HTTP 403 from a site known to refuse scripts
- *              (BLOCKING_DOMAINS); listed apart, since the link is unverified
+ *              (BLOCKING_DOMAINS), or a captcha; listed apart, since the link is unverified
  *              but looking at it every month finds nothing
  *   - MOVED:   answers, but at another address: point the entry there, or say
  *              the product is gone when it now leads to a list or a successor
@@ -53,8 +53,8 @@ const STALE_MONTHS = 12;
 // Some sites 403/close on unknown agents; a browser-ish UA reduces false alarms.
 const USER_AGENT = 'Mozilla/5.0 (compatible; awesomeled-linkcheck/1.0; +https://awesomeled.xyz)';
 
-// Sites that answer 403 to this checker whether or not the page exists
-// (subdomains included). Only their 403s are set apart: a 404, a 5xx or a
+// Sites that answer 403 or an error page to this checker whether or not the page exists
+// (subdomains included). Only those are set apart: a real 404, a 5xx or a
 // timeout from them is reported like anyone else's.
 const BLOCKING_DOMAINS = [
   '3m.co.uk',
@@ -81,6 +81,7 @@ const BLOCKING_DOMAINS = [
   'reddit.com',
   'rs-online.com',
   'tindie.com',
+  'titanmec.com', // its files open only from its own pages
   'tme.com',
   'waveshare.com',
 ];
@@ -153,12 +154,41 @@ function redirectedHome(from: string, to: string): boolean {
 /** Addresses whose job is to lead somewhere else. */
 const SHORT_LINKS = ['bit.ly', 'doi.org', 'g.co', 'goo.gl', 'youtu.be', 'amzn.to', 'tinyurl.com'];
 
+/** A file's name without its ending, or nothing for a page. */
+function fileStem(url: string): string | undefined {
+  const name = new URL(url).pathname.split('/').at(-1)!.toLowerCase();
+  return /^(.{4,})\.(?:pdf|zip|png|jpe?g|webp)$/.exec(name)?.[1];
+}
+
+/** The same thing from another place, such as a maker's file store. */
+function sameThing(from: string, to: string): boolean {
+  if (/^(?:raw|objects)\.githubusercontent\.com$/.test(hostOf(to))) return true;
+  // AliExpress sends each country to its own site, with its own item number
+  const store = /(?:^|\.)aliexpress\.\w+$/;
+  if (store.test(hostOf(from)) && store.test(hostOf(to))) return true;
+  const stem = fileStem(from);
+  return stem !== undefined && !!fileStem(to)?.includes(stem);
+}
+
+/** A front page that sends visitors on to its own store, forum, or language. */
+function frontPage(from: string, to: string): boolean {
+  const a = new URL(from);
+  const bare = (host: string) => host.replace(/^www\./, '');
+  return a.pathname === '/' && !a.search && bare(a.hostname) === bare(new URL(to).hostname);
+}
+
 /**
  * The page answers at a really different address. Not when only the scheme,
- * `www`, a language, letter case, an ending, or the query changed.
+ * `www`, a language, letter case, an ending, or the query changed, nor when a
+ * file keeps its name at another host.
  */
 export function hasMoved(from: string, to: string): boolean {
   if (SHORT_LINKS.includes(hostOf(from).replace(/^www\./, ''))) return false;
+  try {
+    if (sameThing(from, to) || frontPage(from, to)) return false;
+  } catch {
+    return false;
+  }
   const plain = (url: string) => {
     const { hostname, pathname } = new URL(url);
     let path = pathname.toLowerCase();
@@ -169,7 +199,8 @@ export function hasMoved(from: string, to: string): boolean {
     }
     const parts = path
       .replace(/\/(?:index|default)\.\w+$/, '')
-      .replace(/\.(?:html?|php|aspx?)$/, '')
+      .replace(/\.(?:html?|php|aspx?|git)$/, '')
+      .replace(/^(\/document\/d\/[^/]+)\/edit$/, '$1')
       .split('/')
       .filter((part) => part && !/^[a-z]{2}(?:[-_][a-z]{2})?$/.test(part));
     return [hostname.replace(/^www\d*\./, ''), ...parts].join('/');
@@ -179,6 +210,15 @@ export function hasMoved(from: string, to: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** An address that says what went wrong, though it answers 200. */
+export function errorPage(from: string, to: string): Verdict | undefined {
+  const failed = (pattern: RegExp) => pattern.test(to) && !pattern.test(from);
+  if (failed(/\bcaptcha\b/i)) return 'blocked';
+  if (failed(/\/(?:404|410)(?:\.\w+|\/)?(?:[?#]|$)/)) return 'dead';
+  if (failed(/\/5\d\d(?:\.\w+|\/)?(?:[?#]|$)/)) return 'check';
+  return undefined;
 }
 
 function blocksScripts(url: string): boolean {
@@ -192,7 +232,8 @@ async function probe(url: string): Promise<{ verdict: Verdict; detail: string; f
       method,
       redirect: 'follow',
       signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { 'user-agent': USER_AGENT, accept: '*/*' },
+      // Some sites (crates.io) answer 404 to anything that doesn't ask for a page
+      headers: { 'user-agent': USER_AGENT, accept: 'text/html,*/*;q=0.8' },
     });
 
   try {
@@ -211,6 +252,11 @@ async function probe(url: string): Promise<{ verdict: Verdict; detail: string; f
     if (res.status === 404 || res.status === 410) {
       return { verdict: 'dead', detail: `HTTP ${res.status}` };
     }
+    const failed = res.ok && errorPage(url, res.url);
+    if (failed) {
+      const verdict = blocksScripts(url) ? 'blocked' : failed;
+      return { verdict, detail: `leads to ${res.url}` };
+    }
     if (res.ok && redirectedHome(url, res.url)) {
       // A product page that now redirects to the site's front page is gone,
       // even though the final response is a 200.
@@ -228,8 +274,9 @@ async function probe(url: string): Promise<{ verdict: Verdict; detail: string; f
       e instanceof Error ? (e.cause instanceof Error ? e.cause.message : e.message) : String(e);
     // DNS failure / refused connection = the site is gone, not just grumpy.
     // TLS problems are deliberately NOT dead: browsers tolerate incomplete
-    // cert chains (AIA fetching) that strict clients reject.
-    if (/ENOTFOUND|EAI_AGAIN|ECONNREFUSED/i.test(msg)) {
+    // cert chains (AIA fetching) that strict clients reject. Nor is EAI_AGAIN:
+    // the name server failed to answer, which says nothing about the site.
+    if (/ENOTFOUND|ECONNREFUSED/i.test(msg)) {
       return { verdict: 'dead', detail: msg };
     }
     return { verdict: 'check', detail: msg };
