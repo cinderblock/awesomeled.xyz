@@ -43,7 +43,7 @@ price:
       currency: EUR
 price_source:
   notes: MSRP in EUR, ex VAT and shipping. The indoor I-100 is €304 / €624 / €1,157 for 1 / 16 / 64 universes; the D-100 (4 DMX outputs) starts at €389.
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   url: https://pixout.lighting/products/recorder/
   vendor: Pixout
 sources:
@@ -56,14 +56,14 @@ sources:
       notes: Current ArtNet Recorder lists "RJ45 wired networking" and "Wi-Fi for setup & remote control"; 12V DC across all models (110–240V AC adapter included)
   notes:
     url: https://pixout.lighting/products/recorder/
-    retrieved: 2026-11-18
+    retrieved: '2026-11-18'
     notes: '"Up to 64 ArtNet universes (license-key upgradable)"; records from any Art-Net source and replays standalone'
   technical_notes:
     - url: https://web.archive.org/web/20190705112549/http://pixout.lighting/product-pixout/pixout-controller-faq/
-      retrieved: 2026-11-18
+      retrieved: '2026-11-18'
       notes: '"Sending ArtNet directly from the Pixout controller to the ws2812b strip by SPI protocol not available yet"'
     - url: https://pixout.lighting/products/recorder/
-      retrieved: 2026-11-18
+      retrieved: '2026-11-18'
       notes: Outputs listed are Art-Net over RJ45/Wi-Fi, plus "4× DMX512 outputs" on the indoor D-100; no pixel ports
   status:
     url: https://pixout.lighting/products/recorder/

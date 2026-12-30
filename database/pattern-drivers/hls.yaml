@@ -29,9 +29,12 @@ images:
 kind: sequencer
 links:
   url: http://joehinkle.com/HLS/
+payment:
+  - free
 platforms:
   os:
     - Windows
+price: free
 sources:
   status:
     - url: https://web.archive.org/web/2019/http://joehinkle.com:80/HLS/HLS%20Release%20Notes.txt
@@ -63,3 +66,7 @@ sources:
     url: https://web.archive.org/web/2019/http://joehinkle.com/HLS/HLS%20Release%20Notes.txt
     retrieved: '2026-11-22'
     notes: 'Release notes: effects added to "the sequence", Vixen/LOR sequence conversion, SHOW playlists; separate HLS Player plays shows'
+  payment:
+    url: https://web.archive.org/web/20250601081502/https://www.doityourselfchristmas.com/wiki/index.php?title=HLS
+    retrieved: '2026-11-18'
+    notes: '"HLS Sequencer - Beta - Free to use"'

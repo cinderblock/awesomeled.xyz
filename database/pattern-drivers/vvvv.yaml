@@ -34,10 +34,36 @@ images:
 kind: live
 links:
   url: https://vvvv.org/
+payment:
+  - free
+  - one-time
+  - rental
+payment_notes: Each developer on a commercial project needs a license. It never expires and includes a year of updates. Licenses by the month are sold too.
 platforms:
   os:
     - Windows
   notes: Windows x64 and Windows Arm builds; no native macOS version (runs in Parallels on Apple silicon)
+price:
+  - name: Non-commercial
+    price: 0
+  - name: Individual
+    price:
+      amount: 540
+      currency: EUR
+    includes: under €50,000 a year in revenue
+  - name: Freelancer or small company
+    price:
+      amount: 1080
+      currency: EUR
+  - name: Large company
+    price:
+      amount: 2160
+      currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: vvvv group
+  url: https://store.vvvv.org/products/vvvv-gamma-developer-license-annual
+  notes: vvvv gamma developer license, excl. VAT
 sources:
   status:
     url: https://thegraybook.vvvv.org/changelog/7.x.html
@@ -71,3 +97,7 @@ sources:
     url: https://vvvv.org/
     retrieved: '2026-11-22'
     notes: '"visual live-programming environment"; large-scale interactive spaces, custom media servers, realtime output from sensors to graphics and lighting.'
+  payment:
+    url: https://store.vvvv.org/products/vvvv-gamma-developer-license-annual
+    retrieved: '2026-12-30'
+    notes: '"The license is valid forever"; "Includes updates for 1 year from date of purchase". Store front page: "vvvv can be used freely without any limitations" for evaluation, non-commercial use, open-source work, and teaching'

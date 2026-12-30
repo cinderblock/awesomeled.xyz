@@ -62,14 +62,12 @@ platforms:
   notes: Windows 10 or later (64-bit), macOS 13 or later (Universal), Linux x86_64 (.deb, .rpm or
     AppImage; no NDI). Needs a GPU. On a Raspberry Pi (3, 4, 5 or Zero 2 W, 64-bit OS) only the
     standalone player runs, looping a DMX show exported from Filament over Art-Net or sACN
-price:
-  amount: 49
-  currency: EUR
+price: 49
 price_source:
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   vendor: Hexagon Intergalactic Ltd
   url: https://filament.click/
-  notes: VAT included
+  notes: As shown in the US. In November 2026 it showed €49 with VAT included.
 sources:
   creator:
     url: https://filament.click/

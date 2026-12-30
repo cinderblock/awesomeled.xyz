@@ -29,10 +29,13 @@ kind: player
 license: GPL-3.0
 links:
   url: https://github.com/xLightsSequencer/xSchedule
+payment:
+  - free
 platforms:
   os:
     - Windows
     - Linux
+price: free
 related:
   - type: related
     ref: pattern-drivers/xlights
@@ -85,3 +88,7 @@ sources:
     url: https://github.com/xLightsSequencer/xSchedule
     retrieved: '2026-11-22'
     notes: '"xSchedule is a show scheduler and player for lighting control": plays FSEQ sequences in playlists scheduled by time of day and weekday.'
+  payment:
+    url: https://github.com/xLightsSequencer/xSchedule
+    retrieved: '2026-12-30'
+    notes: Open source (GPL-3.0), with downloads on the releases page

@@ -28,9 +28,27 @@ images:
 kind: sequencer
 links:
   url: https://store.lightorama.com/pages/download-software
+payment:
+  - free
+  - one-time
+payment_notes: A license never expires and runs on 5 computers. It includes new major versions for a year. After that, an upgrade costs $29.95.
 platforms:
   os:
     - Windows
+price:
+  - name: Basic
+    price: 0
+    includes: 1 DMX universe
+  - name: Advanced
+    price: 139.95
+    includes: 999 DMX universes
+  - name: Pro
+    price: 189.95
+    includes: 3,000 DMX universes
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Light-O-Rama
+  url: https://store.lightorama.com/products/newlicense
 sources:
   status:
     url: https://store.lightorama.com/pages/download-software
@@ -73,3 +91,7 @@ sources:
     url: https://store.lightorama.com/pages/download-software
     retrieved: '2026-11-22'
     notes: Software is the "ShowTime Sequencing Suite" (S6); the suite also bundles Show Player and Cue List Player
+  payment:
+    url: https://store.lightorama.com/products/newlicense
+    retrieved: '2026-12-30'
+    notes: '"Your license key never expires and can be installed on 5 devices at one time"; "One-Year Free Major Upgrade Window"'

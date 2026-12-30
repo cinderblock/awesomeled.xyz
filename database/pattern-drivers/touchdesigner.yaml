@@ -76,10 +76,10 @@ price:
     price: 2200
     includes: priority support
 price_source:
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   vendor: Derivative
   url: https://derivative.ca/UserGuide/Licensing
-  notes: 'USD: Non-Commercial "No Charge" (1280x1280 limit), Educational $300, Commercial $600, Pro $2200 (shop: derivative.ca/shop). Floating Cloud variants $450/$900/$3300'
+  notes: Per computer. Floating Cloud licenses cost $450, $900, and $3,300.
 sources:
   status:
     url: https://derivative.ca/shop

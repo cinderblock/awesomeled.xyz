@@ -46,18 +46,11 @@ links:
   url: https://www.madrix.com/products/software
 payment:
   - one-time
+payment_notes: Licenses run from start (2 universes) to maximum (4,104 universes), on a USB dongle (MADRIX 5 KEY). Resellers set the prices.
 platforms:
   os:
     - Windows
-price:
-  - name: Entry
-    price: 330
-  - name: Start
-    price: 600
-  - name: Professional
-    price: 1650
-  - name: Maximum
-    price: 3300
+price: contact
 sources:
   status:
     url: https://www.madrix.com/products/software
@@ -74,6 +67,10 @@ sources:
     url: https://www.madrix.com/products/software
     retrieved: '2026-11-22'
     notes: '"the ultimate control tool for your LED lighting", "a tool for generative visuals and effects"; 2D/3D pixel mapping, 55+ effects.'
+  payment:
+    url: https://www.madrix.com/products/software
+    retrieved: '2026-12-30'
+    notes: '"Output is defined through our MADRIX 5 KEY dongle licenses"; start "1,024 (2x 512) DMX channels", maximum "2,101,248 (4,104x 512) DMX channels"; the page gives no prices'
 technical_notes:
   - Industry standard for professional LED installations
   - GPIO requires separate Madrix Orion hardware

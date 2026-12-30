@@ -32,10 +32,29 @@ images:
 kind: live
 links:
   url: https://www.lightfactory.net/
+payment:
+  - subscription
 platforms:
   os:
     - Windows
   notes: Windows 7, 8, 10 and 11; also supported under Parallels Desktop on macOS
+price:
+  - name: 1 universe
+    price:
+      amount: 99
+      per: year
+  - name: 4 universes
+    price:
+      amount: 149
+      per: year
+  - name: 10 universes
+    price:
+      amount: 199
+      per: year
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LightFactory
+  url: https://www.lightfactory.net/store/category/?mPath=29
 sources:
   status:
     url: https://www.lightfactory.net/Downloads.html?mPath=3_17
@@ -69,6 +88,10 @@ sources:
     url: https://www.lightfactory.net/Introducing_LightFactory__Lighting_Without_Limits_.html?mPath=2_8
     retrieved: '2026-11-22'
     notes: '"a leading software based lighting control system" with "Full tracking console" and "Unlimited cue lists"; a PC lighting console.'
+  payment:
+    url: https://www.lightfactory.net/store/category/?mPath=29
+    retrieved: '2026-12-30'
+    notes: '"LightFactory 1 Universe Subscription $99 USD / year", 4 universes $149, 10 universes $199'
 technical_notes:
   - The free download is the full version; without a registration code DMX output stops after 30 minutes, off-line programming is unlimited
   - Supports the Capture and WYSIWYG visualizers

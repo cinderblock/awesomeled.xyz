@@ -35,6 +35,7 @@ links:
 payment:
   - free
   - one-time
+payment_notes: A license is for the version bought and runs on 2 computers.
 platforms:
   os:
     - Windows
@@ -46,16 +47,18 @@ price:
     pixels: 1000
   - name: Lite
     price: 99
+    pixels: 5000
   - name: Basic
     price: 199
+    pixels: 20000
   - name: Pro
     price: 399
     pixels: 50000
 price_source:
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   vendor: Heron Arts (Chromatik)
   url: https://chromatik.co/download/
-  notes: 'Perpetual licenses for the purchased version, 2 machines each: Free (1,000 output pixels), Lite $99, Basic $199, Pro $399 (50,000 pixels); also €99/€199/€399, £79/£159/£319'
+  notes: Pixels are network output. Also priced at €99, €199, and €399, or £79, £159, and £319.
 related:
   - type: predecessor
     ref: pattern-drivers/lx-studio-chromatik
@@ -76,3 +79,7 @@ sources:
     url: https://chromatik.co/
     retrieved: '2026-11-22'
     notes: '"unified environment for 3D lighting composition and performance"; DJ/VJ-style mixer, crossfader, generative modulation'
+  payment:
+    url: https://chromatik.co/download/
+    retrieved: '2026-12-30'
+    notes: '"All licenses are perpetual for the version purchased and can authorize 2 machines"'

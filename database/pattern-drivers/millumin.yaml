@@ -25,17 +25,35 @@ links:
 payment:
   - one-time
   - rental
+payment_notes: A permanent license works from version 1 to 5.
 platforms:
   os:
     - macOS
 price:
-  amount: 39
-  per: week
+  - name: 7 days
+    price:
+      amount: 29
+      currency: EUR
+      per: week
+  - name: 30 days
+    price:
+      amount: 69
+      currency: EUR
+      per: month
+  - name: 1 year
+    price:
+      amount: 199
+      currency: EUR
+      per: year
+  - name: Permanent
+    price:
+      amount: 399
+      currency: EUR
 price_source:
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   vendor: Millumin
   url: https://www.millumin.com/v5/index.php
-  notes: 'Prices shown to US visitors: rental (week, month or year) from US$39, permanent license from US$499, V5 upgrade from US$110. Euro prices: rental from €29, permanent from €399, upgrade from €85'
+  notes: Per computer, excl. tax. Buyers in the US saw $39 a week and $499 for a permanent license in November 2026.
 sources:
   status:
     url: https://www.millumin.com/v5/index.php
@@ -45,5 +63,13 @@ sources:
     url: https://www.millumin.com/v5/index.php
     retrieved: '2026-11-22'
     notes: '"Complete solution to create Audiovisual Shows" for theatre, dance and mapping; Sequencer + Timeline to "Program cues and animations".'
+  payment:
+    url: https://www.millumin.com/v5/index.php
+    retrieved: '2026-12-30'
+    notes: '"License for 7 days 29€ per computer + tax", 30 days 69€, 1 year 199€; "Permanent license. Works from V1 to V5. Starts at 399€"'
+  trial:
+    url: https://www.millumin.com/v5/index.php
+    retrieved: '2026-12-30'
+    notes: '"30-days free trial"'
 trial: true
 trial_notes: 30 days

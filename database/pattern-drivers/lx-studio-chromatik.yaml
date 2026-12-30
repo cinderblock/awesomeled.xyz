@@ -33,7 +33,7 @@ links:
   url: https://lx.studio/
 payment:
   - free
-payment_notes: Free for small projects. Larger commercial projects need a license.
+payment_notes: Free for non-commercial use, and for commercial projects that bring in up to $25,000 a year. Larger projects need a license from the developer.
 platforms:
   os:
     - Windows
@@ -64,3 +64,7 @@ sources:
     url: https://github.com/heronarts/LXStudio
     retrieved: '2026-11-22'
     notes: '"a digital lighting workstation" and "a rich environment for lighting composition and performance" with generative patterns and modulation.'
+  payment:
+    url: https://lx.studio/
+    retrieved: '2026-12-30'
+    notes: '"freely in non-commercial applications. Commercial use is subject to a total annual revenue limit of $25K"'

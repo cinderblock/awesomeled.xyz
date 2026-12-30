@@ -22,9 +22,12 @@ images:
 kind: live
 links:
   url: https://www.freestylerdmx.be/
+payment:
+  - free
 platforms:
   os:
     - Windows
+price: free
 sources:
   status:
     url: https://www.freestylersupport.com/fsforum/viewforum.php?f=1
@@ -56,3 +59,7 @@ sources:
     url: https://www.freestylerdmx.be/begin.htm
     retrieved: '2026-11-22'
     notes: '"free lighting control software used by many leading dj''s, venues and lighting designers" (DMX console software)'
+  payment:
+    url: https://www.freestylerdmx.be/begin.htm
+    retrieved: '2026-11-18'
+    notes: '"Freestyler is free lighting control software"'

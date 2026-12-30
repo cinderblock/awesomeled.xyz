@@ -1,5 +1,5 @@
 name: Mapio Pro
-status: active
+status: discontinued
 creator: Visution
 notes: Mapio Pro has support for addressable LEDs
 inputs:
@@ -49,8 +49,8 @@ price_source:
 sources:
   status:
     url: https://visution.com/
-    retrieved: '2026-11-18'
-    notes: 'MAPIO PRO and LITE still sold (Buy Now via 2Checkout); last changelog 2.3.4 posted 2020-06-10, macOS development suspended'
+    retrieved: '2026-12-30'
+    notes: '"The project closed". The page now only has a support address and the 2.3.4 installers for Windows'
   creator:
     url: https://visution.com/
     retrieved: '2026-11-18'
@@ -70,5 +70,3 @@ sources:
     url: https://visution.com/
     retrieved: '2026-11-22'
     notes: Projection-mapping/VJ software; PRO can "output your dynamic, interactive and other content on the addressable RGB LED strips"; decks and mixers.
-trial: true
-trial_notes: Watermark

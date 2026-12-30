@@ -30,6 +30,7 @@ links:
 payment:
   - free
   - subscription
+payment_notes: Premium also costs $32.99 for 6 months. A lifetime plan is offered without a published price.
 platforms:
   os:
     - Windows
@@ -46,10 +47,9 @@ price:
       amount: 59.99
       per: year
 price_source:
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   vendor: Lumia Stream
   url: https://lumiastream.com/pricing
-  notes: 'Premium: $5.99/month, $32.99 every 6 months, $59.99/year (auto-renewing); a lifetime plan is mentioned without a listed price'
 sources:
   status:
     url: https://lumiastream.com/pricing
@@ -63,3 +63,7 @@ sources:
     url: https://lumiastream.com/pricing
     retrieved: '2026-11-22'
     notes: '"All In ONE Streaming Tool": lights react to chat commands, alerts and gifted subs in real time; Fuze modes "Sync lights to audio or video".'
+  payment:
+    url: https://lumiastream.com/pricing
+    retrieved: '2026-12-30'
+    notes: '"Choose from monthly, 6-month, yearly or life-time plans"; "Subscription renews automatically every billing period unless canceled"'

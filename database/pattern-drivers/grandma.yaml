@@ -22,11 +22,16 @@ images:
 kind: live
 links:
   url: https://www.malighting.com/special/grandma3-software/
+payment:
+  - free
+  - with-hardware
+payment_notes: grandMA3 onPC is a free download. It sends light data only with MA hardware connected.
 platforms:
   os:
     - Windows
     - macOS
   notes: grandMA3 onPC; the same software runs on MA's grandMA3 consoles and onPC hardware
+price: free
 sources:
   status:
     url: https://www.malighting.com/news/article/grandma3-software-release-version-25-is-out-now-1521/
@@ -63,3 +68,7 @@ sources:
     url: https://www.malighting.com/special/grandma3-software/
     retrieved: '2026-11-22'
     notes: Lighting-console software, "the soul of the MA system"; "playback options ... allow for maximum usability of all sequences"
+  payment:
+    url: https://www.malighting.com/special/grandma3-software/
+    retrieved: '2026-12-30'
+    notes: '"Download the free-of-cost software now"; output conditions as in the notes'

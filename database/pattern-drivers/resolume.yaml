@@ -71,9 +71,13 @@ sources:
     url: https://resolume.com/software
     retrieved: '2026-11-22'
     notes: Avenue is VJ software for "live visuals"; Arena is a "Resolume Arena Media Server" with projection mapping and lighting-desk control.
+  trial:
+    url: https://resolume.com/shop
+    retrieved: '2026-12-30'
+    notes: '"The only restriction (until you have entered your serial number) is the Resolume logo watermarked on the video output and a robot voice in the audio"'
 technical_notes:
   - Primary use is VJ software with LED control as additional feature
   - Arena version includes advanced mapping for LED installations
   - Prices in EUR (299 for Avenue, 799 for Arena)
 trial: true
-trial_notes: Watermark on the output
+trial_notes: Logo over the video and a robot voice in the audio

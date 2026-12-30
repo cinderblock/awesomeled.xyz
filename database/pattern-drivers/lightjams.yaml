@@ -46,10 +46,9 @@ price:
     price: 450
     includes: 256 universes
 price_source:
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   vendor: Lightjams
   url: https://www.lightjams.com/portal/buy-lightjams.php
-  notes: 'Permanent licenses (USD): Express 1 universe $125, Pro 4U $250, Super 16U $350, Ultimate 256U $450. Rental 256U: 2 days $40, 33 days $125, 1 year $250'
 sources:
   status:
     url: https://www.lightjams.com/portal/buy-lightjams.php
@@ -59,4 +58,8 @@ sources:
     url: https://www.lightjams.com/
     retrieved: '2026-11-22'
     notes: '"Interactive DMX lighting software that reacts to music, MIDI, video, and more"; "Music-Driven Lighting" section with real-time audio analysis.'
+  payment:
+    url: https://www.lightjams.com/portal/buy-lightjams.php
+    retrieved: '2026-12-30'
+    notes: 'Permanent: "One-time payment, use on one computer at a time, free updates". Rental: "One-time payment, ideal for events"'
 trial: true

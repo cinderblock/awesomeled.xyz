@@ -37,11 +37,21 @@ links:
   url: https://www.smode.io/en/
 payment:
   - free
-payment_notes: Free for SD card output. The price goes up with the resolution.
+payment_notes: The free version is for non-commercial use and has no watermark.
 platforms:
   os:
     - Windows
-price: contact
+price:
+  - name: Community
+    price: 0
+    includes: up to Full HD
+  - name: Compose, Live, and Live XR
+    price: contact
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Smode
+  url: https://www.smode.io/en/products/community-visual-art
+  notes: No price is published for the commercial versions.
 sources:
   status:
     url: https://www.smode.io/en/product/live-media-server
@@ -55,3 +65,7 @@ sources:
     url: https://www.smode.io/en/product/live-media-server
     retrieved: '2026-11-22'
     notes: '"Redefining Real-Time Compositing and Media Serving": 2D/3D real-time compositing engine and media server for live productions.'
+  payment:
+    url: https://www.smode.io/en/products/community-visual-art
+    retrieved: '2026-12-30'
+    notes: '"Smode Community a free software license for non-commercial use"; "Full HD input, Full HD output, Full HD content, and Full HD video export"; "fully usable without watermarks"'

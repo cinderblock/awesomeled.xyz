@@ -19,13 +19,18 @@ images:
 kind: sequencer
 links:
   url: https://www.bekonix.com/
+payment:
+  - free
 platforms:
   os:
     - Windows
     - macOS
-price:
-  amount: 0
-  max: 99
+price: free
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Microsoft Store
+  url: https://apps.microsoft.com/detail/9mtmcztpvxwk
+  notes: The maker's own site no longer mentions the program.
 sources:
   status:
     url: https://apps.microsoft.com/detail/9mtmcztpvxwk
@@ -39,4 +44,7 @@ sources:
     url: https://apps.apple.com/np/app/bekonix-mobile/id1513072328
     retrieved: '2026-11-22'
     notes: '"Bekonix Designer (Mac): Design interactive LED animations on a graphic timeline"; projects uploaded to the hardware over Bluetooth'
-trial: true
+  payment:
+    url: https://apps.microsoft.com/detail/9mtmcztpvxwk
+    retrieved: '2026-12-30'
+    notes: '"Bekonix Designer - Free download and install on Windows"'

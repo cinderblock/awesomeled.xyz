@@ -24,9 +24,20 @@ kind:
   - player
 links:
   url: https://www.dataton.com/watchout
+payment:
+  - one-time
+payment_notes: Each media server needs a license. Producer, the program that edits the show, is free.
 platforms:
   os:
     - Windows
+price:
+  amount: 3200
+  currency: EUR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Dataton
+  url: https://www.dataton.com/downloads/faq-watchout-7/what-does-watchout-7-cost
+  notes: Recommended retail price of a WATCHOUT 7 license
 sources:
   status:
     url: https://www.dataton.com/watchout
@@ -59,3 +70,7 @@ sources:
     url: https://www.dataton.com/watchout
     retrieved: '2026-11-22'
     notes: '"Multi-display production and playback": content is placed on a timeline in the Producer, then media servers play the show in sync.'
+  payment:
+    url: https://www.dataton.com/watchout
+    retrieved: '2026-12-30'
+    notes: '"you can download and use the WATCHOUT Producer for free, but media servers always require a WATCHOUT 7 license"'

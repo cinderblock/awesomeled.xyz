@@ -55,11 +55,11 @@ price:
     includes: 256 universes
     sku: 70581-ARCH
 price_source:
-  retrieved: '2026-11-18'
+  retrieved: '2026-12-30'
   vendor: ENTTEC
   part: 70581-PROF
   url: https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/
-  notes: ELM 2026 Professional, perpetual, 16 universes (universe packs extra); US site
+  notes: ELM 2026, US site. More universes come in packs, up to 32,768.
 related:
   - type: related
     ref: pattern-drivers/lightjams
@@ -80,5 +80,13 @@ sources:
     url: https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/
     retrieved: '2026-11-22'
     notes: '"pixel mapping software that turns any LED install into one show you control"; layers of video, shaders, camera feeds adjusted live'
+  trial:
+    url: https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/
+    retrieved: '2026-12-30'
+    notes: '"It blanks all in-use universes for about 10 seconds every 5 minutes and adds a watermark, until you activate a license"'
+  payment:
+    url: https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/
+    retrieved: '2026-12-30'
+    notes: '"ELM Free is a real license, not the Demo: register a free account and it removes the watermark and output pauses, giving you 2 universes"'
 trial: true
-trial_notes: Watermark on the output
+trial_notes: Full app with a watermark, and outputs go dark for about 10 seconds every 5 minutes

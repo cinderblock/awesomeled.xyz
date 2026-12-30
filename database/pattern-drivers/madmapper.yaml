@@ -31,6 +31,7 @@ links:
 payment:
   - one-time
   - rental
+payment_notes: A license lasts for all of version 6 and includes a second seat for a spare computer. It can also be rented by the month.
 platforms:
   os:
     - Windows
@@ -56,3 +57,13 @@ sources:
     url: https://madmapper.com/madmapper/software
     retrieved: '2026-11-22'
     notes: '"The Most Advanced Application for Video and LED Mapping"; controls LED arrays or many DMX fixtures in real time, with a cueing system.'
+  trial:
+    url: https://madmapper.com/pricing
+    retrieved: '2026-12-30'
+    notes: '"All MadMapper features. Watermarked video output and input. DMX channels blackout every 30 seconds"'
+  payment:
+    url: https://madmapper.com/pricing
+    retrieved: '2026-12-30'
+    notes: '"A perpetual license that works forever for the current 6.x version. One extra seat included for your spare computer"'
+trial: true
+trial_notes: Watermarked video, and DMX channels go dark every 30 seconds

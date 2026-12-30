@@ -16,11 +16,14 @@ links:
 other_links:
   - https://apps.apple.com/app/lss-remote/id1543386675
   - https://play.google.com/store/apps/details?id=com.ledstripstudio.reactivo
+payment:
+  - free
 platforms:
   mobile:
     - iOS
     - Android
   notes: iPhone and iPad (iOS 16 or later); Android from Google Play or as an APK; the iPad app also runs on Apple-silicon Macs (macOS 13 or later)
+price: free
 sources:
   status:
     url: https://apps.apple.com/us/app/lss-remote/id1543386675
@@ -46,3 +49,7 @@ sources:
     url: https://www.ledstripstudio.com/products/lss_remote/
     retrieved: '2026-11-22'
     notes: '"Play a wide variety of animations directly from the SD card", build playlists that "loop them endlessly"; also pick colors and switch scenes.'
+  payment:
+    url: https://apps.apple.com/us/app/lss-remote/id1543386675
+    retrieved: '2026-12-30'
+    notes: 'App Store: "Free"'

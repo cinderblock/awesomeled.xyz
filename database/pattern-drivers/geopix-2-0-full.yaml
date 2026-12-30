@@ -24,7 +24,7 @@ links:
   url: https://github.com/EnviralDesign/GeoPix
 payment:
   - free
-payment_notes: Runs in TouchDesigner, which has its own license.
+payment_notes: Runs in TouchDesigner. A free TouchDesigner license is enough to start it.
 platforms:
   os:
     - Windows
@@ -52,5 +52,9 @@ sources:
     url: https://github.com/EnviralDesign/GeoPix
     retrieved: '2026-11-22'
     notes: '"free and open source real-time lighting control and previz software"; maps real-time video and generative content; Perform tab'
+  payment:
+    url: https://github.com/EnviralDesign/GeoPix
+    retrieved: '2026-12-30'
+    notes: 'Readme: "GeoPix is a free and open source real-time lighting control and previz software. It''s built in TouchDesigner"; "If you do not have a license, you can get a free one"'
 technical_notes:
   - Paid tiers at $200, $500 and $2200
