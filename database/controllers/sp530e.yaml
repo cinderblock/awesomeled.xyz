@@ -1,0 +1,140 @@
+name: SP530E
+status: active
+release_year: 2023
+creator:
+  name: Sperll
+  url: https://sperll.com/
+  page: https://sperll.com/product/169
+vendors:
+  - name: BTF-Lighting
+    url: https://www.btf-lighting.com
+    page: https://www.btf-lighting.com/products/sp530e-all-in-one-led-controller
+notes: A Wi-Fi and Bluetooth controller with one addressable output and five dimmed outputs for plain strips, run from the BanlanX phone app. It is one of the few app controllers that WLED can be installed on.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Bluetooth: 'BLE 5.0'
+    RF remote: true
+    Microphone: true
+    buttons: 1
+  standalone: true # built-in effects, chosen in the app
+outputs:
+  count: 1
+  connector:
+    ref: pcb-screw-terminal-block
+  clocked: false # one DAT terminal, no clock
+  pixels:
+    max_total: 1200 # RGB; 900 RGBW, 600 RGBCCT
+  auxiliary:
+    PWM: 5 # R, G, B, cold white and warm white; 6 A each
+  protocols:
+    - WS2811
+    - WS2812
+    - WS2813
+    - WS2814
+    - WS2815
+    - TM1804
+    - TM1812
+    - TM1829
+    - TM1914A
+    - UCS1903
+    - UCS1909
+    - UCS1912
+    - UCS2903
+    - UCS2909
+    - UCS2912
+    - GW6205
+    - GS8206
+    - GS8208
+power:
+  connector: Screw terminal or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 12
+case:
+  color: White
+  dimensions: 78x56x20mm
+core:
+  IC: ESP32-C3
+  family: ESP32
+images:
+  - file: sp530e.webp
+    source: https://sperll.com/product/169
+    credit: Sperll
+price: 19.99
+price_source:
+  retrieved: '2026-12-30'
+  vendor: BTF-Lighting
+  part: SP530E
+  url: https://www.btf-lighting.com/products/sp530e-all-in-one-led-controller
+  notes: Controller only
+related:
+  - type: variant
+    ref: controllers/sp630e
+    notes: The same case and outputs with Bluetooth only
+software:
+  works_with:
+    - BanlanX
+sources:
+  status:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+    notes: "In the maker's current range; also on sale at BTF-Lighting on 2026-12-30"
+  release_year:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+    notes: "'Publication year: 2023'"
+  inputs.physical:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+    notes: "'dual-mode (2.4GHz Wi-Fi and Bluetooth LE5.0) chip'; 'It also supports RF remote control'; music mode with onboard mic"
+  outputs.count:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+    notes: "'SPI +5CH PWM All In One IoT LED Controller'"
+  outputs.connector:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+    notes: 'Product pictures'
+  outputs.clocked:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+    notes: 'Case label: VCC, R, G, B, CW, WW, DAT, GND'
+  outputs.pixels.max_total:
+    url: https://www.btf-lighting.com/products/sp530e-all-in-one-led-controller
+    retrieved: '2026-12-30'
+    notes: "RESELLER: 'DIM, CCT, RGB: 1200 IC max. RGBW: 900 IC max. RGBCCT: 600 IC max'"
+  outputs.auxiliary:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+    notes: 'PWM, 6 A per channel'
+  outputs.protocols:
+    url: https://www.btf-lighting.com/products/sp530e-all-in-one-led-controller
+    retrieved: '2026-12-30'
+    notes: "RESELLER's chip list"
+  power.voltage:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+    notes: "'DC5V-24V'"
+  power.current.max:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+    notes: "'PWM total maximum output current: 12A'"
+  case.dimensions:
+    url: https://sperll.com/product/169
+    retrieved: '2026-12-30'
+  core:
+    url: https://github.com/wled/WLED-Docs/blob/main/docs/basics/compatible-controllers.md
+    retrieved: '2026-12-30'
+    notes: "'ESP32-C3 based'"
+  wled_compatible:
+    url: https://github.com/wled/WLED-Docs/blob/main/docs/basics/compatible-controllers.md
+    retrieved: '2026-12-30'
+    notes: "Section 'Controllers WLED can be installed to'"
+technical_notes:
+  - The 12 A total and 6 A per channel are the maker's figures for the dimmed outputs.
+  - It ships with the maker's own firmware. Installing WLED replaces it, and with it the BanlanX app.
+wled_compatible: true

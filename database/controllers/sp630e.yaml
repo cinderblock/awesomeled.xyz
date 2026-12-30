@@ -1,0 +1,104 @@
+name: SP630E
+status: active
+release_year: 2022
+creator:
+  name: Sperll
+  url: https://sperll.com/
+  page: https://sperll.com/product/118
+vendors:
+  - name: BTF-Lighting
+    url: https://www.btf-lighting.com
+    page: https://www.btf-lighting.com/products/sp630e-all-in-one-led-controller
+notes: A Bluetooth controller with one addressable output and five dimmed outputs for plain strips, run from the BanlanX phone app or a radio remote. It can also drive an addressable color strip and a plain white strip together. It has no Wi-Fi.
+inputs:
+  physical:
+    Bluetooth: true
+    RF remote: 2.4 GHz touch remotes and wall panels
+    Microphone: true
+    buttons: 1
+  protocols: []
+  standalone: true # built-in effects, chosen in the app or on the remote
+outputs:
+  count: 1
+  connector:
+    ref: pcb-screw-terminal-block
+  clocked: false # one DAT terminal, no clock
+  auxiliary:
+    PWM: 5 # R, G, B, cold white and warm white; 6 A each
+power:
+  connector: Screw terminal or DC barrel jack
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 12
+case:
+  color: White
+  dimensions: 78x56x20mm
+datasheet:
+  url: https://backend.sperll.com/uploads/20240911/1bce780cf01f4d4d0f0318640207dcd0.pdf
+  language: zh-CN
+images:
+  - file: sp630e.webp
+    source: https://sperll.com/product/118
+    credit: Sperll
+price: 14.99
+price_source:
+  retrieved: '2026-12-30'
+  vendor: BTF-Lighting
+  part: SP630E
+  url: https://www.btf-lighting.com/products/sp630e-all-in-one-led-controller
+  notes: Controller only
+software:
+  works_with:
+    - BanlanX
+sources:
+  status:
+    url: https://sperll.com/product/118
+    retrieved: '2026-12-30'
+    notes: "In the maker's current range; also on sale at BTF-Lighting on 2026-12-30"
+  release_year:
+    url: https://sperll.com/product/118
+    retrieved: '2026-12-30'
+    notes: "'Publication year: 2022'"
+  inputs.physical:
+    - url: https://backend.sperll.com/uploads/20240911/1bce780cf01f4d4d0f0318640207dcd0.pdf
+      retrieved: '2026-12-30'
+      notes: 'Bluetooth app, and 2.4 GHz touch remotes RB1 to RB4 and panels RC1 to RC4'
+    - url: https://sperll.com/product/118
+      retrieved: '2026-12-30'
+      notes: "Music mode: 'Mobile phone Mic, player streaming, onboard Mic'"
+  inputs.protocols:
+    url: https://backend.sperll.com/uploads/20240911/1bce780cf01f4d4d0f0318640207dcd0.pdf
+    retrieved: '2026-12-30'
+    notes: 'The manual names the app and the 2.4 GHz remotes as the only ways to control it. No network or DMX input is named'
+  outputs.count:
+    url: https://sperll.com/product/118
+    retrieved: '2026-12-30'
+    notes: "'SPI +5CH PWM All In One LED Controller'"
+  outputs.connector:
+    url: https://sperll.com/product/118
+    retrieved: '2026-12-30'
+    notes: 'Product pictures'
+  outputs.clocked:
+    url: https://sperll.com/product/118
+    retrieved: '2026-12-30'
+    notes: 'Case label: VCC, R, G, B, CW, WW, DAT, GND'
+  outputs.auxiliary:
+    url: https://sperll.com/product/118
+    retrieved: '2026-12-30'
+    notes: 'PWM, 6 A per channel'
+  power.voltage:
+    url: https://sperll.com/product/118
+    retrieved: '2026-12-30'
+    notes: "'DC5V-24V'"
+  power.current.max:
+    url: https://sperll.com/product/118
+    retrieved: '2026-12-30'
+    notes: "'PWM total maximum output current: 12A'"
+  case.dimensions:
+    url: https://sperll.com/product/118
+    retrieved: '2026-12-30'
+technical_notes:
+  - The 12 A total and 6 A per channel are the maker's figures for the dimmed outputs.
+  - Works with addressable strips of one, two, three, four, or five colors, and with an addressable RGB strip plus one or two plain white channels.

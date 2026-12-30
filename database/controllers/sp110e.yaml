@@ -1,0 +1,106 @@
+name: SP110E
+status: active
+release_year: 2018
+creator:
+  name: Sperll
+  url: https://sperll.com/
+  page: https://sperll.com/product/80
+vendors:
+  - name: BTF-Lighting
+    url: https://www.btf-lighting.com
+    page: https://www.btf-lighting.com/products/sp110e-bluetooth-spi-led-controller-dc5-12v
+notes: A very small Bluetooth controller with one output, run from the LED Hue phone app. A cheap way to test a strip or to light one short strip. It has built-in effects only, with no Wi-Fi and no remote.
+inputs:
+  physical:
+    Bluetooth: '4.0'
+  protocols: []
+  standalone: true # built-in effects, chosen in the app
+outputs:
+  count: 1
+  connector: Wire lead with a plug (VCC, CLK, DAT, GND)
+  clocked: selectable # one-wire and two-wire chips
+  pixels:
+    max_per_output: 1024
+  protocols:
+    - WS2811
+    - WS2812B
+    - WS2813
+    - WS2815
+    - SK6812
+power:
+  connector: DC barrel jack
+  voltage:
+    min: 5
+    max: 24 # 12 V on older units
+case:
+  color: White
+  dimensions: 50x20x10mm
+datasheet:
+  url: https://backend.sperll.com/uploads/20240911/e37f0e87a63bc036b7e866e3982b0ba8.pdf
+  language: en
+features:
+  - 120 built-in effects
+  - Reverse-polarity protection
+images:
+  - file: sp110e.webp
+    source: https://sperll.com/product/80
+    credit: Sperll
+price: 9.5
+price_source:
+  retrieved: '2026-12-30'
+  vendor: BTF-Lighting
+  url: https://www.btf-lighting.com/products/sp110e-bluetooth-spi-led-controller-dc5-12v
+software:
+  works_with:
+    - LED Hue
+sources:
+  status:
+    url: https://sperll.com/product/80
+    retrieved: '2026-12-30'
+    notes: "In the maker's current range; also on sale at BTF-Lighting on 2026-12-30"
+  release_year:
+    url: https://sperll.com/product/80
+    retrieved: '2026-12-30'
+    notes: "'Publication year: 2018'"
+  inputs.physical:
+    url: https://backend.sperll.com/uploads/20240911/e37f0e87a63bc036b7e866e3982b0ba8.pdf
+    retrieved: '2026-12-30'
+    notes: "'App Control via Bluetooth 4.0'"
+  inputs.protocols:
+    url: https://backend.sperll.com/uploads/20240911/e37f0e87a63bc036b7e866e3982b0ba8.pdf
+    retrieved: '2026-12-30'
+    notes: 'The app is the only way to control it. No network or DMX input is named'
+  outputs.count:
+    url: https://sperll.com/product/80
+    retrieved: '2026-12-30'
+    notes: "'Wiring method: CLK DATA GND'"
+  outputs.connector:
+    url: https://sperll.com/product/80
+    retrieved: '2026-12-30'
+    notes: 'Product pictures'
+  outputs.clocked:
+    url: https://backend.sperll.com/uploads/20240911/e37f0e87a63bc036b7e866e3982b0ba8.pdf
+    retrieved: '2026-12-30'
+    notes: "'Support almost every kind of one-wire or two-wire LED driver IC'"
+  outputs.pixels.max_per_output:
+    url: https://sperll.com/product/80
+    retrieved: '2026-12-30'
+    notes: "'can drive up to 1024 pixels'"
+  outputs.protocols:
+    url: https://www.btf-lighting.com/products/sp110e-bluetooth-spi-led-controller-dc5-12v
+    retrieved: '2026-12-30'
+    notes: "RESELLER: chips named in the listing's title"
+  power.voltage:
+    url: https://sperll.com/product/80
+    retrieved: '2026-12-30'
+    notes: "'Working voltage: DC5V-24V'; the label in the maker's current photo says 'DC 5~24V'"
+  case.dimensions:
+    url: https://backend.sperll.com/uploads/20240911/e37f0e87a63bc036b7e866e3982b0ba8.pdf
+    retrieved: '2026-12-30'
+  features:
+    url: https://backend.sperll.com/uploads/20240911/e37f0e87a63bc036b7e866e3982b0ba8.pdf
+    retrieved: '2026-12-30'
+    notes: "'With 120 kinds of patterns'; 'preventing reverse connection of power supply'"
+technical_notes:
+  - Read the label before you connect more than 12 V. The 2018 manual says DC 5 V to 12 V, and BTF-Lighting also lists it for 5 V to 12 V. The maker's current page and photo say 5 V to 24 V.
+  - The maker also names DMX512 pixel chips as a chip type that can be chosen.

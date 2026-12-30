@@ -1,0 +1,93 @@
+name: SP611E
+status: active
+release_year: 2021
+creator:
+  name: Sperll
+  url: https://sperll.com/
+  page: https://sperll.com/product/98
+vendors:
+  - name: BTF-Lighting
+    url: https://www.btf-lighting.com
+    page: https://www.btf-lighting.com/products/sp611e-music-bluetooth-app-ir38-keys-built-in-mic-wifi-alexa
+notes: A small Bluetooth controller for one strip that follows music. It is run from the BanlanX phone app, the infrared remote in the box, or its three buttons. It has built-in effects only and no Wi-Fi.
+inputs:
+  physical:
+    Bluetooth: true
+    IR: true # 38-key remote included
+    Microphone: true
+    buttons: 3
+  protocols: []
+  standalone: true # built-in effects
+outputs:
+  count: 1 # also sold with two plugs
+  clocked: false # single-wire chips only
+  pixels:
+    max_total: 600
+power:
+  voltage:
+    min: 5
+    max: 24
+case:
+  color: White
+  dimensions: 60x30x14mm
+datasheet:
+  url: https://backend.sperll.com/uploads/20240911/d22e8a3e95101b2b07f298a2dd4da3dc.pdf
+  language: en
+features:
+  - 142 built-in effects and 18 music effects
+  - Reverse-polarity protection
+  - Controls several units as one group from the app
+images:
+  - file: sp611e.webp
+    source: https://sperll.com/product/98
+    credit: Sperll
+price: 9.95
+price_source:
+  retrieved: '2026-12-30'
+  vendor: BTF-Lighting
+  part: SP611E
+  url: https://www.btf-lighting.com/products/sp611e-music-bluetooth-app-ir38-keys-built-in-mic-wifi-alexa
+  notes: One output plug. $11.19 with two plugs (SP611E-ST), $9.95 with a USB power plug (SP611E-USB)
+software:
+  works_with:
+    - BanlanX
+sources:
+  status:
+    url: https://sperll.com/product/98
+    retrieved: '2026-12-30'
+    notes: "In the maker's current range; also on sale at BTF-Lighting on 2026-12-30"
+  release_year:
+    url: https://sperll.com/product/98
+    retrieved: '2026-12-30'
+    notes: "'Publication year: 2021'"
+  inputs.physical:
+    url: https://backend.sperll.com/uploads/20240911/d22e8a3e95101b2b07f298a2dd4da3dc.pdf
+    retrieved: '2026-12-30'
+    notes: "'Supports both APP control and IR remote control'; on-board mic; buttons On/Off, M and S"
+  inputs.protocols:
+    url: https://backend.sperll.com/uploads/20240911/d22e8a3e95101b2b07f298a2dd4da3dc.pdf
+    retrieved: '2026-12-30'
+    notes: 'The manual names the app and the IR remote as the only ways to control it. No network or DMX input is named'
+  outputs.count:
+    url: https://sperll.com/product/98
+    retrieved: '2026-12-30'
+    notes: "'Output signal: Single output', 'Wiring method: 1 output/2 output'"
+  outputs.clocked:
+    url: https://backend.sperll.com/uploads/20240911/d22e8a3e95101b2b07f298a2dd4da3dc.pdf
+    retrieved: '2026-12-30'
+    notes: "'Compatible with the common single-line LED driver IC on the market'"
+  outputs.pixels.max_total:
+    url: https://backend.sperll.com/uploads/20240911/d22e8a3e95101b2b07f298a2dd4da3dc.pdf
+    retrieved: '2026-12-30'
+    notes: "'can drive up to 600 pixels'"
+  power.voltage:
+    url: https://sperll.com/product/98
+    retrieved: '2026-12-30'
+    notes: "'DC5V-24V'"
+  case.dimensions:
+    url: https://backend.sperll.com/uploads/20240911/d22e8a3e95101b2b07f298a2dd4da3dc.pdf
+    retrieved: '2026-12-30'
+  features:
+    url: https://backend.sperll.com/uploads/20240911/d22e8a3e95101b2b07f298a2dd4da3dc.pdf
+    retrieved: '2026-12-30'
+    notes: "142 dynamic and 18 music effects, reverse-connection protection, 'Support multiple devices grouping control'"
