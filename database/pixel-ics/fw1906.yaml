@@ -1,9 +1,13 @@
 name: FW1906
+status: active
+creator:
+  name: Fuwei Electronics
+  url: http://www.fuweidianzi.cn/
+  page: http://www.fuweidianzi.cn/ProDetail.aspx?ProID=91
 notes: Six outputs as two RGB groups (R1 G1 B1, R2 G2 B2); WLED uses it for RGB + CCT strips
 color:
   channel_bits: 8
   pwm_frequency: 2.6kHz
-  pwm_frequency_notes: 2.2-3.2 kHz
 data:
   protocol: ws2811
   protocol_basis: datasheet
@@ -14,35 +18,44 @@ data:
   pixel_size_bits: 24
   backup_line: false
 datasheet:
-  url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf # FW1906 V1.0 (English, maker not named); LEDYi copy
-  version: V1.0
-  language: en
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1906-27ce7c78.pdf
-    sha256: 27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22
-    retrieved: '2026-11-28'
-    source: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
-  sources:
-    - url: https://www.superlightingled.com/PDF/FW1906.pdf
+  url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+  version: V1.1
+  language: zh-CN
+  date: '2023-06-15'
+  editions:
+    - url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
+      version: V1.0
+      language: en
       host: community
-      notes: Superlighting LED copy of the same V1.0
-    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/FW1906-datasheet.pdf
-      host: community
-      notes: Same LEDYi copy, older URL
+      notes: English V1.0 with no maker named, LEDYi copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixel-ics/fw1906-27ce7c78.pdf
+        sha256: 27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22
+        retrieved: '2026-11-28'
+        source: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
+      sources:
+        - url: https://www.superlightingled.com/PDF/FW1906.pdf
+          host: community
+          notes: Superlighting LED copy of the same V1.0
+        - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/FW1906-datasheet.pdf
+          host: community
+          notes: Same LEDYi copy, older URL
   discrepancies:
     - The package section is titled SSOP10, but the drawing gives both MSOP10 and SSOP10 dimensions
-    - Recommended VDD is 10-27 V (typ. 24 V), yet the application notes still call for a VDD series resistor (1.2K at 12 V, 3K at 24 V)
+    - Recommended VCC is 10-27 V, but the absolute maximum table says 24 V
+    - V1.1 calls for a series resistor on the supply of 1.5 kΩ at 12 V and 2.4 kΩ at 24 V; V1.0 said 1.2 kΩ and 3 kΩ
 electrical:
   output_voltage: 24V
-  output_voltage_notes: OUT port rating; absolute maximum 30 V
+  output_voltage_notes: Recommended and absolute maximum in V1.1; V1.0 allowed 30V absolute
   supply_voltage: 10-27V
-  supply_voltage_notes: "Recommended range, typ. 24 V (Features: 'VCC voltage supports 24V')"
+  supply_voltage_notes: 'Recommended range, typically 24V, through a series resistor (1.5 kΩ at 12V, 2.4 kΩ at 24V)'
   max_current: 18mA
-  max_current_notes: Fixed constant current per output; ±2.5% between channels, ±5% between chips
+  max_current_notes: Fixed constant current per output, 15mA to order; ±3% between channels, ±5% between chips
   current_programmable: false
-  quiescent_current: 3mA
+  quiescent_current: 1.86mA
   gpio:
-    min: 3.5V
+    min: 3V
+    notes: At a 24V supply; the older V1.0 sheet said 3.5V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/fw1906
   - https://www.enttec.com/pixel-protocols/FW1906
@@ -51,30 +64,50 @@ physical:
     - SSOP-10
 sources:
   data.channels:
-    url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
-    retrieved: '2026-11-18'
-    notes: "'FW1906 is a six-channel LED fixed constant current drive control circuit'; outputs R1, G1, B1, R2, G2, B2"
+    url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.1 p1: 'FW1906是单线六通道LED恒流驱动控制专用电路' (single-wire six-channel LED constant-current driver)"
   data.pixel_size_bits:
-    url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
-    retrieved: '2026-11-18'
-    notes: "Per RGB group, as the datasheet's refresh table counts pixels ('One FW1906 chip can control two groups of RGB'); 48 bits per chip"
+    url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+    retrieved: '2026-12-30'
+    notes: 'V1.1 p5: one 48-bit group per chip, sent R, G, B twice; counted here per RGB group'
   color.pwm_frequency:
-    url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
-    retrieved: '2026-11-18'
-    notes: Switching characteristics, OUT PWM output frequency 2.2 / 2.6 / 3.2 kHz (min / typ / max)
+    url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.1 p3: 'OUT PWM 输出频率' 2.6 KHz (typical)"
   electrical.supply_voltage:
-    url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
-    retrieved: '2026-11-18'
-    notes: Recommended operating conditions table, VDD 10 / 24 / 27 V (min / typ / max)
+    url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+    retrieved: '2026-12-30'
+    notes: 'V1.1 p3, recommended conditions: VCC 10 / 24 / 27 V (min / typical / max)'
   data.protocol:
-    url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
-    retrieved: '2026-12-25'
-    notes: 'Single-wire RZ, T0H 360 ns, T1H 720 ns, 1250 ns bit (800 kHz), reset at least 200 us (500 us typical); each chip takes two 24-bit R G B packets (48 bits), so a WS2811 controller drives it as two pixels'
+    url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+    retrieved: '2026-12-30'
+    notes: 'V1.1 p4: T0H 320-400 ns, T1H 640-800 ns, 1250 ns bit (800 kHz), reset 200 us; each chip takes two 24-bit R G B groups (48 bits), so a WS2811 controller drives it as two pixels'
   electrical.gpio.min:
-    url: https://media.ledyi.com/fw1906-datasheet_27ce7c7880939b48c53864d2e905f58f4e542c30fe1b1cf62393ea8fa6cafe22.pdf
-    retrieved: '2026-11-28'
-    notes: "p3: 'High level input voltage' VIH 3.5 V minimum to VDD, VDD=5.0V (read from the page render)"
+    url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.1 p3: '高电平输入电压 Vih' (high-level input voltage) 3 V minimum, VCC=24.0V; Vil at most 1.5 V"
+  creator:
+    url: http://www.fuweidianzi.cn/Product.aspx?TypeID=4
+    retrieved: '2026-12-30'
+    notes: '深圳市富微电子有限公司 (Shenzhen Fuwei Electronics) lists the FW1906 among its decorative LED drivers: 10-24V, SSOP10; its name is on every page of the datasheet'
+  status:
+    url: http://www.fuweidianzi.cn/Product.aspx?TypeID=4
+    retrieved: '2026-12-30'
+    notes: In the maker's current product table
+  electrical.output_voltage:
+    url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.1 p1 and p3: 'OUT输出端口耐压24V'"
+  electrical.max_current:
+    url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.1 p1: '固定恒流输出18mA（可定制15mA）'"
+  electrical.quiescent_current:
+    url: http://www.fuweidianzi.cn/upload/202306151106182.pdf
+    retrieved: '2026-12-30'
+    notes: "V1.1 p3: '静态电流 IDD' (static current) 1.55 / 1.86 / 2.34 mA (min / typical / max), VCC=24.0V"
 technical_notes:
   - 'WLED drives one FW1906 as one pixel: G, R, B, cold white, warm white, sixth channel unused (TYPE_FW1906, wled00/const.h)'
-  - Powers up with white on
-  - The datasheet does not name the maker
+  - Powers up with white on; a version that powers up dark is made to order
+  - Needs no capacitor between VCC and GND, says the maker
