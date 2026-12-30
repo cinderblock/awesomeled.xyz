@@ -228,6 +228,7 @@ Qolor
 quindorintermittenttechnology
 raspberrypifoundation
 raspberrypiltd
+titanmec
 rackmount
 raspberrypi
 rebrands

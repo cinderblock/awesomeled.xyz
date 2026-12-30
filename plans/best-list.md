@@ -49,10 +49,11 @@ The first look at what is in the list shows gaps no visitor would expect. To con
 
 - [x] Microboards: 19 added (Raspberry Pi Pico, Arduino, Espressif DevKit, Seeed XIAO, LOLIN, and Adafruit boards)
 - [x] WLED and app controllers: 18 added (QuinLED, GLEDOPTO, Athom, SMLIGHT, DOMRAEM, Sperll, and Pimoroni)
-- [ ] Show and pro controllers: the current ranges of Falcon, Kulp, Advatek, ENTTEC, HinksPix, Madrix, and Diamex, and SMLIGHT's SLWF-11
+- [x] Show and pro controllers: 18 added (Kulp, Falcon, ENTTEC, Advatek, Genius, Diamex, and SMLIGHT)
 - [x] Drive libraries: 9 added
 - [x] Pattern drivers: 7 added, one ambient-light program waits (see Open questions)
-- [ ] Pixels and pixel ICs: makers' current catalogs (WorldSemi, Opsco, Titan, Sunmoon, UCS)
+- [x] Pixels and pixel ICs: 21 added (WorldSemi, Fuwei, Opsco, Titan, and TI), with three new protocols
+- [ ] Newer datasheets than the ones linked (ISSUES.md)
 - [ ] Connectors, adapters, level converters, decoders, diffusers, and commercial systems
 
 ### 3. Every entry is worth opening
@@ -93,6 +94,8 @@ One line per source: what it lists, the date, and what was left out and why. All
 - **Boards.** Espressif's dev-kit pages, the Arduino store, Adafruit's product feed, Seeed's store and wiki, and wemos.cc. Added what people use for pixels; the makers' sensor, camera, and display boards were left out as off topic.
 - **WLED controllers.** The WLED docs' controller list, quinled.info and its shop, gledopto.com and gledopto.eu's comparison page, athom.tech, sperll.com, domraem.com, and Pimoroni's product data. Left for later, being small variations of entries here: GLEDOPTO GL-C-016WL-D, 620WL, 012WL, DIN rail, and mini; DOM-ETH-802DM and 806DM; Athom LS11P-Dual, RF433, and Slim; and other Sperll models. Not looked into: the WLED list's cod.m, Zedfy, LedBox, and Serg74 boards. Sperll no longer lists SP511E, SP617E, and SP621E, and Pimoroni's Plasma Stick 2040 W is sold out.
 - **Software.** GitHub projects by stars with a commit since 2025-06-01, for ws2812, neopixel, ws281x, apa102, sk6812, and ambilight. Left out: apa102-pi (one chip, one board), and Syncronorm's Depence, which runs fountains and stages and doesn't name pixels. Not looked into: Diffuse and fppconnect.
+- **Show controllers.** The stores of PixelController, Kulp Lights, Advatek, ENTTEC, HolidayCoro, Diamex, SMLIGHT, Baldrick, and Experience Lights, and xLights' `resources/controllers/*.xcontroller`. Left for later: Kulp K8-Pi, K2-Pi-Servo, K8-B-Scroller, and OctoPlus; ENTTEC Pixelator Mini 70067; Diamex S3, F, F2, FE, T, and MATRIX-Player; and the boards of Baldrick (Scene, Switchy, Input, DMX Pro, and Audio), Wasatch, YPS, ScottNation, LOR, Mattos, Minleon, Hanson, PowerDMX, and EasyLights. Sold out: Falcon F48V4. No category fits receivers sold on their own (Falcon, Advatek, Kulp, Genius, and ENTTEC's PLink Injectors). hinkspix.com and mattosdesigns.com couldn't be read.
+- **Pixels and pixel ICs.** WorldSemi's site map, Fuwei's product list, Opsco's products and downloads, Titan's single-line drivers, Genesis, UCS, Normand, and Sunmoon's 2023 guide, plus the chips named by WLED, FastLED, and NeoPixelBus. Sheet available, left for later: TM1814B, TM1923, TM1935, TM1906, TM1990, SK5705, and LB1934A. No sheet on the maker's site: SK6840, SK9815, and everything from Genesis and UCS that is missing here (such as UCS2903B, UCS8903B, and UCS512E and F). Not opened: eight Titan and thirteen Sunmoon parts. LC-tech has no working site.
 
 ## Open questions
 
