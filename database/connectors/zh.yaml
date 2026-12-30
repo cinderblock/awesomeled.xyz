@@ -1,0 +1,79 @@
+name: ZH
+creator: JST
+notes: Small wire-to-board connector with a 1.5 mm pitch, for signals and light loads.
+aliases:
+  - JST ZH
+datasheet:
+  url: https://www.jst-mfg.com/product/pdf/eng/eZH.pdf
+  language: en
+  sources:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/ea5d0349a6c3a16363d489da6a84290b.pdf?productCode=C160376
+      host: distributor
+      notes: LCSC's copy of JST's sheet
+mechanical:
+  outline: Rectangular
+  contact_type: Pins
+  pitch: 1.5mm
+  min_pins: 2
+  max_pins: 13
+  rows: 1
+  gendered: true
+  locking: Friction
+  panel_mount: false
+  wire_to_wire: false
+  pcb_mount: both
+  board_fingers: false
+price:
+  - qty: 50
+    price: 0.0194
+    sku: ZHR-3
+  - qty: 500
+    price: 0.0157
+    sku: ZHR-3
+  - qty: 2000
+    price: 0.0131
+    sku: ZHR-3
+price_source:
+  notes: 3-pin ZH crimp housing only; SZH contacts sold separately.
+  part: C160376
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C160376.html
+  vendor: LCSC
+ratings:
+  max_current: 1A
+  max_current_notes: With AWG 26 wire
+  max_voltage: 50V
+  ip_rating: false
+sources:
+  ratings.max_current:
+    url: https://www.jst-mfg.com/product/pdf/eng/eZH.pdf
+    retrieved: '2026-12-30'
+    notes: "'Current rating: 1.0 A AC/DC (AWG #26)'; 'Voltage rating: 50 V AC/DC'"
+  mechanical.pitch:
+    url: https://www.jst-mfg.com/product/pdf/eng/eZH.pdf
+    retrieved: '2026-12-30'
+    notes: "'1.5 mm pitch/Wire-to-Board connectors/Crimp style and Mating style'"
+  mechanical.max_pins:
+    url: https://www.jst-mfg.com/product/pdf/eng/eZH.pdf
+    retrieved: '2026-12-30'
+    notes: 'Housing table: ZHR-2 to ZHR-13'
+  mechanical.pcb_mount:
+    url: https://www.jst-mfg.com/product/pdf/eng/eZH.pdf
+    retrieved: '2026-12-30'
+    notes: Through-hole headers, and SM2 and SM4 type headers for surface mounting
+  termination.smallest_gauge:
+    url: https://www.jst-mfg.com/product/pdf/eng/eZH.pdf
+    retrieved: '2026-12-30'
+    notes: "'Conductor size/ AWG #32 to AWG #26'"
+  mechanical.locking:
+    url: https://www.lcsc.com/product-detail/C160376.html
+    retrieved: '2026-12-30'
+    notes: LCSC lists the ZHR-3 as 'Non-Latching'
+termination:
+  solder: true
+  crimp: true
+  idc: false
+  smallest_gauge: 32
+  largest_gauge: 26
+wiring:
+  colors: White

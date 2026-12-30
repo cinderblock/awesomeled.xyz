@@ -1,0 +1,80 @@
+name: RCY
+creator: JST
+notes: Slim 2-pin wire-to-wire connector, 4 mm high, with a lock inside the housing. It has no board
+  version.
+aliases:
+  - JST RCY
+datasheet:
+  url: https://www.jst-mfg.com/product/pdf/eng/eRCY.pdf
+  language: en
+  sources:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/63389444ed12dc20d5595b0969f9d759.pdf?productCode=C595371
+      host: distributor
+      notes: LCSC's copy of JST's sheet
+mechanical:
+  outline: Rectangular
+  contact_type: Pins
+  pitch: 2.5mm
+  min_pins: 2
+  max_pins: 2
+  rows: 1
+  gendered: true
+  locking: Latching
+  wire_to_wire: true
+  pcb_mount: false
+  board_fingers: false
+price:
+  - qty: 5
+    price: 0.1253
+    sku: SYR-02T
+  - qty: 50
+    price: 0.1042
+    sku: SYR-02T
+  - qty: 1000
+    price: 0.0857
+    sku: SYR-02T
+price_source:
+  notes: Receptacle housing only; the plug housing (SYP-02T-1, C595370) and the contacts are sold separately.
+  part: C595371
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C595371.html
+  vendor: LCSC
+ratings:
+  max_current: 3A
+  max_current_notes: With AWG 22 wire; 2 A with AWG 24, 1 A with AWG 26, and 0.5 A with AWG 28
+  max_voltage: 250V
+  ip_rating: false
+sources:
+  ratings.max_current:
+    url: https://www.jst-mfg.com/product/pdf/eng/eRCY.pdf
+    retrieved: '2026-12-30'
+    notes: "Table: AWG #22 3 A, #24 2 A, #26 1 A, #28 0.5 A; 'Voltage rating: 250 V AC/DC'"
+  mechanical.pitch:
+    url: https://www.jst-mfg.com/product/pdf/eng/eRCY.pdf
+    retrieved: '2026-12-30'
+    notes: "'2.5 mm pitch/ Wire-to-Wire connector'"
+  mechanical.locking:
+    url: https://datasheet.lcsc.com/datasheet/pdf/57dccbc65556a14d2e2dd93434df23ba.pdf?productCode=C595370
+    retrieved: '2026-12-30'
+    notes: "An older edition of the sheet, under 'Housing lock': 'a lock is provided inside the housing'"
+  mechanical.max_pins:
+    url: https://www.jst-mfg.com/product/pdf/eng/eRCY.pdf
+    retrieved: '2026-12-30'
+    notes: 'Housing table: 2 circuits only (SYR-02T, SYP-02T-1)'
+  termination.smallest_gauge:
+    url: https://www.jst-mfg.com/product/pdf/eng/eRCY.pdf
+    retrieved: '2026-12-30'
+    notes: "'Applicable wire: AWG #28 to #22'"
+  wiring.colors:
+    url: https://www.jst-mfg.com/product/pdf/eng/eRCY.pdf
+    retrieved: '2026-12-30'
+    notes: "'SYR-02T, SYP-02T-1: PA 66, UL94V-2, red'; 'SYR-02TV, SYP-02TV-1: PA 66, UL94V-0, white
+      (natural)'"
+termination:
+  solder: false
+  crimp: true
+  idc: false
+  smallest_gauge: 28
+  largest_gauge: 22
+wiring:
+  colors: Red, white

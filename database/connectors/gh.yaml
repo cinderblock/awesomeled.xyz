@@ -1,0 +1,81 @@
+name: GH
+creator: JST
+notes:
+  Small wire-to-board connector with a 1.25 mm pitch and a latch that clicks shut. Its board headers
+  are surface-mount only.
+aliases:
+  - JST GH
+datasheet:
+  url: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
+  language: en
+  sources:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/6c69dfd9744c15167b2bdb9469440f45.pdf?productCode=C160417
+      host: distributor
+      notes: LCSC's copy of JST's sheet
+mechanical:
+  outline: Rectangular
+  contact_type: Pins
+  pitch: 1.25mm
+  min_pins: 2
+  max_pins: 15
+  rows: 1
+  gendered: true
+  locking: Latching
+  panel_mount: false
+  wire_to_wire: false
+  pcb_mount: SMT
+  board_fingers: false
+price:
+  - qty: 20
+    price: 0.0392
+    sku: GHR-03V-S
+  - qty: 200
+    price: 0.0324
+    sku: GHR-03V-S
+  - qty: 3000
+    price: 0.026
+    sku: GHR-03V-S
+price_source:
+  notes: 3-pin GH crimp housing only; SSHL contacts sold separately. Out of stock when checked.
+  part: C160417
+  retrieved: '2026-12-30'
+  url: https://www.lcsc.com/product-detail/C160417.html
+  vendor: LCSC
+ratings:
+  max_current: 1A
+  max_current_notes: With AWG 26 wire
+  max_voltage: 50V
+  ip_rating: false
+sources:
+  ratings.max_current:
+    url: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
+    retrieved: '2026-12-30'
+    notes: "'Current rating: 1.0 A AC/DC (AWG #26)'; 'Voltage rating: 50 V AC/DC'"
+  mechanical.pitch:
+    url: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
+    retrieved: '2026-12-30'
+    notes: "'1.25 mm pitch/Wire-to-Board connectors/Crimp style and Mating style'"
+  mechanical.locking:
+    url: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
+    retrieved: '2026-12-30'
+    notes: "'Secure lock mechanism'; 'Large outer latch for positive lock'"
+  mechanical.max_pins:
+    url: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
+    retrieved: '2026-12-30'
+    notes: 'Housing table: GHR-02V-S to GHR-15V-S'
+  mechanical.pcb_mount:
+    url: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
+    retrieved: '2026-12-30'
+    notes: Top entry and side entry headers, both surface-mount
+  termination.smallest_gauge:
+    url: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
+    retrieved: '2026-12-30'
+    notes: "'Conductor size/ AWG #30 to AWG #26'"
+termination:
+  solder: true
+  crimp: true
+  idc: false
+  smallest_gauge: 30
+  largest_gauge: 26
+wiring:
+  colors: White, purple (keying pattern A)
