@@ -1,4 +1,5 @@
 # LED/Color terms
+hotspot
 itemprop
 longtask
 microdata

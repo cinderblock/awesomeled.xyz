@@ -1,0 +1,148 @@
+name: Light-O-Rama Pixie16
+status: active
+creator:
+  name: Light-O-Rama
+  url: https://www.lightorama.com
+  page: https://store.lightorama.com/products/pixie16-controller-assembled-12v
+notes:
+  "Light-O-Rama controller for 16 strings of up to 170 pixels. It takes its data over the maker's
+  own RS-485 network, not Ethernet: from a computer through a USB adapter, or from sACN and Art-Net
+  through a PixieLink adapter. It is run from the Light-O-Rama software, sold separately. The maker's
+  store sells it in a weatherproof case with its supply."
+inputs:
+  physical:
+    Serial: RS-485
+    triggers: 3
+    buttons: 1
+  protocols:
+    - LOR
+  standalone: true
+outputs:
+  count: 16
+  connector: Pluggable screw terminals, plugs included
+  fuse: 4 A fuse per string
+  current:
+    max: 4
+  pixels:
+    max_per_output: 170
+  clocked: selectable
+  protocols:
+    - WS2811
+    - WS2812
+    - WS2801
+    - LPD6803
+    - SM16716
+    - TM1803
+    - TM1804
+    - TM1809
+    - UCS1903
+    - GS8208
+    - APA102
+power:
+  voltage:
+    min: 5
+    max: 12
+  current:
+    max: 64
+aliases:
+  - Pixie16D
+  - Cosmic Color Pixie16
+datasheet:
+  url: https://www1.lightorama.com/PDF/Pixie16.pdf
+  language: en
+images:
+  - file: lor-pixie16.webp
+    source: https://store.lightorama.com/products/pixie16-controller-assembled-12v
+    credit: Light-O-Rama
+other_links:
+  - https://www1.lightorama.com/PDF/Pixie_Man_Web.pdf
+price: 379.95
+price_source:
+  vendor: Light-O-Rama
+  url: https://store.lightorama.com/products/pixie16-controller-assembled-12v
+  retrieved: '2026-12-30'
+  notes: In a case with a 12 V, 600 W supply, without pigtails. With 16 pigtails it is $409.95 to $419.95
+related:
+  - type: variant
+    ref: controllers/lor-pixie4
+    notes: The same controller for 4 strings
+  - type: variant
+    ref: controllers/lor-pixie8
+    notes: The same controller for 8 strings
+  - type: related
+    ref: controllers/lor-aurora-core
+    notes: The same maker's 16-port board that takes sACN and Art-Net directly
+software:
+  works_with:
+    - Light-O-Rama
+    - xLights
+sources:
+  status:
+    url: https://store.lightorama.com/products/pixie16-controller-assembled-12v
+    retrieved: '2026-12-30'
+    notes: Cased version on sale and in stock at the maker's store
+  inputs.protocols:
+    url: https://www1.lightorama.com/PDF/Pixie_Man_Web.pdf
+    retrieved: '2026-12-30'
+    notes: "'There are three network protocols currently in use: LOR Normal, LOR Enhanced, and PixieLink.'"
+  inputs.physical:
+    - url: https://www1.lightorama.com/PDF/Pixie16.pdf
+      retrieved: '2026-12-30'
+      notes:
+        "'Three interactive show trigger inputs'; 'Test button runs red, green and blue down the
+        pixels strings'"
+    - url: https://store.lightorama.com/products/pixie4-controller
+      retrieved: '2026-12-30'
+      notes: "'A USB485-HS adapter is required for use with a computer, unless using a Pixielink.'"
+  inputs.standalone:
+    url: https://www1.lightorama.com/PDF/Pixie16.pdf
+    retrieved: '2026-12-30'
+    notes: "'Stand alone program storage for independent operation'"
+  outputs.count:
+    url: https://www1.lightorama.com/PDF/Pixie16.pdf
+    retrieved: '2026-12-30'
+    notes: "'16 string smart pixel controller'"
+  outputs.connector:
+    url: https://www1.lightorama.com/PDF/Pixie16.pdf
+    retrieved: '2026-12-30'
+    notes: "'Plug in screw terminal connectors provided for each string'"
+  outputs.fuse:
+    url: https://www1.lightorama.com/PDF/Pixie16.pdf
+    retrieved: '2026-12-30'
+    notes: "'One fuse for each string'"
+  outputs.current.max:
+    url: https://www1.lightorama.com/PDF/Pixie16.pdf
+    retrieved: '2026-12-30'
+    notes: "'4 amps per string'"
+  outputs.pixels.max_per_output:
+    url: https://www1.lightorama.com/PDF/Pixie16.pdf
+    retrieved: '2026-12-30'
+    notes: "'Up to 170 pixels per string'"
+  outputs.protocols:
+    url: https://www1.lightorama.com/PDF/Pixie_Man_Web.pdf
+    retrieved: '2026-12-30'
+    notes: Pixel Type (RGB Integrated Circuit), the list of supported pixel drivers
+  outputs.clocked:
+    url: https://www1.lightorama.com/PDF/Pixie_Man_Web.pdf
+    retrieved: '2026-12-30'
+    notes:
+      The list has single-wire ICs such as WS2811 and clocked ones such as WS2801 and APA102; all
+      strings on a board use the same one
+  power.voltage:
+    url: https://www1.lightorama.com/PDF/Pixie16.pdf
+    retrieved: '2026-12-30'
+    notes: "'5 VDC or 12 VDC pixels'"
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/lor.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'xLights controller definition: Pixie 16'
+  power.current.max:
+    url: https://www1.lightorama.com/PDF/Pixie16.pdf
+    retrieved: '2026-12-30'
+    notes: "'4 amps per string, 32 amps per side, 64 amps total'"
+technical_notes:
+  - All strings on one board have to use the same pixel IC.
+  - The maker plans for 50 pixels on a 5 V string and 100 on a 12 V string, because of the voltage lost
+    along the string.
+  - Up to 24 m (80 ft) of cable from the board to the first pixel on second-generation boards, and 12
+    m (40 ft) on the first, which have no DIP switches.

@@ -395,7 +395,7 @@
       }
     },
     "control_protocol": {
-      "description": "A network or serial lighting-control protocol a device accepts (not a pixel protocol like WS2811)",
+      "description": "A network or serial lighting-control protocol a device accepts (not a pixel protocol like WS2811). LOR is the Light-O-Rama network",
       "enum": [
         "Art-Net",
         "sACN",
@@ -410,6 +410,7 @@
         "TPM2",
         "TPM2.net",
         "Glediator",
+        "LOR",
         "MadLED"
       ]
     },

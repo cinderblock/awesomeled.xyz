@@ -1,0 +1,147 @@
+name: Light-O-Rama Aurora Core
+status: active
+creator:
+  name: Light-O-Rama
+  url: https://www.lightorama.com
+  page: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+notes: "Light-O-Rama's Ethernet controller for WS281x pixels: 16 ports, 2 DMX outputs, and 2 outputs
+  for long-range receivers. It takes sACN or Art-Net. The ports are in two banks of 8, so 5 V and 12
+  V pixels can share one board. It is built on the Genius controller's technology."
+inputs:
+  physical:
+    Ethernet: true
+    Wi-Fi: true
+    buttons: true
+  protocols:
+    - sACN
+    - Art-Net
+  standalone: false
+outputs:
+  count: 16
+  connector:
+    ref: mtsb-combicon
+    pins: 3
+    notes: 3.81 mm pitch pluggable, for 18-22 AWG wire
+  fuse: 4 A mini-blade fuse per port
+  current:
+    max: 4
+  pixels:
+    max_total: 10000
+  clocked: false
+  protocols:
+    - WS2811
+    - WS2812
+  auxiliary:
+    DMX512: 2
+    long-range receiver: 2
+power:
+  voltage:
+    min: 5
+    max: 12
+  current:
+    max: 64
+case:
+  dimensions: 8.6 × 4.75 in
+datasheet:
+  url: https://www1.lightorama.com/PDF/Aurora%20Core%20-%20Users%20Manual%202024.pdf
+  language: en
+features:
+  - Current reading for each port, with a count of the pixels on it
+  - Information screen
+  - Set up and tested over its own Wi-Fi hotspot
+  - Two power banks that can run at different voltages
+images:
+  - file: lor-aurora-core.webp
+    source: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    credit: Light-O-Rama
+price:
+  - name: Board only
+    price: 249.95
+    form: bare-board
+    sku: AuroraCore-BoardOnly
+  - name: In a case with a 12 V, 600 W supply
+    price: 529.95
+    sku: AuroraCoreAsmb
+price_source:
+  vendor: Light-O-Rama
+  url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+  retrieved: '2026-12-30'
+  notes: The version in a case is at /products/aurora-core-16-port-controller-assembled-12-volt-system
+related:
+  - type: related
+    ref: controllers/lor-pixie16
+    notes: The same maker's 16-string board for its own network
+software:
+  works_with:
+    - Light-O-Rama
+sources:
+  status:
+    url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    retrieved: '2026-12-30'
+    notes: Board and cased version on sale and in stock at the maker's store
+  inputs.physical:
+    - url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+      retrieved: '2026-12-30'
+      notes: "'ethernet input compatible with the industry standard sACN (E1.31) or Art-Net'"
+    - url: https://www1.lightorama.com/PDF/Aurora%20Core%20-%20Users%20Manual%202024.pdf
+      retrieved: '2026-12-30'
+      notes:
+        "Wi-Fi is for setup: 'the ability to allow configuration of the controller via its own wifi';
+        'This button is used to activate test mode'"
+  inputs.protocols:
+    url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    retrieved: '2026-12-30'
+    notes: "'Ethernet input compatible with industry standard sACN (E1.31) or Art-Net'"
+  outputs.count:
+    url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    retrieved: '2026-12-30'
+    notes: "'16 onboard ports, each capable of driving 120-300 pixels*, depending on brightness, as
+      well as 2 dedicated DMX-512 ports'"
+  outputs.connector:
+    url: https://www1.lightorama.com/PDF/Aurora%20Core%20-%20Users%20Manual%202024.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'a 3-pin connector capable of accepting 18-22 AWG pixel string cables. The pin/pitch spacing
+      on these connectors is 3.81mm.'"
+  outputs.fuse:
+    url: https://www1.lightorama.com/PDF/Aurora%20Core%20-%20Users%20Manual%202024.pdf
+    retrieved: '2026-12-30'
+    notes: "'Each of the 16 ports is protected by a 4 amp mini blade fuse (pink).'"
+  outputs.pixels.max_total:
+    url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    retrieved: '2026-12-30'
+    notes: "'Up to 58 Universes of input (~10,000 pixels)'"
+  outputs.protocols:
+    url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    retrieved: '2026-12-30'
+    notes: "'Supports any WS281X pixels'"
+  outputs.auxiliary:
+    url: https://www1.lightorama.com/PDF/Aurora%20Core%20-%20Users%20Manual%202024.pdf
+    retrieved: '2026-12-30'
+    notes: "'2 DMX Ports and 2 Long Range Receiver Outputs'"
+  power.voltage:
+    url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    retrieved: '2026-12-30'
+    notes: "'5-12V range voltage input for each bank 1-8, 9-16'"
+  power.current.max:
+    url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    retrieved: '2026-12-30'
+    notes: "'rated at 32A each for total current capacity of 64A'"
+  case.dimensions:
+    url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    retrieved: '2026-12-30'
+    notes: '''Board Length: 8.6" Board Width: 4.75"'''
+  features:
+    url: https://store.lightorama.com/products/aurora-core-e1-31-controller-board-only
+    retrieved: '2026-12-30'
+    notes: "'Per port current monitoring, including pixel count detection'; 'On board information
+      screen'; 'Simple network setup including ability to configure and test via Wi-Fi hotspot'"
+  software.works_with:
+    url: https://www1.lightorama.com/PDF/Aurora%20Core%20-%20Users%20Manual%202024.pdf
+    retrieved: '2026-12-30'
+    notes: The manual sets the board up in the Light-O-Rama Control Panel
+technical_notes:
+  - The 4 A fuse on each port carries about 120 standard bullet pixels at full brightness, or about 300
+    at 30%.
+  - Jumpers set the two DMX jacks to Light-O-Rama wiring or to the ESTA standard.
+  - It does not work with the maker's USB-485 adapter or Showtime Director.
