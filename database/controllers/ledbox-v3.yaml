@@ -1,0 +1,101 @@
+name: LedBox V3
+status: active
+creator:
+  name: StanleyProjects
+  url: https://stanleyprojects.com
+  page: https://www.tindie.com/products/stanleyprojects/ledbox-v3/
+notes: One-output controller for strips that react to sound, with a built-in microphone. Ships with
+  WLED MoonModules installed. A 10 A resettable fuse, a capacitor, and an electronic switch for the
+  strip are on the board, and the case can be 3D printed.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C
+    buttons: 1
+    IR: true
+    Microphone: true
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 1
+  driver:
+    buffered: true
+  clocked: selectable
+  fuse: 10 A resettable fuse
+  protocols:
+    - WS2811
+    - WS2812B
+    - WS2815
+    - SK6812
+power:
+  voltage:
+    min: 5
+    max: 12
+  current:
+    max: 10
+core:
+  family: ESP32-S3
+features:
+  - Adjustable resistor on the data line
+images:
+  - file: ledbox-v3.webp
+    source: https://www.tindie.com/products/stanleyprojects/ledbox-v3/
+    credit: StanleyProjects
+price: 57
+price_source:
+  vendor: Tindie
+  url: https://www.tindie.com/products/stanleyprojects/ledbox-v3/
+  retrieved: '2026-12-30'
+  notes: The maker's own listing; $49 each for 3 or more
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.tindie.com/products/stanleyprojects/ledbox-v3/
+    retrieved: '2026-12-30'
+    notes: In stock on this date
+  notes:
+    url: https://www.tindie.com/products/stanleyprojects/ledbox-v3/
+    retrieved: '2026-12-30'
+    notes: "'dedicated 3.3V step-down converter, signal line level-shifter, digital MEMS microphone,
+      side button, 32kHz IR receiver, 10A safety resettable fuse, 1000µF buffer capacitor, and a variable
+      impedance matching resistor'"
+  inputs.physical:
+    url: https://github.com/wled/WLED-Docs/blob/main/docs/basics/compatible-controllers.md
+    retrieved: '2026-12-30'
+    notes:
+      "'It has a digital MEMS microphone, MOSFET, logic-level converter, button, IR demodulator,
+      variable imedance-matching resistor, USB-C port, and a safety resettable fuse, all in a compact
+      3D printable case.'"
+  inputs.protocols:
+    url: https://kno.wled.ge/interfaces/e1.31-dmx/
+    retrieved: '2026-12-30'
+    notes: What WLED takes over the network
+  outputs.clocked:
+    url: https://www.tindie.com/products/stanleyprojects/ledbox-v3/
+    retrieved: '2026-12-30'
+    notes:
+      "'compatible with 5-12V addressable LED strips (WS281x, SK6812, etc.), supporting 3-(data)
+      and 4-(data/clock) wire signal protocols'"
+  power.voltage:
+    url: https://www.tindie.com/products/stanleyprojects/ledbox-v3/
+    retrieved: '2026-12-30'
+    notes: "'compatible with 5-12V addressable LED strips'"
+  power.current:
+    url: https://www.tindie.com/products/stanleyprojects/ledbox-v3/
+    retrieved: '2026-12-30'
+    notes: "'10A safety resettable fuse'"
+  core.family:
+    url: https://www.tindie.com/products/stanleyprojects/ledbox-v3/
+    retrieved: '2026-12-30'
+    notes: "'Powered by the cutting-edge ESP32-S3'"
+  software.firmware:
+    url: https://github.com/wled/WLED-Docs/blob/main/docs/basics/compatible-controllers.md
+    retrieved: '2026-12-30'
+    notes: Comes flashed with WLED-MM

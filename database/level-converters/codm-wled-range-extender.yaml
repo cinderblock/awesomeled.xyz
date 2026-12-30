@@ -1,0 +1,58 @@
+name: cod.m WLED Range Extender
+status: active
+creator:
+  name: cod.m
+  url: https://www.codm.de
+  page: https://docs.codm.de/en/wled/range-extender/
+notes: A pair of boards that carries one data signal up to 250 m over a twisted pair such as network
+  cable. The OUT board, at the strip, also has a fuse with a warning light and a capacitor for the strip's
+  power, up to 10 A. One IN board can feed several OUT boards, which then show the same thing. For pixels
+  with no clock wire. Version 0.4.
+datasheet:
+  url: https://docs.codm.de/assets/wled-range-extender/en/codm-wled-range-extender-0.4-quick-start-1.0-en.pdf
+  language: en
+electrical:
+  supply_voltage: 5-24V
+images:
+  - file: codm-wled-range-extender.webp
+    source: https://shop.codm.de/en/automation/wledpixel/32/pixel-range-extender
+    credit: cod.m
+io:
+  channels: 1
+  direction: fixed
+  buffered: true
+  differential: true
+links:
+  product: https://docs.codm.de/en/wled/range-extender/
+price:
+  amount: 39.6
+  currency: EUR
+price_source:
+  vendor: cod.m
+  url: https://shop.codm.de/en/automation/wledpixel/32/pixel-range-extender
+  part: '90067'
+  retrieved: '2026-12-30'
+  notes: One pair, incl. German VAT
+sources:
+  status:
+    url: https://shop.codm.de/en/automation/wledpixel/32/pixel-range-extender
+    retrieved: '2026-12-30'
+    notes: "'Available, delivery time: 1-3 days'"
+  notes:
+    - url: https://docs.codm.de/en/wled/range-extender/
+      retrieved: '2026-12-30'
+      notes:
+        "'Range up to 250m, theoretical maximum 1200m'; 'several OUT modules can be supplied with
+        one IN module of the range extender'; 'load with a maximum of 10A'"
+    - url: https://docs.codm.de/assets/wled-range-extender/en/codm-wled-range-extender-0.4-quick-start-1.0-en.pdf
+      retrieved: '2026-12-30'
+      notes: The 2024 quick start says 'Range up to 500m'; the maker's page and shop now say 250 m
+  electrical.supply_voltage:
+    url: https://docs.codm.de/en/wled/range-extender/
+    retrieved: '2026-12-30'
+    notes: "'The IN module can be supplied with 5-24V.'"
+  io.differential:
+    url: https://docs.codm.de/en/wled/range-extender/
+    retrieved: '2026-12-30'
+    notes: "'converts the 800kHz signal of the WLED Controller into a signal on a differential pair
+      (RS-485)'"

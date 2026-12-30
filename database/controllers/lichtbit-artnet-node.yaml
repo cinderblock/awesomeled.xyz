@@ -1,0 +1,124 @@
+name: LichtBit Art-Net Node
+status: active
+creator:
+  name: LichtBit
+  url: https://lichtbit.etsy.com
+  page: https://github.com/mdethmers/ESP32-Artnet-Node-receiver
+notes: 'Open-source Art-Net and sACN node for stage software such as Resolume Arena or MadMapper: 4
+  outputs of up to 1020 RGB pixels, over wired Ethernet or Wi-Fi. A small screen shows its address,
+  and a web page sets it up. Build it from the published design, or buy it assembled. WLED can replace
+  its firmware.'
+inputs:
+  physical:
+    Ethernet: true
+    Wi-Fi:
+      - 2.4GHz
+    buttons: 1
+  protocols:
+    - Art-Net
+    - sACN
+  standalone: false
+outputs:
+  count: 4
+  connector: Screw terminals
+  driver:
+    buffered: true
+  clocked: selectable
+  fuse: Car fuse per output, about 8 A
+  pixels:
+    max_per_output: 1020
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2815
+    - APA102
+power:
+  voltage:
+    min: 5
+    max: 24
+aliases:
+  - ESP32-Artnet-Node-receiver
+core:
+  family: ESP32
+features:
+  - 128 × 32 OLED display
+  - Groups up to 16 pixels into one address
+  - Newer boards measure supply voltage, current, power, and temperature
+  - Updates over the network
+images:
+  - file: lichtbit-artnet-node.webp
+    source: https://github.com/mdethmers/ESP32-Artnet-Node-receiver/blob/main/Img/Node.jpg
+    credit: LichtBit
+price: 82
+price_source:
+  vendor: Tindie
+  url: https://www.cnx-software.com/2026/05/27/lichtbit-open-source-esp32-art-net-sacn-neopixels-controller-can-drive-up-to-2720-rgb-leds/
+  retrieved: '2026-12-30'
+  notes:
+    Assembled, as reported by CNX Software on 2026-05-27; the maker now points to Etsy, whose page
+    could not be read
+software:
+  firmware:
+    - WLED
+  works_with:
+    - Resolume Arena
+    - MadMapper
+    - xLights
+sources:
+  status:
+    url: https://github.com/mdethmers/ESP32-Artnet-Node-receiver
+    retrieved: '2026-12-30'
+    notes: "'NOW FOR SALE'; firmware 1.4.1"
+  inputs.protocols:
+    url: https://github.com/mdethmers/ESP32-Artnet-Node-receiver
+    retrieved: '2026-12-30'
+    notes: "'Art-Net, sACN (E1.31), or both at the same time.'"
+  inputs.physical:
+    url: https://github.com/mdethmers/ESP32-Artnet-Node-receiver
+    retrieved: '2026-12-30'
+    notes: "'Ethernet (W5500) and Wi-Fi.'"
+  inputs.standalone:
+    url: https://github.com/mdethmers/ESP32-Artnet-Node-receiver
+    retrieved: '2026-12-30'
+    notes: Without network data it only shows a fixed color, a color fade, or a test pattern
+  outputs.count:
+    url: https://github.com/mdethmers/ESP32-Artnet-Node-receiver
+    retrieved: '2026-12-30'
+    notes: "'4 outputs with up to 6 universes each, 24 universes in total.'"
+  outputs.pixels.max_per_output:
+    url: https://github.com/mdethmers/ESP32-Artnet-Node-receiver
+    retrieved: '2026-12-30'
+    notes: "'WS2812 RGB runs at about 49 fps with 4 universes per output (680 LEDs) and about 32 fps
+      with 6 (1020 LEDs).'"
+  outputs.protocols:
+    url: https://github.com/mdethmers/ESP32-Artnet-Node-receiver
+    retrieved: '2026-12-30'
+    notes: "'WS2805, WS2811, WS2812, WS2813, WS2814, WS2815 (tested)'; 'SPI-based APA102-style LEDs
+      (tested)'"
+  outputs.fuse:
+    - url: https://github.com/mdethmers/ESP32-Artnet-Node-receiver
+      retrieved: '2026-12-30'
+      notes: "'car fuses for protection and screw terminals for easy connections'"
+    - url: https://www.cnx-software.com/2026/05/27/lichtbit-open-source-esp32-art-net-sacn-neopixels-controller-can-drive-up-to-2720-rgb-leds/
+      retrieved: '2026-12-30'
+      notes: "'Individual ~8A automotive resettable fuse protection per LED output channel'"
+  power.voltage:
+    url: https://www.cnx-software.com/2026/05/27/lichtbit-open-source-esp32-art-net-sacn-neopixels-controller-can-drive-up-to-2720-rgb-leds/
+    retrieved: '2026-12-30'
+    notes: "'Wide 5V to 24V DC input voltage range'"
+  software.firmware:
+    url: https://www.cnx-software.com/2026/05/27/lichtbit-open-source-esp32-art-net-sacn-neopixels-controller-can-drive-up-to-2720-rgb-leds/
+    retrieved: '2026-12-30'
+    notes: "'the LichtBit board also supports the WLED framework'"
+  software.works_with:
+    url: https://www.cnx-software.com/2026/05/27/lichtbit-open-source-esp32-art-net-sacn-neopixels-controller-can-drive-up-to-2720-rgb-leds/
+    retrieved: '2026-12-30'
+    notes: "'Resolume Arena, MadMapper, or xLights'"
+technical_notes:
+  - All outputs share one clock line for APA102-style pixels, on GPIO17.
+  - The Ethernet port needs a switch or a crossover cable; a straight cable to a computer does not work.
+  - 'Frame rate falls with length: about 49 fps with 680 RGB pixels per output, and about 32 fps with
+    1020.'

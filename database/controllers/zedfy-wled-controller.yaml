@@ -1,0 +1,118 @@
+name: Zedfy WLED Controller
+status: active
+creator:
+  name: Zedfy
+  url: https://zedfy.shop
+  page: https://www.zedfy.shop/zedfy-wled-controller
+notes: Boxed WLED controller from Berlin that takes any supply from 5 to 24 V with no jumper to set,
+  and passes up to 13 A through to the strips. Drives 4 strips with no clock wire, or 2 with one. Also
+  sold with a microphone or an audio jack, for effects that follow music.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 4
+  connector: Screw terminals, 0.5-2.5 mm²
+  clocked: selectable
+  pixels:
+    max_per_output: 1024
+  protocols:
+    - WS2811
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2815
+    - WS2805
+    - SK6812
+    - SK6805
+    - GS8208
+    - TM1814
+    - APA102
+    - SK9822
+    - WS2801
+    - LPD8806
+power:
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 13
+case:
+  dimensions: 78 × 46.5 × 22 mm
+core:
+  family: ESP32
+features:
+  - Versions with a microphone or an audio jack
+  - Ethernet adapter sold separately
+images:
+  - file: zedfy-wled-controller.webp
+    source: https://www.zedfy.shop/zedfy-wled-controller
+    credit: Zedfy
+price:
+  amount: 49.9
+  currency: EUR
+price_source:
+  vendor: Zedfy
+  url: https://www.zedfy.shop/zedfy-wled-controller
+  part: C012
+  retrieved: '2026-12-30'
+  notes: Basic version, incl. German VAT; microphone +€5, audio jack +€10
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'Sofort verfügbar'"
+  inputs.protocols:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'E1.31, Art-Net, DDP and TPM2.net'"
+  inputs.physical:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'WiFi Standard: IEEE 802.11 b/g/n, 2.4 GHz'"
+  outputs.count:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'2 mit CLK oder 4 ohne CLK'"
+  outputs.connector:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'Schraubklemmen, Kabelquerschnitt: 0,5 … 2,5 mm2'"
+  outputs.pixels.max_per_output:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'1024 (keine richtige Limitierung max. 4096 LEDs)'"
+  outputs.protocols:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'Der Zedfy WLED Controller kann folgenden LED Typen steuern'"
+  power.voltage:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'Versorgungsspannung: 4.7 V bis 24.3 V'"
+  power.current:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'bis zu 13 A (je nach Kabelquerschnitt und Umgebung)'"
+  case.dimensions:
+    url: https://www.zedfy.shop/zedfy-wled-controller
+    retrieved: '2026-12-30'
+    notes: "'Abmessung: 78x46.5x22 mm'"
+  core.family:
+    url: https://github.com/wled/WLED-Docs/blob/main/docs/basics/compatible-controllers.md
+    retrieved: '2026-12-30'
+    notes: "'Enclosure Controller for 5V / 12V / 24V LED Stripes Based on ESP32 for Commercial Use.'"
+technical_notes:
+  - 'Wire size sets the current it can pass: 3 A at 0.5 mm², 6 A at 0.75 mm², 9 A at 1 mm², and 13 A from
+    1.5 mm².'
+  - Strip 1 is GPIO16 with its clock on GPIO12; strip 2 is GPIO18 with its clock on GPIO13.
