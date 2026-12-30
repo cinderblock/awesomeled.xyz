@@ -35,9 +35,9 @@ electrical:
   led_voltage_notes: The sheet's 26V is what the R/G/B outputs withstand (VDS max); the built-in LEDs share the 5V supply
   supply_voltage: 5V
   gpio:
-    min: 3.5V
+    min: 3.4V
+    min_notes: Typical; the sheet gives no minimum
     max: 5V
-  channel_current: 20mA
   quiescent_current: 1mA
   wattage: 250mW
 other_links:
@@ -81,6 +81,14 @@ sources:
     url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
     retrieved: '2026-12-25'
     notes: "p6, section 13: 'The data structure of 24bit'"
+  electrical.gpio.min:
+    url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
+    retrieved: '2026-11-28'
+    notes: "p4: 'The signal input flip threshold VIH' 3.4 V in the typical column, VDD=5.0V; VIL 1.6 V"
+  electrical.quiescent_current:
+    url: https://neon-world.com/uploads/soft/20170622/1498136682.pdf
+    retrieved: '2026-11-28'
+    notes: "p4: 'Static power consumption IDD' 1 mA (typical)"
 technical_notes:
   - WS2812 protocol compatible clone from APA Electronics
   - Available in very small 1212 package size
