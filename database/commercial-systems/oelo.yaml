@@ -1,0 +1,42 @@
+name: Oelo
+status: active
+creator:
+  name: Oelo
+  url: https://www.oelo.com/
+notes:
+  Lights that stay up all year behind a cover along the roofline, installed by a dealer or by you.
+  Each LED can have its own color. They run on 36 V and are rated IP68. One control unit powers up to
+  600 lights, controls up to 6,000, and has six outputs, so parts of a building can be separate zones
+  in the maker's app. No price is published.
+core_tech: Oelo Evolution app and control unit
+images:
+  - file: oelo.webp
+    source: https://www.oelo.com/
+    credit: Oelo
+links:
+  product: https://www.oelo.com/
+pricing:
+  tier: full-experience
+sources:
+  status:
+    url: https://www.oelo.com/
+    retrieved: '2026-12-30'
+    notes: The maker takes quote requests on this page
+  notes:
+    url: https://www.oelo.com/faq/
+    retrieved: '2026-12-30'
+    notes: "'Each individual LED can be set to a different color.'; 'provides power for up to 600
+      lights and regulates Oelo's lighting functions (up to 6,000 lights)'; 'Our lights are IP68-rated';
+      'seven (7) years if dealer installed, and five (5) years if self-installed'"
+  specs.dedicated_psu:
+    url: https://www.oelo.com/faq/
+    retrieved: '2026-12-30'
+    notes: "'Our lights are all low voltage and run on 36v power supplies, which plug into standard
+      120v plugs.'"
+  pricing.tier:
+    url: https://www.oelo.com/
+    retrieved: '2026-12-30'
+    notes: "Sold by quote: 'GET YOUR FREE QUOTE'"
+specs:
+  dedicated_psu: true
+target_market: Homes and businesses

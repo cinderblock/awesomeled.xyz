@@ -1,0 +1,67 @@
+name: EverLights ClickLights
+status: active
+creator:
+  name: EverLights
+  url: https://myeverlights.com/
+notes:
+  "Eave lights that stay up all year, sold as a kit to install yourself: light strands, aluminum
+  channel, power supply, wireless receiver, and a bridge for the maker's app. Each light can be set
+  separately and has a white LED beside the colors, about 70 lumens. They face outward or downward,
+  run on 24 V, and are rated IP68. The maker doesn't say how many lights are in a strand."
+core_tech: EverLights app and Smart Bridge
+links:
+  product: https://myeverlights.com/product/clicklights-bundle-preview/
+pricing:
+  tier: plug-and-play
+  examples:
+    - item: ClickLights bundle, 50 ft
+      price: 840
+      source:
+        vendor: EverLights
+        url: https://myeverlights.com/product-category/clicklights-diy-bundles
+        retrieved: '2026-12-30'
+        notes: Sale price; regular price $1,050
+    - item: ClickLights bundle, 100 ft
+      price: 1340
+      source:
+        vendor: EverLights
+        url: https://myeverlights.com/product-category/clicklights-diy-bundles
+        retrieved: '2026-12-30'
+        notes: Sale price; regular price $1,675
+    - item: ClickLights bundle, 200 ft
+      price: 2340
+      source:
+        vendor: EverLights
+        url: https://myeverlights.com/product-category/clicklights-diy-bundles
+        retrieved: '2026-12-30'
+        notes: Sale price; regular price $2,925
+sources:
+  status:
+    url: https://myeverlights.com/product-category/clicklights-diy-bundles
+    retrieved: '2026-12-30'
+    notes: Bundles from 50 to 450 ft on sale
+  notes:
+    url: https://myeverlights.com/product/clicklights-bundle-preview/
+    retrieved: '2026-12-30'
+    notes:
+      "'You can control individual lights to create billions of color combinations, set patterns,
+      and adjust brightness to suit any occasion.'; '70 Lumens'; 'IP68 weatherproof'; '24V Power
+      Supply'; 'outward facing for more bold color or downward facing for more light on house'"
+  specs.color_type:
+    url: https://myeverlights.com/
+    retrieved: '2026-12-30'
+    notes: "'All Colors & True Warm White'"
+  specs.dedicated_psu:
+    url: https://myeverlights.com/product/clicklights-bundle-preview/
+    retrieved: '2026-12-30'
+    notes:
+      "'The ClickLights bundle includes everything you need for a full installation: light strands,
+      mounting channels, end caps, connectors, power supply, and access to our mobile control app.'"
+  pricing.tier:
+    url: https://myeverlights.com/product/clicklights-bundle-preview/
+    retrieved: '2026-12-30'
+    notes: "'The ClickLights bundle is designed specifically for DIY installation.'"
+specs:
+  color_type: RGBW
+  dedicated_psu: true
+target_market: Homes

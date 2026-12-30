@@ -1,0 +1,54 @@
+name: JellyFish Lighting eave lights
+status: active
+creator:
+  name: JellyFish Lighting
+  url: https://jellyfishlighting.com/
+notes:
+  Eave lights that stay up all year, installed by a dealer in a metal track matched to the house.
+  Each light is its own pixel, takes WS2811 data, and uses less than 1 W. Lights are 6, 9, or 16 in
+  apart and rated IP67. They run on 48 V, up to 250 ft per power supply. The maker's app and controller
+  run them. No price is published.
+core_tech: JellyFish app and controller
+images:
+  - file: jellyfish-eave-lights.webp
+    source: https://jellyfishlighting.com/product/jelly-lights
+    credit: JellyFish Lighting
+links:
+  product: https://jellyfishlighting.com/product/jelly-lights
+pricing:
+  tier: full-experience
+sources:
+  status:
+    url: https://jellyfishlighting.com/product/jelly-lights
+    retrieved: '2026-12-30'
+    notes: The maker takes quote requests on this page
+  notes:
+    - url: https://jellyfishlighting.com/product/jelly-lights
+      retrieved: '2026-12-30'
+      notes:
+        '''Data mode''; ''WS2811''; ''48V DC low voltage for lighting''; ''250 feet of lights, more
+        power supplies can be added by controller to power more lights.''; ''Less than 1 W of power on
+        full bright white''; ''6", 9", or 16" between lights'''
+    - url: https://jellyfishlighting.com/
+      retrieved: '2026-12-30'
+      notes:
+        "'Individually addressable'; 'Command each light individually, effortlessly curating the
+        perfect ambiance for your home.'"
+  specs.color_type:
+    url: https://jellyfishlighting.com/product/jelly-lights
+    retrieved: '2026-12-30'
+    notes: "'Full spectrum RGB'; '3 per light'"
+  specs.dedicated_psu:
+    url: https://jellyfishlighting.com/product/jelly-lights
+    retrieved: '2026-12-30'
+    notes: "'48V DC low voltage for lighting'"
+  pricing.tier:
+    url: https://jellyfishlighting.com/product/jelly-lights
+    retrieved: '2026-12-30'
+    notes:
+      "Sold by quote: 'Request Quote'; 'Our team will color match the track to your soffit during
+      initial measurements'"
+specs:
+  color_type: RGB
+  dedicated_psu: true
+target_market: Homes and businesses

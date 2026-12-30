@@ -1,0 +1,53 @@
+name: Trimlight
+status: active
+creator:
+  name: Trimlight
+  url: https://trimlight.com/
+notes: Eave lights that stay up all year in a patented channel, installed by a dealer. Each bulb is
+  controlled separately from the maker's app. The Trimlight 3L bulb uses 0.9 W, and the system runs
+  on 12 V. Three light spacings are offered. The maker's product warranty ends if you install it yourself.
+  No price is published.
+core_tech: Trimlight Edge app and controller
+images:
+  - file: trimlight.webp
+    source: https://trimlight.com/products/permanent-holiday-lighting
+    credit: Trimlight
+links:
+  product: https://trimlight.com/products/permanent-holiday-lighting
+pricing:
+  tier: full-experience
+sources:
+  status:
+    url: https://trimlight.com/products/permanent-holiday-lighting
+    retrieved: '2026-12-30'
+    notes: Sold through dealers
+  notes:
+    - url: https://trimlight.com/
+      retrieved: '2026-12-30'
+      notes:
+        "'Permanent holiday lights use individually controlled LED bulbs installed along the roofline
+        of a home.'; 'Trimlight also offers three different spacing options for your lights.'"
+    - url: https://trimlight.com/faq
+      retrieved: '2026-12-30'
+      notes:
+        "'Trimlight runs on safe, low-voltage 12V power'; 'consuming just .9 watts of energy per
+        bulb'; 'choosing this path will nullify your lifetime product warranty'"
+  specs.color_type:
+    url: https://trimlight.com/faq
+    retrieved: '2026-12-30'
+    notes: "'With RGB lights pure white is using a combination of red, green and blue to create the
+      color.'"
+  specs.dedicated_psu:
+    url: https://trimlight.com/faq
+    retrieved: '2026-12-30'
+    notes: "'Trimlight runs on safe, low-voltage 12V power'"
+  pricing.tier:
+    url: https://trimlight.com/faq
+    retrieved: '2026-12-30'
+    notes:
+      "'Trimlight pricing varies depending on what part of the country you live in, specific pricing
+      can be provided by local dealers in your area.'"
+specs:
+  color_type: RGB
+  dedicated_psu: true
+target_market: Homes and businesses
