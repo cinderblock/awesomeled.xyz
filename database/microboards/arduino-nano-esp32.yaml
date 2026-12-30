@@ -1,0 +1,117 @@
+name: Arduino Nano ESP32
+status: active
+release_year: 2023
+creator:
+  name: Arduino
+  page: https://store-usa.arduino.cc/products/nano-esp32
+notes: ESP32-S3 board with Wi-Fi and Bluetooth in the shape of the Arduino Nano. Its pins work at 3.3 V, unlike the older 5 V Nano.
+power:
+  voltage:
+    min: 6V
+    max: 21V
+  gpio_voltage: 3.3V
+aliases:
+  - Nano ESP32
+compute:
+  soc: ESP32-S3
+  cpu: 2× Xtensa LX7
+  isa: Xtensa
+  clock_speed: 240MHz
+  flash: 16MB
+  ram: 512kB
+  ram_notes: plus 8MB PSRAM
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: 5.0 LE
+  usb: USB-C
+  serial: true
+datasheet:
+  url: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
+  version: Rev 13
+  language: en
+  date: '2026-12-23'
+images:
+  - file: arduino-nano-esp32.webp
+    source: https://store-usa.arduino.cc/products/nano-esp32
+    credit: Arduino
+io:
+  max_outputs: 4 # ESP32-S3: 4 RMT TX channels
+  max_outputs_notes: WLED drives up to 12, pins permitting
+price:
+  - name: Without headers
+    price: 18.3
+    sku: ABX00092
+  - name: With headers
+    price: 19.3
+    sku: ABX00083
+    url: https://store-usa.arduino.cc/products/nano-esp32-with-headers
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Arduino Store USA
+  url: https://store-usa.arduino.cc/products/nano-esp32
+related:
+  - type: variant
+    ref: microboards/arduino-nano
+    notes: The 5 V AVR board whose shape it shares
+    source:
+      url: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "'a Nano form factor board based on the ESP32-S3'"
+sources:
+  status:
+    url: https://store-usa.arduino.cc/products/nano-esp32
+    retrieved: '2026-12-30'
+    notes: in stock, $18.30 without headers
+  release_year:
+    url: https://blog.arduino.cc/2023/07/17/introducing-the-nano-esp32-thats-iot/
+    retrieved: '2026-12-30'
+    notes: "Post of 2023-07-17: 'The Nano ESP32 is now available on the Arduino Store!'"
+  aliases:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: The manual calls the board 'Nano ESP32'
+  power.voltage:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'VIN range is 6-21 V'"
+  power.gpio_voltage:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'All digital & analog pins on the Nano ESP32 are 3.3 V. Do not connect any higher voltage devices to any of the pins'"
+  compute.soc:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'based on the ESP32-S3 (embedded in the NORA-W106-10B from u-blox)'; 'Up to 240 MHz'; '512 kB SRAM'"
+  compute.cpu:
+    url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'Xtensa 32-bit LX7 dual-core microprocessor'"
+  compute.flash:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'Nano ESP32 features a 128 Mbit (16 MB) external flash'; the module 'includes 8 MB of embedded PSRAM'"
+  connectivity.wifi:
+    url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'2.4 GHz Wi-Fi (IEEE 802.11b/g/n)'"
+  connectivity.bluetooth:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'The NORA-W106-10B module supports Bluetooth LE v5.0'"
+  connectivity.usb:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'The Nano ESP32 has one USB-C port, used to power and program your board as well as sending & receiving serial communication'"
+  io.max_outputs:
+    - url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "RMT: 'Four TX channels'"
+    - url: https://kno.wled.ge/features/multi-strip/
+      retrieved: '2026-12-30'
+      notes: "WLED reaches more by adding the chip's parallel I2S output: 'ESP32-S3: 12 led strips (with parallel I2S)'"
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: "'ESP32-S3: 12 led strips (with parallel I2S)'"

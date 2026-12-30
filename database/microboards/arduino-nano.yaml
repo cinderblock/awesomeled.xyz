@@ -1,0 +1,64 @@
+name: Arduino Nano
+status: active
+release_year: 2008
+creator:
+  name: Arduino
+  page: https://store-usa.arduino.cc/products/arduino-nano
+notes: Breadboard-sized Arduino with 5 V pins and an 8-bit chip of the same family as the Uno Rev3. Its 2 kB of RAM limits how many pixels it can drive.
+power:
+  voltage:
+    min: 7V
+    max: 15V
+  gpio_voltage: 5V
+compute:
+  soc: ATmega328
+  cpu: AVR
+  isa: AVR
+  clock_speed: 16MHz
+  flash: 32kB
+  flash_notes: 2kB used by the bootloader
+  ram: 2kB
+  linux: false
+connectivity:
+  usb: Mini-USB (FTDI)
+  serial: true
+datasheet:
+  url: https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf
+  version: Rev 6
+  language: en
+  date: '2026-12-23'
+images:
+  - file: arduino-nano.webp
+    source: https://store-usa.arduino.cc/products/arduino-nano
+    credit: Arduino
+price: 25.7
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Arduino Store USA
+  part: A000005
+  url: https://store-usa.arduino.cc/products/arduino-nano
+sources:
+  status:
+    url: https://store-usa.arduino.cc/products/arduino-nano
+    retrieved: '2026-12-30'
+    notes: in stock, $25.70
+  release_year:
+    url: https://blog.arduino.cc/2008/05/15/arduino-nano-all-in-one-design-for-breadboard-use/
+    retrieved: '2026-12-30'
+    notes: "Post of 2008-05-15: 'The new Arduino Nano is the smallest and most versatile Arduino board yet.' That first version had an ATmega168"
+  power.voltage:
+    url: https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'7-15V unregulated external power supply (pin 30)'. The store page gives a wider range: '6-20V unregulated external power supply (pin 30)'"
+  power.gpio_voltage:
+    url: https://store-usa.arduino.cc/products/arduino-nano
+    retrieved: '2026-12-30'
+    notes: "'Each of the 14 digital pins on the Nano can be used as an input or output, using pinMode(), digitalWrite(), and digitalRead() functions. They operate at 5 volts.'"
+  compute.soc:
+    url: https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'ATmega328 Microcontroller'; 'Achieve up to 16 MIPS for 16 MHz clock frequency'; '32 kB of which 2 KB used by bootloader'; '2 kB internal SRAM'"
+  connectivity.usb:
+    url: https://store-usa.arduino.cc/products/arduino-nano
+    retrieved: '2026-12-30'
+    notes: "'can be powered via the Mini-B USB connection'; pins 0 and 1 'are connected to the corresponding pins of the FTDI USB-to-TTL Serial chip'"

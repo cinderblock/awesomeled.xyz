@@ -1,0 +1,70 @@
+name: Arduino Uno Rev3
+status: active
+release_year: 2011
+creator:
+  name: Arduino
+  page: https://store-usa.arduino.cc/products/arduino-uno-rev3
+notes: The classic beginner's Arduino, with 14 digital pins that work at 5 V. Its 2 kB of RAM limits how many pixels it can drive.
+power:
+  voltage:
+    min: 7V
+    max: 12V
+  gpio_voltage: 5V
+aliases:
+  - Arduino Uno
+  - Arduino UNO R3
+compute:
+  soc: ATmega328P
+  cpu: AVR
+  isa: AVR
+  clock_speed: 16MHz
+  flash: 32kB
+  ram: 2kB
+  linux: false
+connectivity:
+  usb: USB-B (ATmega16U2)
+  serial: true
+datasheet:
+  url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
+  version: Rev 7
+  language: en
+  date: '2026-12-23'
+images:
+  - file: arduino-uno-rev3.webp
+    source: https://store-usa.arduino.cc/products/arduino-uno-rev3
+    credit: Arduino
+price: 27.6
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Arduino Store USA
+  part: A000066
+  url: https://store-usa.arduino.cc/products/arduino-uno-rev3
+sources:
+  status:
+    url: https://store-usa.arduino.cc/products/arduino-uno-rev3
+    retrieved: '2026-12-30'
+    notes: in stock, $27.60
+  release_year:
+    url: https://learn.adafruit.com/arduino-tips-tricks-and-techniques/arduino-uno-faq
+    retrieved: '2026-12-30'
+    notes: '''During fall of 2011, the Arduino team revealed that there will be a new minor revision of the classic Arduino, the "UNO R3"''; ''not available to resellers until December 1st or so'''
+  aliases:
+    url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: The user manual's title is 'Arduino UNO R3', SKU A000066; the store page's text says 'Arduino Uno'
+  power.voltage:
+    url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'DC Barrel Jack Voltage Range' 7 to 12 V. The store page also gives a wider limit: 'The board can operate on an external supply from 6 to 20 volts.'"
+  power.gpio_voltage:
+    url: https://store-usa.arduino.cc/products/arduino-uno-rev3
+    retrieved: '2026-12-30'
+    notes: "'Each of the 14 digital pins on the Uno can be used as an input or output, using pinMode(), digitalWrite(), and digitalRead() functions. They operate at 5 volts.'"
+  compute.soc:
+    url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'the well-known ATmega328P'; 'AVR CPU at up to 16 MHz', '32 kB Flash', '2 kB SRAM'"
+  connectivity.usb:
+    url: https://store-usa.arduino.cc/products/arduino-uno-rev3
+    retrieved: '2026-12-30'
+    notes: "'it features the Atmega16U2 (Atmega8U2 up to version R2) programmed as a USB-to-serial converter'; the datasheet lists a 'USB B Connector'"

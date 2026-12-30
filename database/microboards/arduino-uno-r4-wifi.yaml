@@ -1,0 +1,85 @@
+name: Arduino Uno R4 Wi-Fi
+status: active
+release_year: 2023
+creator:
+  name: Arduino
+  page: https://store-usa.arduino.cc/products/uno-r4-wifi
+notes: The shape and 5 V pins of the Uno Rev3 with a faster 32-bit chip, 16 times the RAM, and an ESP32-S3 module for Wi-Fi and Bluetooth. It has a 12 × 8 matrix of red LEDs.
+power:
+  voltage:
+    min: 6V
+    max: 24V
+  gpio_voltage: 5V
+compute:
+  soc: RA4M1
+  cpu: ARM Cortex-M4
+  isa: ARMv7-M
+  clock_speed: 48MHz
+  flash: 256kB
+  ram: 32kB
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: 5.0 LE
+  usb: USB-C (via ESP32-S3)
+  serial: true
+datasheet:
+  url: https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf
+  version: Rev 12
+  language: en
+  date: '2026-12-23'
+images:
+  - file: arduino-uno-r4-wifi.webp
+    source: https://store-usa.arduino.cc/products/uno-r4-wifi
+    credit: Arduino
+price: 27.5
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Arduino Store USA
+  part: ABX00087
+  url: https://store-usa.arduino.cc/products/uno-r4-wifi
+related:
+  - type: predecessor
+    ref: microboards/arduino-uno-rev3
+    notes: Same shape, pinout, and 5 V pins
+    source:
+      url: https://store-usa.arduino.cc/products/uno-r4-wifi
+      retrieved: '2026-12-30'
+      notes: "The page says the board 'maintains the same form factor, pinout, and 5 V operating voltage as its predecessor, the UNO R3'"
+sources:
+  status:
+    url: https://store-usa.arduino.cc/products/uno-r4-wifi
+    retrieved: '2026-12-30'
+    notes: in stock, $27.50
+  release_year:
+    url: https://blog.arduino.cc/2023/06/26/uno-r4-the-new-dimension-of-making/
+    retrieved: '2026-12-30'
+    notes: "Post of 2023-06-26: 'The revolutionary UNO R4, announced on Arduino Day, is now available on the Arduino Store!'"
+  power.voltage:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'Input voltage from VIN pad / DC Jack' 6 to 24 V"
+  power.gpio_voltage:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'VDD controls the logic level and is connected to the 5V power rail.'"
+  compute.soc:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'RA4M1 series microcontroller from Renesas (R7FA4M1AB3CFM#AA0), based on a 48 MHz Arm Cortex-M4 microprocessor'; '256 kB flash, 32 kB SRAM'"
+  connectivity.wifi:
+    - url: https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "'it features an ESP32-S3 module for Wi-Fi & Bluetooth connectivity'"
+    - url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "'2.4 GHz Wi-Fi (IEEE 802.11b/g/n)'"
+  connectivity.bluetooth:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'Bluetooth 5 LE support'"
+  connectivity.usb:
+    url: https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "The board 'has one USB-C port, used to power and program your board'; section 6.2, 'USB Bridge': the ESP32-S3 carries it unless switched to the RA4M1"
