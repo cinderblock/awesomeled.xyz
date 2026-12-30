@@ -1,0 +1,109 @@
+name: SK9829
+status: active
+release_year: 2025
+creator:
+  name: Opsco Optoelectronics
+  url: https://www.opscoled.com
+notes: A 1.5x1.5mm RGB pixel that takes 16-bit color over a serial-port (UART) line instead of WS2812-style pulses, with adjustable current and very fast PWM
+color:
+  order: RGB
+  channel_bits: 16
+  brightness_control:
+    bits: 8
+    method: current
+    scope: per_channel
+    notes: 'Set by command: 256 steps for each color, below a shared limit of 5, 9, 13, or 17.5mA'
+  pwm_frequency: 31.25kHz
+  pwm_frequency_notes: The lowest; up to 62.5kHz
+data:
+  clocked: false
+  bitrate: 3MHz
+  bitrate_notes: UART at 600kbps to 3Mbps, 8 data bits, no parity
+  pixel_size_bits: 48
+  pixel_size_notes: Plus each byte's start and stop bits, and a header, chip ID, and CRC for each message
+  max_per_string: 511
+datasheet:
+  url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+  version: Rev A2
+  language:
+    - zh-CN
+    - en
+  date: '2026-12-17'
+  discrepancies:
+    - The naming table calls 9829 'the 68 series IC' in English; the Chinese says 9829 series
+    - The overview gives the lowest data rate as 600kbps in Chinese and 800kbps in English; the tables say 600kbps
+electrical:
+  led_voltage: 5V
+  supply_voltage: 3.7-5.5V
+  gpio:
+    min: 3.5V
+  channel_current: 17.5mA
+  channel_current_notes: The highest of four limits; 5mA at power-on
+physical:
+  packages:
+    - '1515'
+  pin_count: 4
+sources:
+  status:
+    url: https://www.opscoled.com/en/download.html?page=2
+    retrieved: '2026-12-30'
+    notes: Opsco's download list offers 'SK9829GBR-EC15-H-000 REV.A2', revised this month
+  release_year:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p13, revision record: '2025-09-27 A0 首次发布 First release'"
+  color.order:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: 'p8, protocol data format: the example for 8 LEDs sends R, G, B for each'
+  color.channel_bits:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Grayscale adjustment: 65536 levels'; p8: 'Iout=GCxDCxPWM_DAA/65536'"
+  color.brightness_control:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: 'p8: global current gain REG0[1:0] of 5 / 9 / 13 / 17.5mA, and an 8-bit current gain for each channel, 0.39% to 100% in 256 steps'
+  color.pwm_frequency:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'PWM frequency' 31.25 to 62.5 KHz"
+  data.bitrate:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Transfer rate' 600 to 3000 Kbps; p7: '芯片采用单线UART接口' (one-wire UART), 1 start bit, 8 data bits, 1, 1.5, or 2 stop bits, no parity, idle high"
+  data.pixel_size_bits:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: 'p8: 协议头(CMD)+chipID+灰度值+8bitCRC校验 (header, chip ID, gray values, 8-bit CRC); 65536 levels for each of three colors'
+  data.max_per_string:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'a single string can support up to 511 cascaded chips at most'"
+  electrical.led_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Forward voltage: 5V 0.02~17.5mA (OUT GRB)'"
+  electrical.supply_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Chip input voltage' 3.7 to 5.5 V"
+  electrical.gpio.min:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: 'p6: VIH 3.5 V minimum, VIL 1.25 V maximum'
+  electrical.channel_current:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'B/G/R output drive current' 0.02 to 17.5 mA; p8: 'default 5mA' (默认为5mA)"
+  physical.packages:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: '1.5x1.5x0.9mm PCB holder package'"
+  technical_notes:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/s7awNMGaSj.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Adaptive bidirectional transmission communication', 'It is equipped with a 16MHz high-precision clock'; p8: message format; p9: forward and reverse wiring"
+technical_notes:
+  - A message is a header (command), a chip ID, the gray values, and an 8-bit CRC. The datasheet does not list the command codes
+  - Data can enter from either end of the chain; the chips find the direction themselves

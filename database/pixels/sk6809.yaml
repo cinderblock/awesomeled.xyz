@@ -1,0 +1,150 @@
+name: SK6809
+status: active
+release_year: 2024
+creator:
+  name: Opsco Optoelectronics
+  url: https://www.opscoled.com
+vendors:
+  - name: Shenzhen Normand Electronic
+    url: https://www.normandled.com
+    page: https://www.normandled.com/Product/view/id/931.html
+notes: 'A 9mA RGB pixel of the SK68xx family with a voltage regulator inside: the 2x2mm part runs from a 5V, 12V, or 24V supply'
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 1kHz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+  version: Rev A/5
+  language:
+    - zh-CN
+    - en
+  date: '2026-12-16'
+  editions:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/eYj7Stawcn.pdf
+      version: Rev A/6
+      language:
+        - zh-CN
+        - en
+      date: '2026-12-17'
+      host: manufacturer
+      notes: SK6809-T52491H6RGBP6-VC-E-A-001, the 24V 5.2x4.9mm package
+electrical:
+  led_voltage: 5-24V
+  led_voltage_notes: SK6809D-EC20; the SK6809-T5249 takes 20-24V
+  supply_voltage: 3.5-24V
+  supply_voltage_notes: 12V typical; 20-24V on the SK6809-T5249
+  gpio:
+    min: 3.25V
+    min_notes: 0.65 × VDD, at a 5V supply; the SK6809-T5249 sheet takes VDD as the 5V that its regulator makes from the 24V
+  channel_current: 9mA
+  channel_current_notes: At 24V the maker recommends no more than 5mA for the SK6809-T5249
+  quiescent_current: 0.2mA
+physical:
+  packages:
+    - '2020'
+    - '5249'
+  pin_count: 4
+related:
+  - type: variant
+    ref: pixels/sk6808
+    notes: 8mA, 5V member of the same SK68xx family
+    source:
+      url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+      retrieved: '2026-12-30'
+      notes: "p3, product naming: 'Refers to the 68 series IC; 9mA current version'"
+sources:
+  status:
+    url: https://www.opscoled.com/en/download.html?page=3
+    retrieved: '2026-12-30'
+    notes: Opsco's download list offers 'SK6809D-EC20-000 REV.A5 CN EN', revised this month
+  release_year:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+    retrieved: '2026-12-30'
+    notes: "p13, revision record: '2024-03-04 A/0 首次发行 First issue'"
+  vendors:
+    url: https://www.normandled.com/Product/view/id/931.html
+    retrieved: '2026-12-30'
+    notes: Normand product page 'SK6809-T52491H4RGBP6-VC-E-A LED'
+  color.order:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+    retrieved: '2026-12-30'
+    notes: "p9: 'High bit first send, send data in GRB order (G7 → G6 → ... B0)'"
+  color.channel_bits:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Grayscale adjustment: 256 levels'"
+  color.pwm_frequency:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'PWM frequency' 1.0 KHz typical"
+  data.protocol:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+    retrieved: '2026-12-30'
+    notes: 'p7: T0H 0.20 / 0.30 / 0.40µs, T1H 0.70 / 0.90µs, symbol period 0.90 to 20µs, reset at least 200µs; three groups of 24-bit data in the data refresh cycle'
+  data.bitrate:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Transfer rate' 800 Kbps typical"
+  data.backup_line:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+    retrieved: '2026-12-30'
+    notes: 'p4: four pins, VDD, DOUT, GND, and DIN (one data input)'
+  electrical.led_voltage:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: '5V@9mA (OUT GRB)'; p6: 'Chip input voltage' 3.5 / 12.0 / 24.0 V"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/eYj7Stawcn.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: '24V@ (default OUT RGB/9MA)'; p6: 'Chip input voltage' 20 to 24 V"
+  electrical.supply_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Chip input voltage VDD' 3.5 / 12.0 / 24.0 V; p5: 'Working voltage' +3.5 to +24.0 V"
+  electrical.gpio.min:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+      retrieved: '2026-12-30'
+      notes: 'p6: VIH 0.65VDD minimum'
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/eYj7Stawcn.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: VIH 0.65*VDD minimum, 'VDD=5V, Internally Regulated Logic Voltage'"
+  electrical.channel_current:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'G/R/B output drive current' 9 mA typical"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/eYj7Stawcn.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'The default current is 9MA, and the actual use is recommended 5mA'"
+  electrical.quiescent_current:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Static power consumption' 0.2 mA typical, VDD=5V"
+  physical.packages:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: '2.0*2.0*0.65mm PCB holder package'"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/eYj7Stawcn.pdf
+      retrieved: '2026-12-30'
+      notes: "p4: '5249: 5.2*4.9*1.4mm', drawn 5.15 x 4.9 x 1.65mm"
+  variants:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/ZYabHf4QWW.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: 'D: Lens color is fog', 'EC20'"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/eYj7Stawcn.pdf
+      retrieved: '2026-12-30'
+      notes: "p4: 'P6: 6 feet', 'VC: 24V'"
+variants:
+  - name: SK6809D-EC20
+    suffix: D-EC20
+    differences: 2.0x2.0x0.65mm package, 3.5-24V
+  - name: SK6809-T5249
+    suffix: -T5249
+    differences: 5.2x4.9mm package with six pins, 20-24V

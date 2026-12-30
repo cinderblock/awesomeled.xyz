@@ -1,0 +1,285 @@
+name: SK6803
+status: active
+release_year: 2019
+creator:
+  name: Opsco Optoelectronics
+  url: https://www.opscoled.com
+vendors:
+  - name: Shenzhen Normand Electronic
+    url: https://www.normandled.com
+    page: https://www.normandled.com/Product/view/id/929.html
+notes: The lowest-current member of the SK68xx family, at 2 to 3mA per color; made for consumer electronics and gaming gear, in packages down to 1.1x1.1mm
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 3.6kHz
+  pwm_frequency_notes: SK6803MINI-EA; 4kHz on the SK6803MINI-E and SK6803RGB-EC10, 4.6kHz on the 12V parts
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order, but the SK6803RGB-EC10 takes RGB
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+  version: Rev A/4
+  language:
+    - zh-CN
+    - en
+  date: '2026-12-17'
+  editions:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/SjysXkp2T6.pdf
+      version: Rev A/2
+      language:
+        - zh-CN
+        - en
+      date: '2026-12-15'
+      host: manufacturer
+      notes: SK6803RGB-EC10WP4-H-DCB-002, the 1.1x1.1x0.9mm package
+    - url: https://datasheet.lcsc.com/datasheet/pdf/f6fab97b8ec0aff4f0449eca20378f8c.pdf
+      version: Rev B/0
+      language:
+        - zh-CN
+        - en
+      date: '2024-07-12'
+      host: distributor
+      notes: SK6803MINI-E-001, LCSC copy; 2.9mA
+    - url: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
+      version: Rev A/1
+      language:
+        - zh-CN
+        - en
+      date: '2024-12-02'
+      host: distributor
+      notes: SK6803HV-P6, the 12V 5050 part (Normand edition)
+    - url: https://www.normandled.com/upload/202502/SK6803MINI-HB-HV%20LED%20Datasheet.pdf
+      version: Rev A/1
+      language:
+        - zh-CN
+        - en
+      date: '2024-12-02'
+      host: distributor
+      notes: SK6803MINI-HB-HV, the 12V 3.7x3.5mm part (Normand edition)
+    - url: https://www.normandled.com/upload/202609/SK6803-T52491H4RGBP6-VC-E-A%20LED%20Datasheet.pdf
+      version: Rev A/1
+      language:
+        - zh-CN
+        - en
+      date: '2026-04-09'
+      host: distributor
+      notes: SK6803-T52491H4RGBP6-VC-E-A, the 24V 5249 part (Normand edition)
+    - url: https://www.normandled.com/upload/202502/SK6803RGB-EC4004-A%20LED%20Datasheet.pdf
+      version: Rev A/0
+      language:
+        - zh-CN
+        - en
+      date: '2025-01-10'
+      host: distributor
+      notes: SK6803RGB-EC4004-A, the side-emitting 4.0x0.45mm package (Normand edition)
+  discrepancies:
+    - The SK6803MINI-E sheet's overview says 5mA, but its tables say 3mA (2.9mA typical)
+electrical:
+  led_voltage: 5V
+  led_voltage_notes: The HV parts take 12V, and the SK6803-T5249 takes 24V
+  supply_voltage: 3.7-5.5V
+  supply_voltage_notes: 10-13.5V on the 12V parts
+  gpio:
+    min: 3.5V
+    min_notes: 0.7 × VDD on the SK6803RGB-EC10 and SK6803MINI-E, at a 5V supply; the SK6803MINI-EA sheet asks for 0.6 × VDD, and the 12V parts for 0.5 × VDD
+  channel_current: 3mA
+  channel_current_notes: 2.1mA on the SK6803MINI-EA, the 12V parts, and the 24V part
+  quiescent_current: 0.3mA
+physical:
+  packages:
+    - '3528'
+    - '1010'
+    - '2018'
+    - '3227'
+    - '4004'
+    - '5050'
+    - '5249'
+  pin_count: 4
+price:
+  - qty: 5
+    price: 0.0866
+    sku: SK6803MINI-E-001
+  - qty: 500
+    price: 0.0523
+    sku: SK6803MINI-E-001
+  - qty: 4000
+    price: 0.0432
+    sku: SK6803MINI-E-001
+price_source:
+  vendor: LCSC
+  part: C5242955
+  url: https://www.lcsc.com/product-detail/C5242955.html
+  retrieved: '2026-12-30'
+related:
+  - type: variant
+    ref: pixels/sk6805
+    notes: 5mA member of the same SK68xx family
+    source:
+      url: https://datasheet.lcsc.com/datasheet/pdf/f6fab97b8ec0aff4f0449eca20378f8c.pdf
+      retrieved: '2026-12-30'
+      notes: "p3, product naming: 'Refers to the 68 series IC; 3mA current version'"
+sources:
+  status:
+    - url: https://www.opscoled.com/products/opsco-sk6803-ec-series-built-in-ic-1010-rgb-true-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: Opsco's product page for the 'SK6803 EC Series', '5V@3mA (OUT GRB)'
+    - url: https://www.opscoled.com/en/download.html?page=6
+      retrieved: '2026-12-30'
+      notes: Opsco's download list offers 'SK6803MINI-EA-002 ... REV. A4', revised this month
+  release_year:
+    url: https://datasheet.lcsc.com/datasheet/pdf/f6fab97b8ec0aff4f0449eca20378f8c.pdf
+    retrieved: '2026-12-30'
+    notes: "p13, revision record: '2019-11-25 01 初始文件 Initial Document'"
+  vendors:
+    url: https://www.normandled.com/Product/view/id/929.html
+    retrieved: '2026-12-30'
+    notes: Normand product page 'SK6803RGB-EC4004-A LED'
+  color.order:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+      retrieved: '2026-12-30'
+      notes: "p8: 'High bit first send, send data in GRB order (G7 → G6 → ... B0)'"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/SjysXkp2T6.pdf
+      retrieved: '2026-12-30'
+      notes: "p9: 'High bit first send, send data in RGB order (R7 → R6 → ... B0)'"
+  color.channel_bits:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Grayscale adjustment: 256 levels'"
+  color.pwm_frequency:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'PWM frequency' 3.6 KHz typical"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/SjysXkp2T6.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'PWM frequency' 3 / 4 / 5 KHz"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/f6fab97b8ec0aff4f0449eca20378f8c.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'PWM frequency' 4.0 KHz typical"
+    - url: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'PWM frequency' 4.6 KHz typical"
+  data.protocol:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+    retrieved: '2026-12-30'
+    notes: 'p7: T0H 0.20 / 0.30 / 0.40µs, T1H 0.70 / 0.90 / 1.00µs, symbol period 0.9 to 20µs, reset over 200µs; three groups of 24-bit data in the data refresh cycle'
+  data.bitrate:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Transfer rate' 800 Kbps typical"
+  data.backup_line:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+    retrieved: '2026-12-30'
+    notes: 'p4: four pins, GND, DIN, VDD, and DOUT (one data input)'
+  electrical.led_voltage:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: 'Forward voltage: 5V@2.1mA (OUT GRB)'"
+    - url: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: 'VCC: 12V'"
+    - url: https://www.normandled.com/upload/202609/SK6803-T52491H4RGBP6-VC-E-A%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: 'Forward voltage: 24V@2.1mA (OUT GRB)'"
+  electrical.supply_voltage:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'Chip input voltage' 3.7 / 5.0 / 5.5 V"
+    - url: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'Chip input voltage' 10 / 12 / 13.5 V"
+  electrical.gpio.min:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/SjysXkp2T6.pdf
+      retrieved: '2026-12-30'
+      notes: 'p6: VIH 0.7VDD minimum'
+    - url: https://datasheet.lcsc.com/datasheet/pdf/f6fab97b8ec0aff4f0449eca20378f8c.pdf
+      retrieved: '2026-12-30'
+      notes: 'p6: VIH 0.7*VDD minimum, at VDD=5.0V'
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+      retrieved: '2026-12-30'
+      notes: 'p6: VIH 0.6*VDD minimum, at VDD=5.0V'
+    - url: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: 'p6: VIH 0.5*VDD minimum, at VDD=5.0V'
+  electrical.channel_current:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/SjysXkp2T6.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: '6803: Refers to the 68 series IC; 3mA current version'; p6: 2 / 2.5 / 3 mA"
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/HmAEszrFpc.pdf
+      retrieved: '2026-12-30'
+      notes: "p3: 'Refers to the 6803 series IC; 2.1mA current version'"
+    - url: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: 'p6: 2.1 mA typical'
+  electrical.quiescent_current:
+    - url: https://yunpan.cdn.site.joinf.com/5661500355682615/SjysXkp2T6.pdf
+      retrieved: '2026-12-30'
+      notes: "p6: 'Static power consumption' 0.15 / 0.3 / 0.45 mA"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/f6fab97b8ec0aff4f0449eca20378f8c.pdf
+      retrieved: '2026-12-30'
+      notes: 'p6: 0.3 mA typical'
+  physical.packages:
+    - url: https://www.opscoled.com/products/opsco-sk6803smini-led-chip-smd-built-in-ic-5050-rgb-dream-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: "'Built-in IC 3528 RGB', '3.2*2.8*1.78mm'"
+    - url: https://www.opscoled.com/products/opsco-sk6803-ec-series-built-in-ic-1010-rgb-true-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: "'Built-in IC 1010 RGB', '1.1*1.1*0.33mm'"
+    - url: https://www.opscoled.com/products/opsco-sk6803d-ec-series-built-in-ic-2018-rgb-true-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: "'Built-in IC 2018 RGB', '2.0*1.8*0.7mm'"
+    - url: https://www.opscoled.com/products/opsco-sk6803d-ec-series-built-in-ic-3227-rgb-true-color-full-color-led-light-chip.html
+      retrieved: '2026-12-30'
+      notes: "'Built-in IC 3227 RGB', '3.2*2.7*1.08mm'"
+    - url: https://www.normandled.com/upload/202502/SK6803RGB-EC4004-A%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: 'p4: 4 x 0.45mm, 1.08mm high'
+    - url: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: 'p4: 5.0 x 5.0mm body'
+    - url: https://www.normandled.com/upload/202609/SK6803-T52491H4RGBP6-VC-E-A%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "p4: '5249: 5.2*4.9*1.4mm'"
+  variants:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/f6fab97b8ec0aff4f0449eca20378f8c.pdf
+      retrieved: '2026-12-30'
+      notes: "SK6803MINI-E: p3, '3.2*2.8*1.78mm', '3mA current version'"
+    - url: https://www.normandled.com/upload/202502/SK6803MINI-HB-HV%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: 'SK6803MINI-HB-HV: p4, 3.7 x 3.5mm, six pins; p6, chip input voltage 10 / 12 / 13.5 V, 2.1 mA'
+    - url: https://www.normandled.com/upload/202502/SK6803HV-P6%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: 'SK6803HV-P6: p4, 5.0 x 5.0mm, six pins'
+    - url: https://www.normandled.com/upload/202609/SK6803-T52491H4RGBP6-VC-E-A%20LED%20Datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "SK6803-T52491H4RGBP6-VC-E-A: p4, 'P6: 6 feet', 'VC: 24V'"
+variants:
+  - name: SK6803MINI-E
+    suffix: MINI-E
+    differences: 3.2x2.8mm body with leads, 3mA; the SK6803MINI-EA is the same size at 2.1mA
+  - name: SK6803RGB-EC10
+    suffix: RGB-EC10
+    differences: 1.1x1.1mm package, RGB order
+  - name: SK6803D-EC2018
+    suffix: D-EC2018
+    differences: 2.0x1.8mm package
+  - name: SK6803D-EC3227
+    suffix: D-EC3227
+    differences: 3.2x2.7mm package
+  - name: SK6803RGB-EC4004
+    suffix: RGB-EC4004
+    differences: 4.0x0.45mm side-emitting package
+  - name: SK6803HV-P6
+    suffix: HV-P6
+    differences: 12V, 5050 package with six pins
+  - name: SK6803MINI-HB-HV
+    suffix: MINI-HB-HV
+    differences: 12V, 3.7x3.5mm package with six pins
+  - name: SK6803-T5249
+    suffix: -T5249
+    differences: 24V, 5.2x4.9mm package with six pins
