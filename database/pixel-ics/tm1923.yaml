@@ -1,0 +1,117 @@
+name: TM1923
+status: active
+creator:
+  name: Titan Micro Electronics
+  url: https://www.titanmec.com
+  page: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
+notes:
+  RGB driver with a fixed 18 mA per output that plays a built-in seven-color pattern when no data
+  arrives, so a string can run without a controller
+color:
+  channel_bits: 8
+  pwm_frequency: 666Hz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: Works with 0/1-code periods from 1.25 us (800 kHz) to 2.5 us (400 kHz)
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+  version: V1.3
+  language: zh-CN
+  discrepancies:
+    - The switching table says the chip starts its own pattern after 600 ms without data, and the pattern
+      section says about 300 ms
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: OUT port rating; absolute maximum 32 V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 4.5-6.5 V; built-in 5 V regulator, so 6-24 V supplies feed VDD through a
+    series resistor (650 Ω at 12 V, 1.8 kΩ at 24 V)
+  max_current: 18mA
+  max_current_notes: Fixed, 17.1-18.9 mA; tying the three outputs together gives 54 mA
+  current_programmable: false
+  gpio:
+    min: 3.5V
+    notes: 0.7 × VDD, at a 5 V VDD
+  quiescent_current: 1.65mA
+physical:
+  packages:
+    - SOP-8
+price:
+  - qty: 5
+    price: 0.1122
+  - qty: 500
+    price: 0.0687
+  - qty: 5000
+    price: 0.0589
+price_source:
+  vendor: LCSC
+  part: C5174514
+  url: https://www.lcsc.com/product-detail/C5174514.html
+  retrieved: '2026-12-30'
+sources:
+  status:
+    url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
+    retrieved: '2026-12-30'
+    notes:
+      "Titan's single-line series list: 'TM1923 归0 3 18mA 24V SOP8 256 七彩内控', with a V1.4 datasheet;
+      also in stock at LCSC (305 pcs)"
+  notes:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'信号输入断开后实现同步固定七彩花样变化' (with the signal cut, the string runs a fixed, synchronized seven-color
+      pattern); '同时适合制作全内控灯条，无需控制器' (suits strips that need no controller)"
+  color.pwm_frequency:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes: "Switching table: 'OUT PWM 输出频率 Fout' 666 Hz"
+  data.protocol:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes:
+      'Timing table: T0H 360 ns, T1H 720 ns, 1.25 us period, reset low for at least 200 us; 24-bit
+      packets, R7-R0, G7-G0, B7-B0'
+  data.bitrate:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes: "Features: '外控模式数据传输速率800KHz'; timing note 1: 1.25 to 2.5 us periods work"
+  electrical.output_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes: "Features: 'OUT输出端口耐压24V'; absolute maximum -0.4 to +32.0 V"
+  electrical.supply_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes: VDD 4.5 / 5.0 / 6.5 V; 'VDD内置5V稳压管，串接电阻后电压支持6～24V'; the application section lists the resistors
+  electrical.max_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes: "Features: '固定恒流输出18mA'; electrical table: 17.1 / 18 / 18.9 mA; '将三个OUT端口全部短接后最大恒流值可达54mA'"
+  electrical.gpio.min:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes: 'Electrical table: Vih 0.7*VDD minimum, at VDD=5.0V'
+  electrical.quiescent_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes: "Electrical table: '静态电流 IDD' 1 / 1.65 / 2.3 mA, at VDD=4.5V"
+  physical.packages:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes: "Features: '封装形式：SOP8'"
+  technical_notes:
+    url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "Timing table: Treset 200 to 20000 us, with the note that a longer low may switch the chip
+      to its own pattern; features: '内控模式芯片发送数据2048 点'"
+technical_notes:
+  - 'Keep the reset gap under 20 ms: a longer pause can make the chip switch to its own pattern'
+  - With no data, the first chip sends the pattern on to the next ones, for up to 2,048 pixels

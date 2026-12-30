@@ -1,0 +1,98 @@
+name: LB1934A
+status: active
+creator:
+  name: Fuwei Electronics
+  url: http://www.fuweidianzi.cn
+  page: http://www.fuweidianzi.cn/ProDetail.aspx?ProID=14
+notes: RGB driver with a fixed 14 mA per output and a backup data input (FDIN) that keeps the string
+  running past a failed chip
+color:
+  channel_bits: 8
+  pwm_frequency: 666Hz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: RGB order; backup input
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: Works with 0/1-code periods from 1.25 us (800 kHz) to 2.5 us (400 kHz)
+  pixel_size_bits: 24
+  backup_line: true
+datasheet:
+  url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+  version: V1.1
+  language: zh-CN
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: OUT port rating; absolute maximum 32 V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 4.5-6.5 V; built-in 5 V regulator, so 6-24 V supplies feed VDD through a
+    series resistor
+  max_current: 14mA
+  max_current_notes: Fixed, 13-15 mA
+  current_programmable: false
+  gpio:
+    min: 3.5V
+  quiescent_current: 1.2mA
+physical:
+  packages:
+    - SOP-8
+related:
+  - type: related
+    ref: pixel-ics/fw1935
+    notes: Another 14 mA RGB driver with a backup input in the same package, from the same maker
+sources:
+  status:
+    url: http://www.fuweidianzi.cn/ProDetail.aspx?ProID=14
+    retrieved: '2026-12-30'
+    notes: "In the maker's current product list: 'LB1934A 5-24V DO转归0码 14mA SOP8'"
+  color.pwm_frequency:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'OUT PWM 输出频率 Fout' 666 Hz"
+  data.protocol:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: 'p3 to p4: T0H 360 ns, T1H 720 ns, 1.25 us period, reset low for 200 us; 24-bit packets,
+      R7-R0, G7-G0, B7-B0'
+  data.bitrate:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '采用归0 码，串行数据传输速率800KHz'; p3, note 1: 1.25 to 2.5 us periods work"
+  data.backup_line:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: "p1, pin table: 'FDIN 备用数据输入' (backup data input); DO forwards what arrives on DIN or FDIN"
+  electrical.output_voltage:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: 'OUT输出端口耐压24V'; p2: absolute maximum -0.4 to +32.0 V"
+  electrical.supply_voltage:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: "p2: VDD 4.5 / 5.0 / 6.5 V; p1: 'VDD内置5V稳压管，串接电阻后工作电压支持6～24V'"
+  electrical.max_current:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '固定恒流输出14mA'; p2: 13 / 14 / 15 mA"
+  electrical.gpio.min:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: "p2: '高电平输入电压 Vih' 3.5 V minimum, at VDD=5.0V; Vil 0 to 1.5 V"
+  electrical.quiescent_current:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: "p2: '静态电流 IDD' 0.5 / 1.2 / 1.5 mA, at VDD=4.0V"
+  physical.packages:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes: "p1: '封装形式： SOP8'"
+  technical_notes:
+    url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
+    retrieved: '2026-12-30'
+    notes:
+      'p4: the data on DIN and FDIN differs by one packet, so the first pixel should take the controller
+      on DIN, not FDIN'
+technical_notes:
+  - 'Wire the controller to DIN of the first chip, not FDIN: the backup input skips one pixel of data'

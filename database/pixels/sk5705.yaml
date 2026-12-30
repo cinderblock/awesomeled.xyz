@@ -1,0 +1,100 @@
+name: SK5705
+status: active
+creator:
+  name: Opsco Optoelectronics
+  url: https://www.opscoled.com
+notes: Small 2.0 x 1.8 mm RGB pixel at about 5 mA per color, with a frosted lens; made for consumer
+  electronics and gaming gear
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 4.5kHz
+data:
+  protocol: ws2811
+  protocol_basis: datasheet
+  protocol_notes: GRB order
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+  version: Rev A/2
+  language:
+    - zh-CN
+    - en
+  date: '2025-09-11'
+  discrepancies:
+    - The cover page says Rev A/1, and the header of every page says A/2
+    - The overview gives a 160° viewing angle, and the radiation chart is labeled 120°
+electrical:
+  led_voltage: 5V
+  supply_voltage: 3.7-5.5V
+  gpio:
+    min: 3.5V
+    min_notes: 0.7 × VDD, at a 5V supply
+  channel_current: 5mA
+  channel_current_notes: The maker's 5 mA version; 4.7-6.5 mA, 5.6 mA typical
+  quiescent_current: 0.45mA
+physical:
+  packages:
+    - '2018'
+  pin_count: 4
+sources:
+  status:
+    url: https://www.opscoled.com/page4/en/download.html
+    retrieved: '2026-12-30'
+    notes: Opsco's download list offers 'SK5705-EC2018W-L-000 REV.A2'
+  notes:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Consumer electronics', 'Esports products', 'Colloid color: Misty opaque'"
+  color.order:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p8: 'High bit first send, send data in GRB order'"
+  color.channel_bits:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Grayscale adjustment：256 levels'"
+  color.pwm_frequency:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'PWM frequency' 4.5 KHz typical"
+  data.protocol:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: 'p7: T0H 0.20 / 0.30 / 0.40 us, T1H from 0.70, 0.90 us typical, symbol period 0.90 to 20
+      us, reset over 200 us; 24-bit packets'
+  data.bitrate:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Transfer rate' 800 Kbps typical"
+  data.backup_line:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: 'p4: four pins, DOUT, GND, DIN, and VDD (one data input)'
+  electrical.led_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Forward voltage: 5V@5mA (OUT GRB)'"
+  electrical.supply_voltage:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Chip input voltage' 3.7 / 5.0 / 5.5 V"
+  electrical.gpio.min:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: 'p6: VIH 0.7VDD minimum'
+  electrical.channel_current:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: 'Refers to the 57 series IC; 5mA current version'; p6: 4.7 / 5.6 / 6.5 mA"
+  electrical.quiescent_current:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p6: 'Static power consumption' 0.45 mA typical"
+  physical.packages:
+    url: https://yunpan.cdn.site.joinf.com/5661500355682615/eBPPZQWikp.pdf
+    retrieved: '2026-12-30'
+    notes: "p3: '2.0x1.8x0.7mm PCB holder package'"

@@ -1,0 +1,114 @@
+name: TM1814B
+status: active
+creator:
+  name: Titan Micro Electronics
+  url: https://www.titanmec.com
+  page: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
+notes:
+  RGBW driver whose current is set by the data, in 64 steps from 6.5 to 38 mA per color. It takes
+  the same frame as the TM1814
+color:
+  channel_bits: 8
+  pwm_frequency: 1kHz
+  pwm_frequency_notes: 900-1100 Hz
+data:
+  protocol: tm1814
+  protocol_basis: datasheet
+  clocked: false
+  channels: 4
+  bitrate: 800kHz
+  bitrate_notes: Works with 0/1-code periods from 1.25 us (800 kHz) to 2.5 us (400 kHz)
+  pixel_size_bits: 32
+  backup_line: false
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+  version: V1.2
+  language: zh-CN
+electrical:
+  output_voltage: 24V
+  output_voltage_notes:
+    Recommended maximum on the OUT ports; the feature list and the absolute maximum
+    say 32V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 4.5-6.5 V; built-in 5 V regulator, so 6-24 V supplies feed VDD through a
+    series resistor (650 Ω at 12 V, 1.8 kΩ at 24 V)
+  max_current: 38mA
+  current_programmable: true
+  current_range: 6.5-38mA
+  gpio:
+    min: 3.5V
+  quiescent_current: 2.8mA
+physical:
+  packages:
+    - SOP-8
+price:
+  - qty: 5
+    price: 0.1113
+  - qty: 500
+    price: 0.064
+  - qty: 4000
+    price: 0.0526
+price_source:
+  vendor: LCSC
+  part: C21882349
+  url: https://www.lcsc.com/product-detail/C21882349.html
+  retrieved: '2026-12-30'
+related:
+  - type: variant
+    ref: pixel-ics/tm1814
+    notes: The original, with the same frame and four outputs
+    source:
+      url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+      retrieved: '2026-12-30'
+      notes: "V1.2, section 12: 'C1 C2 D1 D2 D3 D4 ... Dn Reset', the TM1814's frame, with W, R, G,
+        and B bytes for each chip"
+  - type: variant
+    ref: pixel-ics/tm1829b
+    notes: The three-output version, which takes the same frame and ignores the white byte
+sources:
+  status:
+    url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
+    retrieved: '2026-12-30'
+    notes: "Titan's single-line series list: 'TM1814B 归1 4 6.5-38mA 32V SOP8 256'; also in stock
+      at LCSC (1,720 pcs)"
+  color.pwm_frequency:
+    url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+    retrieved: '2026-12-30'
+    notes: Section 10, 'OUT PWM 输出频率 Fout' 900 / 1000 / 1100 Hz
+  data.protocol:
+    url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+    retrieved: '2026-12-30'
+    notes: 'Sections 11 and 12: C1 and C2 current commands, then 32 bits (W, R, G, B) per chip; T0l
+      360 ns, up to 410 ns; T1l 720 ns, from 650 ns; reset high for 200 us'
+  data.bitrate:
+    url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+    retrieved: '2026-12-30'
+    notes: "Features: '外控模式数据传输速率800KHz'; section 11, note 1: 1.25 to 2.5 us periods work"
+  electrical.output_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "Section 8: 'OUT 端口电压 Vout' maximum 24.0 V; features: 'OUT输出端口耐压32V'; section 7: -0.4
+      to +32.0 V"
+  electrical.supply_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+    retrieved: '2026-12-30'
+    notes: "Section 8: VDD 4.5 / 5.0 / 6.5 V; 'VDD内置5V稳压管，串接电阻后电压支持6～24V'; section 13 lists the resistors"
+  electrical.max_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "Features: '恒流电流能够实现64级调节（6.5mA—38mA）' (constant current in 64 steps); all four outputs
+      tied together give 152 mA"
+  electrical.gpio.min:
+    url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+    retrieved: '2026-12-30'
+    notes: "Section 9: '高电平输入电压 Vih' 3.5 V minimum, at VDD=5.0V; Vil 0 to 1.5 V"
+  electrical.quiescent_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+    retrieved: '2026-12-30'
+    notes: "Section 9: '静态电流 IDD' 0.5 / 2.8 / 3.5 mA, at VDD=4.0V"
+  physical.packages:
+    url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
+    retrieved: '2026-12-30'
+    notes: "Features: '封装形式：SOP8'"
