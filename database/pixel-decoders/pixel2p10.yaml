@@ -1,0 +1,66 @@
+name: Pixel2P10
+status: active
+creator:
+  name: Experience Lights
+  url: https://store.experiencelights.com
+  page: https://experiencelights.com/pixel2p10
+notes:
+  Lets a pixel controller drive one or two P10 matrix panels as if they were a string of pixels,
+  for a small scrolling sign. It runs from the 12 V in the pixel wiring and makes the 5 V for the panels
+  itself. One panel gives 512 pixels at 40 frames per second, and two give 1,024 at 20. It fits panels
+  with a 1:8 scan rate, and supplies up to 5 A.
+inputs:
+  protocols:
+    - WS2811
+outputs:
+  count: 1
+  types:
+    - hub75
+  connector: 2x8-pin panel headers, and a screw terminal for panel power
+diy_or_ots: OTS
+images:
+  - file: pixel2p10.webp
+    source: https://experiencelights.com/pixel2p10
+    credit: Experience Lights
+links:
+  product: https://experiencelights.com/pixel2p10
+price: 59.99
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Experience Lights
+  part: PIXEL2P10
+  url: https://experiencelights.com/pixel2p10
+  notes: Panels not included
+related:
+  - type: related
+    ref: pixel-decoders/pixel-2-dmx
+    notes: The same product line, for DMX512
+  - type: related
+    ref: controllers/k8-b-scroller
+    notes: A network controller with panel outputs, for bigger signs
+sources:
+  status:
+    url: https://experiencelights.com/pixel2p10
+    retrieved: '2026-12-30'
+    notes: In stock on 2026-12-30
+  inputs.protocols:
+    url: https://experiencelights.com/pixel2p10
+    retrieved: '2026-12-30'
+    notes: "'Input Pixel Type | WS2811', 'Input Pixel Voltage | 12V only'"
+  outputs.count:
+    url: https://experiencelights.com/pixel2p10
+    retrieved: '2026-12-30'
+    notes: 'Printed on the board: both panel headers carry the same data'
+  outputs.types:
+    url: https://experiencelights.com/pixel2p10
+    retrieved: '2026-12-30'
+    notes: "'The Pixel2P10 board allows you to drive 1 or 2 P10 panels from a WS2811 pixel string.'"
+  outputs.connector:
+    url: https://experiencelights.com/pixel2p10
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  notes:
+    url: https://experiencelights.com/pixel2p10
+    retrieved: '2026-12-30'
+    notes: "'on-board 5V power supply that supplies up to 5A of current to your P10 panels'; 'Scan
+      Rate | 1:8'; 'FPS | 1 Panel = 40fps'; 'Max # of Panels | 2 x P10 Panels'"
