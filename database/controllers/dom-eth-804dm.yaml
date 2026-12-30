@@ -1,0 +1,160 @@
+name: DOM-ETH-804DM
+status: active
+release_year: 2026
+creator:
+  name: DOMRAEM
+  url: https://www.domraem.com
+  page: https://www.domraem.com/sys-pd/248.html
+notes: A 4-output ESP32 WLED controller with Wi-Fi and Ethernet, sold as the "ESP32 WLED Pro MAX 4CH Digital LED Controller with Mic". It has a microphone, a relay, and a plug-in fuse. The DOM-ETH-802DM has 2 outputs and the DOM-ETH-806DM has 6.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Ethernet: true
+    USB: USB-C # 5 V / 3 A power input and firmware flashing
+    Microphone: true
+    buttons: 2 # Restart and Reset
+    GPIO: 1 # IO13
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true # runs WLED
+outputs:
+  count: 4 # data on GPIO2, 4, 16 and 18
+  connector: Screw terminal (0.129-2.5 mm², 26-12 AWG)
+  current:
+    max: 12
+  clocked: false # the manual lists single-wire chips only
+  pixels:
+    max_per_output: 800
+    max_total: 3200
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2814A
+    - WS2815
+    - SK6812
+    - TM1814
+    - FL19038
+    - FW1935
+power:
+  connector: Screw terminal (15 A max), 5.5 x 2.1 mm DC socket (5 A max) or USB-C (5 V, 3 A max)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 15
+case:
+  color: White
+  dimensions: 110x48x22mm
+  material: Fireproof PC
+core:
+  family: ESP32
+datasheet:
+  url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+  language: en
+features:
+  - Relay on GPIO12, which has to be set up in WLED first
+  - 20 A pluggable mini blade fuse
+  - Reverse-polarity protection on the input
+images:
+  - file: dom-eth-804dm.webp
+    source: https://www.domraem.com/sys-pd/248.html
+    credit: DOMRAEM
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.domraem.com/sys-pd/248.html
+    retrieved: '2026-12-30'
+    notes: "In the maker's current range on 2026-12-30"
+  release_year:
+    - url: https://github.com/wled/WLED/pull/5610
+      retrieved: '2026-12-30'
+      notes: "WLED support for the maker's Ethernet boards, merged 2026-11-23"
+    - url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+      retrieved: '2026-12-30'
+      notes: 'Manual PDF created 2026-09-17'
+  inputs.physical:
+    - url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+      retrieved: '2026-12-30'
+      notes: 'Ethernet, UART over Type-C, microphone, and the IO13 port'
+    - url: https://www.domraem.com/sys-pd/248.html
+      retrieved: '2026-12-30'
+      notes: 'Product picture: Restart and Reset buttons'
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: 'WLED receives E1.31 (sACN) and Art-Net'
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: 'WLED also takes TPM2.net over UDP'
+  outputs.count:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: 'Output terminals IO2, IO4, IO16 and IO18'
+  outputs.connector:
+    url: https://www.domraem.com/sys-pd/248.html
+    retrieved: '2026-12-30'
+    notes: "Product picture: 'Screw Terminals for Stable Wiring'"
+  outputs.current.max:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: '12 A per channel'
+  outputs.clocked:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Chips (page 23) lists only single-wire ICs'
+  outputs.pixels.max_per_output:
+    url: https://www.domraem.com/sys-pd/248.html
+    retrieved: '2026-12-30'
+    notes: 'Case label: 1-channel IC quantity 800 max'
+  outputs.pixels.max_total:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'4-ch IC Qty: 3200 Max'"
+  outputs.protocols:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Chips, page 23'
+  power.voltage:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage: DC 5V-12V-24V'"
+  power.current.max:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'INPUT/15A Max'"
+  case.dimensions:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+  case.material:
+    url: https://www.domraem.com/sys-pd/248.html
+    retrieved: '2026-12-30'
+    notes: "'Material: Fireproof PC'"
+  core.family:
+    url: https://www.domraem.com/sys-pd/248.html
+    retrieved: '2026-12-30'
+    notes: "'ESP32 WLED Pro MAX'"
+  features:
+    - url: https://www.domraem.com/sys-pd/248.html
+      retrieved: '2026-12-30'
+      notes: "Product picture: 'External Pluggable 20A Fuse'; 'Protection: Input Reverse Polarity Protection'"
+    - url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+      retrieved: '2026-12-30'
+      notes: "'configure relay GPIO12 before use'"
+technical_notes:
+  - The manual also lists the chips WS2811F and SM16703SP3.
+  - WLED's own code has the Ethernet setting for this board since 2026-11-23, so an older WLED release may lack it.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true
