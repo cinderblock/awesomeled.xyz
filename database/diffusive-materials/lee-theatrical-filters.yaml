@@ -16,6 +16,7 @@ materials:
 optical:
   color_rendition: 5
   light_transmission: 3
+  light_passed: 7.6-85%
   diffusivity: 4
   tints:
     - clear
@@ -34,6 +35,13 @@ pricing:
   price_range: $$$
 purpose_made: true
 sources:
+  optical.light_passed:
+    - url: https://leefilters.com/colour/439-heavy-quiet-frost/
+      retrieved: '2026-12-30'
+      notes: "'Transmission Y' 7.6, the densest one checked. By the same measure: 430 Grid Cloth 18%, 129 Heavy Frost 25%, 216 White Diffusion 36%, 416 Three Quarter White 50%, 250 Half White 60%, 450 Three Eighth White 63%, and 251 Quarter White 80%"
+    - url: https://leefilters.com/colour/252-eighth-white-diffusion/
+      retrieved: '2026-12-30'
+      notes: "'Transmission Y' over 85, the lightest one checked, as is 452 Sixteenth White. LEE gives no figure for the Zircon filters (810, 811, and 812)"
   status:
     url: https://leefilters.com/lighting/diffusion-index-ldi/
     retrieved: '2026-12-30'
