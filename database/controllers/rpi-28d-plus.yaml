@@ -1,0 +1,151 @@
+name: rPi-28D+
+status: active
+creator:
+  name: Hanson Electronics
+  url: https://www.hansonelectronics.com.au
+  page: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+notes: Raspberry Pi board running FPP, with 2 outputs for WS2811 pixels, 1 for WS2801 pixels, and a
+  DMX output. Each output has its own fuse and power input, so 5 V, 12 V, and 24 V pixels can be mixed.
+  FPP 6 and later can turn the WS2801 output into 2 more WS2811 outputs.
+inputs:
+  physical:
+    Ethernet: true
+    GPIO: true
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true
+  requires_host:
+    Raspberry Pi 2 Model B, Raspberry Pi 3 Model B, Raspberry Pi 4 Model B, Raspberry Pi
+    Zero W
+outputs:
+  count: 3
+  connector: Pluggable terminals
+  fuse: 7.5 A blade fuse per output
+  current:
+    max: 7.5
+  driver:
+    IC: 74HC245
+    buffered: true
+  clocked: selectable
+  protocols:
+    - WS2811
+    - WS2812
+    - WS2801
+  auxiliary:
+    DMX512: 1
+power:
+  voltage:
+    min: 5
+    max: 24
+datasheet:
+  url: https://www.hansonelectronics.com.au/wp-content/uploads/2020/11/rPi-28D-plus-user-manual-V1.1-prelim.pdf
+  language: en
+features:
+  - Real-time clock
+images:
+  - file: rpi-28d-plus.webp
+    source: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    credit: Hanson Electronics
+price:
+  amount: 40
+  currency: AUD
+price_source:
+  vendor: Hanson Electronics
+  url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+  retrieved: '2026-12-30'
+  notes: incl. Australian GST
+related:
+  - type: host
+    ref: microboards/raspberry-pi-3-model-b
+    notes: Plugs onto a Raspberry Pi, not included
+    source:
+      url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+      retrieved: '2026-12-30'
+  - type: host
+    ref: microboards/raspberry-pi-4-model-b
+    notes: Also runs on a Pi 4
+    source:
+      url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+      retrieved: '2026-12-30'
+  - type: related
+    ref: controllers/rpi-mfc
+    notes: The same maker's Pi board with a panel output and a display
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: In stock at the maker's shop
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'
+  software.firmware:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: Runs Falcon Player (FPP)
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/hanson.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'xLights controller definition: rPi-28D+'
+  inputs.physical:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: "'Uncommitted connection to GPIO pins for external use.' Ethernet is the Pi's"
+  inputs.requires_host:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: "'The rPi-28D+ requires a Raspberry Pi (2, 3, 4 or Zero) running Falcon Player'"
+  outputs.count:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: "'Supports 2 281x (WS2811, WS2812 etc) pixel outputs'; 'Supports 1 2801 pixel output'"
+  outputs.connector:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/2020/11/rPi-28D-plus-user-manual-V1.1-prelim.pdf
+    retrieved: '2026-12-30'
+    notes: "'The 3 pixel connectors are pluggable'"
+  outputs.fuse:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: "'Supplied with 3 7.5A ATO automotive fuses'"
+  outputs.current.max:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/2020/11/rPi-28D-plus-user-manual-V1.1-prelim.pdf
+    retrieved: '2026-12-30'
+    notes: "'The pluggable pixel connectors are rated at 7.5A'"
+  outputs.driver:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: "'Has 75HC245 to level shift signals from Raspberry Pi 3.3V logic to 5V logic', a slip
+      for 74HC245"
+  outputs.auxiliary:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: "'Supports 1 non-isolated DMX outputs'"
+  power.voltage:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: "'5V , 12V and/or 24V pixels can be connected'; 'Can power cape and Raspberry Pi from
+      5V or 12V input'"
+  features:
+    url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+    retrieved: '2026-12-30'
+    notes: "'Real Time Clock (RTC) for show scheduling'"
+  technical_notes:
+    - url: https://www.hansonelectronics.com.au/wp-content/uploads/2020/11/rPi-28D-plus-user-manual-V1.1-prelim.pdf
+      retrieved: '2026-12-30'
+      notes: "'the 12V is actually tolerant of any voltage in the range of 9V to 24V'"
+    - url: https://www.hansonelectronics.com.au/product/rpi-28dplus/
+      retrieved: '2026-12-30'
+      notes:
+        "'If you want to use the rPi-28D+ in DPI pixel mode which allows you to have 4 WS2811 pixel
+        outputs or 2 and regain the use of the audio output then a licence from Falcon Player is required.'"
+technical_notes:
+  - The board and the Pi run from 5 V, or from 9-24 V on the 12 V terminal. More than 5 V on the 5 V terminal
+    damages the Pi.
+  - 4 WS2811 outputs, or 2 with the Pi's audio jack still working, need a license key from Falcon Player.

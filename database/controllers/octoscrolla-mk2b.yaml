@@ -1,0 +1,88 @@
+name: Octoscrolla Mk2B
+status: active
+creator:
+  name: Hanson Electronics
+  url: https://www.hansonelectronics.com.au
+  page: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+notes: BeagleBone Black cape running FPP for up to 64 P10 LED panels, 8 on each of its 8 connectors.
+  It copies the pinout of the original Octoscroller. It has no pixel string output.
+inputs:
+  physical:
+    Ethernet: true
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true
+  requires_host: BeagleBone Black
+outputs:
+  auxiliary:
+    HUB75: 8
+power:
+  connector: 5 mm screw terminal
+  voltage:
+    min: 5
+    max: 5
+features:
+  - Fuse for the board and the BeagleBone
+images:
+  - file: octoscrolla-mk2b.webp
+    source: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+    credit: Hanson Electronics
+price:
+  amount: 30
+  currency: AUD
+price_source:
+  vendor: Hanson Electronics
+  url: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+  retrieved: '2026-12-30'
+  notes: Without the real-time clock; incl. Australian GST
+related:
+  - type: host
+    ref: microboards/beaglebone-black
+    notes: Plugs onto a BeagleBone Black, not included
+    source:
+      url: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+      retrieved: '2026-12-30'
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+    retrieved: '2026-12-30'
+    notes: In stock at the maker's shop
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'
+  software.firmware:
+    url: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+    retrieved: '2026-12-30'
+    notes: Runs Falcon Player (FPP)
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/hanson.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'xLights controller definition: Octoscrolla'
+  inputs.requires_host:
+    url: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+    retrieved: '2026-12-30'
+    notes: "'designed to plug into a Beaglebone Black (BBB) running Falcon Player (FPP)'"
+  outputs.auxiliary:
+    url: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+    retrieved: '2026-12-30'
+    notes: "'up to 64 P10 led pixel panels. Each of the 8 16 pin connectors can control up to 8 P10
+      panels.'"
+  power.connector:
+    url: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+    retrieved: '2026-12-30'
+    notes: "'It has a 5mm screw terminal for powering the BBB.'"
+  power.voltage:
+    url: https://www.hansonelectronics.com.au/product/octoscrolla_mk2b/
+    retrieved: '2026-12-30'
+    notes: "'5V power led (red) to indicate that there is power to the Octoscrolla and BBB'"
+technical_notes:
+  - 'The maker recommends a 3 A fuse, and a switch after the power supply: some BeagleBones start only
+    when the 5 V comes up fast.'

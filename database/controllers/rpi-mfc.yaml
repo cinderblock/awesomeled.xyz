@@ -1,0 +1,157 @@
+name: rPi-MFC
+status: active
+creator:
+  name: Hanson Electronics
+  url: https://www.hansonelectronics.com.au
+  page: https://www.hansonelectronics.com.au/product/rpi-mfc/
+notes:
+  'Raspberry Pi board running FPP that does a little of everything: 1 pixel output, 1 output for
+  P5 or P10 LED panels, and 1 DMX output, with a display and a clock. It suits a "tune to" sign with
+  a string of pixels around it.'
+inputs:
+  physical:
+    Ethernet: true
+    GPIO: 3
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true
+  requires_host:
+    Raspberry Pi 2 Model B, Raspberry Pi 3 Model B, Raspberry Pi 4 Model B, Raspberry Pi
+    5, Raspberry Pi Zero W
+outputs:
+  count: 1
+  connector: Pluggable terminals
+  fuse: 7.5 A mini-blade fuse
+  current:
+    max: 10
+  driver:
+    IC: 74HC245
+    buffered: true
+  clocked: false
+  protocols:
+    - WS2811
+  auxiliary:
+    HUB75: 1
+    DMX512: 1
+power:
+  voltage:
+    min: 5
+    max: 24
+datasheet:
+  url: https://www.hansonelectronics.com.au/wp-content/uploads/rPi-mfc-user-manual-1.1.pdf
+  language: en
+features:
+  - Status display
+  - Real-time clock
+images:
+  - file: rpi-mfc.webp
+    source: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    credit: Hanson Electronics
+price:
+  amount: 45
+  currency: AUD
+price_source:
+  vendor: Hanson Electronics
+  url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+  retrieved: '2026-12-30'
+  notes: incl. Australian GST
+related:
+  - type: host
+    ref: microboards/raspberry-pi-3-model-b
+    notes: Plugs onto a Raspberry Pi, not included
+    source:
+      url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+      retrieved: '2026-12-30'
+  - type: host
+    ref: microboards/raspberry-pi-4-model-b
+    notes: Also runs on a Pi 4
+    source:
+      url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+      retrieved: '2026-12-30'
+  - type: host
+    ref: microboards/raspberry-pi-5
+    notes: Also runs on a Pi 5, without the panel output
+    source:
+      url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+      retrieved: '2026-12-30'
+  - type: related
+    ref: controllers/rpi-28d-plus
+    notes: The same maker's Pi board with 3 pixel outputs
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    retrieved: '2026-12-30'
+    notes: In stock at the maker's shop
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'
+  software.firmware:
+    url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    retrieved: '2026-12-30'
+    notes: Runs Falcon Player (FPP)
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/hanson.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'xLights controller definition: rPi-MFC'
+  inputs.physical:
+    url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    retrieved: '2026-12-30'
+    notes: "'3 GPIO user inputs'; Ethernet is the Pi's"
+  inputs.requires_host:
+    url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    retrieved: '2026-12-30'
+    notes: "'The rPi-MFC requires a Raspberry Pi (2, 3, 4, 5, Zero or Zero Wifii) running Falcon Player'"
+  outputs.count:
+    url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    retrieved: '2026-12-30'
+    notes: "'Supports 1 2811 pixel output'"
+  outputs.connector:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/rPi-mfc-user-manual-1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "'The pixel output connector is pluggable'"
+  outputs.fuse:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/rPi-mfc-user-manual-1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "'The board is shipped with a 7.5A fuse fitted.'"
+  outputs.current.max:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/rPi-mfc-user-manual-1.1.pdf
+    retrieved: '2026-12-30'
+    notes: "'The pluggable pixel connectors is rated at 10A'"
+  outputs.driver:
+    url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    retrieved: '2026-12-30'
+    notes: "'Has 75HC245 to level shift signals from Raspberry Pi 3.3V logic to 5V logic', a slip
+      for 74HC245"
+  outputs.auxiliary:
+    url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    retrieved: '2026-12-30'
+    notes: "'Supports 1 Panel output P5, P10 etc. 1/8 or 1/16 scan panels are supported. 1/32 scan
+      are not.'; 'Supports 1 non-isolated DMX output'"
+  power.voltage:
+    url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    retrieved: '2026-12-30'
+    notes: "'5V , 12V or 24V pixels can be connected'"
+  features:
+    url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+    retrieved: '2026-12-30'
+    notes: "'Oled display to show FPP status and for accessing settings'; 'Real Time Clock (RTC)
+      for show scheduling'"
+  technical_notes:
+    - url: https://www.hansonelectronics.com.au/wp-content/uploads/rPi-mfc-user-manual-1.1.pdf
+      retrieved: '2026-12-30'
+      notes: "'tolerant of any voltage in the range of 9V to 24V'"
+    - url: https://www.hansonelectronics.com.au/product/rpi-mfc/
+      retrieved: '2026-12-30'
+      notes: "'Falcon Player (FPP) to version 9.5 at least does not support the panel output on a Pi5'"
+technical_notes:
+  - Panels of 1/8 and 1/16 scan work. 1/32 scan does not.
+  - FPP does not run the panel output on a Raspberry Pi 5, as of version 9.5.
+  - The board and the Pi run from 5 V, or from 9-24 V on the 12 V terminal.

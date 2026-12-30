@@ -1,0 +1,123 @@
+name: HE123D
+status: active
+creator:
+  name: Hanson Electronics
+  url: https://www.hansonelectronics.com.au
+  page: https://www.hansonelectronics.com.au/product/he123d/
+notes: BeagleBone Black cape running FPP, with 48 long-range pixel outputs on 12 network jacks, 4 to
+  a jack. Each jack goes over network cable to a receiver board near the pixels, such as the HE123-RX2
+  or a Falcon smart remote, which holds the fuses and the pixel power.
+inputs:
+  physical:
+    Ethernet: true
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true
+  requires_host: BeagleBone Black, BeagleBone Green
+outputs:
+  count: 48
+  connector: RJ45, 4 outputs per jack
+  differential: true
+  pixels:
+    max_per_output: 800
+  clocked: false
+  protocols:
+    - WS2811
+power:
+  voltage:
+    min: 5
+    max: 24
+datasheet:
+  url: https://www.hansonelectronics.com.au/wp-content/uploads/2023/12/HE123-User-Manual-V1.5-early-draft.pdf
+  language: en
+images:
+  - file: he123d.webp
+    source: https://www.hansonelectronics.com.au/product/he123d/
+    credit: Hanson Electronics
+price:
+  amount: 144
+  currency: AUD
+price_source:
+  vendor: Hanson Electronics
+  url: https://www.hansonelectronics.com.au/product/he123d/
+  retrieved: '2026-12-30'
+  notes: incl. Australian GST
+related:
+  - type: host
+    ref: microboards/beaglebone-black
+    notes: Plugs onto a BeagleBone Black, not included
+    source:
+      url: https://www.hansonelectronics.com.au/product/he123d/
+      retrieved: '2026-12-30'
+  - type: host
+    ref: microboards/beaglebone-green
+    notes: Also runs on a BeagleBone Green
+    source:
+      url: https://www.hansonelectronics.com.au/product/he123d/
+      retrieved: '2026-12-30'
+  - type: variant
+    ref: controllers/he123-mk2
+    notes: The board with 16 fused outputs, and room for 32 more
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://www.hansonelectronics.com.au/product/he123d/
+    retrieved: '2026-12-30'
+    notes: In stock at the maker's shop
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'
+  software.firmware:
+    url: https://www.hansonelectronics.com.au/product/he123d/
+    retrieved: '2026-12-30'
+    notes: Runs Falcon Player (FPP)
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/hanson.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'xLights controller definition: HE123D'
+  inputs.requires_host:
+    url: https://www.hansonelectronics.com.au/product/he123d/
+    retrieved: '2026-12-30'
+    notes: "'The Beaglebone Black or Beaglebone Green is required but must be purchased separately.'"
+  outputs.count:
+    url: https://www.hansonelectronics.com.au/product/he123d/
+    retrieved: '2026-12-30'
+    notes: 48 output differential pixel board
+  outputs.connector:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/2023/12/HE123-User-Manual-V1.5-early-draft.pdf
+    retrieved: '2026-12-30'
+    notes: The labeled photo of the board shows 12 jacks, one marked 'Differential Pixel outputs 1-4'
+  outputs.pixels.max_per_output:
+    url: https://www.hansonelectronics.com.au/product/he123d/
+    retrieved: '2026-12-30'
+    notes: "'the maximum pixels per output are 800 per output at 40fps and 1600 at 20fps'"
+  outputs.protocols:
+    url: https://www.hansonelectronics.com.au/product/he123d/
+    retrieved: '2026-12-30'
+    notes: Tagged WS2811
+  outputs.differential:
+    url: https://www.hansonelectronics.com.au/product/he123d/
+    retrieved: '2026-12-30'
+    notes: "'THE HE123D IS A DIFFERENTIAL/LONG RANGE CONTROLLER'"
+  power.voltage:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/2023/12/HE123-User-Manual-V1.5-early-draft.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'The 5V supply should be stable and vary no more than +/- 0.1V. The 12V supply can actually
+      be anywhere in the range of 8-24V'"
+  technical_notes:
+    url: https://www.hansonelectronics.com.au/product/he123d/
+    retrieved: '2026-12-30'
+    notes: "'From FPP6 a licence from Falcon Christmas is required to get the full functionality of
+      the board. Without this each output is limited to 50 pixels.' 'The 48 port key is $USD30.'"
+technical_notes:
+  - Since FPP 6 it needs a license key from Falcon Player ($30 once for 48 ports). Without it, each output
+    stops at 50 pixels.
+  - 1,600 pixels per output at 20 frames a second, or 800 at 40.

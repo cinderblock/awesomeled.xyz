@@ -1,0 +1,144 @@
+name: HE123 Mk2
+status: active
+creator:
+  name: Hanson Electronics
+  url: https://www.hansonelectronics.com.au
+  page: https://www.hansonelectronics.com.au/product/he123mk2/
+notes:
+  BeagleBone Black cape running FPP, with 16 fused pixel outputs. Two plug-in boards add 16 more
+  each, for 48 in all, as local outputs or as long-range outputs that end in a receiver. The outputs
+  are powered in four groups of 4, so 5 V, 12 V, and 24 V pixels can be mixed.
+inputs:
+  physical:
+    Ethernet: true
+    triggers: 2
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+  standalone: true
+  requires_host: BeagleBone Black, BeagleBone Green
+outputs:
+  count: 16
+  fuse: 7.5 A mini-blade fuse per output
+  current:
+    max: 10
+  pixels:
+    max_per_output: 800
+  clocked: false
+  protocols:
+    - WS2811
+power:
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 120
+datasheet:
+  url: https://www.hansonelectronics.com.au/wp-content/uploads/2023/12/HE123-User-Manual-V1.5-early-draft.pdf
+  language: en
+features:
+  - Status display and menu keys
+  - Real-time clock
+  - Temperature sensor
+  - Blown-fuse light for each output
+images:
+  - file: he123-mk2.webp
+    source: https://www.hansonelectronics.com.au/product/he123mk2/
+    credit: Hanson Electronics
+price:
+  amount: 120
+  currency: AUD
+price_source:
+  vendor: Hanson Electronics
+  url: https://www.hansonelectronics.com.au/product/he123mk2/
+  retrieved: '2026-12-30'
+  notes: incl. Australian GST
+related:
+  - type: host
+    ref: microboards/beaglebone-black
+    notes: Plugs onto a BeagleBone Black, not included
+    source:
+      url: https://www.hansonelectronics.com.au/product/he123mk2/
+      retrieved: '2026-12-30'
+  - type: host
+    ref: microboards/beaglebone-green
+    notes: Also runs on a BeagleBone Green
+    source:
+      url: https://www.hansonelectronics.com.au/product/he123mk2/
+      retrieved: '2026-12-30'
+  - type: variant
+    ref: controllers/he123d
+    notes: The board with 48 long-range outputs
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://www.hansonelectronics.com.au/product/he123mk2/
+    retrieved: '2026-12-30'
+    notes: In stock at the maker's shop
+  inputs.protocols:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/fpp.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'InputProtocols for FPP boards: e131 (sACN), artnet, ddp'
+  software.firmware:
+    url: https://www.hansonelectronics.com.au/product/he123mk2/
+    retrieved: '2026-12-30'
+    notes: Runs Falcon Player (FPP)
+  software.works_with:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/hanson.xcontroller
+    retrieved: '2026-12-30'
+    notes: 'xLights controller definition: HE123 Mk2'
+  inputs.physical:
+    url: https://www.hansonelectronics.com.au/product/he123mk2/
+    retrieved: '2026-12-30'
+    notes: "'2 user inputs for triggering Falcon Player scripts'; Ethernet is the BeagleBone's"
+  inputs.requires_host:
+    url: https://www.hansonelectronics.com.au/product/he123mk2/
+    retrieved: '2026-12-30'
+    notes: "'The HE123 is the motherboard that the BBB plugs into.' 'A Beaglebone Green (BBG) can
+      be used instead of a BBB.'"
+  outputs.count:
+    url: https://www.hansonelectronics.com.au/product/he123mk2/
+    retrieved: '2026-12-30'
+    notes: "'16 fused pixel outputs with 4 outputs per 30A (max) power input'; '2 expansion headers
+      of 16 each'"
+  outputs.fuse:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/2023/12/HE123-User-Manual-V1.5-early-draft.pdf
+    retrieved: '2026-12-30'
+    notes: "'The HE123Mk2 uses mini automotive fuses and fuseholders.'"
+  outputs.current.max:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/2023/12/HE123-User-Manual-V1.5-early-draft.pdf
+    retrieved: '2026-12-30'
+    notes: "'the 4 output connectors are rated to a maximum of 10A each but are supplied with 7.5A
+      fuses'"
+  outputs.pixels.max_per_output:
+    url: https://www.hansonelectronics.com.au/product/he123mk2/
+    retrieved: '2026-12-30'
+    notes: "'the maximum pixels per output are 800 per output at 40fps and 1600 at 20fps'"
+  outputs.protocols:
+    url: https://www.hansonelectronics.com.au/product/he123mk2/
+    retrieved: '2026-12-30'
+    notes: "'The 48 outputs are for 2811 and compatible pixels.'"
+  power.voltage:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/2023/12/HE123-User-Manual-V1.5-early-draft.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'The HE123 can be used with 5V, 12V and 24V pixels and they can be mixed across the 4 power
+      inputs if needed.'"
+  power.current.max:
+    url: https://www.hansonelectronics.com.au/product/he123mk2/
+    retrieved: '2026-12-30'
+    notes: 4 power inputs of 30 A (max)
+  features:
+    url: https://www.hansonelectronics.com.au/product/he123mk2/
+    retrieved: '2026-12-30'
+    notes: "'oled status display'; 'temperature sensor'; 'blown fuse leds on 16 outputs'; 'inbuilt
+      real time clock'"
+technical_notes:
+  - 1,600 pixels per output at 20 frames a second, or 800 at 40.
+  - The board itself takes 5 V, or 8-24 V on its other terminals. More than 5.1 V on the 5 V input damages
+    the BeagleBone.
