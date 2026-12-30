@@ -101,7 +101,7 @@ eye on it.
   body.
 - **Budget stop.** Uploads stop at `MIRROR_BUDGET_MB`: the remaining entries
   are skipped and listed in the PR body as warnings. Set it with the repository
-  _variable_ of the same name; the default is 1024.
+  _variable_ of the same name (1536 since 2026-12-30); the default is 1024.
 - **Run annotation.** Past 80% of the budget, the run gets an Actions warning
   annotation.
 - **Per-file cap.** Downloads over 50 MB are refused.

@@ -46,6 +46,21 @@ The milestones being worked through now, in order, are in
 - Warranty / support-level column — blocked on a data pass (only ~5 entries
   record warranty today)
 
+## Future goals
+
+Cameron's calls of 2026-12-30; none of these is started.
+
+- **Projects, a companion site**: existing LED installations, what tech each
+  one was built with, and links from each part to its entry here. Probably its
+  own site on a subdomain (maybe `projects.awesomeled.xyz`), not a section of
+  this one
+- **Named shortlists**: save a set of parts under a name ("Porch, 12 V") and
+  come back to it. Everything stays in the browser's own storage: no account
+  and no server. Today a bookmarked compare link comes closest, and it holds
+  at most four parts
+- **Excel export**: a real `.xlsx` beside the CSV, with numbers that sort as
+  numbers, a frozen header, and working links
+
 ## Data backlog
 
 - Prices still missing after the 2026-11-18 freshness pass (every one was
