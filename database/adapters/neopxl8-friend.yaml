@@ -1,0 +1,103 @@
+name: NeoPXL8 Friend
+status: active
+creator:
+  name: Adafruit
+  url: https://www.adafruit.com
+  page: https://www.adafruit.com/product/3975
+notes:
+  'Breadboard-friendly breakout that raises eight 3.3 V data lines to 5 V, for boards such as the
+  Metro, the ItsyBitsy, and the Raspberry Pi Pico. It is a kit: solder on two RJ45 jacks, wired like the
+  OctoWS2811 adaptor, or a 2x8 header. It carries data only, not pixel power.'
+outputs:
+  count: 8
+  clocked: false
+  connector:
+    ref: rj45
+    notes: two jacks, four outputs each, or a 2x8 header
+  driver:
+    buffered: true
+    impedance: 100
+power:
+  voltage:
+    min: 3
+    max: 5
+diy_or_ots: DIY
+images:
+  - file: neopxl8-friend.webp
+    source: https://www.adafruit.com/product/3975
+    credit: Adafruit Industries
+links:
+  product: https://www.adafruit.com/product/3975
+other_links:
+  - https://learn.adafruit.com/adafruit-neopxl8-featherwing-and-library
+parent: Any 3.3 V board with 8 free pins
+price: 5.95
+price_source:
+  part: '3975'
+  retrieved: '2026-12-30'
+  url: https://www.adafruit.com/product/3975
+  vendor: Adafruit
+  notes: Out of stock on the day; not marked discontinued
+related:
+  - type: host
+    ref: microboards/raspberry-pi-pico
+    notes: Wires to a Pico on a breadboard
+    source:
+      url: https://learn.adafruit.com/adafruit-neopxl8-featherwing-and-library?view=all
+      retrieved: '2026-12-30'
+      notes:
+        "'handy for use with boards like the Metro Express or ItsyBitsy M0 Express (and their respective
+        M4 variants) or the Raspberry Pi Pico'"
+  - type: variant
+    ref: adapters/neopxl8-featherwing-m0
+    notes: The same eight outputs as a stacking board for a Feather M0
+    source:
+      url: https://www.adafruit.com/product/3975
+      retrieved: '2026-12-30'
+      notes:
+        "'If you're using a Feather M0 or M4, we recommend our NeoPXL8 FeatherWing which is more
+        compact and Feather-shaped.'"
+  - type: compatible
+    ref: adapters/octows2811-adaptor
+    notes: Same RJ45 wiring
+    source:
+      url: https://www.adafruit.com/product/3975
+      retrieved: '2026-12-30'
+      notes: "'This matches the same wiring as the OctWS2811'"
+software:
+  works_with:
+    - Adafruit NeoPXL8
+sources:
+  status:
+    url: https://www.adafruit.com/product/3975
+    retrieved: '2026-12-30'
+    notes: Listed at $5.95, out of stock, not marked discontinued
+  outputs.count:
+    url: https://www.adafruit.com/product/3975
+    retrieved: '2026-12-30'
+    notes: "'All 8 strands have a level shifter that converts the 3.3V logic level to 5V logic'"
+  outputs.connector:
+    url: https://www.adafruit.com/product/3975
+    retrieved: '2026-12-30'
+    notes: "'2 x 8 Header with ground and 5V-logic signal, in pairs'; '2 x RJ-45 'Ethernet' Jacks,
+      with ground and 5V-logic signal per twisted pair'"
+  outputs.driver:
+    url: https://www.adafruit.com/product/3975
+    retrieved: '2026-12-30'
+    notes: "'Then a 100 ohm resistor in line after the buffer reduces ringing on long wiring runs.'"
+  power.voltage:
+    url: https://www.adafruit.com/product/3975
+    retrieved: '2026-12-30'
+    notes: "'a 3-5V power supply for the level shifter boost (10mA max draw)'"
+  diy_or_ots:
+    url: https://www.adafruit.com/product/3975
+    retrieved: '2026-12-30'
+    notes: "'The Friend comes as a kit, so you can solder in the headers or jacks however you like.'"
+  parent:
+    url: https://www.adafruit.com/product/3975
+    retrieved: '2026-12-30'
+    notes: "'you could use it with other boards like ESP32, Teensy or STM32, for the level shifting capabilities'"
+  software.works_with:
+    url: https://www.adafruit.com/product/3975
+    retrieved: '2026-12-30'
+    notes: "'check out the NeoPXL8 Arduino library examples'"

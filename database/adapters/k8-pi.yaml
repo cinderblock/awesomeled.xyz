@@ -1,0 +1,149 @@
+name: K8-Pi
+status: active
+creator:
+  name: KulpLights, LLC
+  url: https://kulplights.com
+  page: https://kulplights.com/product/k8-pi/
+notes:
+  Raspberry Pi cape running FPP. Eight local ports with electronic fuses and current monitoring,
+  three RJ45 differential ports that add 12 strings through receivers, and an expansion header for 16
+  more. One 5 V to 18 V supply powers the Pi and all eight ports; 24 V damages the board.
+inputs:
+  physical:
+    Ethernet: true
+    buttons: 5
+outputs:
+  count: 36
+  clocked: false
+  connector: 3-pin 3.5 mm pluggable terminals / RJ45
+  differential: true
+  fuse: eFuse per local port, about 5.2 A
+  pixels:
+    max_per_output: 1600
+  protocols:
+    - WS2811
+  auxiliary:
+    DMX512: 1
+power:
+  voltage:
+    min: 5
+    max: 18
+diy_or_ots: OTS
+images:
+  - file: k8-pi.webp
+    source: https://kulplights.com/product/k8-pi/
+    credit: KulpLights, LLC
+links:
+  product: https://kulplights.com/product/k8-pi/
+other_links:
+  - https://kulplights.com/manuals/boards/k8-pi/
+parent: Raspberry Pi 3 B+, 4 or 5
+price:
+  - name: Board only
+    price: 83
+    form: bare-board
+  - name: With Raspberry Pi 3 B+ 1 GB
+    price: 128
+    form: bare-board
+  - name: With Raspberry Pi 4 1 GB
+    price: 138
+    form: bare-board
+  - name: With Raspberry Pi 4 2 GB
+    price: 158
+    form: bare-board
+price_source:
+  part: K8-Pi
+  retrieved: '2026-12-30'
+  url: https://kulplights.com/product/k8-pi/
+  vendor: Kulp Lights LLC
+  notes: SD card not included; a 32 GB card with FPP is +$17
+related:
+  - type: host
+    ref: microboards/raspberry-pi-3-model-b-plus
+    notes: The Pi 3 B+, not the plain 3 B
+    source:
+      url: https://kulplights.com/manuals/boards/k8-pi/
+      retrieved: '2026-12-30'
+      notes: "'Requires Raspberry Pi 3 B+, 4 or 5, FPP 10 or later'"
+  - type: host
+    ref: microboards/raspberry-pi-4-model-b
+    notes: Also sold with the board
+    source:
+      url: https://kulplights.com/manuals/boards/k8-pi/
+      retrieved: '2026-12-30'
+      notes: "'Requires Raspberry Pi 3 B+, 4 or 5, FPP 10 or later'"
+  - type: host
+    ref: microboards/raspberry-pi-5
+    notes: Named by the maker; a review on the store page says most heat sinks are too tall to fit under it
+    source:
+      url: https://kulplights.com/manuals/boards/k8-pi/
+      retrieved: '2026-12-30'
+      notes: "'Requires Raspberry Pi 3 B+, 4 or 5, FPP 10 or later'"
+  - type: variant
+    ref: controllers/k8-pb
+    notes: The same port layout as a PocketBeagle 2 cape
+    source:
+      url: https://kulplights.com/product/k8-pb/
+      retrieved: '2026-12-30'
+  - type: uses
+    ref: connectors/rj45
+    notes: Three send-only differential ports, not Ethernet
+    source:
+      url: https://kulplights.com/manuals/boards/k8-pi/
+      retrieved: '2026-12-30'
+      notes: "'3 × RJ45 = 12 strings (9–20), send-only'"
+software:
+  firmware:
+    - FPP
+sources:
+  status:
+    url: https://kulplights.com/product/k8-pi/
+    retrieved: '2026-12-30'
+    notes: On sale, $83.00 for the board alone
+  inputs.physical:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'Ethernet & USB the Pi's own'; '128×64 OLED, Up / Down / Back / Enter / Test'"
+  outputs.count:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes:
+      "'8 eFused pixel ports with per-port current monitoring, 3 differential ports and an expansion
+      port for 16 more strings: 36 strings in all'"
+  outputs.connector:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'8 (PT1–PT8), 3-pin 3.5 mm pluggable, plugs included'"
+  outputs.differential:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'3 × RJ45 = 12 strings (9–20), send-only'"
+  outputs.fuse:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'eFuse per port, about 5.2 A, latching'"
+  outputs.pixels:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'up to 1600; about 800 at 40 fps'"
+  outputs.protocols:
+    url: https://kulplights.com/product/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'a cape for the Raspberry Pi designed to drive ws2811 LED pixels'"
+  outputs.auxiliary:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'One DMX output on a 3-pin header, not an RJ45 jack.'"
+  power.voltage:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'One power terminal, 5–18 V. It powers the Pi and all eight ports'; 'A 24 V supply will
+      damage the board.'"
+  parent:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'It needs a Raspberry Pi 3 B+, 4 or 5.'"
+  software.firmware:
+    url: https://kulplights.com/manuals/boards/k8-pi/
+    retrieved: '2026-12-30'
+    notes: "'Requires Raspberry Pi 3 B+, 4 or 5, FPP 10 or later'"

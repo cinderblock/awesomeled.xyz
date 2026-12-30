@@ -1,0 +1,115 @@
+name: Adafruit NeoPixel Driver BFF
+status: active
+creator:
+  name: Adafruit
+  url: https://www.adafruit.com
+  page: https://www.adafruit.com/product/5645
+notes:
+  Fits on the back of a QT Py or XIAO board and adds one level-shifted pixel output on a JST PH connector.
+  Pixels run from the board's USB power, which suits about 30 to 60 of them, so it is for small, tidy
+  builds.
+outputs:
+  count: 1
+  clocked: false
+  connector:
+    ref: ph
+    pins: 3
+  current:
+    max: 2
+  driver:
+    IC: 74AHCT125
+    buffered: true
+    notes: Adafruit calls it a 74AHCT125 single-gate level shifter
+  protocols:
+    - WS2812
+    - WS2811
+power:
+  voltage:
+    min: 5
+    max: 5
+diy_or_ots: OTS
+images:
+  - file: adafruit-neopixel-driver-bff.webp
+    source: https://www.adafruit.com/product/5645
+    credit: Adafruit Industries
+links:
+  product: https://www.adafruit.com/product/5645
+other_links:
+  - https://learn.adafruit.com/adafruit-neopixel-driver-bff
+parent: QT Py or XIAO
+price: 3.95
+price_source:
+  part: '5645'
+  retrieved: '2026-12-30'
+  url: https://www.adafruit.com/product/5645
+  vendor: Adafruit
+  notes: Out of stock on the day; not marked discontinued
+related:
+  - type: host
+    ref: microboards/qt-py-esp32-s3
+    notes: Solders or plugs onto the back of the QT Py
+    source:
+      url: https://www.adafruit.com/product/5645
+      retrieved: '2026-12-30'
+      notes: "'This PCB is designed to fit onto the back of any QT Py or Xiao board'"
+  - type: host
+    ref: microboards/xiao-esp32c3
+    notes: Solders or plugs onto the back of the XIAO
+    source:
+      url: https://www.adafruit.com/product/5645
+      retrieved: '2026-12-30'
+      notes: "'This PCB is designed to fit onto the back of any QT Py or Xiao board'"
+  - type: host
+    ref: microboards/xiao-esp32s3
+    notes: Solders or plugs onto the back of the XIAO
+    source:
+      url: https://www.adafruit.com/product/5645
+      retrieved: '2026-12-30'
+      notes: "'This PCB is designed to fit onto the back of any QT Py or Xiao board'"
+  - type: host
+    ref: microboards/xiao-rp2040
+    notes: Solders or plugs onto the back of the XIAO
+    source:
+      url: https://www.adafruit.com/product/5645
+      retrieved: '2026-12-30'
+      notes: "'This PCB is designed to fit onto the back of any QT Py or Xiao board'"
+sources:
+  status:
+    url: https://www.adafruit.com/product/5645
+    retrieved: '2026-12-30'
+    notes: Listed at $3.95, out of stock, not marked discontinued
+  notes:
+    url: https://www.adafruit.com/product/5645
+    retrieved: '2026-12-30'
+    notes: "'it's not for powering directly more than maybe 30-60 NeoPixels (less if they're on full
+      white brightness)'"
+  outputs.count:
+    url: https://www.adafruit.com/product/5645
+    retrieved: '2026-12-30'
+    notes:
+      "'a 74AHCT125 single-gate level shifter that will take pin A3's output, and shift it up to
+      5V'"
+  outputs.connector:
+    url: https://www.adafruit.com/product/5645
+    retrieved: '2026-12-30'
+    notes: "'The USB power, ground and shifted data is then piped out to a JST PH 2mm 3-pin connector.'"
+  outputs.current:
+    url: https://www.adafruit.com/product/5645
+    retrieved: '2026-12-30'
+    notes: "'PH connectors are only rated for about 2 Amps'"
+  outputs.driver:
+    url: https://www.adafruit.com/product/5645
+    retrieved: '2026-12-30'
+    notes: "'Onboard is a 74AHCT125 single-gate level shifter'"
+  outputs.protocols:
+    url: https://www.adafruit.com/product/5645
+    retrieved: '2026-12-30'
+    notes: "'For driving any WS2812/WS2811/NeoPixel LEDs'"
+  power.voltage:
+    url: https://www.adafruit.com/product/5645
+    retrieved: '2026-12-30'
+    notes: "'Uses the 5V input via USB Type-C connector on QT Py to Power 30ish NeoPixels'"
+  parent:
+    url: https://www.adafruit.com/product/5645
+    retrieved: '2026-12-30'
+    notes: "'For any QT Py or Xiao boards'"

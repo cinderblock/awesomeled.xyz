@@ -1,0 +1,131 @@
+name: LED Driver Board for Seeed Studio XIAO
+status: active
+creator:
+  name: Seeed Studio
+  url: https://www.seeedstudio.com
+  page: https://www.seeedstudio.com/LED-Driver-Board-for-Seeed-Studio-XIAO-p-6451.html
+notes:
+  Carrier for a XIAO board with one pixel output on screw terminals. It runs from 12 V and makes
+  5 V as well, so it feeds 12 V strips (2 A) or 5 V strips (3 A). With a XIAO ESP32C3 it runs WLED. A
+  Grove port, a power switch, and a user button are on the board.
+inputs:
+  physical:
+    buttons: 1
+outputs:
+  count: 1
+  clocked: false
+  connector:
+    ref: pcb-screw-terminal-block
+    pins: 4
+    notes: '3.81 mm pitch: 12V, 5V, data (A0), GND'
+  current:
+    max: 2
+  protocols:
+    - WS2811
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2815
+    - SK6812
+power:
+  voltage:
+    min: 12
+    max: 12
+  current:
+    max: 2
+  connector: 5.5 x 2.1 mm barrel jack or wire
+diy_or_ots: OTS
+images:
+  - file: led-driver-board-for-seeed-studio-xiao.webp
+    source: https://www.seeedstudio.com/LED-Driver-Board-for-Seeed-Studio-XIAO-p-6451.html
+    credit: Seeed Studio
+links:
+  product: https://www.seeedstudio.com/LED-Driver-Board-for-Seeed-Studio-XIAO-p-6451.html
+other_links:
+  - https://wiki.seeedstudio.com/led_driver_board/
+parent: Seeed Studio XIAO
+price: 5.9
+price_source:
+  part: '105100021'
+  retrieved: '2026-12-30'
+  url: https://www.seeedstudio.com/LED-Driver-Board-for-Seeed-Studio-XIAO-p-6451.html
+  vendor: Seeed Studio
+  notes: XIAO board and 12 V supply not included
+related:
+  - type: host
+    ref: microboards/xiao-esp32c3
+    notes: The one Seeed recommends for WLED
+    source:
+      url: https://wiki.seeedstudio.com/led_driver_board/
+      retrieved: '2026-12-30'
+      notes: "'Compatible with all XIAO boards'; 'XIAO ESP32C3 is highly recommended'"
+  - type: host
+    ref: microboards/xiao-esp32s3
+    notes: Runs WLED or ESPHome
+    source:
+      url: https://wiki.seeedstudio.com/led_driver_board/
+      retrieved: '2026-12-30'
+      notes: "'Compatible with all XIAO boards'; 'When paired with XIAO ESP32 Series (ESP32-C3/S3/C6)'"
+  - type: host
+    ref: microboards/xiao-rp2040
+    notes: With your own code; WLED needs an ESP32 board
+    source:
+      url: https://wiki.seeedstudio.com/led_driver_board/
+      retrieved: '2026-12-30'
+      notes: "'Compatible with all XIAO boards'"
+  - type: uses
+    ref: connectors/d-c-barrel
+    notes: 12 V input, 5.5 x 2.1 mm
+    source:
+      url: https://www.seeedstudio.com/LED-Driver-Board-for-Seeed-Studio-XIAO-p-6451.html
+      retrieved: '2026-12-30'
+      notes: "'universal 5.5mm x 2.1mm DC Barrel Jack connector'"
+software:
+  firmware:
+    - WLED
+    - ESPHome
+sources:
+  status:
+    url: https://www.seeedstudio.com/LED-Driver-Board-for-Seeed-Studio-XIAO-p-6451.html
+    retrieved: '2026-12-30'
+    notes: On sale at $5.90
+  inputs.physical:
+    url: https://wiki.seeedstudio.com/led_driver_board/
+    retrieved: '2026-12-30'
+    notes: "'User Button D3'"
+  outputs.count:
+    url: https://wiki.seeedstudio.com/led_driver_board/
+    retrieved: '2026-12-30'
+    notes: "'Connector: 12V | 5V | A0 | GND': one data pin"
+  outputs.connector:
+    url: https://wiki.seeedstudio.com/led_driver_board/
+    retrieved: '2026-12-30'
+    notes: "'4 Pin 3.81mm Screw Terminal Block'"
+  outputs.current:
+    url: https://wiki.seeedstudio.com/led_driver_board/
+    retrieved: '2026-12-30'
+    notes: "'Max Operating Current 12V/2A 5V/3A'; the 12 V figure is recorded, 5 V strips get 3 A"
+  outputs.protocols:
+    url: https://wiki.seeedstudio.com/led_driver_board/
+    retrieved: '2026-12-30'
+    notes:
+      "'addressable RGB LEDs including NeoPixel WS2811, WS2812(B), WS2813, WS2815, SK6812, and other
+      1-wire protocol LEDs'"
+  power.voltage:
+    url: https://wiki.seeedstudio.com/led_driver_board/
+    retrieved: '2026-12-30'
+    notes: "'Power Input DC 12V/2A'"
+  power.connector:
+    url: https://www.seeedstudio.com/LED-Driver-Board-for-Seeed-Studio-XIAO-p-6451.html
+    retrieved: '2026-12-30'
+    notes:
+      "'Supports 12V/2A power via standard DC adapter (EU/US plugs) or direct DC wiring, featuring
+      a universal 5.5mm x 2.1mm DC Barrel Jack connector.'"
+  software.firmware:
+    url: https://wiki.seeedstudio.com/led_driver_board/
+    retrieved: '2026-12-30'
+    notes: "'WLED app support'; 'Home Assistant integration via ESPHome'"
+  parent:
+    url: https://wiki.seeedstudio.com/led_driver_board/
+    retrieved: '2026-12-30'
+    notes: "'Designed for all Seeed Studio XIAO boards'"

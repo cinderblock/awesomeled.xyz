@@ -1,0 +1,100 @@
+name: Adafruit NeoDriver
+status: active
+creator:
+  name: Adafruit
+  url: https://www.adafruit.com
+  page: https://www.adafruit.com/product/5766
+notes:
+  Takes pixel data over I2C and sends it out with the right timing, for single-board computers and
+  chips that cannot drive pixels themselves. One output, up to 512 pixels, on screw terminals. Pixel data
+  travels over I2C first, so full-strip updates are slow. Up to eight boards share one I2C bus.
+outputs:
+  count: 1
+  clocked: false
+  connector: Screw terminals
+  driver:
+    IC: ATtiny1616
+    notes: Microcontroller running the seesaw firmware; a charge pump raises the output to 5 V
+  pixels:
+    max_per_output: 512
+  protocols:
+    - WS2812
+    - SK6812
+power:
+  voltage:
+    min: 5
+    max: 5
+diy_or_ots: OTS
+images:
+  - file: adafruit-neodriver.webp
+    source: https://www.adafruit.com/product/5766
+    credit: Adafruit Industries
+links:
+  product: https://www.adafruit.com/product/5766
+other_links:
+  - https://learn.adafruit.com/adafruit-neodriver-i2c-to-neopixel-driver
+parent: Any board with I2C
+price: 7.5
+price_source:
+  part: '5766'
+  retrieved: '2026-12-30'
+  url: https://www.adafruit.com/product/5766
+  vendor: Adafruit
+related:
+  - type: host
+    ref: microboards/raspberry-pi-4-model-b
+    notes: Wires to the I2C pins
+    source:
+      url: https://learn.adafruit.com/adafruit-neodriver-i2c-to-neopixel-driver?view=all
+      retrieved: '2026-12-30'
+      notes: "'Since there's dozens of Linux computers/boards you can use we will show wiring for Raspberry Pi.'"
+  - type: host
+    ref: microboards/raspberry-pi-5
+    notes: Wires to the I2C pins
+    source:
+      url: https://learn.adafruit.com/adafruit-neodriver-i2c-to-neopixel-driver?view=all
+      retrieved: '2026-12-30'
+      notes: "'Since there's dozens of Linux computers/boards you can use we will show wiring for Raspberry Pi.'"
+sources:
+  status:
+    url: https://www.adafruit.com/product/5766
+    retrieved: '2026-12-30'
+    notes: In stock at $7.50
+  notes:
+    url: https://www.adafruit.com/product/5766
+    retrieved: '2026-12-30'
+    notes:
+      "'its not super fast because we have to write each pixel over I2C'; 'you can cut the bottom
+      solder traces to change it to 0x60-0x67 inclusive'"
+  outputs.count:
+    url: https://learn.adafruit.com/adafruit-neodriver-i2c-to-neopixel-driver?view=all
+    retrieved: '2026-12-30'
+    notes: "'NEO - The NeoPixel data output pin connects to the data input pin on your NeoPixel strip.'"
+  outputs.connector:
+    url: https://www.adafruit.com/product/5766
+    retrieved: '2026-12-30'
+    notes: "'The pre-soldered terminal blocks and Stemma QT plugs make this a no-solder solution'"
+  outputs.driver:
+    url: https://www.adafruit.com/product/5766
+    retrieved: '2026-12-30'
+    notes:
+      "'this seesaw-based NeoDriver board'; 'We add a 5V charge-pump so even on 3V boards, you'll
+      get a clean 5V signal.'"
+  outputs.pixels:
+    url: https://www.adafruit.com/product/5766
+    retrieved: '2026-12-30'
+    notes: "'We're using an ATtiny1616 so we have enough RAM to buffer a 512-pixel long strand.'"
+  outputs.protocols:
+    url: https://www.adafruit.com/product/5766
+    retrieved: '2026-12-30'
+    notes: "'NeoPixel LEDs (a.k.a WS2812 / SK6812 family)'"
+  power.voltage:
+    url: https://learn.adafruit.com/adafruit-neodriver-i2c-to-neopixel-driver?view=all
+    retrieved: '2026-12-30'
+    notes:
+      "'To power NeoPixels, you'll need to provide 10-30mA per pixel of clean 5V DC power on this
+      pin.' (5Vin)"
+  parent:
+    url: https://www.adafruit.com/product/5766
+    retrieved: '2026-12-30'
+    notes: "'adding NeoPixels easily to any device with I2C'"

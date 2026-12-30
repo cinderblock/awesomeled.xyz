@@ -1,0 +1,126 @@
+name: Falcon PiCap V2
+status: active
+creator:
+  name: PixelController, LLC
+  url: https://pixelcontroller.com
+  page: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+notes:
+  Raspberry Pi board with four fused and buffered pixel outputs of 800 or more WS2811 pixels each,
+  a DMX output, and a real-time clock. The Pi runs Falcon Player (FPP). It replaces the two-output PiCap.
+outputs:
+  count: 4
+  driver:
+    buffered: true
+  pixels:
+    max_per_output: 800
+  protocols:
+    - WS2811
+  auxiliary:
+    DMX512: 1
+power:
+  voltage:
+    min: 5
+    max: 13
+diy_or_ots: OTS
+images:
+  - file: falcon-picap-v2.webp
+    source: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    credit: PixelController, LLC
+links:
+  product: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+parent: Raspberry Pi
+price: 52
+price_source:
+  retrieved: '2026-12-30'
+  url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+  vendor: PixelController
+  notes: Raspberry Pi not included; pixel connectors are $3.00 extra
+related:
+  - type: host
+    ref: microboards/raspberry-pi-1-model-b
+    notes: Pi B+ only, not the original Pi B
+    source:
+      url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+      retrieved: '2026-12-30'
+      notes: "'The PiCap V2 support PI B+, PI 2, PI 3, PI 4 and PI Zero. It does not support the PI B (Original).'"
+  - type: host
+    ref: microboards/raspberry-pi-2-model-b
+    notes: Pi 2 named by the maker
+    source:
+      url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+      retrieved: '2026-12-30'
+      notes: "'The PiCap V2 support PI B+, PI 2, PI 3, PI 4 and PI Zero. It does not support the PI B (Original).'"
+  - type: host
+    ref: microboards/raspberry-pi-3-model-b
+    notes: Pi 3 named by the maker
+    source:
+      url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+      retrieved: '2026-12-30'
+      notes: "'The PiCap V2 support PI B+, PI 2, PI 3, PI 4 and PI Zero. It does not support the PI B (Original).'"
+  - type: host
+    ref: microboards/raspberry-pi-4-model-b
+    notes: Pi 4 named by the maker
+    source:
+      url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+      retrieved: '2026-12-30'
+      notes: "'The PiCap V2 support PI B+, PI 2, PI 3, PI 4 and PI Zero. It does not support the PI B (Original).'"
+  - type: host
+    ref: microboards/raspberry-pi-zero-v1-3
+    notes: Pi Zero named by the maker
+    source:
+      url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+      retrieved: '2026-12-30'
+      notes: "'The PiCap V2 support PI B+, PI 2, PI 3, PI 4 and PI Zero. It does not support the PI B (Original).'"
+  - type: predecessor
+    ref: adapters/falcon-picap
+    notes: Two-output first version
+    source:
+      url: https://pixelcontroller.com/store/pixel-controllers/47-falcon-picap.html
+      retrieved: '2026-12-30'
+      notes: "'This product is no longer available.'"
+software:
+  firmware:
+    - FPP
+  works_with:
+    - xLights
+sources:
+  status:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: In stock at USD $52.00
+  outputs.count:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: "'Can control four strings 800+ WS2811 pixels with fused and buffered outputs.'"
+  outputs.pixels:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: "'four strings 800+ WS2811 pixels'"
+  outputs.driver:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: "'fused and buffered outputs'"
+  outputs.auxiliary:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: "'Dedicated RS-485 DMX Output.'"
+  power.voltage:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: "'Input voltage 5-13V.'"
+  diy_or_ots:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: "'Completely Assembled.'"
+  software.firmware:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: "'should be mounted on a Raspberry Pi running Falcon Player (FPP)'"
+  software.works_with:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: "'Supported by xLights.'"
+  parent:
+    url: https://pixelcontroller.com/store/featured/99-falcon-picap-v2.html
+    retrieved: '2026-12-30'
+    notes: "'The PiCap V2 support PI B+, PI 2, PI 3, PI 4 and PI Zero. It does not support the PI B (Original).'"
