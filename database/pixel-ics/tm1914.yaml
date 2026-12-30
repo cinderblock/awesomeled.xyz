@@ -57,6 +57,7 @@ other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1914
 physical:
   packages:
+    - SOP-8
     - MSOP-10
     - SSOP-10
     - ESOP-8
