@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { scrollBehavior } from '~/lib/motion';
 
 interface PixelScrollbarProps {
   /** The scrollable element to track. If not provided, tracks window/document scroll */
@@ -208,12 +209,12 @@ export function PixelScrollbar({
 
       if (targetRef?.current) {
         if (isHorizontal) {
-          targetRef.current.scrollTo({ left: newScrollPos, behavior: 'smooth' });
+          targetRef.current.scrollTo({ left: newScrollPos, behavior: scrollBehavior() });
         } else {
-          targetRef.current.scrollTo({ top: newScrollPos, behavior: 'smooth' });
+          targetRef.current.scrollTo({ top: newScrollPos, behavior: scrollBehavior() });
         }
       } else {
-        window.scrollTo({ top: newScrollPos, behavior: 'smooth' });
+        window.scrollTo({ top: newScrollPos, behavior: scrollBehavior() });
       }
     },
     [pixelCount, targetRef, isHorizontal]

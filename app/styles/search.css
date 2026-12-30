@@ -619,9 +619,3 @@ a.search-result-category:hover {
 .not-found-categories {
   justify-content: flex-start;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .search-palette {
-    animation: none;
-  }
-}

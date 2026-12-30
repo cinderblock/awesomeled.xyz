@@ -303,8 +303,17 @@ img {
   }
 }
 
-/* Less motion asked for: the next page simply replaces this one */
+/* Less motion asked for: nothing slides or fades in, and the next page simply
+   replaces this one. One rule for the whole site, so a new animation can't
+   forget it. Scrolling from code asks scrollBehavior() (app/lib/motion.ts). */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
   @view-transition {
     navigation: none;
   }

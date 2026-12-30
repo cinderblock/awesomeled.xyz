@@ -650,12 +650,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .proto-led {
-    transition: none;
-  }
-}
-
 /* Backup data line */
 .proto-wire--active {
   stroke: var(--pr-accent);
@@ -1238,11 +1232,5 @@
   .proto-speed-track {
     grid-column: 1 / -1;
     order: 3;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .proto-speed-fill {
-    transition: none;
   }
 }

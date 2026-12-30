@@ -43,6 +43,7 @@ import {
   type Slot,
 } from '~/lib/designer';
 import { pageTitle } from '~/lib/meta';
+import { scrollBehavior } from '~/lib/motion';
 import { RainbowText } from '~/components/ui/RainbowText';
 import { BomTable } from './BomTable';
 import { copyText, designUrl, downloadBlob, fileSlug } from './browser';
@@ -93,7 +94,7 @@ function slotElementId(issue: Issue): string {
 }
 
 function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 }
 
 function slotDomId(slot: OpenSlot): string {

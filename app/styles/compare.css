@@ -435,12 +435,6 @@ a.compare-header-name:hover {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .compare-tray {
-    animation: none;
-  }
-}
-
 @media print {
   .compare-tray,
   .compare-actions,

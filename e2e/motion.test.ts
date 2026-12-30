@@ -2,7 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import { gotoReady } from './helpers';
 
 // What `prefers-reduced-motion: reduce` has to stop: everything that moves by
-// itself for as long as the page is open, and the slide between pages.
+// itself, whether for as long as the page is open or once as something appears,
+// and the slide between pages.
 
 /** The hue of the site name in the header, which the rainbow turns */
 const hue = (page: Page) =>
@@ -49,6 +50,34 @@ test.describe('Reduced motion', () => {
   });
 
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    test(`what appears on a table page, ${reducedMotion}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      // Every CSS animation and smooth scroll the page starts, by name
+      await page.addInitScript(() => {
+        const moved: string[] = [];
+        Object.assign(window, { moved });
+        document.addEventListener('animationstart', (e) => moved.push(e.animationName), true);
+        const scrollTo = Element.prototype.scrollTo;
+        Element.prototype.scrollTo = function (this: Element, ...args: unknown[]) {
+          const options = args[0] as ScrollToOptions | undefined;
+          if (options?.behavior === 'smooth') moved.push('smooth scroll');
+          return scrollTo.apply(this, args as Parameters<typeof scrollTo>);
+        } as typeof scrollTo;
+      });
+      await gotoReady(page, '/controllers');
+      await page.getByRole('button', { name: /^Filters/ }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      const moved = () => page.evaluate(() => (window as unknown as { moved: string[] }).moved);
+      if (reducedMotion === 'reduce') {
+        await page.waitForTimeout(500);
+        expect(await moved()).toEqual([]);
+      } else {
+        await expect
+          .poll(moved)
+          .toEqual(expect.arrayContaining(['tabSlideDown', 'smooth scroll', 'drawerSlideIn']));
+      }
+    });
+
     test(`moving between categories, ${reducedMotion}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion });
       // Count what each page change animates, at the moment it starts

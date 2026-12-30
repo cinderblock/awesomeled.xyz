@@ -994,14 +994,3 @@ html[data-density='compact'] .data-table-link-icon svg {
     transform: translateY(8px);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .drawer,
-  .drawer-overlay,
-  .toast,
-  .menu,
-  .column-picker,
-  .more-info-popover {
-    animation: none;
-  }
-}

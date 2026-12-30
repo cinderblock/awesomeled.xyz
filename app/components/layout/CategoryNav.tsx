@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { scrollBehavior } from '~/lib/motion';
 import { CATEGORIES } from '~/lib/types';
 
 export function CategoryNav() {
@@ -55,7 +56,7 @@ export function CategoryNav() {
         const box = strip.getBoundingClientRect();
         strip.scrollTo({
           left: strip.scrollLeft + tab.left - box.left - (box.width - tab.width) / 2,
-          behavior: 'smooth',
+          behavior: scrollBehavior(),
         });
       }
     }
@@ -78,7 +79,7 @@ export function CategoryNav() {
     const scrollAmount = 200;
     el.scrollBy({
       left: direction === 'left' ? -scrollAmount : scrollAmount,
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
     });
   };
 
