@@ -49,11 +49,12 @@ electrical:
   led_voltage: 5V
   supply_voltage: 5V
   gpio:
-    min: 3V
+    min: 2.75V
+    min_notes: 0.55 × VCC, at a 5V supply, in the current WS2813B-V6 sheet; the 2016 WS2813 asked for 0.7 × VDD (3.5V)
     max: 5V
-  channel_current: 18mA
+  channel_current: 16mA
   channel_current_notes: Also has a 5mA version available
-  quiescent_current: 0.7mA
+  quiescent_current: 1uA
 images:
   - file: ws2813.webp
     source: https://www.world-semi.com/products-rgbic-led.html
@@ -106,6 +107,18 @@ sources:
     url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-v6-1.0.pdf
     retrieved: '2026-12-25'
     notes: "WS2813B-V6 V1.1 p5: 'Data transmit in order of GRB, high bit data is first'. The original 2016 sheet (p6) says the same"
+  electrical.gpio.min:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-v6-1.0.pdf
+    retrieved: '2026-11-28'
+    notes: "WS2813B-V6 V1.1 p3: 'High-level Input VIH' 0.55VCC minimum, DIN and SET"
+  electrical.channel_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-v6-1.0.pdf
+    retrieved: '2026-11-28'
+    notes: 'WS2813B-V6 V1.1 p4: LED characteristics measured at 16mA per color'
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-v6-1.0.pdf
+    retrieved: '2026-11-28'
+    notes: "WS2813B-V6 V1.1 p3: 'Quiescent current Io' 1 uA maximum, 'No signal transmission, RGB Channel is turned off'"
 spec_update_year: 2018
 technical_notes:
   - Backup/failover data line allows signal to continue if a pixel fails
