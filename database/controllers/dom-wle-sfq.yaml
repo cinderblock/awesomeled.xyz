@@ -1,0 +1,151 @@
+name: DOM-WLE-SFQ
+status: active
+creator:
+  name: DOMRAEM
+  url: https://www.domraem.com
+  page: https://www.domraem.com/sys-pd/252.html
+notes:
+  A 4-output ESP32 WLED controller for outdoors, in a sealed IP65 box with cables already attached.
+  It takes strips from 5 V to 48 V and has a microphone and a replaceable fuse.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Microphone: true
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 4
+  connector: Bare wires, on two 4-wire cables with 2 data wires each
+  current:
+    max: 10
+  clocked: false
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2814A
+    - WS2815
+    - SK6812
+    - TM1814
+    - FL19038
+    - FW1935
+power:
+  connector: Bare wires
+  voltage:
+    min: 5
+    max: 48
+  current:
+    max: 16
+case:
+  color: Black
+  dimensions: 64x80x37mm
+  material: Fireproof PC
+  waterproof: IP65
+core:
+  family: ESP32
+datasheet:
+  url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+  language: en
+features:
+  - 25 A / 58 V replaceable mini blade fuse
+  - Reverse-polarity protection on the input
+  - Relay on GPIO12, which has to be set up again after a factory reset
+images:
+  - file: dom-wle-sfq.webp
+    source: https://www.domraem.com/sys-pd/252.html
+    credit: DOMRAEM
+related:
+  - type: related
+    ref: controllers/gl-c-012wl
+    notes: GLEDOPTO's outdoor controller, with 1 output
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.domraem.com/sys-pd/252.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current range on 2026-12-30
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: WLED receives E1.31 (sACN) and Art-Net
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: WLED also takes TPM2.net over UDP
+  outputs.clocked:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips lists only single-wire ICs
+  outputs.protocols:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: "'DOM-WLE-SFQ With Microphone 4-channel output'"
+  outputs.count:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: "'With Microphone 4-channel output'. Data on IO18, IO17, IO16, and IO2"
+  outputs.connector:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: "'The controller comes with two 4-wire outputs'"
+  outputs.current.max:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Output Current/Channel:10A Max'"
+  power.connector:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: V+ (red) and V- (black) wires
+  power.voltage:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage: DC 5-12-24-36-48V'"
+  power.current.max:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current: 16A Max (25A replaceable fuse)'"
+  case:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Dimensions: 64×80×37mm'"
+  case.material:
+    url: https://www.domraem.com/sys-pd/252.html
+    retrieved: '2026-12-30'
+    notes: "'Material：Fireproof PC'"
+  case.waterproof:
+    url: https://www.domraem.com/sys-pd/252.html
+    retrieved: '2026-12-30'
+    notes: "'Waterproof Rating：IP65'"
+  core.family:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Module: ESP32'"
+  features:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgw5XH2QYo2Mqp4AI.pdf
+    retrieved: '2026-12-30'
+    notes:
+      "'25A/58V Blade mini Fuse'; 'Input Reverse Polarity Protection'; 'GPIO12 must be configured
+      after reset.'"
+technical_notes:
+  - The red caps on the wire ends keep data and power from touching. Leave them on until the strip is
+    connected.
+  - There is no button. To reset it, switch the power on 5 times within 10 seconds.
+  - One of the product pictures says not to soak it in water.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

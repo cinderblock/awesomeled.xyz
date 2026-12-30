@@ -1,0 +1,166 @@
+name: DOM-ETH-802DM
+status: active
+creator:
+  name: DOMRAEM
+  url: https://www.domraem.com
+  page: https://www.domraem.com/sys-pd/251.html
+notes:
+  A 2-output ESP32 WLED controller with Wi-Fi and Ethernet, a microphone, a relay, and a plug-in
+  fuse. The DOM-ETH-804DM has 4 outputs and the DOM-ETH-806DM has 6, in the same case.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    Ethernet: true
+    USB: USB-C
+    Microphone: true
+    buttons: 2
+    GPIO: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 2
+  connector: Screw terminal (0.129-2.5 mm², 26-12 AWG)
+  current:
+    max: 12
+  pixels:
+    max_per_output: 800
+    max_total: 1600
+  clocked: false
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2814A
+    - WS2815
+    - SK6812
+    - TM1814
+    - FL19038
+    - FW1935
+power:
+  connector: Screw terminal (15 A max), 5.5 x 2.1 mm DC socket (5 A max) or USB-C (5 V, 3 A max)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 15
+case:
+  color: White
+  dimensions: 110x48x22mm
+  material: Fireproof PC
+core:
+  family: ESP32
+datasheet:
+  url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+  language: en
+features:
+  - Relay on GPIO12, which has to be set up in WLED first
+  - 20 A pluggable mini blade fuse
+  - Reverse-polarity protection on the input
+images:
+  - file: dom-eth-802dm.webp
+    source: https://www.domraem.com/sys-pd/251.html
+    credit: DOMRAEM
+related:
+  - type: variant
+    ref: controllers/dom-eth-804dm
+    notes: 4 outputs
+  - type: variant
+    ref: controllers/dom-eth-806dm
+    notes: 6 outputs
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.domraem.com/sys-pd/251.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current range on 2026-12-30
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: WLED receives E1.31 (sACN) and Art-Net
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: WLED also takes TPM2.net over UDP
+  outputs.clocked:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips lists only single-wire ICs
+  outputs.protocols:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  outputs.count:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: Output terminals IO2 and IO16; IO13 is on a pair of its own
+  inputs.physical:
+    - url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+      retrieved: '2026-12-30'
+      notes: Ethernet, UART over Type-C, and microphone on the label
+    - url: https://www.domraem.com/sys-pd/251.html
+      retrieved: '2026-12-30'
+      notes: 'Product picture: Restart and Reset buttons'
+  outputs.connector:
+    url: https://www.domraem.com/sys-pd/251.html
+    retrieved: '2026-12-30'
+    notes: "Product picture: 'Screw Terminals for Stable Wiring'"
+  outputs.current.max:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Output Current/Channel: 12A Max'"
+  outputs.pixels.max_per_output:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'1-ch IC Qty: 800 Max'"
+  outputs.pixels.max_total:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'2-ch IC Qty: 1600 Max'"
+  power.connector:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: 'Label: 15 A on the terminal, 5 A on the DC socket, and 5V/3A on USB-C'
+  power.voltage:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage: DC 5V-12V-24V'"
+  power.current.max:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total Output Current: 15A Max'"
+  case:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'110x48x22mm'"
+  case.material:
+    url: https://www.domraem.com/sys-pd/251.html
+    retrieved: '2026-12-30'
+    notes: "'Material：Fireproof PC'"
+  core.family:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+    retrieved: '2026-12-30'
+    notes: "'ESP32 WLED Pro MAX'"
+  features:
+    - url: https://www.domraem.com/sys-pd/251.html
+      retrieved: '2026-12-30'
+      notes: "Product picture: 'External Pluggable 20A Fuse'; 'Input Reverse Polarity Protection'"
+    - url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAggfq32QYozYbLkQI.pdf
+      retrieved: '2026-12-30'
+      notes: "'configure relay GPIO12 before use'"
+technical_notes:
+  - WLED's own code has the Ethernet setting for this maker's boards since 2026-11-23, so an older WLED
+    release may lack it.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true

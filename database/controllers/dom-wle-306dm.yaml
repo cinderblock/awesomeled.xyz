@@ -1,0 +1,165 @@
+name: DOM-WLE-306DM
+status: active
+creator:
+  name: DOMRAEM
+  url: https://www.domraem.com
+  page: https://www.domraem.com/sys-pd/245.html
+notes:
+  A small ESP32 WLED controller that fits in a wall box, behind the switch. It has one addressable
+  output and 5 dimmed outputs for plain strip, a microphone, and terminals for a push button on the
+  wall.
+inputs:
+  physical:
+    Wi-Fi:
+      - 2.4GHz
+    USB: USB-C
+    Microphone: true
+    buttons: 2
+    GPIO: 1
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
+  standalone: true
+outputs:
+  count: 1
+  connector: Push-in terminals
+  current:
+    max: 6
+  clocked: false
+  protocols:
+    - WS2805
+    - WS2811
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2814A
+    - WS2815
+    - SK6812
+    - TM1814
+    - FL19038
+    - FW1935
+  auxiliary:
+    PWM: 5
+power:
+  connector: Push-in terminals or USB-C (5 V, 3 A max)
+  voltage:
+    min: 5
+    max: 24
+  current:
+    max: 10
+case:
+  color: White
+  dimensions: 43x38.5x17mm
+  material: Fireproof PC
+core:
+  family: ESP32
+datasheet:
+  url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+  language: en
+features:
+  - 15 A pluggable mini blade fuse
+  - Reverse-polarity protection on the input
+images:
+  - file: dom-wle-306dm.webp
+    source: https://www.domraem.com/sys-pd/245.html
+    credit: DOMRAEM
+related:
+  - type: related
+    ref: controllers/dom-eth-815dm
+    notes: Both kinds of strip with Ethernet, for up to 15 A
+  - type: related
+    ref: controllers/gl-c-310wl
+    notes: GLEDOPTO's wall-box controller, with 2 addressable outputs
+software:
+  firmware:
+    - WLED
+sources:
+  status:
+    url: https://www.domraem.com/sys-pd/245.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current range on 2026-12-30
+  inputs.protocols:
+    - url: https://kno.wled.ge/interfaces/e1.31-dmx/
+      retrieved: '2026-12-30'
+      notes: WLED receives E1.31 (sACN) and Art-Net
+    - url: https://kno.wled.ge/interfaces/ddp/
+      retrieved: '2026-12-30'
+      notes: "'WLED listens for DDP packets on port 4048'"
+    - url: https://kno.wled.ge/interfaces/udp-realtime/
+      retrieved: '2026-12-30'
+      notes: WLED also takes TPM2.net over UDP
+  outputs.clocked:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips lists only single-wire ICs
+  outputs.protocols:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+    retrieved: '2026-12-30'
+    notes: Supported Chips
+  inputs.physical:
+    - url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+      retrieved: '2026-12-30'
+      notes: UART and microphone on the label; Restart and Reset buttons
+    - url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+      retrieved: '2026-12-30'
+      notes: "'IO13 used for switch input'"
+  outputs.count:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'OUTPUT Digital+PWM 5 in 1'; the addressable output is IO12"
+  outputs.auxiliary:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'Enter“19, 18, 17, 16, 2”in the GPIOs field'"
+  outputs.connector:
+    url: https://www.domraem.com/sys-pd/245.html
+    retrieved: '2026-12-30'
+    notes: Product pictures
+  outputs.current.max:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total:10A Max | Per CH:6A'"
+  power.connector:
+    - url: https://www.domraem.com/sys-pd/245.html
+      retrieved: '2026-12-30'
+      notes: Product pictures
+    - url: https://www.domraem.com/sys-pd/245.html
+      retrieved: '2026-12-30'
+      notes: "'USB Type‑C Input：5V/3A Max'"
+  power.voltage:
+    url: https://www.domraem.com/sys-pd/245.html
+    retrieved: '2026-12-30'
+    notes: "'Input Voltage：DC 5V-12V-24V'"
+  power.current.max:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'Total:10A Max | Per CH:6A'"
+  case:
+    url: https://27891503.s21i.faiusr.com/61/ABUIABA9GAAgxYO42QYo8tK3HQ.pdf
+    retrieved: '2026-12-30'
+    notes: "'43x38.5x17mm'"
+  case.material:
+    url: https://www.domraem.com/sys-pd/245.html
+    retrieved: '2026-12-30'
+    notes: "'Material：Fireproof PC'"
+  core.family:
+    url: https://www.domraem.com/sys-pd/245.html
+    retrieved: '2026-12-30'
+    notes: "'Chip Type：ESP32'"
+  notes:
+    url: https://www.domraem.com/sys-pd/245.html
+    retrieved: '2026-12-30'
+    notes: 'Product picture: "It fits neatly behind most wall switches."'
+  features:
+    url: https://www.domraem.com/sys-pd/245.html
+    retrieved: '2026-12-30'
+    notes: "Product picture: a 15 A fuse, and 'External Plug-in Automotive Fuse'; 'Input Reverse
+      Polarity Protection'"
+technical_notes:
+  - IO13 has to be set to Pushbutton in WLED before a wall button works. The Reset button on the controller
+    then stops working.
+  - Operating temperature -20 to 45 °C
+wled_compatible: true
