@@ -15,7 +15,6 @@ Neopixel
 clockless
 colours
 colour
-
 # Hardware terms
 datasheet
 datasheets
@@ -32,7 +31,6 @@ pinout
 pinouts
 busable
 daisychain
-
 # IC Packages
 SSOP
 SOIC
@@ -43,7 +41,6 @@ TSSOP
 SOP
 PDIP
 Rext
-
 # Protocols
 kinet
 sACN
@@ -59,14 +56,12 @@ GLSL
 UART
 CRMX
 timecode
-
 # Materials
 PMMA
 HDPE
 LDPE
 XLPE
 Lipo
-
 # Software/Technical
 FOSS
 Memoryless
@@ -77,16 +72,13 @@ MPWM
 OKLCH
 donationware
 keyframing
-
 # Measurements
 Mbps
 Mbit
-
 # File types
 webp
 WSXX
 Fseq
-
 # UI/Code terms
 nums
 sublabel
@@ -94,7 +86,6 @@ Stylesheet
 digikey
 Flexbox
 ACMR
-
 # Other technical
 OLED
 PRUSS
@@ -112,7 +103,6 @@ Mousebite
 Groupable
 Hardwire
 studiomarket
-
 # Technical terms / units
 kbps
 PSRAM
@@ -122,7 +112,6 @@ Prosumer
 crossfade
 devkit
 navigations
-
 # Terms, names, and handles in the code, docs, and notes
 acdc
 Adalight
@@ -285,7 +274,6 @@ Wayback
 youtu
 zener
 zigbee
-
 # Made up for the tests
 Acmeon
 Referen
@@ -322,3 +310,6 @@ zzzzqqq
 zzzzqqqq
 Žárovka
 Octoscroller
+catalogpages
+realtimepricing
+waytekwire

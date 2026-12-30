@@ -6,6 +6,7 @@
  * is still sold, it reads the shop's own machine-readable data:
  *   - LCSC: the product API, by `price_source.part`
  *   - Shopify shops: the product's JSON
+ *   - Waytek: the store data its own pages load, with every quantity price
  *   - everyone else: schema.org Offers (JSON-LD or microdata), price meta
  *     tags, and WooCommerce's list of variations
  *
@@ -46,6 +47,7 @@ const PER_HOST_GAP_MS = Number(process.env.PRICE_GAP_MS ?? 1000);
 const TIMEOUT_MS = 20_000;
 const USER_AGENT = 'Mozilla/5.0 (compatible; awesomeled-pricecheck/1.0; +https://awesomeled.xyz)';
 const LCSC_API = process.env.LCSC_API ?? 'https://wmsc.lcsc.com/ftps/wm/product/detail';
+const WAYTEK_API = process.env.WAYTEK_API ?? 'https://www.waytekwire.com/api';
 
 const CONFIRM_AFTER_DAYS = 90;
 /** A bigger move than this is more likely another part than another price */
@@ -73,6 +75,8 @@ export interface Offer {
 
 export interface Reading {
   offers: Offer[];
+  /** Nothing is left out, so a recorded price that isn't here has changed */
+  complete?: boolean;
   /** The shop itself says the product is discontinued */
   gone?: boolean;
 }
@@ -194,6 +198,22 @@ export function readShopify(json: unknown): Reading | null {
   return { offers };
 }
 
+/**
+ * Waytek's product and pricing calls. A part with one price for any quantity
+ * has no breaks; on one that has them, the single price is the last step's.
+ */
+export function readWaytek(product: unknown, pricing: unknown): Reading {
+  const result = isObject(pricing) ? list(pricing.realTimePricingResults)[0] : undefined;
+  if (!isObject(result)) return { offers: [] };
+  const breaks = list(result.unitRegularBreakPrices).filter(isObject);
+  const figures = breaks.length > 0 ? breaks.map((b) => b.breakPrice) : [result.unitRegularPrice];
+  return {
+    offers: amounts(...figures).map((amount) => ({ amount, currency: 'USD' })),
+    complete: true,
+    gone: isObject(product) && product.isDiscontinued === true,
+  };
+}
+
 // --- Comparing --------------------------------------------------------------
 
 /** Every figure in a recorded price, in the order written. */
@@ -262,13 +282,14 @@ export function compare(price: unknown, reading: Reading, html = ''): Finding {
     ) {
       return { verdict: 'same', detail: '' };
     }
-    if (recorded.some(({ amount }) => shown(amount, amount * DRIFT))) {
+    if (!reading.complete && recorded.some(({ amount }) => shown(amount, amount * DRIFT))) {
       return { verdict: 'unread', detail: 'only some of the tiers are in the page' };
     }
   }
 
   // The page's data may give one version's price and leave the choice to a script
-  if (missing.length < recorded.length && figures(offers) < figures(recorded)) {
+  const partial = missing.length < recorded.length && figures(offers) < figures(recorded);
+  if (partial && !reading.complete) {
     return { verdict: 'unread', detail: 'only some of the versions are in the page' };
   }
 
@@ -373,10 +394,15 @@ function pricedItems(only?: string): { items: Item[]; street: number } {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function get(url: string): Promise<Response> {
+async function get(url: string, post?: Json): Promise<Response> {
   const load = () =>
     fetch(url, {
-      headers: { 'user-agent': USER_AGENT, 'accept-language': 'en-US,en' },
+      headers: {
+        'user-agent': USER_AGENT,
+        'accept-language': 'en-US,en',
+        ...(post && { 'content-type': 'application/json' }),
+      },
+      ...(post && { method: 'POST', body: JSON.stringify(post) }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
   let res = await load();
@@ -434,7 +460,24 @@ async function shopifyProduct(url: URL): Promise<Reading | null> {
   return reading;
 }
 
+/** Waytek's pages are drawn by script, from three calls to its store. */
+async function waytekProduct(url: URL): Promise<Reading> {
+  const path = encodeURIComponent(url.pathname);
+  const page = (await (await get(`${WAYTEK_API}/v1/catalogpages?path=${path}`)).json()) as Json;
+  const productId = page.productId;
+  if (typeof productId !== 'string') throw new Error('Waytek has no such product');
+  const product = await (await get(`${WAYTEK_API}/v2/products/${productId}`)).json();
+  const pricing = await get(`${WAYTEK_API}/v1/realtimepricing`, {
+    productPriceParameters: [{ productId, qtyOrdered: 1, unitOfMeasure: '' }],
+  });
+  return readWaytek(product, await pricing.json());
+}
+
 async function checkPage(price: unknown, url: string): Promise<Finding & { gone?: boolean }> {
+  if (onSite(hostOf(url), ['waytekwire.com'])) {
+    const reading = await waytekProduct(new URL(url));
+    return { gone: reading.gone, ...compare(price, reading) };
+  }
   const product = await shopifyProduct(new URL(url));
   if (product) {
     const finding = compare(price, product);

@@ -18,6 +18,7 @@ import {
   printed,
   readPage,
   readShopify,
+  readWaytek,
   rewrite,
 } from '../../scripts/check-prices';
 
@@ -83,6 +84,38 @@ test('readShopify lists every variant, and knows when it is not a product', () =
   const product = { variants: [{ price: '83.00', price_currency: 'USD' }, { price: '128.00' }] };
   expect(readShopify({ product })?.offers.map((o) => o.amount)).toEqual([83, 128]);
   expect(readShopify({ errors: 'Not Found' })).toBeNull();
+});
+
+describe('readWaytek', () => {
+  const pricing = (result: object) => ({ realTimePricingResults: [result] });
+  const breaks = (...prices: number[]) =>
+    pricing({
+      unitRegularPrice: 1,
+      unitRegularBreakPrices: prices.map((breakPrice) => ({ breakPrice })),
+    });
+  const tiers = [
+    { qty: 1, price: 7.41 },
+    { qty: 10, price: 7.02 },
+  ];
+
+  test('lists every quantity price, or the only one', () => {
+    const amountsOf = (json: unknown) => readWaytek({}, json).offers.map((o) => o.amount);
+    expect(amountsOf(breaks(0.51, 0.51, 0.45))).toEqual([0.51, 0.45]);
+    expect(amountsOf(pricing({ unitRegularPrice: 50.4, unitRegularBreakPrices: null }))).toEqual([
+      50.4,
+    ]);
+    expect(amountsOf({})).toEqual([]);
+  });
+
+  test('knows what is no longer sold', () => {
+    expect(readWaytek({ isDiscontinued: true }, breaks(1)).gone).toBe(true);
+    expect(readWaytek({ isDiscontinued: false }, breaks(1)).gone).toBe(false);
+  });
+
+  test('one tier that moved is a change, not a tier the page left out', () => {
+    expect(compare(tiers, readWaytek({}, breaks(7.41, 7.02, 6.63))).verdict).toBe('same');
+    expect(compare(tiers, readWaytek({}, breaks(7.41, 6.5, 6.1))).verdict).toBe('changed');
+  });
 });
 
 describe('compare', () => {
@@ -218,6 +251,11 @@ test('a run reports what changed and writes only what it may', async () => {
     '/bare': '<p>Only $24.95!</p>',
     '/kit': ld({ '@type': 'Offer', price: 60, priceCurrency: 'USD' }),
     '/products/board.json': JSON.stringify({ product: { variants: [{ price: '24.95' }] } }),
+    '/waytek/v1/catalogpages': JSON.stringify({ productId: 'w1' }),
+    '/waytek/v2/products/w1': JSON.stringify({ isDiscontinued: false }),
+    '/waytek/v1/realtimepricing': JSON.stringify({
+      realTimePricingResults: [{ unitRegularPrice: 24.95 }],
+    }),
     '/lcsc': JSON.stringify({
       result: {
         productCycle: 'normal',
@@ -256,6 +294,7 @@ test('a run reports what changed and writes only what it may', async () => {
     bare: entry('Bare', `${base}/bare`, '2020-01-02'),
     missing: entry('Missing', `${base}/404`, '2020-01-02'),
     old: `status: discontinued\n${entry('Old', `${base}/changed`, '2020-01-02')}`,
+    waytek: entry('Waytek', 'https://www.waytekwire.com/product/holder', '2020-01-02'),
     part: entry('Part', 'https://www.lcsc.com/product-detail/C1.html', '2999-01-01', tiers),
   };
   try {
@@ -264,7 +303,12 @@ test('a run reports what changed and writes only what it may', async () => {
     const read = (id: string) => readFileSync(join(pixels, `${id}.yaml`), 'utf-8');
     const run = async (...args: string[]) => {
       const script = resolve(import.meta.dirname, '../../scripts/check-prices.ts');
-      const env = { ...process.env, PRICE_GAP_MS: '0', LCSC_API: `${base}/lcsc` };
+      const env = {
+        ...process.env,
+        PRICE_GAP_MS: '0',
+        LCSC_API: `${base}/lcsc`,
+        WAYTEK_API: `${base}/waytek`,
+      };
       const proc = Bun.spawn(['bun', script, 'pixels', ...args], {
         cwd: dir,
         env,
@@ -280,12 +324,12 @@ test('a run reports what changed and writes only what it may', async () => {
     expect(report).toContain('pixels/part.yaml: 0.05 / 0.04 is now 0.06 / 0.04');
     expect(report).toContain('1 × localhost: no price data in the page');
     expect(report).toContain('1 × localhost: HTTP 404');
-    expect(report).toContain('shops: 5 confirmed | 0 within 2% | 1 changed | 0 gone | 2 not read');
+    expect(report).toContain('shops: 6 confirmed | 0 within 2% | 1 changed | 0 gone | 2 not read');
     for (const [id, text] of Object.entries(files)) expect(read(id)).toBe(text);
 
-    expect(await run('--write')).toContain('4 entries updated');
+    expect(await run('--write')).toContain('5 entries updated');
     const today = new Date().toLocaleDateString('en-CA');
-    for (const id of ['same', 'shopify', 'versions']) {
+    for (const id of ['same', 'shopify', 'versions', 'waytek']) {
       expect(read(id)).toBe(files[id].replace('2020-01-02', today));
     }
     expect(read('part')).toBe(files.part.replace('0.05', '0.06').replace('2999-01-01', today));

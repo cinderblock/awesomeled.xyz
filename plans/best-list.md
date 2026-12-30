@@ -83,7 +83,7 @@ What no source says, so a gap here is final until something new turns up:
 
 - [x] Read a year of the monthly report and list what a person did by hand: 14 dead links from 2026-07 to 2026-12 (archive copy and `dead_links`, still a person's call), moved links followed one by one (the report now lists them under MOVED), stale prices read again (`check-prices` does it), and links that refuse scripts looked at again and again (listed apart as BLOCKED)
 - [x] The datasheet robot's pull request closed itself when one host was down: each run now starts from the mirrors the last unmerged run made
-- [x] The monthly run reads prices again at their shops (`scripts/check-prices.ts`). On its first run, 2026-12-30: 283 of 379 confirmed, 19 LCSC prices rewritten, 8 corrected by hand, and 72 on pages with no readable price (Waytek, Fisheries Supply, TI's single-piece prices, OSH Park, and Raspberry Pi's PDFs are most of them). Confirmed ones go in a pull request; changed ones are listed in the rolling issue
+- [x] The monthly run reads prices again at their shops (`scripts/check-prices.ts`). On its first run, 2026-12-30: 283 of 379 confirmed, 19 LCSC prices rewritten, 8 corrected by hand, and 72 on pages with no readable price (Waytek (since fixed), Fisheries Supply, TI's single-piece prices, OSH Park, and Raspberry Pi's PDFs are most of them). Waytek's store data is read too since the same day: all 23 Waytek prices check out, after one that had gone up was corrected. Confirmed ones go in a pull request; changed ones are listed in the rolling issue
 
 ### 6. Speed and feel on a phone (done 2026-12-30)
 
