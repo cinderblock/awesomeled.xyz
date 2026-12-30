@@ -1,6 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
-import { useHydrated } from '~/hooks/useHydrated';
+import { hydrationDone, useHydrated } from '~/hooks/useHydrated';
 import { isTyping } from '~/lib/keyboard';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -42,6 +42,20 @@ function useFocusNewPage() {
   }, [pathname]);
 }
 
+/**
+ * On a phone, the first page someone opens is laid out as it is scrolled to
+ * (styles/layout.css, "First page"). That stops with the next page: going back
+ * to a place far down a list only works when everything above it has its size.
+ */
+function useFirstPage() {
+  const { pathname } = useLocation();
+  const firstRef = useRef(pathname);
+  // Before <ScrollRestoration> scrolls, which it does in a layout effect too
+  useLayoutEffect(() => {
+    if (firstRef.current !== pathname) delete document.documentElement.dataset.firstPage;
+  }, [pathname]);
+}
+
 export function Layout({ children }: LayoutProps) {
   // Add class to html element to hide native scrollbar
   useEffect(() => {
@@ -52,6 +66,7 @@ export function Layout({ children }: LayoutProps) {
   }, []);
 
   useFocusNewPage();
+  useFirstPage();
 
   // The page is prerendered, so it looks ready before it is. Mark the moment
   // React has taken over AND applied what the prerender could not know (the
@@ -61,6 +76,7 @@ export function Layout({ children }: LayoutProps) {
   const hydrated = useHydrated();
   useEffect(() => {
     if (!hydrated) return;
+    hydrationDone();
     document.documentElement.dataset.hydrated = '';
     // Set by the inline script in root.tsx when the URL carries state
     delete document.documentElement.dataset.urlState;

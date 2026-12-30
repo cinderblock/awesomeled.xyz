@@ -449,3 +449,35 @@
   font-family: var(--font-mono);
   font-size: 0.875rem;
 }
+
+/* ==========================================================================
+   First page
+   On a phone, the parts of the first page that are off screen are laid out when
+   they are scrolled near, not all before the first tap is answered. The sizes
+   here stand in until then. Off again from the second page on (Layout.tsx), and
+   never on where the browser would let the page jump as the real sizes come in.
+   ========================================================================== */
+@media screen {
+  @supports (overflow-anchor: auto) {
+    html[data-first-page] .home-section,
+    html[data-first-page] .detail-section,
+    html[data-first-page] .proto-section > figure,
+    html[data-first-page] .proto-section > .proto-checker,
+    html[data-first-page] .proto-section > .proto-prose > * {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 25rem;
+      /* Shadows and focus rings reach a little outside */
+      overflow-clip-margin: 1rem;
+    }
+
+    html[data-first-page] .proto-section > .proto-prose > * {
+      contain-intrinsic-size: auto 6rem;
+    }
+
+    html[data-first-page][data-table-layout='cards'] .data-table tbody tr:nth-child(n) {
+      content-visibility: auto;
+      /* a short card's inside: name, prices, and a line of facts */
+      contain-intrinsic-size: auto 3.7rem;
+    }
+  }
+}

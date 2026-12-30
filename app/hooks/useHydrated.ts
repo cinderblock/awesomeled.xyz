@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 const subscribe = () => () => {};
+let hydrating = true;
 
 /**
  * False while prerendering and during hydration, true afterwards.
@@ -16,4 +17,14 @@ export function useHydrated(): boolean {
     () => true,
     () => false
   );
+}
+
+/** True while prerendering, and until the first page is in place. */
+export function isHydrating(): boolean {
+  return hydrating;
+}
+
+/** Layout says when the first page is in place. */
+export function hydrationDone(): void {
+  hydrating = false;
 }

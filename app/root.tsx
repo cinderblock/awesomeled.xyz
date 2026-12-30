@@ -65,6 +65,11 @@ const themeScript = `
     density === 'compact' || density === 'comfortable'
       ? density
       : narrow === cards ? 'compact' : 'comfortable';
+  // A page opened on a phone is laid out as it is scrolled to (styles/layout.css,
+  // "First page"). Not one that opens part-way down: a reload, the back button,
+  // or a link to a section, which need the size of everything above.
+  var visit = performance.getEntriesByType('navigation')[0];
+  if (narrow && !location.hash && visit && visit.type === 'navigate') root.dataset.firstPage = '';
   // A URL with a query string shows different content than the prerendered
   // HTML (filtered tables, a comparison, search results). Mark the page so
   // CSS can hold that content back until React applies the URL.
