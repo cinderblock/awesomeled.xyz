@@ -1,0 +1,99 @@
+name: Raspberry Pi Pico
+status: active
+release_year: 2021
+creator:
+  name: Raspberry Pi Ltd
+  page: https://www.raspberrypi.com/products/raspberry-pi-pico/
+notes: Small RP2040 board (21 × 51 mm) without Wi-Fi, for projects that run their own code. The RP2040 has programmable I/O blocks that send pixel data without tying up the processor. The Pico H is the same board with headers fitted.
+power:
+  voltage:
+    min: 1.8V
+    max: 5.5V
+  gpio_voltage: 3.3V
+aliases:
+  - Pico
+  - Raspberry Pi Pico H
+compute:
+  soc: RP2040
+  cpu: 2× ARM Cortex-M0+
+  isa: ARMv6-M
+  clock_speed: 133MHz
+  flash: 2MB
+  ram: 264kB
+  linux: false
+connectivity:
+  wifi: false
+  bluetooth: false
+  usb: Micro-USB (USB 1.1 device and host)
+  serial: true
+datasheet:
+  url: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+  version: Release 22
+  language: en
+  date: '2026-11-19'
+images:
+  - file: raspberry-pi-pico.webp
+    source: https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/images/pico.png
+    credit: Raspberry Pi Ltd
+    license: CC BY-SA 4.0
+io:
+  max_outputs: 8 # RP2040: 8 PIO state machines, one per data line
+price:
+  - name: Pico
+    price: 4
+    sku: SC0915
+  - name: Pico H (headers fitted)
+    price: 5
+    sku: SC0917
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Raspberry Pi
+  url: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+  notes: Recommended retail price before taxes, from the datasheet's ordering table; approved resellers sell it (PiShop.us $3.95, Adafruit $4.00)
+sources:
+  status:
+    url: https://www.raspberrypi.com/products/raspberry-pi-pico/
+    retrieved: '2026-12-30'
+    notes: "'Raspberry Pi Pico 1 series will remain in production until at least January 2036'"
+  release_year:
+    - url: https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/
+      retrieved: '2026-12-30'
+      notes: "'You can buy your Raspberry Pi Pico today online from one of our Approved Resellers.'"
+    - url: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "Release history: '21 January 2021', 'Initial release'"
+  aliases:
+    url: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: Ordering table lists 'Raspberry Pi Pico' and 'Raspberry Pi Pico H'; the text calls the board 'the Pico'
+  power.voltage:
+    url: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'VSYS is the main system input voltage, which can vary in the allowed range 1.8 V to 5.5 V, and is used by the on-board SMPS to generate the 3.3 V'"
+  power.gpio_voltage:
+    url: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'The Raspberry Pi Pico's GPIO is powered from the on-board 3.3 V rail and is therefore fixed at 3.3 V.'"
+  compute.soc:
+    url: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'RP2040 microcontroller with 2 MB Flash'; 'Dual-core cortex M0+ at up to 133 MHz'; '264 kB multi-bank high performance SRAM'"
+  compute.isa:
+    url: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'The processor implements the ARMv6-M architecture profile.'"
+  connectivity.wifi:
+    url: https://datasheets.raspberrypi.com/picow/pico-w-product-brief.pdf
+    retrieved: '2026-12-30'
+    notes: "'Raspberry Pi Pico W brings wireless connectivity to the best-selling Raspberry Pi Pico product line': the plain Pico has none"
+  connectivity.usb:
+    url: https://datasheets.raspberrypi.com/pico/pico-product-brief.pdf
+    retrieved: '2026-12-30'
+    notes: "'1 × USB 1.1 controller and PHY, with host and device support'; the datasheet names a 'Micro-USB B port for power and data'"
+  io.max_outputs:
+    - url: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "'2 × Programmable IO (PIO) blocks, 8 state machines total'"
+    - url: https://github.com/raspberrypi/pico-examples/blob/master/pio/ws2812/ws2812.pio
+      retrieved: '2026-12-30'
+      notes: Raspberry Pi's 'ws2812' example uses one state machine to drive one data line ('sm_config_set_sideset_pins(&c, pin)')

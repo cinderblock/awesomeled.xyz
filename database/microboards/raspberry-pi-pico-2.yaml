@@ -1,0 +1,103 @@
+name: Raspberry Pi Pico 2
+status: active
+release_year: 2024
+creator:
+  name: Raspberry Pi Ltd
+  page: https://www.raspberrypi.com/products/raspberry-pi-pico-2/
+notes: 'Successor to the Raspberry Pi Pico: a faster chip, about twice the memory, and twelve PIO state machines instead of eight. No Wi-Fi. Also sold with headers fitted.'
+power:
+  voltage:
+    min: 1.8V
+    max: 5.5V
+  gpio_voltage: 3.3V
+aliases:
+  - Pico 2
+compute:
+  soc: RP2350
+  cpu: 2× ARM Cortex-M33 or 2× Hazard3 (RISC-V)
+  isa: ARMv8-M
+  clock_speed: 150MHz
+  flash: 4MB
+  ram: 520kB
+  linux: false
+connectivity:
+  wifi: false
+  bluetooth: false
+  usb: Micro-USB (USB 1.1 device and host)
+  serial: true
+datasheet:
+  url: https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
+  version: Release 5
+  language: en
+  date: '2026-07-03'
+images:
+  - file: raspberry-pi-pico-2.webp
+    source: https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/images/pico-2.png
+    credit: Raspberry Pi Ltd
+    license: CC BY-SA 4.0
+io:
+  max_outputs: 12 # RP2350: 12 PIO state machines, one per data line
+price:
+  - name: Pico 2
+    price: 5
+    sku: SC1631
+  - name: Pico 2 with headers
+    price: 6
+    sku: SC1632
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Raspberry Pi
+  url: https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
+  notes: Recommended retail price before taxes, from the datasheet's ordering table; approved resellers sell it (PiShop.us $5.00)
+related:
+  - type: predecessor
+    ref: microboards/raspberry-pi-pico
+    notes: Same size and compatible hardware, with an RP2040 instead of the RP2350
+    source:
+      url: https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "'Pico 2 improves in the following ways from the original Raspberry Pi Pico board'; the product brief says it retains 'hardware and software compatibility'"
+sources:
+  status:
+    url: https://www.raspberrypi.com/products/raspberry-pi-pico-2/
+    retrieved: '2026-12-30'
+    notes: "'Raspberry Pi Pico 2 series will remain in production until at least January 2040'"
+  release_year:
+    url: https://www.raspberrypi.com/news/raspberry-pi-pico-2-our-new-5-microcontroller-board-on-sale-now/
+    retrieved: '2026-12-30'
+    notes: "Post of 2024-08-08: 'Pico 2 is on sale now, priced at $5.'"
+  aliases:
+    url: https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: The text calls the board 'Pico 2'
+  power.voltage:
+    url: https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'VSYS is the main system input voltage, which can vary in the allowed range 1.8 V to 5.5 V, and is used by the on-board SMPS to generate the 3.3 V'"
+  power.gpio_voltage:
+    url: https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'GPIO is powered from the on-board 3.3 V rail and is therefore fixed at 3.3 V.'"
+  compute.soc:
+    url: https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'RP2350A microcontroller with 4 MB flash'; 'Dual Cortex-M33 or Hazard3 processors at up to 150 MHz'; '520 kB multi-bank high performance SRAM'"
+  compute.isa:
+    url: https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'RISC-V architecture support is implemented by dynamically swapping the Cortex-M33 (Armv8-M) processors with Hazard3'"
+  connectivity.wifi:
+    url: https://datasheets.raspberrypi.com/pico/pico-2-product-brief.pdf
+    retrieved: '2026-12-30'
+    notes: "'Connectivity: 2.4GHz 802.11n wireless LAN and Bluetooth 5.2 (Raspberry Pi Pico 2 W only)'"
+  connectivity.usb:
+    url: https://datasheets.raspberrypi.com/pico/pico-2-product-brief.pdf
+    retrieved: '2026-12-30'
+    notes: "'1 × USB 1.1 controller and PHY, with host and device support'; the datasheet names a 'Micro-USB B port for power and data'"
+  io.max_outputs:
+    - url: https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "'3 × Programmable IO (PIO) blocks, 12 state machines total'"
+    - url: https://github.com/raspberrypi/pico-examples/blob/master/pio/ws2812/ws2812.pio
+      retrieved: '2026-12-30'
+      notes: Raspberry Pi's 'ws2812' example uses one state machine to drive one data line ('sm_config_set_sideset_pins(&c, pin)')

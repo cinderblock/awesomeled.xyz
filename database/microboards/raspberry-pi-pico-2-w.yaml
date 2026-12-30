@@ -1,0 +1,112 @@
+name: Raspberry Pi Pico 2 W
+status: active
+release_year: 2024
+creator:
+  name: Raspberry Pi Ltd
+  page: https://www.raspberrypi.com/products/raspberry-pi-pico-2/
+notes: The Raspberry Pi Pico 2 with 2.4 GHz Wi-Fi and Bluetooth added, in the same size.
+power:
+  voltage:
+    min: 1.8V
+    max: 5.5V
+  gpio_voltage: 3.3V
+aliases:
+  - Pico 2 W
+compute:
+  soc: RP2350
+  cpu: 2× ARM Cortex-M33 or 2× Hazard3 (RISC-V)
+  isa: ARMv8-M
+  clock_speed: 150MHz
+  flash: 4MB
+  ram: 520kB
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: '5.2'
+  usb: Micro-USB (USB 1.1 device and host)
+  serial: true
+datasheet:
+  url: https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf
+  version: Release 3
+  language: en
+  date: '2026-11-19'
+images:
+  - file: raspberry-pi-pico-2-w.webp
+    source: https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/images/pico-2-w.png
+    credit: Raspberry Pi Ltd
+    license: CC BY-SA 4.0
+io:
+  max_outputs: 12 # RP2350: 12 PIO state machines, one per data line; Wi-Fi takes one
+price: 7
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Raspberry Pi
+  url: https://datasheets.raspberrypi.com/pico/pico-2-product-brief.pdf
+  notes: "'List Price: Pico 2 - $5, Pico 2 W - $7', product brief of March 2026; approved resellers sell it"
+related:
+  - type: predecessor
+    ref: microboards/raspberry-pi-pico-w
+    notes: The wireless board of the first Pico series, with an RP2040
+    source:
+      url: https://datasheets.raspberrypi.com/pico/pico-2-product-brief.pdf
+      retrieved: '2026-12-30'
+      notes: "'retaining hardware and software compatibility with earlier members of the Raspberry Pi Pico family'"
+  - type: variant
+    ref: microboards/raspberry-pi-pico-2
+    notes: The same RP2350 board without Wi-Fi and Bluetooth
+    source:
+      url: https://datasheets.raspberrypi.com/pico/pico-2-product-brief.pdf
+      retrieved: '2026-12-30'
+      notes: "'Wireless variant Raspberry Pi Pico 2 W offers 2.4GHz 802.11n wireless LAN and Bluetooth 5.2'"
+sources:
+  status:
+    url: https://www.raspberrypi.com/products/raspberry-pi-pico-2/
+    retrieved: '2026-12-30'
+    notes: "'Raspberry Pi Pico 2 series will remain in production until at least January 2040'; the page covers Pico 2 and Pico 2 W"
+  release_year:
+    url: https://www.raspberrypi.com/news/raspberry-pi-pico-2-w-on-sale-now/
+    retrieved: '2026-12-30'
+    notes: Post of 2024-11-25, titled 'Raspberry Pi Pico 2 W on sale now at $7'
+  aliases:
+    url: https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: The text calls the board 'Pico 2 W'
+  power.voltage:
+    url: https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'VSYS is the main system input voltage, which can vary in the allowed range 1.8 V to 5.5 V, and is used by the on-board SMPS to generate the 3.3 V'"
+  power.gpio_voltage:
+    url: https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'The Pico 2 W's GPIO is powered from the on-board 3.3 V rail, and is fixed at 3.3 V.'"
+  compute.soc:
+    url: https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'RP2350 microcontroller with 4 MB of flash memory'; 'Dual Cortex-M33 or RISC-V Hazard3 cores clocked at up to 150 MHz'; '520 kB multi-bank high performance SRAM'"
+  compute.isa:
+    url: https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'RISC-V architecture support is implemented by dynamically swapping the Cortex-M33 (Armv8-M) processors with Hazard3'"
+  connectivity.wifi:
+    url: https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'On-board single-band 2.4 GHz wireless interfaces (802.11n, Bluetooth 5.2)'"
+  connectivity.bluetooth:
+    url: https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf
+    retrieved: '2026-12-30'
+    notes: "'Bluetooth 5.2'; 'Support for Bluetooth LE Central and Peripheral roles'; 'Support for Bluetooth Classic'"
+  connectivity.usb:
+    url: https://datasheets.raspberrypi.com/pico/pico-2-product-brief.pdf
+    retrieved: '2026-12-30'
+    notes: "'1 × USB 1.1 controller and PHY, with host and device support'; the datasheet describes 'a micro USB port overhanging the top edge'"
+  io.max_outputs:
+    - url: https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf
+      retrieved: '2026-12-30'
+      notes: "'3 × programmable I/O (PIO) blocks, 12 state machines in total'"
+    - url: https://github.com/raspberrypi/pico-examples/blob/master/pio/ws2812/ws2812.pio
+      retrieved: '2026-12-30'
+      notes: Raspberry Pi's 'ws2812' example uses one state machine to drive one data line ('sm_config_set_sideset_pins(&c, pin)')
+    - url: https://github.com/raspberrypi/pico-sdk/blob/master/src/rp2_common/pico_cyw43_driver/cyw43_bus_pio_spi.c
+      retrieved: '2026-12-30'
+      notes: The wireless driver claims one state machine for its link to the radio ('pio_claim_free_sm_and_add_program_for_gpio_range'), so one fewer is free for pixels while Wi-Fi is in use
