@@ -1,4 +1,5 @@
 name: Orange Pi PC Plus
+status: active
 creator:
   name: Shenzhen Xunlong Software
   page: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-PC-Plus.html
@@ -55,3 +56,7 @@ sources:
     url: https://drive.google.com/file/d/1eGGWwDfYyTSOOgJNg26FyTarXramLiCh/view
     retrieved: '2026-12-11'
     notes: "Orange Pi PC Plus User Manual (linked from orangepi.org's downloads page), GPIO port test, PDF page 79: 'Then set the GPIO port to output high level. After setting, you can use a multimeter to measure the value of the pin voltage. If it is 3.3v, it means that the high level is set successfully.' Xunlong's schematic agrees: 'VCCIO 3.3V/1A'"
+  status:
+    url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-PC-Plus.html
+    retrieved: '2026-12-30'
+    notes: The maker's product page still offers it, with links to its AliExpress and Amazon shops

@@ -30,6 +30,10 @@ electrical:
 features:
   cover: true
 fuse_type: ATO
+images:
+  - file: littelfuse-fhac0001.webp
+    source: https://www.waytekwire.com/product/littelfuse-fhac0001zxj-ato-atc-in-line-fuse
+    credit: Waytek
 ip_rating: IP67
 kind: holder
 price:

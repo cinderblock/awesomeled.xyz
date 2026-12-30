@@ -35,6 +35,22 @@ io:
   buffered: true
 links:
   product: https://www.ti.com/product/SN74HCT125
+price:
+  - qty: 1
+    price: 0.3727
+    sku: SN74HCT125DR
+  - qty: 100
+    price: 0.2187
+    sku: SN74HCT125DR
+  - qty: 1000
+    price: 0.2038
+    sku: SN74HCT125DR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LCSC
+  url: https://www.lcsc.com/product-detail/C352957.html
+  part: C352957
+  notes: The DIP-14 version, SN74HCT125N (C154102), is $0.71 for one.
 related:
   - type: variant
     ref: level-converters/sn74ahct125n

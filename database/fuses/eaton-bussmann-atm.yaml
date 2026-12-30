@@ -1,4 +1,5 @@
 name: Eaton Bussmann ATM Blade Fuse
+status: active
 creator:
   name: Eaton
   url: https://www.eaton.com
@@ -33,6 +34,10 @@ electrical:
   interrupting_rating: 1000A
   response: fast
 fuse_type: Mini
+images:
+  - file: eaton-bussmann-atm.webp
+    source: https://www.waytekwire.com/product/eaton-s-bussmann-series-bk-atm-10
+    credit: Waytek
 kind: fuse
 price:
   - qty: 50
@@ -91,6 +96,10 @@ sources:
     url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2048-atm.pdf
     retrieved: '2026-12-10'
     notes: 'Environmental, Materials and the operating table footnote'
+  status:
+    url: https://www.waytekwire.com/product/eaton-s-bussmann-series-bk-atm-15
+    retrieved: '2026-12-30'
+    notes: 'Stock at Waytek on 2026-12-30: 13,031 of the 15 A fuse'
 standards:
   - ISO 8820-3
   - JASO D612

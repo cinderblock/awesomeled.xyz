@@ -20,6 +20,10 @@ electrical:
 features:
   cover: true
 fuse_type: ATO
+images:
+  - file: littelfuse-fhas100.webp
+    source: https://www.waytekwire.com/product/littelfuse-fhas100-sealed-heavy-duty-in-line-ato
+    credit: Waytek
 ip_rating: IP67
 kind: holder
 price:

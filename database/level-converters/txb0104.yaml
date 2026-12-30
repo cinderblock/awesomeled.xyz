@@ -38,6 +38,21 @@ io:
   buffered: false
 links:
   product: https://www.ti.com/product/TXB0104
+price:
+  - qty: 1
+    price: 0.6224
+    sku: TXB0104PWR
+  - qty: 100
+    price: 0.4068
+    sku: TXB0104PWR
+  - qty: 1000
+    price: 0.3409
+    sku: TXB0104PWR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LCSC
+  url: https://www.lcsc.com/product-detail/C60708.html
+  part: C60708
 sources:
   status:
     url: https://www.ti.com/product/TXB0104

@@ -1,8 +1,5 @@
 name: IP67 Controller for WLED
 creator: SerKo
-vendors:
-  - name: Amazon
-    page: https://www.amazon.com/dp/B07Q6XK8KM
 notes: Easy to assemble with TH parts
 outputs:
   count: 2

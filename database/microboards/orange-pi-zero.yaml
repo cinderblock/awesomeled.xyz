@@ -1,4 +1,5 @@
 name: Orange Pi Zero
+status: active
 release_year: 2016
 creator:
   name: Shenzhen Xunlong Software
@@ -107,3 +108,7 @@ sources:
     url: https://drive.google.com/file/d/1ibA3aa_uEFHgdyoP33yUmvvHIt-rUXZ0/view
     retrieved: '2026-12-11'
     notes: "Xunlong's schematic OrangePi_zero_schematic_v1.1.pdf, sheet 7 (POWER): 'VCCIO 3.3V/1A', the supply of the SoC's I/O pins. In the Schematic folder linked from orangepi.org's Orange Pi Zero downloads page; the user manual states no logic level"
+  status:
+    url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero.html
+    retrieved: '2026-12-30'
+    notes: The maker's product page still offers it, with links to its AliExpress and Amazon shops

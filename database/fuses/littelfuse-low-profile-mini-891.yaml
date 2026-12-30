@@ -31,6 +31,10 @@ electrical:
   interrupting_rating_notes: At 58 V DC
   response: fast
 fuse_type: Low-profile Mini
+images:
+  - file: littelfuse-low-profile-mini-891.webp
+    source: https://www.waytekwire.com/product/littelfuse-low-profile-mini-fuse-10a
+    credit: Waytek
 kind: fuse
 price:
   - qty: 10

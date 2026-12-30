@@ -1,4 +1,5 @@
 name: Eaton Bussmann ATC Blade Fuse
+status: active
 creator:
   name: Eaton
   url: https://www.eaton.com
@@ -34,6 +35,10 @@ electrical:
   interrupting_rating: 1000A
   response: fast
 fuse_type: ATO
+images:
+  - file: eaton-bussmann-atc.webp
+    source: https://www.waytekwire.com/product/eaton-s-bussmann-series-bk-atc-10
+    credit: Waytek
 kind: fuse
 price:
   - qty: 100
@@ -92,6 +97,10 @@ sources:
     url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2009-atc.pdf
     retrieved: '2026-12-10'
     notes: 'Environmental, Materials and Electrical Characteristics footnote'
+  status:
+    url: https://www.waytekwire.com/product/eaton-s-bussmann-series-bk-atc-10
+    retrieved: '2026-12-30'
+    notes: 'Stock at Waytek on 2026-12-30: 27,139 of the 10 A fuse'
 standards:
   - UL 248-1
   - ISO 8820-3

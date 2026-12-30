@@ -19,6 +19,13 @@ features:
   indicator: false
 fuse_type: ATO
 kind: holder
+price: 12.99
+price_source:
+  retrieved: '2026-12-30'
+  vendor: West Marine
+  url: https://www.westmarine.com/eaton-hhr-inline-waterproof-atc-fuse-holder-with-cover-30-amp-max-22185128.html
+  part: '22185128'
+  notes: Eaton's part BP-HHR. Other shops ask up to $25.62.
 sources:
   electrical.max_voltage:
     url: https://www.eaton.com/us/en-us/skuPage.HHR.html

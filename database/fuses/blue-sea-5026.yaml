@@ -1,4 +1,5 @@
 name: Blue Sea Systems ST Blade Fuse Block 5026 (12 Circuits with Negative Bus and Cover)
+status: active
 creator:
   name: Blue Sea Systems
   url: https://www.bluesea.com
@@ -69,6 +70,10 @@ sources:
     url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
     retrieved: '2026-12-11'
     notes: Feature list and Specifications (Mounting, torque)
+  status:
+    url: https://www.waytekwire.com/product/blue-sea-systems-5026-st-blade-fuse-block
+    retrieved: '2026-12-30'
+    notes: 'Stock at Waytek on 2026-12-30: 69'
 technical_notes:
   - 'Tin-plated copper buses and fuse clips. Mounts with #8 (M4) screws. Screw terminal torque: 18 in-lb.'
   - The cover stores two spare fuses and takes circuit labels; 20 write-on labels are included. Fuses are sold separately.

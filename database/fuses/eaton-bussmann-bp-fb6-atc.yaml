@@ -1,4 +1,5 @@
 name: Eaton Bussmann BP/FB6-ATC Fuse Block
+status: active
 creator:
   name: Eaton
   url: https://www.eaton.com
@@ -21,6 +22,10 @@ electrical:
 features:
   cover: true
 fuse_type: ATO
+images:
+  - file: eaton-bussmann-bp-fb6-atc.webp
+    source: https://www.waytekwire.com/product/eaton-s-bussmann-series-bp-fb6-atc-splash-proof-atc
+    credit: Waytek
 ip_rating: IPX4
 kind: block
 price:
@@ -93,6 +98,10 @@ sources:
     url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
     retrieved: '2026-12-10'
     notes: Specifications tables and the wire size footnote
+  status:
+    url: https://www.waytekwire.com/product/eaton-s-bussmann-series-bp-fb6-atc-splash-proof-atc
+    retrieved: '2026-12-30'
+    notes: 'Stock at Waytek on 2026-12-30: 63'
 technical_notes:
   - 'Wire size depends on the length of the run: 16 AWG up to 10 ft, 14 AWG up to 20 ft, 12 AWG up to 25 ft.'
   - Also made with 4, 8 and 10 poles (BP/FB4-ATC 30 A, BP/FB8-ATC 60 A, BP/FB10-ATC 90 A per block), and for ATM and ATR fuses.

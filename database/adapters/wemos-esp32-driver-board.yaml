@@ -1,4 +1,5 @@
 name: Wemos ESP32 Driver Board
+status: active
 creator:
   name: Mottram Labs
   url: https://www.mottramlabs.com/
@@ -39,3 +40,7 @@ sources:
     url: https://web.archive.org/web/2025id_/https://mottramlabs.com/pdf/DTA201123.pdf
     retrieved: '2026-11-18'
     notes: MottramLabs datasheet MLP201123 (updated 12 Aug 2021), 'Software – WLED' page; also links the 'WLED Sound Reactive' fork (atuline)
+  status:
+    url: https://www.mottramlabs.com/pixel_products.html
+    retrieved: '2026-12-30'
+    notes: The maker's product list offers MLP201123 with a Buy Me link

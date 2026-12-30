@@ -49,6 +49,12 @@ io:
   imu: false
 other_links:
   - https://wiki.seeedstudio.com/BeagleBone_Green/
+price: 106.5
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Seeed Studio
+  url: https://www.seeedstudio.com/Seeed-Studio-BeagleBone-Green.html
+  part: '102010027'
 related:
   - type: variant
     ref: microboards/beaglebone-black

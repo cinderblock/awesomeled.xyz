@@ -1,4 +1,5 @@
 name: PocketBeagle
+status: discontinued
 release_year: 2017
 creator:
   name: Beagleboard.org
@@ -47,3 +48,8 @@ related:
     source:
       url: https://www.beagleboard.org/boards/pocketbeagle-original
       retrieved: '2026-11-18'
+sources:
+  status:
+    url: https://forum.beagleboard.org/t/why-pocketbeagle-get-discontinued/38383
+    retrieved: '2026-12-30'
+    notes: 'A BeagleBoard.org administrator, 2024-12-02: "we can no longer produce a PocketBeagle at the price near where people originally paid". Adafruit marks it "Discontinued" too'

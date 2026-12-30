@@ -51,6 +51,32 @@ images:
 io:
   storage: microSD
   imu: false
+price:
+  - name: 1 GB
+    price: 45
+    sku: SC2162
+    url: https://www.pishop.us/product/raspberry-pi-5-1gb/
+  - name: 2 GB
+    price: 77.5
+    sku: SC1642
+    url: https://www.pishop.us/product/raspberry-pi-5-2gb/
+  - name: 4 GB
+    price: 110
+    sku: SC1431
+    url: https://www.pishop.us/product/raspberry-pi-5-4gb/
+  - name: 8 GB
+    price: 175
+    sku: SC1432
+    url: https://www.pishop.us/product/raspberry-pi-5-8gb/
+  - name: 16 GB
+    price: 385
+    sku: SC1113
+    url: https://www.pishop.us/product/raspberry-pi-5-16gb/
+price_source:
+  retrieved: '2026-12-30'
+  vendor: PiShop.us
+  url: https://www.pishop.us/product/raspberry-pi-5-4gb/
+  notes: An official reseller. Raspberry Pi sets no list price on its own page that a script can read.
 related:
   - type: predecessor
     ref: microboards/raspberry-pi-4-model-b

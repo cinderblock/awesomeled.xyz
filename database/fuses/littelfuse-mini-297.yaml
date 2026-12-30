@@ -32,6 +32,10 @@ electrical:
   interrupting_rating_notes: At 32 V DC
   response: fast
 fuse_type: Mini
+images:
+  - file: littelfuse-mini-297.webp
+    source: https://www.waytekwire.com/product/littelfuse-mini-automotive-fuse-10a
+    credit: Waytek
 kind: fuse
 price:
   - qty: 50

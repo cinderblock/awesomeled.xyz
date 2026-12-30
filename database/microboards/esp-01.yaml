@@ -1,4 +1,5 @@
 name: ESP-01
+status: active
 release_year: 2014
 creator:
   name: Ai-Thinker
@@ -55,3 +56,7 @@ sources:
     url: https://docs.ai-thinker.com/en/esp8266
     retrieved: '2026-11-18'
     notes: The ESP8266 series modules are low-power UART-WiFi modules developed by Ai-Thinker Co.,Ltd. based on Espressif's ESP8266EX.
+  status:
+    url: https://docs.ai-thinker.com/en/esp8266/
+    retrieved: '2026-12-30'
+    notes: In the module table of Ai-Thinker's product pages, and not in its discontinuation notice

@@ -26,6 +26,10 @@ electrical:
 features:
   cover: true
 fuse_type: ATO
+images:
+  - file: littelfuse-fhac0002.webp
+    source: https://www.waytekwire.com/product/littelfuse-ato-atc-in-line-fuse-holder-orange
+    credit: Waytek
 ip_rating: IP67
 kind: holder
 price:

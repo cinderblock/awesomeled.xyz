@@ -30,6 +30,10 @@ electrical:
 features:
   cover: true
 fuse_type: Mini
+images:
+  - file: littelfuse-fhm0002.webp
+    source: https://www.waytekwire.com/product/littelfuse-0fhm0002zxj-mini-in-line-fuse-holder
+    credit: Waytek
 ip_rating: IP67
 kind: holder
 price:

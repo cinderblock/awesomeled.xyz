@@ -35,6 +35,21 @@ io:
   differential: true
 links:
   product: https://www.analog.com/en/products/max3485.html
+price:
+  - qty: 1
+    price: 1.6375
+    sku: MAX3485ESA+T
+  - qty: 100
+    price: 1.117
+    sku: MAX3485ESA+T
+  - qty: 1000
+    price: 1.0245
+    sku: MAX3485ESA+T
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LCSC
+  url: https://www.lcsc.com/product-detail/C18148.html
+  part: C18148
 sources:
   status:
     url: https://web.archive.org/web/20251114164139/https://www.analog.com/en/products/max3485.html

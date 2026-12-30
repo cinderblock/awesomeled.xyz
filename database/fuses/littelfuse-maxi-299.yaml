@@ -32,6 +32,10 @@ electrical:
   interrupting_rating_notes: At 32 V DC
   response: slow
 fuse_type: Maxi
+images:
+  - file: littelfuse-maxi-299.webp
+    source: https://www.waytekwire.com/product/littelfuse-maxi-automotive-fuse-40a
+    credit: Waytek
 kind: fuse
 price:
   - qty: 10

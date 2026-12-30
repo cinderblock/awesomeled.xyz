@@ -39,6 +39,22 @@ io:
   buffered: true
 links:
   product: https://www.ti.com/product/SN74HCT245
+price:
+  - qty: 1
+    price: 0.5999
+    sku: SN74HCT245PWR
+  - qty: 100
+    price: 0.3636
+    sku: SN74HCT245PWR
+  - qty: 1000
+    price: 0.3107
+    sku: SN74HCT245PWR
+price_source:
+  retrieved: '2026-12-30'
+  vendor: LCSC
+  url: https://www.lcsc.com/product-detail/C6779.html
+  part: C6779
+  notes: The DIP-20 version, SN74HCT245N (C133640), is $1.03 for one.
 related:
   - type: variant
     ref: level-converters/74hc245

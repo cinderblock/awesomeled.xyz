@@ -45,6 +45,18 @@ io:
   storage: microSD
   bms: false
   imu: false
+price:
+  - name: Without headers
+    price: 17.25
+    sku: SC1176
+  - name: With headers
+    price: 20.7
+    url: https://www.sparkfun.com/raspberry-pi-zero-2-w-with-headers.html
+price_source:
+  retrieved: '2026-12-30'
+  vendor: PiShop.us
+  url: https://www.pishop.us/product/raspberry-pi-zero-2-w/
+  notes: The version with headers is priced at SparkFun.
 related:
   - type: predecessor
     ref: microboards/raspberry-pi-zero-w

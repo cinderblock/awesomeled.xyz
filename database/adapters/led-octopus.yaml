@@ -1,4 +1,5 @@
 name: LED Octopus
+status: unknown
 creator: Essence Engineering
 outputs:
   count: 8
@@ -55,3 +56,7 @@ sources:
     url: https://www.tindie.com/products/EssenceEng/led-octopus/
     retrieved: '2026-11-18'
     notes: "'IO expansion board for the Teensy (3.2-4.0) running OctoWS2811'"
+  status:
+    url: https://www.tindie.com/products/essenceeng/led-octopus/
+    retrieved: '2026-12-30'
+    notes: Still listed, but "This seller is taking a break"

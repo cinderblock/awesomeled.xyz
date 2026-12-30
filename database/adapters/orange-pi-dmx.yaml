@@ -1,4 +1,5 @@
 name: Orange Pi DMX
+status: active
 creator: Arjan van Vught
 outputs:
   count: 4
@@ -19,3 +20,8 @@ related:
       url: https://www.orangepi-dmx.org/
       retrieved: '2026-11-18'
       notes: "Pixel prototype boards sit under the Orange Pi section, 'Successfully tested with the following Orange Pi models: Zero (including SPI flash support)'; their Eagle files are under eagle/Orange-Pi-Zero/"
+sources:
+  status:
+    url: https://github.com/vanvught/rpidmx512
+    retrieved: '2026-12-30'
+    notes: The project is maintained (last change 2026-11-25), though its site files the Orange Pi builds under "Archive"
