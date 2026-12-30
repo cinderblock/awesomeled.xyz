@@ -1,0 +1,96 @@
+name: QuinLED Diff-Adv Sender-4
+status: active
+creator:
+  name: Quindor / Intermittent Technology
+  url: https://quinled.info
+  page: https://quinled.info/diff-adv/
+notes: 'The sending end of the Diff-Adv system: puts four 3.3 V or 5 V data signals on one ordinary
+  UTP network cable, up to 500 m long. Needs at least one Receiver-Midpoint board; those chain along
+  the cable, and the terminator plug that comes with this board goes in the last one. Not for network
+  equipment.'
+electrical:
+  supply_voltage: 5-48V
+  supply_voltage_notes: About 400 mA at 5 V, 250 mA at 12 V, 150 mA at 24 V, and 75 mA at 48 V
+images:
+  - file: quinled-diff-adv-sender-4.webp
+    source: https://quinled.info/quinled-diff-adv-sender-4-specifications/
+    credit: QuinLED (Intermit.Tech)
+io:
+  channels: 4
+  direction: fixed
+  buffered: true
+  differential: true
+links:
+  product: https://quinled.info/diff-adv/
+other_links:
+  - https://quinled.info/quinled-diff-adv-sender-4-specifications/
+  - https://quinled.info/quinled-diff-adv-distance-guide/
+  - https://quinled.info/quinled-diff-rs-485-pinout/
+  - https://quinled.info/quinled-diff-adv-buying-page/
+price: 9.99
+price_source:
+  vendor: ALLNET China
+  url: https://shop.allnetchina.cn/products/quinled-diff-adv
+  part: QLD-DIFFA-S4
+  retrieved: '2026-12-30'
+  notes: In stock, from QuinLED's worldwide reseller (listed on quinled.shop)
+related:
+  - type: uses
+    ref: connectors/rj45
+    notes: One signal on each of the four pairs, wired T568B
+    source:
+      url: https://quinled.info/quinled-diff-rs-485-pinout/
+      retrieved: '2026-12-30'
+      notes: "'should be wired using the T568B standard, no cross cables'"
+  - type: compatible
+    ref: level-converters/quinled-diff-adv-receiver-midpoint-1
+    notes: Receiver with one data output
+    source:
+      url: https://quinled.info/diff-adv/
+      retrieved: '2026-12-30'
+      notes:
+        "'You always need a QuinLED Diff-Adv Sender-4 board but can then combine it with several
+        Receiver-Midpoint-1 or Receiver-Midpoint-2 boards'"
+  - type: compatible
+    ref: level-converters/quinled-diff-adv-receiver-midpoint-2
+    notes: Receiver with two data outputs and fused power distribution
+    source:
+      url: https://quinled.info/diff-adv/
+      retrieved: '2026-12-30'
+      notes:
+        "'You always need a QuinLED Diff-Adv Sender-4 board but can then combine it with several
+        Receiver-Midpoint-1 or Receiver-Midpoint-2 boards'"
+sources:
+  status:
+    url: https://shop.allnetchina.cn/products/quinled-diff-adv
+    retrieved: '2026-12-30'
+    notes: QLD-DIFFA-S4 in stock at $9.99
+  notes:
+    - url: https://quinled.info/quinled-diff-adv-sender-4-specifications/
+      retrieved: '2026-12-30'
+      notes:
+        "'take in up to 4 LED data signals'; 'over a UTP cable that can reach up to 500m/1800ft';
+        '3.3v or 5v signal levels supported'; 'Includes RJ45 pluggable terminator to use at end of
+        daisy chain of Receiver-Midpoint boards'"
+    - url: https://quinled.info/quinled-diff-adv-buying-page/
+      retrieved: '2026-12-30'
+      notes:
+        "'To make a complete system you need at least one Sender-4 combined with one of the Receiver
+        boards'"
+  electrical.supply_voltage:
+    url: https://quinled.info/quinled-diff-adv-sender-4-specifications/
+    retrieved: '2026-12-30'
+    notes: "'5v-48v (auto input)'; '~400mA at 5v'; '~250mA at 12v'; '~150mA at 24v'; '~75mA
+      at 48v'"
+  io.channels:
+    url: https://quinled.info/quinled-diff-adv-sender-4-specifications/
+    retrieved: '2026-12-30'
+    notes: "'4xData'"
+  io.buffered:
+    url: https://quinled.info/quinled-diff-adv-sender-4-specifications/
+    retrieved: '2026-12-30'
+    notes: "'transform it into a differential signal over a UTP cable'"
+  io.differential:
+    url: https://quinled.info/quinled-diff-adv-sender-4-specifications/
+    retrieved: '2026-12-30'
+    notes: "'Pinout for the RS-485 communication lines can be found here'"

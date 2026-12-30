@@ -1,0 +1,91 @@
+name: QuinLED Diff-Solo
+status: active
+creator:
+  name: Quindor / Intermittent Technology
+  url: https://quinled.info
+  page: https://quinled.info/diff-solo/
+notes: 'A sender (white) and a receiver (blue), sold as a pair, that carry one data signal up to 500
+  m over ordinary UTP network cable. The receiver puts out 5 V data through a 33 Ω resistor and fuses
+  the LED power: 5 A blade fuse fitted, 10 A at most. The two boards can run from separate supplies
+  with no shared ground. Not for network equipment.'
+electrical:
+  supply_voltage: 5-12V
+  supply_voltage_notes:
+    Sender 5-12 V, about 100 mA. Receiver 5-24 V, about 20 mA; its LED power output
+    is the same voltage as its input
+images:
+  - file: quinled-diff-solo.webp
+    source: https://quinled.info/diff-solo/
+    credit: QuinLED (Intermit.Tech)
+io:
+  channels: 1
+  direction: fixed
+  buffered: true
+  differential: true
+links:
+  product: https://quinled.info/diff-solo/
+other_links:
+  - https://quinled.info/quinled-diff-solo-specifications/
+  - https://quinled.info/quinled-diff-solo-wiring-and-distance-guide/
+  - https://quinled.info/quinled-diff-rs-485-pinout/
+  - https://quinled.info/quinled-diff-solo-buying-page/
+price: 15.99
+price_source:
+  vendor: ALLNET China
+  url: https://shop.allnetchina.cn/products/quinled-diff-solo
+  part: QLD-DIFFS
+  retrieved: '2026-12-30'
+  notes: In stock, from QuinLED's worldwide reseller (listed on quinled.shop)
+related:
+  - type: uses
+    ref: connectors/rj45
+    notes: One jack on each board; the signal is on pins 7 and 8 (the brown pair)
+    source:
+      url: https://quinled.info/quinled-diff-rs-485-pinout/
+      retrieved: '2026-12-30'
+      notes: "'7 | Brown/White | A - Negative'; '8 | Brown | B - Positive'"
+  - type: compatible
+    ref: fuses/littelfuse-atof-287
+    notes: The receiver's fuse is an ATO blade
+    source:
+      url: https://quinled.shop/product/diff-solo/
+      retrieved: '2026-12-30'
+      notes: "'Replacement fuses: 5A ATO blade'"
+sources:
+  status:
+    url: https://shop.allnetchina.cn/products/quinled-diff-solo
+    retrieved: '2026-12-30'
+    notes: QLD-DIFFS in stock at $15.99
+  notes:
+    - url: https://quinled.info/quinled-diff-solo-specifications/
+      retrieved: '2026-12-30'
+      notes:
+        "'The Sender and Receiver board can be on different power supplies even with different voltages
+        and do not need a shared GND connection'; 'Level-Shifted 5v with 33R resistor'; 'The board
+        comes delivered with a 5A fuse standard'; 'The board supports up to a 10A fuse'"
+    - url: https://quinled.info/quinled-diff-solo-wiring-and-distance-guide/
+      retrieved: '2026-12-30'
+      notes: "'I have done multiple tests up to 500m/1200ft without any signs of data issues occurring'"
+    - url: https://quinled.info/quinled-diff/
+      retrieved: '2026-12-30'
+      notes:
+        "'This is not a normal Ethernet signal, do not plug into a computer, switch or other device
+        made for Ethernet networking!'"
+  electrical.supply_voltage:
+    url: https://quinled.info/quinled-diff-solo-specifications/
+    retrieved: '2026-12-30'
+    notes: "Sender: '5v-12v (auto input)', '~100mA at 5v'; receiver: '5v-24v (auto input)', '~20mA
+      at 5v'"
+  io.channels:
+    url: https://quinled.info/quinled-diff/
+    retrieved: '2026-12-30'
+    notes: "'Simple and cheapest solution, only 1-to-1, easy to use'"
+  io.buffered:
+    url: https://quinled.info/quinled-diff-solo-specifications/
+    retrieved: '2026-12-30'
+    notes: "'transforms it back to a level-shifted + 33R resistor LED data signal to hook up your LEDs'"
+  io.differential:
+    url: https://quinled.info/quinled-diff-rs-485-pinout/
+    retrieved: '2026-12-30'
+    notes: "'QuinLED-Diff might be compatible with other RS-485 solutions out there'; Diff-Solo uses
+      pins 7 and 8"

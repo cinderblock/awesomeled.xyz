@@ -1,0 +1,63 @@
+name: QuinLED Data-Booster-Maxi
+status: active
+creator:
+  name: Quindor / Intermittent Technology
+  url: https://quinled.info
+  page: https://quinled.info/quinled-data-booster/
+notes:
+  'Goes in line between LEDs and takes in a weak data signal, then sends it out strong again. It
+  cannot repair data that is already corrupted. A switch picks the output resistor: 33 Ω when data and
+  ground share a cable, 249 Ω for a separate data wire. Screw terminals at both ends, and two M3 bolts
+  for injecting power, with crimp lugs, screws, and nuts included.'
+electrical:
+  supply_voltage: 5-48V
+images:
+  - file: quinled-data-booster-maxi.webp
+    source: https://quinled.info/quinled-data-booster-for-sale/
+    credit: QuinLED (Intermit.Tech)
+io:
+  channels: 1
+  direction: fixed
+  buffered: true
+links:
+  product: https://quinled.info/quinled-data-booster/
+other_links:
+  - https://quinled.info/quinled-data-booster-specifications/
+  - https://quinled.info/quinled-data-booster-for-sale/
+  - https://quinled.info/quinled-data-booster-data-signal-conditioning/
+  - https://quinled.info/quinled-data-booster-maxi-board-dimensions/
+price: 3.99
+price_source:
+  vendor: ALLNET China
+  url: https://shop.allnetchina.cn/products/quinled-data-booster
+  part: QLD-DBOOSTER
+  retrieved: '2026-12-30'
+  notes: In stock, from QuinLED's worldwide reseller (listed on quinled.shop)
+sources:
+  status:
+    url: https://shop.allnetchina.cn/products/quinled-data-booster
+    retrieved: '2026-12-30'
+    notes: QLD-DBOOSTER in stock at $3.99
+  notes:
+    - url: https://quinled.info/quinled-data-booster-for-sale/
+      retrieved: '2026-12-30'
+      notes: "'is suited for cable where GND and data run in the same cable'; 'is suited for cable
+        where power and data are run through different cables'; 'this little board will take in the
+        weakened data signal and send it out again strong!'; 'Board comes with 2x fork crimp ferrules,
+        2x M3 screw and 2x M3 locking-nut'"
+    - url: https://quinled.info/quinled-data-booster-specifications/
+      retrieved: '2026-12-30'
+      notes: "'It cannot cleanup externally introduced corruption in the data signal!'"
+  electrical.supply_voltage:
+    url: https://quinled.info/quinled-data-booster-specifications/
+    retrieved: '2026-12-30'
+    notes: "'Supports power in/out of 5v – 48v'"
+  io.channels:
+    url: https://quinled.info/quinled-data-booster-specifications/
+    retrieved: '2026-12-30'
+    notes: "'Onboard level-shifter to take in signal and send it out again'; one Din and one Dout
+      terminal on the board"
+  io.buffered:
+    url: https://quinled.info/quinled-data-booster-specifications/
+    retrieved: '2026-12-30'
+    notes: "'Onboard level-shifter to take in signal and send it out again'"
