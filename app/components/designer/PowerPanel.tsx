@@ -46,7 +46,7 @@ interface PowerPanelProps {
 function slotPrice(cost: Cost | null | undefined, filled: boolean) {
   if (!filled) return undefined;
   return cost ? (
-    fmtCost(cost.totalUSD, cost.totalMaxUSD, cost.from)
+    fmtCost(cost.totalUSD, cost.totalMaxUSD)
   ) : (
     <span className="designer-slot-facts">no price</span>
   );

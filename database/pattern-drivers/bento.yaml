@@ -28,6 +28,8 @@ language: JavaScript
 license: GPL-3.0
 links:
   url: http://github.com/benkuper/BenTo
+payment:
+  - free
 platforms:
   os:
     - Windows
@@ -35,8 +37,7 @@ platforms:
     - Linux
   hardware:
     - Raspberry Pi
-pricing:
-  price: Free
+price: free
 sources:
   status:
     url: https://github.com/benkuper/BenTo/releases

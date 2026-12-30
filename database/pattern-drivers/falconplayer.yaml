@@ -37,6 +37,8 @@ integrations: OSC, MIDI, Home Assistant, RemoteFalcon, plugins
 kind: player
 links:
   url: https://github.com/FalconChristmas/fpp
+payment:
+  - free
 platforms:
   os:
     - macOS
@@ -44,8 +46,7 @@ platforms:
   hardware:
     - Raspberry Pi
     - BeagleBone
-pricing:
-  price: FOSS
+price: free
 related:
   - type: host
     ref: microboards/raspberry-pi-1-model-a

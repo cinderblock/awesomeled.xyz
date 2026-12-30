@@ -35,14 +35,13 @@ images:
 kind: live
 links:
   url: https://www.smode.io/en/
+payment:
+  - free
+payment_notes: Free for SD card output. The price goes up with the resolution.
 platforms:
   os:
     - Windows
-pricing:
-  price: Expensive
-  demo:
-    available: Free for SD card output
-  license_type: Free for basic SD output; generally very expensive as the resolution goes up
+price: contact
 sources:
   status:
     url: https://www.smode.io/en/product/live-media-server

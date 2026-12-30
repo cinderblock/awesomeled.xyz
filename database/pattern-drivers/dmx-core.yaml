@@ -33,16 +33,17 @@ kind:
   - sequencer
 links:
   url: https://dmxcore.com/dmx-core-100
+payment:
+  - with-hardware
 platforms:
   notes: Its own hardware, powered over PoE or 8-28 V DC (max 8 W), with eMMC and microSD storage
-pricing:
-  price: 999
-  source:
-    notes: DMX Core 100 4.3-inch Light Controller (includes the Full license); the 4.3-inch External Remote Control (Q-SYS/Symetrix) variant is $799, the 7-inch $1,099
-    part: DMXCORE-100-LIGHT
-    retrieved: '2026-11-18'
-    url: https://dmxprosales.com/products/dmx-core-100-wall-controller
-    vendor: DMX Pro Sales
+price: 999
+price_source:
+  notes: DMX Core 100 4.3-inch Light Controller (includes the Full license); the 4.3-inch External Remote Control (Q-SYS/Symetrix) variant is $799, the 7-inch $1,099
+  part: DMXCORE-100-LIGHT
+  retrieved: '2026-11-18'
+  url: https://dmxprosales.com/products/dmx-core-100-wall-controller
+  vendor: DMX Pro Sales
 sources:
   status:
     url: https://dmxprosales.com/products/dmx-core-100-wall-controller

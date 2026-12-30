@@ -22,14 +22,14 @@ capabilities:
 kind: live
 links:
   url: https://github.com/EnviralDesign/GeoPix
+payment:
+  - free
+payment_notes: Runs in TouchDesigner, which has its own license.
 platforms:
   os:
     - Windows
   notes: Runs inside TouchDesigner
-pricing:
-  price: Free - $2200
-  demo:
-    available: Open Source
+price: free
 related:
   - type: predecessor
     ref: pattern-drivers/geopix0-9

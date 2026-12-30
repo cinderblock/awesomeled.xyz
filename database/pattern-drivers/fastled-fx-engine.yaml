@@ -16,6 +16,8 @@ kind: on-controller
 license: MIT
 links:
   url: https://github.com/FastLED/FastLED
+payment:
+  - free
 platforms:
   web: true
   hardware:
@@ -24,8 +26,7 @@ platforms:
     - AVR
     - nRF52
     - RP2040
-pricing:
-  price: Free
+price: free
 related:
   - type: uses
     ref: drive-libraries/fastled

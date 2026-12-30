@@ -241,8 +241,11 @@ XT60 and XT90, are separate entries linked with a `related` entry (`type: varian
 
 Generic parts sold by many sellers at varying prices take a street-price
 range: `price: {amount: 3, max: 8}` with the marketplace as `vendor`.
-Commercial-system `pricing.examples[]` and pattern-driver `pricing` take the
-same object as `source`.
+Commercial-system `pricing.examples[]` take the same object as `source`.
+
+Software lists every way to get it in `payment` (free, one-time, subscription,
+rental, or with-hardware) and its versions in `price`, like any other product.
+A price paid again and again says how often: `{amount: 99, per: year}`.
 
 ### Links between entries
 

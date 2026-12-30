@@ -27,19 +27,29 @@ integrations: Home Assistant
 kind: live
 links:
   url: https://lumiastream.com/
+payment:
+  - free
+  - subscription
 platforms:
   os:
     - Windows
     - macOS
-pricing:
-  price: Free - $5.99/month
-  source:
-    retrieved: '2026-11-18'
-    vendor: Lumia Stream
-    url: https://lumiastream.com/pricing
-    notes: 'Premium: $5.99/month, $32.99 every 6 months, $59.99/year (auto-renewing); a lifetime plan is mentioned without a listed price'
-  demo:
-    available: Free / premium Monthly
+price:
+  - name: Free
+    price: 0
+  - name: Premium, monthly
+    price:
+      amount: 5.99
+      per: month
+  - name: Premium, yearly
+    price:
+      amount: 59.99
+      per: year
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Lumia Stream
+  url: https://lumiastream.com/pricing
+  notes: 'Premium: $5.99/month, $32.99 every 6 months, $59.99/year (auto-renewing); a lifetime plan is mentioned without a listed price'
 sources:
   status:
     url: https://lumiastream.com/pricing

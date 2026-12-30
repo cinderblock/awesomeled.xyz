@@ -40,26 +40,33 @@ kind: # what it is for, one or a list: sequencer, live, player, music-reactive, 
 language: JavaScript # one, or a list (common.json programming_language)
 links:
   url: https://example.com/led-studio
+payment: # every way to get it: free, one-time, subscription, rental, with-hardware
+  - free
+  - one-time
+  - subscription
+payment_notes: One license runs on 2 computers.
 platforms:
   os:
     - Windows
     - macOS
-pricing:
-  price: 299
-  license_type: perpetual
-  tiers:
-    - tier: Free
-      price: 0
-      features: Up to 1,000 pixels
-      limitations: Watermark on output
-    - tier: Pro
-      price: 299
-      features: Unlimited pixels
-  demo:
-    available: true
-    limitations: No network output
+price: # free, one price, or a list of the versions sold
+  - name: Free
+    price: 0
+    pixels: 1000
+  - name: Pro
+    price: 299
+  - name: Pro, monthly
+    price:
+      amount: 19
+      per: month # day, week, month, or year; leave out when it is paid once
+price_source:
+  retrieved: '2026-12-30'
+  vendor: Example Software
+  url: https://example.com/pricing
 technical_notes:
   - GPU rendering needs OpenGL 3.3
+trial: true
+trial_notes: 30 days, no network output
 ---
 # Example 2: open-source firmware with built-in effects (fewer fields)
 name: Example Pixel Firmware
@@ -85,12 +92,13 @@ language:
 license: MIT # SPDX id
 links:
   url: https://example.com/pixel-firmware
+payment:
+  - free
 platforms:
   web: true
   hardware:
     - ESP32
-pricing:
-  price: Free
+price: free
 
 # disable URL checks on this file
 # textlint-disable

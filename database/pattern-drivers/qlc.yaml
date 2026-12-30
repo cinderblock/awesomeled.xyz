@@ -45,6 +45,9 @@ language: C++
 license: Apache-2.0
 links:
   url: https://www.qlcplus.org/
+payment:
+  - free
+payment_notes: The ready-made Raspberry Pi image asks for a €15 donation.
 platforms:
   os:
     - Windows
@@ -52,13 +55,7 @@ platforms:
     - Linux
   hardware:
     - Raspberry Pi
-pricing:
-  price: FOSS
-  demo:
-    available: €15 Donation requested
-  tiers:
-    - tier: Raspberry Pi build
-      price: €15 donation
+price: free
 related:
   - type: host
     ref: microboards/raspberry-pi-3-model-a

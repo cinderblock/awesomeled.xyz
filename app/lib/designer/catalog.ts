@@ -117,8 +117,6 @@ export interface PriceInfo {
   currency: string | null;
   /** High end of a published range ("$3–8"), per unit in USD; null for a single figure */
   maxUSD: number | null;
-  /** A starting price ("$330+"): larger editions cost more */
-  from: boolean;
   /** Who published the price ("LCSC"), when recorded */
   vendor?: string;
   /** YYYY-MM-DD (or YYYY-MM) the price was read */
@@ -127,14 +125,13 @@ export interface PriceInfo {
   versionNote?: string;
 }
 
-const NO_PRICE: PriceInfo = { tiers: [], text: null, currency: null, maxUSD: null, from: false };
+const NO_PRICE: PriceInfo = { tiers: [], text: null, currency: null, maxUSD: null };
 
 /**
  * Price as quantity tiers in USD. Accepts a plain price (number, "$25",
- * {amount, currency}), a range or starting price ("€299-799", "330+") or
- * published quantity tiers ([{qty, price, sku}]). A product sold in versions
+ * {amount, currency}), a range ({amount, max}) or published quantity tiers ([{qty, price, sku}]). A product sold in versions
  * is priced at the cheapest, named in `versionNote`. `raw` is the price value
- * when it isn't the entry's `price` (pattern drivers keep it under `pricing`).
+ * when it isn't the entry's own (one of its versions, say).
  */
 export function buildPrice(entry: BaseEntry, raw: unknown = entry.price): PriceInfo {
   const source = dict(entry.price_source);
@@ -178,7 +175,6 @@ export function buildPrice(entry: BaseEntry, raw: unknown = entry.price): PriceI
       text: formatPriceText({ amount: tiers[0].usd, currency: 'USD' }),
       currency,
       maxUSD: null,
-      from: false,
       ...provenance,
     };
   }
@@ -191,7 +187,6 @@ export function buildPrice(entry: BaseEntry, raw: unknown = entry.price): PriceI
     text: formatPriceText(parsed),
     currency: parsed.currency,
     maxUSD: parsed.max != null ? toUSD({ amount: parsed.max, currency: parsed.currency }) : null,
-    from: parsed.from === true,
     ...provenance,
   };
 }
@@ -212,8 +207,6 @@ export interface Cost {
   unitMaxUSD: number | null;
   totalUSD: number;
   totalMaxUSD: number | null;
-  /** A starting price: the real figure may be higher */
-  from: boolean;
 }
 
 /** What `qty` of a part costs. A published range carries through to the total. */
@@ -228,7 +221,6 @@ export function costOf(price: PriceInfo, qty: number): Cost | null {
     unitMaxUSD: max,
     totalUSD: tier.usd * qty,
     totalMaxUSD: max != null ? max * qty : null,
-    from: price.from,
   };
 }
 
@@ -1146,8 +1138,6 @@ export interface SourceOption {
   outputProtocols: string[];
   /** Its price; no tiers when the database has no figure for it */
   price: PriceInfo;
-  /** The price as written when it isn't a figure ("Free 1 universe", "39/week +") */
-  priceText: string | null;
   license: string | null;
   /** Derived from the license: true FOSS, false proprietary, null unknown */
   foss: boolean | null;
@@ -1166,13 +1156,6 @@ export function buildSourceOption(entry: BaseEntry): SourceOption {
       if (token && !outputProtocols.includes(token)) outputProtocols.push(token);
     }
   }
-  const pricing = dict(entry.pricing);
-  const rawPrice = pricing.price;
-  const price = buildPrice(entry, rawPrice);
-  const priceText =
-    price.tiers.length === 0 && typeof rawPrice === 'string' && rawPrice.trim()
-      ? rawPrice.trim()
-      : null;
   const platforms = dict(entry.platforms);
 
   return {
@@ -1185,8 +1168,7 @@ export function buildSourceOption(entry: BaseEntry): SourceOption {
     platforms: flattenPlatforms(entry.platforms),
     hardware: strings(platforms.hardware),
     outputProtocols,
-    price,
-    priceText,
+    price: buildPrice(entry),
     license: str(entry.license) ?? null,
     foss: typeof entry.foss === 'boolean' ? entry.foss : null,
   };

@@ -16,6 +16,8 @@ kind: live
 links:
   url: https://antoine.doussaud.org/leds_master
   mirror: https://github.com/spectrenoir06/LED_master
+payment:
+  - free
 platforms:
   os:
     - Windows
@@ -25,8 +27,7 @@ platforms:
     - Android
   hardware:
     - Raspberry Pi
-pricing:
-  price: FOSS
+price: free
 sources:
   platforms.mobile:
     url: https://github.com/spectrenoir06/LED_master

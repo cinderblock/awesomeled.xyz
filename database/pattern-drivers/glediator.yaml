@@ -50,15 +50,15 @@ language: Java
 links:
   url: http://www.solderlab.de/index.php/software/glediator
   mirror: https://oneguyoneblog.com/download/glediator-v2-0-3/
+payment:
+  - free
 platforms:
   os:
     - Windows
     - macOS
     - Linux
   notes: Java, so it runs wherever Java does; serial output needs the RXTX library
-pricing:
-  price: Free
-  license_type: freeware
+price: free
 related:
   - type: compatible
     ref: pattern-drivers/jinx
@@ -131,7 +131,7 @@ sources:
     url: https://web.archive.org/web/20190722223811/http://www.solderlab.de/index.php/software/glediator
     retrieved: '2026-11-18'
     notes: "'written in Java and thus platform independent'; it starts from Glediator.jar"
-  pricing.price:
+  price:
     url: https://web.archive.org/web/20141208112112/http://www.solderlab.de:80/index.php/faq
     retrieved: '2026-11-18'
     notes: "'All programs under Software Projects (e.g. Glediator) are not Open Source but free of use.'"

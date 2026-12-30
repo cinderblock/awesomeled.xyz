@@ -56,36 +56,30 @@ language:
   - GLSL
 links:
   url: https://derivative.ca/
+payment:
+  - free
+  - one-time
+payment_notes: The free version is for non-commercial use only.
 platforms:
   os:
     - Windows
     - macOS
-pricing:
-  price: Free-$2200
-  source:
-    retrieved: '2026-11-18'
-    vendor: Derivative
-    url: https://derivative.ca/UserGuide/Licensing
-    notes: 'USD: Non-Commercial "No Charge" (1280x1280 limit), Educational $300, Commercial $600, Pro $2200 (shop: derivative.ca/shop). Floating Cloud variants $450/$900/$3300'
-  license_type: perpetual
-  tiers:
-    - tier: Non-Commercial
-      price: Free
-      features: Full features for non-commercial use
-      limitations: Non-commercial use only, watermark on export
-    - tier: Educational
-      price: 300
-      features: For students and educators
-      limitations: Educational use only
-    - tier: Commercial
-      price: 600
-      features: Commercial use, 1 seat
-    - tier: Pro
-      price: 2200
-      features: Commercial use, priority support
-  demo:
-    available: true
-    limitations: Non-commercial license is free with full features
+price:
+  - name: Non-Commercial
+    price: 0
+    includes: output up to 1280 × 1280
+  - name: Educational
+    price: 300
+  - name: Commercial
+    price: 600
+  - name: Pro
+    price: 2200
+    includes: priority support
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Derivative
+  url: https://derivative.ca/UserGuide/Licensing
+  notes: 'USD: Non-Commercial "No Charge" (1280x1280 limit), Educational $300, Commercial $600, Pro $2200 (shop: derivative.ca/shop). Floating Cloud variants $450/$900/$3300'
 sources:
   status:
     url: https://derivative.ca/shop

@@ -46,6 +46,8 @@ links:
 other_links:
   - https://docs.hyperion-project.org/
   - https://hyperion-project.org/
+payment:
+  - free
 platforms:
   os:
     - Windows
@@ -54,8 +56,7 @@ platforms:
   hardware:
     - Raspberry Pi
   notes: HyperBian is a ready-made Raspberry Pi image. Community builds exist for LibreELEC, CoreELEC and LG webOS TVs.
-pricing:
-  price: Free
+price: free
 related:
   - type: compatible
     ref: pattern-drivers/wled

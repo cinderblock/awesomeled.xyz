@@ -75,7 +75,7 @@ const FACTS: Record<string, string[][]> = {
   wire: [['status'], ['price'], ['images'], ['datasheet']],
   'commercial-systems': [['status'], ['images'], ['pricing.tier'], ['pricing.examples']],
   'diffusive-materials': [['status'], ['price'], ['images']],
-  'pattern-drivers': [['status'], ['pricing'], ['images'], ['platforms']],
+  'pattern-drivers': [['status'], ['price'], ['payment'], ['images'], ['platforms']],
   'drive-libraries': [['status'], ['supported_ics', 'protocols'], ['language']],
 };
 

@@ -15,6 +15,8 @@ kind: live
 license: GPL-3.0
 links:
   url: https://github.com/zak-45/WLED-Chataigne-Module
+payment:
+  - free
 platforms:
   os:
     - Windows
@@ -22,10 +24,7 @@ platforms:
     - Linux
   hardware:
     - Raspberry Pi
-pricing:
-  price: Free
-  demo:
-    available: Free
+price: free
 related:
   - type: host
     ref: pattern-drivers/chataigne

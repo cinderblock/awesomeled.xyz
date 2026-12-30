@@ -473,10 +473,9 @@ interface PricedEntry {
 }
 
 // Entry-level price + its source, across the category shapes: top-level
-// price/price_source, pattern drivers' pricing.price/pricing.source, and
-// commercial systems' pricing.examples[] (oldest example source wins).
+// price/price_source, and commercial systems' pricing.examples[] (oldest example source wins).
 function priceInfo(data: Record<string, unknown>): { priced: boolean; retrieved?: string } {
-  const label = (v: unknown) => typeof v === 'string' && /^(unknown|contact|varies)$/i.test(v);
+  const label = (v: unknown) => typeof v === 'string' && /^(free|unknown|contact|varies)$/i.test(v);
   const retrievedOf = (s: unknown) =>
     s && typeof s === 'object' && typeof (s as { retrieved?: unknown }).retrieved === 'string'
       ? (s as { retrieved: string }).retrieved
@@ -487,9 +486,6 @@ function priceInfo(data: Record<string, unknown>): { priced: boolean; retrieved?
   }
   const pricing = data.pricing as Record<string, unknown> | null | undefined;
   if (!pricing) return { priced: false };
-  if (pricing.price != null && !label(pricing.price) && !/^free$/i.test(String(pricing.price))) {
-    return { priced: true, retrieved: retrievedOf(pricing.source) };
-  }
   if (Array.isArray(pricing.examples) && pricing.examples.length > 0) {
     const dates = pricing.examples.map((e) => retrievedOf((e as { source?: unknown })?.source));
     if (dates.some((d) => d == null)) return { priced: true };

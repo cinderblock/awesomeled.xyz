@@ -49,6 +49,9 @@ kind:
 language: WGSL
 links:
   url: https://filament.click/
+payment:
+  - one-time
+payment_notes: One license runs on 2 computers and includes all updates.
 platforms:
   os:
     - Windows
@@ -59,18 +62,14 @@ platforms:
   notes: Windows 10 or later (64-bit), macOS 13 or later (Universal), Linux x86_64 (.deb, .rpm or
     AppImage; no NDI). Needs a GPU. On a Raspberry Pi (3, 4, 5 or Zero 2 W, 64-bit OS) only the
     standalone player runs, looping a DMX show exported from Filament over Art-Net or sACN
-pricing:
-  price: €49
-  source:
-    retrieved: '2026-11-18'
-    vendor: Hexagon Intergalactic Ltd
-    url: https://filament.click/
-    notes: VAT included
-  license_type: perpetual (one-time purchase with lifetime updates, active on up to two machines)
-  demo:
-    available: Unlimited trial
-    limitations: Evaluation only, not for commercial shows. Export is blocked (WLED export stays
-      free), live output is interrupted about every 20 seconds and video output is watermarked
+price:
+  amount: 49
+  currency: EUR
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Hexagon Intergalactic Ltd
+  url: https://filament.click/
+  notes: VAT included
 sources:
   creator:
     url: https://filament.click/
@@ -113,14 +112,14 @@ sources:
       retrieved: '2026-11-18'
     - url: https://filament.click/docs/standalone-player
       retrieved: '2026-11-18'
-  pricing.license_type:
+  payment:
     - url: https://filament.click/
       retrieved: '2026-11-18'
       notes: One time purchase, lifetime updates
     - url: https://filament.click/docs/licensing/licensing-and-trial
       retrieved: '2026-11-18'
       notes: Up to two machines at once
-  pricing.demo:
+  trial:
     - url: https://filament.click/docs/licensing/licensing-and-trial
       retrieved: '2026-11-18'
     - url: https://filament.click/docs/faq
@@ -138,3 +137,5 @@ technical_notes:
   - Renderer written in Rust; a hardware GPU is required (software-only adapters don't count)
   - Custom effects and animations are WGSL shaders whose @param annotations become sliders
   - Works fully offline; includes an MCP server so AI agents (Claude Code, Codex) can operate it
+trial: true
+trial_notes: No time limit, but not for commercial shows. Export is blocked (WLED export stays free), live output is interrupted about every 20 seconds, and video output is watermarked

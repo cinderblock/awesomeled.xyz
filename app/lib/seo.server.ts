@@ -104,7 +104,9 @@ function optionsOffer(value: unknown): object | null {
   const prices = (priceOptions(value) ?? [])
     .map((o) => parsePrice(o.price))
     .filter((p): p is ParsedPrice => p != null);
-  if (prices.length === 0 || prices.some((p) => p.currency !== prices[0].currency)) return null;
+  // A yearly license and one bought outright aren't two ends of one range
+  if (prices.length === 0 || prices.some((p) => p.per)) return null;
+  if (prices.some((p) => p.currency !== prices[0].currency)) return null;
   return {
     '@type': 'AggregateOffer',
     lowPrice: Math.min(...prices.map((p) => p.amount)),
@@ -136,7 +138,7 @@ function entryOffer(entry: BaseEntry, page: string): object | null {
   if (versions) return { ...versions, ...terms };
   // Quantity tiers and free-text prices have no single figure to state
   const price = Array.isArray(entry.price) ? null : parsePrice(entry.price);
-  if (!price || price.from) return null;
+  if (!price || price.per) return null;
   if (price.max != null) {
     return {
       '@type': 'AggregateOffer',

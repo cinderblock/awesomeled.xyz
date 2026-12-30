@@ -2,12 +2,6 @@
 
 What is wrong or missing and not yet fixed, found while working on something else. Each entry says what was seen, how to see it again, and why it matters. Claim an entry (`in progress — <thread or branch>`) before working on it, and delete it once it is fixed: git keeps the history. Entries closed before 2026-12-30 are in this file's history, with their evidence in [plans/](plans/).
 
-## Pattern drivers' prices are free text
-
-`pricing.price` holds "Expensive", "39/week +", "330+", and "Free - $399" beside plain numbers and "€53"; `pricing.demo.available` mixes booleans with "Free", "Open Source", "Watermarked demo", and "€15 Donation requested"; `pricing.license_type` is a sentence on several rows. To see it: `grep -rhE "^    available:|^  license_type:|^  price:" database/pattern-drivers | sort | uniq -c`.
-
-It matters because "is it free?" and "do I pay once or every month?" are what people filter software on, and the table can't answer. Suggested shape: a kind of demo (free, trial, limited, or none) with its limits as text, a license type from a fixed list with the detail in notes, and prices only in the tiers.
-
 ## Makers' figures that don't fit a running chip
 
 Some datasheets print an idle ("static") current of zero or about 1 µA, which no driver IC with a running oscillator draws: HD107S, HD108, NS107S, and NS108 (0), LC8822 (0.5 µA), GE1603 (1 µA), and the WS2813B-V6 (1 µA at most). The list leaves the field out for these, or keeps an older sheet's figure, so the designer reports their idle power as unknown. Wanted: a bench measurement of each, which goes under `measurements`. SK6851's sheet prints 40 mA idle and an input threshold (6.3 V) above its own 4.2 V supply, so neither is recorded.

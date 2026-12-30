@@ -38,6 +38,8 @@ links:
 other_links:
   - https://wiki.hyperhdr.eu/
   - https://www.hyperhdr.eu/
+payment:
+  - free
 platforms:
   os:
     - Windows
@@ -45,8 +47,7 @@ platforms:
     - Linux
   hardware:
     - Raspberry Pi
-pricing:
-  price: Free
+price: free
 related:
   - type: compatible
     ref: pattern-drivers/wled

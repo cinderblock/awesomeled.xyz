@@ -31,13 +31,14 @@ kind: live
 license: GPL-3.0
 links:
   url: https://github.com/psieg/Lightpack
+payment:
+  - free
 platforms:
   os:
     - Windows
     - macOS
     - Linux
-pricing:
-  price: Free
+price: free
 related:
   - type: compatible
     ref: pattern-drivers/wled

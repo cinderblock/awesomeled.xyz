@@ -21,12 +21,13 @@ integrations: LightBox&LightBoard Mini
 kind: sequencer
 links:
   url: https://www.rocketlife.com/technology/
+payment:
+  - free
 platforms:
   os:
     - Windows
     - macOS
-pricing:
-  price: Free
+price: free
 sources:
   status:
     url: http://www.rocketlife.com/technology/

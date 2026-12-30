@@ -31,16 +31,15 @@ kind: live
 language: Java
 links:
   url: https://lx.studio/
+payment:
+  - free
+payment_notes: Free for small projects. Larger commercial projects need a license.
 platforms:
   os:
     - Windows
     - macOS
     - Linux
-pricing:
-  price: Free
-  demo:
-    available: Open source. Commercial applications require license
-  license_type: Free for small projects; larger commercial projects need a license
+price: free
 related:
   - type: replacement
     source:

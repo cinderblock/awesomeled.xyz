@@ -23,21 +23,29 @@ images:
 kind: live
 links:
   url: https://visution.com/
+payment:
+  - one-time
 platforms:
   os:
     - Windows
     - macOS
     - Linux
   notes: Linux build is a free beta. macOS support stopped at MAPIO 2.2.9 (macOS 10.8–10.12) and macOS development is suspended.
-pricing:
-  price: €200
-  source:
-    retrieved: '2026-11-18'
-    vendor: Visution
-    url: https://visution.com/
-    notes: MAPIO PRO, excl. VAT (VAT added for Euro-zone buyers); LED strip output is a PRO feature; LITE €100; volume discounts
-  demo:
-    available: Watermarked demo
+price:
+  - name: LITE
+    price:
+      amount: 100
+      currency: EUR
+  - name: PRO
+    price:
+      amount: 200
+      currency: EUR
+    includes: LED strip output
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Visution
+  url: https://visution.com/
+  notes: MAPIO PRO, excl. VAT (VAT added for Euro-zone buyers); LED strip output is a PRO feature; LITE €100; volume discounts
 sources:
   status:
     url: https://visution.com/
@@ -62,3 +70,5 @@ sources:
     url: https://visution.com/
     retrieved: '2026-11-22'
     notes: Projection-mapping/VJ software; PRO can "output your dynamic, interactive and other content on the addressable RGB LED strips"; decks and mixers.
+trial: true
+trial_notes: Watermark

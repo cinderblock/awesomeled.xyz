@@ -28,13 +28,14 @@ kind: sequencer
 license: GPL-3.0
 links:
   url: https://www.xlights.org
+payment:
+  - free
 platforms:
   os:
     - Windows
     - macOS
     - Linux
-pricing:
-  price: Free
+price: free
 sources:
   status:
     url: https://github.com/xLightsSequencer/xLights/releases

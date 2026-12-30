@@ -30,18 +30,18 @@ integrations: Obsidian Onyx
 kind: live
 links:
   url: https://www.obsidiancontrol.com/pages/dylos
+payment:
+  - free
+payment_notes: The free ONYX license runs 1 universe and 2 DYLOS zones. Paid ones run more.
 platforms:
   os:
     - Windows
-pricing:
-  price: Free 1 universe
-  source:
-    retrieved: '2026-11-18'
-    vendor: Obsidian Control Systems
-    url: https://www.obsidiancontrol.com/pages/onyx
-    notes: 'ONYX "Free" license unlocks universe 1 over Art-Net/sACN; DYLOS page: "2 DYLOS Zones in Free Mode", 5 zones and up to 128 universes depending on the paid ONYX license'
-  demo:
-    available: Limited Demo
+price: free
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Obsidian Control Systems
+  url: https://www.obsidiancontrol.com/pages/onyx
+  notes: 'ONYX "Free" license unlocks universe 1 over Art-Net/sACN; DYLOS page: "2 DYLOS Zones in Free Mode", 5 zones and up to 128 universes depending on the paid ONYX license'
 sources:
   status:
     url: https://www.obsidiancontrol.com/pages/dylos

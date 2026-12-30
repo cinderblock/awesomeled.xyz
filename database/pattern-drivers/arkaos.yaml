@@ -22,8 +22,7 @@ links:
 platforms:
   os:
     - Windows
-pricing:
-  price: 299
+price: 299
 related:
   - type: replacement
     source:

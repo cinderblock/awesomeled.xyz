@@ -37,29 +37,27 @@ images:
 kind: live
 links:
   url: https://resolume.com/software
+payment:
+  - one-time
 platforms:
   os:
     - Windows
     - macOS
-pricing:
-  price: €299-799
-  source:
-    retrieved: '2026-11-18'
-    vendor: Resolume
-    url: https://resolume.com/shop
-    notes: 'Per computer: Avenue "€ 299.00 Euro", Arena "€ 799.00 Euro"; each includes 12 months of updates (renewable). The shop does not say whether VAT is included'
-  license_type: perpetual
-  tiers:
-    - tier: Avenue
-      price: €299
-      features: VJ and media server software
-      limitations: No advanced output options
-    - tier: Arena
-      price: €799
-      features: Full version with advanced output mapping and LED control
-  demo:
-    available: true
-    limitations: Watermark on output
+price:
+  - name: Avenue
+    price:
+      amount: 299
+      currency: EUR
+  - name: Arena
+    price:
+      amount: 799
+      currency: EUR
+    includes: advanced output mapping and LED control
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Resolume
+  url: https://resolume.com/shop
+  notes: 'Per computer: Avenue "€ 299.00 Euro", Arena "€ 799.00 Euro"; each includes 12 months of updates (renewable). The shop does not say whether VAT is included'
 sources:
   status:
     url: https://resolume.com/shop
@@ -77,3 +75,5 @@ technical_notes:
   - Primary use is VJ software with LED control as additional feature
   - Arena version includes advanced mapping for LED installations
   - Prices in EUR (299 for Avenue, 799 for Arena)
+trial: true
+trial_notes: Watermark on the output

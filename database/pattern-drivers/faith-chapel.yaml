@@ -16,11 +16,12 @@ integrations: LED Media server from console
 kind: live
 links:
   url: https://resources.faithchapel.cc/blogs/pixel_mapping_software?fbclid=IwAR0I3imz0gy7R6-_x8hWD8CO6qJEM2o2P_KXTdmkpRUYbOaWYssicnD2IIE
+payment:
+  - free
 platforms:
   os:
     - Windows
-pricing:
-  price: Free
+price: free
 sources:
   kind:
     url: https://resources.faithchapel.cc/blogs/pixel_mapping_software

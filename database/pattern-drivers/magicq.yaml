@@ -19,20 +19,20 @@ images:
 kind: live
 links:
   url: https://chamsyslighting.com/
+payment:
+  - free
+payment_notes: Without ChamSys hardware connected it sends 64 universes over Art-Net and sACN.
 platforms:
   os:
     - Windows
     - macOS
     - Linux
-pricing:
-  price: Free 64 universes
-  source:
-    retrieved: '2026-11-18'
-    vendor: ChamSys
-    url: https://chamsyslighting.com/software/magicq-software-licensing/
-    notes: 'Demo mode (no ChamSys hardware connected): "64 universes Art-Net / ACN Output fully enabled"'
-  demo:
-    available: Demo 64 Universes via ArtNet
+price: free
+price_source:
+  retrieved: '2026-11-18'
+  vendor: ChamSys
+  url: https://chamsyslighting.com/software/magicq-software-licensing/
+  notes: 'Demo mode (no ChamSys hardware connected): "64 universes Art-Net / ACN Output fully enabled"'
 sources:
   status:
     url: https://downloads.chamsys.co.uk/magicq

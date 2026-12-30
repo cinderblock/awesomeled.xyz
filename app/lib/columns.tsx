@@ -283,20 +283,14 @@ function formatPrice(v: unknown, item?: Record<string, unknown>) {
     }
   }
   if (!parsed) {
-    // Free-text software pricing ("39/week +", "€15 donation") is still
-    // information: show it muted rather than a bare dash.
-    return typeof v === 'string' && v.trim() ? (
-      <span className="data-table-null">{v.trim()}</span>
-    ) : (
-      <span className="data-table-null">-</span>
-    );
+    return <span className="data-table-null">-</span>;
   }
 
   // Decimal-align: whole-dollar prices get invisible cents so the ones digits
   // line up with prices that show cents (column is right-aligned).
   const hasCents = parsed.amount % 1 !== 0;
-  // "Free", ranges and "$330+" aren't single numbers: no alignment padding
-  const plain = parsed.max == null && parsed.amount !== 0 && !parsed.from;
+  // "Free", ranges and "$99/year" aren't bare numbers: no alignment padding
+  const plain = parsed.max == null && parsed.amount !== 0 && !parsed.per;
   const rendered = (
     <span className="tabular-nums">
       {item && <PriceStaleMark source={getPriceSource(item)} status={item.status} />}
@@ -715,6 +709,15 @@ const PATTERN_DRIVER_KIND_LABELS: Record<string, string> = {
   'on-controller': 'On-controller',
 };
 
+// pattern-driver.json payment enum -> display label
+const PAYMENT_LABELS: Record<string, string> = {
+  free: 'Free',
+  'one-time': 'One-time',
+  subscription: 'Subscription',
+  rental: 'Rental',
+  'with-hardware': 'With hardware',
+};
+
 export const patternDriverColumns: Column[] = [
   {
     key: 'links',
@@ -736,11 +739,20 @@ export const patternDriverColumns: Column[] = [
       'What it is for: programming shows ahead (sequencer), performing live, playing back shows, reacting to music, or running on the controller itself',
   },
   {
-    key: 'pricing.price',
+    key: 'price',
     label: 'Price',
     render: formatPrice,
     sortValue: priceUSD,
     className: 'data-table-cell--right',
+  },
+  {
+    key: 'payment',
+    label: 'Payment',
+    render: (v) => (v == null ? null : renderBadgeArray([v].flat(), PAYMENT_LABELS)),
+    filterConfig: { type: 'select' },
+    valueLabels: PAYMENT_LABELS,
+    headerTip:
+      'How you pay: free (at least one version costs nothing), once, by subscription, by renting it for a show, or by buying the hardware it comes with',
   },
   {
     key: 'platforms.os',

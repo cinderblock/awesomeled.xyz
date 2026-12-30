@@ -51,13 +51,13 @@ images:
 kind: live
 links:
   url: https://live-leds.de/
+payment:
+  - free
 platforms:
   os:
     - Windows
   notes: Native Win32 application; the developer rules out ports to Linux or macOS
-pricing:
-  price: Free
-  license_type: freeware
+price: free
 sources:
   creator:
     - url: https://live-leds.de/impressum/
@@ -85,7 +85,7 @@ sources:
   platforms:
     url: https://live-leds.de/faqs/
     retrieved: '2026-11-18'
-  pricing:
+  payment:
     url: https://live-leds.de/faqs/
     retrieved: '2026-11-18'
     notes: A spare-time project; the developer accepts no money donations

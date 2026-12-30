@@ -17,14 +17,15 @@ images:
 kind: live
 links:
   url: https://github.com/cyberboy666/artnet_led_mapper
+payment:
+  - free
 platforms:
   os:
     - Windows
     - macOS
     - Linux
   notes: arm64 builds too
-pricing:
-  price: Free
+price: free
 sources:
   status:
     url: https://underscores.shop/product/artnet_led_mapper/

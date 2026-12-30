@@ -21,11 +21,12 @@ images:
 kind: sequencer
 links:
   url: https://www.vixenlights.com/download/
+payment:
+  - free
 platforms:
   os:
     - Windows
-pricing:
-  price: Free
+price: free
 sources:
   status:
     url: https://github.com/VixenLights/Vixen/releases

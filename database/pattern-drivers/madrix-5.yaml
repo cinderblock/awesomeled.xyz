@@ -44,29 +44,20 @@ images:
 kind: live
 links:
   url: https://www.madrix.com/products/software
+payment:
+  - one-time
 platforms:
   os:
     - Windows
-pricing:
-  price: 330+
-  license_type: perpetual
-  tiers:
-    - tier: Entry
-      price: 330
-      features: Basic LED control
-      limitations: Limited universe count
-    - tier: Start
-      price: 600
-      features: Increased universe count
-    - tier: Professional
-      price: 1650
-      features: Professional features
-    - tier: Maximum
-      price: 3300
-      features: All features, maximum universes
-  demo:
-    available: true
-    limitations: Demo mode - no data output
+price:
+  - name: Entry
+    price: 330
+  - name: Start
+    price: 600
+  - name: Professional
+    price: 1650
+  - name: Maximum
+    price: 3300
 sources:
   status:
     url: https://www.madrix.com/products/software
@@ -89,3 +80,5 @@ technical_notes:
   - Extensive fixture library
   - MADRIX Nebula hardware can be used for standalone playback
   - License dongles are priced by node count
+trial: true
+trial_notes: No data output

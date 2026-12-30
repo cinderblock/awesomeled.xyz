@@ -22,18 +22,20 @@ kind:
   - sequencer
 links:
   url: https://www.millumin.com//
+payment:
+  - one-time
+  - rental
 platforms:
   os:
     - macOS
-pricing:
-  price: 39/week +
-  source:
-    retrieved: '2026-11-18'
-    vendor: Millumin
-    url: https://www.millumin.com/v5/index.php
-    notes: 'Prices shown to US visitors: rental (week, month or year) from US$39, permanent license from US$499, V5 upgrade from US$110. Euro prices: rental from €29, permanent from €399, upgrade from €85'
-  demo:
-    available: 30 day trial
+price:
+  amount: 39
+  per: week
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Millumin
+  url: https://www.millumin.com/v5/index.php
+  notes: 'Prices shown to US visitors: rental (week, month or year) from US$39, permanent license from US$499, V5 upgrade from US$110. Euro prices: rental from €29, permanent from €399, upgrade from €85'
 sources:
   status:
     url: https://www.millumin.com/v5/index.php
@@ -43,3 +45,5 @@ sources:
     url: https://www.millumin.com/v5/index.php
     retrieved: '2026-11-22'
     notes: '"Complete solution to create Audiovisual Shows" for theatre, dance and mapping; Sequencer + Timeline to "Program cues and animations".'
+trial: true
+trial_notes: 30 days

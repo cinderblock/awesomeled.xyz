@@ -49,41 +49,25 @@ links:
   url: https://apps.apple.com/us/app/l-e-d-lab/id832042156
 other_links:
   - http://www.ledlabs.co/
+payment:
+  - free
+  - one-time
+payment_notes: Features unlock one by one with in-app purchases from $9.99 (Live Microphone, Live Video) to $84.99 (Advanced Mapping).
 platforms:
   mobile:
     - iOS
   notes: iPhone, iPad and iPod touch on iOS 15.6 or later; an iPad is best for full editing. Also
     installs on Apple silicon Macs as an iPad app, not verified for macOS by the developer
-pricing:
-  price: Free
-  source:
-    retrieved: '2026-11-18'
-    vendor: Apple App Store (US)
-    url: https://apps.apple.com/us/app/l-e-d-lab/id832042156
-    notes: Free download; features are in-app purchases
-  tiers:
-    - tier: Live Microphone
-      price: 9.99
-    - tier: Live Video
-      price: 9.99
-    - tier: External Control
-      price: 19.99
-    - tier: LED Display
-      price: 19.99
-    - tier: Music
-      price: 19.99
-    - tier: Authoring
-      price: 49.99
-    - tier: LED Artist Pack
-      price: 59.99
-    - tier: VJ Pack
-      price: 79.99
-    - tier: Advanced Mapping
-      price: 84.99
-    - tier: Everything Pack
-      price: 209.99
-  demo:
-    available: Free app; features unlock with in-app purchases
+price:
+  - name: App
+    price: 0
+  - name: Everything Pack
+    price: 209.99
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Apple App Store (US)
+  url: https://apps.apple.com/us/app/l-e-d-lab/id832042156
+  notes: Free download; features are in-app purchases
 sources:
   status:
     url: https://apps.apple.com/us/app/l-e-d-lab/id832042156

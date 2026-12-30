@@ -102,52 +102,32 @@
         }
       }
     },
-    "pricing": {
-      "type": ["object", "null"],
-      "additionalProperties": false,
-      "properties": {
-        "price": {
-          "type": ["string", "number", "null"]
-        },
-        "source": { "$ref": "common.json#/definitions/price_source" },
-        "license_type": {
-          "type": ["string", "null"],
-          "description": "perpetual, subscription, donationware, ..."
-        },
-        "tiers": {
-          "type": ["array", "null"],
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "tier": {
-                "type": "string"
-              },
-              "price": {
-                "type": ["string", "number"]
-              },
-              "features": {
-                "type": "string"
-              },
-              "limitations": {
-                "type": ["string", "null"]
-              }
-            }
-          }
-        },
-        "demo": {
-          "type": ["object", "null"],
-          "additionalProperties": false,
-          "properties": {
-            "available": {
-              "type": ["string", "boolean", "null"]
-            },
-            "limitations": {
-              "type": ["string", "null"]
-            }
-          }
-        }
-      }
+    "price": {
+      "oneOf": [
+        { "$ref": "common.json#/definitions/price" },
+        { "$ref": "common.json#/definitions/price_options" }
+      ],
+      "description": "free, one price, or a list of the versions sold (a free one, license sizes, a yearly plan). Prices paid again and again say `per`."
+    },
+    "price_source": { "$ref": "common.json#/definitions/price_source" },
+    "payment": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["free", "one-time", "subscription", "rental", "with-hardware"] },
+      "description": "Every way to get it. free: at least one version costs nothing and has no time limit (a limited trial goes in `trial`). one-time: a license that doesn't expire. subscription: renews until canceled. rental: a license for a set time. with-hardware: comes with the maker's hardware, or needs it to send light data."
+    },
+    "payment_notes": {
+      "type": "string",
+      "description": "What the payment list can't say: who the free version is for, computers per license, rental prices"
+    },
+    "trial": {
+      "type": "boolean",
+      "description": "The paid version can be tried without paying"
+    },
+    "trial_notes": {
+      "type": "string",
+      "description": "What the trial leaves out or adds (watermark, time limit, no output)"
     },
     "capabilities": {
       "type": ["object", "null"],

@@ -27,6 +27,8 @@ links:
   url: https://github.com/MoonModules/WLED-MM
 other_links:
   - https://mm.kno.wled.ge/
+payment:
+  - free
 platforms:
   hardware:
     - ESP32
@@ -35,8 +37,7 @@ platforms:
     - ESP32-C3
     - ESP8266
   notes: The makers dropped ESP8266 support in release 14.7.1. Files for it still come with that release, but were hardly tested.
-pricing:
-  price: Free
+price: free
 related:
   - type: variant
     ref: pattern-drivers/wled

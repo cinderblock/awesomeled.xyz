@@ -34,34 +34,32 @@ links:
   url: https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/
 other_links:
   - https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/#download
+payment:
+  - free
+  - one-time
+payment_notes: The free license needs an account.
 platforms:
   os:
     - Windows
-pricing:
-  price: 250
-  source:
-    retrieved: '2026-11-18'
-    vendor: ENTTEC
-    part: 70581-PROF
-    url: https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/
-    notes: ELM 2026 Professional, perpetual, 16 universes (universe packs extra); US site
-  tiers:
-    - tier: Demo
-      price: 0
-      features: Full app, no sign-up
-      limitations: Watermarked
-    - tier: Free
-      price: 0
-      features: Full engine, no watermark (70581-FREE)
-      limitations: 2 universes, telemetry/marketing opt-in required
-    - tier: Professional
-      price: 250
-      features: 16 universes, packs up to 32,768; remote control (70581-PROF)
-    - tier: Architectural
-      price: 1999
-      features: 256 universes, packs up to 32,768; Device Manager and Sentry monitoring (70581-ARCH)
-  demo:
-    available: Nag for free one
+price:
+  - name: Free
+    price: 0
+    includes: 2 universes
+    sku: 70581-FREE
+  - name: Professional
+    price: 250
+    includes: 16 universes
+    sku: 70581-PROF
+  - name: Architectural
+    price: 1999
+    includes: 256 universes
+    sku: 70581-ARCH
+price_source:
+  retrieved: '2026-11-18'
+  vendor: ENTTEC
+  part: 70581-PROF
+  url: https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/
+  notes: ELM 2026 Professional, perpetual, 16 universes (universe packs extra); US site
 related:
   - type: related
     ref: pattern-drivers/lightjams
@@ -82,3 +80,5 @@ sources:
     url: https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/
     retrieved: '2026-11-22'
     notes: '"pixel mapping software that turns any LED install into one show you control"; layers of video, shaders, camera feeds adjusted live'
+trial: true
+trial_notes: Watermark on the output

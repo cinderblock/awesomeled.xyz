@@ -304,9 +304,9 @@ export function GroupCard({
         price={
           pixelCost ? (
             <Tooltip
-              content={`${pixel?.price.vendor ?? 'Distributor'} price for the bare ${pixel?.kind === 'ic' ? 'chip' : 'LED'}${pixelCost.tier.qty > 1 ? ` at ${fmtInt(pixelCost.tier.qty)}+` : ''} (${fmtCost(pixelCost.unitUSD, pixelCost.unitMaxUSD, pixelCost.from)} each). Strips, strings and modules cost more.`}
+              content={`${pixel?.price.vendor ?? 'Distributor'} price for the bare ${pixel?.kind === 'ic' ? 'chip' : 'LED'}${pixelCost.tier.qty > 1 ? ` at ${fmtInt(pixelCost.tier.qty)}+` : ''} (${fmtCost(pixelCost.unitUSD, pixelCost.unitMaxUSD)} each). Strips, strings and modules cost more.`}
             >
-              <span>≈ {fmtCost(pixelCost.totalUSD, pixelCost.totalMaxUSD, pixelCost.from)}</span>
+              <span>≈ {fmtCost(pixelCost.totalUSD, pixelCost.totalMaxUSD)}</span>
             </Tooltip>
           ) : undefined
         }
@@ -399,11 +399,7 @@ export function GroupCard({
               <Tooltip content={controllerCost.priceNote}>
                 <span>
                   {use && use.units > 1
-                    ? fmtCost(
-                        controllerCost.totalUSD,
-                        controllerCost.totalMaxUSD,
-                        controllerCost.from
-                      )
+                    ? fmtCost(controllerCost.totalUSD, controllerCost.totalMaxUSD)
                     : (controller.price.text ?? fmtUsd(controllerCost.totalUSD))}
                 </span>
               </Tooltip>
@@ -485,7 +481,7 @@ export function GroupCard({
           price={
             host ? (
               hostCost ? (
-                fmtCost(hostCost.totalUSD, hostCost.totalMaxUSD, hostCost.from)
+                fmtCost(hostCost.totalUSD, hostCost.totalMaxUSD)
               ) : (
                 <span className="designer-slot-facts">no price</span>
               )
@@ -546,11 +542,7 @@ export function GroupCard({
         onToggle={toggle('shifter')}
         action={shifter ? 'Change' : 'Add'}
         issues={issuesFor(group, 'shifter')}
-        price={
-          shifterCost
-            ? fmtCost(shifterCost.totalUSD, shifterCost.totalMaxUSD, shifterCost.from)
-            : undefined
-        }
+        price={shifterCost ? fmtCost(shifterCost.totalUSD, shifterCost.totalMaxUSD) : undefined}
         summary={
           shifter ? (
             <>

@@ -26,26 +26,21 @@ links:
 other_links:
   - https://docs.signalrgb.com/
   - https://docs.signalrgb.com/developer/diy-arduino/
+payment:
+  - free
+  - subscription
+payment_notes: The free version shows ads and has 2 macros. Pro adds the full effect library, audio visualizers, game integrations, and the local API.
 platforms:
   os:
     - Windows
     - Linux
   notes: Windows 10 (version 1903) or later, 64-bit. The Linux version is a beta for Arch and Debian families.
-pricing:
-  price: Free
-  source:
-    retrieved: '2026-12-30'
-    vendor: SignalRGB
-    url: https://signalrgb.com/pricing/
-    notes: The page as fetched shows no figure for Pro. Single effects can also be bought without a subscription, with Light Points
-  license_type: subscription
-  tiers:
-    - tier: Free
-      price: 0
-      features: Standard effect library, basic cooling control and system monitoring
-      limitations: Shows ads; 2 macros
-    - tier: Pro
-      features: Full effect library, audio visualizers, game integrations, local API, LED color tuning, no ads
+price: free
+price_source:
+  retrieved: '2026-12-30'
+  vendor: SignalRGB
+  url: https://signalrgb.com/pricing/
+  notes: The page as fetched shows no figure for Pro. Single effects can also be bought without a subscription, with Light Points
 sources:
   status:
     url: https://docs.signalrgb.com/changelogs/

@@ -21,7 +21,7 @@ function qty(line: BomLine): string {
 
 function unitPrice(line: BomLine): string {
   if (line.unitUSD != null) {
-    const usd = fmtCost(line.unitUSD, line.unitMaxUSD, line.from);
+    const usd = fmtCost(line.unitUSD, line.unitMaxUSD);
     return line.priceText ? `${line.priceText} (≈ ${usd})` : usd;
   }
   return line.priceText ?? '—';
@@ -94,9 +94,7 @@ export function BomTable({ analysis }: { analysis: Analysis }) {
                   </th>
                   <td className="designer-num designer-bom-each">{unitPrice(line)}</td>
                   <td className="designer-num">
-                    {line.totalUSD != null
-                      ? fmtCost(line.totalUSD, line.totalMaxUSD, line.from)
-                      : '—'}
+                    {line.totalUSD != null ? fmtCost(line.totalUSD, line.totalMaxUSD) : '—'}
                   </td>
                 </tr>
               ))}
@@ -108,7 +106,7 @@ export function BomTable({ analysis }: { analysis: Analysis }) {
                 </th>
                 <td className="designer-bom-each" />
                 <td className="designer-num" data-testid="bom-total">
-                  {bom.priced > 0 ? fmtCost(bom.totalUSD, bom.totalMaxUSD, bom.open) : '—'}
+                  {bom.priced > 0 ? fmtCost(bom.totalUSD, bom.totalMaxUSD) : '—'}
                 </td>
               </tr>
             </tfoot>

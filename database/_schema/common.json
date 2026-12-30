@@ -68,6 +68,10 @@
               "type": "string",
               "pattern": "^[A-Z]{3}$",
               "description": "ISO 4217 code (EUR, GBP, …); omit for USD"
+            },
+            "per": {
+              "enum": ["day", "week", "month", "year"],
+              "description": "What one payment covers, for software that is rented or subscribed to; omit for a price paid once"
             }
           }
         }

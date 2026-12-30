@@ -6,11 +6,12 @@ integrations: K1000 LED player editing program
 kind: sequencer
 links:
   url: https://learnitstepbystep.blogspot.com/2018/07/download-led-edit-2014-2016-2017-2018.html
+payment:
+  - free
 platforms:
   os:
     - Windows
-pricing:
-  price: Free
+price: free
 sources:
   kind:
     url: https://learnitstepbystep.blogspot.com/2018/07/download-led-edit-2014-2016-2017-2018.html

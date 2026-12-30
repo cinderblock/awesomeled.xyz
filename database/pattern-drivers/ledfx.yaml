@@ -22,15 +22,14 @@ language: Python
 license: GPL-3.0
 links:
   url: https://github.com/LedFx/LedFx
+payment:
+  - free
 platforms:
   os:
     - Windows
     - Linux
     - macOS
-pricing:
-  price: FOSS
-  demo:
-    available: Open Source
+price: free
 related:
   - type: related
     ref: pattern-drivers/wled

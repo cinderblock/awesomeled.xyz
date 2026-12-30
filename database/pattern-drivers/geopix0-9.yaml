@@ -9,14 +9,13 @@ capabilities:
 kind: live
 links:
   url: https://www.enviral-design.com/
+payment:
+  - free
 platforms:
   os:
     - Windows
   notes: Runs inside TouchDesigner
-pricing:
-  price: Free
-  demo:
-    available: Limited
+price: free
 related:
   - type: replacement
     source:

@@ -257,7 +257,7 @@ export const COLUMNS: Record<string, ColumnSpec[]> = {
   'Pattern Drivers': [
     name,
     col('Developer', text, ['creator']),
-    col('Price', price, ['pricing.price', 'pricing.tiers'], { transform: pdPrice }),
+    col('Price', price, ['price'], { transform: pdPrice }),
     col('Platform', text, ['platforms']),
     col('Live', bool, ['capabilities.live']),
     col('Designer', bool, ['capabilities.designer']),
@@ -279,7 +279,7 @@ export const COLUMNS: Record<string, ColumnSpec[]> = {
     col('Other Outputs', text, ['outputs.other', 'outputs.other_notes', 'outputs.protocols']),
     col('Integrations', text, ['integrations']),
     col('Notes', text, ['notes', 'technical_notes']),
-    col('Demo/Free', bool, ['pricing.demo']),
+    col('Demo/Free', bool, ['trial', 'payment']),
     col('Status', STATUS, ['status']),
     col('URL', url, ['links.url', 'links.mirror']),
   ],

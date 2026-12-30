@@ -20,30 +20,32 @@ capabilities:
 kind: player
 links:
   url: https://pixout.lighting/products/recorder/
+payment:
+  - with-hardware
+  - one-time
+payment_notes: The versions are the S-100 recorder for outdoor use (IP67). A license without the box, for your own Raspberry Pi, starts at €104.
 platforms:
   hardware:
     - Raspberry Pi
   notes: Sold as boxes (S-100 outdoor IP67, I-100 indoor, D-100 with DMX outputs; 12 V DC, adapter included) or as a license for your own Raspberry Pi 3B, 3B+, 4 or CM4; SD card storage
-pricing:
-  price: €344
-  source:
-    notes: MSRP in EUR, ex VAT and shipping. The indoor I-100 is €304 / €624 / €1,157 for 1 / 16 / 64 universes; the D-100 (4 DMX outputs) starts at €389.
-    retrieved: '2026-11-18'
-    url: https://pixout.lighting/products/recorder/
-    vendor: Pixout
-  tiers:
-    - tier: S-100 Outdoor (IP67), 1 universe
-      price: €344
-      features: Recorder box with 1 universe
-    - tier: S-100 Outdoor (IP67), 16 universes
-      price: €664
-      features: Recorder box with 16 universes
-    - tier: S-100 Outdoor (IP67), 64 universes
-      price: €1,197
-      features: Recorder box with 64 universes
-    - tier: Software-only license
-      price: from €104
-      features: For your own Raspberry Pi
+price:
+  - name: 1 universe
+    price:
+      amount: 344
+      currency: EUR
+  - name: 16 universes
+    price:
+      amount: 664
+      currency: EUR
+  - name: 64 universes
+    price:
+      amount: 1197
+      currency: EUR
+price_source:
+  notes: MSRP in EUR, ex VAT and shipping. The indoor I-100 is €304 / €624 / €1,157 for 1 / 16 / 64 universes; the D-100 (4 DMX outputs) starts at €389.
+  retrieved: '2026-11-18'
+  url: https://pixout.lighting/products/recorder/
+  vendor: Pixout
 sources:
   platforms.notes:
     - url: https://web.archive.org/web/20200110195105/http://pixout.lighting/product-pixout/pixout-controller-specification/

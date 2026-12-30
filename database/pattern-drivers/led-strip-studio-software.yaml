@@ -28,19 +28,40 @@ images:
 kind: sequencer
 links:
   url: https://www.ledstripstudio.com/products/lss4/
+payment:
+  - rental
+  - with-hardware
+payment_notes: A license runs 1 or 5 years. LED Strip Studio controllers include a lifetime license for their own outputs.
 platforms:
   os:
     - Windows
     - macOS
-pricing:
-  price: €53
-  source:
-    retrieved: '2026-11-18'
-    vendor: LED Strip Studio
-    url: https://www.ledstripstudio.com/shop/product/pixel-led-mapping-software/
-    notes: 'LSS4 Art-Net license, 1 universe, excl. VAT (regular price; on sale for €15 at retrieval). Priced per universe: 6 €200, 12 €336, 64 €1,008, 512 €3,584. Licenses run 1 or 5 years; the separate "5 Years" listing has the same regular prices (on sale from €45). LSS controllers include a lifetime license for their own outputs'
-  demo:
-    available: Free demo - No output
+price:
+  - name: 1 universe
+    price:
+      amount: 53
+      currency: EUR
+  - name: 6 universes
+    price:
+      amount: 200
+      currency: EUR
+  - name: 12 universes
+    price:
+      amount: 336
+      currency: EUR
+  - name: 64 universes
+    price:
+      amount: 1008
+      currency: EUR
+  - name: 512 universes
+    price:
+      amount: 3584
+      currency: EUR
+price_source:
+  retrieved: '2026-11-18'
+  vendor: LED Strip Studio
+  url: https://www.ledstripstudio.com/shop/product/pixel-led-mapping-software/
+  notes: 'LSS4 Art-Net license, 1 universe, excl. VAT (regular price; on sale for €15 at retrieval). Priced per universe: 6 €200, 12 €336, 64 €1,008, 512 €3,584. Licenses run 1 or 5 years; the separate "5 Years" listing has the same regular prices (on sale from €45). LSS controllers include a lifetime license for their own outputs'
 sources:
   status:
     url: https://www.ledstripstudio.com/products/lss4/
@@ -58,3 +79,5 @@ sources:
     url: https://www.ledstripstudio.com/products/lss4/
     retrieved: '2026-11-22'
     notes: '"Build and sequence your full timeline, scene by scene"; "Import audio and sync effects precisely to the music"; export for standalone'
+trial: true
+trial_notes: No output

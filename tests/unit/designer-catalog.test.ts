@@ -514,7 +514,7 @@ describe('level shifters, connectors and sources', () => {
     const seq = buildSourceOption(
       entry('s', {
         outputs: { protocols: { artnet: 'Output', sacn: 'Both', ddp: 'Input', kinet: true } },
-        pricing: { price: 'Free' },
+        price: 'free',
       })
     );
     expect(seq.outputProtocols).toEqual(['artnet', 'sacn', 'kinet']);
@@ -526,20 +526,20 @@ describe('level shifters, connectors and sources', () => {
         name: 'Fw',
         aliases: ['F W'],
         platforms: { hardware: ['ESP32'] },
-        pricing: { price: 'Free - $99' },
+        price: [
+          { name: 'Free', price: 0 },
+          { name: 'Pro', price: { amount: 99, per: 'year' } },
+        ],
       })
     );
     expect(fw.hardware).toEqual(['ESP32']);
     expect(fw.nameKeys).toEqual(['fw', 'fw']);
-    // A range is a figure with two ends; free text stays as written
+    // Sold in versions: priced at the cheapest, and the note names the others
     expect(fw.price.tiers[0].usd).toBe(0);
-    expect(fw.price.maxUSD).toBe(99);
-    expect(fw.price.text).toBe('Free–$99');
-    expect(fw.priceText).toBeNull();
-    expect(buildSourceOption(entry('p', { pricing: { price: 299 } })).price.tiers[0].usd).toBe(299);
-    const odd = buildSourceOption(entry('o', { pricing: { price: 'Free 1 universe' } }));
-    expect(odd.price.tiers).toHaveLength(0);
-    expect(odd.priceText).toBe('Free 1 universe');
+    expect(fw.price.text).toBe('Free');
+    expect(fw.price.versionNote).toBe('Price is for Free; Pro is $99/year');
+    expect(buildSourceOption(entry('p', { price: 299 })).price.tiers[0].usd).toBe(299);
+    expect(buildSourceOption(entry('o', { price: 'contact' })).price.tiers).toHaveLength(0);
   });
 
   test('sources that can neither send a protocol nor run on a board are left out', () => {
@@ -753,21 +753,13 @@ describe('prices', () => {
     expect(cost?.unitMaxUSD).toBe(0.25);
     expect(cost?.totalUSD).toBeCloseTo(20, 9);
     expect(cost?.totalMaxUSD).toBeCloseTo(50, 9);
-    expect(cost?.from).toBe(false);
   });
 
   test('ranges in another currency convert at both ends', () => {
-    const price = buildPrice(entry('p', { price: '€100-200' }));
+    const price = buildPrice(entry('p', { price: { amount: 100, max: 200, currency: 'EUR' } }));
     expect(price.currency).toBe('EUR');
     const cost = costOf(price, 1)!;
     expect(cost.unitMaxUSD! / cost.unitUSD).toBeCloseTo(2, 9);
-  });
-
-  test('a starting price is marked as one', () => {
-    const cost = costOf(buildPrice(entry('p', { price: '330+' })), 2);
-    expect(cost?.totalUSD).toBe(660);
-    expect(cost?.totalMaxUSD).toBeNull();
-    expect(cost?.from).toBe(true);
   });
 
   test('a single figure has no range, and quantity tiers ignore one', () => {
@@ -776,7 +768,6 @@ describe('prices', () => {
       unitMaxUSD: null,
       totalUSD: 75,
       totalMaxUSD: null,
-      from: false,
     });
     expect(costOf(buildPrice(entry('p', { price: 'varies' })), 3)).toBeNull();
   });

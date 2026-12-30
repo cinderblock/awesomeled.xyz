@@ -19,6 +19,8 @@ const NOT_KEY_FACTS = new Set([
   // Worked out from several examples: they mean little without their notes
   'pricing',
   'pricing.examples',
+  // The price already says free, or per month
+  'payment',
 ]);
 const KEY_FACT_MAX_LENGTH = 36;
 

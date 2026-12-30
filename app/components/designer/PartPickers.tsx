@@ -133,10 +133,10 @@ export function HostPicker({ use, group, source, onSelect }: HostPickerProps) {
                   )}
                 </span>
                 <span className="designer-option-price">
-                  {cost ? fmtCost(cost.totalUSD, cost.totalMaxUSD, cost.from) : '—'}
+                  {cost ? fmtCost(cost.totalUSD, cost.totalMaxUSD) : '—'}
                   {cost && use.units > 1 && (
                     <small>
-                      {use.units} × {fmtCost(cost.unitUSD, cost.unitMaxUSD, cost.from)}
+                      {use.units} × {fmtCost(cost.unitUSD, cost.unitMaxUSD)}
                     </small>
                   )}
                 </span>
@@ -239,10 +239,10 @@ export function ShifterPicker({ shifters, group, onSelect }: ShifterPickerProps)
                   <RowNote issues={fit.issues} />
                 </span>
                 <span className="designer-option-price">
-                  {cost ? fmtCost(cost.totalUSD, cost.totalMaxUSD, cost.from) : '—'}
+                  {cost ? fmtCost(cost.totalUSD, cost.totalMaxUSD) : '—'}
                   {cost && fit.qty > 1 && (
                     <small>
-                      {fit.qty} × {fmtCost(cost.unitUSD, cost.unitMaxUSD, cost.from)}
+                      {fit.qty} × {fmtCost(cost.unitUSD, cost.unitMaxUSD)}
                     </small>
                   )}
                 </span>
@@ -511,7 +511,7 @@ export function SourcePicker({ sources, controllers, selected, onSelect }: Sourc
             </span>
             <RowNote issues={fit.issues} />
           </span>
-          <span className="designer-option-price">{s.price.text ?? s.priceText ?? ''}</span>
+          <span className="designer-option-price">{s.price.text ?? ''}</span>
         </button>
         <Link className="designer-option-link" to={s.path}>
           details

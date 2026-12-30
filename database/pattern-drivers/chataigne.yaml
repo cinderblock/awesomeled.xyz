@@ -50,6 +50,8 @@ language: JavaScript
 license: GPL-3.0
 links:
   url: http://benjamin.kuperberg.fr/chataigne/en
+payment:
+  - free
 platforms:
   os:
     - Windows
@@ -57,10 +59,7 @@ platforms:
     - Linux
   hardware:
     - Raspberry Pi
-pricing:
-  price: Free
-  demo:
-    available: Free
+price: free
 sources:
   status:
     url: http://benjamin.kuperberg.fr/chataigne/en

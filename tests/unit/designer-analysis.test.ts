@@ -490,16 +490,15 @@ describe('host boards and license tiers in the BOM', () => {
     const a = analyze('p=rgb5&x=1&n=50&c=big16&g=player');
     const software = line(a, 'source:player');
     expect(software.totalUSD).toBe(0);
-    expect(software.totalMaxUSD).toBe(99);
-    expect(a.bom.totalMaxUSD - a.bom.totalUSD).toBeCloseTo(99, 9);
+    expect(software.priceNote).toBe('Price is for Basic; Pro is $99');
     expect(a.bom.unpriced).toBe(0);
   });
 
-  test('software priced in words is listed as written, not totalled', () => {
+  test('software without a published price is listed, not totalled', () => {
     const a = analyze('p=rgb5&x=1&n=50&c=big16&g=wordy');
     const software = line(a, 'source:wordy');
     expect(software.totalUSD).toBeNull();
-    expect(software.priceText).toBe('Free 1 universe');
+    expect(software.priceText).toBeUndefined();
     expect(a.bom.unpriced).toBe(1);
   });
 });
@@ -519,7 +518,6 @@ describe('price ranges in the BOM', () => {
     // big16 is $280, a single figure
     expect(a.bom.totalUSD).toBeCloseTo(300, 9);
     expect(a.bom.totalMaxUSD).toBeCloseTo(330, 9);
-    expect(a.bom.open).toBe(false);
     expect(bomSummary(a.bom)).toBe('$300.00–$330.00 for all 2 parts');
   });
 

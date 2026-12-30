@@ -228,7 +228,8 @@ const LABEL_OVERRIDES: Record<string, string> = {
   'links.product': 'Product page',
   'links.url': 'Website',
   'links.repo': 'Repository',
-  'pricing.demo.available': 'Demo',
+  trial: 'Free trial',
+  trial_notes: 'Trial limits',
   'electrical.current_programmable': 'Programmable current',
   // Worked out from the links between entries (lib/relations.ts)
   'linked.pixelsVia': 'Pixel ICs via firmware',

@@ -2,8 +2,8 @@
  * Price provenance: where and when a price was read
  * (common.json#/definitions/price_source).
  *
- * Flat-price categories carry it as top-level `price_source`; pattern drivers
- * as `pricing.source`; commercial systems per example (`pricing.examples[].source`).
+ * Most categories carry it as top-level `price_source`, commercial systems per
+ * example (`pricing.examples[].source`).
  */
 
 export interface PriceSource {
@@ -29,10 +29,7 @@ export function isPriceSource(v: unknown): v is PriceSource {
 
 /** The entry-level price source, if recorded. */
 export function getPriceSource(entry: Record<string, unknown>): PriceSource | null {
-  if (isPriceSource(entry.price_source)) return entry.price_source;
-  const pricing = entry.pricing as Record<string, unknown> | null | undefined;
-  if (pricing && isPriceSource(pricing.source)) return pricing.source;
-  return null;
+  return isPriceSource(entry.price_source) ? entry.price_source : null;
 }
 
 /**

@@ -28,8 +28,8 @@
  * can't be mistaken for another version, so new figures are written too. Every
  * other changed price is only reported.
  *
- * Pattern drivers (free-text prices) and commercial systems (quotes from
- * several places) are not covered; `check-links` lists the old ones.
+ * Commercial systems (quotes from several places) are not covered;
+ * `check-links` lists the old ones.
  *
  * On Windows, run it with Node instead (`node scripts/check-prices.ts`), for
  * the same reason as check-links.

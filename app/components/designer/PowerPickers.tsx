@@ -50,10 +50,10 @@ function Note({ severity, children }: { severity: Severity; children: ReactNode 
 function Price({ cost, units, none = '—' }: { cost: Cost | null; units: number; none?: string }) {
   return (
     <span className="designer-option-price">
-      {cost ? fmtCost(cost.totalUSD, cost.totalMaxUSD, cost.from) : none}
+      {cost ? fmtCost(cost.totalUSD, cost.totalMaxUSD) : none}
       {cost && units > 1 && (
         <small>
-          {fmtInt(units)} × {fmtCost(cost.unitUSD, cost.unitMaxUSD, cost.from)}
+          {fmtInt(units)} × {fmtCost(cost.unitUSD, cost.unitMaxUSD)}
         </small>
       )}
     </span>
@@ -312,7 +312,7 @@ export function FusePicker({ analysis, fuses, holders, onSelect }: FusePickerPro
               }
               price={
                 <span className="designer-option-price">
-                  {unit ? fmtCost(unit.unitUSD, unit.unitMaxUSD, unit.from) : '—'}
+                  {unit ? fmtCost(unit.unitUSD, unit.unitMaxUSD) : '—'}
                   {unit && (
                     <small>each{unit.tier.qty > 1 ? ` at ${fmtInt(unit.tier.qty)}+` : ''}</small>
                   )}

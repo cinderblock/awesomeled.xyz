@@ -56,12 +56,11 @@ export function fmtUsd(value: number): string {
 }
 
 /**
- * A cost that may be a published range or a starting price:
- * "$139–$232", "Free–$399", "$330+", "$25".
+ * A cost that may be a published range: "$139–$232", "$25".
  */
-export function fmtCost(low: number, high?: number | null, from = false): string {
+export function fmtCost(low: number, high?: number | null): string {
   if (high != null && high > low) return `${fmtUsd(low)}–${fmtUsd(high)}`;
-  return from && low > 0 ? `${fmtUsd(low)}+` : fmtUsd(low);
+  return fmtUsd(low);
 }
 
 /** Package families that go into a breadboard or perfboard */

@@ -26,6 +26,8 @@ language: Python
 license: MIT
 links:
   url: https://github.com/scottlawsonbc/audio-reactive-led-strip
+payment:
+  - free
 platforms:
   os:
     - Windows
@@ -33,8 +35,7 @@ platforms:
   hardware:
     - Raspberry Pi
   notes: The readme names the Raspberry Pi 1, 2 and 3.
-pricing:
-  price: Free
+price: free
 related:
   - type: uses
     ref: drive-libraries/neopixelbus

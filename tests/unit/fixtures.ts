@@ -454,13 +454,13 @@ export const PATTERN_DRIVERS: BaseEntry[] = [
     platforms: { os: ['Windows', 'macOS', 'Linux'] },
     license: 'GPL-3.0',
     foss: true,
-    pricing: { price: 'Free' },
+    price: 'free',
   }),
   entry('ddponly', {
     name: 'DDP Only',
     outputs: { protocols: { ddp: 'Output', artnet: 'Input' } },
     platforms: { os: ['Windows'] },
-    pricing: { price: 299 },
+    price: 299,
   }),
   entry('espfw', {
     name: 'EspFirmware',
@@ -469,7 +469,7 @@ export const PATTERN_DRIVERS: BaseEntry[] = [
     platforms: { hardware: ['ESP32', 'ESP8266'] },
     license: 'MIT',
     foss: true,
-    pricing: { price: 'FOSS' },
+    price: 'free',
   }),
   entry('player', {
     name: 'Player',
@@ -477,13 +477,16 @@ export const PATTERN_DRIVERS: BaseEntry[] = [
     status: 'end-of-life',
     outputs: { protocols: { sacn: 'Both' } },
     platforms: { hardware: ['PiBoard'] },
-    pricing: { price: 'Free - $99' },
+    price: [
+      { name: 'Basic', price: 0 },
+      { name: 'Pro', price: 99 },
+    ],
   }),
   entry('wordy', {
     name: 'Wordy',
     platforms: { os: ['Windows'] },
     outputs: { protocols: { artnet: 'Output', sacn: 'Output' } },
-    pricing: { price: 'Free 1 universe' },
+    price: 'contact',
   }),
   entry('silent', { name: 'Silent', platforms: { os: ['Windows'] } }),
 ];

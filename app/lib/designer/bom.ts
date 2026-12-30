@@ -50,9 +50,7 @@ export interface BomLine {
   /** High end of a published range ("$3–8" each) */
   unitMaxUSD?: number | null;
   totalMaxUSD?: number | null;
-  /** A starting price ("$330+") */
-  from?: boolean;
-  /** Price as published when it isn't a plain USD figure ("€120", "Free - $399") */
+  /** Price as published when it isn't in dollars ("€120") */
   priceText?: string;
   /** What the price is for, and its caveats */
   priceNote?: string;
@@ -64,8 +62,6 @@ export interface Bom {
   totalUSD: number;
   /** The same sum with every range at its high end; equals totalUSD without ranges */
   totalMaxUSD: number;
-  /** Some line is a starting price, so the real total may be higher still */
-  open: boolean;
   /** Database parts with / without a usable price */
   priced: number;
   unpriced: number;
@@ -93,7 +89,6 @@ function priced(price: PriceInfo, qty: number) {
     unitMaxUSD: cost?.unitMaxUSD ?? null,
     totalUSD: cost?.totalUSD ?? null,
     totalMaxUSD: cost?.totalMaxUSD ?? null,
-    from: cost?.from ?? false,
     // Show the published figure next to the USD conversion for other currencies
     priceText: price.currency && price.currency !== 'USD' ? (price.text ?? undefined) : undefined,
   };
@@ -106,7 +101,6 @@ function money(p: ReturnType<typeof priced>) {
     unitMaxUSD: p.unitMaxUSD,
     totalUSD: p.totalUSD,
     totalMaxUSD: p.totalMaxUSD,
-    from: p.from,
     priceText: p.priceText,
   };
 }
@@ -134,7 +128,6 @@ export function controllerPrice(
     unitMaxUSD: null,
     totalUSD: tier.usd * units,
     totalMaxUSD: null,
-    from: false,
     priceText: undefined,
     priceNote: fits
       ? `“${tier.name}” tier`
@@ -301,8 +294,7 @@ export function buildBom(input: BomInput): Bom {
       path: source.path,
       qty: 1,
       ...money(p),
-      // A price that isn't a figure ("Free 1 universe") is shown as written
-      priceText: p.priceText ?? (p.unitUSD == null ? (source.priceText ?? undefined) : undefined),
+      priceNote: source.price.versionNote,
     });
   }
 
@@ -441,7 +433,6 @@ export function buildBom(input: BomInput): Bom {
     lines,
     totalUSD: lines.reduce((sum, l) => sum + (l.totalUSD ?? 0), 0),
     totalMaxUSD: lines.reduce((sum, l) => sum + (l.totalMaxUSD ?? l.totalUSD ?? 0), 0),
-    open: lines.some((l) => l.from === true && l.totalUSD != null),
     priced: parts.filter((l) => l.totalUSD != null).length,
     unpriced: parts.filter((l) => l.totalUSD == null).length,
   };
@@ -455,15 +446,15 @@ export function formatUSD(value: number, cents = true): string {
 }
 
 /** "$139.00–$232.00", "$330.00+", "Free": a figure, a published range or a starting price */
-function usdRange(low: number, high?: number | null, from = false, cents = true): string {
+function usdRange(low: number, high?: number | null, cents = true): string {
   const one = (value: number) => (value === 0 ? 'Free' : formatUSD(value, cents));
   if (high != null && high > low) return `${one(low)}–${one(high)}`;
-  return from && low > 0 ? `${one(low)}+` : one(low);
+  return one(low);
 }
 
 function unitCell(line: BomLine): string {
   if (line.unitUSD != null) {
-    const usd = usdRange(line.unitUSD, line.unitMaxUSD, line.from, false);
+    const usd = usdRange(line.unitUSD, line.unitMaxUSD, false);
     return line.priceText ? `${line.priceText} (≈ ${usd})` : usd;
   }
   return line.priceText ?? '—';
@@ -471,7 +462,7 @@ function unitCell(line: BomLine): string {
 
 function totalCell(line: BomLine): string {
   if (line.totalUSD == null) return '—';
-  return usdRange(line.totalUSD, line.totalMaxUSD, line.from);
+  return usdRange(line.totalUSD, line.totalMaxUSD);
 }
 
 function qtyCell(line: BomLine): string {
@@ -480,7 +471,7 @@ function qtyCell(line: BomLine): string {
 
 export function bomSummary(bom: Bom): string {
   if (bom.priced === 0) return 'No prices recorded for these parts';
-  const total = usdRange(bom.totalUSD, bom.totalMaxUSD, bom.open);
+  const total = usdRange(bom.totalUSD, bom.totalMaxUSD);
   return bom.unpriced === 0
     ? `${total} for all ${bom.priced} parts`
     : `${total} for ${bom.priced} of ${bom.priced + bom.unpriced} parts (${bom.unpriced} ${bom.unpriced === 1 ? 'has' : 'have'} no recorded price)`;

@@ -187,7 +187,7 @@ function Summary({ analysis }: { analysis: Analysis }) {
         <div>
           <dt>Parts priced so far</dt>
           <dd>
-            {bom.priced > 0 ? fmtCost(bom.totalUSD, bom.totalMaxUSD, bom.open) : '—'}
+            {bom.priced > 0 ? fmtCost(bom.totalUSD, bom.totalMaxUSD) : '—'}
             {bom.unpriced > 0 && <small> + {bom.unpriced} unpriced</small>}
           </dd>
         </div>
@@ -542,11 +542,7 @@ export function Designer({ catalog }: { catalog: Catalog }) {
               onToggle={() => toggleSlot('system')(sourceOpen ? null : 'source')}
               action={analysis.source || analysis.standalone ? 'Change' : 'Choose'}
               issues={sourceIssues}
-              price={
-                analysis.source
-                  ? (analysis.source.price.text ?? analysis.source.priceText ?? undefined)
-                  : undefined
-              }
+              price={analysis.source?.price.text ?? undefined}
               summary={
                 analysis.standalone ? (
                   <>
@@ -682,9 +678,7 @@ export function Designer({ catalog }: { catalog: Catalog }) {
           </span>
           {analysis.bom.priced > 0 && (
             <span>
-              <strong>
-                {fmtCost(analysis.bom.totalUSD, analysis.bom.totalMaxUSD, analysis.bom.open)}
-              </strong>
+              <strong>{fmtCost(analysis.bom.totalUSD, analysis.bom.totalMaxUSD)}</strong>
             </span>
           )}
           <span

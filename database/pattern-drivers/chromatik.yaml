@@ -32,20 +32,30 @@ images:
 kind: live
 links:
   url: https://chromatik.co/
+payment:
+  - free
+  - one-time
 platforms:
   os:
     - Windows
     - macOS
     - Linux
-pricing:
-  price: Free - $399
-  source:
-    retrieved: '2026-11-18'
-    vendor: Heron Arts (Chromatik)
-    url: https://chromatik.co/download/
-    notes: 'Perpetual licenses for the purchased version, 2 machines each: Free (1,000 output pixels), Lite $99, Basic $199, Pro $399 (50,000 pixels); also €99/€199/€399, £79/£159/£319'
-  demo:
-    available: <1000 LEDs free, various paid options
+price:
+  - name: Free
+    price: 0
+    pixels: 1000
+  - name: Lite
+    price: 99
+  - name: Basic
+    price: 199
+  - name: Pro
+    price: 399
+    pixels: 50000
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Heron Arts (Chromatik)
+  url: https://chromatik.co/download/
+  notes: 'Perpetual licenses for the purchased version, 2 machines each: Free (1,000 output pixels), Lite $99, Basic $199, Pro $399 (50,000 pixels); also €99/€199/€399, £79/£159/£319'
 related:
   - type: predecessor
     ref: pattern-drivers/lx-studio-chromatik

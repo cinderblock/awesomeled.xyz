@@ -25,18 +25,31 @@ kind:
   - music-reactive
 links:
   url: https://www.lightjams.com/
+payment:
+  - one-time
+  - rental
+payment_notes: Renting 256 universes costs $40 for 2 days, $125 for 33 days, or $250 a year.
 platforms:
   os:
     - Windows
-pricing:
-  price: 125 - 450
-  source:
-    retrieved: '2026-11-18'
-    vendor: Lightjams
-    url: https://www.lightjams.com/portal/buy-lightjams.php
-    notes: 'Permanent licenses (USD): Express 1 universe $125, Pro 4U $250, Super 16U $350, Ultimate 256U $450. Rental 256U: 2 days $40, 33 days $125, 1 year $250'
-  demo:
-    available: Demo available
+price:
+  - name: Express
+    price: 125
+    includes: 1 universe
+  - name: Pro
+    price: 250
+    includes: 4 universes
+  - name: Super
+    price: 350
+    includes: 16 universes
+  - name: Ultimate
+    price: 450
+    includes: 256 universes
+price_source:
+  retrieved: '2026-11-18'
+  vendor: Lightjams
+  url: https://www.lightjams.com/portal/buy-lightjams.php
+  notes: 'Permanent licenses (USD): Express 1 universe $125, Pro 4U $250, Super 16U $350, Ultimate 256U $450. Rental 256U: 2 days $40, 33 days $125, 1 year $250'
 sources:
   status:
     url: https://www.lightjams.com/portal/buy-lightjams.php
@@ -46,3 +59,4 @@ sources:
     url: https://www.lightjams.com/
     retrieved: '2026-11-22'
     notes: '"Interactive DMX lighting software that reacts to music, MIDI, video, and more"; "Music-Driven Lighting" section with real-time audio analysis.'
+trial: true

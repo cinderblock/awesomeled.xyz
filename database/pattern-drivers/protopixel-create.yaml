@@ -31,20 +31,21 @@ integrations: Python (scriptable)
 kind: live
 links:
   url: https://www.protopixel.io/product/mapping-tool
+payment:
+  - subscription
 platforms:
   os:
     - Windows
     - macOS
-pricing:
-  price: €149
-  source:
-    retrieved: '2020-08-08'
-    url: https://web.archive.org/web/20200808024716/https://www.protopixel.io/pricing
-    vendor: ProtoPixel
-    notes: 'last published price: ProtoPixel Create "€ 149 Per Month" (Aug 2020 capture); on 2026-12-04 protopixel.io/pricing redirected to a product overview and the renamed Mapping Tool has no public price'
-  demo:
-    available: Trial + watermark
-  license_type: subscription (price is per month)
+price:
+  amount: 149
+  currency: EUR
+  per: month
+price_source:
+  retrieved: '2020-08-08'
+  url: https://web.archive.org/web/20200808024716/https://www.protopixel.io/pricing
+  vendor: ProtoPixel
+  notes: 'last published price: ProtoPixel Create "€ 149 Per Month" (Aug 2020 capture); on 2026-12-04 protopixel.io/pricing redirected to a product overview and the renamed Mapping Tool has no public price'
 sources:
   status:
     url: https://protopixel.zendesk.com/hc/en-us/articles/31199693048977-Content
@@ -62,3 +63,5 @@ sources:
     url: https://www.protopixel.io/product/mapping-tool
     retrieved: '2026-11-22'
     notes: '"Design dynamic moods": "Create moods using color, video, scripts, NDI, Syphon, shaders"; parametric content library, Art-Net/SPI gates.'
+trial: true
+trial_notes: Watermark

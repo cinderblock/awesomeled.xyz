@@ -26,6 +26,8 @@ kind: live
 language: JavaScript
 links:
   url: http://benjamin.kuperberg.fr/blux
+payment:
+  - free
 platforms:
   os:
     - Windows
@@ -33,8 +35,7 @@ platforms:
     - Linux
   hardware:
     - Raspberry Pi
-pricing:
-  price: Free
+price: free
 sources:
   status:
     url: https://github.com/benkuper/Blux

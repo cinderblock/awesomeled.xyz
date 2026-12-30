@@ -28,33 +28,23 @@ const SYMBOL_TO_CODE: Record<string, string> = { $: 'USD', '€': 'EUR', '£': '
 
 export interface ParsedPrice {
   amount: number;
-  /** High end of a range ({amount, max}, "€299-799"); `amount` is the low end */
+  /** High end of a range ({amount, max}); `amount` is the low end */
   max?: number;
-  /** "330+": a starting price, more for bigger editions */
-  from?: boolean;
   currency: string;
+  /** What one payment covers, for software that is rented or subscribed to */
+  per?: PricePeriod;
 }
 
-// One money amount: optional symbol, number with thousands commas, or "free"
-const AMOUNT = String.raw`(free|foss|[$€£¥]?\s*[\d,]+(?:\.\d+)?)`;
-const SINGLE = new RegExp(String.raw`^${AMOUNT}\s*([A-Z]{3})?(\+)?$`, 'i');
-const RANGE = new RegExp(String.raw`^${AMOUNT}\s*[-–]\s*${AMOUNT}\s*([A-Z]{3})?$`, 'i');
+export type PricePeriod = 'day' | 'week' | 'month' | 'year';
 
-function amountOf(token: string): { amount: number; symbol: string } | null {
-  if (/^(free|foss)$/i.test(token)) return { amount: 0, symbol: '' };
-  const m = token.match(/^([$€£¥]?)\s*([\d,]+(?:\.\d+)?)$/);
-  if (!m) return null;
-  const amount = parseFloat(m[2].replace(/,/g, ''));
-  return isNaN(amount) ? null : { amount, symbol: m[1] };
-}
+// One money amount: optional symbol, number with thousands commas, optional code
+const MONEY = /^([$€£¥]?)\s*([\d,]+(?:\.\d+)?)\s*([A-Z]{3})?$/i;
 
 /**
  * Parse a price value from the database into {amount, currency}.
- * Handles: bare numbers (USD), "$25" / "€25" / "25 EUR" strings, "free" /
- * "FOSS", ranges ("€299-799", "Free - $399", "125 - 450"), starting prices
- * ("330+"), {amount, max?, currency} objects, and {name, price, …} tier
- * objects. Returns null for unpriceable values ("varies", "contact",
- * "unknown", free text, null).
+ * Handles: bare numbers (USD), "$25" / "€25" / "25 EUR" strings, "free",
+ * {amount, max?, currency, per?} objects, and {name, price, …} tier objects.
+ * Returns null for unpriceable values ("varies", "contact", "unknown", null).
  */
 export function parsePrice(v: unknown): ParsedPrice | null {
   if (typeof v === 'number') {
@@ -62,33 +52,28 @@ export function parsePrice(v: unknown): ParsedPrice | null {
   }
   if (typeof v === 'string') {
     const s = v.trim();
-    const single = s.match(SINGLE);
-    if (single) {
-      const a = amountOf(single[1]);
-      if (!a) return null;
-      const currency = single[2]?.toUpperCase() ?? SYMBOL_TO_CODE[a.symbol] ?? 'USD';
-      return single[3]
-        ? { amount: a.amount, from: true, currency }
-        : { amount: a.amount, currency };
-    }
-    const range = s.match(RANGE);
-    if (range) {
-      const lo = amountOf(range[1]);
-      const hi = amountOf(range[2]);
-      if (!lo || !hi || hi.amount <= lo.amount) return null;
-      const currency =
-        range[3]?.toUpperCase() ?? SYMBOL_TO_CODE[lo.symbol] ?? SYMBOL_TO_CODE[hi.symbol] ?? 'USD';
-      return { amount: lo.amount, max: hi.amount, currency };
-    }
-    return null;
+    if (/^free$/i.test(s)) return { amount: 0, currency: 'USD' };
+    const m = s.match(MONEY);
+    const amount = m ? parseFloat(m[2].replace(/,/g, '')) : NaN;
+    if (!m || isNaN(amount)) return null;
+    return { amount, currency: m[3]?.toUpperCase() ?? SYMBOL_TO_CODE[m[1]] ?? 'USD' };
   }
   if (v && typeof v === 'object' && !Array.isArray(v)) {
-    const o = v as { amount?: unknown; max?: unknown; currency?: unknown; price?: unknown };
+    const o = v as {
+      amount?: unknown;
+      max?: unknown;
+      currency?: unknown;
+      per?: PricePeriod;
+      price?: unknown;
+    };
     if (typeof o.amount === 'number') {
       const currency = typeof o.currency === 'string' ? o.currency : 'USD';
-      return typeof o.max === 'number' && o.max > o.amount
-        ? { amount: o.amount, max: o.max, currency }
-        : { amount: o.amount, currency };
+      return {
+        amount: o.amount,
+        ...(typeof o.max === 'number' && o.max > o.amount ? { max: o.max } : {}),
+        currency,
+        ...(o.per ? { per: o.per } : {}),
+      };
     }
     if (o.price != null) return parsePrice(o.price); // price tier {name, price, …}
   }
@@ -132,7 +117,7 @@ export function priceUSD(v: unknown): number | null {
 }
 
 /**
- * "€1,500", "$25", "1,500 SEK", "$3–8" (range), "Free–$399", "$330+" —
+ * "€1,500", "$25", "1,500 SEK", "$3–8" (range), "$99/year" —
  * original currency, never converted. `forceCents` renders exactly two
  * decimals (for decimal-aligned columns).
  */
@@ -149,14 +134,14 @@ export function formatPriceText(p: ParsedPrice, forceCents = false): string {
           : undefined
     );
   const money = (x: number) => (symbol ? `${symbol}${fmt(x)}` : `${fmt(x)} ${p.currency}`);
+  const per = p.per ? `/${p.per}` : '';
   if (p.max != null) {
-    if (p.amount === 0) return `Free–${money(p.max)}`;
     return symbol
-      ? `${symbol}${fmt(p.amount)}–${fmt(p.max)}`
-      : `${fmt(p.amount)}–${fmt(p.max)} ${p.currency}`;
+      ? `${symbol}${fmt(p.amount)}–${fmt(p.max)}${per}`
+      : `${fmt(p.amount)}–${fmt(p.max)} ${p.currency}${per}`;
   }
   if (p.amount === 0) return 'Free';
-  return p.from ? `${money(p.amount)}+` : money(p.amount);
+  return `${money(p.amount)}${per}`;
 }
 
 /**

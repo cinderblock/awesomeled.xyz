@@ -24,21 +24,21 @@ kind: on-controller
 language: JavaScript # a subset
 links:
   url: https://electromage.com/pixelblaze/
+payment:
+  - with-hardware
+payment_notes: The editor runs on the controller.
 platforms:
   web: true
   hardware:
     - Pixelblaze
   notes: Editor is served in the browser by the Pixelblaze itself
-pricing:
-  price: 39
-  source:
-    retrieved: '2026-11-18'
-    vendor: ElectroMage
-    part: EM-PIXELBLAZE-PB32XL
-    url: https://shop.electromage.com/products/pixelblaze-v3-standard-wifi-led-controller
-    notes: The editor ships on the controller; price is the Pixelblaze V3 Standard (XL) board. Pixelblaze V3 Pico+ is $35.00
-  demo:
-    available: w/PixelBlaze purchase
+price: 39
+price_source:
+  retrieved: '2026-11-18'
+  vendor: ElectroMage
+  part: EM-PIXELBLAZE-PB32XL
+  url: https://shop.electromage.com/products/pixelblaze-v3-standard-wifi-led-controller
+  notes: The editor ships on the controller; price is the Pixelblaze V3 Standard (XL) board. Pixelblaze V3 Pico+ is $35.00
 related:
   - type: related
     ref: controllers/pixelblaze-v3

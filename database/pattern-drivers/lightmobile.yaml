@@ -22,12 +22,13 @@ integrations: LightBox&LightBoard Mini
 kind: player
 links:
   url: https://www.rocketlife.com/technology/
+payment:
+  - free
 platforms:
   mobile:
     - iOS
     - Android
-pricing:
-  price: Free
+price: free
 related:
   - type: related
     ref: pattern-drivers/lightdesigner

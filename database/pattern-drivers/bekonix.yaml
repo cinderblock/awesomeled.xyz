@@ -23,10 +23,9 @@ platforms:
   os:
     - Windows
     - macOS
-pricing:
-  price: Free- $99
-  demo:
-    available: Demo
+price:
+  amount: 0
+  max: 99
 sources:
   status:
     url: https://apps.microsoft.com/detail/9mtmcztpvxwk
@@ -40,3 +39,4 @@ sources:
     url: https://apps.apple.com/np/app/bekonix-mobile/id1513072328
     retrieved: '2026-11-22'
     notes: '"Bekonix Designer (Mac): Design interactive LED animations on a graphic timeline"; projects uploaded to the hardware over Bluetooth'
+trial: true

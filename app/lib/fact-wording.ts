@@ -38,7 +38,6 @@ export function spacedUnits(text: string): string {
 const WORDING: Record<string, Wording> = {
   // Shared
   price: asIs,
-  'pricing.price': plainWords,
   'outputs.count': count('output'),
   'linked.pixels': (text) => `drives ${count('pixel type')(text)}`,
   'physical.packages': asIs,

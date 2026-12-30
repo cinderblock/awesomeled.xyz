@@ -36,14 +36,13 @@ links:
   url: https://github.com/wled/WLED
 other_links:
   - https://kno.wled.ge/
+payment:
+  - free
 platforms:
   hardware:
     - ESP32
     - ESP8266
-pricing:
-  price: FOSS
-  demo:
-    available: Open source
+price: free
 related:
   - type: host
     ref: microboards/esp-01

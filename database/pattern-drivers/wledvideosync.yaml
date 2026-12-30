@@ -31,14 +31,15 @@ language: Python
 license: MIT
 links:
   url: https://github.com/zak-45/WLEDVideoSync
+payment:
+  - free
 platforms:
   os:
     - Windows
     - macOS
     - Linux
   notes: Release 1.5.3.1 has files for Linux and Apple Silicon Macs only. The last one with Windows and Intel Mac files is 1.5.3.0.
-pricing:
-  price: Free
+price: free
 related:
   - type: compatible
     ref: pattern-drivers/wled
