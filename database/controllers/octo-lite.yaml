@@ -1,0 +1,151 @@
+name: Octo Lite
+status: active
+release_year: 2026
+creator:
+  name: ENTTEC
+  url: https://www.enttec.com
+  page: https://www.enttec.com/product/led-pixel-control/octo-lite-8-universe-led-pixel-controller/
+notes: The smallest and cheapest of ENTTEC's Octo controllers, a DIN-rail unit for small permanent installations. Unlike the Octo Mk2 and Mk3, it cannot play effects by itself and does not take KiNET.
+inputs:
+  physical:
+    Ethernet: 2
+    buttons: 1 # Identify/Reset
+  protocols:
+    - Art-Net
+    - sACN
+    - ESP
+  standalone: false
+outputs:
+  count: 2
+  connector: Screw terminal, 4-pin
+  driver:
+    buffered: true
+    notes: 5 V output, 50 mA at most
+  clocked: selectable
+  pixels:
+    max_per_output: 680 # RGB; 512 for RGBW
+    max_total: 1360
+  protocols:
+    - APA102
+    - APA104
+    - GS8208B
+    - SJ1221
+    - SK6805
+    - SK6812
+    - SK6813
+    - SM16703
+    - SM16704
+    - ENTTEC SPXL
+    - TLC5973
+    - TM1804
+    - TM1812
+    - TM1814
+    - UCS1903
+    - UCS2903
+    - UCS2904
+    - UCS7604
+    - UCS8903
+    - UCS8904
+    - WS2811
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2815
+    - WS2818
+    - 9PDOT
+power:
+  connector: Screw terminal, 2-pin
+  voltage:
+    min: 5
+    max: 60
+case:
+  material: ABS
+  dimensions: 100.5x77.9x31mm
+  mounting: Surface or TS35 DIN rail
+  waterproof: IP20
+data:
+  fps: 100
+datasheet:
+  url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+  language: en
+  date: '2026-02'
+features:
+  - Custom pixel protocols can be created in its web page
+  - Port Sync keeps the outputs in step with each other
+  - Network daisy-chaining, for up to 8 devices
+
+images:
+  - file: octo-lite.webp
+    source: https://www.enttec.com/product/led-pixel-control/octo-lite-8-universe-led-pixel-controller/
+    credit: ENTTEC
+price: 160
+price_source:
+  part: '71523'
+  retrieved: '2026-12-30'
+  url: https://www.enttec.com/product/led-pixel-control/octo-lite-8-universe-led-pixel-controller/
+  vendor: ENTTEC
+related:
+  - type: variant
+    ref: controllers/octo-mk3
+    notes: 32 universes, up to 4 outputs, and standalone effects
+  - type: variant
+    ref: controllers/octo-mk2
+    notes: 16 universes and standalone effects
+sources:
+  status:
+    url: https://www.enttec.com/product/led-pixel-control/octo-lite-8-universe-led-pixel-controller/
+    retrieved: '2026-12-30'
+    notes: "In stock in the maker's store, $160"
+  release_year:
+    url: https://www.enttec.com/focus/introducing-octo-lite-led-pixel-controller/
+    retrieved: '2026-12-30'
+    notes: ENTTEC's article introducing the Octo Lite was published on 2026-04-22
+  inputs.physical:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'2 x Network (RJ45)'; 'Identify/Reset button'"
+  inputs.protocols:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: 'eDMX Input Protocol'
+  inputs.standalone:
+    url: https://www.enttec.com/product/led-pixel-control/octo-lite-8-universe-led-pixel-controller/
+    retrieved: '2026-12-30'
+    notes: "'Designed for installations that don't require standalone mode, split port functionality, or KiNet protocol support'"
+  outputs.count:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'2 x Data Port (4Pin Screw Terminal)'"
+  outputs.driver:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Max. Output Voltage: 5V', 'Max. Output Current: 50mA'. No driver IC is named"
+  outputs.clocked:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Extensive pixel output protocol support, including data and clock-based configurations'"
+  outputs.pixels:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'RGB 1,360 (680 per port), RGBW 1,024 (512 per port)'"
+  outputs.protocols:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Pixel Protocols (Pre-listed). For some of them, ENTTEC says to select WS2811 or WS2812B when the option is missing'
+  power.voltage:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'5-60V DC'. 'OCTO does not provide power to lighting fixtures'"
+  case:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+  data.fps:
+    url: https://cdn.enttec.com/pdf/assets/71523/71523_OCTO_LITE_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Max Frame Rate: 100fps'"
+technical_notes:
+  - 8 universes in, up to 4 per output
+  - It carries no power for the pixels, but it can run from the same supply as they do
+  - The first pixel can be at most 3 m away
+  - The DIN-rail clip is in an accessory pack sold separately

@@ -1,0 +1,151 @@
+name: Octo Mk3
+status: active
+release_year: 2025
+creator:
+  name: ENTTEC
+  url: https://www.enttec.com
+  page: https://www.enttec.com/product/led-pixel-control/octo-mk3-32u-led-pixel-controller/
+notes: Small DIN-rail network controller for permanent installations, with twice the capacity of the Octo Mk2. It drives 2 outputs with a clock line, or 4 without one. It can also play its own gradient effects with no lighting software.
+inputs:
+  physical:
+    Ethernet: 2
+    buttons: 1 # Identify/Reset
+  protocols:
+    - Art-Net
+    - sACN
+    - KiNET
+    - ESP
+  standalone: true # built-in effects engine can run at power-up
+outputs:
+  count: 4 # 2 when the clock lines are in use
+  connector: Screw terminal, 4-pin
+  driver:
+    buffered: true
+    notes: 5 V output, 50 mA at most
+  clocked: selectable
+  pixels:
+    max_per_output: 1360 # RGB; 1024 for RGBW
+    max_total: 5440
+  protocols:
+    - APA102
+    - APA104
+    - GS8208B
+    - SJ1221
+    - SK6805
+    - SK6812
+    - SK6813
+    - SM16703
+    - SM16704
+    - ENTTEC SPXL
+    - TLC5973
+    - TM1804
+    - TM1812
+    - TM1814
+    - UCS1903
+    - UCS2903
+    - UCS2904
+    - UCS7604
+    - UCS8903
+    - UCS8904
+    - WS2811
+    - WS2812
+    - WS2812B
+    - WS2813
+    - WS2814
+    - WS2815
+    - WS2818
+    - 9PDOT
+power:
+  connector: Screw terminal, 2-pin
+  voltage:
+    min: 5
+    max: 60
+case:
+  material: ABS
+  dimensions: 100.5x77.9x31mm
+  mounting: Surface or TS35 DIN rail
+  waterproof: IP20
+data:
+  fps: 100
+datasheet:
+  url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+  language: en
+  date: '2026-01'
+features:
+  - Custom pixel protocols can be created in its web page
+  - Port Sync keeps the outputs in step with each other
+  - Network daisy-chaining, for up to 8 devices
+  - Up to 10 stored standalone effects
+images:
+  - file: octo-mk3.webp
+    source: https://www.enttec.com/product/led-pixel-control/octo-mk3-32u-led-pixel-controller/
+    credit: ENTTEC
+price: 295
+price_source:
+  part: '71522'
+  retrieved: '2026-12-30'
+  url: https://www.enttec.com/product/led-pixel-control/octo-mk3-32u-led-pixel-controller/
+  vendor: ENTTEC
+related:
+  - type: predecessor
+    ref: controllers/octo-mk2
+    source:
+      url: https://www.enttec.com/product/led-pixel-control/octo-mk3-32u-led-pixel-controller/
+      retrieved: '2026-12-30'
+      notes: "'double the capacity of its predecessor'"
+sources:
+  status:
+    url: https://www.enttec.com/product/led-pixel-control/octo-mk3-32u-led-pixel-controller/
+    retrieved: '2026-12-30'
+    notes: "In stock in the maker's store, $295"
+  release_year:
+    url: https://www.enttec.com/guide/octo-mk3-twice-the-power-total-freedom/
+    retrieved: '2026-12-30'
+    notes: ENTTEC's article presenting the Octo Mk3 was published on 2025-11-19
+  inputs.physical:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'2 x Network (RJ45)'; 'Identify/Reset button'"
+  inputs.protocols:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: 'eDMX Input Protocol'
+  inputs.standalone:
+    url: https://www.enttec.com/product/led-pixel-control/octo-mk3-32u-led-pixel-controller/
+    retrieved: '2026-12-30'
+    notes: "'Configure the device to run standalone upon power-up'"
+  outputs.count:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Supporting up to 8 universes per port, with 2 outputs when using Clock support and up to 4 outputs when repurposing Clock as additional data ports'"
+  outputs.driver:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Max. Output Voltage: 5V', 'Max. Output Current: 50mA'. No driver IC is named"
+  outputs.clocked:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Supports data and clock signals or can repurpose clock for additional data output'"
+  outputs.pixels:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'RGB 5,440 (1,360 per port), RGBW 4,096 (1,024 per port)'"
+  outputs.protocols:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: 'Supported Pixel Protocols (Pre-listed). For some of them, ENTTEC says to select WS2811 or WS2812B when the option is missing'
+  power.voltage:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'5-60V DC'. 'OCTO does not provide power to lighting fixtures'"
+  case:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+  data.fps:
+    url: https://cdn.enttec.com/pdf/assets/71522/71522_OCTO_MK3_DATASHEET.pdf
+    retrieved: '2026-12-30'
+    notes: "'Max Frame Rate: 100fps'"
+technical_notes:
+  - 32 universes in, up to 8 per output. More than 6 per output turns on its overdrive mode
+  - It carries no power for the pixels, but it can run from the same supply as they do
+  - The first pixel can be at most 3 m away
