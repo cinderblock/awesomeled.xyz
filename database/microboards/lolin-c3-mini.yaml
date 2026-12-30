@@ -1,0 +1,89 @@
+name: LOLIN C3 Mini
+status: active
+release_year: 2022
+creator:
+  name: WEMOS
+  page: https://www.wemos.cc/en/latest/c3/c3_mini.html
+notes: ESP32-C3 board in the shape of the Wemos D1 Mini (34.3 × 25.4 mm), so it takes the LED shields made for that board. One WS2812B is on the board.
+power:
+  gpio_voltage: 3.3V
+aliases:
+  - WEMOS C3 Mini
+  - C3 Mini
+compute:
+  soc: ESP32-C3
+  cpu: RISC-V (32-bit, single-core)
+  isa: RISC-V
+  clock_speed: 160MHz
+  flash: 4MB
+  ram: 400kB
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: 5.0 LE
+  usb: USB-C
+  serial: true
+datasheet:
+  url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+  version: V2.5
+  language: en
+  date: '2026-11-11'
+images:
+  - file: lolin-c3-mini.webp
+    source: https://www.wemos.cc/en/latest/c3/c3_mini.html
+    credit: WEMOS
+io:
+  max_outputs: 2 # ESP32-C3: 2 RMT TX channels
+related:
+  - type: compatible
+    ref: microboards/wemos-d1-mini
+    notes: Same shape and pin rows; takes its shields
+    source:
+      url: https://www.wemos.cc/en/latest/c3/c3_mini.html
+      retrieved: '2026-12-30'
+      notes: "'Compatible with LOLIN D1 mini shields'"
+sources:
+  status:
+    url: https://www.wemos.cc/en/latest/c3/c3_mini.html
+    retrieved: '2026-12-30'
+    notes: "'V2.1.0 lastest version'; '[Buy it]' links the maker's AliExpress listing"
+  release_year:
+    url: https://www.cnx-software.com/2022/03/18/lolin-c3-mini-esp32-c3-board-compatible-wemos-d1-shields/
+    retrieved: '2026-12-30'
+    notes: "Article of 2022-03-18: 'LOLIN C3 Mini can be purchased for $4.10 on Aliexpress'"
+  aliases:
+    url: https://www.wemos.cc/en/latest/c3/c3_mini.html
+    retrieved: '2026-12-30'
+    notes: The maker's page is titled 'C3 mini'; CNX Software calls it 'Wemos LOLIN C3 Mini'
+  power.gpio_voltage:
+    url: https://www.wemos.cc/en/latest/c3/c3_mini.html
+    retrieved: '2026-12-30'
+    notes: "'Operating Voltage 3.3V'"
+  compute.soc:
+    url: https://www.wemos.cc/en/latest/c3/c3_mini.html
+    retrieved: '2026-12-30'
+    notes: "'Bluetooth5 (LE) boards based ESP32-C3FH4.'; 'Clock Speed 160MHz'; 'Flash 4M Bytes'"
+  compute.ram:
+    url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'SRAM: 400 KB (16 KB for cache)'"
+  connectivity.wifi:
+    url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'2.4 GHz Wi-Fi (802.11b/g/n) and Bluetooth 5 (LE)'"
+  connectivity.bluetooth:
+    url: https://www.wemos.cc/en/latest/c3/c3_mini.html
+    retrieved: '2026-12-30'
+    notes: "'Bluetooth5 (LE) boards'"
+  connectivity.usb:
+    url: https://www.wemos.cc/en/latest/c3/c3_mini.html
+    retrieved: '2026-12-30'
+    notes: "'Type-C USB'"
+  io.max_outputs:
+    - url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "'Remote control peripheral, with 2 transmit channels and 2 receive channels'"
+    - url: https://kno.wled.ge/features/multi-strip/
+      retrieved: '2026-12-30'
+      notes: "'ESP32-C3: 2 led Strips'"

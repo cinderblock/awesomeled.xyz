@@ -1,0 +1,95 @@
+name: LOLIN S3 Mini
+status: active
+release_year: 2023
+creator:
+  name: WEMOS
+  page: https://www.wemos.cc/en/latest/s3/s3_mini.html
+notes: ESP32-S3 board in the shape of the Wemos D1 Mini (34.3 × 25.4 mm), so it takes the LED shields made for that board. Two inner rows bring out more pins, 27 in all. An RGB LED is on the board.
+power:
+  gpio_voltage: 3.3V
+aliases:
+  - WEMOS S3 Mini
+  - S3 Mini
+compute:
+  soc: ESP32-S3
+  cpu: 2× Xtensa LX7
+  isa: Xtensa
+  clock_speed: 240MHz
+  flash: 4MB
+  ram: 512kB
+  ram_notes: plus 2MB PSRAM
+  linux: false
+connectivity:
+  wifi:
+    - 2.4GHz
+  bluetooth: 5.0 LE
+  usb: USB-C (OTG)
+  serial: true
+datasheet:
+  url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+  version: V2.2
+  language: en
+  date: '2026-03-05'
+images:
+  - file: lolin-s3-mini.webp
+    source: https://www.wemos.cc/en/latest/s3/s3_mini.html
+    credit: WEMOS
+io:
+  max_outputs: 4 # ESP32-S3: 4 RMT TX channels
+  max_outputs_notes: WLED drives up to 12, pins permitting
+related:
+  - type: compatible
+    ref: microboards/wemos-d1-mini
+    notes: Same shape and outer pin rows; takes its shields
+    source:
+      url: https://www.cnx-software.com/2023/05/08/lolin-s3-mini-tiny-5-esp32-s3-board-follows-wemos-d1-mini-form-factor/
+      retrieved: '2026-12-30'
+      notes: "'follows the Wemos D1 Mini form factor and supports its equally tiny stackable shields'"
+sources:
+  status:
+    url: https://www.wemos.cc/en/latest/s3/s3_mini.html
+    retrieved: '2026-12-30'
+    notes: In the maker's current S3 board list; '[Buy it]' links the maker's AliExpress listing
+  release_year:
+    url: https://www.cnx-software.com/2023/05/08/lolin-s3-mini-tiny-5-esp32-s3-board-follows-wemos-d1-mini-form-factor/
+    retrieved: '2026-12-30'
+    notes: "Article of 2023-05-08: 'the company has now launched the LOLIN S3 Mini'"
+  aliases:
+    url: https://www.wemos.cc/en/latest/s3/s3_mini.html
+    retrieved: '2026-12-30'
+    notes: The maker's page is titled 'S3 MINI'; CNX Software calls it 'LOLIN S3 Mini'
+  power.gpio_voltage:
+    url: https://www.wemos.cc/en/latest/s3/s3_mini.html
+    retrieved: '2026-12-30'
+    notes: "'Operating Voltage 3.3V'"
+  compute.soc:
+    url: https://www.wemos.cc/en/latest/s3/s3_mini.html
+    retrieved: '2026-12-30'
+    notes: "'based ESP32-S3FH4R2'; 'Clock Speed 240MHz'; 'Flash 4M Bytes'; 'PSRAM 2M Bytes'"
+  compute.ram:
+    url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+    retrieved: '2026-12-30'
+    notes: "'SRAM: 512 KB'"
+  connectivity.wifi:
+    url: https://www.wemos.cc/en/latest/s3/s3_mini.html
+    retrieved: '2026-12-30'
+    notes: "'2.4 GHz Wi-Fi'"
+  connectivity.bluetooth:
+    url: https://www.wemos.cc/en/latest/s3/s3_mini.html
+    retrieved: '2026-12-30'
+    notes: "'Bluetooth 5 (LE) boards'"
+  connectivity.usb:
+    url: https://www.wemos.cc/en/latest/s3/s3_mini.html
+    retrieved: '2026-12-30'
+    notes: Features list 'USB OTG'; the product photo shows the USB-C socket
+  io.max_outputs:
+    - url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+      retrieved: '2026-12-30'
+      notes: "RMT: 'Four TX channels'"
+    - url: https://kno.wled.ge/features/multi-strip/
+      retrieved: '2026-12-30'
+      notes: "WLED reaches more by adding the chip's parallel I2S output: 'ESP32-S3: 12 led strips (with parallel I2S)'"
+  io.max_outputs_notes:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2026-12-30'
+    notes: "'ESP32-S3: 12 led strips (with parallel I2S)'"
