@@ -23,6 +23,10 @@ datasheet:
     source: https://www.normandled.com/upload/201807/SK6813%20LED%20Datasheet.pdf
 electrical:
   led_voltage: 5V
+  gpio:
+    min: 3.5V
+    min_notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 1mA
 images:
   - file: sk6813.webp
     source: https://www.normandled.com/Product/view/id/833.html
@@ -48,3 +52,11 @@ sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/SK6813-datasheet.pdf
       retrieved: '2026-12-25'
       notes: 'OSK-SPC-SK6813E-A-003 A/0 (2022-03-07): FPWM 4.0 KHZ typical'
+  electrical.gpio.min:
+    url: https://www.normandled.com/upload/201807/SK6813%20LED%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p5: 'The signal input flip threshold VIH' 0.7 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.normandled.com/upload/201807/SK6813%20LED%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p5: 'Static power consumption IDD' 1 mA (typical)"

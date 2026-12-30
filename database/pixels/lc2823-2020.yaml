@@ -26,6 +26,9 @@ electrical:
   led_voltage: 3-7.5V
   supply_voltage: 5V
   channel_current: 18mA
+  gpio:
+    min: 3.5V
+    min_notes: 0.7 × VCC, at a 5V supply
 physical:
   packages:
     - '2020'
@@ -54,3 +57,7 @@ sources:
     url: https://www.szledcolor.com/Public/editor/attached/file/20191030/LC8823%202020.pdf
     retrieved: '2026-12-25'
     notes: 'p5: per LED a marker, 5 bits of brightness, then 8 bits each of blue, green, and red'
+  electrical.gpio.min:
+    url: https://www.szledcolor.com/Public/editor/attached/file/20191030/LC8823%202020.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: 'Input voltage level VIH', DIN and SET, 0.7 × VCC minimum"

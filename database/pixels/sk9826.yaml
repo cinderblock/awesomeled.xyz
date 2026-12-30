@@ -53,6 +53,8 @@ electrical:
   channel_current: 18mA
   quiescent_current: 3.6mA
   wattage: 300mW
+  gpio:
+    min: 3V
 physical:
   packages:
     - '5050'
@@ -61,7 +63,7 @@ physical:
 sources:
   color.channel_bits:
     url: https://web.archive.org/web/20220216171300/http://newstar-ledstrip.com/product/20190927165451294.pdf
-    retrieved: 2026-11-18
+    retrieved: '2026-11-18'
     notes: 'Datasheet: 1 start bit + 15 bits of current gain (5 per color, S4~S0) + 48 bits of gray data (16 per color), 65536 levels'
   electrical.wattage:
     url: http://newstar-ledstrip.com/product/20190927165451294.pdf
@@ -79,3 +81,7 @@ sources:
     url: https://ecksteinimg.de/Datasheet/LED/LED0032/SK9826_REV04_EN.pdf
     retrieved: '2026-12-25'
     notes: "p7: b47-b32 OUTG, b31-b16 OUTR, b15-b0 OUTB; 'Product output structure: GRB order to light'. The gain bits before them go red, green, blue in the text"
+  electrical.gpio.min:
+    url: https://ecksteinimg.de/Datasheet/LED/LED0032/SK9826_REV04_EN.pdf
+    retrieved: '2026-12-26'
+    notes: "p6: 'The signal input flip threshold VIH' 3.0 V minimum, VDD=5.0V; VIL 1.6 V maximum"

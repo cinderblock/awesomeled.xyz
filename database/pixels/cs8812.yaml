@@ -30,6 +30,9 @@ electrical:
   supply_voltage: 12V
   channel_current: 17.5mA
   wattage: 210mW
+  gpio:
+    min: 4V
+  quiescent_current: 2.5mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/cs8812
 physical:
@@ -52,6 +55,14 @@ sources:
     url: https://www.superlightingled.com/PDF/CS8812-LED-Chip-Datasheet.pdf
     retrieved: '2026-11-18'
     notes: "CS8812 datasheet Version V0.1 (reseller-hosted copy), 'Data Format' section: 8 bits x 3 channels = 24 bits, 800 kHz, 0 code 1/4T high, 1 code 3/4T high, reset >300us, dual SDI/SDI2 inputs."
+  electrical.gpio.min:
+    url: https://www.superlightingled.com/PDF/CS8812-LED-Chip-Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p4: 'High Input Logic Voltage VIH' 4 V minimum; VIL 1 V maximum"
+  electrical.quiescent_current:
+    url: https://www.superlightingled.com/PDF/CS8812-LED-Chip-Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p4: 'Static current Ichip' 2.5 mA"
 variants:
   - name: CS8812B
     suffix: B

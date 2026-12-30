@@ -42,6 +42,10 @@ electrical:
   channel_current: ~5mA
   channel_current_notes: Approximate for the 2427 nano package; well below the 20mA of a 5050 SK6812
   wattage: 100mW
+  gpio:
+    min: 3.5V
+    min_notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 1mA
 images:
   - file: sk6805.webp
     source: https://www.adafruit.com/product/3484
@@ -89,6 +93,14 @@ sources:
     url: https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf
     retrieved: '2026-11-18'
     notes: Opsco SK6805-2427 specification Rev. No. 01 (2016-08-08), product overview; 800 Kbps, TH+TL=1.25us+-600ns.
+  electrical.gpio.min:
+    url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p5: 'The signal input flip threshold VIH' 0.7 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.normandled.com/upload/201906/SK6805MICRO(SK6805-2427)%20LED%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p5: 'Static power consumption IDD' 1 mA (typical)"
 technical_notes:
   - 24-bit color (8 bits per channel) over a single-wire unipolar RZ protocol
   - NeoPixel-compatible; sold by Adafruit as nano (2427) and other micro packages

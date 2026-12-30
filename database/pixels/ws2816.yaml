@@ -53,6 +53,9 @@ electrical:
   channel_current_notes: WS2816C is 10mA, WS2816B is 20mA
   quiescent_current: 6mA
   wattage: 100mW
+  gpio:
+    min: 3.5V
+    min_notes: 0.7 × VDD, at a 5V supply
 images:
   - file: ws2816.webp
     source: https://www.world-semi.com/products-rgbic-led.html
@@ -105,6 +108,10 @@ sources:
     url: https://datasheet.lcsc.com/datasheet/pdf/d13b7b1c4e768be6f2e6240e4c475b91.pdf
     retrieved: '2026-12-25'
     notes: "Derived from the shortest bit allowed: WS2816B-2020 V1.0 p4 'Data Cycle: T0H+T0L≥1.25µs; T1H+T1L≥1.25µs'. The sheet prints no bit rate"
+  electrical.gpio.min:
+    url: https://datasheet.lcsc.com/datasheet/pdf/33bcf57fa38933354736aabd35a09e83.pdf
+    retrieved: '2026-11-28'
+    notes: "p3: '高电平输入电压 VIH' (high-level input voltage) 0.7 × VDD minimum"
 technical_notes:
   - 48-bit pixel data for 16-bit per channel color depth
   - The WS2816A starts every frame with a current-gain word, so it has an entry of its own

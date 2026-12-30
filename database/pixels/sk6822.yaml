@@ -37,6 +37,7 @@ datasheet:
 electrical:
   led_voltage: 5V
   supply_voltage: 5V
+  quiescent_current: 1mA
 images:
   - file: sk6822.webp
     source: https://addressable-led.com/Products/SK6822-Dual-Signal-LED.html
@@ -64,3 +65,7 @@ sources:
     url: http://addressable-led.com/UploadFile/upi/file/20170621/SK6822-LED-Chip.pdf
     retrieved: '2026-12-25'
     notes: "Section 12, 'The data structure of 24bit': R7 to R0, G7 to G0, B7 to B0"
+  electrical.quiescent_current:
+    url: http://addressable-led.com/UploadFile/upi/file/20170621/SK6822-LED-Chip.pdf
+    retrieved: '2026-11-28'
+    notes: "p4: 'Static power consumption IDD' 1 mA (typical)"

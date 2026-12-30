@@ -50,6 +50,10 @@ electrical:
   supply_voltage_notes: VDD 3.3-5.5V
   channel_current: 13mA
   channel_current_notes: At full gain (32 steps from 0 to 13.02mA); 12mA on the WS2816A-2121-V1-B
+  gpio:
+    min: 2.75V
+    min_notes: 0.55 × VDD, at a 5V supply
+  quiescent_current: 0.8mA
 physical:
   packages:
     - '2121'
@@ -105,3 +109,11 @@ sources:
     url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
     retrieved: '2026-12-25'
     notes: 'V2-B p3: output current at most 13 mA. V1-B p3: 12 mA'
+  electrical.gpio.min:
+    url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: '高电平输入电压 VIH' (high-level input voltage) 0.55 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/bb8d3a8c5ebc0f840363fe7eb2566604.pdf
+    retrieved: '2026-12-26'
+    notes: "p3: '静态电流 IDD <0.8 mA' (static current, a limit)"

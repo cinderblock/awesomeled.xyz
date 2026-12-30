@@ -42,6 +42,10 @@ datasheet:
 electrical:
   led_voltage: 5V
   supply_voltage: 5V
+  gpio:
+    min: 3.5V
+    min_notes: 0.7 × VDD, at a 5V supply
+  quiescent_current: 1mA
 images:
   - file: sk6812-rgbw.webp
     source: https://www.adafruit.com/product/2757
@@ -100,6 +104,14 @@ sources:
     - url: https://cdn-shop.adafruit.com/product-files/2757/p2757_SK6812RGBW_REV01.pdf
       retrieved: '2026-12-25'
       notes: "Rev 01 (2015), section 13, has red first: 'in order to send data (R7 - R6 - ... W0)'"
+  electrical.gpio.min:
+    url: https://www.normandled.com/upload/201805/SK6812RGBX-XX%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p6: 'The signal input flip threshold VIH' 0.7 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://www.normandled.com/upload/201805/SK6812RGBX-XX%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "p6: 'Static power consumption IDD' 1 mA (typical)"
 technical_notes:
   - 32 bits per pixel (8 per channel including white), so runs update ~25% slower than RGB SK6812 strings of the same length
 variants:

@@ -30,6 +30,9 @@ electrical:
   channel_current: 17mA
   channel_current_notes: 17-19 mA (min-max); ±1% between channels, ±3% between chips
   quiescent_current: 1mA
+  gpio:
+    min: 4V
+    min_notes: 0.8 × VDD, at a 5V supply
 other_links:
   - https://www.advateklighting.com/pixel-protocols/ink1003
   - https://www.enttec.com/pixel-protocols/INK1003
@@ -62,6 +65,10 @@ sources:
     url: https://embdev.net/attachment/199047/INK1002_RGB_LED__GEINK1002RGB_.pdf
     retrieved: '2026-11-20'
     notes: 'INK1002 datasheet, page 1: 24-bit data packets at 800 kHz. The INK1003 inside it prints T0H 0.25 us and T1H 1.0 us'
+  electrical.gpio.min:
+    url: https://embdev.net/attachment/199047/INK1002_RGB_LED__GEINK1002RGB_.pdf
+    retrieved: '2026-11-28'
+    notes: "p2: 'Input Voltage Level VIH' 0.8 × VDD minimum"
 technical_notes:
   - 'Pins: NC, VLED, GND, SDO, SDI, VCC'
   - 'Datasheet claims up to 2048 cascaded lamps without distortion, then says the cascade length is limited only by the data rate'
