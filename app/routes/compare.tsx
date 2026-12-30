@@ -17,6 +17,7 @@ import { PriceOptionList } from '~/components/data/PriceOptions';
 import { PriceStaleMark } from '~/components/data/PriceSource';
 import { buildTableColumns, type TableColumn } from '~/components/data/table-columns';
 import { useTableParams } from '~/components/data/useTableParams';
+import { SaveMenu } from '~/components/shortlist/SaveMenu';
 import { Breadcrumb } from '~/components/ui/Breadcrumb';
 import { loadCategory, type CategoryData } from '~/lib/category-client';
 import {
@@ -304,6 +305,11 @@ export default function ComparePage() {
                 Add an entry
               </button>
             )}
+            <SaveMenu
+              items={ready.map((slot) => ({ ref: slot.ref, name: slot.entry!.name }))}
+              // Only what has loaded, and still exists, can be saved
+              disabled={loading || ready.length === 0}
+            />
             <span className="compare-actions-spacer" />
             <button
               type="button"

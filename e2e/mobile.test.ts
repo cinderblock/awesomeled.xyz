@@ -11,6 +11,7 @@ const PAGES = [
   '/controllers/falcon-f16v4',
   '/compare?e=controllers/falcon-f16v4,controllers/falcon-f16v5',
   '/search?q=falcon',
+  '/shortlists',
   '/about',
   '/protocols',
   '/protocols/ws2811',

@@ -38,6 +38,9 @@
 /* Compare: row checkboxes, the tray, the side-by-side page */
 @import './styles/compare.css';
 
+/* Named shortlists */
+@import './styles/shortlist.css';
+
 /* Category Theme: Dynamic category colors */
 @import './styles/category-theme.css';
 

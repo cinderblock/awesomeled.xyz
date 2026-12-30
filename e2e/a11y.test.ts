@@ -25,6 +25,7 @@ const PAGES = [
   '/wire/belden-5300ue',
   '/search?q=falcon',
   '/compare?e=controllers/falcon-f16v5,controllers/pixlite-16-mk2-eco',
+  '/shortlists',
   '/contribute',
   '/about',
   '/system-overview',

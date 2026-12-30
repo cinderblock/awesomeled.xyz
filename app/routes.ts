@@ -10,6 +10,7 @@ export default [
   route('contribute', 'routes/contribute.tsx'),
   route('search', 'routes/search.tsx'),
   route('compare', 'routes/compare.tsx'),
+  route('shortlists', 'routes/shortlists.tsx'),
   // Fixed file names come before the `:category.<ext>` patterns: a segment
   // like ":category.json" ranks as static, so the first match wins.
   route('search-index.json', 'routes/search-index.ts'),

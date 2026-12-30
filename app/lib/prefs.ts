@@ -47,16 +47,22 @@ export function getPref<T>(key: string): T | null {
   return value as T | null;
 }
 
-/** Write (or with null, clear) a preference and notify every subscriber. */
-export function setPref<T>(key: string, value: T | null): void {
+/**
+ * Write (or with null, clear) a preference and notify every subscriber.
+ * Returns whether the browser kept it, for what must not be lost quietly.
+ */
+export function setPref<T>(key: string, value: T | null): boolean {
+  let kept = true;
   try {
     if (value == null) localStorage.removeItem(key);
     else localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // storage disabled or full: the preference just doesn't persist
+    kept = false;
   }
   cache.delete(key);
   listeners.get(key)?.forEach((listener) => listener());
+  return kept;
 }
 
 function subscribeTo(key: string, listener: Listener): () => void {

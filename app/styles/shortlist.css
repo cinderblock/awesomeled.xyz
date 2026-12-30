@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Shortlists - the Save panel and the /shortlists page
+   ========================================================================== */
+
+.shortlist-count {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.shortlist-save--on > svg {
+  color: var(--category-primary, var(--primary));
+  fill: color-mix(in oklab, currentColor 25%, transparent);
+}
+
+.shortlist-save--on.btn--outline {
+  border-color: var(--category-primary, var(--primary));
+}
+
+/* ==========================================================================
+   Save panel
+   ========================================================================== */
+.shortlist-menu {
+  width: 19rem;
+  padding: var(--space-3);
+  font-size: 0.875rem;
+}
+
+.shortlist-menu p {
+  margin: 0;
+}
+
+.shortlist-menu-title {
+  overflow-wrap: anywhere;
+}
+
+.shortlist-menu-lists {
+  max-height: 12rem;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.shortlist-menu-lists .checkbox {
+  display: flex;
+  padding: 0.15rem 0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* The count at the far side: "Porch, 12 V 5" would read as one name */
+.shortlist-menu-lists .checkbox > span {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.shortlist-new {
+  margin-top: var(--space-3);
+}
+
+.shortlist-new label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.shortlist-new-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.shortlist-new-row .input,
+.shortlist-rename .input {
+  flex: 1;
+  min-width: 0;
+  height: 2.25rem;
+}
+
+/* An iPhone zooms the page into a box whose text is smaller than this */
+@media (hover: none) {
+  .shortlist-new-row .input,
+  .shortlist-rename .input {
+    font-size: 1rem;
+  }
+}
+
+.shortlist-menu .shortlist-menu-foot {
+  margin-top: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.shortlist-menu-foot a {
+  color: var(--foreground);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+/* The bookmark says it; the picks beside it need the room */
+@media (max-width: 640px) {
+  .compare-tray .shortlist-save {
+    flex-shrink: 0;
+    width: 2rem;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+/* ==========================================================================
+   /shortlists
+   ========================================================================== */
+.shortlists-page > .shortlist-new {
+  max-width: 26rem;
+  margin: 0 0 var(--space-6);
+}
+
+.shortlists-empty {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--muted-foreground);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.shortlist {
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.shortlist-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.shortlist-name {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Focused by hand when the button that was pressed goes away */
+.shortlist-name:focus {
+  outline: none;
+}
+
+.shortlist-name:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.shortlist-actions,
+.shortlist-rename {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+}
+
+.shortlist-rename {
+  flex: 1;
+  flex-wrap: nowrap;
+  max-width: 32rem;
+}
+
+.shortlist-delete {
+  color: white;
+  background-color: oklch(0.5 0.19 27);
+}
+
+.shortlist-delete:hover {
+  background-color: oklch(0.44 0.18 27);
+}
+
+.shortlist-items {
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+}
+
+.shortlist-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.shortlist-hint {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.shortlist-item > .search-result {
+  flex: 1;
+  min-width: 0;
+}
+
+.shortlist-item > a.search-result:hover {
+  background-color: var(--accent);
+}
+
+.shortlist-item-gone {
+  cursor: default;
+}
+
+.shortlist-nothing {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 640px) {
+  /* The name needs the width more than the category does */
+  .shortlist-item .search-result-category {
+    display: none;
+  }
+
+  .shortlist-item .search-result-title {
+    flex-wrap: wrap;
+  }
+
+  .shortlist-item .search-result-name,
+  .shortlist-item .search-result-facts {
+    white-space: normal;
+  }
+
+  /* The scales say it; the word stays for screen readers */
+  .shortlist-item .compare-button,
+  .shortlist-item > .column-picker-icon-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+@media print {
+  .shortlists-page .shortlist-new,
+  .shortlist-actions,
+  .shortlist-item > button {
+    display: none !important;
+  }
+}
