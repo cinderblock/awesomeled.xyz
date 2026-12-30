@@ -1,0 +1,96 @@
+name: NeoPXL8 FeatherWing for Feather M4
+status: active
+creator:
+  name: Adafruit
+  url: https://www.adafruit.com
+  page: https://www.adafruit.com/product/4537
+notes: Stacks on an Adafruit Feather M4 and gives it eight 5 V pixel data outputs, driven by the NeoPXL8 library. Up to 1750 RGB pixels each, 14,000 in all. Solder on two RJ45 jacks or a 2x8 header. It carries data only, not pixel power.
+outputs:
+  count: 8
+  clocked: false
+  connector:
+    ref: rj45
+    notes: two jacks, four outputs each, or a 2x8 header
+  driver:
+    buffered: true
+    impedance: 100
+  pixels:
+    max_per_output: 1750
+    max_total: 14000
+diy_or_ots: DIY
+images:
+  - file: neopxl8-featherwing-m4.webp
+    source: https://www.adafruit.com/product/4537
+    credit: Adafruit Industries
+links:
+  product: https://www.adafruit.com/product/4537
+other_links:
+  - https://learn.adafruit.com/adafruit-neopxl8-featherwing-and-library
+parent: Feather M4
+price: 6.95
+price_source:
+  part: '4537'
+  retrieved: '2026-12-30'
+  url: https://www.adafruit.com/product/4537
+  vendor: Adafruit
+related:
+  - type: host
+    ref: microboards/feather-m4-express
+    source:
+      url: https://www.adafruit.com/product/4537
+      retrieved: '2026-12-30'
+      notes: "'we designed this specifically for use with Feather M4 (SAMD51 based)'"
+  - type: variant
+    ref: adapters/neopxl8-featherwing-m0
+    notes: For Feather M0; the two are not interchangeable
+    source:
+      url: https://learn.adafruit.com/adafruit-neopxl8-featherwing-and-library/overview
+      retrieved: '2026-12-30'
+      notes: "'Note there are different versions for Feather M0 vs M4, they are not interchangeable!'"
+  - type: compatible
+    ref: adapters/octows2811-adaptor
+    notes: Same RJ45 wiring
+    source:
+      url: https://www.adafruit.com/product/4537
+      retrieved: '2026-12-30'
+      notes: "'This matches the same wiring as the OctWS2811'"
+software:
+  works_with:
+    - Adafruit NeoPXL8
+sources:
+  status:
+    url: https://www.adafruit.com/product/4537
+    retrieved: '2026-12-30'
+    notes: In stock at $6.95
+  notes:
+    url: https://learn.adafruit.com/adafruit-neopxl8-featherwing-and-library/overview
+    retrieved: '2026-12-30'
+    notes: "'The NeoPXL8 FeatherWing adapters provide 8 NeoPixel outputs with 5-Volt logic level shifting, and it stacks directly atop any of our M0 or M4 Feather boards'"
+  outputs.count:
+    url: https://www.adafruit.com/product/4537
+    retrieved: '2026-12-30'
+    notes: "'All 8 strands have a level shifter that converts the 3.3V logic level to 5V logic'"
+  outputs.connector:
+    url: https://www.adafruit.com/product/4537
+    retrieved: '2026-12-30'
+    notes: "'2 x 8 Header with ground and 5V-logic signal, in pairs'; '2 x RJ-45 'Ethernet' Jacks, with ground and 5V-logic signal per twisted pair'"
+  outputs.driver:
+    url: https://www.adafruit.com/product/4537
+    retrieved: '2026-12-30'
+    notes: "'Then a 100 ohm resistor in line after the buffer reduces ringing on long wiring runs.'"
+  outputs.pixels:
+    url: https://www.adafruit.com/product/4537
+    retrieved: '2026-12-30'
+    notes: "'up to 8 strands of concurrent DMA output each one can be 1750 RGB pixels long for a total of 8 x 1750 = 14000 pixels'"
+  diy_or_ots:
+    url: https://www.adafruit.com/product/4537
+    retrieved: '2026-12-30'
+    notes: "'we let you choose which wiring you'd like to go with, just solder in the connectors you prefer'"
+  parent:
+    url: https://www.adafruit.com/product/4537
+    retrieved: '2026-12-30'
+    notes: "'The library runs on our Feather M4 and handles all the NeoPixeling for you'"
+  software.works_with:
+    url: https://www.adafruit.com/product/4537
+    retrieved: '2026-12-30'
+    notes: "'check out the NeoPXL8 Arduino library examples'"
