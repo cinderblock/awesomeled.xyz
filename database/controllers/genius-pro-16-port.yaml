@@ -1,0 +1,130 @@
+name: Genius Pro 16 Port
+status: active
+creator:
+  name: Experience Lights
+  url: https://experiencelights.com
+  page: https://store.experiencelights.com/genius-pro-16-port-controller/
+notes: 16-output network controller for holiday displays. One or two power supplies mount directly on its circuit board, and their wires come attached. Boards of the 2024 edition switch power for each output with eFuses. The 2025 edition switches it for groups of outputs instead.
+inputs:
+  physical:
+    Ethernet: 1
+    Wi-Fi: true # for setup only
+    USB: true # firmware updates
+    buttons: 2 # rotary knob with button, and factory reset
+  protocols:
+    - DDP
+    - sACN
+    - Art-Net
+  standalone: true # plays xLights sequences from microSD
+outputs:
+  count: 16 # plus 2 RJ45 ports for long-range receivers
+  connector: Clever Lock push-in, 3-pin (color coded)
+  current:
+    max: 4
+  clocked: false
+  pixels:
+    max_total: 20000 # with DDP, receivers included; about 10,000 with sACN or Art-Net
+  auxiliary:
+    DMX512: 2
+  protocols:
+    - WS281X
+power:
+  voltage:
+    min: 5
+    max: 24
+data:
+  storage:
+    - type: microSD
+features:
+  - Mount for 1 or 2 power supplies on the circuit board
+  - Current reading and pixel count for each output
+  - Power switching for each output (2024 edition) or for groups of outputs (2025 edition)
+  - OLED menu with a rotary knob, and a real-time clock
+images:
+  - file: genius-pro-16-port.webp
+    source: https://store.experiencelights.com/genius-pro-16-port-controller/
+    credit: Experience Lights
+price: 271.99
+price_source:
+  notes: Regular price. It was on sale for $244.99
+  part: GCONTROLLER-PRO-16PORT
+  retrieved: '2026-12-30'
+  url: https://store.experiencelights.com/genius-pro-16-port-controller/
+  vendor: Experience Lights
+related:
+  - type: variant
+    ref: controllers/genius-pro-32-port
+    notes: The same design with 32 outputs
+software:
+  works_with:
+    - xLights
+    - FPP
+sources:
+  status:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'In stock'"
+  inputs.protocols:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'Supported protocols: DDP, E1.31, ArtNet'"
+  inputs.standalone:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'SD card slot for standalone operation or to operate as FPP remote'"
+  outputs.count:
+    - url: https://store.experiencelights.com/genius-pro-16-port-controller/
+      retrieved: '2026-12-30'
+      notes: "'16 x 3-pin' connectors and '2 x RJ45 ports for long range receivers'"
+    - url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/experience.xcontroller
+      retrieved: '2026-12-30'
+      notes: 'xLights allows it 24 pixel ports, receivers included'
+  outputs.pixels.max_total:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'Seamlessly control up to ~10,000 pixels using e1.31/artnet, or ~20,000 pixels using DDP'; 'No banks or groups'"
+  outputs.auxiliary.DMX512:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'2 x RJ45 ports for DMX output'"
+  outputs.protocols:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'Outputs the most common 3-wire WS281X pixel protocol'"
+  data.storage:
+    url: https://drive.google.com/file/d/1TxbGltzQDkVF4Rtoo1eURyIWos7Nxecd/view
+    retrieved: '2026-12-30'
+    notes: "Genius User Manual (updated 2025-09-27): 'The Micro SD card slot is for standalone animation playback, and can hold xLights version 1 FSEQ files'"
+  software.works_with:
+    - url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/experience.xcontroller
+      retrieved: '2026-12-30'
+      notes: Lists this controller by name
+    - url: https://store.experiencelights.com/genius-pro-16-port-controller/
+      retrieved: '2026-12-30'
+      notes: "'to operate as FPP remote'"
+  inputs.physical:
+    - url: https://store.experiencelights.com/genius-pro-16-port-controller/
+      retrieved: '2026-12-30'
+      notes: "'1 Ethernet Port', 'Rotary knob for navigating menus on the OLED display', and setup over Wi-Fi or a wired connection"
+    - url: https://drive.google.com/file/d/1TxbGltzQDkVF4Rtoo1eURyIWos7Nxecd/view
+      retrieved: '2026-12-30'
+      notes: "'USB programming/firmware update interface', rotary selector with button, and factory reset button"
+  outputs.current.max:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'Max 4A per output'"
+  outputs.connector:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'16 x 3-pin, extra large, color coded Clever Lock connectors'"
+  power.voltage:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'Full range 5V-24V'"
+  features:
+    url: https://store.experiencelights.com/genius-pro-16-port-controller/
+    retrieved: '2026-12-30'
+    notes: "'eFuses were removed in the 2025 Editions in favor of Power Banks'"
+technical_notes:
+  - Each of its 2 supply wire pairs carries up to 25 A, and the two can have different voltages
+  - Made to fit Mean Well LRS-350 and LRS-600 supplies

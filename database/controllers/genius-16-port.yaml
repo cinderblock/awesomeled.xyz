@@ -1,0 +1,139 @@
+name: Genius 16 Port
+status: active
+creator:
+  name: Experience Lights
+  url: https://experiencelights.com
+  page: https://store.experiencelights.com/16-output-pixel-genius-controller/
+notes: 16-output network controller for holiday displays. It has push-in connectors in place of screw terminals and self-resetting fuses, and it measures the current of every output to count pixels and find faults. The Genius Pro models add mounting for the power supply.
+inputs:
+  physical:
+    Ethernet: 1
+    Wi-Fi: true # for setup only
+    buttons: 2 # test and factory reset
+  protocols:
+    - DDP
+    - sACN
+    - Art-Net
+  standalone: true # plays xLights sequences from microSD
+outputs:
+  count: 16 # plus 2 RJ45 ports for long-range receivers
+  connector: Clever Lock push-in, 3-pin
+  fuse: 5 A self-resetting, per output
+  current:
+    max: 5
+  driver:
+    IC: SN74AHCT595N
+    buffered: true
+    replaceable: true
+  clocked: false
+  pixels:
+    max_total: 20000 # with DDP, receivers included; about 10,000 with sACN or Art-Net
+  auxiliary:
+    DMX512: 2
+  protocols:
+    - WS281X
+power:
+  voltage:
+    min: 5
+    max: 24 # 2024 edition; 12 on the 2023 edition
+aliases:
+  - Genius Pixel 16 # its name in xLights
+  - GPX16
+data:
+  storage:
+    - type: microSD
+features:
+  - Current reading and pixel count for each output
+  - 2 separate power inputs of 8 outputs each, with reverse-polarity protection
+  - OLED status display
+images:
+  - file: genius-16-port.webp
+    source: https://store.experiencelights.com/16-output-pixel-genius-controller/
+    credit: Experience Lights
+price: 232.99
+price_source:
+  notes: Regular price. It was on sale for $209.99
+  part: GCONTROLLER-16PORT
+  retrieved: '2026-12-30'
+  url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+  vendor: Experience Lights
+related:
+  - type: related
+    ref: controllers/genius-long-range-pixel-controller
+    notes: The same maker's controller for long-range receivers
+  - type: variant
+    ref: controllers/genius-pro-16-port
+    notes: 16 outputs with switched power and a mount for the power supply
+software:
+  works_with:
+    - xLights
+    - FPP
+sources:
+  status:
+    url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+    retrieved: '2026-12-30'
+    notes: "'In stock'"
+  inputs.protocols:
+    url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+    retrieved: '2026-12-30'
+    notes: "'Supported protocols: DDP, E1.31, ArtNet'"
+  inputs.standalone:
+    url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+    retrieved: '2026-12-30'
+    notes: "'SD card slot for standalone operation or to operate as FPP remote'"
+  outputs.count:
+    - url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+      retrieved: '2026-12-30'
+      notes: "'16 x 3-pin' connectors and '2 x RJ45 ports for long range receivers'"
+    - url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/experience.xcontroller
+      retrieved: '2026-12-30'
+      notes: 'xLights allows it 24 pixel ports, receivers included'
+  outputs.pixels.max_total:
+    url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+    retrieved: '2026-12-30'
+    notes: "'Seamlessly control up to ~10,000 pixels using e1.31/artnet, or ~20,000 pixels using DDP'; 'No banks or groups'"
+  outputs.auxiliary.DMX512:
+    url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+    retrieved: '2026-12-30'
+    notes: "'2 x RJ45 ports for DMX output'"
+  outputs.protocols:
+    url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+    retrieved: '2026-12-30'
+    notes: "'Outputs the most common 3-wire WS281X pixel protocol'"
+  data.storage:
+    url: https://drive.google.com/file/d/1TxbGltzQDkVF4Rtoo1eURyIWos7Nxecd/view
+    retrieved: '2026-12-30'
+    notes: "Genius User Manual (updated 2025-09-27): 'The Micro SD card slot is for standalone animation playback, and can hold xLights version 1 FSEQ files'"
+  software.works_with:
+    - url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/experience.xcontroller
+      retrieved: '2026-12-30'
+      notes: Lists it as 'Genius Pixel 16'
+    - url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+      retrieved: '2026-12-30'
+      notes: "'to operate as FPP remote'"
+  inputs.physical:
+    - url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+      retrieved: '2026-12-30'
+      notes: "'1 Ethernet Port'; setup is from a phone, tablet, or PC over Wi-Fi or a wired connection"
+    - url: https://drive.google.com/file/d/1TxbGltzQDkVF4Rtoo1eURyIWos7Nxecd/view
+      retrieved: '2026-12-30'
+      notes: 'Test button and factory reset button. The Ethernet port is required for a light show'
+  outputs.connector:
+    url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+    retrieved: '2026-12-30'
+    notes: "'No phoenix connectors or screw down terminals'"
+  outputs.fuse:
+    url: https://drive.google.com/file/d/1TxbGltzQDkVF4Rtoo1eURyIWos7Nxecd/view
+    retrieved: '2026-12-30'
+    notes: "'Each output features spring loaded connectors, with an accompanying automatic resetting 5A polyfuse'"
+  outputs.driver:
+    url: https://drive.google.com/file/d/1TxbGltzQDkVF4Rtoo1eURyIWos7Nxecd/view
+    retrieved: '2026-12-30'
+    notes: "'Replaceable output driver parts': Texas Instruments SN74AHCT595N. 'These parts are user-replaceable'"
+  power.voltage:
+    url: https://store.experiencelights.com/16-output-pixel-genius-controller/
+    retrieved: '2026-12-30'
+    notes: "'5V-12V 2023 Edition, 5V-24V 2024 Edition'"
+technical_notes:
+  - The power input for outputs 9 to 16 also runs the controller itself. The 2022 edition needs 12 V there
+  - The manual still gives 5 V to 12 V for this model. The product page's 24 V applies to the 2024 edition
