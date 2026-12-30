@@ -23,6 +23,11 @@ datasheet:
   url: http://www.fuweidianzi.cn/upload/202212121648162.pdf
   version: V1.1
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/lb1934a-e6e8136e.pdf
+    sha256: e6e8136e424142402c1eb714f16e714f5715a984235da69254a8922705d2f1aa
+    retrieved: '2026-12-30'
+    source: http://www.fuweidianzi.cn/upload/202212121648162.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes: OUT port rating; absolute maximum 32 V

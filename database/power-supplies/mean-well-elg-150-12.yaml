@@ -15,6 +15,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
   language: en
   date: '2026-07-06'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-elg-150-12-cb0a1c37.pdf
+    sha256: cb0a1c37dec9bd8983f5c6b20cac2280ff41af76f0c8cb281b3b941b61a68f55
+    retrieved: '2026-12-30'
+    source: https://www.meanwell.com/upload/pdf/ELG-150/ELG-150-SPEC.PDF
 efficiency: 88.5
 efficiency_notes: Typical, at 230 V AC input and rated current
 environment:

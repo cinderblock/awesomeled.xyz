@@ -15,6 +15,11 @@ datasheet:
   version: Rev M
   language: en
   date: 2023-10
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/am26c32-118afcb7.pdf
+    sha256: 118afcb74758569ca8d2c1186802f8070839ac509136f7f94910dc17bc40a207
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/am26c32.pdf
 electrical:
   supply_voltage: 4.5-5.5V
   output_current: 6mA

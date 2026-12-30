@@ -19,6 +19,11 @@ datasheet:
   version: V1.6
   language: en
   date: '2026-07-14'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2805-29583f9c.pdf
+    sha256: 29583f9caaafcc18a2ca53d77071c049f34ba9ba8129b22d273a32fb31398101
+    retrieved: '2026-12-30'
+    source: https://www.world-semi.com/downloads/datasheets/en/ws2805-1.6.pdf
   sources:
     - url: https://www.lcsc.com/datasheet/lcsc_datasheet_2306301035_Worldsemi-WS2805_C5446697.pdf
       host: distributor

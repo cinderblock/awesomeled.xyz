@@ -24,6 +24,11 @@ datasheet:
   url: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
   version: V1.2
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1814b-41a5a4b5.pdf
+    sha256: 41a5a4b57dd8bd8f0130dd5d4a18b7f84a63c248b798993133b26ee4ad9c76f4
+    retrieved: '2026-12-30'
+    source: https://datasheet.lcsc.com/datasheet/pdf/4936817b4d6840ae57f2cbe58db5efa9.pdf
 electrical:
   output_voltage: 24V
   output_voltage_notes:

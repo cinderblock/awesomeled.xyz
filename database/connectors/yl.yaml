@@ -8,6 +8,11 @@ aliases:
 datasheet:
   url: https://www.jst-mfg.com/product/pdf/eng/eYL.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/yl-49ff8673.pdf
+    sha256: 49ff86731263abeb21ffe9944f95a24b772dae657bfaaeca47bf0efe2f8b7dd8
+    retrieved: '2026-12-30'
+    source: https://www.jst-mfg.com/product/pdf/eng/eYL.pdf
   sources:
     - url: https://datasheet.lcsc.com/datasheet/pdf/b8337808e1074c05a5debd9de4aec538.pdf?productCode=C111521
       host: distributor

@@ -15,6 +15,11 @@ datasheet:
   version: Rev H
   language: en
   date: 2019-03
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/level-converters/sn65hvd75-90426f60.pdf
+    sha256: 90426f60b3a025ab48232672c7cdbede5ed118d56061eee13ec777f7af4a25f0
+    retrieved: '2026-12-30'
+    source: https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf
 electrical:
   supply_voltage: 3-3.6V
   input_high_voltage: 2V

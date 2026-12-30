@@ -24,6 +24,11 @@ datasheet:
   url: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
   version: V1.3
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1923-dc0f0da8.pdf
+    sha256: dc0f0da81516237b0e89f3b2f2d5b24709a4afbd0ea45d61aef5dc4de18163b5
+    retrieved: '2026-12-30'
+    source: https://datasheet.lcsc.com/datasheet/pdf/59fdd8ee2de3d34c6e5e8f355d4bbefd.pdf
   discrepancies:
     - The switching table says the chip starts its own pattern after 600 ms without data, and the pattern
       section says about 300 ms

@@ -8,6 +8,11 @@ aliases:
 datasheet:
   url: https://www.jst-mfg.com/product/pdf/eng/eEH.pdf
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/eh-9e35874b.pdf
+    sha256: 9e35874bf27505bab79d6af783118fa926ceef7a91b7cb8421f108ff69a1b7f2
+    retrieved: '2026-12-30'
+    source: https://www.jst-mfg.com/product/pdf/eng/eEH.pdf
   sources:
     - url: https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C161660
       host: distributor
