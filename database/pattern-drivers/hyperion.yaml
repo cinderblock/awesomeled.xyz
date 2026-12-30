@@ -1,0 +1,115 @@
+name: Hyperion
+status: active
+creator:
+  name: Hyperion Project
+  url: https://hyperion-project.org/
+notes: Free ambient lighting for a TV or monitor. It reads the picture from a screen or a capture device and colors the LEDs behind it to match. Often runs on a Raspberry Pi next to the TV.
+inputs:
+  video: Input
+  audio: Input
+  other:
+    - JSON API
+outputs:
+  protocols:
+    artnet: Output
+    sacn: Output
+    dmx: Output
+    ddp: Output
+    opc: Output
+    spi: Output
+  serial: Output
+  serial_notes: Adalight, TPM2 and others
+  other:
+    - TPM2.net
+    - Philips Hue
+    - Nanoleaf
+    - Yeelight
+    - Home Assistant
+  other_notes: 'Pixels directly from a Raspberry Pi: APA102, SK9822, HD108, LPD6803, LPD8806, P9813, WS2801, WS2812B, SK6812, SK6822 and APA104. APA102, SK6812 and WS2812 also work through an FTDI USB adapter.'
+aliases:
+  - Hyperion.ng
+  - Hyperion NG
+capabilities:
+  live: true
+  programmatic: Output
+images:
+  - file: hyperion.webp
+    source: https://github.com/hyperion-project/hyperion.ng
+    credit: Hyperion Project
+    license: MIT
+integrations: WLED, Philips Hue, Nanoleaf, Home Assistant, Fadecandy
+kind: live
+language: Python
+license: MIT
+links:
+  url: https://github.com/hyperion-project/hyperion.ng
+other_links:
+  - https://docs.hyperion-project.org/
+  - https://hyperion-project.org/
+platforms:
+  os:
+    - Windows
+    - macOS
+    - Linux
+  hardware:
+    - Raspberry Pi
+  notes: HyperBian is a ready-made Raspberry Pi image. Community builds exist for LibreELEC, CoreELEC and LG webOS TVs.
+pricing:
+  price: Free
+related:
+  - type: compatible
+    ref: pattern-drivers/wled
+    notes: Sends to WLED controllers
+    source:
+      url: https://docs.hyperion-project.org/user/leddevices/Overview.html
+      retrieved: '2026-12-30'
+      notes: "'therefore we also support Philips Hue, WLED and more'"
+  - type: uses
+    ref: drive-libraries/rpi-ws281x
+    notes: Drives WS281x pixels on a Raspberry Pi through its own copy of the library
+    source:
+      url: https://github.com/hyperion-project/hyperion.ng/blob/master/.gitmodules
+      retrieved: '2026-12-30'
+      notes: "Submodule 'https://github.com/hyperion-project/rpi_ws281x'"
+  - type: compatible
+    ref: controllers/fadecandy
+    notes: Sends to a Fadecandy server
+    source:
+      url: https://docs.hyperion-project.org/user/leddevices/Overview.html
+      retrieved: '2026-12-30'
+      notes: FadeCandy in the list of network devices
+sources:
+  status:
+    url: https://github.com/hyperion-project/hyperion.ng/releases
+    retrieved: '2026-12-30'
+    notes: Release 2.2.1 published 2026-04-06; nightly build dated 2026-12-30
+  aliases:
+    url: https://github.com/hyperion-project/hyperion.ng
+    retrieved: '2026-12-30'
+    notes: "Repository description: 'The successor to Hyperion aka Hyperion Next Generation'"
+  inputs:
+    url: https://docs.hyperion-project.org/user/Configuration.html
+    retrieved: '2026-12-30'
+    notes: "'Capturing Hardware - Configure the different ways of capturing content, i.e. screen, video or audio'"
+  outputs:
+    - url: https://docs.hyperion-project.org/user/leddevices/Overview.html
+      retrieved: '2026-12-30'
+      notes: 'LED device list: SPI/PWM chips, USB/Serial (Adalight, DMX, TPM2), FTDI, and Network (TPM2.NET, UDP ArtNet, UDP E1.31, UDP DDP, WLED, Nanoleaf, Philips Hue, Yeelight, HomeAssistant)'
+    - url: https://github.com/hyperion-project/hyperion.ng/blob/master/libsrc/leddevice/dev_net/LedDeviceFadeCandy.cpp
+      retrieved: '2026-12-30'
+      notes: The Fadecandy device sends Open Pixel Control messages
+  capabilities.programmatic:
+    url: https://github.com/hyperion-project/hyperion.ng/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'A scriptable (Python) effect engine with 39 build-in effects'; 'JSON interface which allows easy integration into scripts'"
+  kind:
+    url: https://github.com/hyperion-project/hyperion.ng/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'an opensource Bias or Ambient Lighting implementation which you might know from TV manufacturers'"
+  license:
+    url: https://github.com/hyperion-project/hyperion.ng/blob/master/LICENSE
+    retrieved: '2026-12-30'
+  platforms:
+    url: https://github.com/hyperion-project/hyperion.ng/blob/master/doc/development/SupportedPlatforms.md
+    retrieved: '2026-12-30'
+    notes: Tables 'Official' and 'Unofficial'

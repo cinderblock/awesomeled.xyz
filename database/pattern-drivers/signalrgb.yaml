@@ -1,0 +1,90 @@
+name: SignalRGB
+status: active
+creator:
+  name: WhirlwindFX
+  url: https://signalrgb.com
+notes: PC lighting program that plays one effect across fans, keyboards, LED strips and smart lights from different brands. For lighting a gaming PC and desk. It needs an account and an internet connection.
+inputs:
+  video: Input
+  audio: Input
+  other:
+    - Game integrations
+outputs:
+  other:
+    - USB lighting controllers
+    - Govee
+    - Nanoleaf
+    - Philips Hue
+  other_notes: LED strips need a supported USB controller. One option is an Arduino running the community Corsair Lighting Protocol firmware, which SignalRGB sees as a Corsair Lighting Node Pro.
+capabilities:
+  live: true
+  programmatic: Output
+kind: live
+language: JavaScript
+links:
+  url: https://signalrgb.com/
+other_links:
+  - https://docs.signalrgb.com/
+  - https://docs.signalrgb.com/developer/diy-arduino/
+platforms:
+  os:
+    - Windows
+    - Linux
+  notes: Windows 10 (version 1903) or later, 64-bit. The Linux version is a beta for Arch and Debian families.
+pricing:
+  price: Free
+  source:
+    retrieved: '2026-12-30'
+    vendor: SignalRGB
+    url: https://signalrgb.com/pricing/
+    notes: The page as fetched shows no figure for Pro. Single effects can also be bought without a subscription, with Light Points
+  license_type: subscription
+  tiers:
+    - tier: Free
+      price: 0
+      features: Standard effect library, basic cooling control and system monitoring
+      limitations: Shows ads; 2 macros
+    - tier: Pro
+      features: Full effect library, audio visualizers, game integrations, local API, LED color tuning, no ads
+sources:
+  status:
+    url: https://docs.signalrgb.com/changelogs/
+    retrieved: '2026-12-30'
+    notes: "Version 2.5.86 dated '11/5/26'"
+  creator:
+    url: https://docs.signalrgb.com/developer/diy-arduino/
+    retrieved: '2026-12-30'
+    notes: "'It is not affiliated with WhirlwindFX or SignalRGB'; the example effects name WhirlwindFX as publisher"
+  notes:
+    - url: https://signalrgb.com/
+      retrieved: '2026-12-30'
+      notes: "'Control and sync your RGB with one free app'; '6000+ supported devices across brands'"
+    - url: https://docs.signalrgb.com/quick-start/about-system-requirements/
+      retrieved: '2026-12-30'
+      notes: "'SignalRGB does not function without an account sign-in'; 'Online Connection Required: Yes'"
+  inputs:
+    url: https://signalrgb.com/
+    retrieved: '2026-12-30'
+    notes: "'Screen ambience that syncs lights to your screen'; 'Audio visualizers that react to your music'; 'Game integrations'"
+  outputs:
+    - url: https://docs.signalrgb.com/guides/device-configuration/supported-wifi-devices/
+      retrieved: '2026-12-30'
+      notes: "'Supported Wi-Fi Device Brands': Govee, Nanoleaf, Philips Hue"
+    - url: https://docs.signalrgb.com/developer/diy-arduino/
+      retrieved: '2026-12-30'
+      notes: "'It lets you flash an Arduino to emulate a Corsair Lighting Node Pro. SignalRGB then detects and controls it like a real Corsair controller.'"
+  capabilities.programmatic:
+    url: https://docs.signalrgb.com/developer/lightscripts/
+    retrieved: '2026-12-30'
+    notes: "'Our engine renders effects in realtime using the HTML canvas element'; 'each effect is a single HTML file'"
+  kind:
+    url: https://signalrgb.com/
+    retrieved: '2026-12-30'
+    notes: Effects, audio visualizers, screen ambience and game integrations, all rendered live
+  platforms:
+    - url: https://signalrgb.com/download/
+      retrieved: '2026-12-30'
+      notes: "'Windows. Free, .exe installer'; 'Linux. Beta. Arch & Debian families'. The system requirements page still says Windows only"
+    - url: https://docs.signalrgb.com/quick-start/about-system-requirements/
+      retrieved: '2026-12-30'
+      notes: "'Windows 10 (64-bit), version 1903 or later'"

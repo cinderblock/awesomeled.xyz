@@ -1,0 +1,77 @@
+name: WLEDVideoSync
+status: active
+creator:
+  name: zak-45
+  url: https://github.com/zak-45
+notes: Free program that plays video, images or part of a computer's screen on an LED matrix, over the network. Made for WLED controllers. Several matrices can be joined into one large picture.
+inputs:
+  video: Input
+  other:
+    - Images
+    - Web video
+    - Phone camera
+    - REST API
+    - WebSocket
+outputs:
+  protocols:
+    artnet: Output
+    sacn: Output
+    ddp: Output
+capabilities:
+  live: true
+  programmatic: Output
+images:
+  - file: wledvideosync.webp
+    source: https://github.com/zak-45/WLEDVideoSync
+    credit: zak-45
+    license: MIT
+integrations: WLED
+kind: live
+language: Python
+license: MIT
+links:
+  url: https://github.com/zak-45/WLEDVideoSync
+platforms:
+  os:
+    - Windows
+    - macOS
+    - Linux
+  notes: Release 1.5.3.1 has files for Linux and Apple Silicon Macs only. The last one with Windows and Intel Mac files is 1.5.3.0.
+pricing:
+  price: Free
+related:
+  - type: compatible
+    ref: pattern-drivers/wled
+    notes: Reads the matrix size from a WLED controller and sends the picture to it
+    source:
+      url: https://github.com/zak-45/WLEDVideoSync/blob/main/README.md
+      retrieved: '2026-12-30'
+      notes: "'Check the WLED box to automatically detect the matrix size'"
+sources:
+  status:
+    url: https://github.com/zak-45/WLEDVideoSync/releases
+    retrieved: '2026-12-30'
+    notes: Release 1.5.3.1 published 2026-07-06
+  notes:
+    url: https://github.com/zak-45/WLEDVideoSync/blob/main/README.md
+    retrieved: '2026-12-30'
+    notes: "'Cast video, images, or your screen to e131/artNet/DDP devices like WLED.'; 'Aggregate multiple devices into one large virtual matrix'"
+  inputs:
+    url: https://github.com/zak-45/WLEDVideoSync/blob/main/README.md
+    retrieved: '2026-12-30'
+    notes: "'Cast your desktop, a specific window, a screen area, images, videos, web URLs, and even YouTube content'; 'Use your phone as a wireless webcam'; 'exposes both a REST API and a WebSocket endpoint'"
+  outputs.protocols:
+    url: https://github.com/zak-45/WLEDVideoSync/blob/main/README.md
+    retrieved: '2026-12-30'
+    notes: "'Stream to e131, Art-Net, and DDP devices, including WLED.'"
+  capabilities.programmatic:
+    url: https://github.com/zak-45/WLEDVideoSync/blob/main/README.md
+    retrieved: '2026-12-30'
+    notes: "'Extend functionality with a built-in Python editor and an external API for third-party integration.'"
+  license:
+    url: https://github.com/zak-45/WLEDVideoSync/blob/main/LICENSE
+    retrieved: '2026-12-30'
+  platforms:
+    url: https://github.com/zak-45/WLEDVideoSync/releases
+    retrieved: '2026-12-30'
+    notes: Files attached to releases 1.5.3.0 and 1.5.3.1

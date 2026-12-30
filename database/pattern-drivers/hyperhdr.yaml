@@ -1,0 +1,95 @@
+name: HyperHDR
+status: active
+creator:
+  name: awawa-dev
+  url: https://github.com/awawa-dev
+notes: Free ambient lighting for a TV, made for HDR video. It takes the picture from a USB capture device or the computer's own screen, converts HDR colors for the LEDs behind the TV, and sends them out. It can also react to music.
+inputs:
+  video: Input
+  audio: Input
+  other:
+    - MQTT
+outputs:
+  protocols:
+    artnet: Output
+    sacn: Output
+    dmx: Output
+    ddp: Output
+    opc: Output
+    spi: Output
+  serial: Output
+  serial_notes: Adalight, TPM2, and the project's own HyperSerial firmware at 2 Mb/s and up
+  other:
+    - TPM2.net
+    - Philips Hue
+    - Nanoleaf
+    - LIFX
+    - Yeelight
+    - Home Assistant
+    - Zigbee2MQTT
+  other_notes: 'Pixels directly over SPI: WS281x, SK6812, APA102, SK9822, HD107 and others'
+capabilities:
+  live: true
+integrations: WLED, Philips Hue, Home Assistant, Zigbee2MQTT, and the project's own HyperSerial, HyperSPI and Hyperk controller firmware
+kind: live
+license: MIT
+links:
+  url: https://github.com/awawa-dev/HyperHDR
+other_links:
+  - https://wiki.hyperhdr.eu/
+  - https://www.hyperhdr.eu/
+platforms:
+  os:
+    - Windows
+    - macOS
+    - Linux
+  hardware:
+    - Raspberry Pi
+pricing:
+  price: Free
+related:
+  - type: compatible
+    ref: pattern-drivers/wled
+    notes: Sends to WLED controllers
+    source:
+      url: https://github.com/awawa-dev/HyperHDR/blob/master/sources/led-drivers/net/DriverNetWled.cpp
+      retrieved: '2026-12-30'
+      notes: Its own WLED driver
+  - type: uses
+    ref: drive-libraries/rpi-ws281x
+    notes: Drives WS281x pixels on a Raspberry Pi through it
+    source:
+      url: https://github.com/awawa-dev/HyperHDR/blob/master/.gitmodules
+      retrieved: '2026-12-30'
+      notes: "Submodule 'https://github.com/jgarff/rpi_ws281x'"
+sources:
+  status:
+    url: https://github.com/awawa-dev/HyperHDR/releases
+    retrieved: '2026-12-30'
+    notes: Release v22.0.0.0 published 2026-09-01; last commit 2026-12-30
+  notes:
+    url: https://github.com/awawa-dev/HyperHDR/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'open-source ambient lighting system for TVs and music setups'; 'Automatic tone mapping for SDR/HDR content'; 'Built-in audio visualization'; 'Instead of relying on USB grabbers, you can also use software screen capture directly from your PC'"
+  inputs:
+    url: https://github.com/awawa-dev/HyperHDR/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'real-time analysis of video and audio streams'; 'MQTT support for IoT integration'"
+  outputs:
+    - url: https://github.com/awawa-dev/HyperHDR/tree/master/sources/led-drivers
+      retrieved: '2026-12-30'
+      notes: Driver sources in net (ArtNet, E131, DDP, FadeCandy over Open Pixel Control, Tpm2net, PhilipsHue, Nanoleaf, Lifx, Yeelight, HomeAssistant, Zigbee2mqtt, Wled), serial (Adalight, DMX, Tpm2) and spi
+    - url: https://github.com/awawa-dev/HyperHDR/blob/master/README.md
+      retrieved: '2026-12-30'
+      notes: "'Wide LED strip compatibility including WS281x, APA102, HD107, SK9822, SK6812 and our ultra-fast LED controllers'; HyperSerial 'USB serial port 2Mb+ speed connection'"
+  kind:
+    url: https://github.com/awawa-dev/HyperHDR/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'It performs real-time analysis of video and audio streams to create immersive LED lighting.'"
+  license:
+    url: https://github.com/awawa-dev/HyperHDR/blob/master/LICENSE
+    retrieved: '2026-12-30'
+  platforms:
+    url: https://github.com/awawa-dev/HyperHDR/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'it runs seamlessly on Windows, macOS (x64 & arm64), and Linux (x64 & ARM, including Raspberry Pi)'"

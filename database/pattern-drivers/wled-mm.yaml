@@ -1,0 +1,84 @@
+name: WLED-MM
+status: active
+creator:
+  name: MoonModules
+  url: https://github.com/MoonModules
+notes: A version of WLED tuned for large installations, matrix panels and sound-reactive effects. For people who have outgrown standard WLED on an ESP32. It is where its makers try ideas before offering them to WLED.
+inputs:
+  audio: Input
+outputs:
+  protocols:
+    artnet: Both
+    sacn: Input
+    ddp: Both
+  other:
+    - HUB75
+  other_notes: 'Pixels directly: WS2812, SK6812 RGBW, WS2811 at 400 kHz, TM1814, TM1829, UCS8903, UCS8904, GS8608, WS2801, APA102, LPD8806, LPD6803 and P9813'
+aliases:
+  - WLED MoonModules
+  - WLED MM
+  - WLED-MoonModules
+capabilities:
+  live: true
+kind: on-controller
+language: C++
+license: EUPL-1.2
+links:
+  url: https://github.com/MoonModules/WLED-MM
+other_links:
+  - https://mm.kno.wled.ge/
+platforms:
+  hardware:
+    - ESP32
+    - ESP32-S2
+    - ESP32-S3
+    - ESP32-C3
+    - ESP8266
+  notes: The makers dropped ESP8266 support in release 14.7.1. Files for it still come with that release, but were hardly tested.
+pricing:
+  price: Free
+related:
+  - type: variant
+    ref: pattern-drivers/wled
+    notes: Fork of WLED, based on version 0.14
+    source:
+      url: https://github.com/MoonModules/WLED-MM/blob/mdev/README.md
+      retrieved: '2026-12-30'
+      notes: "'MoonModules/WLED is a fork of wled/WLED which contains latest merge of v0.14 of WLED with additional features'"
+  - type: related
+    ref: drive-libraries/moonlight
+    notes: Newer project by the same group
+    source:
+      url: https://github.com/MoonModules/MoonLight/blob/main/docs/explanation/why-we-write-our-own.md
+      retrieved: '2026-12-30'
+      notes: "'Where it comes from' table"
+sources:
+  status:
+    url: https://github.com/MoonModules/WLED-MM/releases
+    retrieved: '2026-12-30'
+    notes: Release v14.7.1 published 2026-01-13; last commit 2026-10-21
+  notes:
+    - url: https://github.com/MoonModules/WLED-MM/releases/tag/v14.7.1
+      retrieved: '2026-12-30'
+      notes: "'WLED-MM is a fork that concentrates on supporting large installs and advanced audio analysis'"
+    - url: https://mm.kno.wled.ge/moonmodules/what-is-moonmodules/
+      retrieved: '2026-12-30'
+      notes: '''we have many ideas how to improve WLED AC but we need a "playground" to develop and mature those ideas'''
+  inputs.audio:
+    url: https://github.com/MoonModules/WLED-MM/releases/tag/v14.7.1
+    retrieved: '2026-12-30'
+    notes: "'Audioreactive sound sync: reduced latency'"
+  outputs:
+    - url: https://github.com/MoonModules/WLED-MM/blob/mdev/wled00/const.h
+      retrieved: '2026-12-30'
+      notes: LED types TYPE_WS2812_RGB to TYPE_LPD6803 and TYPE_HUB75MATRIX; network outputs TYPE_NET_DDP_RGB and TYPE_NET_ARTNET_RGB. TYPE_NET_E131_RGB is marked unused
+    - url: https://github.com/MoonModules/WLED-MM/blob/mdev/wled00/e131.cpp
+      retrieved: '2026-12-30'
+      notes: Receives E1.31, Art-Net and DDP
+  license:
+    url: https://github.com/MoonModules/WLED-MM/blob/mdev/LICENSE
+    retrieved: '2026-12-30'
+  platforms:
+    url: https://github.com/MoonModules/WLED-MM/releases/tag/v14.7.1
+    retrieved: '2026-12-30'
+    notes: "Firmware files for esp32, esp32s2, esp32S3, esp32c3 and esp8266; 'Finally, we're saying goodbye to 8266 with this release. The code still compiles for 8266, but there was hardly any testing on 8266 boards.'"

@@ -1,0 +1,81 @@
+name: Prismatik
+status: active
+creator: Lightpack project; current version by psieg
+notes: Free desktop program that matches the LEDs behind a monitor to what is on the screen. Written for the Lightpack USB controller, it also drives a strip on an Arduino or a WLED controller. Other modes react to sound or show a slowly changing color.
+inputs:
+  video: Input
+  audio: Input
+  other:
+    - Network API
+outputs:
+  serial: Output
+  serial_notes: Adalight and Ardulight, to an Arduino or an ESP8266/ESP32
+  other:
+    - WARLS
+    - DRGB
+    - DNRGB
+    - Lightpack USB
+  other_notes: WARLS, DRGB and DNRGB are WLED's UDP realtime formats
+aliases:
+  - Lightpack
+capabilities:
+  live: true
+  programmatic: Output
+images:
+  - file: prismatik.webp
+    source: https://github.com/psieg/Lightpack
+    credit: Lightpack project
+    license: GPL-3.0
+integrations: Lightpack, Adalight, WLED, Home Assistant
+kind: live
+license: GPL-3.0
+links:
+  url: https://github.com/psieg/Lightpack
+platforms:
+  os:
+    - Windows
+    - macOS
+    - Linux
+pricing:
+  price: Free
+related:
+  - type: compatible
+    ref: pattern-drivers/wled
+    notes: Sends to WLED over USB serial or Wi-Fi
+    source:
+      url: https://github.com/psieg/Lightpack/blob/master/README.md
+      retrieved: '2026-12-30'
+      notes: "'ESP8266/ESP32 (WLED firmware highly recommended)', under both Serial and Wi-Fi UDP"
+sources:
+  status:
+    url: https://github.com/psieg/Lightpack/releases
+    retrieved: '2026-12-30'
+    notes: Release 5.11.2.33 published 2026-12-01
+  creator:
+    url: https://github.com/psieg/Lightpack/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Modified version (forked in Dec 2014)'; 'Original project mothership' links to woodenshark/Lightpack"
+  inputs:
+    url: https://github.com/psieg/Lightpack/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'It grabs the screen, analyzes the picture, calculates resulting colors'; 'Sound Visualizers'; 'Network accessible API'"
+  outputs:
+    url: https://github.com/psieg/Lightpack/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Supported Devices and Protocols': Lightpack, Serial (Adalight, Ardulight, Arduino, ESP8266/ESP32) and Wi-Fi UDP (WARLS, DRGB, DNRGB)"
+  capabilities.programmatic:
+    url: https://github.com/psieg/Lightpack/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Network accessible API' with code samples; section 'Making Plugins'"
+  kind:
+    url: https://github.com/psieg/Lightpack/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'a USB content-driven ambient lighting system'"
+  license:
+    url: https://github.com/psieg/Lightpack/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Fully open-source under GPLv3 (hardware, software, firmware)'"
+  platforms:
+    url: https://github.com/psieg/Lightpack/releases
+    retrieved: '2026-12-30'
+    notes: Release 5.11.2.33 has a Windows installer, a macOS .dmg, a Flatpak and .deb packages

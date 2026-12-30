@@ -1,0 +1,72 @@
+name: Audio Reactive LED Strip
+status: active
+creator:
+  name: Scott Lawson
+  url: https://github.com/scottlawsonbc
+notes: Python program that turns music into patterns on a single WS2812B strip, with the Arduino sketch for the ESP8266 that drives it. A do-it-yourself project to build and change, not a finished app. Fixes still arrive, but there are no releases.
+inputs:
+  audio: Input
+outputs:
+  gpio: Output
+  other:
+    - UDP
+  other_notes: Over Wi-Fi to an ESP8266, up to 256 LEDs, or straight from a Raspberry Pi's pin. It can also drive a BlinkStick Pro.
+capabilities:
+  live: true
+  visualizer: 1D
+  visualizer_notes: optional window; too slow to run on a Raspberry Pi along with the LEDs
+  programmatic: Output
+images:
+  - file: audio-reactive-led-strip.webp
+    source: https://github.com/scottlawsonbc/audio-reactive-led-strip
+    credit: Scott Lawson
+    license: MIT
+kind: music-reactive
+language: Python
+license: MIT
+links:
+  url: https://github.com/scottlawsonbc/audio-reactive-led-strip
+platforms:
+  os:
+    - Windows
+    - macOS
+  hardware:
+    - Raspberry Pi
+  notes: The readme names the Raspberry Pi 1, 2 and 3.
+pricing:
+  price: Free
+related:
+  - type: uses
+    ref: drive-libraries/neopixelbus
+    notes: The ESP8266 sketch drives the strip through it
+    source:
+      url: https://github.com/scottlawsonbc/audio-reactive-led-strip/blob/master/README.md
+      retrieved: '2026-12-30'
+      notes: "'Install NeoPixelBus library'"
+sources:
+  status:
+    url: https://github.com/scottlawsonbc/audio-reactive-led-strip/commits/master
+    retrieved: '2026-12-30'
+    notes: Last commit 2026-01-06, a merged pull request; earlier ones on 2025-12-01 and 2025-09-17. No releases
+  notes:
+    url: https://github.com/scottlawsonbc/audio-reactive-led-strip/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Real-time LED strip music visualization using Python and the ESP8266 or Raspberry Pi.'; 'WS2812B LED strip'"
+  outputs:
+    - url: https://github.com/scottlawsonbc/audio-reactive-led-strip/blob/master/python/config.py
+      retrieved: '2026-12-30'
+      notes: "'Device used to control LED strip. Must be 'pi', 'esp8266' or 'blinkstick''; UDP_IP and UDP_PORT for the ESP8266, LED_PIN for the Pi"
+    - url: https://github.com/scottlawsonbc/audio-reactive-led-strip/blob/master/README.md
+      retrieved: '2026-12-30'
+      notes: "'The communication protocol between the computer and ESP8266 currently supports a maximum of 256 LEDs.'"
+  capabilities.visualizer:
+    url: https://github.com/scottlawsonbc/audio-reactive-led-strip/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "'Raspberry Pi is just fast enough the run the visualization, but it is too slow to run the GUI window as well.'"
+  license:
+    url: https://github.com/scottlawsonbc/audio-reactive-led-strip/blob/master/LICENSE.txt
+    retrieved: '2026-12-30'
+  platforms:
+    url: https://github.com/scottlawsonbc/audio-reactive-led-strip/blob/master/README.md
+    retrieved: '2026-12-30'
+    notes: "Installation steps for Windows and macOS; 'Raspberry Pi (1, 2, or 3)'"
