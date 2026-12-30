@@ -68,8 +68,8 @@ electrical:
   supply_voltage: 5.2V
   supply_voltage_notes: Datasheet typical; VDD range 3.5-5.5V (rev 01), 3.7-5.5V (rev 03)
   gpio:
-    min: 3.4V
-    min_notes: VIH 3.4V in rev 01; rev 03 gives 0.7×VDD
+    min: 3.5V
+    min_notes: 0.7 × VDD, at a 5V supply (rev 03); rev 01 printed 3.4V
     max: 5V
   channel_current: 12mA
   channel_current_notes: The rev 03 part-number key reads "68 series IC, 12mA current version"
@@ -143,6 +143,10 @@ sources:
     url: https://datasheet.lcsc.com/datasheet/pdf/da311bc40b0f49c953cd4fed47b27c8e.pdf?productCode=C7423112
     retrieved: '2026-11-20'
     notes: "SKC6812WWA-000 A/0, page 9: '24bit data structure', W7..W0 A7..A0 W7..W0, high bit first, sent in W, A, W order; page 7: T0H 0.2 / 0.3 / 0.4 us, T1H 0.65 / 0.75 / 1.0 us, reset over 200 us"
+  electrical.gpio.min:
+    url: https://www.normandled.com/upload/202004/SK6812WWA%20LED%20Datasheet.pdf
+    retrieved: '2026-11-28'
+    notes: "Rev 03 p5: 'The signal input flip threshold VIH' 0.7* VDD minimum, VDD=5.0V"
 technical_notes:
   - Rev 01 and rev 03 keep the RGB SK6812's G-R-B bit names and don't say which byte drives which white. The SKC6812WWA sheet (2021) labels the bytes white, amber, white
   - "Adafruit's NeoPixel Stick WWA page: with an RGB NeoPixel library, the byte that would drive red drives cool white"
