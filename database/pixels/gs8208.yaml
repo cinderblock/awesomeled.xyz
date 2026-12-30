@@ -44,7 +44,7 @@ electrical:
   led_voltage_notes: The chip takes 8-36V (V0.7); the 2017 edition said 9-15V
   supply_voltage: 12V
   gpio:
-    min: 3.5V
+    min: 4V
     max: 5V
   channel_current: 15mA
   quiescent_current: 2.5mA
@@ -97,6 +97,14 @@ sources:
     url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
     retrieved: '2026-12-25'
     notes: "V0.7 p2, Chip Selection: GS8208 'Equipped with built-in animation effects' 15mA; GS8208B 'Without built-in animation effects' 15mA; GS8208B_10 'Small current' 10mA"
+  electrical.gpio.min:
+    url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+    retrieved: '2026-12-26'
+    notes: "V0.7 p6: 'Logical high-level input voltage VIH' 4 V minimum; VIL 1 V maximum"
+  electrical.quiescent_current:
+    url: https://www.led-stuebchen.de/download/GS8208V0.7-EN.pdf
+    retrieved: '2026-12-26'
+    notes: "V0.7 p6: 'Static current ICHIP' 2.5 mA at VDH=12V (3 at 15 V, 4 at 24 V)"
 technical_notes:
   - Built-in 8-bit to 12-bit gamma correction for smoother fades
   - Uses MPWM (multiplexed PWM) for effective 8kHz refresh rate
