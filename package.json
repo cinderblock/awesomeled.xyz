@@ -76,7 +76,7 @@
     "textlint-filter-rule-allowlist": "^4.0.0",
     "textlint-rule-no-dead-link": "^6.2.3",
     "textlint-rule-terminology": "^5.2.16",
-    "typescript": "^6",
+    "typescript": "^7",
     "typescript-eslint": "^8.77.0",
     "vite": "^8.4.6",
     "vite-plugin-devtools-json": "^1.1.2"
