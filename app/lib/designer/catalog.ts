@@ -97,6 +97,12 @@ function looseCurrent(v: unknown): number | null {
   return parseFloat(m[1]) * (m[2].toLowerCase() === 'ma' ? 1e-3 : 1);
 }
 
+/** The current a piece of text names, when it names exactly one: "7.5 A fuse per port" -> 7.5 */
+export function onlyAmps(text: string | undefined): number | null {
+  const found = [...(text ?? '').matchAll(/(\d+(?:\.\d+)?)\s*A\b/g)].map((m) => parseFloat(m[1]));
+  return new Set(found).size === 1 ? found[0] : null;
+}
+
 // ---------------------------------------------------------------------------
 // Prices
 
@@ -234,8 +240,10 @@ export const TYPICAL_HV_CHANNEL_AMPS = 0.012;
 /** Lowest rail that can string a pixel's red, green and blue dice in series (about 2 + 3 + 3 V, plus the driver) */
 export const SERIES_MIN_VOLTS = 9;
 /** How far a maker's whole-pixel power may sit from one channel's (current × voltage) and still mean one shared current */
-export const SERIES_TOLERANCE = 0.3;
+export const SERIES_TOLERANCE = 0.5;
 
+/** Rails a wide-range pixel is offered on */
+const PIXEL_VOLTAGES = [3.3, 5, 12, 24, 48];
 /** String voltages offered for driver ICs, which run whatever the LEDs need */
 const IC_VOLTAGES = [5, 12, 24];
 
@@ -313,7 +321,7 @@ export function pixelChannels(entry: BaseEntry): number {
     const letters = order.replace(/[^A-Za-z]/g, '').length;
     if (letters >= 3 && letters <= 6) return letters;
   }
-  return /rgbw|wwa/i.test(entry.name) ? 4 : 3;
+  return /rgbw/i.test(entry.name) ? 4 : 3;
 }
 
 /** Leading integer of a bit-depth value: 8, "8+5" -> 8, "16+5" -> 16 */
@@ -365,7 +373,16 @@ export function buildPixelOption(entry: BaseEntry): PixelOption {
   const shared = sharedPixelFields(entry);
 
   const ledRange = parseQuantity(el.led_voltage, 'voltage');
-  const voltage = nominalVoltage(el.led_voltage ?? el.supply_voltage);
+  // A wide-range part ("3-7.5V") may be run from any common rail inside it. One
+  // without 5 V in its range ("24-48V") starts on the lowest: some of what the
+  // entry covers may take no more.
+  const choices =
+    ledRange?.max != null
+      ? PIXEL_VOLTAGES.filter((v) => v >= ledRange.value && v <= ledRange.max!)
+      : [];
+  const nominal = nominalVoltage(el.led_voltage ?? el.supply_voltage);
+  const voltage =
+    choices.length > 1 && nominal != null && !choices.includes(5) ? choices[0] : nominal;
   const logicVoltage =
     nominalVoltage(el.supply_voltage) ?? (voltage != null && voltage <= 5.5 ? voltage : null);
 
@@ -398,12 +415,6 @@ export function buildPixelOption(entry: BaseEntry): PixelOption {
     wattage.value <= oneChannelWatts * (1 + SERIES_TOLERANCE);
   // The two figures rarely agree to the milliwatt: size for the larger
   if (series && wattage) channelAmps = Math.max(channelAmps, wattage.value / volts);
-
-  // A wide-range part ("3-7.5V") may be run from any common rail inside it
-  const choices =
-    ledRange?.max != null
-      ? [3.3, 5, 12, 24].filter((v) => v >= ledRange.value && v <= ledRange.max!)
-      : [];
 
   return {
     ...shared,
@@ -460,6 +471,7 @@ export function buildPixelIcOption(entry: BaseEntry): PixelOption {
   // at: a 45 mA driver still feeds ordinary 20 mA LEDs.
   const limit = parseQuantity(el.max_current, 'current')?.value ?? null;
   const usesLimit = limit != null && limit <= TYPICAL_CHANNEL_AMPS;
+  const idle = parseQuantity(el.quiescent_current, 'current')?.value ?? null;
 
   return {
     ...shared,
@@ -483,7 +495,8 @@ export function buildPixelIcOption(entry: BaseEntry): PixelOption {
     // arrangement that draws more
     series: false,
     channelAmpsLimit: !usesLimit && limit != null ? limit : undefined,
-    quiescentAmps: parseQuantity(el.quiescent_current, 'current')?.value ?? null,
+    // Recorded for the chip, and counted here per pixel
+    quiescentAmps: idle != null ? (idle * channels) / outputs : null,
   };
 }
 
@@ -588,7 +601,10 @@ export interface ControllerOption {
   boardAmps: number | null;
   /** Current limit per output */
   outputAmps: number | null;
+  /** The fuse on each output, as recorded ("7.5 A fuse per port") */
   outputFuse?: string;
+  /** Its rating, when that text gives exactly one; null otherwise */
+  outputFuseAmps: number | null;
   outputConnector: OutputConnector | null;
   /** Host it has to sit on, as written (inputs.requires_host) */
   requiresHost?: string;
@@ -757,6 +773,7 @@ export function buildControllerOption(
     boardAmps: parseQuantity(dict(power.current).max, 'current')?.value ?? null,
     outputAmps: parseQuantity(dict(outputs.current).max, 'current')?.value ?? null,
     outputFuse: str(outputs.fuse),
+    outputFuseAmps: onlyAmps(str(outputs.fuse)),
     outputConnector,
     requiresHost: str(inputs.requires_host),
     hostIds: outgoingIds(graph, ref, 'host', BOARD_ID),
@@ -916,6 +933,7 @@ export function buildBoardOption(entry: BaseEntry): ControllerOption | null {
     builtInSupply: false,
     boardAmps: null,
     outputAmps: null,
+    outputFuseAmps: null,
     outputConnector: null,
     hostIds: [],
     fpsMax: null,
@@ -1204,6 +1222,12 @@ export interface SupplyOption {
   /** Best IP code as a number (IP67 -> 67); null = none recorded */
   ip: number | null;
   ipText?: string;
+  /** Typical efficiency as a fraction; null = not recorded */
+  efficiency: number | null;
+  /** Active power-factor correction; null = not recorded */
+  pfc: boolean | null;
+  /** Current it takes from the mains at full load, as its maker states it (at 115 V, unless it runs on 230 V only) */
+  inputAmps: number | null;
   /** Cooled by a built-in fan */
   fan: boolean;
   /** The one kind of mains it runs on; null = both, or no input range recorded */
@@ -1238,6 +1262,8 @@ export function buildSupplyOption(entry: BaseEntry): SupplyOption | null {
   const watts = reduced ? lowWatts : fullWatts;
   const amps = reduced ? (fullAmps * lowWatts) / fullWatts : fullAmps;
   const ipText = str(entry.ip_rating);
+  const percent = num(entry.efficiency);
+  const input = dict(entry.input);
   return {
     id: String(entry.id),
     path: `/power-supplies/${entry.id}`,
@@ -1251,8 +1277,11 @@ export function buildSupplyOption(entry: BaseEntry): SupplyOption | null {
     watts230: reduced ? fullWatts : null,
     ip: parseIp(ipText),
     ipText,
+    efficiency: percent != null ? percent / 100 : null,
+    pfc: typeof input.pfc === 'boolean' ? input.pfc : null,
+    inputAmps: looseCurrent(input.current),
     fan: entry.cooling === 'fan',
-    mainsOnly: onlyMains(dict(entry.input).voltage),
+    mainsOnly: onlyMains(input.voltage),
     price: buildPrice(entry),
   };
 }

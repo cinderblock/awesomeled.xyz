@@ -54,7 +54,7 @@ describe('a complete single-group design', () => {
     expect(a.power.maxWatts).toBeCloseTo(1200, 6);
     expect(a.power.rails).toHaveLength(1);
     expect(a.power.rails[0].supply).toEqual({ count: 5, watts: 300 });
-    expect(g.power?.longest.feeds).toBe(8);
+    expect(g.power?.longest.feeds).toBe(9);
     expect(a.power.warning).toBe('strong');
   });
 
@@ -117,12 +117,12 @@ describe('a complete single-group design', () => {
     expect(supply.qty).toBe(5);
     expect(supply.name).toContain('300 W');
     const fuse = line(a, 'fuse:5');
-    expect(fuse.qty).toBe(64); // 8 strings × 8 feeds
+    expect(fuse.qty).toBe(72); // 8 strings × 9 feeds
     expect(a.bom.lines.filter((l) => l.section === 'extras').every((l) => l.totalUSD == null)).toBe(
       true
     );
     const wire = a.bom.lines.find((l) => l.category === 'Feed wire');
-    expect(wire?.qty).toBe(64);
+    expect(wire?.qty).toBe(72);
     expect(wire?.unit).toBe('runs');
   });
 });
@@ -257,6 +257,46 @@ describe('power settings', () => {
     const a = analyze('p=rgb5&x=1&n=200&c=&w=60');
     expect(codes(a)).toContain('wire-run');
     expect(codes(analyze('p=rgb5&x=1&n=200&c='))).not.toContain('wire-run');
+  });
+
+  test('feeds go in at both ends, then evenly between them', () => {
+    const message = (query: string) =>
+      analyze(query).issues.find((i) => i.code === 'injection')?.message;
+    expect(message('p=rgb5&x=1&n=60&c=')).toBeUndefined(); // 3.6 A: one feed
+    expect(message('p=rgb5&x=1&n=100&c=')).toContain('needs power at both ends to keep');
+    expect(message('p=rgb5&x=1&n=500&c=')).toContain(
+      'at 9 points — both ends and about every 63 pixels between them —'
+    );
+  });
+
+  test('the feed run is judged by the worst string, not the longest', () => {
+    // 70 px = 4.2 A splits into two feeds of 2.1 A; 60 px = 3.6 A stays in one
+    const a = analyze('p=rgb5&x=2&n=70.60&c=&w=20');
+    expect(a.groups[0].power?.longest.wire.ok).toBe(true);
+    expect(a.issues.find((i) => i.code === 'wire-run')?.message).toContain('at 3.6 A');
+  });
+
+  test('more than one household circuit can carry is a warning', () => {
+    const mains = (query: string) => analyze(query).issues.find((i) => i.code === 'mains-circuit');
+    // No supply in this database: 85% efficient, no power-factor correction.
+    // 600 W of pixels takes 11.8 A at 120 V, and a 15 A circuit gives 12 A for hours.
+    expect(mains('p=rgb5&x=4&n=500&c=')).toBeUndefined();
+    // 750 W takes 14.7 A: too much for that, but not for a 20 A circuit's 16 A
+    const over = mains('p=rgb5&x=5&n=500&c=');
+    expect(over).toMatchObject({ severity: 'warning', slot: 'supply' });
+    expect(over?.message).toContain('about 15 A from 120 V mains');
+    expect(over?.fix).toStartWith('Use one 20 A circuit, or split them between 2 circuits of 15 A');
+    expect(over?.fix).toContain('power-factor correction');
+    // 1,200 W takes 23.5 A: two circuits of either size
+    expect(mains('p=rgb5&x=8&n=500&c=')?.fix).toStartWith(
+      'Split them between at least 2 circuits of 15 A, each on its own breaker'
+    );
+    // 2,400 W takes 47.1 A
+    expect(mains('p=rgb5&x=16&n=500&c=')?.fix).toStartWith(
+      'Split them between at least 4 circuits of 15 A, or 3 of 20 A'
+    );
+    // The design brightness counts: that is what the supplies are sized for
+    expect(mains('p=rgb5&x=5&n=500&c=&b=50')).toBeUndefined();
   });
 
   test('a driver IC runs at the chosen string voltage', () => {

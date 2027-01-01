@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  buildControllerOption,
+  buildPixelOption,
   dataLines,
   dataVoltage,
   evaluateConnector,
@@ -14,6 +16,7 @@ import {
   protocolSupport,
   runsOn,
   sortIssues,
+  takesDifferential,
   totalLimit,
   unitsNeeded,
   wiresNeeded,
@@ -24,7 +27,7 @@ import {
   type Layout,
   type PixelOption,
 } from '../../app/lib/designer';
-import { fixtureIndex, must } from './fixtures';
+import { entry, fixtureIndex, must } from './fixtures';
 
 const index = fixtureIndex();
 const pixel = (id: string) => must(index.pixels, id);
@@ -78,6 +81,18 @@ describe('clock line', () => {
     const clocked = fit(controller('big16'), pixel('clk5'), { strings: 1, perString: 100 });
     expect(clocked.ok).toBe(true);
     expect(find(clocked.issues, 'clock-pins')?.severity).toBe('info');
+  });
+
+  test('a dev board needs two pins per clocked string', () => {
+    // 8 outputs: 3 strings take 6 pins, 6 strings take 12
+    const roomy = fit(controller('mb-esp'), pixel('clk5'), { strings: 3, perString: 50 });
+    expect(find(roomy.issues, 'clock-pins')?.severity).toBe('info');
+    const tight = fit(controller('mb-esp'), pixel('clk5'), { strings: 6, perString: 50 });
+    const issue = find(tight.issues, 'clock-pins');
+    expect(issue?.severity).toBe('warning');
+    expect(issue?.fix).toContain('12 pins, and ESP Board has 8 outputs');
+    const data = fit(controller('mb-esp'), pixel('rgb5'), { strings: 6, perString: 50 });
+    expect(codes(data.issues)).not.toContain('clock-pins');
   });
 
   test('unknown support is a note, never an error', () => {
@@ -315,6 +330,68 @@ describe('output current', () => {
     expect(issue?.slot).toBe('power');
     expect(issue?.message).toContain('3A fuse');
   });
+
+  test('a shorter string’s single feed can be the heavy one', () => {
+    // 70 px = 4.2 A in two feeds of 2.1 A; 60 px = 3.6 A in one
+    const layout = { strings: 2, perString: 70, lengths: [70, 60] };
+    const issue = find(fit(controller('async4'), pixel('rgb5'), layout).issues, 'output-current');
+    expect(issue?.message).toContain('carries up to 3.6 A');
+  });
+
+  test('a fuse rating stands in for an output rating nobody states', () => {
+    const fused = buildControllerOption(
+      entry('fused', { name: 'Fused', outputs: { count: 4, fuse: '3 A fuse per port' } })
+    );
+    const over = find(
+      fit(fused, pixel('rgb5'), { strings: 1, perString: 60 }).issues,
+      'output-current'
+    );
+    expect(over?.message).toContain('is fused at 3 A;');
+    expect(over?.fix).toContain('Never fit a larger fuse in Fused.');
+    const ok = fit(fused, pixel('rgb5'), { strings: 1, perString: 50 });
+    expect(codes(ok.issues)).not.toContain('output-current');
+  });
+});
+
+describe('differential lines', () => {
+  const layout = { strings: 1, perString: 100 };
+  const dmxPixel = pixel('dmx24');
+
+  test('pixels on a differential pair need an RS-485 driver, not a level shifter', () => {
+    expect(takesDifferential(dmxPixel)).toBe(true);
+    expect(takesDifferential(pixel('rgb5'))).toBe(false);
+    const board = fit(controller('mb-esp'), dmxPixel, layout);
+    const issue = find(board.issues, 'differential-pixels');
+    expect(issue?.severity).toBe('warning');
+    expect(issue?.fix).toContain('RS-485 transceiver');
+    expect(codes(board.issues)).not.toContain('level-shift');
+    expect(board.level).toBe('unknown');
+    const box = fit(controller('big16'), dmxPixel, layout);
+    expect(find(box.issues, 'differential-pixels')?.fix).toContain(
+      'Confirm DMX512 support with the maker'
+    );
+    expect(codes(box.issues)).not.toContain('differential-outputs');
+  });
+
+  test('differential outputs need a receiver board near ordinary pixels', () => {
+    const issue = find(
+      fit(controller('big16'), pixel('rgb5'), layout).issues,
+      'differential-outputs'
+    );
+    expect(issue?.severity).toBe('info');
+    expect(issue?.message).toContain('receiver board');
+    const plain = fit(controller('total8'), pixel('rgb5'), layout);
+    expect(codes(plain.issues)).not.toContain('differential-outputs');
+  });
+
+  test('a transceiver suits them whatever its supply; a one-wire buffer doesn’t', () => {
+    const input = { controller: controller('mb-esp'), pixel: dmxPixel, voltage: 24, lines: 1 };
+    expect(
+      evaluateShifter(shifter('rs485'), input).issues.filter((i) => i.severity !== 'info')
+    ).toEqual([]);
+    const wrong = evaluateShifter(shifter('quad'), input);
+    expect(find(wrong.issues, 'shifter-single-ended')?.severity).toBe('warning');
+  });
 });
 
 describe('logic levels', () => {
@@ -332,6 +409,16 @@ describe('logic levels', () => {
     expect(logicThreshold(pixel('rgbw5'))).toBeCloseTo(3.5, 9);
     // a 12 V pixel still has ~5 V logic inside
     expect(logicThreshold(pixel('ic-ic-strong'))).toBeCloseTo(3.5, 9);
+  });
+
+  test('a wide-range pixel on a 3.3 V rail reads 3.3 V data', () => {
+    const wide = pixel('wide');
+    expect(logicThreshold(wide, 5)).toBeCloseTo(3.5, 9);
+    expect(logicThreshold(wide, 3.3)).toBeCloseTo(2.31, 9);
+    expect(levelNeed(controller('mb-esp'), wide, 5)).toBe('required');
+    expect(levelNeed(controller('mb-esp'), wide, 3.3)).toBe('ok');
+    // A driver chip keeps its own logic supply, whatever rail its LEDs are on
+    expect(logicThreshold(pixel('ic-ic-strong'), 3.3)).toBeCloseTo(3.5, 9);
   });
 
   test('3.3 V data into a 3.5 V threshold needs a shifter', () => {
@@ -433,6 +520,20 @@ describe('level shifters', () => {
     });
     expect(result.ok).toBe(false);
     expect(find(result.issues, 'shifter-voltage')?.severity).toBe('error');
+  });
+
+  test('a 12 V pixel takes 5 V data, so a 5 V buffer reaches it', () => {
+    const at12 = buildPixelOption(
+      entry('p12', { electrical: { led_voltage: '12V', supply_voltage: '12V' } })
+    );
+    const result = evaluateShifter(shifter('quad'), {
+      controller: controller('mb-esp'),
+      pixel: at12,
+      voltage: 12,
+      lines: 1,
+    });
+    expect(codes(result.issues)).not.toContain('shifter-voltage');
+    expect(result.ok).toBe(true);
   });
 
   test('a differential receiver only suits differential outputs', () => {

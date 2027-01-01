@@ -24,6 +24,7 @@ import {
   isRetired,
   needsHost,
   nominalVoltage,
+  onlyAmps,
   parseIp,
   pixelChannels,
   pixelMaxAmps,
@@ -87,7 +88,9 @@ describe('pixel options', () => {
     const at12 = { led_voltage: '12V', channel_current: '10mA' };
     // Within the tolerance either side of 10 mA × 12 V = 120 mW
     expect(series({ ...at12, wattage: '100mW' })).toBe(true);
-    expect(series({ ...at12, wattage: '150mW' })).toBe(true);
+    expect(series({ ...at12, wattage: '170mW' })).toBe(true);
+    // Nearer two channels' worth: no telling, so the higher draw is assumed
+    expect(series({ ...at12, wattage: '220mW' })).toBe(false);
     // Three channels' worth: the channels are in parallel
     expect(series({ ...at12, wattage: '360mW' })).toBe(false);
     // Far below one channel's worth: that figure is something else (the chip's own dissipation)
@@ -124,6 +127,15 @@ describe('pixel options', () => {
     const wide = must(index.pixels, 'wide');
     expect(wide.voltage).toBe(5);
     expect(wide.voltageChoices).toEqual([3.3, 5]);
+  });
+
+  test('a range without 5 V in it starts on its lowest rail', () => {
+    const at = (led_voltage: string) =>
+      buildPixelOption(entry('v', { electrical: { led_voltage } }));
+    expect(at('24-48V')).toMatchObject({ voltage: 24, voltageChoices: [24, 48] });
+    expect(at('12-24V')).toMatchObject({ voltage: 12, voltageChoices: [12, 24] });
+    // Only one common rail inside the range: nothing to choose
+    expect(at('9-13V').voltage).toBe(13);
   });
 
   test('records protocol facts used by the checks', () => {
@@ -200,6 +212,16 @@ describe('driver IC options', () => {
     expect(must(index.pixels, 'ic-ic-unknown').channels).toBe(4);
     expect(buildPixelIcOption(entry('x', { data: { channels: 5 } })).channels).toBe(5);
   });
+
+  test('a chip’s idle current is shared by the pixels it runs', () => {
+    const idle = (channels: number) =>
+      buildPixelIcOption(
+        entry('q', { data: { channels }, electrical: { quiescent_current: '3mA' } })
+      ).quiescentAmps;
+    expect(idle(3)).toBeCloseTo(0.003, 9);
+    expect(idle(9)).toBeCloseTo(0.001, 9);
+    expect(buildPixelIcOption(entry('n', { data: { channels: 9 } })).quiescentAmps).toBeNull();
+  });
 });
 
 describe('controller options', () => {
@@ -240,6 +262,8 @@ describe('controller options', () => {
     const small = must(index.controllers, 'async4');
     expect(small.outputAmps).toBe(3);
     expect(small.outputFuse).toBe('3A');
+    expect(small.outputFuseAmps).toBe(3);
+    expect(big.outputFuseAmps).toBeNull();
     expect(small.maxPerOutput).toBe(680);
     expect(small.maxTotal).toBeNull();
     expect(must(index.controllers, 'total8').maxTotal).toBe(2400);
@@ -577,6 +601,25 @@ describe('power supplies, fuses and wire', () => {
     expect(wattsOnly).toMatchObject({ voltage: 12, amps: 5, watts: 60 });
   });
 
+  test('what it takes from the mains, or unknown when not recorded', () => {
+    const output = { voltage: '12V', power: '60W' };
+    const input = { voltage: '85-264V', current: '1.4A', pfc: false };
+    expect(buildSupplyOption(entry('i', { output, input }))).toMatchObject({
+      inputAmps: 1.4,
+      pfc: false,
+    });
+    expect(buildSupplyOption(entry('u', { output }))).toMatchObject({ inputAmps: null, pfc: null });
+  });
+
+  test('efficiency is a fraction, and unknown when not recorded', () => {
+    const output = { voltage: '12V', power: '60W' };
+    expect(buildSupplyOption(entry('e', { output, efficiency: 89 }))?.efficiency).toBeCloseTo(
+      0.89,
+      9
+    );
+    expect(buildSupplyOption(entry('u', { output }))?.efficiency).toBeNull();
+  });
+
   test('a supply with no output on record is left out', () => {
     expect(power.supplies.has('blank')).toBe(false);
     expect(buildSupplyOption(entry('v', { output: { voltage: '12V' } }))).toBeNull();
@@ -811,6 +854,17 @@ describe('helpers', () => {
     expect(pixelChannels(entry('b', { color: { order: 'RGBW' } }))).toBe(4);
     expect(pixelChannels(entry('c', { name: 'Thing RGBW' }))).toBe(4);
     expect(pixelChannels(entry('d', { data: { channels: 5 }, color: { order: 'RGB' } }))).toBe(5);
+    // Warm white, white, and amber: three dice
+    expect(pixelChannels(entry('e', { name: 'Thing WWA' }))).toBe(3);
+  });
+
+  test('onlyAmps reads a fuse rating when the text gives exactly one', () => {
+    expect(onlyAmps('3A')).toBe(3);
+    expect(onlyAmps('7.5 A fuse per port')).toBe(7.5);
+    expect(onlyAmps('5 A per port, 5 A spare')).toBe(5);
+    expect(onlyAmps('5 A or 7.5 A')).toBeNull();
+    expect(onlyAmps('Per port, replaceable')).toBeNull();
+    expect(onlyAmps(undefined)).toBeNull();
   });
 
   test('isRetired', () => {

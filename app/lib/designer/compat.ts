@@ -23,7 +23,7 @@ import {
   type SourceOption,
 } from './catalog';
 import type { Layout } from './design';
-import type { GroupPower } from './electrical';
+import { busiestFeedAmps, type GroupPower } from './electrical';
 import { formatNumber } from '../format-number';
 
 export type Severity = 'error' | 'warning' | 'info';
@@ -156,18 +156,35 @@ export function dataVoltage(controller: ControllerOption): number | null {
   return null;
 }
 
-/** Lowest data voltage the pixel reliably reads as high */
-export function logicThreshold(pixel: PixelOption): number {
-  if (pixel.logicHighMin != null) return pixel.logicHighMin;
-  // 0.7 × VDD is the usual CMOS threshold. Pixels on a higher LED rail still
-  // run their logic from an internal ~5 V supply.
-  return 0.7 * Math.min(pixel.logicVoltage ?? 5, 5);
+/** Supply of the pixel's data input: one on a higher LED rail still runs its logic from an internal ~5 V */
+function dataSupply(pixel: PixelOption | null): number {
+  return Math.min(pixel?.logicVoltage ?? 5, 5);
 }
 
-export function levelNeed(controller: ControllerOption, pixel: PixelOption): LevelNeed {
+/** Lowest data voltage the pixel reliably reads as high, on the rail it runs from */
+export function logicThreshold(pixel: PixelOption, rail?: number): number {
+  const supply = dataSupply(pixel);
+  // 0.7 × VDD is the usual CMOS threshold
+  const threshold = pixel.logicHighMin ?? 0.7 * supply;
+  // A wide-range pixel run below its usual supply reads highs against that rail
+  return pixel.kind === 'pixel' && rail != null && rail < supply
+    ? Math.min(threshold, 0.7 * rail)
+    : threshold;
+}
+
+/** Takes its data on an RS-485 pair (A and B), so logic levels don't apply */
+export function takesDifferential(pixel: PixelOption): boolean {
+  return pixel.protocols.some((p) => p.id === 'dmx512-d');
+}
+
+export function levelNeed(
+  controller: ControllerOption,
+  pixel: PixelOption,
+  rail?: number
+): LevelNeed {
   const out = dataVoltage(controller);
-  if (out == null) return 'unknown';
-  const threshold = logicThreshold(pixel);
+  if (out == null || takesDifferential(pixel)) return 'unknown';
+  const threshold = logicThreshold(pixel, rail);
   if (out < threshold) return 'required';
   if (out - threshold < 0.5) return 'marginal';
   return 'ok';
@@ -254,6 +271,19 @@ export function evaluateController(controller: ControllerOption, input: FitInput
       'clock-pins',
       `Clocked pixels usually take two controller pins per string.`,
       `Check how many clocked outputs ${name} really offers.`
+    );
+  } else if (pixel?.clocked === true && isBoard) {
+    const pins = input.totalStrings * 2;
+    const tight =
+      controller.outputs != null &&
+      pins > controller.outputs * unitsNeeded(controller, input.totalStrings);
+    add(
+      tight ? 'warning' : 'info',
+      'clock-pins',
+      `Clocked pixels need a data pin and a clock pin for each string.`,
+      tight
+        ? `That is ${n(pins)} pins, and ${name} has ${n(controller.outputs ?? 0)} outputs. Use more boards, or one with more outputs. Strings can share a clock line only if your firmware sends to all of them at once.`
+        : `Check that your firmware can send ${n(input.totalStrings)} clocked string${input.totalStrings === 1 ? '' : 's'}.`
     );
   } else if (
     pixel &&
@@ -364,6 +394,26 @@ export function evaluateController(controller: ControllerOption, input: FitInput
     );
   }
 
+  // Differential lines: RS-485 on the pixels' side, or on the controller's
+  if (pixel && takesDifferential(pixel) && support === 'unknown') {
+    add(
+      'warning',
+      'differential-pixels',
+      `${pixel.name} takes DMX512 on a differential pair (A and B), and ${name} isn't listed as sending DMX512.`,
+      isBoard
+        ? 'Put an RS-485 transceiver on each output, not a logic-level buffer, and run firmware that sends DMX512.'
+        : 'Confirm DMX512 support with the maker before buying.'
+    );
+  }
+  if (controller.differential && !(pixel && takesDifferential(pixel))) {
+    add(
+      'info',
+      'differential-outputs',
+      `${name} has differential (long-range) outputs. Pixels can't be wired straight to those: they connect through a differential receiver board near the pixels.`,
+      `Check how many strings ${name}'s direct (local) outputs take, if it has any, and add receiver boards for the rest.`
+    );
+  }
+
   // Supply voltage. A mains unit's built-in supply is the pixel rail, so the
   // pixels have to match it; any other controller can sit on the pixel rail
   // when that is inside the range it takes.
@@ -397,21 +447,27 @@ export function evaluateController(controller: ControllerOption, input: FitInput
 
   // Current through the controller's outputs: the first power feed of each
   // string normally arrives through its output connector
-  if (power && controller.outputAmps != null && power.longest.feedAmps > controller.outputAmps) {
+  const outputLimit = controller.outputAmps ?? controller.outputFuseAmps;
+  const feedAmps = power ? busiestFeedAmps(power) : 0;
+  if (outputLimit != null && feedAmps > outputLimit) {
+    const rated =
+      controller.outputAmps == null
+        ? `fused at ${amps(outputLimit)}`
+        : `rated ${amps(outputLimit)}${controller.outputFuse ? ` (${controller.outputFuse} fuse)` : ''}`;
     add(
       'warning',
       'output-current',
-      `Each output of ${name} is rated ${amps(controller.outputAmps)}${controller.outputFuse ? ` (${controller.outputFuse} fuse)` : ''}; a power feed carries up to ${amps(power.longest.feedAmps)}.`,
-      `Plan for ${amps(controller.outputAmps)} or less per feed, or power the strings straight from the supply and take only data from ${name}.`,
+      `Each output of ${name} is ${rated}; a power feed carries up to ${amps(feedAmps)}.`,
+      `Plan for ${amps(outputLimit)} or less per feed, or power the strings from the supply, each feed through its own fuse, and take only data and ground (−) from ${name}.${controller.outputFuse ? ` Never fit a larger fuse in ${name}.` : ''}`,
       'power'
     );
   }
 
   // Logic level
-  const level: LevelNeed = pixel ? levelNeed(controller, pixel) : 'unknown';
+  const level: LevelNeed = pixel ? levelNeed(controller, pixel, voltage) : 'unknown';
   const out = dataVoltage(controller);
-  if (pixel && out != null) {
-    const threshold = logicThreshold(pixel);
+  if (pixel && out != null && !takesDifferential(pixel)) {
+    const threshold = logicThreshold(pixel, voltage);
     if (level === 'required' && !input.hasShifter) {
       add(
         'warning',
@@ -516,7 +572,13 @@ export function dataLines(layout: Layout, pixel: PixelOption | null): number {
 
 export function evaluateShifter(
   shifter: ShifterOption,
-  input: { controller: ControllerOption | null; pixel: PixelOption | null; lines: number }
+  input: {
+    controller: ControllerOption | null;
+    pixel: PixelOption | null;
+    /** Rail voltage the group runs at */
+    voltage?: number;
+    lines: number;
+  }
 ): ShifterFit {
   const { controller, pixel } = input;
   const issues: Issue[] = [];
@@ -527,7 +589,15 @@ export function evaluateShifter(
   if (shifter.channels == null) {
     add('info', 'shifter-channels', `${shifter.name}'s channel count isn't recorded.`);
   }
-  if (shifter.differential && !controller?.differential) {
+  const differential = pixel != null && takesDifferential(pixel);
+  if (differential && !shifter.differential) {
+    add(
+      'warning',
+      'shifter-single-ended',
+      `${pixel.name} takes its data on a differential pair (A and B); ${shifter.name} drives a single wire.`,
+      'Choose an RS-485 transceiver instead.'
+    );
+  } else if (shifter.differential && !differential && !controller?.differential) {
     add(
       'warning',
       'shifter-differential',
@@ -535,8 +605,9 @@ export function evaluateShifter(
       'It pairs with a controller that has differential (long-range) outputs.'
     );
   }
-  const logic = pixel?.logicVoltage ?? 5;
-  if (shifter.maxVoltage != null && shifter.maxVoltage < logic - 0.01) {
+  const logic = dataSupply(pixel);
+  // An RS-485 pair has its own levels, whatever the transceiver runs on
+  if (!differential && shifter.maxVoltage != null && shifter.maxVoltage < logic - 0.01) {
     add(
       'error',
       'shifter-voltage',
@@ -575,7 +646,7 @@ export function evaluateShifter(
       'Choose a buffer made to drive a line, such as a 74HCT or 74AHCT part.'
     );
   }
-  if (controller && pixel && levelNeed(controller, pixel) === 'ok') {
+  if (controller && pixel && levelNeed(controller, pixel, input.voltage) === 'ok') {
     add(
       'info',
       'shifter-unneeded',
@@ -646,11 +717,12 @@ export function evaluateConnector(
       `${connector.name} is rated ${volts(connector.maxVoltage)}; the pixels run on ${volts(voltage)}.`
     );
   }
-  if (power && connector.contactAmps != null && power.longest.feedAmps > connector.contactAmps) {
+  const feedAmps = power ? busiestFeedAmps(power) : 0;
+  if (connector.contactAmps != null && feedAmps > connector.contactAmps) {
     add(
       'warning',
       'connector-current',
-      `${connector.name}'s contacts are rated ${amps(connector.contactAmps)}; each power feed carries up to ${amps(power.longest.feedAmps)}.`,
+      `${connector.name}'s contacts are rated ${amps(connector.contactAmps)}; each power feed carries up to ${amps(feedAmps)}.`,
       'Lower the amps per feed (more injection points), or run power through a heavier connector.'
     );
   }

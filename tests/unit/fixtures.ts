@@ -134,6 +134,13 @@ export const PIXELS: BaseEntry[] = [
     data: { clocked: true },
     electrical: { led_voltage: '3-7.5V', supply_voltage: '5V', channel_current: '18mA' },
   }),
+  // Takes DMX512 on an RS-485 pair
+  entry('dmx24', {
+    name: 'DMX24',
+    color: { order: 'RGB' },
+    data: { protocol: 'dmx512-d', clocked: false },
+    electrical: { led_voltage: '24V', channel_current: '10mA' },
+  }),
   entry('bare', { name: 'BARE' }),
 ];
 
@@ -623,6 +630,7 @@ export const fixtureProtocols: BaseEntry[] = [
   entry('ws2811', { name: 'WS2811', aliases: ['WS281x'], signal: 'single-wire' }),
   entry('apa102', { name: 'APA102', signal: 'clocked' }),
   entry('hd108', { name: 'HD108', signal: 'clocked' }),
+  entry('dmx512-d', { name: 'DMX512 (differential)', signal: 'differential' }),
 ];
 
 export function fixtureDatabase(): Database {

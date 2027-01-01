@@ -32,9 +32,11 @@ import {
   gaugeAmps,
   SUPPLY_LOAD_FACTOR,
   SUPPLY_MAX_AMPS,
+  wholeStringSupplies,
   wireFor,
   type GroupPower,
   type Rail,
+  type StringLoad,
   type WireRow,
 } from './electrical';
 import { formatNumber } from '../format-number';
@@ -683,6 +685,19 @@ export function choosePowerParts(input: {
 // ---------------------------------------------------------------------------
 // Checks
 
+/** How to share a rail between supplies, which depends on whether whole strings fit them */
+function splitAdvice(strings: StringLoad[], supplies: number, supplyWatts: number): string {
+  const never =
+    'Never connect the positive (+) outputs of two supplies together, but do connect all the grounds (−) together.';
+  const whole = wholeStringSupplies(strings, supplyWatts);
+  if (whole != null && whole <= supplies) return `Give each supply its own strings. ${never}`;
+  const why =
+    whole != null
+      ? `Whole strings don't divide evenly between these supplies. Either use ${whole}, so that each string stays on one supply, or split strings between them.`
+      : 'A string here needs more than one supply.';
+  return `${why} Wherever a string changes supply, cut its positive (+) line between the last feed from one supply and the first feed from the next, insulate the cut ends, and leave ground (−) and data unbroken. ${never}`;
+}
+
 /** What there is to say about the chosen power parts. System-wide: none belongs to one group. */
 export function powerPartIssues(
   parts: PowerParts,
@@ -725,7 +740,7 @@ export function powerPartIssues(
           slot: 'supply',
           rail: rail.voltage,
           message: `The ${volts(rail.voltage)} rail is split across ${rail.supply.count} supplies of ${n(rail.supply.watts)} W.`,
-          fix: 'Give each supply its own strings. Never connect the positive (+) outputs of two supplies together, but do connect all the grounds (−).',
+          fix: splitAdvice(rail.strings, rail.supply.count, rail.supply.watts),
         });
       }
       return;
@@ -737,7 +752,7 @@ export function powerPartIssues(
         slot: 'supply',
         rail: rail.voltage,
         message: `The ${volts(rail.voltage)} rail needs ${pick.count} × ${supply.name} (${n(supply.watts)} W each).`,
-        fix: 'Give each supply its own strings. Never connect the positive (+) outputs of two supplies together, but do connect all the grounds (−).',
+        fix: splitAdvice(rail.strings, pick.count, supply.watts),
       });
     }
     if (supply.amps > SUPPLY_MAX_AMPS + 1e-9) {

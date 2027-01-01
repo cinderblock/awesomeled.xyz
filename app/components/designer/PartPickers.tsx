@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { CircleCheck, CircuitBoard, MonitorPlay, Search } from 'lucide-react';
 import {
+  busiestFeedAmps,
   evaluateConnector,
   evaluateShifter,
   evaluateSource,
@@ -71,7 +72,7 @@ export function HostPicker({ use, group, source, onSelect }: HostPickerProps) {
           controller.buffered === false &&
           group.pixel != null &&
           !group.shifter &&
-          levelNeed(on, group.pixel) === 'required',
+          levelNeed(on, group.pixel, group.voltage) === 'required',
       };
     })
     .sort(
@@ -169,12 +170,13 @@ export function ShifterPicker({ shifters, group, onSelect }: ShifterPickerProps)
       const fit = evaluateShifter(shifter, {
         controller: group.controller,
         pixel: group.pixel,
+        voltage: group.voltage,
         lines: group.dataLines,
       });
       const cost = costOf(shifter.price, fit.qty);
-      // Parts that can't read the controller or drive the cable go last
-      const doubts = fit.issues.filter(
-        (i) => i.code === 'shifter-threshold' || i.code === 'shifter-drive'
+      // Parts that can't read the controller, drive the cable, or make the pixels' signal go last
+      const doubts = fit.issues.filter((i) =>
+        ['shifter-threshold', 'shifter-drive', 'shifter-single-ended'].includes(i.code)
       ).length;
       // Neither flagged nor vouched for: a fact the checks need isn't recorded
       const unjudged = shifter.inputHighMin == null || shifter.buffered == null;
@@ -304,7 +306,7 @@ export function ConnectorPicker({ connectors, group, outdoor, onSelect }: Connec
   const fits = rows.filter((r) => r.fit.ok || r.connector.id === selectedId);
   const unfit = rows.filter((r) => !r.fit.ok && r.connector.id !== selectedId);
   const wires = wiresNeeded(group.pixel);
-  const feed = group.power?.longest.feedAmps;
+  const feed = group.power ? busiestFeedAmps(group.power) : undefined;
 
   const row = ({ connector: c, fit }: (typeof rows)[number], selectable: boolean) => {
     const selected = c.id === selectedId;

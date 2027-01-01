@@ -33,7 +33,11 @@ import {
 import { buildBom, type Bom } from './bom';
 import { layoutTotal, STANDALONE, type Design, type GroupDesign, type Layout } from './design';
 import {
+  CIRCUIT_LOAD_FACTOR,
+  circuitsFor,
   effectiveVoltage,
+  MAINS_VOLTS,
+  mainsAmps,
   maxFps,
   maxPixelsForFps,
   planGroup,
@@ -319,16 +323,20 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
         severity: 'info',
         code: 'injection',
         slot: 'power',
-        message: `${layout.lengths ? 'The longest string' : 'Each string'} needs power at ${n(s.feeds)} points — about every ${n(s.spacing)} pixels — to keep each feed at ${n(design.feedAmps, 1)} A or less.`,
+        message: `${layout.lengths ? 'The longest string' : 'Each string'} needs power at ${s.feeds === 2 ? 'both ends' : `${n(s.feeds)} points — both ends and about every ${n(s.spacing)} pixels between them —`} to keep each feed at ${n(design.feedAmps, 1)} A or less.`,
       });
     }
-    if (power && !power.longest.wire.ok && power.longest.wire.dropFraction > WIRE_DROP_FRACTION) {
-      const w = power.longest.wire;
+    // Any string can have the worst feed: a shorter one may have fewer
+    const lossy = (power?.strings ?? [])
+      .filter((s) => !s.wire.ok && s.wire.dropFraction > WIRE_DROP_FRACTION)
+      .sort((a, b) => b.wire.dropFraction - a.wire.dropFraction)[0];
+    if (lossy) {
+      const w = lossy.wire;
       add({
         severity: 'warning',
         code: 'wire-run',
         slot: 'power',
-        message: `Over ${n(design.wireMeters, 1)} m, ${plan.wireChosen ? '' : 'even '}${w.awg} AWG loses ${n(w.dropFraction * 100)}% of the ${n(g.voltage, 1)} V rail at ${n(power.longest.feedAmps, 1)} A (the target is ${n(WIRE_DROP_FRACTION * 100)}%).`,
+        message: `Over ${n(design.wireMeters, 1)} m, ${plan.wireChosen ? '' : 'even '}${w.awg} AWG loses ${n(w.dropFraction * 100)}% of the ${n(g.voltage, 1)} V rail at ${n(lossy.feedAmps, 1)} A (the target is ${n(WIRE_DROP_FRACTION * 100)}%).`,
         fix: plan.wireChosen
           ? 'Choose a heavier wire, move the supply closer, or split the feeds further.'
           : 'Move the supply closer, split the feeds further, or use a higher-voltage pixel.',
@@ -364,7 +372,7 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
     // Level shifter
     const lines = dataLines(layout, pixel);
     const shifterFit = g.shifter
-      ? evaluateShifter(g.shifter, { controller: g.controller, pixel, lines })
+      ? evaluateShifter(g.shifter, { controller: g.controller, pixel, voltage: g.voltage, lines })
       : null;
     shifterFit?.issues.forEach(add);
 
@@ -432,7 +440,11 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
       const p = groups[index].power;
       if (!p) continue;
       for (const s of p.strings) {
-        through += Math.min(s.feedAmps, use.controller.outputAmps ?? Infinity) * s.count;
+        through +=
+          Math.min(
+            s.feedAmps,
+            use.controller.outputAmps ?? use.controller.outputFuseAmps ?? Infinity
+          ) * s.count;
       }
     }
     const perUnit = through / use.units;
@@ -463,6 +475,27 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
       slot: 'power',
       message: `Above about ${POWER_ADVISORY_WATTS} W, wire gauge, fusing, and power injection start to matter (this design can draw ${n(power.maxWatts)} W).`,
       fix: 'Follow the feed, fuse, and wire guidance below, and read up or ask experienced builders before ordering.',
+    });
+  }
+  // What the supplies take from the wall
+  const wallAmps = power.rails.reduce(
+    (sum, rail, i) => sum + mainsAmps(rail.designWatts, powerParts.supplies[i].supply),
+    0
+  );
+  const circuits = circuitsFor(wallAmps, 15);
+  if (circuits > 1) {
+    const larger = circuitsFor(wallAmps, 20);
+    const split =
+      larger === 1
+        ? `Use one 20 A circuit, or split them between ${circuits} circuits of 15 A, each on its own breaker`
+        : `Split them between at least ${circuits} circuits of 15 A${larger < circuits ? `, or ${larger} of 20 A` : ''}, each on its own breaker`;
+    const plain = powerParts.supplies.some((pick) => !pick.supply?.pfc);
+    system.push({
+      severity: 'warning',
+      code: 'mains-circuit',
+      slot: 'supply',
+      message: `The supplies draw about ${n(wallAmps)} A from ${MAINS_VOLTS} V mains, more than one 15 A household circuit can carry for hours (${n(15 * CIRCUIT_LOAD_FACTOR)} A).`,
+      fix: `${split} and with nothing else on it. Put no more than ${n(15 * CIRCUIT_LOAD_FACTOR)} A on any 15 A outlet or power strip.${plain ? ' Supplies with power-factor correction (PFC) would cut this current roughly in half.' : ''} On 230 V it is about half.`,
     });
   }
   if (power.rails.length > 1) {

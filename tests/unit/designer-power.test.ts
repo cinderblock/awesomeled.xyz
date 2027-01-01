@@ -342,7 +342,7 @@ describe('wire', () => {
 });
 
 describe('a design with the database’s power parts', () => {
-  // 8 × 500 RGB5: 1200 W at 5 V, 64 feeds of 3.75 A
+  // 8 × 500 RGB5: 1200 W at 5 V, 72 feeds of 3.75 A or less
   const a = analyze('p=rgb5&x=8&n=500&c=big16');
   const parts = a.powerParts;
 
@@ -352,13 +352,13 @@ describe('a design with the database’s power parts', () => {
     expect(parts.supplies[0].supply?.id).toBe('box5-300');
     expect(parts.fuse?.id).toBe('ato-cheap');
     expect(parts.fuseChosen).toBe(false);
-    expect(parts.fuseUse).toEqual([{ rating: 5, qty: 64 }]);
+    expect(parts.fuseUse).toEqual([{ rating: 5, qty: 72 }]);
     expect(parts.holder?.id).toBe('block12');
     expect(parts.holderUnits).toBe(6);
     expect(parts.wireChosen).toBeNull();
     // 18 AWG would lose 6% over 2 m; the 16 AWG pair is the thinnest that doesn't
     expect(parts.wires.map((w) => [w.wire.id, w.feeds, w.purchase.spools])).toEqual([
-      ['pair16', 64, 5],
+      ['pair16', 72, 5],
     ]);
     expect(parts.bareWire).toEqual([]);
     expect(a.groups[0].power?.longest.wire).toMatchObject({ awg: 16, wireId: 'pair16', ok: true });
@@ -368,9 +368,9 @@ describe('a design with the database’s power parts', () => {
   test('they are priced lines of the parts list', () => {
     expect(line(a, 'supply:box5-300')).toMatchObject({ section: 'parts', qty: 5, totalUSD: 200 });
     const fuse = line(a, 'fuse:ato-cheap:5');
-    expect(fuse.qty).toBe(64);
+    expect(fuse.qty).toBe(72);
     expect(fuse.name).toBe('ato-cheap, 5 A');
-    expect(fuse.totalUSD).toBeCloseTo(12.8, 6);
+    expect(fuse.totalUSD).toBeCloseTo(14.4, 6);
     expect(fuse.priceNote).toBe('Shop price for one rating of the series at 100+');
     expect(line(a, 'holder:block12')).toMatchObject({
       category: 'Fuse block',
@@ -379,7 +379,7 @@ describe('a design with the database’s power parts', () => {
     });
     const wire = line(a, 'wire:pair16');
     expect(wire).toMatchObject({ qty: 5, unit: 'spools', totalUSD: 200 });
-    expect(wire.detail).toBe('2 m per feed, 64 feeds: 128 m, sold by the 30 m spool');
+    expect(wire.detail).toBe('2 m per feed, 72 feeds: 144 m, sold by the 30 m spool');
     expect(a.bom.lines.some((l) => l.section === 'extras')).toBe(false);
   });
 
@@ -390,11 +390,26 @@ describe('a design with the database’s power parts', () => {
     expect(split.message).toBe('The 5 V rail needs 5 × BOX5-300 (300 W each).');
   });
 
+  test('the advice for a split rail depends on whether whole strings fit the supplies', () => {
+    // 150 W strings: one to a 300 W supply, so five supplies can't take eight of them whole
+    const cut = issue(a, 'supply-split').fix ?? '';
+    expect(cut).toContain('Either use 8, so that each string stays on one supply');
+    expect(cut).toContain('cut its positive (+) line between the last feed from one supply');
+    expect(cut).toContain('Never connect the positive (+) outputs');
+    // 60 W strings: four to a supply
+    const whole = issue(analyze('p=rgb5&x=8&n=200&c='), 'supply-split').fix ?? '';
+    expect(whole).toStartWith('Give each supply its own strings.');
+    // One string that no single supply can run
+    const one = issue(analyze('p=rgb5&x=1&n=1500&c='), 'supply-split').fix ?? '';
+    expect(one).toStartWith('A string here needs more than one supply.');
+    expect(one).toContain('cut its positive (+) line between the last feed from one supply');
+  });
+
   test('outdoors the sealed parts are chosen', () => {
     const out = analyze('p=rgb5&x=8&n=500&c=big16&o=1').powerParts;
     expect(out.supplies[0].supply?.id).toBe('sealed5-300');
     expect(out.holder?.id).toBe('inline20');
-    expect(out.holderUnits).toBe(64);
+    expect(out.holderUnits).toBe(72);
     expect(out.wires.map((w) => w.wire.id)).toEqual(['marine14']);
   });
 
@@ -406,7 +421,7 @@ describe('a design with the database’s power parts', () => {
     expect(bare.powerParts.supplies[0].supply).toBeNull();
     expect(bare.powerParts.fuse).toBeNull();
     expect(bare.powerParts.wires).toEqual([]);
-    expect(bare.powerParts.bareWire).toEqual([{ awg: 16, feeds: 64 }]);
+    expect(bare.powerParts.bareWire).toEqual([{ awg: 16, feeds: 72 }]);
     expect(bare.issues.some((i) => /-none$/.test(i.code))).toBe(false);
     const split = bare.issues.find((i) => i.code === 'supply-split');
     expect(split?.message).toBe('The 5 V rail is split across 5 supplies of 300 W.');
@@ -423,11 +438,11 @@ describe('parts the builder chose', () => {
     expect(parts.fuseChosen).toBe(true);
     expect(parts.holder?.id).toBe('mini-inline');
     expect(parts.holderChosen).toBe(true);
-    expect(parts.holderUnits).toBe(64);
+    expect(parts.holderUnits).toBe(72);
     expect(parts.wireChosen?.id).toBe('pair14');
     expect(parts.wires.map((w) => w.wire.id)).toEqual(['pair14']);
     expect(line(a, 'supply:box5-500').qty).toBe(3);
-    expect(line(a, 'fuse:mini:5').qty).toBe(64);
+    expect(line(a, 'fuse:mini:5').qty).toBe(72);
     expect(line(a, 'holder:mini-inline').category).toBe('Fuse holder');
     expect(line(a, 'wire:pair14').qty).toBe(5);
   });
@@ -503,7 +518,7 @@ describe('parts the builder chose', () => {
   test('a holder too light for the fuses is a warning', () => {
     // 20 A feeds take 25 A fuses; the in-line holder is good for 20 A
     const a = analyze('p=rgb5&x=1&n=1000&c=&a=20&fh=inline20');
-    expect(a.powerParts.fuseUse).toEqual([{ rating: 25, qty: 3 }]);
+    expect(a.powerParts.fuseUse).toEqual([{ rating: 25, qty: 4 }]);
     expect(issue(a, 'holder-current').severity).toBe('warning');
   });
 

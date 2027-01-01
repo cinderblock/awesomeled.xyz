@@ -1,24 +1,31 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  buildPixelOption,
+  busiestFeedAmps,
   channelsPerPixel,
+  circuitsFor,
   copperOhmsPerMeter,
   effectiveVoltage,
   fuseFor,
   gaugeAmps,
+  mainsAmps,
   maxFps,
   maxPixelsForFps,
+  pixelMaxAmps,
+  pixelMaxWatts,
   planGroup,
   planString,
   planSupply,
   planSystem,
   powerWarning,
   universesFor,
+  wholeStringSupplies,
   wireFor,
   WIRE_DROP_FRACTION,
   WIRE_GAUGES,
   type PowerSettings,
 } from '../../app/lib/designer';
-import { fixtureIndex, must } from './fixtures';
+import { entry, fixtureIndex, must } from './fixtures';
 
 const index = fixtureIndex();
 const rgb5 = must(index.pixels, 'rgb5'); // 3 × 20 mA at 5 V = 60 mA, 0.3 W
@@ -147,7 +154,8 @@ describe('string power and injection', () => {
   test('long strings get more feeds, each under the limit', () => {
     const s = planString(500, 8, 0.06, 5, full); // 30 A
     expect(s.maxAmps).toBeCloseTo(30, 9);
-    expect(s.feeds).toBe(8);
+    // Eight sections of 3.75 A between nine feeds; the two end feeds carry half
+    expect(s.feeds).toBe(9);
     expect(s.feedAmps).toBeCloseTo(3.75, 9);
     expect(s.feedAmps).toBeLessThanOrEqual(full.feedAmps);
     expect(s.spacing).toBe(63);
@@ -155,15 +163,48 @@ describe('string power and injection', () => {
     expect(s.count).toBe(8);
   });
 
+  test('two feeds, one at each end, share a string equally', () => {
+    const s = planString(150, 1, 0.0495, 5, full); // 7.4 A
+    expect(s.feeds).toBe(2);
+    expect(s.feedAmps).toBeCloseTo(7.425 / 2, 9);
+    expect(s.spacing).toBe(150);
+  });
+
+  test('no feed carries more than planned when the strip’s copper joins them', () => {
+    // Between two feeds held at the same voltage, a pixel's current splits by distance
+    for (const pixels of [90, 300, 437, 600]) {
+      const amps = 0.0495;
+      const s = planString(pixels, 1, amps, 5, full);
+      const at = Array.from({ length: s.feeds }, (_, i) =>
+        s.feeds === 1 ? 0 : Math.round((i * (pixels - 1)) / (s.feeds - 1))
+      );
+      const carried = at.map(() => 0);
+      for (let p = 0; p < pixels; p++) {
+        const right = at.findIndex((f) => f >= p);
+        if (right < 0) carried[at.length - 1] += amps;
+        else if (at[right] === p || right === 0) carried[right] += amps;
+        else {
+          const share = (p - at[right - 1]) / (at[right] - at[right - 1]);
+          carried[right] += amps * share;
+          carried[right - 1] += amps * (1 - share);
+        }
+      }
+      expect(carried.reduce((a, b) => a + b, 0)).toBeCloseTo(s.designAmps, 6);
+      // One pixel of slack, for feeds that fall between two
+      expect(Math.max(...carried)).toBeLessThanOrEqual(s.feedAmps + amps);
+      expect(s.feedAmps).toBeLessThanOrEqual(full.feedAmps);
+    }
+  });
+
   test('designing for lower brightness cuts feeds, but never the maximum', () => {
     const dim = planString(500, 1, 0.06, 5, { ...full, brightness: 30 });
     expect(dim.maxAmps).toBeCloseTo(30, 9);
     expect(dim.designAmps).toBeCloseTo(9, 9);
-    expect(dim.feeds).toBe(3);
+    expect(dim.feeds).toBe(4);
   });
 
   test('a higher feed limit means fewer feeds', () => {
-    expect(planString(500, 1, 0.06, 5, { ...full, feedAmps: 10 }).feeds).toBe(3);
+    expect(planString(500, 1, 0.06, 5, { ...full, feedAmps: 10 }).feeds).toBe(4);
   });
 });
 
@@ -177,7 +218,7 @@ describe('group power', () => {
     expect(g.designAmps).toBeCloseTo(240, 6);
     expect(g.idleWatts).toBeCloseTo(20, 6); // 1 mA × 5 V × 4000
     expect(g.strings).toHaveLength(1);
-    expect(g.totalFeeds).toBe(64);
+    expect(g.totalFeeds).toBe(72);
   });
 
   test('varied lengths are planned per distinct length, longest first', () => {
@@ -193,8 +234,31 @@ describe('group power', () => {
       [80, 1],
     ]);
     expect(g.longest.pixels).toBe(200);
-    // 12 A -> 3 feeds; 9 A -> 3 feeds each; 4.8 A -> 2 feeds
-    expect(g.totalFeeds).toBe(3 + 3 * 2 + 2);
+    // 12 A -> 4 feeds; 9 A -> 4 feeds each; 4.8 A -> 2 feeds
+    expect(g.totalFeeds).toBe(4 + 4 * 2 + 2);
+  });
+
+  test('the busiest feed can be on a shorter string', () => {
+    // 4.2 A splits between two feeds; 3.6 A stays in one
+    const g = planGroup(rgb5, { strings: 2, perString: 70, lengths: [70, 60] }, 5, full);
+    expect(g.longest.feedAmps).toBeCloseTo(2.1, 9);
+    expect(busiestFeedAmps(g)).toBeCloseTo(3.6, 9);
+  });
+
+  test('a maker’s wattage holds on every rail; a channel current does too, as current', () => {
+    const watts = buildPixelOption(
+      entry('w', {
+        color: { order: 'RGB' },
+        electrical: { led_voltage: '24-48V', wattage: '2.4W' },
+      })
+    );
+    expect(pixelMaxAmps(watts, 24)).toBeCloseTo(0.1, 9);
+    expect(pixelMaxAmps(watts, 48)).toBeCloseTo(0.05, 9);
+    expect(pixelMaxWatts(watts, 48)).toBeCloseTo(2.4, 9);
+    expect(planGroup(watts, { strings: 1, perString: 100 }, 48, full).maxWatts).toBeCloseTo(240, 6);
+    // Constant-current channels: the rail's extra volts are spent as heat
+    const amps = must(index.pixels, 'ic-ic12');
+    expect(pixelMaxAmps(amps, 5)).toBeCloseTo(pixelMaxAmps(amps, 12), 9);
   });
 
   test('idle draw is unknown without a quiescent current', () => {
@@ -220,6 +284,47 @@ describe('supplies', () => {
     expect(planSupply(1200, 5)).toEqual({ count: 5, watts: 300 });
     // 333 W -> 416 W -> 2 × 250 W
     expect(planSupply(333, 5)).toEqual({ count: 2, watts: 250 });
+  });
+
+  test('whole strings per supply: the largest first, at 80% of the rating', () => {
+    // 300 W supplies take 240 W each
+    expect(wholeStringSupplies([{ watts: 60, count: 8 }], 300)).toBe(2);
+    // 150 W strings leave 90 W unused in each
+    expect(wholeStringSupplies([{ watts: 150, count: 8 }], 300)).toBe(8);
+    // ...which shorter strings can fill
+    expect(
+      wholeStringSupplies(
+        [
+          { watts: 90, count: 2 },
+          { watts: 150, count: 2 },
+        ],
+        300
+      )
+    ).toBe(2);
+    // One string is more than a supply can run
+    expect(wholeStringSupplies([{ watts: 300, count: 1 }], 300)).toBeNull();
+    expect(wholeStringSupplies([], 300)).toBe(0);
+  });
+
+  test('household circuits run at 80% of the breaker', () => {
+    expect(circuitsFor(12, 15)).toBe(1);
+    expect(circuitsFor(12.1, 15)).toBe(2);
+    expect(circuitsFor(16, 20)).toBe(1);
+    expect(circuitsFor(16.1, 20)).toBe(2);
+  });
+
+  test('current from the wall depends on power-factor correction', () => {
+    const plain = { watts: 300, efficiency: 0.8, pfc: false, inputAmps: 6.8, mainsOnly: null };
+    // The maker's full-load figure, scaled to the load: 1,200 W is four full units
+    expect(mainsAmps(1200, plain)).toBeCloseTo(27.2, 9);
+    // Without that figure, twice what the watts suggest
+    expect(mainsAmps(1200, { ...plain, inputAmps: null })).toBeCloseTo(25, 9);
+    // One that runs on 230 V only states its current there, which says nothing about 120 V
+    expect(mainsAmps(1200, { ...plain, mainsOnly: 230 })).toBeCloseTo(25, 9);
+    // With correction the watts decide, not the maker's worst case
+    expect(mainsAmps(1200, { ...plain, pfc: true })).toBeCloseTo(1200 / 0.8 / 0.95 / 120, 9);
+    // No supply chosen: 85% efficient and uncorrected
+    expect(mainsAmps(1200, null)).toBeCloseTo(1200 / 0.85 / 0.5 / 120, 9);
   });
 
   test('higher rails carry more per supply', () => {
@@ -253,6 +358,10 @@ describe('system power', () => {
     expect(power.rails[0].maxWatts).toBeCloseTo(120, 6);
     expect(power.rails[0].designAmps).toBeCloseTo(24, 6);
     expect(power.rails[0].supply).toEqual({ count: 1, watts: 150 });
+    expect(power.rails[0].strings.map((s) => [Math.round(s.watts), s.count])).toEqual([
+      [30, 1],
+      [90, 1],
+    ]);
     expect(power.idleComplete).toBe(true);
   });
 

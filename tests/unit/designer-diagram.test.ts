@@ -72,7 +72,7 @@ describe('diagram layout', () => {
     expect(text(box(model, 'controller-big16'))).toContain('Big16');
     expect(text(box(model, 'controller-big16'))).toContain('8 of 16 outputs');
     expect(text(box(model, 'group-0'))).toContain('8 × 500 = 4,000 pixels');
-    expect(text(box(model, 'group-0'))).toContain('power at 8 points per string');
+    expect(text(box(model, 'group-0'))).toContain('power at 9 points per string');
     expect(text(box(model, 'supply-5'))).toContain('5 V supply: 5 × 300 W or more');
     expect(model.labels.find((l) => l.kind === 'title')?.text).toBe('My rig');
     expect(model.labels.find((l) => l.kind === 'credit')?.text).toContain('awesomeled');

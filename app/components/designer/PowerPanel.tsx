@@ -429,7 +429,9 @@ export function PowerPanel({
                         'the start only'
                       ) : (
                         <>
-                          <strong>{s.feeds} points</strong>, about every {fmtInt(s.spacing)} px (
+                          <strong>{s.feeds === 2 ? 'both ends' : `${s.feeds} points`}</strong>
+                          {s.feeds > 2 && `: both ends and about every ${fmtInt(s.spacing)} px`} (
+                          {s.feeds > 2 && 'up to '}
                           {fmtAmps(s.feedAmps)} each)
                         </>
                       )}
@@ -609,8 +611,9 @@ export function PowerPanel({
             more than {SUPPLY_MAX_AMPS} A each; a fuse is rated at least{' '}
             {fmtInt((FUSE_MARGIN - 1) * 100)}% above its feed’s current; feed wire may lose up to{' '}
             {fmtInt(WIRE_DROP_FRACTION * 100)}% of the rail over {fmtMeters(design.wireMeters)} one
-            way and must be rated for at least its fuse’s current. These are starting points, not an
-            electrical design.
+            way and must be rated for at least its fuse’s current. The voltage lost along the strip
+            itself isn’t counted: if white looks dim or orange far from a feed, add feeds. These are
+            starting points, not an electrical design.
           </p>
         </>
       )}
