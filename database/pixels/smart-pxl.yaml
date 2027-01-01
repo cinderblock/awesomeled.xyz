@@ -78,6 +78,7 @@ datasheet:
 electrical:
   led_voltage: 24-48V
   led_voltage_notes: Input voltage of the dot. PXL40 dots are 24V only; PXL60 and PXL100x25 dots are made in 24V and 48V versions
+  wattage: 2.23W
 images:
   - file: smart-pxl.webp
     source: https://www.enttec.com/product/led-pixel-dot-lights/hi-res-smart-pxl40p-rgb-led-pixel-dot-strings/
@@ -164,6 +165,13 @@ sources:
     - url: https://cdn.enttec.com/pdf/assets/73030/73030_SMART_PXL_100x25_DATASHEET.pdf
       retrieved: '2026-12-10'
       notes: "SMART PXL100x25: 'Available in 24V and 48V for RGB and RGBW'; the SMART PXL60 has separate 24V and 48V datasheets"
+  electrical.wattage:
+    - url: https://cdn.enttec.com/pdf/assets/73030/73030_SMART_PXL_100x25_DATASHEET.pdf
+      retrieved: '2027-01-01'
+      notes: "SMART PXL100x25: 'Maximum Power per Dot RGB: 2.23W' at both 24V and 48V, the highest of the RGB dots and the figure given here; 'Maximum Current Draw per Dot' 95mA at 24V, 40mA at 48V"
+    - url: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_48V_DATASHEET.pdf
+      retrieved: '2027-01-01'
+      notes: "SMART PXL60 (48V): 'Maximum Power per Dot RGB: 2.2W RGBW: 2.7W'; the 24V sheet gives 1.6W and 2.1W. PXL40 dots take 1.6W (RGB) or 1.8W (RGBW)"
   variants:
     - url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
       retrieved: '2026-12-10'

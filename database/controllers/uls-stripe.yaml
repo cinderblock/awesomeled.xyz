@@ -28,7 +28,9 @@ outputs:
 power:
   connector: PowerCON
   ac: true
-  output_voltage: [5, 12]
+  output_voltage:
+    - 5
+    - 12
   current:
     max: 18 # at 12 V; 14 A at 5 V
 images:
