@@ -32,12 +32,14 @@ test.describe('On paper', () => {
     await expect(page.getByRole('searchbox')).toBeHidden();
     await expect(page.locator('.data-table-tools').first()).toBeHidden();
     await expect(page.locator('.data-table-container input:visible')).toHaveCount(0);
-    // Dates, not "15 days ago"
-    const printed = await page
-      .locator('td[data-col="updated"] time')
-      .first()
-      .evaluate((time) => getComputedStyle(time, '::after').content);
-    expect(printed).toMatch(/^"\d{4}-\d{2}-\d{2}"$/);
+    // Dates, not "15 days ago". Until the table gets to swapping its dates for
+    // those words, a cell holds the date itself and nothing to print instead
+    const printed = () =>
+      page
+        .locator('td[data-col="updated"] time')
+        .first()
+        .evaluate((time) => getComputedStyle(time, '::after').content);
+    await expect.poll(printed).toMatch(/^"\d{4}-\d{2}-\d{2}"$/);
     // What the list was narrowed to stays
     await expect(page.locator('.data-table-filter-tag')).toContainText('GRB');
     expect(await cutOff(page)).toBe(0);
