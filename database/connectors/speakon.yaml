@@ -28,12 +28,12 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 5.3
+    price: 5.2
     sku: NL4FXX-W-L
 price_source:
   notes: One 4-pole speakON female cable connector for 10-16 mm cable. Thomann US price, excl. sales tax.
   part: '563043'
-  retrieved: '2026-11-18'
+  retrieved: '2027-01-01'
   url: https://www.thomannmusic.com/neutrik_nl4fxx_w_l.htm
   vendor: Thomann
 ratings:

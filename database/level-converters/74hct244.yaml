@@ -45,15 +45,15 @@ physical:
     - VSSOP-20
 price:
   - qty: 1
-    price: 2.015
+    price: 1.734
     sku: SN74HCT244N
   - qty: 1000
     price: 0.702
     sku: SN74HCT244N
 price_source:
   notes: list price
-  retrieved: '2026-11-18'
-  url: https://www.ti.com/product/SN74HCT244
+  retrieved: '2027-01-01'
+  url: https://www.ti.com/product/SN74HCT244/part-details/SN74HCT244N
   vendor: TI
 sources:
   aliases:

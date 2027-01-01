@@ -32,12 +32,12 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 5.9
+    price: 5.7
     sku: NC5MXX
 price_source:
   notes: One Neutrik 5-pole male XLR cable connector. Thomann US price, excl. sales tax.
   part: '283114'
-  retrieved: '2026-11-18'
+  retrieved: '2027-01-01'
   url: https://www.thomannmusic.com/neutrik_nc5_mxx.htm
   vendor: Thomann
 ratings:

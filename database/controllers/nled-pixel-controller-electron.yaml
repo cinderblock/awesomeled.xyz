@@ -3,7 +3,7 @@ status: active
 creator:
   name: Northern Lights Electronic Design
   url: https://store.nledshop.com
-  page: https://store.nledshop.com/index.php/nled-pixel-controller-electron-flow-toys-wearables.html
+  page: https://store.nledshop.com/product/en-gb/nled-pixel-controller-electron-flow-toys-wearables
 notes: On board 3 Axis Accelerometer, programmable for wearables and standalone. Plays up to 768 channels (256 RGB pixels) from 16MB of onboard flash; live control over USB takes 512 channels with the standard firmware; optional WiFi/Bluetooth add-on modules available. Output connector is user-selectable at order time.
 inputs:
   physical:
@@ -94,13 +94,13 @@ features:
   - Optional WiFi/Bluetooth add-on modules
 images:
   - file: nled-pixel-controller-electron.webp
-    source: https://store.nledshop.com/index.php/nled-pixel-controller-electron-flow-toys-wearables.html
+    source: https://store.nledshop.com/product/en-gb/nled-pixel-controller-electron-flow-toys-wearables
     credit: Northern Lights Electronic Design
 price: 30
 price_source:
   notes: base board with unpopulated solder-pad output; header +$0.50, screw terminal +$1.50
-  retrieved: '2026-11-18'
-  url: https://store.nledshop.com/index.php/nled-pixel-controller-electron-flow-toys-wearables.html
+  retrieved: '2027-01-01'
+  url: https://store.nledshop.com/product/en-gb/nled-pixel-controller-electron-flow-toys-wearables
   vendor: Northern Lights Electronic Design
 related:
   - type: related
@@ -115,9 +115,9 @@ software:
     - NLED AllPixMatrix
 sources:
   status:
-    url: https://store.nledshop.com/index.php/nled-pixel-controller-electron-flow-toys-wearables.html
-    retrieved: '2026-11-18'
-    notes: '"Availability: 88 In stock", as low as $30.00'
+    url: https://store.nledshop.com/product/en-gb/nled-pixel-controller-electron-flow-toys-wearables
+    retrieved: '2027-01-01'
+    notes: '"Availability: 88", $30.00'
   software.works_with:
     - url: https://github.com/NLED/allpixmatrix
       retrieved: '2026-11-18'

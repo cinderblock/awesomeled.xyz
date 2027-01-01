@@ -22,26 +22,26 @@ datasheet:
     source: https://www.nledshop.com/downloads/datasheets/nled-ws2811fet-datasheet.pdf
 images:
   - file: ws2811-mosfet-driver.webp
-    source: https://store.nledshop.com/index.php/nled-ws2811-mosfet-driver-module.html
+    source: https://store.nledshop.com/product/nled-ws2811-mosfet-driver-module/en-gb
     credit: Northern Lights Electronic Design
 links:
-  product: https://store.nledshop.com/index.php/nled-ws2811-mosfet-driver-module.html
+  product: https://store.nledshop.com/product/nled-ws2811-mosfet-driver-module/en-gb
 price: 10
 price_source:
-  notes: connectors unpopulated; +$2.00 with screw terminals; $8.50 each at 100+
+  notes: connectors unpopulated; +$2.00 with screw terminals; $9.50 each at 5+, $9.30 at 10+, $9.00 at 25+
   part: NLED-WS2811FET
-  retrieved: '2026-11-18'
-  url: https://store.nledshop.com/index.php/nled-ws2811-mosfet-driver-module.html
+  retrieved: '2027-01-01'
+  url: https://store.nledshop.com/product/nled-ws2811-mosfet-driver-module/en-gb
   vendor: NLED
 related:
   - type: uses
     ref: pixel-ics/ws2811
     notes: One WS2811 drives three high-current MOSFETs
     source:
-      url: https://store.nledshop.com/index.php/nled-ws2811-mosfet-driver-module.html
-      retrieved: '2026-11-18'
+      url: https://store.nledshop.com/product/nled-ws2811-mosfet-driver-module/en-gb
+      retrieved: '2027-01-01'
 sources:
   inputs.protocols:
-    url: https://store.nledshop.com/index.php/nled-ws2811-mosfet-driver-module.html
-    retrieved: '2026-11-18'
+    url: https://store.nledshop.com/product/nled-ws2811-mosfet-driver-module/en-gb
+    retrieved: '2027-01-01'
     notes: NLED store product page (SKU NLED-WS2811FET)

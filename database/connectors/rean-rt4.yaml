@@ -31,12 +31,12 @@ mechanical:
   board_fingers: false
 price:
   - qty: 1
-    price: 2.55
+    price: 2.5
     sku: RT4FC-B
 price_source:
   notes: One Rean 4-pin female mini-XLR cable connector (black, gold contacts). Thomann US price, excl. sales tax.
   part: '234345'
-  retrieved: '2026-11-18'
+  retrieved: '2027-01-01'
   url: https://www.thomannmusic.com/neutrik_rean_tiny_xlr_rt_4_fcb.htm
   vendor: Thomann
 ratings:

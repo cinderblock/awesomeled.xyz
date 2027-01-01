@@ -2,7 +2,7 @@ name: NLed Pixel Controller Mini
 status: active
 creator:
   name: Northern Lights Electronic Design
-  page: https://store.nledshop.com/index.php/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more.html
+  page: https://store.nledshop.com/product/en-gb/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more
 inputs:
   physical:
     DMX512: screw terminal
@@ -43,37 +43,37 @@ datasheet:
     source: https://www.nledshop.com/downloads/datasheets/nled-pixel-controller-mini-v4a.pdf
 images:
   - file: nled-pixel-controller-mini.webp
-    source: https://store.nledshop.com/index.php/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more.html
+    source: https://store.nledshop.com/product/en-gb/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more
     credit: Northern Lights Electronic Design
 price: 13
 price_source:
-  notes: board only; optional XLR DMX connectors +$3 to +$17
-  retrieved: '2026-11-18'
-  url: https://store.nledshop.com/index.php/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more.html
+  notes: board only; $12.35 each at 5+, $12.09 at 10+, $11.70 at 25+
+  retrieved: '2027-01-01'
+  url: https://store.nledshop.com/product/en-gb/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more
   vendor: Northern Lights Electronic Design
 software:
   works_with:
     - AllPixMatrix
 sources:
   status:
-    url: https://store.nledshop.com/index.php/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more.html
-    retrieved: '2026-11-18'
-    notes: '"Availability: In stock", as low as $13.00'
+    url: https://store.nledshop.com/product/en-gb/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more
+    retrieved: '2027-01-01'
+    notes: '"Availability: 13", $13.00'
   software.works_with:
     url: https://github.com/NLED/allpixmatrix
     retrieved: '2026-11-18'
     notes: AllPixMatrix docs name this hardware
   outputs.protocols:
-    url: https://store.nledshop.com/index.php/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more.html
-    retrieved: '2026-11-18'
+    url: https://store.nledshop.com/product/en-gb/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more
+    retrieved: '2027-01-01'
     notes: WS2803 added from the v4a datasheet (http://www.nledshop.com/downloads/datasheets/nled-pixel-controller-mini-v4a.pdf) 'Supported Pixel I.C.
   inputs.physical:
-    url: https://store.nledshop.com/index.php/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more.html
-    retrieved: '2026-11-18'
+    url: https://store.nledshop.com/product/en-gb/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more
+    retrieved: '2027-01-01'
     notes: "'accept standard DMX-512, in addition to TTL serial signals'"
   inputs.protocols:
-    url: https://store.nledshop.com/index.php/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more.html
-    retrieved: '2026-11-18'
+    url: https://store.nledshop.com/product/en-gb/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more
+    retrieved: '2027-01-01'
   outputs.pixels.max_per_output:
     url: https://assets.awesomeled.xyz/datasheets/controllers/nled-pixel-controller-mini-7eaed28e.pdf
     retrieved: '2027-01-01'

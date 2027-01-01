@@ -49,30 +49,30 @@ kind: fuse
 price:
   - qty: 1
     price:
-      amount: 0.7
+      amount: 0.72
       currency: EUR
     sku: '8020.5016'
   - qty: 10
     price:
-      amount: 0.64
+      amount: 0.66
       currency: EUR
     sku: '8020.5016'
   - qty: 50
     price:
-      amount: 0.58
+      amount: 0.6
       currency: EUR
     sku: '8020.5016'
   - qty: 100
     price:
-      amount: 0.53
+      amount: 0.55
       currency: EUR
     sku: '8020.5016'
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Bürklin
   part: 43G810
   url: https://www.buerklin.com/en/p/schurter/micro-fuses/8020-5016/43G810/
-  notes: The 3.15 A fuse, without VAT (the page shows 0.8330 € with 19% German VAT). The 10 A fuse (8020.5021) is 0.80 € without VAT, in tens
+  notes: The 3.15 A fuse, without VAT (the page shows 0.8568 € with 19% German VAT). The 10 A fuse (8020.5021) is 0.80 € without VAT, in tens
 related:
   - type: compatible
     ref: fuses/schurter-fxp

@@ -34,30 +34,30 @@ kind: holder
 price:
   - qty: 1
     price:
-      amount: 13.73
+      amount: 14.15
       currency: EUR
     sku: 3-141-376
   - qty: 10
     price:
-      amount: 12.63
+      amount: 13.01
       currency: EUR
     sku: 3-141-376
   - qty: 50
     price:
-      amount: 11.74
+      amount: 12.1
       currency: EUR
     sku: 3-141-376
   - qty: 100
     price:
-      amount: 10.69
+      amount: 11.01
       currency: EUR
     sku: 3-141-376
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Bürklin
   part: 46G9881
   url: https://www.buerklin.com/en/p/schurter/fuse-holders/3-141-376/46G9881/
-  notes: Without VAT (the page shows 16.3387 € with 19% German VAT)
+  notes: Without VAT (the page shows 16.8385 € with 19% German VAT)
 sources:
   status:
     url: https://www.buerklin.com/en/p/schurter/fuse-holders/3-141-376/46G9881/

@@ -38,14 +38,14 @@ physical:
     - SC-70-5
 price:
   - qty: 1
-    price: 1.239
+    price: 1.065
     sku: SN74LV1T34DBVRG4
   - qty: 1000
-    price: 0.432
+    price: 0.431
     sku: SN74LV1T34DBVRG4
 price_source:
   notes: list price
-  retrieved: '2026-11-18'
+  retrieved: '2027-01-01'
   url: https://www.ti.com/product/SN74LV1T34/part-details/SN74LV1T34DBVRG4
   vendor: TI
 sources:

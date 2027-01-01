@@ -31,18 +31,18 @@ mechanical:
   board_fingers: false
 price:
   - qty: 20
-    price: 0.0264
+    price: 0.0248
     sku: XHP-3
   - qty: 200
-    price: 0.0218
+    price: 0.0202
     sku: XHP-3
   - qty: 1000
-    price: 0.019
+    price: 0.0173
     sku: XHP-3
 price_source:
   notes: 3-pin XH crimp housing only; SXH contacts sold separately.
   part: C144402
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   url: https://www.lcsc.com/product-detail/C144402.html
   vendor: LCSC
 ratings:

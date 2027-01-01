@@ -31,19 +31,19 @@ mechanical:
   board_fingers: false
 price:
   - qty: 5
-    price: 0.1003
+    price: 0.0983
     sku: YLP-03V
   - qty: 50
-    price: 0.0816
+    price: 0.0797
     sku: YLP-03V
   - qty: 500
-    price: 0.0602
+    price: 0.0583
     sku: YLP-03V
 price_source:
   notes: 3-pin YL plug housing only; the receptacle housing (YLR-03V, C566905) and the contacts are
     sold separately.
   part: C111521
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   url: https://www.lcsc.com/product-detail/C111521.html
   vendor: LCSC
 ratings:

@@ -39,11 +39,12 @@ images:
   - file: rgb2go-duo2go.webp
     source: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
     credit: RGB 2 Go
-price: 39
+price: 49
 price_source:
   vendor: Above AVL
   url: https://aboveavl.com/products/duo2go-wi-fi-pixel-controller
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
+  notes: Regular price; on sale for $39 on this date
 software:
   firmware:
     - WLED
