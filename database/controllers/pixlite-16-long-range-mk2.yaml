@@ -19,7 +19,7 @@ outputs:
   driver:
     buffered: true
   current:
-    max: 15
+    max: 7.5 # on a receiver's output; 15 A in total for each receiver
   clocked: selectable # Single or Clock
   auxiliary:
     DMX512: 4
@@ -117,3 +117,7 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols
     retrieved: '2026-11-18'
     notes: "Rows ticked in the 'PixLite Mk2' column of Advatek's glossary table (97 rows"
+  outputs.current.max:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/pixlite-16-long-range-mk2-c39ebe98.pdf
+    retrieved: '2027-01-01'
+    notes: "'Individual outputs should not exceed 7.5A and the total current should not exceed 15A' (section 4.2)"

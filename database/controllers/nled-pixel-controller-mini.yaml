@@ -17,7 +17,7 @@ outputs:
   driver:
     buffered: true
   pixels:
-    max_per_output: 170
+    max_per_output: 170 # over DMX with clocked pixels; 122 WS2811, WS2812, or WS2812B. More over serial
   clocked: selectable
   protocols:
     - WS2801
@@ -74,3 +74,7 @@ sources:
   inputs.protocols:
     url: https://store.nledshop.com/index.php/nled-pixel-controller-mini-ws2801-ws2811-ws2812-lpd8806-more.html
     retrieved: '2026-11-18'
+  outputs.pixels.max_per_output:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/nled-pixel-controller-mini-7eaed28e.pdf
+    retrieved: '2027-01-01'
+    notes: "Table 'Supported Pixel I.C. Types', column 'DMX Pixels': 122 for WS2811, WS2812, and WS2812B, and 170 for the clocked types"

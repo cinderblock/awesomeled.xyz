@@ -19,7 +19,7 @@ inputs:
     - TPM2.net
   standalone: true # runs WLED
 outputs:
-  count: 4 # data on GPIO18, 5, 17 and 16
+  count: 4 # data on GPIO18, 5, 16, and 17, in that order
   connector:
     ref: pcb-screw-terminal-block
   driver:
@@ -57,13 +57,13 @@ images:
   - file: athom-ls6p.webp
     source: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
     credit: Athom Technology
-price: 19.95
+price: 35
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Athom Technology
   part: LS6P-WLED
   url: https://www.athom.tech/blank-1/wled-pd-energy-meter-esp32-sounds-reactive-addressable-led-strip-controller
-  notes: The store's sale price; it shows $35 as the regular price. $22.23 shipped from the US (LS6P-WLED-LA)
+  notes: Regular price; on sale for $19.95 at retrieval
 related:
   - type: related
     ref: controllers/athom-ls8p

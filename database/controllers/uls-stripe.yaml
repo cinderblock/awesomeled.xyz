@@ -26,10 +26,11 @@ outputs:
     - ws 2812
     - APA102
 power:
-  voltage:
-    max: 12
+  connector: PowerCON
+  ac: true
+  output_voltage: [5, 12]
   current:
-    max: 18
+    max: 18 # at 12 V; 14 A at 5 V
 images:
   - file: uls-stripe.webp
     source: https://ultralightsound.co.uk/product/uls-stripe-addressable-led-pixel-controller/
@@ -59,3 +60,7 @@ sources:
     url: https://ultralightsound.co.uk/product/uls-stripe-addressable-led-pixel-controller/
     retrieved: '2026-11-18'
     notes: "'4 x 5 pin GX16 connectors … each with 5v, 12v, Data, Clock and Ground'"
+  power:
+    url: https://ultralightsound.co.uk/product/uls-stripe-addressable-led-pixel-controller/
+    retrieved: '2027-01-01'
+    notes: "'Everything in one box! power supply'; 'Powerconn in and outs'; '5V and 12v output'; '12v 18amps 216 watts'; '5v 14amp 70 watts'"

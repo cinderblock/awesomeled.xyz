@@ -53,18 +53,18 @@ images:
     credit: Athom Technology
 price:
   - name: Without DMX
-    price: 23.8
+    price: 34
     form: enclosed
     sku: LS11P-WLED
   - name: With DMX in and out
-    price: 25.9
+    price: 37
     form: enclosed
     sku: LS11P-WLED-DMX
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Athom Technology
   url: https://www.athom.tech/blank-1/ethernet-wled-esp32-addressable-dmx-led-strip-controller
-  notes: The store's sale prices; it shows $34 and $37 as the regular prices. With DMX and an ESP-NOW remote $40.60
+  notes: Regular prices; on sale for $23.80 and $25.90 at retrieval
 related:
   - type: related
     ref: controllers/athom-ls8p

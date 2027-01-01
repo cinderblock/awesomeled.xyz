@@ -15,7 +15,7 @@ outputs:
     ref: mtsb-combicon
   clocked: false
   pixels:
-    max_per_output: 680
+    max_per_output: 340 # X2 mode sends each one twice, to reach 680
   driver:
     buffered: true
   protocols:
@@ -53,3 +53,7 @@ sources:
     url: https://smartshow.lighting/archive/
     retrieved: '2026-11-18'
     notes: 'NetPixel-Mini listed under "Archived User Guides"; current shop sells only Pro-ONE, NetDMX-PoE, VIBE and pixel panels/tubes'
+  outputs.pixels.max_per_output:
+    url: https://smartshow.lighting/wp-content/uploads/2023/10/NetPixel-Mini.pdf
+    retrieved: '2027-01-01'
+    notes: "'RGB: Up to 340 (X1 mode), or 680 (X2 mode)'; '[X2] will double each pixel up'"

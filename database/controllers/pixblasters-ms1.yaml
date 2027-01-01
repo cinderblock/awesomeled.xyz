@@ -7,7 +7,7 @@ notes: Connects to a PC or Mac (or other device) over HDMI and acts like a monit
 inputs:
   physical:
     HDMI: true # DVI-compatible video input, up to 720p at 60 Hz
-    USB: USB-C # configuration and updates
+    USB: mini-USB # configuration and updates
   standalone: false
 outputs:
   count: 32
@@ -16,7 +16,8 @@ outputs:
   pixels:
     max_per_output: 512 # 3-wire mode; 4-wire mode uses 16 data + 16 clock outputs at 1024 LEDs per data output
   driver:
-    buffered: false
+    IC: SN74ALVC164245
+    buffered: true
   auxiliary:
     Daisy-chain: 1 # high-speed video output (HSO) over UTP cable to the next MS1
   protocols:
@@ -87,6 +88,10 @@ sources:
     url: https://pixblasters.com/wp-content/uploads/2024/07/Pixblasters-MS1-Users-Guide_v2.10.pdf
     retrieved: '2026-11-18'
     notes: '"32 LED digital outputs: max. 512 LEDs per output in 3-wire mode and max. 1024 LEDs per output in 4-wire mode"; 16,384 RGB LEDs per controller'
+  outputs.driver:
+    url: https://pixblasters.com/wp-content/uploads/2024/07/Pixblasters-MS1-Users-Guide_v2.10.pdf
+    retrieved: '2027-01-01'
+    notes: "'LED Drivers: SN74ALVC164245DGGT FPGA LED driver ICs' (page 19), which shift 3.3 V to 5 V"
 technical_notes:
   - AMD Spartan-6 XC6LX9 FPGA; Microchip PIC18F26J50 microcontroller stores the configuration and handles updates
   - '3-wire LEDs: WS2811, WS2812, WS2812B, WS2815, SK6812, GS8208B; 4-wire LEDs: APA102, HD107S, SK9822'

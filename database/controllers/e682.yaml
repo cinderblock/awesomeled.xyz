@@ -22,7 +22,7 @@ outputs:
   auxiliary:
     DMX512: 4 # outputs configurable as DMX512 in groups of 4
   pixels:
-    max_total: 6120
+    max_total: 2040 # 12 universes of 170 RGB pixels
   protocols:
     - WS2801
     - WS2803
@@ -97,3 +97,7 @@ sources:
     url: http://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
     retrieved: '2026-11-18'
     notes: E682 Operating Manual (V4 firmware) 'Full Pixel Type List, Supported Pixel Types (E682)' (common type + 'also equivalent to'), plus V5 firmware documentation…
+  outputs.pixels.max_total:
+    url: https://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
+    retrieved: '2027-01-01'
+    notes: "'up to 12 universes or 6,120 channels' (page 3); 'enough to control more than 2,000 pixels' (page 2)"

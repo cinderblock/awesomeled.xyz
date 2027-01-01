@@ -26,7 +26,7 @@ outputs:
   pixels:
     max_per_output: 510 # 4080 total across 8 outputs (expanded mode; 1020 each on 4 outputs without it)
   auxiliary:
-    DMX512: 2 # DMX In/Out
+    DMX512: 1 # the RS-485 aux port, as an input or an output
   protocols:
     - APA102
     - APA102C
@@ -192,5 +192,9 @@ sources:
     url: https://www.advateklighting.com/products/e4-s-mk3
     retrieved: '2026-11-18'
     notes: "'With expanded mode enabled, control up to 8 pixel outputs': 510 RGB / 384 RGBW per output"
+  outputs.auxiliary.DMX512:
+    url: https://cdn.sanity.io/files/3y31615s/production/8c418a91e0d52abc5905457e281e615ae3c8a140.pdf
+    retrieved: '2027-01-01'
+    notes: "'1 multipurpose auxiliary (Aux) port that can be used for DMX512 communication using RS485 electrical signals' (page 15)"
 technical_notes:
   - Standalone playback via Advatek's SHOWTime

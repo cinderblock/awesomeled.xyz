@@ -22,7 +22,7 @@ inputs:
 outputs:
   count: 4
   connector: Pluggable screw terminals, plugs included
-  fuse: 4 A fuse per string
+  fuse: One per string
   current:
     max: 4
   pixels:

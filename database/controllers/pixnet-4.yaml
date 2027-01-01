@@ -20,8 +20,6 @@ outputs:
     ref: mtsb-combicon
   driver:
     buffered: true
-  current:
-    max: 1.8
   pixels:
     max_per_output: 1020 # 8160 total / 8 outputs
   clocked: selectable # Single and Clock
@@ -43,7 +41,6 @@ images:
   - file: pixnet-4.webp
     source: https://pixnetcontrol.com/pixel-controllers/20-pixnet-4.html
     credit: PixNet Control
-price: 450
 software:
   works_with:
     - Madrix

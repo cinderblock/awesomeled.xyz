@@ -53,17 +53,17 @@ images:
     credit: Athom Technology
 price:
   - name: 5-48 V, controller only
-    price: 19.53
+    price: 35.5
     form: enclosed
     sku: LS8P48V-WLED
   - name: 5-48 V, with IR receiver and remote
-    price: 23.93
+    price: 43.5
     form: enclosed
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Athom Technology
   url: https://www.athom.tech/blank-1/wled-esp32-music-addressable-led-strip-controller
-  notes: The store's sale prices; it shows $35.50 and $43.50 as the regular prices. The 5-24 V version (LS8P24V-WLED) is $16.78, regular $30.50
+  notes: Regular prices; on sale for $19.53 and $23.93 at retrieval. The 5-24 V version (LS8P24V-WLED) is $30.50, on sale for $16.78
 software:
   firmware:
     - WLED

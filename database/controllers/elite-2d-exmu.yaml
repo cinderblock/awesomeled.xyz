@@ -44,7 +44,7 @@ aliases:
   - GL-C-616WL
 case:
   color: Black
-  dimensions: 129x50x23mm
+  dimensions: 127x50x23mm
   material: Flame-retardant PC
   waterproof: IP20
 core:
@@ -115,9 +115,9 @@ sources:
     url: https://www.gledopto.com/GL-C-616WL.html
     retrieved: '2026-11-18'
   case.dimensions:
-    url: https://www.gledopto.com/GL-C-616WL.html
-    retrieved: '2026-11-18'
-    notes: spec table says 129x50x23 mm, the size drawing 127 x 50 x 23 mm
+    url: https://www.gledopto.com/gl-c-616wl.html
+    retrieved: '2027-01-01'
+    notes: "'Size: 127x50x23mm', in the table and the drawing"
   core.family:
     url: https://www.gledopto.eu/shop/esp32-wled-controller-digital-led-strips-elite-2d-ethernet-279
     retrieved: '2026-11-18'

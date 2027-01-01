@@ -37,7 +37,7 @@ power:
     min: 5
     max: 18
   current:
-    max: 160 # sheet value (32 x 5 A fuses); each of the four supply terminals is rated 30 A
+    max: 120 # four supply terminals, one for each bank of 8 ports, rated 30 A each
 data:
   storage:
     - type: microSD # via BeagleBone Black
@@ -133,3 +133,7 @@ sources:
     - url: https://kulplights.com/manuals/boards/k32a-b/
       retrieved: '2026-11-18'
       notes: 'Voltage: v1.3 and later 5-18 V on any terminal; earlier 5 or 12 V, 12 V max. Terminals rated 30 A'
+  power.current.max:
+    url: https://kulplights.com/manuals/boards/k32a-b/
+    retrieved: '2027-01-01'
+    notes: "'Power terminals 4, one per bank of 8 ports'; 'The terminals are rated 30 A.'"

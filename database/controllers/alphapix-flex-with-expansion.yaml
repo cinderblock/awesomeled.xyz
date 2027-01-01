@@ -17,7 +17,7 @@ outputs:
   count: 48
   pixels:
     max_per_output: 340 # 16320 total across 48 outputs
-  clocked: selectable # single and clocked pixel support
+  clocked: selectable # clocked pixels need a separate 4-output board; the 16-port boards take 3-wire pixels only
   auxiliary:
     DMX512: 2
   protocols:
@@ -71,7 +71,7 @@ power:
   voltage:
     max: 24
   current:
-    max: 80
+    max: 60 # for each 16-port board, 30 A per bank of 8; 80 A at a 20% duty cycle
 images:
   - file: alphapix-flex-with-expansion.webp
     source: https://www.holidaycoro.com/Flex-Modular-Lighting-Controller-System-p/951.htm
@@ -115,3 +115,11 @@ sources:
     url: https://www.holidaycoro.com/kb_results.php?ID=181
     retrieved: '2026-11-18'
     notes: "comparison: 'e1.31 / sACN … Yes … Artnet … No'"
+  power.current.max:
+    url: https://www.holidaycoro.com/Flex-Modular-Lighting-Controller-System-p/951.htm
+    retrieved: '2027-01-01'
+    notes: "Flex SPI Expansion Board: '60 Amps Normal / (30 Amps per bank / two individual bank inputs'; '80 Amps with 20% Duty Cycle'"
+  outputs.clocked:
+    url: https://www.holidaycoro.com/kb_results.php?ID=181
+    retrieved: '2027-01-01'
+    notes: The clocked chips are listed under '4 Wire (Requires 4 output SPI board)'

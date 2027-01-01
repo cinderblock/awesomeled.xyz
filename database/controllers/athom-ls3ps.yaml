@@ -42,12 +42,12 @@ images:
   - file: athom-ls3ps.webp
     source: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
     credit: Athom Technology
-price: 13.3
+price: 19
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Athom Technology
   url: https://www.athom.tech/blank-1/wled-sounds-reactive-slim-led-strip-controller
-  notes: The store's sale price; it shows $19 as the regular price
+  notes: Regular price; on sale for $13.30 at retrieval
 related:
   - type: variant
     ref: controllers/athom-ls3p

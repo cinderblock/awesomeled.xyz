@@ -18,7 +18,7 @@ inputs:
     Ethernet: true # optional LAN8720 module
     PoE: 802.3af, optional module
     USB: USB-C # firmware flashing, and USB-PD power input
-    Microphone: true # optional ICS-43434 module
+    Microphone: true # optional ICS-43432 module
     buttons: 2
   protocols:
     - sACN

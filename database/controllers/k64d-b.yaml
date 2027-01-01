@@ -138,5 +138,9 @@ sources:
     url: https://kulplights.com/manuals/boards/k64d-b/
     retrieved: '2026-12-11'
     notes: "'It powers the BeagleBone and all of the logic, including the sixteen differential driver chips.' No IC named."
+  technical_notes:
+    url: https://kulplights.com/manuals/boards/k64d-b/
+    retrieved: '2027-01-01'
+    notes: "'Each string can drive up to 800 pixels at 40 fps, or 1600 at 20 fps.'"
 technical_notes:
-  - Up to 80000 pixels total across all outputs
+  - Up to 800 pixels per string at 40 fps (51,200 in all), or 1,600 at 20 fps (102,400 in all)

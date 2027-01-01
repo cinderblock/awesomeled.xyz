@@ -47,13 +47,12 @@ images:
   - file: athom-ls3p.webp
     source: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
     credit: Athom Technology
-price: 11.85
+price: 15
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Athom Technology
   url: https://www.athom.tech/blank-1/wled-slim-led-strip-controller
-  notes: The store's sale price for the controller alone; it shows $15 as the regular price. With an
-    ESP-NOW remote $26.94
+  notes: Regular price of the controller alone; on sale for $11.85 at retrieval. With an ESP-NOW remote $34.10, on sale for $26.94
 related:
   - type: variant
     ref: controllers/athom-ls3ps

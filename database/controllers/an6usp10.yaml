@@ -33,7 +33,12 @@ outputs:
 power:
   voltage:
     max: 24
-price: 97
+price: 85
+price_source:
+  notes: For one; $83 each for 2 or more, and $79 each for 10 or more
+  retrieved: '2027-01-01'
+  url: https://www.electrondigit.com/products/art-net-controllers/product/dmx-512-art-net-sacn-6-universe-to-ws2811-ws2812-ws2813-ws2801-sk6812-sm16703
+  vendor: Electron Design
 software:
   works_with:
     - FreeStyler

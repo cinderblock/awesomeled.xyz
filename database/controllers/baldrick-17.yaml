@@ -33,8 +33,6 @@ power:
   voltage:
     min: 5
     max: 48
-  current:
-    max: 63.75
 features:
   - Per-output fused connectors
   - Push from xLights integration

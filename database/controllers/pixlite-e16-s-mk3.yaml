@@ -27,7 +27,7 @@ outputs:
   pixels:
     max_per_output: 510 # 16320 total across 32 outputs
   auxiliary:
-    DMX512: 2 # DMX In/Out
+    DMX512: 1 # the RS-485 aux port, as an input or an output
   protocols:
     - APA102
     - APA102C
@@ -183,5 +183,9 @@ sources:
     url: https://www.advateklighting.com/pixel-protocols
     retrieved: '2026-11-18'
     notes: "Every row of Advatek's glossary table is ticked in the 'PixLite Mk3' column (97 rows)"
+  outputs.auxiliary.DMX512:
+    url: https://cdn.sanity.io/files/3y31615s/production/208cedb77b6c1121d59d90b93e39a41753613e7a.pdf
+    retrieved: '2027-01-01'
+    notes: "'1 x RS485 Input/Output'; 'Versatile RS485 Auxiliary port can be used as either an input or an output'"
 technical_notes:
   - Standalone playback via Advatek's SHOWTime

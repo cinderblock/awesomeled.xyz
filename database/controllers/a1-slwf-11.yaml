@@ -52,10 +52,10 @@ images:
   - file: a1-slwf-11.webp
     source: https://smlight.tech/products/slwf-11
     credit: SMLIGHT
-price: 9.99
+price: 12.99
 price_source:
-  notes: Controller without the infrared remote. The store's regular price is $12.99
-  retrieved: '2026-12-30'
+  notes: Controller without the infrared remote.
+  retrieved: '2027-01-01'
   vendor: smartlight.me
   url: https://smartlight.me/led-strips/adressable-led-strips/slwf-11
 related:

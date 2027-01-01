@@ -26,7 +26,7 @@ outputs:
   connector:
     ref: pcb-screw-terminal-block
     notes: 5 mm pitch
-  fuse: 10A # 10A fuse included; 15A continuous / 25A max copper rating
+  fuse: 10A # included
   driver:
     buffered: true
   clocked: selectable # Single and Clock (both)
@@ -47,7 +47,7 @@ power:
   voltage:
     max: 24
   current:
-    max: 15
+    max: 10 # continuous; 15 A in bursts
 core:
   family: ESP32
 features:
@@ -115,4 +115,8 @@ sources:
   wled_compatible:
     url: https://quinled.info/quinled-dig-uno/
     retrieved: '2026-11-18'
+  power.current.max:
+    url: https://quinled.info/quinled-dig-uno-pre-assembled-v4-specifications/
+    retrieved: '2027-01-01'
+    notes: "'Recommended sustained/continuous power ratings' 10 A; 'Max burst power ratings' 15 A"
 wled_compatible: true

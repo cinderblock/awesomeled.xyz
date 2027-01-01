@@ -15,7 +15,8 @@ inputs:
 outputs:
   count: 32
   connector:
-    ref: mtsb-combicon
+    ref: rj45
+    notes: 8 ports, to PixLite receivers
   clocked: selectable # Single or Clock per output
   driver:
     buffered: true
@@ -63,10 +64,7 @@ outputs:
     - WS2814
     - WS2815
 power:
-  voltage:
-    max: 24
-  current:
-    max: 30
+  connector: Mains socket (100-240 V AC), for the transmitter's own electronics only
 datasheet:
   url: https://cdn.sanity.io/files/3y31615s/production/d8011717ad0caaa0a0a0e7f096d64f57714d936c.pdf
   language: en
@@ -84,7 +82,7 @@ images:
   - file: pixlite-t8-s-mk2.webp
     source: https://cdn.sanity.io/files/3y31615s/production/d8011717ad0caaa0a0a0e7f096d64f57714d936c.pdf
     credit: Advatek
-price: 879.95
+price: 729.95
 price_source:
   notes: Last list price, transmitter only. From the store's product data (dataLayer "price") in the archived page; the page itself showed no price.
   part: PIXT8SMK2
@@ -111,3 +109,11 @@ sources:
     url: https://www.advateklighting.com/
     retrieved: '2026-11-18'
     notes: PixLite® Professional LED Pixel Controllers & SHOWTime® - Advatek
+  outputs.connector:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/pixlite-t8-s-mk2-0172b51b.pdf
+    retrieved: '2027-01-01'
+    notes: "'RJ45 Data Outputs' 8; '8 x RJ45 Outputs (to PixLite Receivers)' (page 3)"
+  power.connector:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/pixlite-t8-s-mk2-0172b51b.pdf
+    retrieved: '2027-01-01'
+    notes: "'Input Power' '100V - 240V AC'; 'AC Fuse' '1A M205 Glass' (page 3)"

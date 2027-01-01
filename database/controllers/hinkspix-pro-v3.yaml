@@ -60,7 +60,7 @@ data:
 features:
   - Built-in 2-port Ethernet switch for daisy-chaining without extra hardware
   - Long-range differential receivers extend pixel ports over Cat5/RJ45 (4 ports each)
-  - Per-port resettable fusing
+  - Every port fused on the expansion boards (blade fuses with Phoenix plugs, resettable fuses with push-in connectors)
 images:
   - file: hinkspix-pro-v3.webp
     source: https://www.holidaycoro.com/HinksPix-Pro-CPU-for-Flex-Expansion-Boards-V3-p/930.htm
@@ -106,6 +106,10 @@ sources:
     url: https://www.holidaycoro.com/kb_results.php?ID=181
     retrieved: '2026-11-18'
     notes: 'RS-485 / DMX output ports (screw terminals): 1'
+  features:
+    url: https://www.holidaycoro.com/Flex-Modular-Lighting-Controller-System-p/951.htm
+    retrieved: '2027-01-01'
+    notes: "'5 Amps Maximum (mini fused blade) per output'; only the push-to-connect board comes with 'Poly Fuses'"
 technical_notes:
   - 'Flex CPU drives up to 5 Flex expansion boards: 80 SPI ports, 1,024 pixels per port at 20 FPS, 81,920 pixels / 684 universes per controller'
   - Pixel ports can be reconfigured for DMX/serial output

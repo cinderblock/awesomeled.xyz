@@ -64,14 +64,14 @@ images:
     source: https://shop.codm.de/en/automation/wled/30/wled-controller-wlan/wi-fi
     credit: cod.m
 price:
-  amount: 39.8
+  amount: 46.9
   currency: EUR
 price_source:
   vendor: cod.m
   url: https://shop.codm.de/en/automation/wled/30/wled-controller-wlan/wi-fi
   part: '90060'
-  retrieved: '2026-12-30'
-  notes: Sale price incl. German VAT; regular price €46.90
+  retrieved: '2027-01-01'
+  notes: Regular price incl. German VAT; on sale for €39.80 at retrieval
 related:
   - type: related
     ref: controllers/codm-wled-lan-controller

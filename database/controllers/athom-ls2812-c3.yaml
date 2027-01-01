@@ -41,13 +41,12 @@ images:
   - file: athom-ls2812-c3.webp
     source: https://www.athom.tech/blank-1/wled-2812b-led-strip-controller
     credit: Athom Technology
-price: 7.84
+price: 16
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Athom Technology
   url: https://www.athom.tech/blank-1/wled-2812b-led-strip-controller
-  notes: The store's sale price for the controller alone; it shows $16 as the regular price. With an
-    ESP-NOW remote $23.52
+  notes: Regular price of the controller alone; on sale for $7.84 at retrieval
 related:
   - type: related
     ref: controllers/athom-ls3p

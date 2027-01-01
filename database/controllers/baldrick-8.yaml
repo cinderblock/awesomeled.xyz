@@ -20,7 +20,7 @@ outputs:
   connector:
     ref: mtsb-combicon
   count: 8
-  fuse: 7.5A # resettable, per output
+  fuse: 7.5A # replaceable, in a holder for each output; fitted when sold
   driver:
     buffered: true
   differential: false # single-ended outputs
@@ -36,8 +36,6 @@ power:
   voltage:
     min: 5
     max: 48 # 5-24 V on 1.0 boards
-  current:
-    max: 60
 images:
   - file: baldrick-8.webp
     source: https://web.archive.org/web/20260520043643/https://www.baldrickboard.com/en/boards/baldrick8
@@ -82,3 +80,7 @@ sources:
     url: https://www.baldrickboard.com/en/boards/baldrick8
     retrieved: '2026-11-18'
     notes: The v2 is the same as the 1.1 apart from the second Ethernet port
+  outputs.fuse:
+    url: https://www.baldrickboard.com/en/boards/baldrick8/manual
+    retrieved: '2027-01-01'
+    notes: "'Comes prefilled with 7.5A fuses, these easy to access fuses are for protection and their location makes them easy to change.'"

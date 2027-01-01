@@ -23,7 +23,8 @@ outputs:
   differential: true # 32 RJ45 differential ports drive 128 strings
   clocked: false # async pixels
   pixels:
-    max_per_output: 625 # ~80k practical limit across 128 outputs
+    max_per_output: 1600 # at 20 fps; 800 at 40 fps
+    max_total: 80000
   auxiliary:
     DMX512: 2 # two UART differential outputs for DMX/Renard/LOR/PixelNet
   protocols:
@@ -142,6 +143,10 @@ sources:
     url: https://kulplights.com/manuals/boards/k128d-b/
     retrieved: '2026-12-11'
     notes: "'It powers the BeagleBone and all of the logic, including the thirty-two differential driver chips.' 'Differential ports only.' No IC named."
+  outputs.pixels:
+    url: https://kulplights.com/manuals/boards/k128d-b/
+    retrieved: '2027-01-01'
+    notes: "'Each string can drive up to 800 pixels at 40 fps, or 1600 at 20 fps.'; 'The whole board tops out at about 80,000 pixels'"
 technical_notes:
   - ~80k pixel practical limit from the single-core AM3358 in the BeagleBone Black
   - Two UART differential outputs for DMX/Renard/LOR/PixelNet

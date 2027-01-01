@@ -61,13 +61,12 @@ images:
   - file: athom-ls8p433.webp
     source: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
     credit: Athom Technology
-price: 17.23
+price: 35.9
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Athom Technology
   url: https://www.athom.tech/blank-1/wled-esp32-rf433-music-addressable-led-strip-controller
-  notes:
-    The store's sale price for the controller alone; it shows $35.90 as the regular price. Bundles
+  notes: Regular price of the controller alone; on sale for $17.23 at retrieval. Bundles
     add an IR remote, an RF switch, or an RF motion sensor
 related:
   - type: related

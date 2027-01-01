@@ -4,7 +4,7 @@ creator:
   name: KulpLights, LLC
   url: https://kulplights.com
   page: https://kulplights.com/product/k40d-pb/
-notes: PocketBeagle/PocketBeagle2 cape running FPP from an SD card; networking via a USB Ethernet (preferred) or Wi-Fi adapter on the host - do not use USB tethering. 10 RJ45 differential ports drive 40 pixel strings; two ports can instead output four DMX universes, plus a UART differential output for DMX/Renard/LOR/PixelNet. Powered by external 5V via screw terminals. Formerly sold as the F40D-PB before Kulp's K-series renaming.
+notes: PocketBeagle/PocketBeagle2 cape running FPP from an SD card; networking via a USB Ethernet (preferred) or Wi-Fi adapter on the host - do not use USB tethering. 10 RJ45 differential ports drive 40 pixel strings, and a separate terminal has a UART differential output for DMX/Renard/LOR/PixelNet. Powered by external 5V via screw terminals. Formerly sold as the F40D-PB before Kulp's K-series renaming.
 inputs:
   physical:
     USB: USB-A host # network only through a USB Ethernet or Wi-Fi adapter
@@ -25,7 +25,7 @@ outputs:
     max_per_output: 1600 # 64000 total / 40 outputs
   clocked: false # async pixels
   auxiliary:
-    DMX512: 4 # two RJ45 ports can output four DMX universes
+    DMX512: 1 # on a 3-pin terminal
   protocols:
     - WS2811
   driver:
@@ -97,3 +97,7 @@ sources:
     url: https://kulplights.com/manuals/boards/k40d-pb/
     retrieved: '2026-12-11'
     notes: "'Use one rated 4–5 A: the ten differential driver chips draw quite a bit.' No IC named."
+  outputs.auxiliary.DMX512:
+    url: https://kulplights.com/manuals/boards/k40d-pb/
+    retrieved: '2027-01-01'
+    notes: "'1, RS-485 transmit, 3-pin 3.5 mm pluggable terminal (ttyS4)'; 'DMX is a 3-pin pluggable terminal, not an RJ45 jack'"

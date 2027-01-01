@@ -17,8 +17,6 @@ inputs:
   standalone: true # runs WLED firmware standalone
 outputs:
   count: 8
-  pixels:
-    max_per_output: 600 # 4800 total across 8 outputs
   clocked: selectable # single and clock (both pixel types)
   driver:
     buffered: true

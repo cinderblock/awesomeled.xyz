@@ -19,7 +19,8 @@ outputs:
     ref: mtsb-combicon
   clocked: selectable # supports both clocked and clockless pixel types
   pixels:
-    max_per_output: 512 # 4096 total across 8 outputs
+    max_per_output: 1024
+    max_total: 4096
   protocols:
     - WS2811
     - WS2812
@@ -86,3 +87,7 @@ sources:
     url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-L_Anleitung.pdf
     retrieved: '2026-12-11'
     notes: "Manual p10, Ausgangstreiber (output drivers): 'Die beiden großen ICs im DIL-Format sind vom Typ 74HC541' (the two large DIL ICs are 74HC541s), which 'mit wenigen Handgriffen austauschen lassen' (can be swapped in a few steps). p2: 'LED-Ausgangstreiber auswechselbar mit DIL-Fassungen', 'Ausgangspegel: 5 Volt'."
+  outputs.pixels:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-L_Info.pdf
+    retrieved: '2027-01-01'
+    notes: "'Maximal 1024 RGB LEDs pro Kanal oder maximale Anzahl 4096 LEDs.' (page 2)"

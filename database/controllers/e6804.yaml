@@ -18,8 +18,6 @@ outputs:
   clocked: selectable # Single or Clock per output
   connector:
     ref: mtsb-combicon
-  driver:
-    buffered: false
   auxiliary:
     DMX512: 4
   protocols:

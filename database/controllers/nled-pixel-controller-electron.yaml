@@ -4,7 +4,7 @@ creator:
   name: Northern Lights Electronic Design
   url: https://store.nledshop.com
   page: https://store.nledshop.com/index.php/nled-pixel-controller-electron-flow-toys-wearables.html
-notes: On board 3 Axis Accelerometer, programmable for wearables and standalone. 512 channels (170 RGB pixels) via 16MB onboard flash; optional WiFi/Bluetooth add-on modules available. Output connector is user-selectable at order time.
+notes: On board 3 Axis Accelerometer, programmable for wearables and standalone. Plays up to 768 channels (256 RGB pixels) from 16MB of onboard flash; live control over USB takes 512 channels with the standard firmware; optional WiFi/Bluetooth add-on modules available. Output connector is user-selectable at order time.
 inputs:
   physical:
     USB: micro-USB

@@ -25,7 +25,7 @@ outputs:
   driver:
     buffered: true
   auxiliary:
-    DMX512: 2 # DMX In/Out
+    DMX512: 1 # the RS-485 aux port, as an input or an output
   pixels:
     max_total: 16320
   protocols:
@@ -188,5 +188,9 @@ sources:
     url: https://www.advateklighting.com/products/t8-s
     retrieved: '2026-12-30'
     notes: "'Input power 100V-240V AC', 'AC Fuse 1A M205'"
+  outputs.auxiliary.DMX512:
+    url: https://cdn.sanity.io/files/3y31615s/production/97662dddc82a6b09df556a62f5f60b76147418ef.pdf
+    retrieved: '2027-01-01'
+    notes: "'Auxiliary Port': '1 x RS485 Input/Output' (page 2)"
 technical_notes:
   - Standalone playback via Advatek's SHOWTime

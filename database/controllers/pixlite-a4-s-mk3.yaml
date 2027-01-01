@@ -24,7 +24,7 @@ outputs:
   driver:
     buffered: true
   auxiliary:
-    DMX512: 2 # DMX In/Out
+    DMX512: 1 # the RS-485 aux port, as an input or an output
   pixels:
     max_total: 4080
   protocols:
@@ -183,6 +183,10 @@ sources:
     url: https://www.advateklighting.com/products/a4-s-mk3
     retrieved: '2026-11-18'
     notes: 2 x 10/100/1000 Mbit/s Ethernet ports; microSD slot for SHOWTime; RS485 aux port for DMX512 in/out
+  outputs.auxiliary.DMX512:
+    url: https://assets.awesomeled.xyz/datasheets/controllers/pixlite-a4-s-mk3-09f24a0b.pdf
+    retrieved: '2027-01-01'
+    notes: "'1 x RS485 Input/Output'; 'Versatile RS485 Auxiliary port can be used as either an input or an output.'"
 technical_notes:
   - Standalone playback via SHOWTime software
   - High frame rate capability - 'hundreds of FPS'

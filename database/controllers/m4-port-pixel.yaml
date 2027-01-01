@@ -34,8 +34,6 @@ outputs:
 power:
   voltage:
     max: 12
-  current:
-    max: 30
 data:
   storage:
     - type: microSD # microSD on host Raspberry Pi

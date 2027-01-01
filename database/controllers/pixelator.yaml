@@ -7,7 +7,7 @@ creator:
 notes: 1U rack Ethernet-to-PLINK converter (SKU 70060) - 24 RJ45 ports each carry 2 universes over Cat5e/Cat6 (up to 300 m) to PLINK INJECTORs, which drive the pixels. Succeeded by the Pixelator Mini.
 inputs:
   physical:
-    Ethernet: true # gigabit
+    Ethernet: true # 10/100 Mbps on the Rev C; the older datasheet says gigabit
     buttons: 4
     Serial: RS-232 (profile select; not on RevC)
   protocols:

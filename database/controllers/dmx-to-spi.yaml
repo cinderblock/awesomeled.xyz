@@ -35,8 +35,13 @@ power:
   voltage:
     max: 12 # 7-12 V (5 V optional)
 features:
-  - Pixels can be grouped in 1, 2, 4, 5, 10 or 100 # from the original spreadsheet, not verified
-price: 17.8
+  - Pixels can be grouped in 1, 2, 3, 4, 5, 10, or all 170
+price: 21.5
+price_source:
+  notes: For one; $19.50 each for 2 or more, and $17.50 each for 10 or more
+  retrieved: '2027-01-01'
+  url: https://www.electrondigit.com/products/dmx-controllers/product/dmx-to-spi-sk6812-ws2812-b-ws2813-ws2801-sm16703-pixels-combination-controller
+  vendor: Electron Design
 software:
   works_with:
     - FreeStyler
@@ -69,5 +74,9 @@ sources:
     url: https://www.electrondigit.com/products/dmx-controllers/product/dmx-to-spi-sk6812-ws2812-b-ws2813-ws2801-sm16703-pixels-combination-controller
     retrieved: '2026-11-18'
     notes: sold as miniDMX V3.0 in the maker's shop
+  features:
+    url: https://www.electrondigit.com/products/dmx-controllers/product/dmx-to-spi-sk6812-ws2812-b-ws2813-ws2801-sm16703-pixels-combination-controller
+    retrieved: '2027-01-01'
+    notes: "'Pixels combination programmable mode. 1,2,3,4,5,10 or all pixels as one pixel.'"
 technical_notes:
   - 'Pixel combination mode: 1, 2, 3, 4, 5, 10 or all (170) pixels driven as one'

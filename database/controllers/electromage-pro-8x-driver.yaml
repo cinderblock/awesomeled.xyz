@@ -20,7 +20,7 @@ outputs:
     ref: mtsb-combicon
   driver:
     buffered: true
-  clocked: selectable # 8 single-wire or 6 clocked outputs
+  clocked: selectable # 8 single-wire outputs, or 4 clocked (7 when they share one clock)
   pixels:
     max_total: 6400
   protocols:
@@ -95,3 +95,7 @@ sources:
     url: https://electromage.com/docs/pro-output-expander
     retrieved: '2026-11-18'
     notes: "'can be used with just about any microcontroller's serial (UART) port(s)'"
+  outputs.clocked:
+    url: https://electromage.com/docs/pro-output-expander
+    retrieved: '2027-01-01'
+    notes: "'For APA102 types, 4 outputs are easily driven by using a clock + data pair on each output'; 'it is possible to share a single clock output and have 7 APA102 data outputs'"

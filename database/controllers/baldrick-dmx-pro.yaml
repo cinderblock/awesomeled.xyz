@@ -12,7 +12,7 @@ inputs:
     Ethernet: 2
     Wi-Fi: true
     triggers: 1
-    buttons: 1
+    buttons: 2
   protocols:
     - DDP
     - Art-Net
@@ -92,6 +92,10 @@ sources:
     url: https://www.baldrickboard.com/en/boards/baldrickdmxpro
     retrieved: '2026-12-30'
     notes: RDM 'Capable'; DMX termination 'Onboard on/off switch'
+  inputs.physical.buttons:
+    url: https://www.baldrickboard.com/en/boards/baldrickdmxpro/manual
+    retrieved: '2027-01-01'
+    notes: The 'Oh No! button', which goes back to the factory settings, and the 'Test button'
 technical_notes:
   - The board has to reach the internet once over Ethernet, the first time it is switched on, to download
     its firmware.

@@ -26,8 +26,6 @@ outputs:
   clocked: false
   driver:
     buffered: true # level-shifted 5 V data line
-  pixels:
-    max_per_output: 1024
   fuse: self-resetting
   protocols:
     - WS2812B
@@ -112,5 +110,5 @@ sources:
     url: https://dig2go.info/
     retrieved: '2026-11-18'
 technical_notes:
-  - The maker rates the strip side at ~300 LEDs (about 5 m at 60/m) because of the 15 W USB-C power budget; 1024 per output is the sheet's figure
+  - The maker rates the strip side at ~300 LEDs (about 5 m at 60/m) because of the 15 W USB-C power budget
 wled_compatible: true

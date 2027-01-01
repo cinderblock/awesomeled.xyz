@@ -163,7 +163,7 @@ related:
       retrieved: '2026-11-18'
   - type: variant
     ref: controllers/deskontroller-lite-v3-32
-    notes: Same LITE V3 hardware (32 outputs) with a larger universe license; upgradeable by key
+    notes: Same LITE V3 hardware (32 outputs) with a 32-universe license; a key upgrades it to this model
     source:
       url: https://www.deskontrol.net/en/26-art-net-led-controllers
       retrieved: '2026-11-18'

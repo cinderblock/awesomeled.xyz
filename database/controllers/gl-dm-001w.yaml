@@ -8,7 +8,7 @@ vendors:
     url: https://www.gledopto.eu
     page: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
 notes: GLEDOPTO's bare ESP32 board for people who build their own. It has one addressable output, 5
-  dimmed outputs for plain strip, a 16 A relay, an infrared receiver, a microphone, and pins for more.
+  dimmed outputs for plain strip, 4 relays for up to 16 A, an infrared receiver, a microphone, and pins for more.
 inputs:
   physical:
     Wi-Fi:
@@ -54,7 +54,7 @@ datasheet:
     retrieved: '2026-12-30'
     source: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
 features:
-  - Relay for up to 16 A, which works only with USB-C power connected
+  - 4 relays (GPIO19, 21, 22, and 23) for up to 16 A, which work only with USB-C power connected
   - 20 A fuse
   - Pin headers at 2.54 mm pitch for spare GPIO
 images:
@@ -130,10 +130,9 @@ sources:
     retrieved: '2026-12-30'
     notes: "'Module no.: ESP32-WROOM-32E', 'Flash memory: 4 MB'"
   features:
-    url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300/document/826
-    retrieved: '2026-12-30'
-    notes: "'Relay switch: max. load 16 A'; '20 A fuse'; 'Pin header, 2.54 mm pitch; GPIO pins
-      for DIY applications.'"
+    url: https://assets.awesomeled.xyz/datasheets/controllers/gl-dm-001w-1c2a8d02.pdf
+    retrieved: '2027-01-01'
+    notes: "Page 2: 'Relay switch: max. load 16 A' beside four relays, wired to IO23, IO22, IO21, and IO19; '20 A fuse'; 'Pin header, 2.54 mm pitch; GPIO pins for DIY applications.'"
   software.firmware:
     url: https://www.gledopto.eu/shop/gledopto-esp32-iot-kit-board-wled-tasmota-gl-dm-i-001w-300
     retrieved: '2026-12-30'

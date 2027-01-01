@@ -16,7 +16,7 @@ inputs:
     - DDP
   standalone: true # FPP 5.5 preloaded on the included 16 GB microSD
 outputs:
-  count: 12
+  count: 48 # 12 RJ45 ports, 4 strings each via Universal Differential Receivers
   connector:
     ref: rj45
   differential: true # up to 48 remote ports via Universal Differential Receivers
@@ -86,5 +86,9 @@ sources:
     url: https://wallyslights.com/products/wallys-lights-wb48-controller
     retrieved: '2026-12-11'
     notes: "'With 12 RJ45 ports this controller is capable of controlling over 40,000 pixels'; 'Connect up to 12 Universal Differential Receivers for 4 remote ports at each location.' Ports made for differential receivers are differential line outputs; the maker names no driver IC."
+  outputs.count:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/wallyslights.xcontroller
+    retrieved: '2027-01-01'
+    notes: "'<MaxPixelPort>48</MaxPixelPort>'"
 technical_notes:
   - Up to 800 pixels per port at 40 fps, 1400 per port at 20 fps

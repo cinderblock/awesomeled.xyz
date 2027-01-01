@@ -63,12 +63,12 @@ images:
   - file: athom-ls11p-dual.webp
     source: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
     credit: Athom Technology
-price: 23.8
+price: 34
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: Athom Technology
   url: https://www.athom.tech/blank-1/ethernet-wled-esp32-address-and-pwm-strip-controller
-  notes: The store's sale price; it shows $34 as the regular price
+  notes: Regular price; on sale for $23.80 at retrieval
 related:
   - type: variant
     ref: controllers/athom-ls11p
