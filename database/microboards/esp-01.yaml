@@ -35,7 +35,7 @@ images:
 io:
   bms: false
   imu: false
-  max_outputs: 1 # two exposed GPIO; one pixel line practical
+  max_outputs: 3 # GPIO 1, 2, and 3; using 1 and 3 gives up the serial port
 other_links:
   - https://www.edn.com/electroschematics/the-mighty-esp-01-adapter/
 price:
@@ -60,3 +60,7 @@ sources:
     url: https://docs.ai-thinker.com/en/esp8266/
     retrieved: '2026-12-30'
     notes: In the module table of Ai-Thinker's product pages, and not in its discontinuation notice
+  io.max_outputs:
+    url: https://kno.wled.ge/features/multi-strip/
+    retrieved: '2027-01-01'
+    notes: On the ESP8266, 'There is a maximum of 3 strips supported', with hardware driving on GPIO 1, 2, and 3, which this module's header brings out

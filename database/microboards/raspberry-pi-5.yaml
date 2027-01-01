@@ -73,10 +73,10 @@ price:
     sku: SC1113
     url: https://www.pishop.us/product/raspberry-pi-5-16gb/
 price_source:
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   vendor: PiShop.us
   url: https://www.pishop.us/product/raspberry-pi-5-4gb/
-  notes: An official reseller. Raspberry Pi sets no list price on its own page that a script can read.
+  notes: "An official reseller. The prices are Raspberry Pi's own list prices, in its product brief"
 related:
   - type: predecessor
     ref: microboards/raspberry-pi-4-model-b
@@ -130,3 +130,7 @@ sources:
     url: https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/sbcs/sbc-models.adoc
     retrieved: '2026-11-18'
     notes: "'The RP1 component acts as an intermediary between the SoC and the board's peripheral interfaces'; RP1 manages 'GPIO, USB, Ethernet, and MIPI'. PCIe 2.0, power button and RTC listed under 'Feature changes from Raspberry Pi 4'"
+  price:
+    url: https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf
+    retrieved: '2027-01-01'
+    notes: "'List price': 1GB $45, 2GB $77.50, 4GB $110, 8GB $175, and 16GB $385"

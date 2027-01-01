@@ -5,13 +5,14 @@ creator:
   page: https://www.adafruit.com/product/3500
 power:
   voltage:
-    max: 5V
+    min: 3V
+    max: 6V
   gpio_voltage: 3.3V
 aliases:
   - Adafruit Trinket M0
 compute:
   soc: ATSAMD21E18
-  cpu: ARM Cortex-M0
+  cpu: ARM Cortex-M0+
   isa: ARMv6-M
   clock_speed: 48MHz
   flash: 256kB
@@ -57,3 +58,11 @@ sources:
     url: https://github.com/adafruit/Adafruit_NeoPXL8/blob/master/Adafruit_NeoPXL8.cpp
     retrieved: '2026-12-30'
     notes: One line per TCC0 output of the SAMD21; of this board's five pins, only 0 (PA08) and 2 (PA09) have one
+  power.voltage:
+    url: https://learn.adafruit.com/adafruit-trinket-m0-circuitpython-arduino/pinouts
+    retrieved: '2027-01-01'
+    notes: "BAT pin: 'You can put 3V-6V into this pin and it will be regulated down by the 3V regulator'"
+  compute.cpu:
+    url: https://www.adafruit.com/product/3500
+    retrieved: '2027-01-01'
+    notes: "'ATSAMD21E18 32-bit Cortex M0+'"

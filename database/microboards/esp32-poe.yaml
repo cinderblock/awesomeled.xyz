@@ -1,6 +1,6 @@
 name: ESP32-PoE
 status: active
-release_year: 2020
+release_year: 2018
 creator:
   name: Olimex
   page: https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware
@@ -68,3 +68,7 @@ sources:
     url: https://kno.wled.ge/features/multi-strip/
     retrieved: '2026-12-30'
     notes: '''"classic" ESP32: 17 led strips (8 RMT + 8 parallel I2S + 1 single I2S, 16 with audioreactive)'''
+  release_year:
+    url: https://olimex.wordpress.com/2018/09/
+    retrieved: '2027-01-01'
+    notes: "Olimex's blog, 6 September 2018: the ESP32-POE 'is in stock!'"

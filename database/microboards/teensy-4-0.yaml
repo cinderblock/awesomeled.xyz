@@ -37,7 +37,7 @@ images:
 io:
   bms: false
   imu: false
-  max_outputs: 8 # OctoWS2811; 4.x any-pin support allows more
+  max_outputs: 40 # every I/O pin, with OctoWS2811; 24 of them are at breadboard edges
 price: 23.8
 price_source:
   notes: PJRC's store page says SparkFun now manufactures Teensy and sends buyers there; 25+ $21.49, 100+ $19.95
@@ -54,3 +54,7 @@ sources:
     url: https://www.pjrc.com/store/teensy40.html
     retrieved: '2026-11-18'
     notes: "'1984K Flash, 1024K RAM'"
+  io.max_outputs:
+    url: https://www.pjrc.com/store/teensy40.html
+    retrieved: '2027-01-01'
+    notes: "'On Teensy 4.0, OctoWS2811 supports use of any number of digital pins, not limited to only 8 pins as on Teensy 3.x.'; 'Total I/O Pins' 40"

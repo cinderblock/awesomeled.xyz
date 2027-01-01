@@ -1,6 +1,6 @@
 name: Feather nRF52840 Express
 status: active
-release_year: 2021
+release_year: 2019
 creator:
   name: Adafruit
   page: https://www.adafruit.com/product/4062
@@ -18,7 +18,7 @@ compute:
   ram: 256kB
 connectivity:
   bluetooth: BLE
-  usb: Power + UART
+  usb: Micro-USB (native USB)
 datasheet:
   url: https://www.raytac.com/download/index.php?index_id=43
   version: Version L
@@ -75,3 +75,11 @@ sources:
     url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
     retrieved: '2026-12-30'
     notes: 'nRF52: each strip takes one free PWM unit with DMA, out of PWM0 to PWM3'
+  release_year:
+    url: https://learn.adafruit.com/introducing-the-adafruit-nrf52840-feather/overview
+    retrieved: '2027-01-01'
+    notes: The guide was published on January 2, 2019, and the product page says 'As of Nov 12, 2019 we are shipping with the rev 2 of the nRF52840 chip'
+  connectivity.usb:
+    url: https://www.adafruit.com/product/4062
+    retrieved: '2027-01-01'
+    notes: "'it's got that native USB! Finally, no need for a separate USB serial chip'; it takes power 'straight from the micro USB connector'"

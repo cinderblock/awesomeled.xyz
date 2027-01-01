@@ -40,7 +40,7 @@ images:
     source: https://www.raspberrypi.com/products/raspberry-pi-3-model-a-plus/
     credit: Raspberry Pi Ltd
 io:
-  max_outputs: 1
+  max_outputs: 2
   storage: microSD
   bms: false
   imu: false
@@ -73,5 +73,9 @@ sources:
   aliases:
     url: https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/sbcs/sbc-models.adoc
     retrieved: '2026-11-18'
+  io.max_outputs:
+    url: https://github.com/jgarff/rpi_ws281x/blob/master/README.md
+    retrieved: '2027-01-01'
+    notes: "'The LEDs can be controlled by either the PWM (2 independent channels) or PCM controller (1 channel) or the SPI interface (1 channel)'; 'Only PWM can control 2 independent strings simultaneously'"
 technical_notes:
-  - 'Max outputs: software can make 1 PWM pin generate correct WS2812 output with DMA'
+  - 'Max outputs: software can make 2 PWM pins generate correct WS2812 output with DMA, one on each PWM channel'

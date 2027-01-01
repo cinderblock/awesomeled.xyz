@@ -10,7 +10,7 @@ aliases:
   - Adafruit Feather M0 Wi-Fi - ATSAMD21 + ATWINC1500
 compute:
   soc: ATSAMD21G18
-  cpu: ARM Cortex-M0
+  cpu: ARM Cortex-M0+
   isa: ARMv6-M
   clock_speed: 48MHz
   flash: 256kB
@@ -69,3 +69,7 @@ sources:
     url: https://github.com/adafruit/Adafruit_NeoPXL8/blob/master/Adafruit_NeoPXL8.cpp
     retrieved: '2026-12-30'
     notes: '"8-way concurrent DMA NeoPixel library" for the SAMD21, one line per TCC0 output; this board brings out all eight'
+  compute.cpu:
+    url: https://www.adafruit.com/product/3010
+    retrieved: '2027-01-01'
+    notes: "'A highly-capable Cortex M0+ processor'"

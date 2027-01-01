@@ -8,7 +8,8 @@ manufacturers:
 notes: Bare 8-pin AVR microcontroller (8-pin PDIP or SOIC, 20-pad QFN/MLF), not a development board.
 power:
   voltage:
-    max: 5V
+    min: 2.7V
+    max: 5.5V
   gpio_voltage: 5V
 aliases:
   - ATtiny85-20PU
@@ -73,3 +74,7 @@ sources:
     url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
     retrieved: '2026-12-30'
     notes: AVR chips time each bit in software, with interrupts off ("Need 100% focus on instruction timing"), so one line sends at a time
+  power.voltage:
+    url: https://ww1.microchip.com/downloads/en/devicedoc/atmel-2586-avr-8-bit-microcontroller-attiny25-attiny45-attiny85_datasheet.pdf
+    retrieved: '2027-01-01'
+    notes: "'2.7 - 5.5V for ATtiny25/45/85', the -20 parts; the low-voltage ATtiny85V runs from 1.8 V. 20 MHz needs at least 4.5 V"

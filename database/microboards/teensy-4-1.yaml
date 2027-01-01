@@ -32,7 +32,7 @@ images:
 io:
   bms: false
   imu: false
-  max_outputs: 32 # OctoWS2811 any-pin on 4.1 (8 with the classic adaptor)
+  max_outputs: 55 # every I/O pin, with OctoWS2811; 42 of them are at breadboard edges
 price: 31.5
 price_source:
   notes: PJRC's store page says SparkFun now manufactures Teensy and sends buyers there; with Ethernet chip; 25+ $28.49, 100+ $26.49
@@ -56,3 +56,7 @@ sources:
     url: https://www.pjrc.com/store/teensy41.html
     retrieved: '2026-12-11'
     notes: "'Teensy 4.1 pins accept 0 to 3.3V signals. The pins are not 5V tolerant. Do not drive any digital pin higher than 3.3V.'"
+  io.max_outputs:
+    url: https://www.pjrc.com/store/teensy41.html
+    retrieved: '2027-01-01'
+    notes: "'On Teensy 4.1, OctoWS2811 supports use of any number of digital pins, not limited to only 8 pins as on Teensy 3.x.'; 'Total I/O Pins' 55"

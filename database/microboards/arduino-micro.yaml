@@ -5,7 +5,8 @@ creator:
   page: https://store-usa.arduino.cc/products/arduino-micro
 power:
   voltage:
-    max: 5V
+    min: 7V
+    max: 12V
   gpio_voltage: 5V
 compute:
   soc: ATmega32u4
@@ -54,3 +55,7 @@ sources:
     url: https://github.com/adafruit/Adafruit_NeoPixel/blob/master/Adafruit_NeoPixel.cpp
     retrieved: '2026-12-30'
     notes: AVR chips time each bit in software, with interrupts off ("Need 100% focus on instruction timing"), so one line sends at a time
+  power.voltage:
+    url: https://web.archive.org/web/20261113041917/https://store-usa.arduino.cc/products/arduino-micro
+    retrieved: '2027-01-01'
+    notes: "'Input Voltage (recommended) 7-12V', on the VIN pin; 5 V is the chip's own voltage, which USB can supply"

@@ -1,6 +1,6 @@
 name: BeagleBone Black
 status: active
-release_year: 2012
+release_year: 2013
 creator:
   name: Beagleboard.org
   page: https://www.beagleboard.org/boards/beaglebone-black
@@ -51,7 +51,7 @@ images:
 io:
   max_outputs: 48
   storage: microSD
-  bms: false
+  bms: 1S # solder pads only, no battery connector
   imu: false
 price: 53.77
 price_source:
@@ -69,3 +69,11 @@ sources:
   name:
     url: https://www.beagleboard.org/boards/beaglebone-black
     retrieved: '2026-11-18'
+  release_year:
+    url: https://raw.githubusercontent.com/beagleboard/beaglebone-black/master/docs/OLD_BBB_SRM.pdf
+    retrieved: '2027-01-01'
+    notes: "Revision table: 'A5.2 Production release January 8.2013'; 'Rev A5A is the initial production release'"
+  io.bms:
+    url: https://raw.githubusercontent.com/beagleboard/beaglebone-black/master/docs/OLD_BBB_SRM.pdf
+    retrieved: '2027-01-01'
+    notes: "'Four pads are provided on the board to allow access to the battery pins on the TPS65217C', the power chip, which has a battery charger"
