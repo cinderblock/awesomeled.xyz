@@ -22,7 +22,7 @@ optical:
     - diffusive
 physical:
   flexible: false
-  fire_retardant: true
+  fire_retardant: false
   sample_thickness: 2mm
 pricing:
   price_range: $$$$
@@ -32,3 +32,7 @@ sources:
     url: https://alpadvantage.com/product-type/specialty-sheet-film/
     retrieved: '2026-12-30'
     notes: The product's old address leads to the maker's list of specialty sheets, which leaves it out
+  physical.fire_retardant:
+    url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-Satinice-Technical-Information.pdf
+    retrieved: '2027-01-01'
+    notes: "ACRYLITE's sheet, page 4, on acrylic in general: 'a combustible thermoplastic' that 'usually burns rapidly to completion if not extinguished'"

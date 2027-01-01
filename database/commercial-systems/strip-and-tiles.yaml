@@ -26,7 +26,13 @@ sources:
     url: https://schnick.schnack.systems/en/product/led-streifen-c25-500-cut-mk4/
     retrieved: '2026-11-22'
     notes: 'Proprietary Schnick-Schnack-Systems DPB protocol ("bidirectional ... system-wide synchronization") with ColorConfigTool; system accepts DMX, Art-Net, sACN, DVI/HDMI and KNX. Sold through a "Dealer Network"; "PRICES" are behind a dealer login ("REQUEST LOGIN CREDENTIALS FOR THE STORE").'
+  specs.color_type:
+    url: https://schnick.schnack.systems/en/product/led-streifen-c25-500-cut-mk4/
+    retrieved: '2027-01-01'
+    notes: "The C25 strip: 'Color / Color temperature | RGB'. The D50 tile is RGBW (https://schnick.schnack.systems/en/product/led-kachel-d50/)"
 specs:
   pixels_per_run: 3072
-  color_type: RGBW
+  color_type:
+    - RGB
+    - RGBW
   dedicated_psu: true

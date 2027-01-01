@@ -5,8 +5,7 @@ creator:
   url: https://www.oelo.com/
 notes:
   Lights that stay up all year behind a cover along the roofline, installed by a dealer or by you.
-  Each LED can have its own color. They run on 36 V and are rated IP68. One control unit powers up to
-  600 lights, controls up to 6,000, and has six outputs, so parts of a building can be separate zones
+  Each LED can have its own color. They run on 36 V and are rated IP68. One control unit powers up to 300 lights, or 600 with a second power supply or a Boost Box, controls up to 6,000, and has six outputs, so parts of a building can be separate zones
   in the maker's app. No price is published.
 core_tech: Oelo Evolution app and control unit
 images:
@@ -23,11 +22,14 @@ sources:
     retrieved: '2026-12-30'
     notes: The maker takes quote requests on this page
   notes:
-    url: https://www.oelo.com/faq/
-    retrieved: '2026-12-30'
-    notes: "'Each individual LED can be set to a different color.'; 'provides power for up to 600
-      lights and regulates Oelo's lighting functions (up to 6,000 lights)'; 'Our lights are IP68-rated';
-      'seven (7) years if dealer installed, and five (5) years if self-installed'"
+    - url: https://www.oelo.com/faq/
+      retrieved: '2026-12-30'
+      notes: "'Each individual LED can be set to a different color.'; 'provides power for up to 600
+        lights and regulates Oelo's lighting functions (up to 6,000 lights)'; 'Our lights are IP68-rated';
+        'seven (7) years if dealer installed, and five (5) years if self-installed'"
+    - url: https://www.oelo.com/wp-content/uploads/2024/04/Oelo_Acrylic-Aluminum-InstallationManual-36VSystem-2024.pdf
+      retrieved: '2027-01-01'
+      notes: "PDF page 18: 'The Control Unit can only power 300 lights from one Power Supply; however, a Boost Box (Step 10) or additional Power Supply (Step 11) can be added to power another 300 lights.'"
   specs.dedicated_psu:
     url: https://www.oelo.com/faq/
     retrieved: '2026-12-30'

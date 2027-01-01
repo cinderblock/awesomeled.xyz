@@ -19,26 +19,26 @@ pricing:
   tier: plug-and-play
   examples:
     - item: ClickLights bundle, 50 ft
-      price: 840
+      price: 1050
       source:
         vendor: EverLights
         url: https://myeverlights.com/product-category/clicklights-diy-bundles
         retrieved: '2026-12-30'
-        notes: Sale price; regular price $1,050
+        notes: Regular price; on sale for $840
     - item: ClickLights bundle, 100 ft
-      price: 1340
+      price: 1675
       source:
         vendor: EverLights
         url: https://myeverlights.com/product-category/clicklights-diy-bundles
         retrieved: '2026-12-30'
-        notes: Sale price; regular price $1,675
+        notes: Regular price; on sale for $1,340
     - item: ClickLights bundle, 200 ft
-      price: 2340
+      price: 2925
       source:
         vendor: EverLights
         url: https://myeverlights.com/product-category/clicklights-diy-bundles
         retrieved: '2026-12-30'
-        notes: Sale price; regular price $2,925
+        notes: Regular price; on sale for $2,340
 sources:
   status:
     url: https://myeverlights.com/product-category/clicklights-diy-bundles

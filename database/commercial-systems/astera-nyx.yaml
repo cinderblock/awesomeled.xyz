@@ -36,7 +36,11 @@ sources:
     url: https://astera-led.com/products/nyx-bulb/
     retrieved: '2026-11-22'
     notes: 'Screws into any E26/E27/B22 socket or runs from DC/PowerStation battery; controlled from the AsteraApp over Bluetooth or by wireless DMX ("All Astera lights contain a wireless DMX module by LumenRadio ... CRMX and W-DMX"). Film/event gear sold through dealers at a list price ("Find an Astera Dealer"; $128 list, $115.20 at Film and Video Lighting).'
+  specs.dedicated_psu:
+    url: https://astera-led.com/products/nyx-bulb/specs/
+    retrieved: '2027-01-01'
+    notes: "'AC Input FP5-E26: 100-120 VAC': it screws into an ordinary lamp socket"
 specs:
   color_type: RGBMA
-  dedicated_psu: true
+  dedicated_psu: false
 target_market: Entertainment

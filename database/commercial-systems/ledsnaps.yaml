@@ -22,6 +22,5 @@ sources:
     retrieved: '2026-11-22'
     notes: 'Closed gym system: "pre-configured drivers, LED bars, connectors, and mounting kits", Wi-Fi Driver Pro, own control-panel app and "bespoke connectors and cables". No price; "Have questions or need a quote? ... explore custom lighting options tailored to your gym."'
 specs:
-  pixels_per_run: 1200
   color_type: RGB
 target_market: Gym/Fitness

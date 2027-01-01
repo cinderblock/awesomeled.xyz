@@ -4,7 +4,7 @@ release_year: 2022
 creator:
   name: Quasar Science
   url: https://www.quasarscience.com/
-notes: 'Pixel tube for film and video, with one row of pixels: 10 in the 2 ft tube, 24 in the 4 ft, and 48 in the 8 ft. Pixels can be driven singly or in groups. Whites run from 1750 K to 10,000 K, with a CRI of up to 95. It takes wired and wireless DMX, sACN, and Art-Net without a separate data box. It runs from a wall outlet or from DC, such as a battery on a plate that is sold separately. The maker calls its LEDs RGBX; its product page and quick start guide do not say what the X stands for.'
+notes: 'Pixel tube for film and video, with one row of pixels: 10 in the 2 ft tube, 24 in the 4 ft, and 48 in the 8 ft. Pixels can be driven singly or in groups. Whites run from 1750 K to 10,000 K, with a CRI of up to 95. It takes wired and wireless DMX, sACN, and Art-Net without a separate data box. It runs from a wall outlet or from DC, such as a battery on a plate that is sold separately. The maker calls its LEDs RGBX; its quick start guide lists five color channels: red, green, blue, 2000 K, and 6000 K.'
 core_tech: DMX, sACN, Art-Net, CRMX, W-DMX, and Bluetooth
 images:
   - file: quasar-science-rainbow-2.webp
@@ -80,6 +80,11 @@ sources:
     url: https://www.quasarscience.com/products/rainbow-2
     retrieved: '2026-12-30'
     notes: "Pixels: 10 pixels, 24 pixels; 'CCT 1,750-10,000k with high color rendition (SSI up to 91, TM30 up to 94, CRI up to 95)'; 'With no need for additional data boxes, receivers or transmitters'; universal AC input and an auxiliary DC input 'for use with power bricks and battery packs'; the battery plate is sold as an accessory; 'RGBX Spectral Science Color Engine'"
+  specs.color_type:
+    url: https://image.vps.videndum.com/lib/fe3a11737364047e741473/m/1/e0ad5bc8-abdc-494c-a61d-9019e8c5c04b.pdf
+    retrieved: '2027-01-01'
+    notes: "Quick Start Guide, PDF page 37: 'Direct control of the 5 available colors channels; Red, Green, Blue, 2000K, 6000K'"
 specs:
   pixels_per_run: 48
+  color_type: RGBWW
 target_market: Film and video

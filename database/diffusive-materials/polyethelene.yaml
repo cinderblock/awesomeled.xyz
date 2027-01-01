@@ -16,7 +16,6 @@ optical:
     - diffusive
 physical:
   flexible: true
-  fire_retardant: true
   sample_thickness: 0.04in
 pricing:
   price_range: $$

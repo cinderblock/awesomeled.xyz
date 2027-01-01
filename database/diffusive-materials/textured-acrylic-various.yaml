@@ -20,8 +20,13 @@ optical:
     - transparent
 physical:
   flexible: false
-  fire_retardant: true
+  fire_retardant: false
   sample_thickness: 0.125-0.22in
 pricing:
   price_range: $$$
 purpose_made: true
+sources:
+  physical.fire_retardant:
+    url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-Satinice-Technical-Information.pdf
+    retrieved: '2027-01-01'
+    notes: "ACRYLITE's sheet, page 4, on acrylic in general: 'a combustible thermoplastic' that 'usually burns rapidly to completion if not extinguished'"

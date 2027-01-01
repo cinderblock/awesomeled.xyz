@@ -5,8 +5,7 @@ creator:
   url: https://twinkly.com/
 notes:
   Curtain of light strings for windows, walls, and backdrops. The 210 is 10 drops of 21 LEDs (1.5
-  x 2.1 m), and the 400 is 20 drops of 20 LEDs (3 x 2 m). Drops hang 15 cm apart, with an LED every
-  8 cm. A phone camera finds where each LED is, so patterns fit the way it hangs. IP44, for indoors
+  x 2.1 m), and the 400 is 20 drops of 20 LEDs (3 x 2 m). Drops hang 15 cm apart, with an LED every 10 cm. A phone camera finds where each LED is, so patterns fit the way it hangs. IP44, for indoors
   and outdoors. It runs on 24 V, at 36 W, and cannot be extended.
 core_tech: Twinkly app, over Wi-Fi and Bluetooth
 images:
@@ -65,7 +64,7 @@ sources:
     url: https://help.twinkly.com/hc/en-gb/articles/18277835673373-what-s-twinkly-curtains
     retrieved: '2026-12-30'
     notes: '"10 drops × 21 LEDs", 1.5 × 2.1 m; "20 drops × 20 LEDs", 3 × 2 m; "Drop spacing: 15 cm";
-      "LED spacing: 8 cm"; Power consumption 36 W; Output voltage 24 V; Protection rating IP44'
+      "LED spacing: 8 cm", which doesn''t fit its own sizes (Twinkly''s data sheet for the 400 says 10 cm); Power consumption 36 W; Output voltage 24 V; Protection rating IP44'
 specs:
   pixels_per_run: 400
   dedicated_psu: true

@@ -15,13 +15,13 @@ pricing:
   examples:
     - item: 200 ft kit (H706C)
       pixels: 120
-      price: 399.99
+      price: 759.99
       source:
         vendor: Govee (US store)
         part: H706C
         url: https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights
         retrieved: '2026-12-30'
-        notes: 'Sale price; the list price is $759.99. The 150 ft kit (H706B) is $389.99 and the 100 ft kit (H706A) is $279.99.'
+        notes: 'List price; on sale for $399.99. That day the 150 ft kit (H706B) sold for $389.99 and the 100 ft kit (H706A) for $279.99.'
   tier: plug-and-play
 sources:
   status:

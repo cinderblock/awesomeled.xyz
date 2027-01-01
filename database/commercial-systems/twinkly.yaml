@@ -34,7 +34,11 @@ sources:
     url: https://web.archive.org/web/20261030214115/https://twinkly.com/products/strings-multicolor
     retrieved: '2026-11-22'
     notes: 'Consumer smart string with controller and power supply (IP44 ratings listed for both) and plug supplied; "Instantly configurable via Bluetooth and Wi-Fi, use the Twinkly App to map lights" (with a phone camera), Alexa/Google Home. Sold online at list price ($229.99 for 750 LEDs, "In stock, ready to ship").'
+  specs.pixels_per_run:
+    url: https://web.archive.org/web/20261030214115/https://twinkly.com/products/strings-multicolor
+    retrieved: '2027-01-01'
+    notes: "The largest set: 'Number of LEDs: 750', 'Drops schema: 2 rows, 375 LEDs each'"
 specs:
-  pixels_per_run: 600
+  pixels_per_run: 750
   color_type: RGB
   dedicated_psu: true

@@ -41,9 +41,14 @@ sources:
     url: https://www.colorkinetics.com/global/flex
     retrieved: '2026-11-22'
     notes: 'Closed Color Kinetics ecosystem: "Color Kinetics offers a full range of complementary solutions—including power/data supplies, controllers ... designed and optimized to ensure seamless integration"; custom node counts and spacing. Sold via "Find a Sales Rep" and partner network, with Lighting Designer Sessions; some dealers list prices (Flex Compact gen3 $1054.92, PDS sold separately).'
+  specs.color_type:
+    url: https://www.colorkinetics.com/global/flex
+    retrieved: '2027-01-01'
+    notes: "'iW (IntelliWhite) - Tunable white light in a range of color temperatures from 2700 K to 6500 K.'; the product list has 'Flex Compact, iW'"
 specs:
   color_type:
     - RGB
     - W
     - WW
+    - CTA
   dedicated_psu: true

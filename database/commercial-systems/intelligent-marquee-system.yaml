@@ -3,7 +3,7 @@ status: active
 creator:
   name: TMB
   page: https://tmb.com/ims/
-notes: 2 Wire addressable Festoon, Professional level pricing structure
+notes: Two-wire addressable festoon lamps, priced for professionals. One DMX universe addresses 128 RGBW lamps, 256 Dynamic White (tunable) lamps, or 512 of the single-color Filament lamps
 core_tech: Proprietary
 images:
   - file: intelligent-marquee-system.webp
@@ -22,8 +22,14 @@ sources:
     url: https://tmb.com/ims/
     retrieved: '2026-11-22'
     notes: 'Proprietary "2-wire system – Power and data share the same two wires", Edison-base bulbs driven by TMB''s own Universe Drives and Hand Held Programmer, "Individually DMX controlled". No price published; TMB sells via dealers and promotes installations (Hersheypark case study) with 24/7 tech support.'
+  specs.color_type:
+    url: https://tmb.com/docs/ims/pdf/IMS-LTR-web.pdf
+    retrieved: '2027-01-01'
+    notes: "Page 2: 'RGBW, Dynamic White, and “Filament” versions', with 4, 2, and 1 DMX channels"
 specs:
   pixels_per_run: 128
-  color_type: RGBW
+  color_type:
+    - RGBW
+    - CTA
   dedicated_psu: true
 target_market: Festoon

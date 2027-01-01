@@ -21,7 +21,7 @@ optical:
   light_passed: 60-80%
 physical:
   flexible: false
-  fire_retardant: true
+  fire_retardant: false
   sizes_available: 3050x2030mm
 pricing:
   price_range: $$$$$
@@ -46,3 +46,7 @@ sources:
     url: https://www.perspex.co.uk/materials/perspex-cast-acrylic/diffuse/
     retrieved: '2026-12-30'
     notes: '"available in 3 grades with 60%, 70% and 80% light transmissions"'
+  physical.fire_retardant:
+    url: https://www.perspex.co.uk/Perspex/media/General/technical-library/Typical%20Physical%20Properties/Perspex-Acrylic-Typical-Physical-Properties.pdf
+    retrieved: '2027-01-01'
+    notes: "On all Perspex acrylic: 'PERSPEX® is a combustible material and if ignited will continue to burn.'"

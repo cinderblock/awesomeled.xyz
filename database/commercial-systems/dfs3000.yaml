@@ -28,7 +28,6 @@ sources:
     notes: 'E27 lamps on Glasson''s "combined power and data system": "up to a full DMX universe ... powered from a single VP or IP series driver" over two wires; each lamp is assigned its DMX number before fitting. No price published; page ends "Discuss Your Next Lighting Project Today" with a phone number.'
 specs:
   pixels_per_run: 170
-  dimming_bits: 13
   color_type:
     - RGB
     - RGBW

@@ -29,7 +29,7 @@ optical:
   properties:
     - diffusive
     - backlight
-  light_passed: 65-91%
+  light_passed: 33-92%
 physical:
   flexible: false
   sizes_available: '49 x 97 in; 1.5, 2, 3, 4.5, 6, 9, and 12 mm (0D010 DF and WD008 DF)'
@@ -66,5 +66,5 @@ sources:
     notes: Semi-finished polymethyl methacrylate (PMMA) products
   optical.light_passed:
     url: https://www.acrylite.co/files/content/acrylite.co/documents/product-information/ACRYLITE-Satinice-Technical-Information.pdf
-    retrieved: '2026-12-30'
-    notes: 'Page 4, colorless 0D010 DF: 91% at 1.5 mm, 86% at 3 mm, and 65% at 12 mm'
+    retrieved: '2027-01-01'
+    notes: 'Page 4: the colorless grades pass 65% to 92% (0D010 DF 91% at 1.5 mm and 65% at 12 mm; WD852 92%), and white WD008 DF 65% down to 33%. The colored grades pass less'

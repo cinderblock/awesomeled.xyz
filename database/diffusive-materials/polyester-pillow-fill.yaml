@@ -21,7 +21,12 @@ optical:
     - diffusive
 physical:
   flexible: true
-  fire_retardant: true
+  fire_retardant: false
 pricing:
   price_range: $$
 purpose_made: false
+sources:
+  physical.fire_retardant:
+    url: https://www.walmart.com/ip/49131126
+    retrieved: '2027-01-01'
+    notes: "Poly-Fil Premium: 'Made from 100% premium polyester fiber with no added chemicals or flame retardants'"

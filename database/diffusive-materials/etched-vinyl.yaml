@@ -24,7 +24,12 @@ optical:
 physical:
   flexible: true
   fire_retardant: true
-  sizes_available: 600mm X 50m
+  sizes_available: 610 and 1220 mm wide, sold by the meter
 pricing:
   price_range: $$$
 purpose_made: true
+sources:
+  physical.sizes_available:
+    url: https://www.mdpsupplies.co.uk/glass-lightbox-films/etched
+    retrieved: '2027-01-01'
+    notes: Every etched film on the page comes in '610mm | 1220mm', priced per meter

@@ -5,8 +5,7 @@ creator:
   page: https://minleonusa.com/luminaires
 vendors:
   - Wiedamark # online pricing published here
-notes: WS2811/12 based commercial quality LED products
-core_tech: WS281x
+notes: Commercial-quality LED strings, dimmed in 16 bits
 dead_links:
   - url: https://minleonusa.com/luminaires
     checked: '2026-11-18'
