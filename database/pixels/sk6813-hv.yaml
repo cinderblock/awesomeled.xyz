@@ -92,9 +92,15 @@ sources:
     retrieved: '2027-01-01'
     notes: "Rev. B/1 p6: 'Static power consumption' IDD 0.23 mA at VIN=12V with the outputs off"
   electrical.wattage:
-    url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
-    retrieved: '2026-12-10'
-    notes: "Title, p1: '5.4x5.0x1.6mm Top SMD Type 0.2Watt Power'"
+    - url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
+      retrieved: '2026-12-10'
+      notes: "Title, p1: '5.4x5.0x1.6mm Top SMD Type 0.2Watt Power'"
+    - url: https://www.superlightingled.com/6mm-mini-12v-sk6813-individually-controllable-rgb-snake-led-strip-p-5813.html
+      retrieved: '2027-01-01'
+      notes: '12 V strip, 60 pixels per meter: "Power: 10 W/m", so 167 mW per pixel. Three parallel 9 mA channels would draw 324 mW, so the dice share one current'
+    - url: https://www.superlightingled.com/12v-sk6813-dual-data-600-pixels-5050-rgb-individual-led-digital-strip-reel-p-6985.html
+      retrieved: '2027-01-01'
+      notes: '12 V strip, 120 pixels per meter: "Power: 15.6W/m", so 130 mW per pixel'
   data.protocol:
     url: https://www.lcsc.com/datasheet/C5378733.pdf
     retrieved: '2026-12-25'

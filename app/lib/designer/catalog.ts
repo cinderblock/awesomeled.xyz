@@ -239,8 +239,12 @@ export const TYPICAL_CHANNEL_AMPS = 0.02;
 export const TYPICAL_HV_CHANNEL_AMPS = 0.012;
 /** Lowest rail that can string a pixel's red, green and blue dice in series (about 2 + 3 + 3 V, plus the driver) */
 export const SERIES_MIN_VOLTS = 9;
-/** How far a maker's whole-pixel power may sit from one channel's (current × voltage) and still mean one shared current */
-export const SERIES_TOLERANCE = 0.5;
+/**
+ * A maker's whole-pixel power, in units of one channel's (current × voltage),
+ * that still means one shared current. Three parallel channels would be 3, so
+ * the top is halfway there. Makers round up: SK6813 HV's 0.2 W is 1.9 times.
+ */
+export const SERIES_POWER_RATIO = [0.5, 2] as const;
 
 /** Rails a wide-range pixel is offered on */
 const PIXEL_VOLTAGES = [3.3, 5, 12, 24, 48];
@@ -411,8 +415,8 @@ export function buildPixelOption(entry: BaseEntry): PixelOption {
     current != null &&
     wattage != null &&
     volts >= SERIES_MIN_VOLTS &&
-    wattage.value >= oneChannelWatts * (1 - SERIES_TOLERANCE) &&
-    wattage.value <= oneChannelWatts * (1 + SERIES_TOLERANCE);
+    wattage.value >= oneChannelWatts * SERIES_POWER_RATIO[0] &&
+    wattage.value <= oneChannelWatts * SERIES_POWER_RATIO[1];
   // The two figures rarely agree to the milliwatt: size for the larger
   if (series && wattage) channelAmps = Math.max(channelAmps, wattage.value / volts);
 

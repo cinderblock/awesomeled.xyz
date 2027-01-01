@@ -89,8 +89,11 @@ describe('pixel options', () => {
     // Within the tolerance either side of 10 mA × 12 V = 120 mW
     expect(series({ ...at12, wattage: '100mW' })).toBe(true);
     expect(series({ ...at12, wattage: '170mW' })).toBe(true);
-    // Nearer two channels' worth: no telling, so the higher draw is assumed
-    expect(series({ ...at12, wattage: '220mW' })).toBe(false);
+    // A maker's rounded-up figure, still nearer one channel's worth than three
+    // (SK6813 HV: 9 mA a channel, '0.2Watt Power')
+    expect(series({ ...at12, wattage: '220mW' })).toBe(true);
+    // More than two channels' worth: no telling, so the higher draw is assumed
+    expect(series({ ...at12, wattage: '250mW' })).toBe(false);
     // Three channels' worth: the channels are in parallel
     expect(series({ ...at12, wattage: '360mW' })).toBe(false);
     // Far below one channel's worth: that figure is something else (the chip's own dissipation)

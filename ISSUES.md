@@ -18,10 +18,6 @@ Where the designer says "verify" because the list is silent. Filling one makes i
 - **`inputs.protocols` on controllers.** Still missing on pixelblaze-v3, pixblasters-ms1, blink-tape-controller, sp108e, the two ProtoPixel controllers, thunderpack-wearable, luminaxa, eth032f-pixel-breakout, and pixpoe, each with its reason in [plans/data-doubts.md](plans/data-doubts.md), question 8.
 - **`electrical.wattage` on ws2815-rgbw and ws2851.** Without it the designer budgets them as parallel channels, which is two to three times too high if their colors are wired in series.
 
-## SK6813-HV: series or parallel dice
-
-The designer budgets 324 mW per pixel at 12 V (three channels of 9 mA); the maker's sheet says 200 mW. That fits neither three parallel channels (324 mW) nor one series string (108 mW). See `/designer?p=sk6813-hv&x=1&n=100&c=`. The higher figure is the safe side, but it may ask for 1.6 times the supplies and fuses needed. Wanted: the maker's circuit diagram, or a measurement of one pixel at full white.
-
 ## Products the list names but doesn't have
 
 - Falcon F48V4, between the F48 and the F48V5. Sold out in the maker's store on 2026-12-30.
