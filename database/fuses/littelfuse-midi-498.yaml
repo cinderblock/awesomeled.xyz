@@ -38,8 +38,8 @@ datasheet:
     source: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
 electrical:
   max_voltage: 32V
-  interrupting_rating: 1000A
-  interrupting_rating_notes: At 32 V DC
+  interrupting_rating: 2000A
+  interrupting_rating_notes: At 32 V DC, in the 2022 datasheet; the older one says 1000 A, so count on 1000 A for old stock
   response: slow
 fuse_type: MIDI
 images:
@@ -74,9 +74,9 @@ sources:
     retrieved: '2026-12-30'
     notes: "'VOLTAGE RATINGS: 32 VDC'"
   electrical.interrupting_rating:
-    url: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
-    retrieved: '2026-12-30'
-    notes: "'INTERRUPTING RATINGS: 1000 amperes at 32 VDC'"
+    url: https://www.enika.eu/data/files/Littelfuse_MIDI_0498_auto32V.pdf
+    retrieved: '2027-01-01'
+    notes: "Revised 11/01/2022, p1: 'Interrupting Rating: 2000A @ 32 V dc'; the older sheet says 'INTERRUPTING RATINGS: 1000 amperes at 32 VDC'"
   electrical.response:
     url: https://assets.rs-online.com/v1698936350/Datasheets/c8a51198efa4b4342490f17758b40ad0.pdf
     retrieved: '2026-12-30'

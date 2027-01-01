@@ -301,7 +301,7 @@ technical_notes:
     input over-voltage protection.'
   - 'Protection: over-current at 95-108% of rated current and short circuit (hiccup or constant current
     limiting, recovers automatically); over-voltage at 13-19 V and over-temperature (output shuts down
-    until re-powered); input over-voltage at 320-370 V AC (output shuts down, recovers automatically).'
+    until re-powered).'
   - 'Input: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 3-core cable (brown L, blue N, green/yellow earth). Surge
     protection 6 kV line to earth, 4 kV line to line.'
   - Mean Well allows 9 units on a 16 A type B breaker, or 14 on a type C breaker, at 230 V AC. Leakage
