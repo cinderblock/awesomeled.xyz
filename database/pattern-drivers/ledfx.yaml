@@ -10,8 +10,18 @@ outputs:
     sacn: Output
     ddp: Output
     opc: Output
+  serial: Output
+  serial_notes: Adalight
   other:
     - UDP
+    - OSC
+    - Philips Hue
+    - Nanoleaf
+    - LIFX
+    - Govee
+    - Twinkly Squares
+    - OpenRGB
+    - Raspberry Pi GPIO
 capabilities:
   live: true
   designer: false
@@ -56,3 +66,7 @@ sources:
     url: https://github.com/LedFx/LedFx/tree/main/ledfx/devices
     retrieved: '2027-01-01'
     notes: 'The device modules: artnet.py, e131.py, ddp.py, and open_pixel_control.py'
+  outputs.other:
+    url: https://github.com/LedFx/LedFx/tree/v2.2.1/ledfx/devices
+    retrieved: '2027-01-01'
+    notes: 'The device modules of release 2.2.1: adalight.py, udp.py, osc.py, hue.py, nanoleaf.py, lifx.py, govee.py, twinkly_squares.py, openrgb.py, and rpi_ws281x.py'

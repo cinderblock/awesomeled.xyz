@@ -20,6 +20,7 @@ capabilities:
   designer: true
   visualizer: 3D
 kind: live
+license: MIT
 links:
   url: https://github.com/EnviralDesign/GeoPix
 payment:
@@ -56,5 +57,3 @@ sources:
     url: https://github.com/EnviralDesign/GeoPix
     retrieved: '2026-12-30'
     notes: 'Readme: "GeoPix is a free and open source real-time lighting control and previz software. It''s built in TouchDesigner"; "If you do not have a license, you can get a free one"'
-technical_notes:
-  - Paid tiers at $200, $500 and $2200

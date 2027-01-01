@@ -1,7 +1,7 @@
 name: LightDesigner
 status: discontinued
 creator: RocketLife
-notes: RocketLife controllers, clocked ('SPI') pixels only
+notes: For RocketLife controllers only
 inputs:
   other:
     - GPIO

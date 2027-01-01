@@ -12,7 +12,7 @@ outputs:
     kinet: false
     ddp: false
     opc: false
-  dmx_notes: ENTTEC DMX USB Pro and Pro Mk2
+  dmx_notes: Tested with the ENTTEC DMX USB Pro and Pro Mk2, DMXking ultraDMX Micro, and ShowJockey. Open DMX USB adapters need Rosetta on an Apple silicon Mac
   gpio: Both # through an Arduino or Teensy
   serial: false
 capabilities:
@@ -59,6 +59,10 @@ sources:
     url: https://www.millumin.com/v5/index.php
     retrieved: '2026-11-18'
     notes: 'Millumin V5 rentals, permanent licenses and upgrades on sale; 30-day trial download'
+  outputs.dmx_notes:
+    url: https://help.millumin.com/docs/connect/devices/
+    retrieved: '2027-01-01'
+    notes: '"It has been tested with the following: Enttec USB DMX Pro, Enttec USB DMX Pro Mk2, ShowJockey DMX USB Controller, DMXking ultraDMX Micro, Open-DMX USB"'
   kind:
     url: https://www.millumin.com/v5/index.php
     retrieved: '2026-11-22'

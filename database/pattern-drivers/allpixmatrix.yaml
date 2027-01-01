@@ -6,13 +6,12 @@ inputs:
 outputs:
   protocols:
     artnet: Output
-  other:
-    - Glediator files
-    - Pixel data
+  serial: Output
+  serial_notes: NLED's own serial protocol or Glediator's, to a controller that drives the pixels
 aliases:
   - NLED AllPixMatrix
 capabilities:
-  live: false
+  live: true
   designer: true
 images:
   - file: allpixmatrix.webp
@@ -36,6 +35,10 @@ sources:
     url: https://github.com/NLED/allpixmatrix
     retrieved: '2026-11-18'
     notes: "changelog: 'Added Artnet output support'"
+  outputs.serial:
+    url: https://github.com/NLED/allpixmatrix/blob/master/AllPixMatrix/objects.pde
+    retrieved: '2027-01-01'
+    notes: '"int transmissionType; //0: none, 1: NLED serial, 2: glediator serial, 3: ArtNet"; readme: "transmitted out to a serial port ... which converts it to a pixel chipset protocol and sends it to the pixels"'
   aliases:
     url: https://www.nledshop.com/nledallpixmatrix/
     retrieved: '2026-11-18'

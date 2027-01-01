@@ -1,6 +1,6 @@
 name: Artnet to TPM2 Converter + Editor
 status: unknown
-creator: ATCE
+creator: Thomas Linke
 aliases:
   - ATCE
   - Artnet to TPM2 Converter + Editor
@@ -23,10 +23,14 @@ sources:
     retrieved: '2026-11-18'
     notes: page heading
   name:
-    url: https://live-leds.de/features/
-    retrieved: '2026-11-18'
-    notes: supporting Art-Net, sACN (E1.31), tpm2.net, tpm2, Glediator protocol and MiniDMX
+    url: http://www.tlhome.de/ATCE.htm
+    retrieved: '2027-01-01'
+    notes: '"Artnet to TPM2 Converter + Editor"'
+  creator:
+    url: http://www.tlhome.de/Impressum.htm
+    retrieved: '2027-01-01'
+    notes: The site's legal notice, and the publisher named in the installer
   features:
-    url: https://live-leds.de/features/
-    retrieved: '2026-11-18'
-    notes: all output protocols can be redirected to a file to create animation files for standalone controllers
+    url: http://www.tlhome.de/ATCE.htm
+    retrieved: '2027-01-01'
+    notes: '"Einlesen von Artnet-Protokollmitschnitten von Wireshark" (reads Art-Net captures made with Wireshark)'

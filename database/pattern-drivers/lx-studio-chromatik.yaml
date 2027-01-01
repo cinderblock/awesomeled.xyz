@@ -9,13 +9,13 @@ inputs:
 outputs:
   protocols:
     artnet: Both
-    sacn: Both
-    dmx: Both
-    kinet: Both
+    sacn: Output
+    dmx: false
+    kinet: Output
     ddp: Output
     opc: Output
-  gpio: Both
-  serial: Both
+  gpio: false
+  serial: false
   other:
     - Fadecandy
 capabilities:
@@ -64,6 +64,10 @@ sources:
     url: https://github.com/heronarts/LXStudio
     retrieved: '2026-11-22'
     notes: '"a digital lighting workstation" and "a rich environment for lighting composition and performance" with generative patterns and modulation.'
+  outputs:
+    url: https://github.com/heronarts/LX/tree/master/src/main/java/heronarts/lx/output
+    retrieved: '2027-01-01'
+    notes: 'The LX library has senders for Art-Net, sACN, KiNET, DDP, OPC, and Fadecandy. Its one network DMX receiver is Art-Net (LXDmxEngine.java, "ArtNetReceiver")'
   payment:
     url: https://lx.studio/
     retrieved: '2026-12-30'

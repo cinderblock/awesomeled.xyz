@@ -1,7 +1,7 @@
 name: Poet Creator
 status: active
 creator: Skandal Technologies
-notes: Real-time visual content and control system for architecture and fixed installations (introduced as the POET platform in 2018). Generative content engines driven by cameras, microphones, sensors and live data (crowds, sports scores, weather) feed LED pixels and lights over Art-Net/sACN, plus screens, projections and sound. Free download with watermarked outputs; project licenses come on a USB dongle.
+notes: Real-time visual content and control system for architecture and fixed installations (introduced as the POET platform in 2018). Generative content engines driven by cameras, microphones, sensors and live data (crowds, sports scores, weather) feed LED pixels and lights over Art-Net/sACN, plus screens, projections and sound. The free edition has watermarked outputs. Project licenses come on a USB dongle.
 inputs:
   video: Input
   other:
@@ -25,7 +25,7 @@ outputs:
     - TCP
     - UDP
     - Dante
-  other_notes: Up to 4 x 4K video, 2 x NDI, Spout, MQTT, OSC, TCP/UDP commands, multi-channel sound (Dante); DALI and Casambi through converters
+  other_notes: The base license has one HD video and one Spout output; 4K, NDI, and more outputs are paid extensions. Also MQTT, OSC, TCP/UDP commands, and multi-channel sound (Dante); KiNET through ENTTEC ELM; DALI and Casambi through converters
 aliases:
   - POET
 capabilities:
@@ -39,6 +39,10 @@ images:
 kind: live
 links:
   url: https://poet.software/
+payment:
+  - one-time
+  - subscription
+payment_notes: The one-time license includes 12 months of updates. Advanced features and extra outputs are modules sold on top of the base license.
 platforms:
   os:
     - Windows
@@ -71,6 +75,14 @@ sources:
     url: https://poet.software/poet-creator-software/
     retrieved: '2026-11-18'
     notes: "'Poet Creator runs multiple outputs at the same time. These include up to 4 x 4K video, 2 x NDI, 1 to 85000 RGB pixels of Art-Net/sACN, MQTT, OSC and TCP/UDP commands and multi-channel sound. DALI & Casambi available through converters.'"
+  outputs.other_notes:
+    url: https://poet.software/poet-creator-software/
+    retrieved: '2027-01-01'
+    notes: '"The base licence includes 1 × HD video and 1 × Spout output"; "Pro-A11 Output Extensions: More video outputs: 2 × 4K, 2 × NDI or unlimited". KiNET per https://poet.software/faqs/: "sends a Spout or NDI stream to the ELM pixel mapper by ENTTEC"'
+  payment:
+    url: https://poet.software/poet-creator-software/
+    retrieved: '2027-01-01'
+    notes: '"Perpetual licence: One payment, and the delivered version runs without time limit. Includes 12 months of updates"; "Annual licence: A 12-month subscription ... it renews automatically"'
   capabilities.visualizer:
     url: https://poet.software/poet-creator-software/
     retrieved: '2026-11-18'

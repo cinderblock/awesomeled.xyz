@@ -3,7 +3,7 @@ status: active
 creator: Jason Coon
 features: An online tool to generate and visualize maps for irregular and/or gapped LED layouts, for use with FastLED, Pixelblaze and other libraries.
 hardware: Arduino / ESP8266 / ESP32
-language: JavaScript
+language: TypeScript
 license: GPL-3.0
 links:
   repo: https://github.com/jasoncoon/led-mapper
@@ -25,5 +25,5 @@ related:
 sources:
   status:
     url: https://github.com/jasoncoon/led-mapper
-    retrieved: '2026-11-18'
-    notes: 'last commit 2025-04-29'
+    retrieved: '2027-01-01'
+    notes: 'last commit 2026-11-19'

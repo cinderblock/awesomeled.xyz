@@ -2,6 +2,8 @@ name: ArKaos
 status: discontinued
 creator: ArKaos S.A.
 outputs:
+  protocols:
+    artnet: Output
   other:
     - Kling-Net
 aliases:
@@ -22,6 +24,8 @@ links:
 platforms:
   os:
     - Windows
+    - macOS
+  notes: Windows 10 (64-bit), or macOS 10.14 to 11 on Intel Macs
 price: 299
 related:
   - type: replacement
@@ -46,6 +50,10 @@ sources:
     - url: https://es.chauvetprofessional.com/wp-content/uploads//2015/05/ArKaos-MediaMaster-Express_Cutsheet.pdf
       retrieved: '2026-11-18'
       notes: "Chauvet Professional cutsheet (ArKaos distributor, maker of the EPIX products): title 'ArKaos Media Master Express'"
+  platforms:
+    url: https://web.archive.org/web/20250906170847/https://pro.arkaos.com/software/professional-media-server-software
+    retrieved: '2027-01-01'
+    notes: '"Windows 10 64-bit"; "macOS 10.14, 10.15 or 11 (M chips currently not supported)". The same page: "Pixel Mapping with Art-net and Kling-net"'
   kind:
     url: https://web.archive.org/web/20250906170847/https://arkaos.com/
     retrieved: '2026-11-22'

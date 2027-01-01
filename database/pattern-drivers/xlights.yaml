@@ -13,12 +13,21 @@ outputs:
     sacn: Output
     dmx: Output
     ddp: Output
+    opc: Output
+  serial: Output
+  serial_notes: Renard, PixelNet, D-Light, LOR, and a generic serial format
   other:
     - LOR
+    - Renard
+    - PixelNet
+    - D-Light
+    - KiNET
+    - ZCPP
+    - Twinkly
 aliases:
   - xLights/Nutcracker
 capabilities:
-  live: false
+  live: true
   designer: true
 images:
   - file: xlights.webp
@@ -37,6 +46,10 @@ platforms:
     - Linux
 price: free
 sources:
+  outputs.other:
+    url: https://github.com/xLightsSequencer/xLights/blob/master/src-core/outputs/Output.h
+    retrieved: '2027-01-01'
+    notes: 'The OUTPUT_ types: E131, KINET, ZCPP, ArtNet, DDP, DMX, Pixelnet, Pixelnet-Open, LOR, D-Light, Renard, OpenDMX, OPC, Generic Serial, and Twinkly'
   status:
     url: https://github.com/xLightsSequencer/xLights/releases
     retrieved: '2026-11-18'

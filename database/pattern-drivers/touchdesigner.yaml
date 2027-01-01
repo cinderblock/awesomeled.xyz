@@ -25,7 +25,7 @@ outputs:
     kinet: Both
     ddp: false # scriptable only
     opc: false # scriptable only
-  dmx_notes: Requires DMX USB adapter for direct DMX output. USB DMX output is limited to ENTTEC "DMX USB PRO" devices (not the Open DMX USB)
+  dmx_notes: Direct DMX output needs a USB adapter, such as an ENTTEC DMX USB Pro or Pro Mk2, a DMXking, or a generic serial (FTDI) one
   gpio: false
   serial: Both
   serial_notes: Serial support for Arduino and microcontroller communication
@@ -85,6 +85,10 @@ sources:
     url: https://derivative.ca/shop
     retrieved: '2026-11-18'
     notes: 'Commercial and Pro licenses on sale'
+  outputs.dmx_notes:
+    url: https://docs.derivative.ca/DMX_Out_CHOP
+    retrieved: '2027-01-01'
+    notes: 'Interface menu: "Enttec Generic Serial", "Enttec USB Pro", "Enttec USB Pro Mk2"; "DMXking Port - Select a DMXking port to send to"'
   kind:
     url: https://derivative.ca/
     retrieved: '2026-11-22'

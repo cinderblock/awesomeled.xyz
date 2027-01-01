@@ -4,16 +4,13 @@ notes: FPP + RasPi/BBB = playback box
 inputs:
   video: Output
   audio: Output
-  other:
-    - Pixelnet
-    - Renard
 outputs:
   protocols:
     artnet: Both
     sacn: Both
     dmx: Both
     kinet: Output
-    ddp: Output
+    ddp: Both
   gpio: Both
   serial: Output
   other:
@@ -163,4 +160,4 @@ sources:
   outputs.protocols.ddp:
     url: https://github.com/FalconChristmas/fpp/tree/master/src/channeloutput
     retrieved: '2027-01-01'
-    notes: The channel output sources include DDP.cpp
+    notes: The channel output sources include DDP.cpp. It also receives DDP as a bridge (src/e131bridge.cpp, Bridge_StoreDDPData)

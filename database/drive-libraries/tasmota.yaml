@@ -1,9 +1,9 @@
 name: Tasmota
 status: active
 creator: Theo Arends
-notes: Open-source firmware for ESP8266 and ESP32 smart-home devices - web-UI configuration, OTA updates, timers and rules, and entirely local control over MQTT, HTTP, serial or KNX. Began in January 2016 as Sonoff-MQTT-OTA. Lights include WS2812-type addressable strips (NeoPixelBus; RMT or I2S on ESP32) and SM16716 / MY92x1 bulb drivers; ESP32 builds can take DMX over Art-Net to drive a WS2812 strip or matrix (experimental).
-features: Addressable strips via the WS2812 GPIO component (USE_WS2812, NeoPixelBus); other chip types (SK6812, LC8812, APA106, P9813) need a custom build with USE_WS2812_HARDWARE; Art-Net receive (USE_LIGHT_ARTNET, in the Tasmota32 binaries)
-hardware: ESP8266, ESP32, ESP32-S and ESP32-C3 based devices
+notes: Open-source firmware for ESP8266 and ESP32 smart-home devices - web-UI configuration, OTA updates, timers and rules, and entirely local control over MQTT, HTTP, serial or KNX. Began in January 2016 as Sonoff-MQTT-OTA. Lights include WS2812-type addressable strips (NeoPixelBus on the ESP8266, Tasmota's own TasmotaLED library on the ESP32) and SM16716 / MY92x1 bulb drivers; ESP32 builds can take DMX over Art-Net to drive a WS2812 strip or matrix (experimental).
+features: Addressable strips via the WS2812 GPIO component (USE_WS2812); other chip types (SK6812, LC8812, APA106, P9813) need a custom build with USE_WS2812_HARDWARE, and on the ESP32 APA106 and P9813 also need USE_WS2812_FORCE_NEOPIXELBUS; Art-Net receive (USE_LIGHT_ARTNET, in the Tasmota32 binaries)
+hardware: ESP8266, ESP8285, ESP32, ESP32-S2, ESP32-S3, ESP32-C2, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-C61, and ESP32-P4 based devices
 language: C++ # Arduino-framework C/C++
 license: GPL-3.0
 links:
@@ -33,8 +33,12 @@ sources:
     notes: "Repository description: 'Alternative firmware for ESP8266 and ESP32 based devices with easy configuration using webUI, OTA updates, automation using timers or rules, expandability and entirely local control over MQTT, HTTP, Serial or KNX.'"
   features:
     url: https://github.com/arendst/Tasmota/blob/development/tasmota/my_user_config.h
-    retrieved: '2026-11-18'
-    notes: "'#define USE_WS2812 // WS2812 Led string using library NeoPixelBus'; 'USE_WS2812_HARDWARE NEO_HW_WS2812 // Hardware type (NEO_HW_WS2812, NEO_HW_WS2812X, NEO_HW_WS2813, NEO_HW_SK6812, NEO_HW_LC8812, NEO_HW_APA106, NEO_HW_P9813)'; USE_WS2812_RMT / USE_WS2812_I2S on ESP32; 'USE_SM16716', 'USE_MY92X1'"
+    retrieved: '2027-01-01'
+    notes: "'ESP32 uses a lightweight library instead of NeoPixelBus'; the ESP32 driver (xlgt_01_ws2812_esp32.ino) stops with an error for P9813 and APA106; '#define USE_WS2812 // WS2812 Led string using library NeoPixelBus'; 'USE_WS2812_HARDWARE NEO_HW_WS2812 // Hardware type (NEO_HW_WS2812, NEO_HW_WS2812X, NEO_HW_WS2813, NEO_HW_SK6812, NEO_HW_LC8812, NEO_HW_APA106, NEO_HW_P9813)'; USE_WS2812_RMT / USE_WS2812_I2S on ESP32; 'USE_SM16716', 'USE_MY92X1'"
+  hardware:
+    url: https://github.com/arendst/Tasmota/blob/v16.0.0/README.md
+    retrieved: '2027-01-01'
+    notes: '"now covering the whole ESP32 family: ESP32, ESP32-S2, ESP32-S3, ESP32-C2, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-C61, ESP32-P4"'
   license:
     url: https://github.com/arendst/Tasmota
     retrieved: '2026-11-18'

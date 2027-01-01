@@ -5,13 +5,11 @@ notes: Use any video as animation, Picture grabber, BlackMagic grabber,
 inputs:
   other:
     - MIDI
-    - OSC
-    - Command line
     - DMX
+    - Keyboard
 outputs:
   protocols:
     artnet: Both
-    sacn: Input
     dmx: Both
   other_notes: Proprietary compressed LSS protocol for LSS controllers
 aliases:
@@ -29,13 +27,15 @@ kind: sequencer
 links:
   url: https://www.ledstripstudio.com/products/lss4/
 payment:
+  - free
   - rental
   - with-hardware
-payment_notes: A license runs 1 or 5 years. LED Strip Studio controllers include a lifetime license for their own outputs.
+payment_notes: Free, except that Art-Net devices and Powered SPI LED controllers need a license. A license runs 1 or 5 years. LED Strip Studio controllers include a lifetime license for their own outputs.
 platforms:
   os:
     - Windows
     - macOS
+  notes: Windows 10 or 11, or a Mac with an M1 chip or newer
 price:
   - name: 1 universe
     price:
@@ -71,6 +71,14 @@ sources:
     url: https://www.ledstripstudio.com/products/lss4/
     retrieved: '2026-11-18'
     notes: Product page names the current version 'LED Strip Studio 4' (LSS4). Quotes via WebFetch (site blocks cURL).
+  inputs.other:
+    url: https://www.ledstripstudio.com/manuallss4/externalcontrols/
+    retrieved: '2027-01-01'
+    notes: 'The manual''s list of external controls: Commands, MIDI, MIDI MTC, Art-Net, DMX In, Keyboard, and Demo. "Commands" are the actions a control starts'
+  payment:
+    url: https://www.ledstripstudio.com/faq/
+    retrieved: '2027-01-01'
+    notes: '"Yes, LED Strip Studio 4 is free. You only buy a license if you use it with Art-Net devices (Art-Net license) or with Powered SPI LED controllers (PSL license). It runs on Windows 10/11 and on Macs with an Apple M1 chip or newer."'
   platforms.os:
     url: https://www.ledstripstudio.com/products/lss4/
     retrieved: '2026-11-18'

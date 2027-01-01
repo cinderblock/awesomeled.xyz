@@ -2,7 +2,7 @@ name: ESPHome
 status: active
 creator: Otto Winter (founder), Open Home Foundation (current)
 notes: Firmware built from YAML configuration files for ESP32, ESP8266, RP2040, LibreTiny (BK72xx, RTL87xx, LN882x) and nRF52 chips, controlled locally from Home Assistant (native API) or MQTT. Started by Otto Winter in 2018; Nabu Casa took it over in 2021 and it is now an Open Home Foundation project.
-features: 'Addressable LED light platforms: esp32_rmt_led_strip, i2s_clockless_led_strip, rp2040_pio_led_strip, beken_spi_led_strip, spi_led_strip, neopixelbus (ESP32 support deprecated in 2026.6) and fastled (not with ESP-IDF). Light effects can take E1.31 (sACN), Adalight serial and WLED UDP realtime data'
+features: 'Addressable LED light platforms: esp32_rmt_led_strip, i2s_clockless_led_strip, rp2040_pio_led_strip, beken_spi_led_strip, spi_led_strip, neopixelbus (ESP8266 only since 2026.12) and fastled (not with ESP-IDF). Light effects can take E1.31 (sACN), Adalight serial and WLED UDP realtime data'
 hardware: ESP32, ESP8266, RP2040, BK72xx, RTL87xx, LN882x, nRF52
 language:
   - C++
@@ -49,8 +49,8 @@ sources:
     notes: "Repository description: 'ESPHome is a system to control your ESP32, ESP8266, BK72xx, RP2040 by simple yet powerful configuration files and control them remotely through Home Automation systems.'"
   features:
     url: https://github.com/esphome/esphome.io/tree/current/src/content/docs/components/light
-    retrieved: '2026-11-18'
-    notes: "Docs source of esphome.io/components/light/ (each platform page); neopixelbus: 'ESP32 support deprecated in 2026.6'; fastled: 'FastLED does not work with ESP-IDF'; light/index: E1.31, Adalight and WLED effects"
+    retrieved: '2027-01-01'
+    notes: "Docs source of esphome.io/components/light/ (each platform page); neopixelbus: 'ESP32 is no longer supported ... This platform now works on ESP8266 only'; fastled: 'FastLED does not work with ESP-IDF'; light/index: E1.31, Adalight and WLED effects"
   license:
     url: https://github.com/esphome/esphome/blob/dev/LICENSE
     retrieved: '2026-11-18'

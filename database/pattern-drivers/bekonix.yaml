@@ -11,7 +11,6 @@ capabilities:
   live: true
   designer: true
   visualizer: 2D
-  programmatic: Input
 dead_links:
   - url: https://www.bekonix.com/downloads-platform
     archive: https://web.archive.org/web/20250619114008/https://www.bekonix.com/downloads-platform

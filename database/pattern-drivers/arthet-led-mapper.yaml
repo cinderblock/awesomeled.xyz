@@ -8,13 +8,14 @@ outputs:
 aliases:
   - artnet_led_mapper
 capabilities:
-  live: false
+  live: true
   designer: true
 images:
   - file: arthet-led-mapper.webp
     source: https://github.com/cyberboy666/artnet_led_mapper
     credit: cyberboy666 (artnet_led_mapper)
 kind: live
+license: GPL-3.0
 links:
   url: https://github.com/cyberboy666/artnet_led_mapper
 payment:

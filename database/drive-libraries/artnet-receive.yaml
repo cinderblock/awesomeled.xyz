@@ -1,5 +1,5 @@
 name: Artnet Receive
-status: active
+status: unknown
 creator: natcl
 aliases:
   - Artnet
@@ -29,6 +29,10 @@ related:
       url: https://github.com/natcl/Artnet/blob/master/README.md
       retrieved: '2026-11-18'
 sources:
+  status:
+    url: https://github.com/natcl/Artnet
+    retrieved: '2027-01-01'
+    notes: 'Last commit 2021-11-03; the only release, v1.0, is from 2014; not archived'
   supported_ics:
     url: https://github.com/natcl/Artnet/blob/master/README.md
     retrieved: '2026-11-18'

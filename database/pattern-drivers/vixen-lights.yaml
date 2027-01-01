@@ -3,16 +3,19 @@ status: active
 notes: like xlights, initially developed for holiday light sequences
 outputs:
   protocols:
-    artnet: Output
+    artnet: false
     sacn: Output
     dmx: Output
+    ddp: Output
+  dmx_notes: ENTTEC Open DMX or DMX USB Pro
+  serial: Output
   other:
     - Renard
 aliases:
   - Vixen 3
   - Vixen
 capabilities:
-  live: false
+  live: true
   designer: true
 images:
   - file: vixen-lights.webp
@@ -36,6 +39,10 @@ sources:
     url: https://github.com/VixenLights/Vixen
     retrieved: '2026-11-18'
     notes: Readme; the program itself is called 'Vixen' ('Vixen is a full featured sequencer for producing animated light shows').
+  outputs:
+    url: https://github.com/VixenLights/Vixen/tree/master/src/Vixen.Modules/Controller
+    retrieved: '2027-01-01'
+    notes: 'Controller modules: DDP, DMXUsbPro, DebugController, DummyLighting, E131, ElexolEtherIO, GenericSerial, LauncherController, OpenDMX, RDSController, and Renard. None is for Art-Net'
   kind:
     url: https://www.vixenlights.com/
     retrieved: '2026-11-22'

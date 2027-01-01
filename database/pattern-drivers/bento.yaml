@@ -8,12 +8,13 @@ inputs:
     - OSCQuery
 outputs:
   protocols:
-    artnet: Both
-    sacn: Both
+    artnet: Output
+    sacn: false
   serial: Both
   other:
     - OSC
     - OSCQuery
+  other_notes: Art-Net goes only to BenTo's own props
 capabilities:
   live: true
   designer: true
@@ -43,6 +44,10 @@ sources:
     url: https://github.com/benkuper/BenTo/releases
     retrieved: '2026-11-18'
     notes: 'release 2.1.0b1 published 2025-11-17; last push 2026-01-15'
+  outputs.protocols:
+    url: https://github.com/benkuper/BenTo/blob/master/Source/Prop/props/bento/BentoProp.cpp
+    retrieved: '2027-01-01'
+    notes: 'Each prop gets one Art-Net sender, created with receiving turned off ("artnet(false)"). Nothing in the source mentions sACN or E1.31'
   kind:
     url: https://github.com/benkuper/BenTo
     retrieved: '2026-11-22'

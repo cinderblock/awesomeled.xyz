@@ -3,7 +3,7 @@ status: active
 creator:
   name: DMX Pro Sales
   page: https://dmxcore.com/
-notes: 'Standalone wall-mounted show controller with a 4.3" or 7" touchscreen: records a console''s output as cues, builds its own scenes, effects and timelines, and plays them on a schedule or trigger. Up to 800 universes at 40 Hz (600 at 60 Hz) with the Full license; the Basic license sends 8.'
+notes: 'Show controller, sold as desktop software or as a standalone wall-mounted unit with a 4.3" or 7" touchscreen. Records a console''s output as cues, builds its own scenes, effects and timelines, and plays them on a schedule or trigger. Up to 800 universes at 40 Hz (600 at 60 Hz) with the Full license; the Basic license sends 8.'
 inputs:
   audio: Input # music triggers from a mic or line input
   other:
@@ -14,8 +14,9 @@ inputs:
     - MQTT
     - Q-SYS
     - Symetrix
+    - MIDI
     - contact closures
-  other_notes: Triggers start cues and recordings. Contact closures need the optional ADIO board (four opto-isolated inputs); MQTT needs its integration; MIDI binds only on a control surface.
+  other_notes: Triggers start cues and recordings. Contact closures need the optional ADIO board (four opto-isolated inputs); MQTT needs its integration.
 outputs:
   protocols:
     artnet: Both
@@ -34,15 +35,33 @@ kind:
 links:
   url: https://dmxcore.com/dmx-core-100
 payment:
+  - one-time
   - with-hardware
 platforms:
-  notes: Its own hardware, powered over PoE or 8-28 V DC (max 8 W), with eMMC and microSD storage
-price: 999
+  os:
+    - Windows
+    - macOS
+    - Linux
+  hardware:
+    - Raspberry Pi
+  notes: The Linux version runs on a Raspberry Pi 4 or newer. The maker's own hardware is powered over PoE or 8-28 V DC (max 8 W), with eMMC and microSD storage
+price:
+  - name: Basic license
+    price: 399
+    includes: 8 universes
+  - name: Full license
+    price: 599
+    includes: 800 universes and every feature
+  - name: 4.3-inch controller
+    price: 999
+    includes: the Full license
+  - name: 7-inch controller
+    price: 1099
+    includes: the Full license
 price_source:
-  notes: DMX Core 100 4.3-inch Light Controller (includes the Full license); the 4.3-inch External Remote Control (Q-SYS/Symetrix) variant is $799, the 7-inch $1,099
-  part: DMXCORE-100-LIGHT
-  retrieved: '2026-11-18'
-  url: https://dmxprosales.com/products/dmx-core-100-wall-controller
+  notes: The 4.3-inch External Remote Control (Q-SYS/Symetrix) variant was $799 in November 2026.
+  retrieved: '2027-01-01'
+  url: https://dmxcore.com/dmx-core-100
   vendor: DMX Pro Sales
 sources:
   status:
@@ -69,8 +88,8 @@ sources:
       notes: Fixture setup, presets, effects and timelines built on the unit
   inputs.other:
     url: https://docs.dmxcore.com/dmx-core-100/scheduling-automation/input-triggers/
-    retrieved: '2026-11-22'
-    notes: 'Triggers: OSC, UDP, TCP, HTTP, MQTT (integration), Art-Net/sACN/DMX thresholds, ADIO digital inputs, Q-SYS/Symetrix controls, music. "MIDI notes are not Input Triggers"'
+    retrieved: '2027-01-01'
+    notes: 'Triggers: OSC, UDP, TCP, HTTP, MQTT (integration), Art-Net/sACN/DMX thresholds, ADIO digital inputs, Q-SYS/Symetrix controls, music, and MIDI ("No control surface is needed for it")'
   outputs.protocols:
     - url: https://docs.dmxcore.com/dmx-core-100/playback/recording/
       retrieved: '2026-11-22'
@@ -82,6 +101,14 @@ sources:
     url: https://docs.dmxcore.com/dmx-core-100/getting-started/connectors/
     retrieved: '2026-11-22'
     notes: '"Two isolated DMX-512 ports ... Each can be an input or an output."'
+  payment:
+    url: https://dmxcore.com/dmx-core-100
+    retrieved: '2027-01-01'
+    notes: '"Software licenses are $399 (Basic: 8 universes, without timelines, Custom Panels, Music Mode or plugins) and $599 (Full: up to 800 universes and every feature). Dedicated hardware includes the Full license". No renewal is mentioned.'
+  platforms:
+    url: https://dmxcore.com/dmx-core-100
+    retrieved: '2027-01-01'
+    notes: '"DMX Core 100 runs as desktop software on Windows, macOS, and Linux"; "the Linux build supports the Raspberry Pi 4 and newer"'
   platforms.notes:
     url: https://docs.dmxcore.com/dmx-core-100/main/specifications/
     retrieved: '2026-11-22'

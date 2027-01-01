@@ -24,6 +24,7 @@ capabilities:
   programmatic: Both
 kind: live
 language: JavaScript
+license: GPL-3.0
 links:
   url: http://benjamin.kuperberg.fr/blux
 payment:
@@ -37,6 +38,9 @@ platforms:
     - Raspberry Pi
 price: free
 sources:
+  license:
+    url: https://github.com/benkuper/Blux/blob/master/LICENSE
+    retrieved: '2027-01-01'
   status:
     url: https://github.com/benkuper/Blux
     retrieved: '2026-11-18'

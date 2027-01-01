@@ -60,8 +60,10 @@ platforms:
   hardware:
     - Raspberry Pi
   notes: Windows 10 or later (64-bit), macOS 13 or later (Universal), Linux x86_64 (.deb, .rpm or
-    AppImage; no NDI). Needs a GPU. On a Raspberry Pi (3, 4, 5 or Zero 2 W, 64-bit OS) only the
-    standalone player runs, looping a DMX show exported from Filament over Art-Net or sACN
+    AppImage), and 64-bit Raspberry Pi OS (ARM64 AppImage). NDI on x86_64 Linux needs NDI's own
+    runtime, and the Raspberry Pi version has no NDI. Needs a GPU. The separate standalone player
+    runs on a Raspberry Pi 3, 4, 5 or Zero 2 W and loops a DMX show exported from Filament over
+    Art-Net or sACN
 price: 49
 price_source:
   retrieved: '2026-12-30'
@@ -105,7 +107,8 @@ sources:
     notes: Write your own effects in WGSL
   platforms:
     - url: https://filament.click/download
-      retrieved: '2026-11-18'
+      retrieved: '2027-01-01'
+      notes: '"Raspberry Pi: ARM64 AppImage for 64-bit Raspberry Pi OS"; "NDI on Linux needs NDI''s own runtime, installed separately because its licensing keeps it out of our packages; the Raspberry Pi build has no NDI"'
     - url: https://filament.click/docs/gpu-requirements
       retrieved: '2026-11-18'
     - url: https://filament.click/docs/standalone-player

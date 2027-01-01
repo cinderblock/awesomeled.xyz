@@ -22,10 +22,9 @@ platforms:
   web: true
   hardware:
     - ESP32
-    - ESP8266
-    - AVR
     - nRF52
     - RP2040
+  notes: FastLED builds its FX engine example only for boards with plenty of memory, which leaves out AVR and the ESP8266
 price: free
 related:
   - type: uses
@@ -43,6 +42,10 @@ sources:
     url: https://github.com/FastLED/FastLED/blob/master/src/fl/fx/fx_engine.h
     retrieved: '2026-11-18'
     notes: "Class name used in FastLED's docs and examples (examples/Fx/FxEngine/FxEngine.ino: 'Demonstrates FxEngine for switching between effects')."
+  platforms.hardware:
+    url: https://github.com/FastLED/FastLED/blob/master/examples/Fx/FxEngine/FxEngine.ino
+    retrieved: '2027-01-01'
+    notes: '"// @filter: (memory is large)"; src/fl/system/sketch_macros.h puts nRF52, ESP32, and RP2040 in the large tier, and AVR and ESP8266 in the low one'
   kind:
     url: https://github.com/FastLED/FastLED
     retrieved: '2026-11-22'

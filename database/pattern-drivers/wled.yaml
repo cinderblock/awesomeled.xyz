@@ -22,8 +22,8 @@ outputs:
 capabilities:
   live: true
   designer: false
-  visualizer: 1D
-  visualizer_notes: limited
+  visualizer: 2D
+  visualizer_notes: Live preview in the web app, one dot per LED
 images:
   - file: wled.webp
     source: https://kno.wled.ge/basics/web-ui/
@@ -79,6 +79,10 @@ sources:
     url: https://github.com/wled/WLED/releases
     retrieved: '2026-11-18'
     notes: 'release v16.0.1 published 2026-07-07; repository moved from Aircoookie/WLED to wled/WLED'
+  capabilities.visualizer:
+    url: https://github.com/wled/WLED/blob/main/wled00/data/liveviewws2D.htm
+    retrieved: '2027-01-01'
+    notes: 'The preview page reads the matrix width and height from the device and draws the LEDs in rows and columns'
   kind:
     url: https://github.com/wled/WLED
     retrieved: '2026-11-22'

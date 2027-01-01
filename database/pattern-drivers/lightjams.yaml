@@ -9,13 +9,16 @@ inputs:
     - MIDI
     - OSC
     - Spout
-    - Syphon
+    - NDI
+    - OS2L
+    - Ableton Link
     - Ambilight
 outputs:
   protocols:
     artnet: Both
     sacn: Both
     dmx: Both
+    kinet: Output
 capabilities:
   live: true
   designer: true
@@ -54,6 +57,14 @@ sources:
     url: https://www.lightjams.com/portal/buy-lightjams.php
     retrieved: '2026-11-18'
     notes: 'licenses on sale ($125-$450 permanent); version history shows a build dated 2026-08-06'
+  inputs.other:
+    url: https://www.lightjams.com/
+    retrieved: '2027-01-01'
+    notes: '"Many video input modes, including Spout and NDI"; OS2L and Ableton Link. Windows only, so no Syphon'
+  outputs.protocols:
+    url: https://www.lightjams.com/
+    retrieved: '2027-01-01'
+    notes: '"ArtNET, sACN, KiNET"'
   kind:
     url: https://www.lightjams.com/
     retrieved: '2026-11-22'

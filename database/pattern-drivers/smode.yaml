@@ -16,7 +16,8 @@ outputs:
   protocols:
     artnet: Both
     sacn: Both
-    dmx: Input
+    dmx: Both
+  dmx_notes: Through an ENTTEC DMX USB Pro, for control values only; the fixture bank doesn't use it
   serial: Both
   other:
     - OSC
@@ -61,6 +62,10 @@ sources:
     url: https://www.smode.io/en/legals
     retrieved: '2026-11-18'
     notes: SAS Smode Tech
+  outputs.protocols.dmx:
+    url: https://doc.smode.io/reference/preferences/engine/devices/control/dmx/index.html
+    retrieved: '2027-01-01'
+    notes: '"allows you to send or receive DMX values using an Enttec DMX USB Pro device. The Usb Pro doesn''t work with the fixture bank"'
   kind:
     url: https://www.smode.io/en/product/live-media-server
     retrieved: '2026-11-22'
