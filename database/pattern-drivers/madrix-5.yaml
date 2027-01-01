@@ -71,11 +71,15 @@ sources:
     url: https://www.madrix.com/products/software
     retrieved: '2026-12-30'
     notes: '"Output is defined through our MADRIX 5 KEY dongle licenses"; start "1,024 (2x 512) DMX channels", maximum "2,101,248 (4,104x 512) DMX channels"; the page gives no prices'
+  technical_notes:
+    url: https://www.madrix.com/products/software
+    retrieved: '2027-01-01'
+    notes: "'MADRIX 5 start provides the output license for 1,024 (2x 512) DMX channels and 16,384 (128 x 128) DVI pixels', up to '2,101,248 (4,104x 512) DMX channels'"
 technical_notes:
   - Industry standard for professional LED installations
   - GPIO requires separate Madrix Orion hardware
   - Extensive fixture library
   - MADRIX Nebula hardware can be used for standalone playback
-  - License dongles are priced by node count
+  - License dongles are sized by DMX universes and DVI pixels
 trial: true
 trial_notes: No data output

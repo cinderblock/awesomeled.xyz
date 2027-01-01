@@ -32,6 +32,7 @@ platforms:
   os:
     - Windows
     - macOS
+    - Linux
   hardware:
     - Raspberry Pi
   notes: The readme names the Raspberry Pi 1, 2 and 3.
@@ -69,5 +70,5 @@ sources:
     retrieved: '2026-12-30'
   platforms:
     url: https://github.com/scottlawsonbc/audio-reactive-led-strip/blob/master/README.md
-    retrieved: '2026-12-30'
-    notes: "Installation steps for Windows and macOS; 'Raspberry Pi (1, 2, or 3)'"
+    retrieved: '2027-01-01'
+    notes: Installation steps for Windows and macOS; 'Linux users can use Jack Audio to create a virtual audio device.'; 'Raspberry Pi (1, 2, or 3)'

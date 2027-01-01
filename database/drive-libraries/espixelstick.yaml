@@ -43,8 +43,8 @@ sources:
     notes: 'last commit 2026-11-11 (latest tagged release v4.0-beta5, 2023-12-01)'
   supported_ics:
     url: https://github.com/forkineye/ESPixelStick/blob/main/src/output/OutputMgr.cpp
-    retrieved: '2026-11-18'
-    notes: SupportedOutputProtocolList (pixel entries)
+    retrieved: '2027-01-01'
+    notes: SupportedOutputProtocolList (pixel entries), on the main branch; WS2805 is newer than the tagged release
   protocols:
     url: https://github.com/forkineye/ESPixelStick/blob/main/src/input/InputMgr.cpp
     retrieved: '2026-11-18'
@@ -61,3 +61,4 @@ supported_ics:
   - GS8208
   - UCS8903
   - TLS3001
+  - WS2805

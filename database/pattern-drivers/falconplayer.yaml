@@ -13,6 +13,7 @@ outputs:
     sacn: Both
     dmx: Both
     kinet: Output
+    ddp: Output
   gpio: Both
   serial: Output
   other:
@@ -159,3 +160,7 @@ sources:
     url: https://github.com/FalconChristmas/fpp
     retrieved: '2026-11-22'
     notes: '"lightweight, optimized, feature-rich sequence player" for Raspberry Pi and BeagleBone'
+  outputs.protocols.ddp:
+    url: https://github.com/FalconChristmas/fpp/tree/master/src/channeloutput
+    retrieved: '2027-01-01'
+    notes: The channel output sources include DDP.cpp

@@ -13,8 +13,9 @@ outputs:
   protocols:
     artnet: Both
     sacn: Both
-    dmx: Both
+    dmx: Input
     kinet: Output
+  dmx_notes: Remote control only, through an ENTTEC DMX USB Pro. To reach DMX512 fixtures, send Art-Net or sACN to a DMX node
   other:
     - NDI
     - DVI
@@ -88,5 +89,9 @@ sources:
     url: https://www.enttec.com/product/dmx-lighting-control-software/pixel-mapping-software/
     retrieved: '2026-12-30'
     notes: '"ELM Free is a real license, not the Demo: register a free account and it removes the watermark and output pauses, giving you 2 universes"'
+  outputs.protocols.dmx:
+    url: https://support.enttec.com/dmx-software/elm/output-protocol
+    retrieved: '2027-01-01'
+    notes: '"ELM software outputs the following protocols": Art-Net, sACN, and KiNet. The user manual lists DMX only as a remote-control input'
 trial: true
 trial_notes: Full app with a watermark, and outputs go dark for about 10 seconds every 5 minutes

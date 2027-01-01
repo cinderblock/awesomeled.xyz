@@ -6,8 +6,10 @@ inputs:
   audio: Input
 outputs:
   protocols:
+    artnet: Output
     sacn: Output
     ddp: Output
+    opc: Output
   other:
     - UDP
 capabilities:
@@ -50,3 +52,7 @@ sources:
     url: https://github.com/LedFx/LedFx
     retrieved: '2026-11-22'
     notes: '"network based LED effect engine designed to deliver advanced real-time audio effects to a wide variety of devices"'
+  outputs.protocols:
+    url: https://github.com/LedFx/LedFx/tree/main/ledfx/devices
+    retrieved: '2027-01-01'
+    notes: 'The device modules: artnet.py, e131.py, ddp.py, and open_pixel_control.py'

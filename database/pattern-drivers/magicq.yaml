@@ -5,6 +5,7 @@ notes: MagicQ Professional stage lighting console with Pixel Mapping ability, so
 outputs:
   protocols:
     artnet: Both
+    sacn: Output
 aliases:
   - MagicQ PC
   - ChamSys MagicQ
@@ -49,3 +50,7 @@ sources:
     url: https://chamsyslighting.com/software/magicq-software-licensing/
     retrieved: '2026-11-22'
     notes: 'Lighting console software: "powerful lighting control, full lighting visualisation, pixel mapping, and HD media playback".'
+  outputs.protocols.sacn:
+    url: https://chamsyslighting.com/software/magicq-software-licensing/
+    retrieved: '2027-01-01'
+    notes: "Demo mode: '64 universes Art-Net / ACN Output fully enabled'"

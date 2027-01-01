@@ -3,15 +3,16 @@ status: active
 creator:
   name: Yves Bazin
   url: https://github.com/hpwit
-notes: Arduino library that drives up to 16 strips in parallel from one ESP32, using its I2S peripheral and DMA so that Wi-Fi doesn't disturb the output. For large matrices and installations. Works with FastLED's pixel arrays.
+notes: Arduino library that drives up to 16 strips in parallel from one ESP32 or ESP32-S3, using its I2S or LCD peripheral and DMA so that Wi-Fi doesn't disturb the output. For large matrices and installations. Works with FastLED's pixel arrays.
 features: Up to 16 parallel strips of the same or different lengths, RGB and RGBW, DMA output
-hardware: ESP32
+hardware: ESP32 (I2S peripheral) and ESP32-S3 (LCD_CAM peripheral)
 language: C++
 license: MIT
 links:
   repo: https://github.com/hpwit/I2SClocklessLedDriver
 platforms:
   - ESP32
+  - ESP32-S3
   - Arduino
 related:
   - type: compatible
@@ -45,6 +46,10 @@ sources:
     - url: https://github.com/hpwit/I2SClocklessLedDriver/blob/main/library.properties
       retrieved: '2026-12-30'
       notes: "'NeoPixels (WS2811, WS2812, WS2813 & SK6812)'"
+  hardware:
+    url: https://github.com/hpwit/I2SClocklessLedDriver/blob/main/docs/developer/developer.md
+    retrieved: '2027-01-01'
+    notes: "'CONFIG_IDF_TARGET_ESP32S3 | LCD_CAM + GDMA'; the ESP32-P4 target works only in the virtual driver ('physical not yet implemented')"
 supported_ics:
   - WS2811
   - WS2812
