@@ -55,7 +55,6 @@ electrical:
     max: 5V
   channel_current: 18mA
   channel_current_notes: Each of the three constant-current drives, also the maximum LED output current; the extra 5 bits control PWM, not current
-  quiescent_current: 1mA
   wattage: 200mW
 images:
   - file: apa102c.webp

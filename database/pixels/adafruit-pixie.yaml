@@ -72,9 +72,9 @@ sources:
   technical_notes:
     url: https://cdn-learn.adafruit.com/downloads/pdf/pixie-3-watt-smart-chainable-led-pixels.pdf
     retrieved: '2026-12-25'
-    notes: "Guide p7: 'Microchip PIC12F1571'"
+    notes: "Guide p7: 'Microchip PIC12F1571'; p8-9: 'Constant Current Driver', 'We opted for linear regulation', 'this circuit is self-regulating the LED current'"
 technical_notes:
-  - Built around a PIC12F1571 microcontroller, one IRLML2060 MOSFET per color (no constant-current driver) and a 3W RGB LED
+  - Built around a PIC12F1571 microcontroller, a linear constant-current circuit for each color (an IRLML2060 MOSFET, an NPN transistor, and a shunt resistor, for about 344mA), and a 3W RGB LED
   - The colour must be refreshed at least every 2 seconds (Adafruit suggests every second) or the LED times out and turns off
   - A temperature cutoff turns the LED off until it cools
   - 24.1 x 19.7 x 8.2 mm, 2 g, with M2 mounting holes

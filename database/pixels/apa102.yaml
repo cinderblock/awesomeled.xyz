@@ -57,7 +57,7 @@ electrical:
     max: 5V
   channel_current: 18mA
   channel_current_notes: Each of the three constant-current drives, also the maximum LED output current; the extra 5 bits control PWM, not current
-  quiescent_current: 1mA
+  quiescent_current: 0.7mA
   wattage: 200mW
 images:
   - file: apa102.webp
@@ -136,6 +136,10 @@ sources:
     - url: https://cdn-shop.adafruit.com/product-files/3341/APA102-2020-8A+LED+Datasheet.pdf
       retrieved: '2026-12-25'
       notes: 'APA102-2020 sheet: rate of data signal FCLK 15 MHZ maximum, 5 MHZ recommended'
+  electrical.quiescent_current:
+    url: https://cdn-shop.adafruit.com/product-files/3341/APA102-2020-8A+LED+Datasheet.pdf
+    retrieved: '2027-01-01'
+    notes: "APA102-2020 sheet p3: 'Static power consumpiton' IDD 0.7 mA. The 5050 sheets give no static current"
 technical_notes:
   - Clock signal degrades with each pixel - see https://www.pjrc.com/why-apa102-leds-have-trouble-at-24-mhz/
   - Extra 5-bit brightness control is PWM-based, not current control

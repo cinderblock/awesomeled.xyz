@@ -51,7 +51,7 @@ electrical:
   supply_voltage: 5V
   channel_current: 20mA
   channel_current_notes: WS2816C is 10mA, WS2816B is 20mA
-  quiescent_current: 6mA
+  quiescent_current: 0.8mA
   wattage: 100mW
   gpio:
     min: 3.5V
@@ -115,6 +115,10 @@ sources:
     url: https://datasheet.lcsc.com/datasheet/pdf/33bcf57fa38933354736aabd35a09e83.pdf
     retrieved: '2026-11-28'
     notes: "p3: '高电平输入电压 VIH' (high-level input voltage) 0.7 × VDD minimum"
+  electrical.quiescent_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/33bcf57fa38933354736aabd35a09e83.pdf
+    retrieved: '2027-01-01'
+    notes: "p2: '静态电流' (quiescent current) IDD <0.8 mA, a limit; p3: 0.7 mA typical with the outputs off"
 technical_notes:
   - 48-bit pixel data for 16-bit per channel color depth
   - The WS2816A starts every frame with a current-gain word, so it has an entry of its own

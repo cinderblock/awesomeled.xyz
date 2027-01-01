@@ -29,6 +29,12 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.world-semi.com/downloads/datasheets/en/ws2815b-v1-v1.pdf
   editions:
+    - url: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2815b-v1-v2.4.pdf
+      version: V2.4
+      language: zh-CN
+      date: '2025-08-18'
+      host: manufacturer
+      notes: The newest sheet, in Chinese only; it raised VIH from 2.7V to 3V
     - url: https://www.normandled.com/upload/201808/WS2815%20LED%20Datasheet.pdf
       version: V1.1
       language: en
@@ -52,18 +58,18 @@ datasheet:
         retrieved: '2026-12-26'
         source: https://web.archive.org/web/20210226215913id_/http://www.newstar-ledstrip.com/product/20180125101420006.pdf
   discrepancies:
-    - GPIO min spec of 0.7*VDD (8.4V) is incorrect - actual threshold is 3.5V based on internal 5V Vdd
+    - The two 2017 editions give the input threshold as 0.7*VDD, which would be 8.4V at 12V. The logic runs on an internal 5V, so they can only mean 3.5V. Later sheets print the threshold in volts
 electrical:
   led_voltage: 12V
   led_voltage_notes: Datasheet 9.5-13.5V range
   supply_voltage: 5V
   supply_voltage_notes: Internal regulator drops 12V to 5V for logic. Can use external resistor to supply 5V Vdd from higher system voltage
   gpio:
-    min: 3.5V
-    min_notes: Datasheet says 0.7*VDD which would be 8.4V at 12V - this appears to be a copypaste error. Actual Vdd is internal 5V bus, so 3.5V threshold
-    max: 5V
-  channel_current: 10mA
-  quiescent_current: 2.1mA
+    min: 3V
+    min_notes: V2.4 (2025). V2.2 (2023) says 2.7V, and the 2017 sheets say 0.7 × VDD, which is 3.5V on the internal 5V supply
+    max: 5.7V
+  channel_current: 12mA
+  quiescent_current: 1.8mA
   wattage: 120mW
 images:
   - file: ws2815.webp
@@ -118,6 +124,18 @@ sources:
     - url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-v1-v1.pdf
       retrieved: '2026-12-25'
       notes: "English V2.2 p1: 'scan frequency is of 2KHz' in the feature list, 'Refresh Frequency updates to 4KHz' in the description"
+  electrical.gpio:
+    url: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2815b-v1-v2.4.pdf
+    retrieved: '2027-01-01'
+    notes: "WS2815B-V1 V2.4 (2025-08-18) p3: '高电平输入' (high-level input) VIH 3.0 V minimum, 5.7 V maximum, for DIN and SET"
+  electrical.channel_current:
+    url: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2815b-v1-v2.4.pdf
+    retrieved: '2027-01-01'
+    notes: "p3: brightness and wavelength measured at 12mA, under '测试条件 (工作电流)' (test condition, working current); V2.2 says the same. The 2017 sheets say 15mA"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2815b-v1-v2.4.pdf
+    retrieved: '2027-01-01'
+    notes: "p3: '静态电流' (quiescent current) 1.8 mA typical, 2.0 mA maximum"
 technical_notes:
   - 12V version allows longer cable runs with less voltage drop
   - Internal regulator provides 5V logic from 12V supply

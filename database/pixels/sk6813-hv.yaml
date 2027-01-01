@@ -2,7 +2,8 @@ name: SK6813 HV
 color:
   order: RGB
   channel_bits: 8
-  pwm_frequency: 1.2kHz
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: 1.2kHz in the 2019 sheet
 data:
   protocol: ws2811
   protocol_basis: datasheet
@@ -12,24 +13,34 @@ data:
   pixel_size_bits: 24
   backup_line: true
 datasheet:
-  url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf # SK6813HV-09-6P
-  version: Rev 01
-  language: en
-  date: '2019-02-16'
-  mirror:
-    url: https://assets.awesomeled.xyz/datasheets/pixels/sk6813-hv-e60b9fbe.pdf
-    sha256: e60b9fbe67910d599ffb17968c66d69757b354c04130a1b0ade760ac02efb632
-    retrieved: '2026-11-28'
-    source: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
+  url: https://www.lcsc.com/datasheet/C5378733.pdf # Opsco SK6813HV-09-6P-001, LCSC copy
+  version: Rev B/1
+  language:
+    - zh-CN
+    - en
+  date: '2025-07-25'
+  editions:
+    - url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
+      version: Rev 01
+      language: en
+      date: '2019-02-16'
+      host: distributor
+      notes: SK6813HV-09-6P sheet, Normand copy
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/sk6813-hv-e60b9fbe.pdf
+        sha256: e60b9fbe67910d599ffb17968c66d69757b354c04130a1b0ade760ac02efb632
+        retrieved: '2026-11-28'
+        source: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
 electrical:
   led_voltage: 12V
   supply_voltage: 12V
-  supply_voltage_notes: VDD 10.8-13.2V
+  supply_voltage_notes: VDD 10.5-14V
   gpio:
-    min: 4V
+    min: 3.25V
+    min_notes: 0.65 × VDD at the 5V the sheet tests with. The 2019 sheet says 4V
   channel_current: 9mA
   channel_current_notes: The -09 in SK6813HV-09-6P is its 9mA drive current
-  quiescent_current: 2mA
+  quiescent_current: 0.23mA
   wattage: 200mW
 images:
   - file: sk6813-hv.webp
@@ -65,21 +76,21 @@ sources:
     retrieved: '2026-11-18'
     notes: "'DIN 2 ... Standby control signal input data'"
   electrical.supply_voltage:
-    url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
-    retrieved: '2026-12-10'
-    notes: "SPC / SK6813HV-09-6P Rev. 01 p6, IC electrical parameters: 'The chip supply voltage VDD' 10.8 / 12 / 13.2 V"
+    url: https://www.lcsc.com/datasheet/C5378733.pdf
+    retrieved: '2027-01-01'
+    notes: "Rev. B/1 p6: 'Chip input voltage' VDD 10.5 / 12 / 14 V"
   electrical.gpio:
-    url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
-    retrieved: '2026-12-10'
-    notes: "p6: 'The signal input flip threshold' VIH 4.0 V minimum, VIL 1.0 V maximum"
+    url: https://www.lcsc.com/datasheet/C5378733.pdf
+    retrieved: '2027-01-01'
+    notes: 'Rev. B/1 p6: VIH 0.65*VDD minimum, with VDD=5.0V'
   electrical.channel_current:
     url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
     retrieved: '2026-12-10'
     notes: "p5, product naming: '09：9mA'; optical characteristics headed 'SK6813HV-09-6P 9mA'"
   electrical.quiescent_current:
-    url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
-    retrieved: '2026-12-10'
-    notes: "p6: 'Static power consumption IDD' 2 mA typical"
+    url: https://www.lcsc.com/datasheet/C5378733.pdf
+    retrieved: '2027-01-01'
+    notes: "Rev. B/1 p6: 'Static power consumption' IDD 0.23 mA at VIN=12V with the outputs off"
   electrical.wattage:
     url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
     retrieved: '2026-12-10'
@@ -99,6 +110,10 @@ sources:
     - url: https://yunpan.cdn.site.joinf.com/5661500355682615/wDNDT5CAm4.pdf
       retrieved: '2026-12-30'
       notes: "SK6813RGBWP6-HV: Opsco specification SK6813RGBWP6-XX-HV-A-000 rev A/2 (2026-12-17): 'Forward voltage: 12V@8mA(OUT RGBW)'; 'Chip input voltage VIN/VCC' 10.5 to 14.0 V, VIH 0.65*VDD minimum with VDD=5V 'Internally Regulated Logic Voltage', PWM 8.0 KHz, static power consumption 0.26 mA"
+  color.pwm_frequency:
+    url: https://www.lcsc.com/datasheet/C5378733.pdf
+    retrieved: '2027-01-01'
+    notes: "Rev. B/1 p6: 'PWM frequency' FPWM 4.0 KHz"
 variants:
   - name: SK6813RGBWP6-HV
     suffix: RGBWP6-HV

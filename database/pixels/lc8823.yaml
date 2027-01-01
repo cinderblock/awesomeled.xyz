@@ -26,7 +26,7 @@ datasheet:
     retrieved: '2026-11-28'
     source: http://addressable-led.com/UploadFile/upi/file/20190724/LC8823-LED.pdf
 electrical:
-  led_voltage: 3-7.5V
+  led_voltage: 5V
   supply_voltage: 5V
   channel_current: 17mA
   quiescent_current: 1mA
@@ -64,3 +64,7 @@ sources:
     - url: https://www.addressable-led.com/Products/Fast-LED-Chip-LC8823.html
       retrieved: '2026-12-25'
       notes: 'The product page says 27kHz'
+  electrical.led_voltage:
+    url: http://addressable-led.com/UploadFile/upi/file/20190724/LC8823-LED.pdf
+    retrieved: '2027-01-01'
+    notes: "p2-4: one supply pin ('4 VCC Power power supply pin') feeds the LEDs and the driver; 'The chip supply voltage' VDD 5.0, 5.3 V maximum; absolute maximum -0.5~+5.5 V"

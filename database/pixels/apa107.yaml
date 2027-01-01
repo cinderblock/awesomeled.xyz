@@ -35,10 +35,9 @@ electrical:
   gpio:
     min: 3.5V
     max: 5.3V
-  channel_current: 22mA
-  quiescent_current: 1mA
+  channel_current: 24.5mA
   wattage: 200mW
-  channel_current_notes: Datasheet claims 22-26mA; every other spec matches SK9822, so 19-22mA is most likely
+  channel_current_notes: 22.5 / 24.5 / 26.5mA (minimum, typical, and maximum); the same sheet's feature list says 20mA
 images:
   - file: apa107.webp
     source: http://www.newstar-ledstrip.com/productshow816.html
@@ -82,3 +81,7 @@ sources:
     - url: http://www.newstar-ledstrip.com/product/20180820112602493.pdf
       retrieved: '2026-12-25'
       notes: 'Rev 01, electrical characteristics: Oscillator Frequency 800 to 1200 KHz'
+  electrical.channel_current:
+    url: http://www.newstar-ledstrip.com/product/20180820112602493.pdf
+    retrieved: '2027-01-01'
+    notes: "p5: 'Sink Current Voltage(RGB)' 22.5 / 24.5 / 26.5 mA; p2: 'Build-20ma constant current output'"

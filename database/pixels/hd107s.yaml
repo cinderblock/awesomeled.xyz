@@ -18,7 +18,7 @@ color:
   brightness_control:
     bits: 5
     scope: global
-  pwm_frequency: 27kHz
+  pwm_frequency: 26kHz
 data:
   protocol: apa102
   protocol_basis: datasheet
@@ -58,7 +58,6 @@ electrical:
   led_voltage: 5V
   supply_voltage: 5V
   gpio:
-    min: 3.4V
     max: 5V
   channel_current: 20mA
 other_links:
@@ -144,9 +143,13 @@ sources:
     url: https://web.archive.org/web/20220216171018/https://www.rose-lighting.com/wp-content/uploads/sites/53/2019/10/0000155-1.pdf
     retrieved: '2026-11-18'
     notes: Rose Lighting HD107S specification V1.0.1 (March 18, 2019); the original URL (site now returns 522; Wayback capture). 'Operating Characteristic' section + frame diagram 111 | Global | BLUE | GREEN | RED.
+  color.pwm_frequency:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2019/10/0000155-1.pdf
+    retrieved: '2027-01-01'
+    notes: "p5: 'The frequency of PWM' FPWM 26 KHz typical; Newstar's NS107S sheet has the same row"
 technical_notes:
   - High-speed 40MHz data rate - faster than APA102's 30MHz
-  - 27kHz PWM frequency for flicker-free video
+  - 26kHz PWM frequency for flicker-free video
   - "No idle current is recorded: Rose Lighting's HD107S sheet and Newstar's NS107S sheet both print a static current of 0 mA, which no driver IC with a running oscillator draws. It needs a measurement."
   - APA102 protocol compatible
 variants:
