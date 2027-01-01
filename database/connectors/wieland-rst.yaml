@@ -29,27 +29,31 @@ mechanical:
   pcb_mount: false
   board_fingers: false
 ratings:
-  max_current: 32A
+  max_current: 50A
   max_voltage: 400V
   ip_rating: IP69
-  max_current_notes: RST CLASSIC 20A, 25A and 32A versions
+  max_current_notes: RST POWER; the RST CLASSIC versions are 20 A, 25 A, and 32 A
 sources:
   aliases:
     url: https://www.wieland-electric.com/en/products/electrical-installation/connection-systems-high-protection-class/rst-classic/
     retrieved: '2026-11-18'
     notes: Product line on the entry's own linked page.
   ratings.max_current:
-    url: https://www.wieland-electric.com/en/products/electrical-installation/connection-systems-high-protection-class/rst-classic/
-    retrieved: '2026-11-18'
-    notes: 20 A, 25 A, 32 A
+    url: https://assets.awesomeled.xyz/datasheets/connectors/wieland-rst-85f76a6f.pdf
+    retrieved: '2027-01-01'
+    notes: "RST POWER, page 192: '50 A rated current'"
   ratings.max_current_notes:
     url: https://www.wieland-electric.com/en/products/electrical-installation/connection-systems-high-protection-class/rst-classic/
     retrieved: '2026-11-18'
     notes: 20 A, 25 A, 32 A
+  termination.largest_gauge:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/wieland-rst-85f76a6f.pdf
+    retrieved: '2027-01-01'
+    notes: "RST POWER, page 194: 'Cross section fine-stranded: 4 mm² - 16 mm²'; RST CLASSIC takes up to 6 mm²"
 termination:
   solder: false
   screw_terminal: true
   crimp: true
   idc: false
   smallest_gauge: 22
-  largest_gauge: 12
+  largest_gauge: 6

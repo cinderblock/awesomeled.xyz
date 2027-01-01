@@ -22,12 +22,27 @@ mechanical:
   locking: Latching
   panel_mount: true
   wire_to_wire: true
-  pcb_mount: false
+  pcb_mount: PTH
   board_fingers: false
 ratings:
   max_current: 10A
-  max_voltage: 60V
+  max_current_notes: 10 A with 2 to 4 contacts, 5 A with 5, 6, or 8, and 2 A with 10 or 12
+  max_voltage: 300V
+  max_voltage_notes: 300 V with 2 or 3 contacts, 125 V with 4, 60 V with 5 to 8, and 30 V with 10 or 12
   ip_rating: IP68
+sources:
+  ratings.max_voltage:
+    url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7137/2150_2100411101.pdf
+    retrieved: '2027-01-01'
+    notes: "Table of the Standard Series, printed page 36: 'Voltage Rating' 300 V (2 and 3 contacts), 125 V (4), 60 V (5 to 8), and 30 V (10 and 12)"
+  ratings.max_current:
+    url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7137/2150_2100411101.pdf
+    retrieved: '2027-01-01'
+    notes: "The same table: 'Rated Current (40℃)' 10 A (2 to 4 contacts), 5 A (5, 6, and 8), and 2 A (10 and 12)"
+  mechanical.pcb_mount:
+    url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7137/2150_2100411101.pdf
+    retrieved: '2027-01-01'
+    notes: "Printed page 36: 'Panel Front Mount, Screw Type, PCB', drawn with pins"
 termination:
   solder: true
   crimp: false

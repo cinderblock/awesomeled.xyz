@@ -31,7 +31,7 @@ mechanical:
   pcb_mount: PTH
   board_fingers: false
 ratings:
-  max_current: 23A
+  max_current: 25A
   max_voltage: 600V
   ip_rating: IP67
 sources:
@@ -39,6 +39,10 @@ sources:
     url: https://www.amphenol-socapex.com/industry/entertainment
     retrieved: '2026-11-18'
     notes: Amphenol Socapex (maker) entertainment page.
+  ratings.max_current:
+    url: https://p3connectors.com/what-are-socapex-connectors/
+    retrieved: '2027-01-01'
+    notes: "'3, 5, 7 and 19 Pin connectors are all rated 25A'; Amphenol Socapex's sheet says 'up to 25A'"
 termination:
   solder: true
   crimp: true

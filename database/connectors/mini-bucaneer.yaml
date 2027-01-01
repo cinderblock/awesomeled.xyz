@@ -44,13 +44,19 @@ price_source:
   vendor: LCSC
 ratings:
   max_current: 10A
-  max_voltage: 250V
+  max_current_notes: The screw-terminal inserts; 5 A with solder or crimp terminals
+  max_voltage: 380V
+  max_voltage_notes: AC, with solder or crimp terminals; the screw-terminal inserts are 250 V
   ip_rating: IP68
 sources:
   name:
     url: https://www.bulgin.com/us/products/range/circular-power-connectors/mini-series.html
     retrieved: '2026-11-18'
     notes: Bulgin 'Mini Series Buccaneer'
+  ratings.max_voltage:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/mini-bucaneer-1c85d56b.pdf
+    retrieved: '2027-01-01'
+    notes: "Printed page 39: solder/crimp terminals with 3 or 8 contacts, '5A', '380V AC'"
 termination:
   solder: true
   crimp: true

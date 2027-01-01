@@ -32,7 +32,7 @@ mechanical:
   locking: Friction
   panel_mount: false
   wire_to_wire: false
-  pcb_mount: both
+  pcb_mount: SMT
   board_fingers: false
 price:
   - qty: 10
@@ -79,6 +79,10 @@ sources:
     url: https://www.jst-mfg.com/product/index.php?series=231&lang=2
     retrieved: '2026-11-18'
     notes: Friction lock
+  mechanical.pcb_mount:
+    url: https://www.jst-mfg.com/product/index.php?series=231&lang=2
+    retrieved: '2027-01-01'
+    notes: "'PC board mounting: SMT'"
 termination:
   solder: true
   crimp: true

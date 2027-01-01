@@ -23,18 +23,32 @@ mechanical:
   locking: Detent
   panel_mount: true
   wire_to_wire: true
-  pcb_mount: false
+  pcb_mount: PTH
   board_fingers: false
 ratings:
-  max_current: 5A
+  max_current: 7A
+  max_current_notes: 7 A with 3 contacts, 5 A with 5, and 2 A with 8 or 12
   max_voltage: 250V
+  max_voltage_notes: 250 V with 3 contacts, 125 V with 5 or 8, and 60 V with 12
   ip_rating: IP67
+sources:
+  ratings.max_current:
+    url: https://www.binder-connector.com/en/products/series-snap-in-ip67-1.pdf
+    retrieved: '2027-01-01'
+    notes: "Page 2: 'Rated current (40 °C)' 7 A with 3 contacts, 5 A with 5, and 2 A with 8 or 12; 'Rated voltage' 250, 125, 125, and 60 V"
+  termination.largest_gauge:
+    url: https://www.binder-connector.com/en/products/series-snap-in-ip67-1.pdf
+    retrieved: '2027-01-01'
+    notes: "'Wire gauge: max. 0,75 mm² (max. AWG 18)' with 3 or 5 contacts, and 'max. 0,25 mm² (max. AWG 24)' with 8 or 12"
+  mechanical.pcb_mount:
+    url: https://www.binder-connector.com/en/products/series-snap-in-ip67-1.pdf
+    retrieved: '2027-01-01'
+    notes: "Page 10: 'Male panel mount connector, dip solder'"
 termination:
   solder: true
   screw_terminal: false
   crimp: false
   idc: false
-  smallest_gauge: 28
-  largest_gauge: 22
+  largest_gauge: 18
 wiring:
   colors: Colour Coded Collar

@@ -35,10 +35,18 @@ sources:
     url: https://catalog.belden.com/techdata/EN/CA3LD_techdata.pdf
     retrieved: '2026-11-18'
     notes: 'Brand: Hirschmann'
+  termination.smallest_gauge:
+    url: https://catalog.belden.com/techdata/EN/CA3LD_techdata.pdf
+    retrieved: '2027-01-01'
+    notes: "CA 3 LD: '0.5 mm² to 2.5 mm² (20 AWG to 14 AWG)'"
+  termination.largest_gauge:
+    url: https://catalog.belden.com/techdata/EN/CA3LD_techdata.pdf
+    retrieved: '2027-01-01'
+    notes: "CA 3 LD: '0.5 mm² to 2.5 mm² (20 AWG to 14 AWG)'"
 termination:
   solder: true
   screw_terminal: true
   crimp: false
   idc: false
-  smallest_gauge: 22
-  largest_gauge: 12
+  smallest_gauge: 20
+  largest_gauge: 14

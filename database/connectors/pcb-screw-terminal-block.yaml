@@ -26,7 +26,7 @@ mechanical:
   outline: Rectangular
   pitch: 5.0-5.08mm
   min_pins: 2
-  max_pins: 10
+  max_pins: 22
   rows: 1
   gendered: false
   panel_mount: false
@@ -53,9 +53,9 @@ sources:
       retrieved: '2026-11-18'
       notes: Phoenix Contact MKDS 1,5/ 2-5,08 at 0.200 in (5.08 mm)
   mechanical.max_pins:
-    url: https://www.lcsc.com/datasheet/C5128849.pdf
-    retrieved: '2026-11-18'
-    notes: "'POLES: N=2-10P'"
+    url: https://assets.awesomeled.xyz/datasheets/connectors/pcb-screw-terminal-block-db763fea.pdf
+    retrieved: '2027-01-01'
+    notes: "Degson DG301-5.0, 2025 drawing: 'Poles: 5.0/N=02~22P'"
   ratings.max_current:
     url: https://www.lcsc.com/datasheet/C5128849.pdf
     retrieved: '2026-11-18'

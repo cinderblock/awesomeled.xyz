@@ -23,7 +23,7 @@ links:
 mechanical:
   outline: Rectangular
   contact_type: Blade
-  pitch: 15.9mm
+  pitch: 7.9mm
   min_pins: 1
   max_pins: 16
   gendered: false
@@ -56,6 +56,10 @@ sources:
     url: https://www.andersonpower.com/product/powerpole-15-45-silver-plated-power-contacts-16-12-awg-bk/
     retrieved: '2026-11-18'
     notes: 20 to 10 AWG (0.75 to 6mm2)
+  mechanical.pitch:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/powerpole-15-45-ac39c286.pdf
+    retrieved: '2027-01-01'
+    notes: 'Front view, page 1: each housing is 7.9 mm (0.31 in) wide, and they stack side by side'
 termination:
   solder: true
   screw_terminal: false

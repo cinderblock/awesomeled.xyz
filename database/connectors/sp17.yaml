@@ -17,7 +17,7 @@ links:
 mechanical:
   outline: Circular
   contact_type: Pins
-  min_pins: 2
+  min_pins: 1
   max_pins: 10
   gendered: true
   locking: Screw Lock
@@ -26,10 +26,10 @@ mechanical:
   pcb_mount: false
   board_fingers: false
 ratings:
-  max_current: 10A
+  max_current: 50A
   max_voltage: 500V
   ip_rating: IP68
-  max_current_notes: 15A for lower pin counts
+  max_current_notes: The 1-contact crimp insert; 15 A for the 2B, 3B, and 4B inserts, 10 A for the other 2- and 3-contact ones, and 5 A for 4 to 10 contacts
 related:
   - type: variant
     ref: connectors/sp13
@@ -37,6 +37,15 @@ related:
     source:
       url: https://www.cieonline.co.uk/in2connect-introduces-series-of-connectors-by-weipu/
       retrieved: '2026-11-18'
+sources:
+  ratings.max_current:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/sp17-83fee759.pdf
+    retrieved: '2027-01-01'
+    notes: Printed pages P07-07 (solder contacts) and P22-01 (crimp contacts), 'Rated current (A)'
+  mechanical.min_pins:
+    url: https://www.weipuconnector.com/products/sp17/
+    retrieved: '2027-01-01'
+    notes: "'Contact Range: Available with 1-10 contacts'"
 termination:
   solder: true
   crimp: true

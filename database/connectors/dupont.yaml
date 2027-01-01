@@ -44,7 +44,8 @@ price_source:
   url: https://www.lcsc.com/product-detail/C17676506.html
   vendor: LCSC
 ratings:
-  max_current: 1A
+  max_current: 3A
+  max_current_notes: Harwin's M20 contacts
   max_voltage: 50V
   ip_rating: false
 sources:
@@ -60,6 +61,10 @@ sources:
     url: https://www.harwin.com/products/M20-1180042
     retrieved: '2026-11-18'
     notes: 22 AWG,24 AWG,26 AWG,28 AWG,30 AWG
+  ratings.max_current:
+    url: https://www.harwin.com/products/M20-1180042
+    retrieved: '2027-01-01'
+    notes: "'Current Rating: 3A per contact'"
 termination:
   solder: true
   crimp: true

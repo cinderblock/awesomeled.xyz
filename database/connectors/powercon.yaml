@@ -25,7 +25,7 @@ mechanical:
   min_pins: 3
   max_pins: 3
   gendered: true
-  locking: Latching
+  locking: Twist Lock
   panel_mount: true
   wire_to_wire: true
   pcb_mount: false
@@ -56,6 +56,14 @@ sources:
     url: https://www.neutrik.com/product/nac3fx-w-top-l
     retrieved: '2026-11-18'
     notes: Neutrik product page for NAC3FX-W-TOP-L; Neutrik's powerCON page also has a 'powerCON® TRUE1' heading. Sub-families the entry's notes already cover (TRUE1 doesn't mate with original powerCON).
+  mechanical.locking:
+    url: https://www.neutrik.com/en/product/nac3fxxa-w-s.pdf
+    retrieved: '2027-01-01'
+    notes: "'Locking device Twist lock'"
+  termination.smallest_gauge:
+    url: https://www.neutrik.com/en/product/nac3fxxa-w-s.pdf
+    retrieved: '2027-01-01'
+    notes: "'Wiresize (AWG) 16 – 12 AWG'"
 technical_notes:
   - Wire-to-wire with True1 only; powerCON needs a back-to-back adapter
 termination:
@@ -63,7 +71,7 @@ termination:
   screw_terminal: true
   crimp: true
   idc: false
-  smallest_gauge: 20
+  smallest_gauge: 16
   largest_gauge: 12
 wiring:
   colors: Black, silver, white, blue, grey

@@ -25,8 +25,8 @@ links:
 mechanical:
   outline: Circular
   contact_type: Pins
-  min_pins: 2
-  max_pins: 7
+  min_pins: 3
+  max_pins: 3
   gendered: true
   locking: Latching
   panel_mount: true

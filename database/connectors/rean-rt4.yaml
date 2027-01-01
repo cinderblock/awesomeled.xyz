@@ -41,7 +41,6 @@ price_source:
   vendor: Thomann
 ratings:
   max_current: 5A
-  max_voltage: 250V
   ip_rating: IP40
 sources:
   aliases:

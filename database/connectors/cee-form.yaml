@@ -35,7 +35,8 @@ price_source:
 ratings:
   max_current: 125A
   max_voltage: 415V
-  ip_rating: IP65
+  ip_rating: IP44-IP67
+  ip_rating_notes: IP44 (splashproof) or IP67 (watertight), by version
   max_current_notes: 16A, 32A, 63A or 125A per size; the blue 3-pin stage-power plug is 16A
 sources:
   aliases:
@@ -50,12 +51,24 @@ sources:
     url: https://www.epanorama.net/blog/2021/08/19/ceeform-connectors/
     retrieved: '2026-11-18'
     notes: For the current, there are widely used 16A, 32A, 63A, 125A
+  ratings.ip_rating:
+    url: https://www.epanorama.net/blog/2021/08/19/ceeform-connectors/
+    retrieved: '2027-01-01'
+    notes: "'The most seen IP ratings for ceeform socket and plug on the market are IP44 splashproof and IP67 watertight'"
+  termination.smallest_gauge:
+    url: https://cdn.erply.com/files/396198/013-6-EN.pdf
+    retrieved: '2027-01-01'
+    notes: "PCE 013-6, a 16 A plug: 'wire flexible 1-2,5 mm²'"
+  termination.largest_gauge:
+    url: https://cdn.erply.com/files/396198/045-6-EN.pdf
+    retrieved: '2027-01-01'
+    notes: "PCE 045-6, a 125 A plug: 'wire flexible 16-50 mm²'; 50 mm² is between 1 and 1/0 AWG"
 termination:
   solder: false
   screw_terminal: true
   crimp: true
   idc: false
-  smallest_gauge: 22
-  largest_gauge: 12
+  smallest_gauge: 18
+  largest_gauge: 1
 wiring:
   colors: Yellow 110V Blue 240V Red 415V

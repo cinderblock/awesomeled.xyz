@@ -50,8 +50,13 @@ price_source:
   vendor: LCSC
 ratings:
   max_current: 13A
-  max_voltage: 230V
+  max_voltage: 250V
   ip_rating: IP68
+sources:
+  ratings.max_voltage:
+    url: https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=108-151009&DocType=SS&DocLang=EN
+    retrieved: '2027-01-01'
+    notes: "'Voltage: 250 VAC/VDC' (3.2)"
 termination:
   solder: false
   crimp: true

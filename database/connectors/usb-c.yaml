@@ -23,7 +23,7 @@ links:
   product: https://www.usb.org/usb-type-cr-cable-and-connector-specification
 mechanical:
   gendered: true
-  pcb_mount: SMT
+  pcb_mount: both
 other_links:
   - https://gct.co/files/specs/usb4105-spec.pdf
   - https://www.usb.org/usb-charger-pd
@@ -47,6 +47,6 @@ sources:
     retrieved: '2026-12-30'
     notes: "GCT USB4105 receptacle, 4.2 and 4.3: '48V DC', '240W'"
   mechanical.pcb_mount:
-    url: https://gct.co/files/specs/usb4105-spec.pdf
-    retrieved: '2026-12-30'
-    notes: "GCT USB4105: 'USB Type C Receptacle for USB2.0, SMT Type, PCB Top Mount'"
+    url: https://www.farnell.com/datasheets/4329917.pdf
+    retrieved: '2027-01-01'
+    notes: "GCT USB4085: 'USB Type C Receptacle, Through-hole, PCB Top Mount'; GCT's USB4105 is the surface-mount kind"

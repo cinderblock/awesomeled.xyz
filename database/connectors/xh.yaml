@@ -26,7 +26,7 @@ mechanical:
   gendered: true
   locking: Friction
   panel_mount: false
-  wire_to_wire: true
+  wire_to_wire: false
   pcb_mount: both
   board_fingers: false
 price:
@@ -58,6 +58,10 @@ sources:
     url: https://www.jst.com/products/crimp-style-connectors-wire-to-board-type/xh-connector/
     retrieved: '2026-11-18'
     notes: Friction lock
+  mechanical.wire_to_wire:
+    url: https://assets.awesomeled.xyz/datasheets/connectors/xh-1128a1bd.pdf
+    retrieved: '2027-01-01'
+    notes: "'2.5 mm pitch/Wire-to-Board connectors'; the sheet lists no wire-to-wire part"
 termination:
   solder: true
   idc: false

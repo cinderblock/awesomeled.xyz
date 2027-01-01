@@ -31,7 +31,7 @@ mechanical:
   gendered: true
   locking: Latching
   panel_mount: false
-  wire_to_wire: true
+  wire_to_wire: false
   pcb_mount: PTH
   board_fingers: false
 price:
@@ -59,6 +59,10 @@ sources:
     url: https://www.lcsc.com/product-detail/C160314.html
     retrieved: '2026-11-18'
     notes: LCSC (authorized) lists manufacturer JST, reference series 'VH'. The odd name 'VH /R' normalizes to 'vhr', so 'VH' doesn't resolve today.
+  mechanical.wire_to_wire:
+    url: https://www.jst-mfg.com/product/index.php?series=262&lang=2
+    retrieved: '2027-01-01'
+    notes: "'This wire-to-board connector with a 3.96 mm pitch'"
 termination:
   solder: false
   crimp: true

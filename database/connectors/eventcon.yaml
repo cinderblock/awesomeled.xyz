@@ -46,10 +46,15 @@ ratings:
   max_current: 16A
   max_voltage: 250V
   ip_rating: IP67
+sources:
+  termination.largest_gauge:
+    url: https://web.archive.org/web/20240714093755/https://ehrgeiz.glp.de/downloads/eventcon/eventCON_DB_E_Rev13.pdf
+    retrieved: '2027-01-01'
+    notes: "'Cable cross-section (Power) / mm² 1,5', and 0.5 mm² for the signal contacts"
 termination:
   screw_terminal: false
   crimp: false
   idc: false
   smallest_gauge: 20
-  largest_gauge: 12
+  largest_gauge: 16
 year_introduced: 2023

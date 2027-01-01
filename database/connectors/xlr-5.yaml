@@ -22,8 +22,8 @@ links:
 mechanical:
   outline: Circular
   contact_type: Pins
-  min_pins: 2
-  max_pins: 7
+  min_pins: 5
+  max_pins: 5
   gendered: true
   locking: Latching
   panel_mount: true
@@ -41,7 +41,7 @@ price_source:
   url: https://www.thomannmusic.com/neutrik_nc5_mxx.htm
   vendor: Thomann
 ratings:
-  max_current: 10A
+  max_current: 7.5A
   max_voltage: 50V
   ip_rating: IP40
 related:
@@ -56,12 +56,20 @@ sources:
     url: https://en.wikipedia.org/wiki/DMX512
     retrieved: '2026-11-18'
     notes: Reference source, not a maker. 'XLR5' already normalizes to the name.
+  ratings.max_current:
+    url: https://www.neutrik.com/en/product/nc5mxx.pdf
+    retrieved: '2027-01-01'
+    notes: "NC5MXX: 'Rated current per contact 7,5 A'"
+  termination.largest_gauge:
+    url: https://www.neutrik.com/en/product/nc5mxx.pdf
+    retrieved: '2027-01-01'
+    notes: "'Wiresize max. 1.0 mm²'; 'Wiresize max. 18 AWG'"
 termination:
   solder: true
   crimp: true
   idc: true
   smallest_gauge: 22
-  largest_gauge: 14
+  largest_gauge: 18
 wiring:
   convention: Female output jack, male input jack
   colors: Black, Silver, optional colored collars

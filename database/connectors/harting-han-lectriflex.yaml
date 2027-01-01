@@ -42,14 +42,24 @@ price_source:
   url: https://www.thomannmusic.com/harting_09_30_016_2601.htm
   vendor: Thomann
 ratings:
-  max_current: 25A
-  max_voltage: 450V
+  max_current: 16A
+  max_current_notes: The 16-pin Han 16 E insert
+  max_voltage: 500V
+  max_voltage_notes: 600 V under UL and CSA
   ip_rating: IP40
 sources:
   aliases:
     url: https://www.electronicspecifier.com/products/cables-and-connecting/harting-features-connectivity-solutions-for-light-and-sound-engineering/
     retrieved: '2026-11-18'
     notes: "HARTING press release reprinted by Electronic Specifier: used 'where multi-cables incorporating six or eight lines are used'."
+  ratings.max_current:
+    url: https://b2b.harting.com/files/download/PRD/PDF_DS/PDF_DS_09330162601_EN.pdf
+    retrieved: '2027-01-01'
+    notes: "'Rated current 16 A'"
+  ratings.max_voltage:
+    url: https://b2b.harting.com/files/download/PRD/PDF_DS/PDF_DS_09330162601_EN.pdf
+    retrieved: '2027-01-01'
+    notes: "'Rated voltage 500 V'; 'Rated voltage acc. to UL 600 V'"
 termination:
   solder: true
   screw_terminal: true

@@ -21,7 +21,7 @@ mechanical:
   min_pins: 2
   max_pins: 8
   gendered: true
-  locking: Latching
+  locking: Twist Lock
   panel_mount: true
   wire_to_wire: true
   pcb_mount: false
@@ -37,11 +37,24 @@ price_source:
   url: https://www.thomannmusic.com/neutrik_nl4fxx_w_l.htm
   vendor: Thomann
 ratings:
-  max_current: 30A
+  max_current: 37A
   max_voltage: 250V
-  ip_rating: IP30
+  ip_rating: IP20
   max_current_notes: 50A in the high-current range
   ip_rating_notes: IP54 with a sealing ring on some variants
+sources:
+  ratings.max_current:
+    url: https://www.neutrik.com/en/product/nl4fxx-w-s.pdf
+    retrieved: '2027-01-01'
+    notes: "NL4FXX-W-S: 'Rating Europe IEC 61984: 37 A 250 V AC'; 'Rating USA UL1977: 35 A 250 V AC'"
+  mechanical.locking:
+    url: https://www.neutrik.com/en/product/nl4fxx-w-s.pdf
+    retrieved: '2027-01-01'
+    notes: "'Locking device Twist lock'"
+  ratings.ip_rating:
+    url: https://www.neutrik.com/en/product/nl4fxx-w-s.pdf
+    retrieved: '2027-01-01'
+    notes: "NL4FXX-W-S: 'Protection class IP20'"
 termination:
   solder: true
   crimp: false

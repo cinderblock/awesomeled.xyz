@@ -41,14 +41,24 @@ price_source:
   url: https://www.lcsc.com/product-detail/C16214.html
   vendor: LCSC
 ratings:
-  max_current: 2A
-  max_voltage: 30V
+  max_current: 5A
+  max_current_notes: Varies by part, and special high-power versions reach 11 A. The DC-005 jack priced here is rated 1 A
+  max_voltage: 48V
+  max_voltage_notes: Often unspecified; 12 V is typical
   ip_rating: IP20-IP65
 sources:
   aliases:
     url: https://en.wikipedia.org/wiki/Coaxial_power_connector
     retrieved: '2026-11-18'
     notes: Wikipedia article titled 'Coaxial power connector' (reference source, not a maker).
+  ratings.max_current:
+    url: https://en.wikipedia.org/wiki/Coaxial_power_connector
+    retrieved: '2027-01-01'
+    notes: "'Contact ratings commonly vary from unspecified up to 5 A (11 A for special high-power versions).'"
+  ratings.max_voltage:
+    url: https://en.wikipedia.org/wiki/Coaxial_power_connector
+    retrieved: '2027-01-01'
+    notes: "'Voltage is often unspecified, but may be up to 48 V with 12 V typical.'"
 termination:
   solder: true
   crimp: true

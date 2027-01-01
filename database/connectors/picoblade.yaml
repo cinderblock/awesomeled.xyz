@@ -46,12 +46,22 @@ price_source:
   url: https://www.lcsc.com/product-detail/C122445.html
   vendor: LCSC
 ratings:
-  max_current: 2.5A
+  max_current: 1A
+  max_current_notes: With 26 to 30 AWG wire; 0.8 A with 32 AWG. Molex's reference table goes up to 2.5 A, for 2 circuits with 26 AWG
   max_voltage: 125V
   ip_rating: false
+sources:
+  ratings.max_current:
+    url: https://docs.rs-online.com/ae9d/A700000008774358.pdf
+    retrieved: '2027-01-01'
+    notes: "'RATED CURRENT AND APPLICABLE WIRES': 1.0 A with AWG 26, 28, and 30, and 0.8 A with AWG 32; the 2.5 A is under 'CURRENT DERATING', whose 'Values are for REFERENCE ONLY'"
+  termination.smallest_gauge:
+    url: https://docs.rs-online.com/ae9d/A700000008774358.pdf
+    retrieved: '2027-01-01'
+    notes: "'AWG #32 0.8 A'"
 termination:
   solder: true
   crimp: true
   idc: false
-  smallest_gauge: 28
+  smallest_gauge: 32
   largest_gauge: 26

@@ -30,7 +30,7 @@ mechanical:
   rows: 2
   gendered: true
   locking: Latching
-  panel_mount: false
+  panel_mount: true
   wire_to_wire: true
   pcb_mount: PTH
   board_fingers: false
@@ -71,6 +71,10 @@ sources:
     url: https://www.te.com/en/products/brands/mate-n-lok.html?tab=pgp-story
     retrieved: '2026-11-18'
     notes: Universal MATE-N-LOK ... 1-15 ... Mini-Universal MATE-N-LOK ... 1-24 ... Commercial MATE-N-LOK ... 1-16
+  mechanical.panel_mount:
+    url: https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=108-1031&DocType=SS&DocLang=EN
+    retrieved: '2027-01-01'
+    notes: "'Housing Panel Retention 333.6 N [75 lbf] minimum', measured 'using nominal panel cut out dimensions'"
 termination:
   solder: false
   screw_terminal: false
