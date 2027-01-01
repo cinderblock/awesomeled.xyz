@@ -13,7 +13,7 @@ const expect = baseExpect.configure({ timeout: 15_000 });
 
 const DESIGN = 'p=ws2812&x=8&n=500&c=falcon-f16v5&g=xlights';
 /** A design with something to say in every slot: warnings, notes, an outdoor check */
-const WARNINGS = 'p=apa102&x=2&n=144&c=mb-esp-32s&l=74hc245&k=dupont&o=1';
+const WARNINGS = 'p=apa102&x=2&n=144&c=mb-esp-32s&l=74hc245&k=dupont&m=144&o=1';
 /** A shield that fits several dev boards, some of them discontinued */
 const ADAPTER = 'p=ws2812&x=8&n=300&c=ad-octows2811-adaptor';
 
@@ -189,6 +189,37 @@ test.describe('System Designer: building a design', () => {
     await lengths.fill('150, 200, 80');
     await expect(page.getByTestId('total-pixels')).toHaveText('430');
     await expect(page).toHaveURL(/[?&]n=150\.200\.80(&|$)/);
+  });
+
+  test('a strip’s pixels per meter count the voltage it loses itself', async ({ page }) => {
+    await open(page, '/designer?p=ws2812&x=1&n=300&c=&b=20');
+    const layout = slot(page, 'g0-layout');
+    const feeds = page.locator('.designer-power tr[data-group="0"]');
+    await expect(layout.locator('[data-code="strip-density"]')).toBeVisible();
+    await expect(feeds).toContainText('the start only');
+
+    const field = layout.getByRole('textbox', { name: 'Pixels per meter' });
+    await field.fill('60');
+    await search(page).toContain('m=60');
+    await expect(layout).toContainText('5 m (16.4 ft)');
+    await expect(layout.locator('[data-code="strip-density"]')).toHaveCount(0);
+    await expect(feeds).toContainText('lost in the strip');
+    await expect(feeds).not.toContainText('the start only');
+
+    // A density on the list is one click, and a second click takes it back
+    await layout.getByRole('button', { name: '144 px/m' }).click();
+    await expect(field).toHaveValue('144');
+    await layout.getByRole('button', { name: '144 px/m' }).click();
+    await expect(field).toHaveValue('');
+    await search(page).not.toContain('m=');
+
+    // So does clearing the field
+    await field.fill('30');
+    await search(page).toContain('m=30');
+    await field.fill('');
+    await expect(field).toHaveAttribute('aria-invalid', 'false');
+    await search(page).not.toContain('m=');
+    await expect(feeds).toContainText('the start only');
   });
 
   test('a second pixel group, sharing the controller', async ({ page }) => {

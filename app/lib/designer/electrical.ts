@@ -22,6 +22,30 @@ export const SUPPLY_LOAD_FACTOR = 0.8;
 export const SUPPLY_MAX_AMPS = 60;
 /** Voltage a feed wire may lose, as a fraction of the rail */
 export const WIRE_DROP_FRACTION = 0.05;
+/**
+ * Resistance of a meter of LED strip, both conductors together. Worked out
+ * from Pololu's measurements of 5 V strips at full white, fed from one end
+ * (https://www.pololu.com/product/2554): 0.5 m lost 0.2 V at 3.3 A, 1 m lost
+ * 0.2 V at 1.5 A and 0.6 V at 3.0 A, 2 m lost 0.8 V at 2.9 A and 1.4 V at
+ * 4.7 A. Evenly spread pixels lose half of current × resistance, which makes
+ * those 0.24 to 0.40 Ω per meter. (Their 5 m strip dimmed too much along the
+ * way to work out.) Heavier copper does better.
+ */
+export const STRIP_OHMS_PER_METER = 0.3;
+/**
+ * Voltage a strip may lose in its own copper, as a fraction of the rail. With
+ * the feed wire's share a 5 V pixel still gets 4.25 V; near 4 V blue and green
+ * fade first, and white turns orange.
+ */
+export const STRIP_DROP_FRACTION = 0.1;
+/**
+ * Pixels per meter of the strips on sale, sparsest first. A bare driver IC runs
+ * several LEDs as one pixel (usually 3 at 12 V, 6 at 24 V), so its strips have
+ * fewer pixels than LEDs.
+ */
+export function stripDensities(pixel: Pick<PixelOption, 'kind'> | null): number[] {
+  return pixel?.kind === 'ic' ? [10, 20, 30, 60] : [30, 60, 96, 144];
+}
 /** A fuse is rated this much above its load so it doesn't nuisance-blow */
 export const FUSE_MARGIN = 1.25;
 /** Above this, wire gauge, fusing and injection start to matter */
@@ -178,6 +202,17 @@ export function wireFor(
 // ---------------------------------------------------------------------------
 // Per string and per group
 
+/** What a string on a strip loses in the strip's own copper */
+export interface StripDrop {
+  /** Length of the strip */
+  meters: number;
+  /** Volts lost at the pixel farthest from a feed, at the design current */
+  dropVolts: number;
+  dropFraction: number;
+  /** The feeds are this close together because of this loss, not the current per feed */
+  limits: boolean;
+}
+
 export interface StringPower {
   /** Pixels on this string */
   pixels: number;
@@ -191,6 +226,8 @@ export interface StringPower {
   feedAmps: number;
   /** Pixels between two neighboring feeds; the whole string when it has one */
   spacing: number;
+  /** Loss in the strip's copper; null when its pixels per meter aren't given */
+  strip: StripDrop | null;
   /** Suggested fuse per feed; null when one feed is too big to fuse sensibly */
   fuseAmps: number | null;
   wire: WireChoice;
@@ -221,24 +258,54 @@ export interface GroupPower {
  * between its two feeds. An end feed has one section and the others have two,
  * so the busiest carries a whole section. Two feeds have one section to share.
  */
-function planFeeds(amps: number, limit: number): { feeds: number; feedAmps: number } {
-  const times = (n: number) => amps <= limit * n + 1e-9;
-  if (times(1)) return { feeds: 1, feedAmps: amps };
-  if (times(2)) return { feeds: 2, feedAmps: amps / 2 };
-  const sections = Math.ceil(amps / limit - 1e-9);
-  return { feeds: sections + 1, feedAmps: amps / sections };
+function feedsForCurrent(amps: number, limit: number): number {
+  if (amps <= limit + 1e-9) return 1;
+  if (amps <= limit * 2 + 1e-9) return 2;
+  return Math.ceil(amps / limit - 1e-9) + 1;
 }
 
+/** Current through the busiest of a string's feeds (see feedsForCurrent) */
+function busiestFeed(amps: number, feeds: number): number {
+  return feeds <= 2 ? amps / feeds : amps / (feeds - 1);
+}
+
+/**
+ * Volts a strip loses in its own copper at the pixel farthest from a feed.
+ * The current thins out along the strip as the pixels take their share, so a
+ * strip fed at one end loses half of what the full current would over its
+ * whole length. Fed at both ends it is two halves, each with half the current
+ * over half the length: a quarter of that.
+ */
+export function stripDropVolts(amps: number, meters: number, feeds: number): number {
+  const oneEnd = (amps * STRIP_OHMS_PER_METER * meters) / 2;
+  return feeds <= 1 ? oneEnd : oneEnd / (4 * (feeds - 1) ** 2);
+}
+
+/** Feeds a strip needs so that it loses at most `budget` volts in its own copper */
+function feedsForStrip(amps: number, meters: number, budget: number): number {
+  if (stripDropVolts(amps, meters, 1) <= budget + 1e-9) return 1;
+  // The loss falls with the square of the number of sections
+  return Math.ceil(Math.sqrt(stripDropVolts(amps, meters, 2) / budget) - 1e-9) + 1;
+}
+
+/** `perMeter` is the strip's pixels per meter; without it the strip's own loss isn't counted */
 export function planString(
   pixels: number,
   count: number,
   ampsPerPixel: number,
   voltage: number,
-  settings: PowerSettings
+  settings: PowerSettings,
+  perMeter: number | null = null
 ): StringPower {
   const maxAmps = pixels * ampsPerPixel;
   const designAmps = (maxAmps * settings.brightness) / 100;
-  const { feeds, feedAmps } = planFeeds(designAmps, settings.feedAmps);
+  const forCurrent = feedsForCurrent(designAmps, settings.feedAmps);
+  const meters = perMeter != null ? pixels / perMeter : null;
+  const forStrip =
+    meters != null ? feedsForStrip(designAmps, meters, voltage * STRIP_DROP_FRACTION) : 1;
+  const feeds = Math.max(forCurrent, forStrip);
+  const feedAmps = busiestFeed(designAmps, feeds);
+  const dropVolts = meters != null ? stripDropVolts(designAmps, meters, feeds) : 0;
   const fuseAmps = fuseFor(feedAmps, settings.fuseSizes);
   return {
     pixels,
@@ -248,6 +315,10 @@ export function planString(
     feeds,
     feedAmps,
     spacing: Math.ceil(pixels / Math.max(1, feeds - 1)),
+    strip:
+      meters != null
+        ? { meters, dropVolts, dropFraction: dropVolts / voltage, limits: forStrip > forCurrent }
+        : null,
     fuseAmps,
     wire: wireFor(feedAmps, fuseAmps, voltage, settings.wireMeters, settings.wires),
   };
@@ -262,7 +333,8 @@ export function planGroup(
   pixel: PixelOption,
   layout: Layout,
   voltage: number,
-  settings: PowerSettings
+  settings: PowerSettings,
+  perMeter: number | null = null
 ): GroupPower {
   const pixels = layoutTotal(layout);
   const ampsPerPixel = pixelMaxAmps(pixel, voltage);
@@ -274,7 +346,7 @@ export function planGroup(
   }
   const strings = [...byLength.entries()]
     .sort((a, b) => b[0] - a[0])
-    .map(([length, count]) => planString(length, count, ampsPerPixel, voltage, settings));
+    .map(([length, count]) => planString(length, count, ampsPerPixel, voltage, settings, perMeter));
 
   const maxWatts = pixels * wattsPerPixel;
   const designWatts = (maxWatts * settings.brightness) / 100;

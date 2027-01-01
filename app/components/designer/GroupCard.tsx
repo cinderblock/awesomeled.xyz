@@ -21,6 +21,7 @@ import {
   fmtFps,
   fmtHz,
   fmtInt,
+  fmtMeters,
   fmtUsd,
   fmtVolts,
   fmtWatts,
@@ -29,6 +30,7 @@ import {
   parseLayout,
   PROTOCOL_LABELS,
   stringLengths,
+  stripDensities,
   type Analysis,
   type Catalog,
   type GroupAnalysis,
@@ -73,14 +75,71 @@ function issuesFor(group: GroupAnalysis, slot: Slot): Issue[] {
   return group.issues.filter((i) => i.slot === slot);
 }
 
+/** Pixels per meter, for pixels on a strip: what the strip's own voltage loss is worked out from */
+function StripEditor({
+  group,
+  onChange,
+}: {
+  group: GroupAnalysis;
+  onChange: (perMeter: number | null) => void;
+}) {
+  const { layout, pixel } = group;
+  const { perMeter } = group.design;
+  const id = `g${group.index}-per-meter`;
+  return (
+    <div className={`designer-strip${perMeter == null ? ' designer-strip--empty' : ''}`}>
+      <div className="designer-layout-fields">
+        <label htmlFor={id}>Pixels per meter (strips only)</label>
+        <NumberField
+          id={id}
+          label="Pixels per meter (strips only)"
+          integer={false}
+          value={perMeter}
+          min={LIMITS.perMeter[0]}
+          max={LIMITS.perMeter[1]}
+          onCommit={onChange}
+          onClear={() => onChange(null)}
+        />
+        {perMeter != null && (
+          <strong className="designer-layout-total">
+            = {fmtMeters(layout.perString / perMeter)}
+            {layout.lengths ? ' for the longest string' : ' per string'}
+          </strong>
+        )}
+      </div>
+      <div className="designer-layout-presets" role="group" aria-label="Common strip densities">
+        {stripDensities(pixel).map((density) => (
+          <button
+            key={density}
+            type="button"
+            className={`designer-chip${density === perMeter ? ' designer-chip--on' : ''}`}
+            aria-pressed={density === perMeter}
+            onClick={() => onChange(density === perMeter ? null : density)}
+          >
+            {density} px/m
+          </button>
+        ))}
+      </div>
+      <p className="designer-setting-hint">
+        A strip loses voltage in its own copper, so a long one needs more feeds. Leave this empty
+        for pixels that aren’t on a strip: what their wires lose isn’t counted.
+        {pixel?.kind === 'ic' &&
+          ' Count pixels, not LEDs. On a 12 V strip one driver IC usually runs 3 LEDs (60 LEDs per meter = 20 pixels per meter). On a 24 V strip it usually runs 6 (10 pixels per meter).'}
+      </p>
+    </div>
+  );
+}
+
 function LayoutEditor({
   group,
   targetFps,
   onChange,
+  onPerMeter,
 }: {
   group: GroupAnalysis;
   targetFps: number;
   onChange: (layout: Layout) => void;
+  onPerMeter: (perMeter: number | null) => void;
 }) {
   const { layout, pixel, fps } = group;
   const varied = !!layout.lengths;
@@ -174,6 +233,7 @@ function LayoutEditor({
             different lengths
           </button>
         </div>
+        <StripEditor group={group} onChange={onPerMeter} />
         {pixel && fps != null && (
           <p className="designer-slot-facts">
             Refresh ceiling <strong>{fmtFps(fps)}</strong>:{' '}
@@ -380,6 +440,7 @@ export function GroupCard({
         group={group}
         targetFps={design.targetFps}
         onChange={(layout) => onChange({ layout })}
+        onPerMeter={(perMeter) => onChange({ perMeter })}
       />
 
       <SlotRow

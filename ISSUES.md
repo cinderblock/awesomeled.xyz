@@ -18,10 +18,6 @@ Where the designer says "verify" because the list is silent. Filling one makes i
 - **`inputs.protocols` on controllers.** Still missing on pixelblaze-v3, pixblasters-ms1, blink-tape-controller, sp108e, the two ProtoPixel controllers, thunderpack-wearable, luminaxa, eth032f-pixel-breakout, and pixpoe, each with its reason in [plans/data-doubts.md](plans/data-doubts.md), question 8.
 - **`electrical.wattage` on ws2815-rgbw and ws2851.** Without it the designer budgets them as parallel channels, which is two to three times too high if their colors are wired in series.
 
-## The designer doesn't count the voltage a strip loses in its own copper
-
-It counts the drop in the feed wire only, and the power panel's footnote says so. Seen 2027-01-01 with `/designer?p=ws2812&x=1&n=300&c=&b=25`: 3.7 A goes in at one end of a 5 m strip (60 pixels per meter), and nothing warns about it. At 0.12 to 0.2 Ω per meter for both rails together, such a strip loses 1.1 to 1.9 V on the way. The far end then sits under 4 V, where blue and green dim first and white turns orange. It matters most for designs dimmed enough to need one feed. Counting it takes the strip's pixels per meter, which the designer doesn't ask for.
-
 ## SK6813-HV: series or parallel dice
 
 The designer budgets 324 mW per pixel at 12 V (three channels of 9 mA); the maker's sheet says 200 mW. That fits neither three parallel channels (324 mW) nor one series string (108 mW). See `/designer?p=sk6813-hv&x=1&n=100&c=`. The higher figure is the safe side, but it may ask for 1.6 times the supplies and fuses needed. Wanted: the maker's circuit diagram, or a measurement of one pixel at full white.

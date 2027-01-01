@@ -63,6 +63,7 @@ function legacyQuery(embed: Dict): string | null {
       shifter: '',
       connector: '',
       name: '',
+      perMeter: null,
     };
   });
   design.source = typeof embed.source === 'string' ? embed.source : '';

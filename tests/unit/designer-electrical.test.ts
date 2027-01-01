@@ -18,6 +18,9 @@ import {
   planSupply,
   planSystem,
   powerWarning,
+  STRIP_DROP_FRACTION,
+  STRIP_OHMS_PER_METER,
+  stripDropVolts,
   universesFor,
   wholeStringSupplies,
   wireFor,
@@ -205,6 +208,102 @@ describe('string power and injection', () => {
 
   test('a higher feed limit means fewer feeds', () => {
     expect(planString(500, 1, 0.06, 5, { ...full, feedAmps: 10 }).feeds).toBe(4);
+  });
+});
+
+describe('the voltage a strip loses in its own copper', () => {
+  /** Volts at every pixel of a strip whose feeds all sit at 0 V, solved pixel by pixel */
+  function ladder(pixels: number, perMeter: number, amps: number, feeds: number): number[] {
+    const ohms = STRIP_OHMS_PER_METER / perMeter;
+    const at = new Set(
+      Array.from({ length: feeds }, (_, i) =>
+        feeds === 1 ? 0 : Math.round((i * (pixels - 1)) / (feeds - 1))
+      )
+    );
+    // Thomas algorithm on: 2·v[i] − v[i−1] − v[i+1] = −amps·ohms, and v = 0 at a feed
+    const c: number[] = [];
+    const d: number[] = [];
+    for (let i = 0; i < pixels; i++) {
+      const fixed = at.has(i);
+      const last = i === pixels - 1;
+      const below = fixed || i === 0 ? 0 : -1;
+      const diagonal = fixed || last ? 1 : 2;
+      const above = fixed || last ? 0 : -1;
+      const pivot = diagonal - below * (c[i - 1] ?? 0);
+      c.push(above / pivot);
+      d.push(((fixed ? 0 : -amps * ohms) - below * (d[i - 1] ?? 0)) / pivot);
+    }
+    const volts = Array<number>(pixels).fill(0);
+    for (let i = pixels - 1; i >= 0; i--) volts[i] = d[i] - c[i] * (volts[i + 1] ?? 0);
+    return volts;
+  }
+
+  test('matches a pixel-by-pixel model of the strip', () => {
+    for (const feeds of [1, 2, 3, 6]) {
+      const worst = Math.max(...ladder(601, 60, 0.02, feeds).map((v) => -v));
+      const planned = stripDropVolts(601 * 0.02, 601 / 60, feeds);
+      expect(planned / worst).toBeCloseTo(1, 1);
+    }
+  });
+
+  test('is in the range of Pololu’s measured strips', () => {
+    // [meters, amps, volts lost], fed from one end at full white
+    for (const [meters, amps, volts] of [
+      [0.5, 3.3, 0.2],
+      [1, 1.5, 0.2],
+      [1, 3.0, 0.6],
+      [2, 2.9, 0.8],
+      [2, 4.7, 1.4],
+    ]) {
+      const planned = stripDropVolts(amps, meters, 1);
+      expect(planned).toBeGreaterThan(volts * 0.7);
+      expect(planned).toBeLessThan(volts * 1.3);
+    }
+  });
+
+  test('isn’t counted until the pixels per meter are given', () => {
+    const s = planString(300, 1, 0.0495, 5, { ...full, brightness: 25 }); // 3.7 A
+    expect(s.feeds).toBe(1);
+    expect(s.strip).toBeNull();
+  });
+
+  test('a dim strip that one feed could carry gets the feeds its copper needs', () => {
+    const s = planString(300, 1, 0.0495, 5, { ...full, brightness: 25 }, 60);
+    // 3.7 A over 5 m: 2.8 V lost from one end, 0.7 V from both, 0.17 V with one in the middle
+    expect(s.strip?.meters).toBe(5);
+    expect(stripDropVolts(s.designAmps, 5, 1)).toBeCloseTo(2.784, 3);
+    expect(stripDropVolts(s.designAmps, 5, 2)).toBeCloseTo(0.696, 3);
+    expect(s.feeds).toBe(3);
+    expect(s.strip?.limits).toBe(true);
+    expect(s.strip?.dropVolts).toBeCloseTo(0.174, 3);
+    expect(s.feedAmps).toBeCloseTo(s.designAmps / 2, 9);
+  });
+
+  test('a bright strip is limited by current, as without it', () => {
+    const plain = planString(300, 1, 0.06, 5, full);
+    const strip = planString(300, 1, 0.06, 5, full, 60);
+    expect(strip.feeds).toBe(plain.feeds);
+    expect(strip.strip?.limits).toBe(false);
+    expect(strip.strip?.dropFraction).toBeLessThan(STRIP_DROP_FRACTION);
+  });
+
+  test('stays within its share of the rail with the fewest feeds that do', () => {
+    for (const voltage of [5, 12, 24]) {
+      for (const perMeter of [10, 30, 60, 144]) {
+        for (const brightness of [5, 20, 60, 100]) {
+          for (const pixels of [20, 150, 700, 3000]) {
+            const s = planString(pixels, 1, 0.05, voltage, { ...full, brightness }, perMeter);
+            const budget = voltage * STRIP_DROP_FRACTION + 1e-6;
+            expect(s.strip?.dropVolts).toBeLessThanOrEqual(budget);
+            expect(s.feedAmps).toBeLessThanOrEqual(full.feedAmps + 1e-9);
+            if (s.strip?.limits) {
+              const fewer = stripDropVolts(s.designAmps, pixels / perMeter, s.feeds - 1);
+              expect(fewer).toBeGreaterThan(budget - 1e-5);
+            }
+          }
+        }
+      }
+    }
   });
 });
 

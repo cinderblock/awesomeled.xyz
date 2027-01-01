@@ -127,6 +127,42 @@ describe('a complete single-group design', () => {
   });
 });
 
+describe('pixels on a strip', () => {
+  const note = (a: Analysis, code: string) => a.issues.find((i) => i.code === code);
+
+  test('asks for the pixels per meter when they could change the plan', () => {
+    // 300 pixels at 20%: 3.6 A, which one feed can carry
+    const a = analyze('p=rgb5&x=1&n=300&b=20&c=');
+    expect(a.groups[0].power?.longest.feeds).toBe(1);
+    expect(note(a, 'strip-density')).toMatchObject({ severity: 'info', slot: 'layout', group: 0 });
+    expect(note(a, 'strip-density')?.fix).toBe(
+      'At 30 pixels per meter, each string would need 3 feeds instead of 1.'
+    );
+  });
+
+  test('says nothing where the current per feed already decides', () => {
+    expect(codes(analyze('p=rgb5&x=1&n=300&c='))).not.toContain('strip-density');
+    expect(codes(analyze('p=rgb5&x=1&n=10&c='))).not.toContain('strip-density');
+  });
+
+  test('counts the strip’s loss once they are given, and says why the feeds are there', () => {
+    const a = analyze('p=rgb5&x=1&n=300&b=20&c=&m=60');
+    expect(codes(a)).not.toContain('strip-density');
+    expect(a.groups[0].power?.longest.feeds).toBe(3);
+    expect(note(a, 'injection')?.message).toBe(
+      "Each string needs power at 3 points (both ends and about every 150 pixels) to keep the voltage lost in the strip's own copper under about 10% of the 5 V rail."
+    );
+    // The fuses and wire follow the feeds
+    expect(a.powerParts.demand.feeds).toBe(3);
+  });
+
+  test('each group has its own strip', () => {
+    const a = analyze('p=rgb5&x=1&n=300&c=&m=60&p=rgb5&x=1&n=300&c=&m=&b=20');
+    expect(a.groups.map((g) => g.power?.longest.strip?.meters ?? null)).toEqual([5, null]);
+    expect(a.groups.map((g) => g.power?.longest.feeds)).toEqual([3, 1]);
+  });
+});
+
 describe('level shifting in a design', () => {
   test('a 3.3 V board with 5 V pixels warns until a shifter is added', () => {
     const without = analyze('p=rgb5&x=6&n=100&c=mb-esp');
@@ -265,7 +301,7 @@ describe('power settings', () => {
     expect(message('p=rgb5&x=1&n=60&c=')).toBeUndefined(); // 3.6 A: one feed
     expect(message('p=rgb5&x=1&n=100&c=')).toContain('needs power at both ends to keep');
     expect(message('p=rgb5&x=1&n=500&c=')).toContain(
-      'at 9 points — both ends and about every 63 pixels between them —'
+      'at 9 points (both ends and about every 63 pixels)'
     );
   });
 

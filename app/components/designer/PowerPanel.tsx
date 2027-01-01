@@ -11,6 +11,8 @@ import {
   fmtWatts,
   FUSE_MARGIN,
   LIMITS,
+  STRIP_DROP_FRACTION,
+  STRIP_OHMS_PER_METER,
   SUPPLY_LOAD_FACTOR,
   SUPPLY_MAX_AMPS,
   WIRE_DROP_FRACTION,
@@ -121,6 +123,7 @@ export function PowerPanel({
   const multi = groups.length > 1;
   const powerIssues = analysis.issues.filter((i) => i.slot === 'power');
   const planned = groups.filter((g) => g.power);
+  const stripped = planned.filter((g) => g.design.perMeter != null);
 
   return (
     <section
@@ -435,6 +438,12 @@ export function PowerPanel({
                           {fmtAmps(s.feedAmps)} each)
                         </>
                       )}
+                      {s.strip && (
+                        <small className="designer-strip-loss">
+                          about {fmt(s.strip.dropVolts, 2)} V ({fmt(s.strip.dropFraction * 100, 1)}
+                          %) lost in the strip
+                        </small>
+                      )}
                     </Cell>
                     <Cell label="Fuse each feed">
                       {s.fuseAmps != null ? `${fmt(s.fuseAmps, 1)} A` : 'split further'}
@@ -611,9 +620,15 @@ export function PowerPanel({
             more than {SUPPLY_MAX_AMPS} A each; a fuse is rated at least{' '}
             {fmtInt((FUSE_MARGIN - 1) * 100)}% above its feed’s current; feed wire may lose up to{' '}
             {fmtInt(WIRE_DROP_FRACTION * 100)}% of the rail over {fmtMeters(design.wireMeters)} one
-            way and must be rated for at least its fuse’s current. The voltage lost along the strip
-            itself isn’t counted: if white looks dim or orange far from a feed, add feeds. These are
-            starting points, not an electrical design.
+            way and must be rated for at least its fuse’s current.{' '}
+            {stripped.length > 0
+              ? `A strip’s copper is estimated at ${fmt(STRIP_OHMS_PER_METER, 2)} Ω per meter, power and ground together (strips measure about 0.24 to 0.4 Ω per meter), and the plan keeps the voltage lost in it under about ${fmtInt(STRIP_DROP_FRACTION * 100)}% of the rail.`
+              : ''}{' '}
+            {stripped.length < planned.length
+              ? 'Voltage lost along a string is counted only for strips, once you enter their pixels per meter.'
+              : ''}{' '}
+            If white looks dim, yellow, or orange far from a feed, add feeds. These are starting
+            points, not an electrical design.
           </p>
         </>
       )}

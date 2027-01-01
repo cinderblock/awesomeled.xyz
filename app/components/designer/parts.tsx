@@ -136,8 +136,11 @@ export function Thumb({ src, children }: { src?: string; children?: React.ReactN
 }
 
 interface NumberFieldProps {
-  value: number;
+  /** null = empty, for a field that may be (see onClear) */
+  value: number | null;
   onCommit: (value: number) => void;
+  /** The field may be empty: called when it is cleared */
+  onClear?: () => void;
   min: number;
   max: number;
   /** Whole numbers only (default) */
@@ -156,6 +159,7 @@ interface NumberFieldProps {
 export function NumberField({
   value,
   onCommit,
+  onClear,
   min,
   max,
   integer = true,
@@ -171,6 +175,7 @@ export function NumberField({
     const n = Number(trimmed);
     return Number.isFinite(n) && n >= min && n <= max ? n : null;
   };
+  const cleared = (text: string) => onClear != null && text.trim() === '';
 
   return (
     <input
@@ -180,14 +185,15 @@ export function NumberField({
       autoComplete="off"
       className={`designer-number ${className}`}
       aria-label={label}
-      aria-invalid={draft != null && parse(draft) == null}
-      value={draft ?? String(value)}
+      aria-invalid={draft != null && !cleared(draft) && parse(draft) == null}
+      value={draft ?? String(value ?? '')}
       onFocus={(e) => e.currentTarget.select()}
       onChange={(e) => {
         const text = e.target.value;
         setDraft(text);
         const n = parse(text);
         if (n != null && n !== value) onCommit(n);
+        if (cleared(text) && value != null) onClear?.();
       }}
       onBlur={() => setDraft(null)}
       onKeyDown={(e) => {

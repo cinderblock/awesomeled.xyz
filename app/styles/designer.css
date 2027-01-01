@@ -538,6 +538,12 @@ p.designer-slot-facts {
   gap: 0.35rem;
   margin-top: 0.5rem;
 }
+.designer-strip {
+  margin-top: 0.75rem;
+}
+.designer-strip-loss {
+  display: block;
+}
 
 .designer-number {
   width: 5.5rem;
@@ -1417,6 +1423,8 @@ p.designer-slot-facts {
   .designer-group-hint,
   .designer-intro,
   .designer-settings,
+  .designer-strip--empty,
+  .designer-strip .designer-setting-hint,
   .designer-option-link {
     display: none !important;
   }

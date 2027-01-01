@@ -17,6 +17,7 @@
  *   l   level shifter id
  *   k   connector id
  *   gn  group name
+ *   m   pixels per meter, for pixels on a strip; absent = not given
  * System-wide:
  *   g   pattern source id, or "standalone"
  *   s   power supply id, repeated: one per supply rail, matched to its rail by
@@ -60,6 +61,8 @@ export interface GroupDesign {
   shifter: string;
   connector: string;
   name: string;
+  /** Pixels per meter of the strip they are on; null = not given, or not a strip */
+  perMeter: number | null;
 }
 
 export interface Design {
@@ -105,6 +108,7 @@ export const LIMITS = {
   targetFps: [1, 240],
   feedAmps: [0.5, 30],
   wireMeters: [0.1, 100],
+  perMeter: [1, 1000],
 } as const;
 
 export const STANDALONE = 'standalone';
@@ -127,6 +131,7 @@ export function emptyGroup(): GroupDesign {
     shifter: '',
     connector: '',
     name: '',
+    perMeter: null,
   };
 }
 
@@ -187,7 +192,7 @@ export function parseLayout(strings: string, perString: string): Layout {
 // ---------------------------------------------------------------------------
 // URL codec
 
-const GROUP_KEYS = ['p', 'x', 'n', 'c', 'h', 'v', 'l', 'k', 'gn'] as const;
+const GROUP_KEYS = ['p', 'x', 'n', 'c', 'h', 'v', 'l', 'k', 'gn', 'm'] as const;
 
 function trimNumber(n: number): string {
   return String(Number(n.toFixed(2)));
@@ -206,6 +211,12 @@ function cleanText(value: string | null | undefined, max: number): string {
 function positive(value: string | null | undefined): number | null {
   const n = parseFloat(value ?? '');
   return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/** A strip's pixels per meter; null when the link has none, or nonsense */
+function parsePerMeter(value: string | undefined): number | null {
+  const n = positive(value);
+  return n == null ? null : clamp(n, LIMITS.perMeter);
 }
 
 export function parseDesign(params: URLSearchParams): Design {
@@ -228,6 +239,7 @@ export function parseDesign(params: URLSearchParams): Design {
     shifter: (columns.l[i] ?? '').trim(),
     connector: (columns.k[i] ?? '').trim(),
     name: cleanText(columns.gn[i], LIMITS.groupName),
+    perMeter: parsePerMeter(columns.m[i]),
   }));
 
   return {
@@ -262,6 +274,7 @@ function groupIsEmpty(g: GroupDesign): boolean {
     !g.connector &&
     !g.name &&
     g.voltage == null &&
+    g.perMeter == null &&
     !g.layout.lengths &&
     g.layout.strings === 1 &&
     g.layout.perString === DEFAULTS.perString
@@ -299,6 +312,7 @@ export function serializeDesign(design: Design): URLSearchParams {
     l: groups.some((g) => g.shifter),
     k: groups.some((g) => g.connector),
     gn: groups.some((g) => g.name),
+    m: groups.some((g) => g.perMeter != null),
   };
   for (const g of groups) {
     params.append('p', g.pixel);
@@ -310,6 +324,7 @@ export function serializeDesign(design: Design): URLSearchParams {
     if (any.l) params.append('l', g.shifter);
     if (any.k) params.append('k', g.connector);
     if (any.gn) params.append('gn', g.name);
+    if (any.m) params.append('m', g.perMeter != null ? trimNumber(g.perMeter) : '');
   }
   if (design.source) params.set('g', design.source);
   for (const id of design.supplies.slice(0, LIMITS.supplies)) params.append('s', id);

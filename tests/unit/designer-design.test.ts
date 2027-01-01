@@ -93,6 +93,20 @@ describe('parsing', () => {
     });
   });
 
+  test('pixels per meter of a strip', () => {
+    const design = parse('p=a&x=1&n=300&c=&m=60&p=b&x=1&n=50&c=&m=');
+    expect(design.groups.map((g) => g.perMeter)).toEqual([60, null]);
+    expect(parse('p=a&m=12.5').groups[0].perMeter).toBe(12.5);
+    expect(parse('p=a&m=nope').groups[0].perMeter).toBeNull();
+    expect(parse('p=a&m=0').groups[0].perMeter).toBeNull();
+    expect(parse('p=a&m=99999').groups[0].perMeter).toBe(LIMITS.perMeter[1]);
+    // Written for every group or for none, like the other optional keys
+    const query = 'p=a&x=1&n=300&c=&m=60&p=b&x=1&n=50&c=&m=';
+    expect(designQuery(parse(query))).toBe(query);
+    expect(designQuery(parse('p=a&x=1&n=300&c='))).toBe('p=a&x=1&n=300&c=');
+    expect(isEmptyDesign(parse('m=60'))).toBe(false);
+  });
+
   test('system keys', () => {
     const design = parse('p=a&b=30&f=60&a=5&w=7.5&o=1&t=My+show');
     expect(design).toMatchObject({
@@ -175,6 +189,7 @@ describe('serializing', () => {
           shifter: '',
           connector: 'pigtails',
           name: 'Roof line',
+          perMeter: null,
         },
         {
           pixel: 'apa102',
@@ -185,6 +200,7 @@ describe('serializing', () => {
           shifter: 'sn74ahct125n',
           connector: '',
           name: '',
+          perMeter: 144,
         },
       ],
       source: 'xlights',

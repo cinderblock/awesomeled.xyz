@@ -41,8 +41,11 @@ import {
   maxFps,
   maxPixelsForFps,
   planGroup,
+  planString,
   planSystem,
   POWER_ADVISORY_WATTS,
+  STRIP_DROP_FRACTION,
+  stripDensities,
   universesFor,
   WIRE_DROP_FRACTION,
   type GroupPower,
@@ -170,7 +173,9 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
   // what to look for, and the plan that counts sizes the feeds with the real
   // parts.
   const planWith = (settings: PowerSettings) =>
-    parts.map((g) => (g.pixel ? planGroup(g.pixel, g.layout, g.voltage, settings) : null));
+    parts.map((g) =>
+      g.pixel ? planGroup(g.pixel, g.layout, g.voltage, settings, g.design.perMeter) : null
+    );
   const powerCatalog = {
     supplies: [...catalog.supplies.values()],
     fuses: [...catalog.fuses.values()],
@@ -323,8 +328,29 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
         severity: 'info',
         code: 'injection',
         slot: 'power',
-        message: `${layout.lengths ? 'The longest string' : 'Each string'} needs power at ${s.feeds === 2 ? 'both ends' : `${n(s.feeds)} points — both ends and about every ${n(s.spacing)} pixels between them —`} to keep each feed at ${n(design.feedAmps, 1)} A or less.`,
+        message: `${layout.lengths ? 'The longest string' : 'Each string'} needs power at ${s.feeds === 2 ? 'both ends' : `${n(s.feeds)} points (both ends and about every ${n(s.spacing)} pixels)`} ${
+          s.strip?.limits
+            ? `to keep the voltage lost in the strip's own copper under about ${n(STRIP_DROP_FRACTION * 100)}% of the ${n(g.voltage, 1)} V rail`
+            : `to keep each feed at ${n(design.feedAmps, 1)} A or less`
+        }.`,
       });
+    }
+    // A strip's own loss takes its pixels per meter: ask where it could change the plan
+    if (pixel && power && g.design.perMeter == null) {
+      const s = power.longest;
+      const [sparsest] = stripDensities(pixel);
+      const amps = power.pixelMaxAmps;
+      const { feeds } = planString(s.pixels, 1, amps, g.voltage, standard, sparsest);
+      if (feeds > s.feeds) {
+        add({
+          severity: 'info',
+          code: 'strip-density',
+          slot: 'layout',
+          message:
+            "Are these pixels on a strip? Enter its pixels per meter, so the plan counts the voltage lost in the strip's own copper.",
+          fix: `At ${sparsest} pixels per meter, ${layout.lengths ? 'the longest string' : 'each string'} would need ${n(feeds)} feeds instead of ${n(s.feeds)}.`,
+        });
+      }
     }
     // Any string can have the worst feed: a shorter one may have fewer
     const lossy = (power?.strings ?? [])
