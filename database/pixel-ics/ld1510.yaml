@@ -13,7 +13,7 @@ data:
   clocked: true
   channels: 3
   bitrate: 10MHz
-  bitrate_notes: CLKI up to 10MHz (datasheet V3.0 lowered it from 20MHz)
+  bitrate_notes: CLKI up to 10MHz (the revision of 2009-02-17, listed as 4.0, lowered it from 20MHz)
   pixel_size_bits: 36
   backup_line: false
 datasheet:
@@ -60,7 +60,7 @@ sources:
   data.bitrate:
     url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'
-    notes: "'Maximum serial input frequency : 10MHz' (revision 3.0 changed it from 20MHz)"
+    notes: "'Maximum serial input frequency : 10MHz' (revision 4.0, 2009-02-17, changed it from 20MHz)"
   color.channel_bits:
     url: https://www.qdatasheet.com/pdf-view/LD1510-LDT.pdf
     retrieved: '2026-11-18'

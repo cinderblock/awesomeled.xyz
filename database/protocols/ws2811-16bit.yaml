@@ -36,7 +36,7 @@ timing:
     min: 520ns
     max: 800ns
   reset: 1ms
-  reset_notes: What the UCS8903 needs; the WS2816 latches after 280 µs
+  reset_notes: What the UCS8903's timing tables ask for, though one line of its text says 1.5 ms; the WS2816 latches after 280 µs
   notes: >-
     The pulse times are the WS2816's. The UCS8903 datasheet suggests 400 ns for a 0 and 850 ns for a
     1

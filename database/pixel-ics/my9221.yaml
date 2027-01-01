@@ -2,7 +2,11 @@ name: MY9221
 status: active
 creator: MY-Semi
 color:
-  channel_bits: 16
+  channel_bits:
+    - 8
+    - 12
+    - 14
+    - 16
   pwm_frequency: 1kHz
 data:
   protocol: my9221
@@ -86,3 +90,7 @@ sources:
     url: http://www.my-semi.com/file/MY9221_BF_3.0.pdf
     retrieved: '2026-12-25'
     notes: "V3.0: '3~60mA@5V Constant current output range', '3~35mA@3.3V'"
+  color.channel_bits:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/my9221-c2be9c96.pdf
+    retrieved: '2027-01-01'
+    notes: "p1: '16 / 14 / 12 / 8 bit grayscale selection'"

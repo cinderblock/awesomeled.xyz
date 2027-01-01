@@ -1,11 +1,11 @@
 name: ICND2110
 frame:
-  pixel_bits: 48
+  pixel_bits: 56
   channels: 3
   channel_bits: 16
-  start: 128 ones, then a 16-bit register word
+  start: 128 ones, 16 zero bits, a 16-bit register word, then 16 zero bits
   pixel: >-
-    Per chip: outputs 5 to 0, then 11 to 6, 16 bits each, with 16 zero bits between the blocks: four
+    Per chip: outputs 5 to 0, then 11 to 6, 16 bits each, with 16 zero bits after each block: four
     pixels
   end: 145 ones, then the data line low until the next frame
   latch: The 145 ones
@@ -14,14 +14,14 @@ sources:
   frame:
     url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
     retrieved: '2026-11-20'
-    notes: 'Data format: start frame, register, data blocks and end frame'
+    notes: "Pages 7 and 8: start frame, register, data blocks, and end frame; 'Blank should be send between Start, Reg, Data of each chip, End', and a blank is 16 zero bits"
   timing:
     url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
     retrieved: '2026-11-20'
     notes: 'ICND2110 V1.1, page 2: maximum data transfer frequency 30MHz'
 summary: >-
   A clock that never stops: 128 ones, a 16-bit register word, two 96-bit blocks per chip, then 145
-  ones.
+  ones, with 16 zero bits between the parts.
 timing:
   bitrate: 30MHz
   bitrate_notes: The top clock rate

@@ -31,3 +31,4 @@ timing:
     min: 700ns
     max: 1µs
   reset: 200µs
+  notes: The pulse times are the SM16714PHT's. The SM16714P datasheet asks for 600 ns ± 50 ns for a 1

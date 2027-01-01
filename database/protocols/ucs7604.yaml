@@ -7,7 +7,7 @@ frame:
     - 16
   start: >-
     15 bytes in FastLED's encoder: six 0xFF bytes, 0x00 0x03, a mode byte, a byte each for the R, G,
-    B, and W currents (0 to 15), and two reserved bytes
+    B, and W currents (0 to 15), and two reserved bytes. FastLED's own notes say the protocol spec also wants the line low for about 20 µs after the first eight bytes, which it leaves out
 signal: single-wire
 sources:
   frame:
@@ -16,14 +16,15 @@ sources:
       notes: 'Page 1: 8, 12, 14 or 16 data bits, selectable'
     - url: https://github.com/FastLED/FastLED/blob/master/src/fl/chipsets/encoders/ucs7604.h
       retrieved: '2026-11-20'
-      notes: 'Third party (FastLED): the preamble it sends'
+      notes: >-
+        Third party (FastLED): the preamble it sends, and 'The UCS7604 protocol spec requires a ~20us "W-code low" delay between the 8-byte verification code and the 7-byte configuration block'
   timing:
     url: https://www.led-stuebchen.de/download/UCS7604.pdf
     retrieved: '2026-11-20'
     notes: 'UCS7604 VER1.1, pages 1 and 4: 800K and 1.6M data rates'
 summary: >-
   A configuration preamble before the pixel data sets the data depth, the speed, and the currents.
-  No maker document describes it; FastLED sends a 15-byte one.
+  The public datasheet doesn't describe it; FastLED sends a 15-byte one.
 timing:
   bitrate:
     min: 800kHz

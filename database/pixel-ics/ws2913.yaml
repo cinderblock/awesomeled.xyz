@@ -75,18 +75,18 @@ physical:
     - SOT-23-8
 price:
   - qty: 5
-    price: 0.1118
+    price: 0.1596
     sku: WS2913/SOP8
   - qty: 500
-    price: 0.0851
+    price: 0.0941
     sku: WS2913/SOP8
   - qty: 4000
-    price: 0.0799
+    price: 0.0814
     sku: WS2913/SOP8
 price_source:
   notes: SOP-8; the SOT-23-8 part is C56593652
   part: C42417629
-  retrieved: '2026-12-30'
+  retrieved: '2027-01-01'
   url: https://www.lcsc.com/product-detail/C42417629.html
   vendor: LCSC
 related:

@@ -5,7 +5,6 @@ aliases:
   - DMX TTL
 color:
   channel_bits: 8
-  pwm_frequency: 3kHz
 data:
   protocol: dmx512
   protocol_basis: claim
@@ -17,13 +16,9 @@ data:
   pixel_size_bits: 33
   backup_line: false
 electrical:
-  output_voltage: 24V
   supply_voltage: 5V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/dmx512
-physical:
-  packages:
-    - SOP-8
 sources:
   data.pixel_size_bits:
     url: https://www.hestore.hu/prod_getfile.php?id=10686

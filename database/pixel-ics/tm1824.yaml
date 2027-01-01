@@ -36,8 +36,8 @@ datasheet:
         retrieved: '2026-12-26'
         source: https://datasheet.lcsc.com/datasheet/pdf/79f55d5adf81dcd2255a2f21219065a3.pdf
 electrical:
-  output_voltage: 32V
-  output_voltage_notes: OUT port rating; recommended off-state maximum 24 V
+  output_voltage: 24V
+  output_voltage_notes: Recommended maximum with the output off; absolute maximum 32 V
   supply_voltage: 5V
   supply_voltage_notes: VDD 4.5-6.5 V; built-in 5 V regulator, so 6-24 V supplies feed VDD through a series resistor
   max_current: 18mA
@@ -96,5 +96,9 @@ sources:
     url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1824_V1.1.pdf
     retrieved: '2026-12-23'
     notes: "p3: '高电平输入电压 Vih' (high-level input voltage) 3.5 V minimum, VDD=5.0V; Vil 0 to 1.5 V"
+  electrical.output_voltage:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1824_V1.1.pdf
+    retrieved: '2027-01-01'
+    notes: "p3: 'OUT 端口电压' (OUT port voltage) at most 24.0 V with OUT off, in the recommended conditions; -0.4~+32.0 V in the limits"
 technical_notes:
   - Powers up with all outputs off

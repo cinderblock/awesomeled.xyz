@@ -30,7 +30,7 @@ datasheet:
     source: http://www.my-semi.com/file/MY9231_BF_0.91.pdf
 electrical:
   output_voltage: 17V
-  supply_voltage: 5V
+  supply_voltage: 3-5.5V
   gpio:
     max: 5V
   max_current: 350mA
@@ -55,5 +55,9 @@ sources:
     url: http://www.my-semi.com/file/MY9231_BF_0.91.pdf
     retrieved: '2026-12-25'
     notes: "V0.91 p1: '20Mbps(max.) ~ 220Kbps(min.) data rate'"
+  electrical.supply_voltage:
+    url: http://www.my-semi.com/file/MY9231_BF_0.91.pdf
+    retrieved: '2027-01-01'
+    notes: "p1: '3 ~ 5.5V Operating supply voltage'"
 technical_notes:
   - Pixel data size is variable (it depends on the configured bit depth)

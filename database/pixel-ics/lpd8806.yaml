@@ -1,5 +1,4 @@
 name: LPD8806
-release_year: 2011
 vendors:
   - Greeled Electronic
 notes: Fast refresh, fast PWM, 2 RGB pixels per IC, refresh any time

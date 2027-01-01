@@ -25,7 +25,8 @@ datasheet:
     source: https://cdn-shop.adafruit.com/datasheets/LPD6803.pdf
 electrical:
   output_voltage: 12V
-  supply_voltage: 5V
+  supply_voltage: 5-7.5V
+  supply_voltage_notes: Recommended VDD (limits 3-8V); a built-in regulator makes 5V for the logic
   gpio:
     max: 5V
   max_current: 45mA
@@ -44,3 +45,7 @@ sources:
     url: https://cdn-shop.adafruit.com/datasheets/LPD6803.pdf
     retrieved: '2026-11-18'
     notes: LPD6803 datasheet (Adafruit-hosted English translation), 'Basic timing sequence' section; two-wire DIN + DCLK, data clocked on DCLK rising edge, 16 bits per pixel.
+  electrical.supply_voltage:
+    url: https://cdn-shop.adafruit.com/datasheets/LPD6803.pdf
+    retrieved: '2027-01-01'
+    notes: "p4, 'Suggested working parameter': VDD 5-7.5 V; p3: limits 3-8 V; p2: pin 16 VCC 'LDO power, range is 4.5v---8v'"

@@ -16,7 +16,6 @@ data:
   bitrate: 25MHz
   pixel_size_bits: 24
   backup_line: false
-  max_per_string: 1024
 datasheet:
   url: https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf # Worldsemi WS2801S V2.0
   language: en
@@ -96,4 +95,4 @@ sources:
       retrieved: '2026-12-25'
       notes: 'The 2008 preliminary V0.3 gave 7 V as the absolute maximum'
 technical_notes:
-  - The 2009 preliminary datasheet also listed a DIP-14 package; current WS2801S datasheets list SOP-14 only.
+  - The 2008 preliminary datasheet also listed a DIP-14 package; current WS2801S datasheets list SOP-14 only.

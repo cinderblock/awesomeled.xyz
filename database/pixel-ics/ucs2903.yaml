@@ -11,9 +11,8 @@ data:
   channels: 3
 datasheet:
   url: https://www.superlightingled.com/PDF/SPEC/UCS2903-Datasheet.pdf # UCS ver2.2; Superlighting LED copy, maker (szucs.cn) hosts no PDFs
-  version: V1.0
+  version: V2.2
   language: en
-  date: '2010-03-25'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs2903-3d6a0bd3.pdf
     sha256: 3d6a0bd399073a996f8e1f5089bc3abc4838bb9e271deffbfb019af8c12777bc

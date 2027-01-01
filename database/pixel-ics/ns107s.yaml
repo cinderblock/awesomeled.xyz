@@ -37,7 +37,6 @@ datasheet:
 electrical:
   supply_voltage: 5V
   gpio:
-    min: 3.4V
     max: 5V
   max_current: 20mA
   max_current_notes: '"Build-20ma constant current output"'

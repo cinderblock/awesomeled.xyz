@@ -24,8 +24,8 @@ datasheet:
     retrieved: '2026-12-23'
     source: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
 electrical:
-  output_voltage: 40V
-  output_voltage_notes: Highest withstand voltage of the outputs; the LED supply is specified at 5-35V
+  output_voltage: 35V
+  output_voltage_notes: The highest LED supply the sheet allows; the outputs withstand up to 40V
   supply_voltage: 4.5-5.5V
   supply_voltage_notes: Built-in regulator on VDD; above 5V the chip is fed through a series resistor (2.7-3.3k at 12V, 8.2-9.1k at 24V)
   max_current: 25mA

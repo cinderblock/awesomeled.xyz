@@ -10,7 +10,7 @@ data:
   clocked: true
   channels: 12
   bitrate: 30MHz
-  pixel_size_bits: 48
+  pixel_size_bits: 56
   backup_line: false
 datasheet:
   url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf # Chipone's datasheet, hosted by Olympian LED
@@ -93,6 +93,10 @@ sources:
     url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
     retrieved: '2026-12-26'
     notes: "p5: 'High level logic input voltage VIH' 0.7 × VDD minimum"
+  data.pixel_size_bits:
+    url: https://downloads.olympianled.com/PDF/Driver%20ICs/ICND2110-datasheet-EN-2018-V1.1-including-PG.pdf
+    retrieved: '2027-01-01'
+    notes: 'V1.1 p7-8: each 96-bit block is followed by a 16-bit blank, and a chip takes two blocks: 224 bits for four pixels'
 technical_notes:
   - Twelve outputs, so four RGB LEDs per chip. Advatek says three
   - One resistor sets the current of all twelve outputs

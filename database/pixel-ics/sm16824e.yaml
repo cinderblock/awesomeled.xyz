@@ -48,8 +48,8 @@ datasheet:
         source: https://www.chinaasic.com/websiteManage/product/20201228163204065.pdf
 electrical:
   output_voltage: 26V
-  supply_voltage: 5-24V
-  supply_voltage_notes: Built-in power clamp module
+  supply_voltage: 5V
+  supply_voltage_notes: VDD is at most 5.5V. A built-in clamp lets 6-24V supplies feed it through a series resistor (510Ω at 12V, 2kΩ at 24V)
   max_current: 350mA
   max_current_notes: An external REXT resistor sets 60-350mA (+/-5%); the protocol data adds a 4-bit current gain (16 levels) per channel
   current_programmable: true
@@ -104,6 +104,10 @@ sources:
     url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041HP44W.pdf
     retrieved: '2026-12-25'
     notes: "SM16824E: 'Trst+第一颗芯片 32bits 数据+……+第 N 颗芯片 32bits 数据+16bits 电流增益+Trst'; the gain word is 4 bits each for R, G, B, W. The same frame as the SM16804"
+  electrical.supply_voltage:
+    url: https://www.linkage.cn/uploads/allimg/20231204/2-2312041HP44W.pdf
+    retrieved: '2027-01-01'
+    notes: "p3: VDD absolute maximum -0.4~+5.5 V; p4: 'VDD 内部钳位电压' (internal clamp voltage) 4.8 / 5.2 / 5.5 V; p10: the series resistor RD for VCC 5 to 24 V, 33Ω to 2K"
 technical_notes:
   - Works with Sunmoon's SM17500P DMX512 transcoder in parallel-serial schemes
   - Over-temperature protection; outputs are off at power-on
