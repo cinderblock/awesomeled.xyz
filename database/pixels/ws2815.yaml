@@ -35,6 +35,11 @@ datasheet:
       date: '2025-08-18'
       host: manufacturer
       notes: The newest sheet, in Chinese only; it raised VIH from 2.7V to 3V
+      mirror:
+        url: https://assets.awesomeled.xyz/datasheets/pixels/ws2815-b4a20097.pdf
+        sha256: b4a20097cc282717c63b8cf24bae25253dc5c58762f9b831f1203cbbc0d0c2cb
+        retrieved: '2027-01-01'
+        source: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2815b-v1-v2.4.pdf
     - url: https://www.normandled.com/upload/201808/WS2815%20LED%20Datasheet.pdf
       version: V1.1
       language: en
