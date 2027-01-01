@@ -140,14 +140,16 @@ One line per source: what it lists, the date, and what was left out and why. All
 
 Seventeen read-only passes re-read the entries against their own cited sources, and the designer's electrical logic from first principles. Each finding was opened again at its source before anything changed. Corrected: 194 entries across 14 categories, and the designer (see [designer.md](designer.md)).
 
+A second round the same day read the other 101 software entries in full and compared 369 of 395 shop prices with the shops. Corrected: 34 software entries and 18 prices.
+
 What it didn't settle, so the next pass can start here:
 
-- **Shop prices.** Most were not compared. These shops refuse scripts: BTF-Lighting, ALLNET China, Tindie, eBay, AliExpress, the Light-O-Rama store, DMXking, Pimoroni, Vilros, SoundPro, and Wally's Lights.
+- **Shop prices.** Not compared, because the shop refuses scripts: the ten Ancor wires (Fisheries Supply), the seven Belden wires (Markertek), epix-flex-drive (Full Compass), raspberry-pi-2-model-b, raspberry-pi-zero-v1-2, orange-pi-lts, tc4427, attiny85, attiny10, and lichtbit-artnet-node, and everything from BTF-Lighting, ALLNET China, Tindie, eBay, AliExpress, the Light-O-Rama store, DMXking, Pimoroni, Vilros, SoundPro, and Wally's Lights. Advatek's page for pixlite-t8-s-mk3 no longer gives a US price ($1,150 here), and the coated versions of pixlite-a4-s-mk3, pixlite-e4-s-mk3, and pixlite-e16-s-mk3 show none. The confirmed prices keep their old `retrieved` dates, since their notes weren't re-read.
 - **Controllers, figures with no source found:** netpixel-one, pixie, replay, netpixel-quad, both ProtoPixel controllers, pixlite-4-mk2-eco, pixlite-16-mk2-eco, and pixelbox (prices); m8-port-pixel (30 A, year); k4-pb (20 A); k16a-b (60 A); lightbox (6 A); luminaxa (1 A, connector); lightboard-mini (1,000 pixels); and pb-complete-controller (1,400 per output). Pages that wouldn't open or had no specs: fp48f, eth032f-pixel-breakout, sp102e, apd-2-500-12v-art, dom-eth-802dm, dom-wle-sfq, lichtbit-artnet-node, and flex-pixel-driver.
 - **Pixels and pixel ICs:** bs0815, gs8202, 9pdot, dycoled-pb3, dycoled-pc5, and ge-color-effects-g35 (sources refused or rate-limited), the PL9823's threshold and PWM rate, and the scanned WS2812 V6 and V7 sheets.
 - **Connectors and power:** ic5-ec5, ld16-20-28, m12, pigtails, and rj45 have ratings that no opened source confirms. Littelfuse's, Eaton's, and Blue Sea's sheets refuse scripts. Search summaries agree with the entries, with two doubts: the FHAC0001 holder (20 A here, 30 A in the 2022 brochure) and the FHM holders (58 V here, 32 V in older sheets).
 - **Adapters:** esp-level-shifter, esp-pixnode-sdcard-adapter, and pixel-string-pihat-zero (pages gone), and the 10 A of wled-wemos-shield and ip67-controller-for-wled.
-- **Software:** the least covered. Of 115 entries, 15 were read in full and 46 in part (chips, license, platforms, or price only).
+- **Software:** faith-chapel (its pages wouldn't open), and the chips visuino's library supports. Values no opened source confirms: the prices of arkaos and vvvv, Ebyte boards on bekonix, audio and video input on dylos, the Robe and Insta outputs of madrix-5, and protopixel-create's trial watermark and Art-Net input.
 - **Systems and diffusers:** four Nanoleaf entries, festoonlight-q4, lightwalls, and the household materials.
 
 ## Open questions
