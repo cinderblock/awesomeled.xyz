@@ -3,7 +3,7 @@ status: discontinued
 creator: PixelController, LLC
 outputs:
   count: 2
-  clocked: selectable
+  clocked: false
 power:
   voltage:
     min: 5
@@ -107,3 +107,7 @@ sources:
     url: https://web.archive.org/web/20180908183659/https://www.pixelcontroller.com/store/index.php?id_product=47&controller=product
     retrieved: '2026-11-18'
     notes: "'Input voltage 5, or 7-24V selectable'"
+  outputs.clocked:
+    url: https://github.com/nick-diel/Falcon-PiCap-Manual
+    retrieved: '2027-01-01'
+    notes: "One data pin for each output and no clock: 'GPIO 18: WS2811 Output 1, uses PWM0', 'GPIO 19: WS2811 Output 2, uses PWM1'"

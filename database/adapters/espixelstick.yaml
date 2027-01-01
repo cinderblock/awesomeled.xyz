@@ -16,14 +16,15 @@ outputs:
     notes: V1 and V2 boards
 power:
   voltage:
-    max: 5
+    min: 5
+    max: 24
 images:
   - file: espixelstick.webp
     source: https://forkineye.com/espixelstick-v2-assembly-usage-manual/
     credit: Forkineye (Shelby Merrick)
 links:
   product: https://www.amazon.com/ESPixelStick-Wireless-DMX-Pixel-Controller/dp/B072XT1V77/
-parent: ESP-01 (ESP8266) module
+parent: Wemos D1 Mini (ESP8266); an ESP-01 module on V1 and V2
 price: 28
 price_source:
   notes: ESPixelStick V3, the current version, from the creator's store. The Amazon kit listing in links shows "Currently unavailable"
@@ -33,8 +34,14 @@ price_source:
   vendor: Forkineye
 related:
   - type: host
+    ref: microboards/wemos-d1-mini
+    notes: V3 is the board a Wemos D1 Mini plugs into
+    source:
+      url: https://forkineye.com/espixelstick-v3/
+      retrieved: '2027-01-01'
+  - type: host
     ref: microboards/esp-01
-    notes: Motherboard for a plug-in ESP-01 module (2x4 header); module optional in the kit
+    notes: V1 and V2 take a plug-in ESP-01 module (2x4 header); module optional in the kit
     source:
       url: https://forkineye.com/espixelstick-v1/
       retrieved: '2026-11-18'
@@ -70,9 +77,9 @@ sources:
     retrieved: '2026-11-18'
     notes: "'driving a universe of pixels via E1.31 over Wi-Fi'"
   parent:
-    url: http://forkineye.com/wp-content/uploads/2016/09/ESPixelStick-V2-Assembly-and-Usage.pdf
-    retrieved: '2026-11-18'
-    notes: "'Insert the ESP-01 Module into the 2x8 Header'"
+    url: https://forkineye.com/espixelstick-v3/
+    retrieved: '2027-01-01'
+    notes: "'The ESPixelStick V3 consists of two parts. The top module, which is a Wemos D1 mini and the ESPixelStick main board'; the V2 manual says 'Insert the ESP-01 Module into the 2x8 Header'"
   creator:
     url: https://forkineye.com/espixelstick-v3/
     retrieved: '2026-11-18'
@@ -80,3 +87,7 @@ sources:
     url: http://forkineye.com/wp-content/uploads/2016/09/ESPixelStick-V2-Assembly-and-Usage.pdf
     retrieved: '2026-12-30'
     notes: "'M74VHC1GT125DT1G'"
+  power.voltage:
+    url: https://forkineye.com/product/espixelstick-v3/
+    retrieved: '2027-01-01'
+    notes: "'The ESPixelStick V3 can be powered with 5V-24V, depending on the pixels you are connecting.'"

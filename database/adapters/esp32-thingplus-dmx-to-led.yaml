@@ -11,11 +11,12 @@ outputs:
   connector: Poke-home terminals
   count: 3
   driver:
-    buffered: true
+    buffered: false # a level shifter with weak outputs, not a line driver
     IC: TXB0104
 power:
   voltage:
-    max: 12
+    min: 5
+    max: 5
 diy_or_ots: OTS
 images:
   - file: esp32-thingplus-dmx-to-led.webp
@@ -92,6 +93,10 @@ sources:
     retrieved: '2026-12-30'
     notes: "Poke-home table: data D0, D1, and D2 on COPI, CIPO, and pin 27; 'all of the clock lines have been connected to the same output'"
   outputs.driver.buffered:
-    url: https://cdn.sparkfun.com/assets/c/1/c/c/d/SparkFun_ESP32_Thing_Plus_DMX_to_LED_Shield.pdf
-    retrieved: '2026-12-30'
-    notes: "'LED Logic Translation', 'TXB0104'"
+    url: https://www.ti.com/lit/ds/symlink/txb0104.pdf
+    retrieved: '2027-01-01'
+    notes: The shield's level shifter is a TXB0104, whose outputs 'are designed to be weak, so the output drivers can be overdriven by an external driver' (section 7.3.1)
+  power.voltage:
+    url: https://learn.sparkfun.com/tutorials/sparkfun-esp32-dmx-to-led-shield/all
+    retrieved: '2027-01-01'
+    notes: "'You should always power the DMX shield with 5V'"

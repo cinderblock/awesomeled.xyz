@@ -7,7 +7,7 @@ inputs:
     - WS2811
     - WS2812
 outputs:
-  count: 2
+  count: 1
   types:
     - pixel-data
   connector:
@@ -29,3 +29,7 @@ sources:
     url: https://www.tindie.com/products/k7bbr/wasatch-pixels-led-controller-multiplexer/
     retrieved: '2026-11-18'
     notes: Tindie listing 'Wasatch Pixels LED Controller Multiplexer'; it passes data through rather than decoding it
+  outputs.count:
+    url: https://www.tindie.com/products/k7bbr/wasatch-pixels-led-controller-multiplexer/
+    retrieved: '2027-01-01'
+    notes: "'allows you to connect multiple LED controllers' to 'the same string of LED lights'; the two data terminals are the controllers' inputs"

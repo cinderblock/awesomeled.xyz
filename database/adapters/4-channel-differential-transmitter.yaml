@@ -6,7 +6,9 @@ outputs:
   count: 4
   clocked: false
   differential: true
-  connector: Phoenix Screw
+  connector:
+    ref: rj45
+    notes: The screw terminals are the inputs, from a pixel controller
   driver:
     buffered: true
     IC: AM26C31I
@@ -62,3 +64,7 @@ sources:
     url: https://www.wizardofwire.com/wp-content/uploads/2021/07/Data-To-Diff-3-scaled.jpg
     retrieved: '2026-12-30'
     notes: "'AM26C31I G4'"
+  outputs.connector:
+    url: https://www.wizardofwire.com/wp-content/uploads/2020/10/Data-to-Diff-2-pdf.jpg
+    retrieved: '2027-01-01'
+    notes: "'Connect up to 4 unused pixel ports from any pixel controller to D1-D4 of data to diff board'; 'Connect Cat5 from data to diff board to a receiver board'"

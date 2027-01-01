@@ -8,7 +8,9 @@ notes: A board similar to the octoWS2811 designed for the Teensy 4.1 with 32 out
 outputs:
   count: 32
   clocked: false
-  connector: Solder pads
+  connector:
+    ref: rj45
+    notes: Four-port jacks, 4 strings a port
 diy_or_ots: DIY
 images:
   - file: duotrigesimalws28111.webp
@@ -64,3 +66,7 @@ sources:
   name:
     url: https://github.com/brianamos1/DuotrigesimalWS2811
     retrieved: '2026-11-18'
+  outputs.connector:
+    url: https://github.com/brianamos1/DuotrigesimalWS2811
+    retrieved: '2027-01-01'
+    notes: "'Version 0.2 is designed to use the Amphenol RJHSE508004-ND, which is a four port RJ45 jack.'"

@@ -7,7 +7,8 @@ outputs:
   connector: Phoenix Screw
 power:
   voltage:
-    max: 12
+    min: 5
+    max: 24
 datasheet:
   url: https://www.hansonelectronics.com.au/wp-content/uploads/2018/01/rPi-28D-user-manual-1.1.pdf # user manual (rev 1.1); feature/spec list on page 1
   version: Rev 1.1
@@ -93,3 +94,7 @@ sources:
     url: https://github.com/xLightsSequencer/xLights/blob/master/resources/controllers/hanson.xcontroller
     retrieved: '2026-11-18'
     notes: xLights controller definition (config upload supported)
+  power.voltage:
+    url: https://www.hansonelectronics.com.au/wp-content/uploads/2018/01/rPi-28D-user-manual-1.1.pdf
+    retrieved: '2027-01-01'
+    notes: "'can be powered from either 5V DC or 12V DC although the 12V is actually tolerant of any voltage in the range of 9V to 24V'"
